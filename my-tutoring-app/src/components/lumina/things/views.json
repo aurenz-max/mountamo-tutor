@@ -5789,6 +5789,287 @@
    }
   }
  },
+ "delivery-truck": {
+  "words": [
+   "delivery truck",
+   "delivery van",
+   "mail truck",
+   "box truck"
+  ],
+  "width": 939,
+  "height": 581,
+  "views": {
+   "whole": {
+    "file": "delivery-truck-whole-dfd125f6.webp",
+    "from": "9f4ff54864f2b7d6",
+    "says": "A delivery truck brings boxes to homes and stores.",
+    "labels": []
+   },
+   "parts": {
+    "file": "delivery-truck-parts-5647bd5c.webp",
+    "from": "1b8598a433d8c405",
+    "says": "The driver sits in front. The big box behind keeps the packages dry.",
+    "labels": [
+     {
+      "name": "Cargo box",
+      "color": "#60a5fa",
+      "x": 90.4,
+      "y": 26.5,
+      "tells": "It keeps the packages dry.",
+      "put": {
+       "x": 102.1,
+       "y": 38.7
+      }
+     },
+     {
+      "name": "Cab",
+      "color": "#c084fc",
+      "x": 41.8,
+      "y": 65,
+      "tells": "It is where the driver sits.",
+      "put": {
+       "x": 48.4,
+       "y": 87.5
+      }
+     },
+     {
+      "name": "Lights",
+      "color": "#f472b6",
+      "x": 16.7,
+      "y": 73.6,
+      "tells": "They light up the road.",
+      "put": {
+       "x": 0.9,
+       "y": 90.5
+      }
+     },
+     {
+      "name": "Mirror",
+      "color": "#fbbf24",
+      "x": 19,
+      "y": 50.6,
+      "tells": "It shows what is behind the truck.",
+      "put": {
+       "x": -4.5,
+       "y": 38.7
+      }
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 83,
+      "y": 80.3,
+      "tells": "They roll along the road.",
+      "put": {
+       "x": 95.5,
+       "y": 87.5
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "delivery-truck-inside-00ccf77f.webp",
+    "from": "d736aec035a18fa7",
+    "says": "The engine turns a long shaft, and the shaft turns the back wheels.",
+    "labels": [
+     {
+      "name": "Packages",
+      "color": "#60a5fa",
+      "x": 71.3,
+      "y": 48.5,
+      "tells": "They are going to somebody’s home.",
+      "put": {
+       "x": 87.3,
+       "y": 57
+      }
+     },
+     {
+      "name": "Seat",
+      "color": "#f472b6",
+      "x": 35.5,
+      "y": 61.6,
+      "tells": "It is where the driver sits.",
+      "put": {
+       "x": 25.4,
+       "y": 44.8
+      }
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 27.3,
+      "y": 75.7,
+      "tells": "It makes the truck go.",
+      "put": {
+       "x": 19.9,
+       "y": 90.5
+      }
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 40.2,
+      "y": 72.7,
+      "tells": "They help it start and go faster.",
+      "put": {
+       "x": 40.2,
+       "y": 96.6
+      }
+     },
+     {
+      "name": "Shaft",
+      "color": "#22d3ee",
+      "x": 59.2,
+      "y": 69.4,
+      "tells": "It turns the back axle.",
+      "put": {
+       "x": 51,
+       "y": 81.4
+      }
+     },
+     {
+      "name": "Axle",
+      "color": "#fb923c",
+      "x": 78.4,
+      "y": 70,
+      "tells": "It turns the back wheels.",
+      "put": {
+       "x": 71.4,
+       "y": 81.4
+      }
+     }
+    ]
+   }
+  }
+ },
+ "desktop-computer": {
+  "words": [
+   "desktop computer"
+  ],
+  "width": 942,
+  "height": 873,
+  "views": {
+   "whole": {
+    "file": "desktop-computer-whole-1e8028e0.webp",
+    "from": "5a20498e6a6546df",
+    "says": "This computer has a big screen, a keyboard and a mouse.",
+    "labels": []
+   },
+   "parts": {
+    "file": "desktop-computer-parts-25ab267c.webp",
+    "from": "5fc990b645c9ec44",
+    "says": "Type with the keyboard and point with the mouse. The screen shows you what happens.",
+    "labels": [
+     {
+      "name": "Screen",
+      "color": "#60a5fa",
+      "x": 54.9,
+      "y": 22.7,
+      "tells": "It shows you words and pictures.",
+      "put": {
+       "x": 46.9,
+       "y": -4.9
+      }
+     },
+     {
+      "name": "Stand",
+      "color": "#c084fc",
+      "x": 59.3,
+      "y": 77.1,
+      "tells": "It holds the screen up.",
+      "put": {
+       "x": 88,
+       "y": 60
+      }
+     },
+     {
+      "name": "Keyboard",
+      "color": "#fbbf24",
+      "x": 36.5,
+      "y": 88.9,
+      "tells": "It is for typing letters.",
+      "put": {
+       "x": 41.4,
+       "y": 101.8
+      }
+     },
+     {
+      "name": "Mouse",
+      "color": "#f472b6",
+      "x": 92.9,
+      "y": 80.9,
+      "tells": "It moves the arrow on the screen.",
+      "put": {
+       "x": 86.1,
+       "y": 71.3
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "desktop-computer-inside-44ff4083.webp",
+    "from": "52b71e28027674e5",
+    "says": "A chip does all the thinking. Wires carry messages to and from it.",
+    "labels": [
+     {
+      "name": "Memory",
+      "color": "#c084fc",
+      "x": 24.9,
+      "y": 12.5,
+      "tells": "It holds what you are using now.",
+      "put": {
+       "x": 11.8,
+       "y": 4.3
+      }
+     },
+     {
+      "name": "Chip",
+      "color": "#fbbf24",
+      "x": 50.5,
+      "y": 29.2,
+      "tells": "It does all the thinking.",
+      "put": {
+       "x": 60.5,
+       "y": 19.5
+      }
+     },
+     {
+      "name": "Fan",
+      "color": "#22d3ee",
+      "x": 78.3,
+      "y": 28.3,
+      "tells": "It blows air to keep it cool.",
+      "put": {
+       "x": 91.7,
+       "y": 34.8
+      }
+     },
+     {
+      "name": "Storage",
+      "color": "#60a5fa",
+      "x": 17.8,
+      "y": 38.1,
+      "tells": "It keeps your pictures and games.",
+      "put": {
+       "x": 29.3,
+       "y": 28.7
+      }
+     },
+     {
+      "name": "Wires",
+      "color": "#fb923c",
+      "x": 50.4,
+      "y": 50.7,
+      "tells": "They carry messages.",
+      "put": {
+       "x": 61.8,
+       "y": 59.1
+      }
+     }
+    ]
+   }
+  }
+ },
  "dinosaur": {
   "words": [
    "dinosaur",
@@ -7351,6 +7632,134 @@
    }
   }
  },
+ "elevator": {
+  "words": [
+   "elevator"
+  ],
+  "width": 647,
+  "height": 866,
+  "views": {
+   "whole": {
+    "file": "elevator-whole-0e860cea.webp",
+    "from": "6ebd5f72e2fb71ec",
+    "says": "An elevator is a little room that carries people up and down.",
+    "labels": []
+   },
+   "parts": {
+    "file": "elevator-parts-7c4a22f4.webp",
+    "from": "6b31645b43b564fe",
+    "says": "Push a button and the elevator comes to you. The doors slide open to let you in.",
+    "labels": [
+     {
+      "name": "Floor sign",
+      "color": "#c084fc",
+      "x": 56.6,
+      "y": 32.7,
+      "tells": "It shows which floor it is at.",
+      "put": {
+       "x": 95.3,
+       "y": 28.7
+      }
+     },
+     {
+      "name": "Doors",
+      "color": "#60a5fa",
+      "x": 32.8,
+      "y": 53.3,
+      "tells": "They slide open and shut.",
+      "put": {
+       "x": -8.4,
+       "y": 50
+      }
+     },
+     {
+      "name": "Buttons",
+      "color": "#fbbf24",
+      "x": 75.5,
+      "y": 60.9,
+      "tells": "They call the elevator to you.",
+      "put": {
+       "x": 99.5,
+       "y": 56.1
+      }
+     },
+     {
+      "name": "Car",
+      "color": "#22d3ee",
+      "x": 39.1,
+      "y": 55.3,
+      "tells": "It is the room you ride in.",
+      "put": {
+       "x": 37.6,
+       "y": 43.9
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "elevator-inside-90c70332.webp",
+    "from": "ebf1ee3811e48887",
+    "says": "A motor turns a wheel, and the wheel pulls the rope. The heavy weight goes down as the car goes up.",
+    "labels": [
+     {
+      "name": "Wheel",
+      "color": "#f472b6",
+      "x": 53.1,
+      "y": 15,
+      "tells": "It turns and moves the rope.",
+      "put": {
+       "x": 45.6,
+       "y": 4.3
+      }
+     },
+     {
+      "name": "Motor",
+      "color": "#c084fc",
+      "x": 66.1,
+      "y": 18.7,
+      "tells": "It turns the wheel.",
+      "put": {
+       "x": 80.7,
+       "y": 16.5
+      }
+     },
+     {
+      "name": "Rope",
+      "color": "#fbbf24",
+      "x": 47.6,
+      "y": 26.2,
+      "tells": "It pulls the car up.",
+      "put": {
+       "x": 38.9,
+       "y": 16.5
+      }
+     },
+     {
+      "name": "Weight",
+      "color": "#fb923c",
+      "x": 73.9,
+      "y": 63.7,
+      "tells": "It goes down to help lift.",
+      "put": {
+       "x": 87.4,
+       "y": 56.1
+      }
+     },
+     {
+      "name": "Car",
+      "color": "#60a5fa",
+      "x": 21.1,
+      "y": 54,
+      "tells": "It is the room you ride in.",
+      "put": {
+       "x": -0.2,
+       "y": 50
+      }
+     }
+    ]
+   }
+  }
+ },
  "excavator": {
   "words": [
    "excavator",
@@ -7650,6 +8059,135 @@
       "x": 29,
       "y": 83.8,
       "tells": "They keep the fire in one place."
+     }
+    ]
+   }
+  }
+ },
+ "fire-extinguisher": {
+  "words": [
+   "fire extinguisher",
+   "extinguisher"
+  ],
+  "width": 550,
+  "height": 974,
+  "views": {
+   "whole": {
+    "file": "fire-extinguisher-whole-0b401f06.webp",
+    "from": "e02ff4ae66a50387",
+    "says": "A fire extinguisher is a red can that puts out small fires.",
+    "labels": []
+   },
+   "parts": {
+    "file": "fire-extinguisher-parts-d64dbb55.webp",
+    "from": "7310ec0671293123",
+    "says": "A grown-up pulls the pin, points the hose at the fire and squeezes the handle.",
+    "labels": [
+     {
+      "name": "Pin",
+      "color": "#f472b6",
+      "x": 33.2,
+      "y": 11.1,
+      "tells": "It stops it spraying by accident.",
+      "put": {
+       "x": 21.4,
+       "y": 7.3
+      }
+     },
+     {
+      "name": "Handle",
+      "color": "#fbbf24",
+      "x": 82.1,
+      "y": 6.4,
+      "tells": "It lets the spray out when squeezed.",
+      "put": {
+       "x": 95.5,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Gauge",
+      "color": "#c084fc",
+      "x": 57.2,
+      "y": 20.2,
+      "tells": "It shows if it is ready.",
+      "put": {
+       "x": 78,
+       "y": 26
+      }
+     },
+     {
+      "name": "Hose",
+      "color": "#22d3ee",
+      "x": 10,
+      "y": 46.3,
+      "tells": "It points the spray at the fire.",
+      "put": {
+       "x": -1.6,
+       "y": 53
+      }
+     },
+     {
+      "name": "Tank",
+      "color": "#60a5fa",
+      "x": 79.1,
+      "y": 43.5,
+      "tells": "It holds the spray inside.",
+      "put": {
+       "x": 93,
+       "y": 37.8
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "fire-extinguisher-inside-a69ff5d3.webp",
+    "from": "e926cd347ae3267f",
+    "says": "Gas is squeezed in at the top. It pushes the water up the tube and out of the hose.",
+    "labels": [
+     {
+      "name": "Handle",
+      "color": "#f472b6",
+      "x": 82.1,
+      "y": 6.4,
+      "tells": "It opens the way out.",
+      "put": {
+       "x": 95.5,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Gas",
+      "color": "#fbbf24",
+      "x": 70.5,
+      "y": 40.2,
+      "tells": "It pushes hard on the water.",
+      "put": {
+       "x": 86.3,
+       "y": 34.8
+      }
+     },
+     {
+      "name": "Water",
+      "color": "#60a5fa",
+      "x": 71.5,
+      "y": 68.2,
+      "tells": "It puts the fire out.",
+      "put": {
+       "x": 91.6,
+       "y": 65.2
+      }
+     },
+     {
+      "name": "Tube",
+      "color": "#22d3ee",
+      "x": 10,
+      "y": 46.3,
+      "tells": "It carries the water out.",
+      "put": {
+       "x": -1.6,
+       "y": 53
+      }
      }
     ]
    }
@@ -8900,6 +9438,137 @@
       "put": {
        "x": 11.8,
        "y": 40.9
+      }
+     }
+    ]
+   }
+  }
+ },
+ "gas-pump": {
+  "words": [
+   "gas pump",
+   "gas station",
+   "fuel pump",
+   "petrol station"
+  ],
+  "width": 813,
+  "height": 1247,
+  "views": {
+   "whole": {
+    "file": "gas-pump-whole-84bc9129.webp",
+    "from": "eee704d1aec9d4e8",
+    "says": "A gas pump fills a car with fuel.",
+    "labels": []
+   },
+   "parts": {
+    "file": "gas-pump-parts-18559266.webp",
+    "from": "4319e4e2041cf733",
+    "says": "The driver puts the nozzle in the car. The screen shows how much fuel went in.",
+    "labels": [
+     {
+      "name": "Screen",
+      "color": "#22d3ee",
+      "x": 35,
+      "y": 13.3,
+      "tells": "It shows how much fuel went in.",
+      "put": {
+       "x": 25.3,
+       "y": -4.9
+      }
+     },
+     {
+      "name": "Nozzle",
+      "color": "#fbbf24",
+      "x": 88.8,
+      "y": 15.2,
+      "tells": "It goes into the car.",
+      "put": {
+       "x": 103.6,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Hose",
+      "color": "#f472b6",
+      "x": 95.5,
+      "y": 41.4,
+      "tells": "It carries the fuel to the car.",
+      "put": {
+       "x": 82.2,
+       "y": 40.9
+      }
+     },
+     {
+      "name": "Case",
+      "color": "#60a5fa",
+      "x": 37.9,
+      "y": 48.6,
+      "tells": "It covers the parts that pump.",
+      "put": {
+       "x": 6.5,
+       "y": 43.9
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "gas-pump-inside-4318c9d2.webp",
+    "from": "01d98623a9bd488c",
+    "says": "The fuel is in a tank under the ground. A motor turns a pump, and the pump lifts the fuel up.",
+    "labels": [
+     {
+      "name": "Meter",
+      "color": "#c084fc",
+      "x": 48,
+      "y": 32.3,
+      "tells": "It counts how much goes by.",
+      "put": {
+       "x": 34.8,
+       "y": 22.6
+      }
+     },
+     {
+      "name": "Pump",
+      "color": "#fbbf24",
+      "x": 35.8,
+      "y": 49.2,
+      "tells": "It lifts the fuel up.",
+      "put": {
+       "x": 25.4,
+       "y": 40.9
+      }
+     },
+     {
+      "name": "Motor",
+      "color": "#fb923c",
+      "x": 58.1,
+      "y": 53.3,
+      "tells": "It turns the pump.",
+      "put": {
+       "x": 51,
+       "y": 62.2
+      }
+     },
+     {
+      "name": "Pipe",
+      "color": "#22d3ee",
+      "x": 95.5,
+      "y": 41.4,
+      "tells": "It carries the fuel to the car.",
+      "put": {
+       "x": 82.2,
+       "y": 37.8
+      }
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#60a5fa",
+      "x": 63.3,
+      "y": 84.6,
+      "tells": "It holds the fuel under the ground.",
+      "put": {
+       "x": 50.7,
+       "y": 101.8
       }
      }
     ]
@@ -12962,99 +13631,149 @@
  },
  "microscope": {
   "words": [
-   "microscope",
-   "microscopes"
+   "microscope"
   ],
-  "width": 454,
-  "height": 845,
+  "width": 469,
+  "height": 842,
   "views": {
    "whole": {
-    "file": "microscope-whole-22a0972b.webp",
-    "from": "cd3d5fbff4663b66",
+    "file": "microscope-whole-a1b5a21f.webp",
+    "from": "500fe37d7ab6ee57",
     "says": "A microscope makes tiny things look big.",
     "labels": []
    },
    "parts": {
-    "file": "microscope-parts-6e101079.webp",
-    "from": "26896ac5ea97af45",
-    "says": "Put a tiny thing on the glass slide. Look in at the top and turn the knob.",
+    "file": "microscope-parts-f078efdb.webp",
+    "from": "e8fc8055fca3c35c",
+    "says": "Put something tiny on the slide. Look in the top, and turn the knob until it is sharp.",
     "labels": [
      {
       "name": "Eyepiece",
-      "color": "#c084fc",
-      "x": 19.6,
-      "y": 12.3,
-      "tells": "It is where you look in."
+      "color": "#fbbf24",
+      "x": 43.4,
+      "y": 6.7,
+      "tells": "It is where you look.",
+      "put": {
+       "x": 63,
+       "y": 4.3
+      }
      },
      {
-      "name": "Tube",
-      "color": "#60a5fa",
-      "x": 38.3,
-      "y": 38,
-      "tells": "It holds the lenses in line."
-     },
-     {
-      "name": "Lens",
-      "color": "#f472b6",
-      "x": 39.7,
-      "y": 49.9,
-      "tells": "It makes the tiny thing look big."
+      "name": "Lenses",
+      "color": "#22d3ee",
+      "x": 41.5,
+      "y": 51.4,
+      "tells": "They make tiny things look big.",
+      "put": {
+       "x": 2,
+       "y": 47
+      }
      },
      {
       "name": "Slide",
-      "color": "#22d3ee",
-      "x": 38.4,
-      "y": 66.7,
-      "tells": "It is a thin piece of glass."
-     },
-     {
-      "name": "Focus knob",
-      "color": "#fb923c",
-      "x": 85.8,
-      "y": 75.7,
-      "tells": "It makes the picture sharp."
+      "color": "#f472b6",
+      "x": 27.4,
+      "y": 63,
+      "tells": "It holds the tiny thing.",
+      "put": {
+       "x": 15.9,
+       "y": 71.3
+      }
      },
      {
       "name": "Lamp",
-      "color": "#fbbf24",
-      "x": 40,
-      "y": 86.6,
-      "tells": "It shines up through the slide."
+      "color": "#fb923c",
+      "x": 43.9,
+      "y": 83,
+      "tells": "It shines light up from below.",
+      "put": {
+       "x": 52.4,
+       "y": 101.8
+      }
+     },
+     {
+      "name": "Knob",
+      "color": "#c084fc",
+      "x": 90.9,
+      "y": 70,
+      "tells": "It makes the picture sharp.",
+      "put": {
+       "x": 103.8,
+       "y": 65.2
+      }
+     },
+     {
+      "name": "Arm",
+      "color": "#60a5fa",
+      "x": 84.3,
+      "y": 43.8,
+      "tells": "It is where you hold it.",
+      "put": {
+       "x": 97.1,
+       "y": 40.9
+      }
      }
     ]
    },
    "inside": {
-    "file": "microscope-inside-6b8c8d71.webp",
-    "from": "64a7d241d454ce17",
-    "says": "Light shines up through the tiny thing. One lens makes it big, and the next lens makes it even bigger.",
+    "file": "microscope-inside-e3fb41cc.webp",
+    "from": "14f6fbb603b5ae8f",
+    "says": "Light shines up through the tiny thing. Two lenses make it look bigger and bigger.",
     "labels": [
      {
       "name": "Top lens",
       "color": "#c084fc",
-      "x": 21.7,
-      "y": 15.1,
-      "tells": "It makes the picture bigger again."
-     },
-     {
-      "name": "Prism",
-      "color": "#22d3ee",
-      "x": 43.4,
-      "y": 40,
-      "tells": "It bends the light toward your eye."
-     },
-     {
-      "name": "Low lens",
-      "color": "#f472b6",
-      "x": 36.5,
-      "y": 55.9,
-      "tells": "It makes the first big picture."
+      "x": 45.7,
+      "y": 9.2,
+      "tells": "It makes the picture bigger again.",
+      "put": {
+       "x": 63,
+       "y": 4.3
+      }
      },
      {
       "name": "Light",
       "color": "#fbbf24",
-      "x": 38.6,
-      "y": 86.4,
-      "tells": "It goes up through the tiny thing."
+      "x": 40.7,
+      "y": 31.5,
+      "tells": "It carries the picture to your eye.",
+      "put": {
+       "x": 53.7,
+       "y": 25.6
+      }
+     },
+     {
+      "name": "First lens",
+      "color": "#22d3ee",
+      "x": 38.4,
+      "y": 53.1,
+      "tells": "It makes the tiny thing look big.",
+      "put": {
+       "x": 16.9,
+       "y": 50
+      }
+     },
+     {
+      "name": "Slide",
+      "color": "#f472b6",
+      "x": 27.4,
+      "y": 63,
+      "tells": "It holds the tiny thing.",
+      "put": {
+       "x": 21.3,
+       "y": 71.3
+      }
+     },
+     {
+      "name": "Lamp",
+      "color": "#fb923c",
+      "x": 42.3,
+      "y": 84,
+      "tells": "It makes the light.",
+      "put": {
+       "x": 55.1,
+       "y": 86.6
+      }
      }
     ]
    }
@@ -13346,6 +14065,157 @@
       "x": 34.1,
       "y": 90,
       "tells": "They soak up the water."
+     }
+    ]
+   }
+  }
+ },
+ "motorcycle": {
+  "words": [
+   "motorcycle",
+   "motorbike"
+  ],
+  "width": 790,
+  "height": 606,
+  "views": {
+   "whole": {
+    "file": "motorcycle-whole-565506d0.webp",
+    "from": "cc74b8eba786d620",
+    "says": "A motorcycle has two wheels, like a bike. It has an engine to make it go.",
+    "labels": []
+   },
+   "parts": {
+    "file": "motorcycle-parts-f8cf4d08.webp",
+    "from": "f9304fe7fcb501e6",
+    "says": "The rider sits on the seat and turns the handlebars. The engine is in the middle.",
+    "labels": [
+     {
+      "name": "Handlebars",
+      "color": "#f472b6",
+      "x": 51,
+      "y": 20.7,
+      "tells": "They steer the front wheel.",
+      "put": {
+       "x": 62.8,
+       "y": 7.3
+      }
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#60a5fa",
+      "x": 52.2,
+      "y": 32.8,
+      "tells": "It holds fuel for the engine.",
+      "put": {
+       "x": 26.4,
+       "y": 19.5
+      }
+     },
+     {
+      "name": "Seat",
+      "color": "#c084fc",
+      "x": 78.9,
+      "y": 31.1,
+      "tells": "It is where the rider sits.",
+      "put": {
+       "x": 74.1,
+       "y": 19.5
+      }
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 53.2,
+      "y": 51.5,
+      "tells": "It makes the motorcycle go.",
+      "put": {
+       "x": 38.8,
+       "y": 50
+      }
+     },
+     {
+      "name": "Exhaust pipe",
+      "color": "#fb923c",
+      "x": 85.3,
+      "y": 70,
+      "tells": "It lets the smoke out.",
+      "put": {
+       "x": 73.5,
+       "y": 83.5
+      }
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 10.7,
+      "y": 91.3,
+      "tells": "They roll along the road.",
+      "put": {
+       "x": 0.9,
+       "y": 101.8
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "motorcycle-inside-0048111d.webp",
+    "from": "6b2e9fb9997fdd03",
+    "says": "Burning fuel pushes a piston up and down. That turns the gears, and a chain turns the back wheel.",
+    "labels": [
+     {
+      "name": "Fuel",
+      "color": "#60a5fa",
+      "x": 47.7,
+      "y": 34.3,
+      "tells": "It burns to make the engine go.",
+      "put": {
+       "x": 57.8,
+       "y": 25.6
+      }
+     },
+     {
+      "name": "Piston",
+      "color": "#f472b6",
+      "x": 51.5,
+      "y": 49.9,
+      "tells": "It goes up and down very fast.",
+      "put": {
+       "x": 36.1,
+       "y": 47
+      }
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 50.6,
+      "y": 67.8,
+      "tells": "They change how fast it goes.",
+      "put": {
+       "x": 61.8,
+       "y": 77.4
+      }
+     },
+     {
+      "name": "Battery",
+      "color": "#fbbf24",
+      "x": 70.1,
+      "y": 48.7,
+      "tells": "It lights the lamp.",
+      "put": {
+       "x": 83.3,
+       "y": 37.8
+      }
+     },
+     {
+      "name": "Chain",
+      "color": "#22d3ee",
+      "x": 90.1,
+      "y": 63.3,
+      "tells": "It turns the back wheel.",
+      "put": {
+       "x": 102.4,
+       "y": 59.1
+      }
      }
     ]
    }
@@ -15635,6 +16505,137 @@
    }
   }
  },
+ "phone": {
+  "words": [
+   "smartphone",
+   "cell phone",
+   "mobile phone",
+   "phone"
+  ],
+  "width": 543,
+  "height": 939,
+  "views": {
+   "whole": {
+    "file": "phone-whole-6b1f0196.webp",
+    "from": "29fc34e47a65cc1d",
+    "says": "A phone lets you talk to people who are far away.",
+    "labels": []
+   },
+   "parts": {
+    "file": "phone-parts-74f0836e.webp",
+    "from": "29481a79a666cb5e",
+    "says": "Touch a picture on the screen and the phone opens it.",
+    "labels": [
+     {
+      "name": "Screen",
+      "color": "#60a5fa",
+      "x": 72.5,
+      "y": 72.1,
+      "tells": "It shows pictures and feels your finger.",
+      "put": {
+       "x": 98.2,
+       "y": 71.3
+      }
+     },
+     {
+      "name": "Apps",
+      "color": "#fbbf24",
+      "x": 53.4,
+      "y": 37.4,
+      "tells": "They are things the phone can do.",
+      "put": {
+       "x": 101.1,
+       "y": 40.9
+      }
+     },
+     {
+      "name": "Buttons",
+      "color": "#f472b6",
+      "x": 12.2,
+      "y": 26,
+      "tells": "They make the sound louder or softer.",
+      "put": {
+       "x": -3.2,
+       "y": 19.5
+      }
+     },
+     {
+      "name": "Case",
+      "color": "#c084fc",
+      "x": 42.6,
+      "y": 96.5,
+      "tells": "It keeps the parts safe.",
+      "put": {
+       "x": 36.2,
+       "y": 104.9
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "phone-inside-5e52afd3.webp",
+    "from": "83cf4e52642d0a4d",
+    "says": "A chip does the thinking, and a big battery gives it power.",
+    "labels": [
+     {
+      "name": "Cameras",
+      "color": "#f472b6",
+      "x": 31.4,
+      "y": 13.9,
+      "tells": "They take pictures.",
+      "put": {
+       "x": 15.7,
+       "y": 7.3
+      }
+     },
+     {
+      "name": "Chip",
+      "color": "#c084fc",
+      "x": 70.9,
+      "y": 30.8,
+      "tells": "It does all the thinking.",
+      "put": {
+       "x": 87.6,
+       "y": 31.7
+      }
+     },
+     {
+      "name": "Battery",
+      "color": "#fbbf24",
+      "x": 36.7,
+      "y": 57.8,
+      "tells": "It gives the phone power.",
+      "put": {
+       "x": 7.6,
+       "y": 53
+      }
+     },
+     {
+      "name": "Buzzer",
+      "color": "#22d3ee",
+      "x": 28.9,
+      "y": 86.4,
+      "tells": "It shakes to make the phone buzz.",
+      "put": {
+       "x": 19.9,
+       "y": 95.7
+      }
+     },
+     {
+      "name": "Speaker",
+      "color": "#60a5fa",
+      "x": 63.2,
+      "y": 86.1,
+      "tells": "It makes the sounds.",
+      "put": {
+       "x": 80.6,
+       "y": 83.5
+      }
+     }
+    ]
+   }
+  }
+ },
  "pickup-truck": {
   "words": [
    "pickup truck",
@@ -16700,6 +17701,307 @@
    }
   }
  },
+ "race-car": {
+  "words": [
+   "race car",
+   "racing car"
+  ],
+  "width": 1152,
+  "height": 533,
+  "views": {
+   "whole": {
+    "file": "race-car-whole-8ae9df9b.webp",
+    "from": "da23643258b30aeb",
+    "says": "A race car is built low and light, to go very fast.",
+    "labels": []
+   },
+   "parts": {
+    "file": "race-car-parts-1749562a.webp",
+    "from": "3ee42af549ff93d6",
+    "says": "The wings push the car down onto the track. The wide wheels help it grip.",
+    "labels": [
+     {
+      "name": "Front wing",
+      "color": "#fb923c",
+      "x": 16.2,
+      "y": 83.1,
+      "tells": "It pushes the front wheels down.",
+      "put": {
+       "x": 3.4,
+       "y": 99
+      }
+     },
+     {
+      "name": "Driver",
+      "color": "#f472b6",
+      "x": 60,
+      "y": 31.1,
+      "tells": "They steer and make it go fast.",
+      "put": {
+       "x": 52.3,
+       "y": 16.6
+      }
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 31.1,
+      "y": 57.6,
+      "tells": "It is smooth, so air slides past.",
+      "put": {
+       "x": 38.9,
+       "y": 41
+      }
+     },
+     {
+      "name": "Back wing",
+      "color": "#c084fc",
+      "x": 87.1,
+      "y": 16.2,
+      "tells": "It pushes the back wheels down.",
+      "put": {
+       "x": 99.4,
+       "y": 1.4
+      }
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 89.1,
+      "y": 61.9,
+      "tells": "They grip the track.",
+      "put": {
+       "x": 100.9,
+       "y": 71.5
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "race-car-inside-cb3c1fb4.webp",
+    "from": "b82098b345d7f6fa",
+    "says": "The engine sits behind the driver. It turns the back wheels to push the car along.",
+    "labels": [
+     {
+      "name": "Driver",
+      "color": "#f472b6",
+      "x": 60,
+      "y": 31.1,
+      "tells": "They steer and make it go fast.",
+      "put": {
+       "x": 71.2,
+       "y": 16.6
+      }
+     },
+     {
+      "name": "Steering wheel",
+      "color": "#60a5fa",
+      "x": 43,
+      "y": 48.7,
+      "tells": "It turns the front wheels.",
+      "put": {
+       "x": 24.7,
+       "y": 34.9
+      }
+     },
+     {
+      "name": "Fuel",
+      "color": "#22d3ee",
+      "x": 65.8,
+      "y": 49.5,
+      "tells": "It burns to make the engine go.",
+      "put": {
+       "x": 60.5,
+       "y": 65.4
+      }
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 72.6,
+      "y": 46,
+      "tells": "It makes the power to go fast.",
+      "put": {
+       "x": 92.8,
+       "y": 7.5
+      }
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 77.8,
+      "y": 42.1,
+      "tells": "They change how fast it goes.",
+      "put": {
+       "x": 84,
+       "y": 98
+      }
+     },
+     {
+      "name": "Axle",
+      "color": "#fb923c",
+      "x": 82.9,
+      "y": 44.3,
+      "tells": "It turns the back wheels.",
+      "put": {
+       "x": 90.3,
+       "y": 59.3
+      }
+     }
+    ]
+   }
+  }
+ },
+ "radio": {
+  "words": [
+   "radio"
+  ],
+  "width": 896,
+  "height": 917,
+  "views": {
+   "whole": {
+    "file": "radio-whole-cca2fb3b.webp",
+    "from": "2b5101147f5b4956",
+    "says": "A radio plays music and voices that travel through the air.",
+    "labels": []
+   },
+   "parts": {
+    "file": "radio-parts-02b76023.webp",
+    "from": "fdddd4858dee574c",
+    "says": "Pull up the antenna and turn a knob to find some music.",
+    "labels": [
+     {
+      "name": "Antenna",
+      "color": "#f472b6",
+      "x": 63.9,
+      "y": 15.7,
+      "tells": "It catches the music from the air.",
+      "put": {
+       "x": 77.9,
+       "y": 7.3
+      }
+     },
+     {
+      "name": "Handle",
+      "color": "#fb923c",
+      "x": 31.5,
+      "y": 29.7,
+      "tells": "It is for carrying the radio.",
+      "put": {
+       "x": 17.2,
+       "y": 22.6
+      }
+     },
+     {
+      "name": "Speaker",
+      "color": "#c084fc",
+      "x": 27.6,
+      "y": 80.3,
+      "tells": "It is where the sound comes out.",
+      "put": {
+       "x": 48.2,
+       "y": 101.8
+      }
+     },
+     {
+      "name": "Dial",
+      "color": "#22d3ee",
+      "x": 86.7,
+      "y": 57.9,
+      "tells": "It shows which station you picked.",
+      "put": {
+       "x": 106.5,
+       "y": 53
+      }
+     },
+     {
+      "name": "Knobs",
+      "color": "#fbbf24",
+      "x": 85.3,
+      "y": 81.8,
+      "tells": "They change the station and the sound.",
+      "put": {
+       "x": 78,
+       "y": 98.8
+      }
+     },
+     {
+      "name": "Case",
+      "color": "#60a5fa",
+      "x": 8.1,
+      "y": 93.8,
+      "tells": "It keeps the parts safe.",
+      "put": {
+       "x": -4.3,
+       "y": 101.8
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "radio-inside-d47fb069.webp",
+    "from": "06df9df34dda05f0",
+    "says": "The antenna catches a signal. The speaker shakes very fast, and that makes the sound.",
+    "labels": [
+     {
+      "name": "Antenna",
+      "color": "#f472b6",
+      "x": 63.9,
+      "y": 15.7,
+      "tells": "It catches the signal from the air.",
+      "put": {
+       "x": 77.9,
+       "y": 7.3
+      }
+     },
+     {
+      "name": "Station finder",
+      "color": "#22d3ee",
+      "x": 75.2,
+      "y": 52.1,
+      "tells": "It picks out one station.",
+      "put": {
+       "x": 73.4,
+       "y": 40.9
+      }
+     },
+     {
+      "name": "Batteries",
+      "color": "#fbbf24",
+      "x": 76,
+      "y": 86.9,
+      "tells": "They give the radio power.",
+      "put": {
+       "x": 58.9,
+       "y": 95.7
+      }
+     },
+     {
+      "name": "Speaker",
+      "color": "#c084fc",
+      "x": 25.8,
+      "y": 78,
+      "tells": "It shakes to make the sound.",
+      "put": {
+       "x": 10.3,
+       "y": 89.6
+      }
+     },
+     {
+      "name": "Wires",
+      "color": "#fb923c",
+      "x": 47.4,
+      "y": 56.1,
+      "tells": "They join the parts together.",
+      "put": {
+       "x": 40.2,
+       "y": 43.9
+      }
+     }
+    ]
+   }
+  }
+ },
  "rain-cloud": {
   "words": [
    "rain falls",
@@ -16998,6 +18300,135 @@
       "put": {
        "x": 2,
        "y": 77.7
+      }
+     }
+    ]
+   }
+  }
+ },
+ "refrigerator": {
+  "words": [
+   "refrigerator",
+   "fridge"
+  ],
+  "width": 465,
+  "height": 861,
+  "views": {
+   "whole": {
+    "file": "refrigerator-whole-f36c8a82.webp",
+    "from": "ced60fe8842fd5f1",
+    "says": "A refrigerator is a cold box that keeps food fresh.",
+    "labels": []
+   },
+   "parts": {
+    "file": "refrigerator-parts-1cc9db15.webp",
+    "from": "2e8277d38dedcccf",
+    "says": "The top door is for frozen food. The big door is for food that just needs to be cool.",
+    "labels": [
+     {
+      "name": "Freezer door",
+      "color": "#22d3ee",
+      "x": 50.2,
+      "y": 19,
+      "tells": "It keeps ice and ice cream frozen.",
+      "put": {
+       "x": 43.8,
+       "y": 1.2
+      }
+     },
+     {
+      "name": "Handles",
+      "color": "#fbbf24",
+      "x": 93.2,
+      "y": 47,
+      "tells": "They help you pull the doors open.",
+      "put": {
+       "x": 104.9,
+       "y": 37.8
+      }
+     },
+     {
+      "name": "Big door",
+      "color": "#60a5fa",
+      "x": 55.5,
+      "y": 71.3,
+      "tells": "It keeps the cold air in.",
+      "put": {
+       "x": 38.6,
+       "y": 65.2
+      }
+     },
+     {
+      "name": "Picture",
+      "color": "#f472b6",
+      "x": 42.8,
+      "y": 47.8,
+      "tells": "It is held on by a magnet.",
+      "put": {
+       "x": -5.9,
+       "y": 43.9
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "refrigerator-inside-181264a0.webp",
+    "from": "b80e0ffd7728e1e0",
+    "says": "A pump pushes a cold liquid through pipes. The pipes take the heat away from the food.",
+    "labels": [
+     {
+      "name": "Ice",
+      "color": "#60a5fa",
+      "x": 52.2,
+      "y": 28.7,
+      "tells": "It is water frozen hard.",
+      "put": {
+       "x": -6,
+       "y": 22
+      }
+     },
+     {
+      "name": "Cold pipes",
+      "color": "#22d3ee",
+      "x": 15.6,
+      "y": 16,
+      "tells": "They take the heat away.",
+      "put": {
+       "x": 2,
+       "y": 4
+      }
+     },
+     {
+      "name": "Food",
+      "color": "#fb923c",
+      "x": 33.8,
+      "y": 57.4,
+      "tells": "It stays cold and fresh.",
+      "put": {
+       "x": 44.3,
+       "y": 50
+      }
+     },
+     {
+      "name": "Shelves",
+      "color": "#c084fc",
+      "x": 82.9,
+      "y": 60.1,
+      "tells": "They hold up the food.",
+      "put": {
+       "x": 99.5,
+       "y": 65.2
+      }
+     },
+     {
+      "name": "Pump",
+      "color": "#fbbf24",
+      "x": 51.6,
+      "y": 83,
+      "tells": "It pushes the cold liquid round.",
+      "put": {
+       "x": 65.9,
+       "y": 89.6
       }
      }
     ]
@@ -18193,6 +19624,146 @@
    }
   }
  },
+ "scooter": {
+  "words": [
+   "motor scooter",
+   "moped"
+  ],
+  "width": 767,
+  "height": 612,
+  "views": {
+   "whole": {
+    "file": "scooter-whole-9484ebd5.webp",
+    "from": "060ed9d880d78322",
+    "says": "A motor scooter has two small wheels and a little engine.",
+    "labels": []
+   },
+   "parts": {
+    "file": "scooter-parts-daac6682.webp",
+    "from": "6b279b0bd12628a8",
+    "says": "The rider sits on the seat and rests their feet on the floor.",
+    "labels": [
+     {
+      "name": "Mirror",
+      "color": "#f472b6",
+      "x": 36.8,
+      "y": 7.3,
+      "tells": "It shows what is behind you.",
+      "put": {
+       "x": 49.6,
+       "y": -1.8
+      }
+     },
+     {
+      "name": "Handlebars",
+      "color": "#c084fc",
+      "x": 43.7,
+      "y": 26.1,
+      "tells": "They steer the front wheel.",
+      "put": {
+       "x": 57.4,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Seat",
+      "color": "#fbbf24",
+      "x": 82.5,
+      "y": 38.4,
+      "tells": "It is where the rider sits.",
+      "put": {
+       "x": 76.8,
+       "y": 25.6
+      }
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 87.6,
+      "y": 48.5,
+      "tells": "It covers the engine.",
+      "put": {
+       "x": 101.1,
+       "y": 56.1
+      }
+     },
+     {
+      "name": "Floor",
+      "color": "#fb923c",
+      "x": 51.8,
+      "y": 74,
+      "tells": "It is where your feet go.",
+      "put": {
+       "x": 48.3,
+       "y": 62.2
+      }
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 83.5,
+      "y": 81,
+      "tells": "They roll along the road.",
+      "put": {
+       "x": 95.5,
+       "y": 89.6
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "scooter-inside-a4a01b01.webp",
+    "from": "a17f4b5460aa0da3",
+    "says": "The little engine turns a belt, and the belt turns the back wheel.",
+    "labels": [
+     {
+      "name": "Fuel",
+      "color": "#60a5fa",
+      "x": 84,
+      "y": 48.4,
+      "tells": "It burns to make the engine go.",
+      "put": {
+       "x": 93,
+       "y": 59.1
+      }
+     },
+     {
+      "name": "Engine",
+      "color": "#fb923c",
+      "x": 68.7,
+      "y": 60,
+      "tells": "It makes the scooter go.",
+      "put": {
+       "x": 48,
+       "y": 36
+      }
+     },
+     {
+      "name": "Belt",
+      "color": "#22d3ee",
+      "x": 85.7,
+      "y": 74.6,
+      "tells": "It turns the back wheel.",
+      "put": {
+       "x": 95.7,
+       "y": 83.5
+      }
+     },
+     {
+      "name": "Battery",
+      "color": "#fbbf24",
+      "x": 46.4,
+      "y": 77.4,
+      "tells": "It lights the lamp.",
+      "put": {
+       "x": 61.7,
+       "y": 86.6
+      }
+     }
+    ]
+   }
+  }
+ },
  "seal": {
   "words": [
    "seal",
@@ -18507,6 +20078,170 @@
       "x": 48.1,
       "y": 77.7,
       "tells": "It holds the middle up."
+     }
+    ]
+   }
+  }
+ },
+ "semi-truck": {
+  "words": [
+   "semi truck",
+   "big rig",
+   "tractor trailer",
+   "lorry"
+  ],
+  "width": 1166,
+  "height": 561,
+  "views": {
+   "whole": {
+    "file": "semi-truck-whole-d2988146.webp",
+    "from": "d4507d28564892a4",
+    "says": "A semi truck pulls a long trailer full of things to sell.",
+    "labels": []
+   },
+   "parts": {
+    "file": "semi-truck-parts-990278b7.webp",
+    "from": "16310c5baa75afad",
+    "says": "The driver sits in the cab. The trailer behind can be unhooked and left at a store.",
+    "labels": [
+     {
+      "name": "Trailer",
+      "color": "#60a5fa",
+      "x": 77.5,
+      "y": 30.8,
+      "tells": "It carries all the boxes.",
+      "put": {
+       "x": 91.4,
+       "y": 46.8
+      }
+     },
+     {
+      "name": "Exhaust pipe",
+      "color": "#fbbf24",
+      "x": 43.4,
+      "y": 13.3,
+      "tells": "It lets the smoke out up high.",
+      "put": {
+       "x": 30.3,
+       "y": -2
+      }
+     },
+     {
+      "name": "Cab",
+      "color": "#c084fc",
+      "x": 40,
+      "y": 57.1,
+      "tells": "It is where the driver sits.",
+      "put": {
+       "x": 48.4,
+       "y": 95.6
+      }
+     },
+     {
+      "name": "Hood",
+      "color": "#fb923c",
+      "x": 18.2,
+      "y": 55.3,
+      "tells": "It covers the engine.",
+      "put": {
+       "x": 2,
+       "y": 12
+      }
+     },
+     {
+      "name": "Lights",
+      "color": "#f472b6",
+      "x": 9,
+      "y": 73.2,
+      "tells": "They light up the road.",
+      "put": {
+       "x": -6,
+       "y": 60
+      }
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 86.1,
+      "y": 72.2,
+      "tells": "They roll along the road.",
+      "put": {
+       "x": 98.2,
+       "y": 80.3
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "semi-truck-inside-a2bde737.webp",
+    "from": "ccc66dcae7f995f6",
+    "says": "A big engine turns the wheels behind the cab. They pull the whole trailer along.",
+    "labels": [
+     {
+      "name": "Boxes",
+      "color": "#60a5fa",
+      "x": 74.6,
+      "y": 24.4,
+      "tells": "They are going to a store.",
+      "put": {
+       "x": 67.2,
+       "y": 4.1
+      }
+     },
+     {
+      "name": "Seat",
+      "color": "#f472b6",
+      "x": 34.5,
+      "y": 61.5,
+      "tells": "It is where the driver sits.",
+      "put": {
+       "x": 31,
+       "y": -4
+      }
+     },
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 16.5,
+      "y": 63,
+      "tells": "It makes the power to pull.",
+      "put": {
+       "x": 6.4,
+       "y": 49.8
+      }
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 25.8,
+      "y": 65.8,
+      "tells": "They help it start and go faster.",
+      "put": {
+       "x": 14,
+       "y": -4
+      }
+     },
+     {
+      "name": "Fuel tank",
+      "color": "#22d3ee",
+      "x": 30.1,
+      "y": 78.2,
+      "tells": "It holds fuel for the engine.",
+      "put": {
+       "x": 18.3,
+       "y": 92.5
+      }
+     },
+     {
+      "name": "Axles",
+      "color": "#fb923c",
+      "x": 46.7,
+      "y": 74.4,
+      "tells": "They turn the wheels.",
+      "put": {
+       "x": 59.1,
+       "y": 77.3
+      }
      }
     ]
    }
@@ -20010,6 +21745,169 @@
    }
   }
  },
+ "steam-train": {
+  "words": [
+   "steam locomotive",
+   "steam train",
+   "steam engine"
+  ],
+  "width": 1250,
+  "height": 593,
+  "views": {
+   "whole": {
+    "file": "steam-train-whole-e63d626f.webp",
+    "from": "014c6f7cf85f975c",
+    "says": "A steam locomotive is a train engine from long ago. It runs on fire and water.",
+    "labels": []
+   },
+   "parts": {
+    "file": "steam-train-parts-cf49b2dd.webp",
+    "from": "8fac156099e74f22",
+    "says": "The long round boiler holds hot water. The driver and the coal are at the back.",
+    "labels": [
+     {
+      "name": "Chimney",
+      "color": "#f472b6",
+      "x": 26.9,
+      "y": 13.9,
+      "tells": "It lets out smoke and steam.",
+      "put": {
+       "x": 18.4,
+       "y": -1.8
+      }
+     },
+     {
+      "name": "Boiler",
+      "color": "#60a5fa",
+      "x": 51.9,
+      "y": 32.1,
+      "tells": "It is full of hot water.",
+      "put": {
+       "x": 41.5,
+       "y": 10.4
+      }
+     },
+     {
+      "name": "Cab",
+      "color": "#c084fc",
+      "x": 74,
+      "y": 32.8,
+      "tells": "It is where the driver stands.",
+      "put": {
+       "x": 70.1,
+       "y": 4.3
+      }
+     },
+     {
+      "name": "Coal",
+      "color": "#fbbf24",
+      "x": 85.8,
+      "y": 12.2,
+      "tells": "It is the fuel for the fire.",
+      "put": {
+       "x": 87.6,
+       "y": -1.8
+      }
+     },
+     {
+      "name": "Rods",
+      "color": "#fb923c",
+      "x": 59.4,
+      "y": 53.2,
+      "tells": "They push the wheels round.",
+      "put": {
+       "x": 57.8,
+       "y": 77.4
+      }
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 87,
+      "y": 50.7,
+      "tells": "They roll along the rails.",
+      "put": {
+       "x": 79.3,
+       "y": 65.2
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "steam-train-inside-3e4750f0.webp",
+    "from": "1439b4f14fd155a6",
+    "says": "The fire boils the water, and that makes steam. The steam pushes a piston, and the piston turns the wheels.",
+    "labels": [
+     {
+      "name": "Coal",
+      "color": "#fbbf24",
+      "x": 85.8,
+      "y": 12.2,
+      "tells": "It burns to feed the fire.",
+      "put": {
+       "x": 76.8,
+       "y": 1.2
+      }
+     },
+     {
+      "name": "Fire",
+      "color": "#fb923c",
+      "x": 62.2,
+      "y": 33.7,
+      "tells": "It makes the water very hot.",
+      "put": {
+       "x": 74.1,
+       "y": 28.7
+      }
+     },
+     {
+      "name": "Water",
+      "color": "#60a5fa",
+      "x": 47.5,
+      "y": 37.8,
+      "tells": "It gets so hot it boils.",
+      "put": {
+       "x": 59.1,
+       "y": 7.3
+      }
+     },
+     {
+      "name": "Steam",
+      "color": "#22d3ee",
+      "x": 48.5,
+      "y": 23.2,
+      "tells": "It pushes very hard on the piston.",
+      "put": {
+       "x": 40.2,
+       "y": 7.3
+      }
+     },
+     {
+      "name": "Piston",
+      "color": "#f472b6",
+      "x": 35,
+      "y": 68.2,
+      "tells": "It slides and pushes the rods.",
+      "put": {
+       "x": 46.9,
+       "y": 80.5
+      }
+     },
+     {
+      "name": "Rods",
+      "color": "#c084fc",
+      "x": 59.4,
+      "y": 53.2,
+      "tells": "They turn the wheels.",
+      "put": {
+       "x": 68.6,
+       "y": 62.2
+      }
+     }
+    ]
+   }
+  }
+ },
  "stop-sign": {
   "words": [
    "stop sign",
@@ -20150,6 +22048,167 @@
       "put": {
        "x": 26.7,
        "y": 83.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "submarine": {
+  "words": [
+   "submarine"
+  ],
+  "width": 927,
+  "height": 497,
+  "views": {
+   "whole": {
+    "file": "submarine-whole-40c096de.webp",
+    "from": "de3a85ce045ff29c",
+    "says": "A submarine is a boat that can dive under the sea.",
+    "labels": []
+   },
+   "parts": {
+    "file": "submarine-parts-89b14baa.webp",
+    "from": "34d0da75c16ab1d5",
+    "says": "The strong round hull keeps the water out. The propeller at the back pushes it along.",
+    "labels": [
+     {
+      "name": "Hull",
+      "color": "#60a5fa",
+      "x": 46.5,
+      "y": 77,
+      "tells": "It keeps the water out.",
+      "put": {
+       "x": 57.8,
+       "y": 79.4
+      }
+     },
+     {
+      "name": "Tower",
+      "color": "#c084fc",
+      "x": 47.5,
+      "y": 32.3,
+      "tells": "It is where people climb in.",
+      "put": {
+       "x": 34.8,
+       "y": 21.5
+      }
+     },
+     {
+      "name": "Periscope",
+      "color": "#fbbf24",
+      "x": 46.5,
+      "y": 12.4,
+      "tells": "It lets them look above the water.",
+      "put": {
+       "x": 61.6,
+       "y": 0.1
+      }
+     },
+     {
+      "name": "Windows",
+      "color": "#22d3ee",
+      "x": 40.2,
+      "y": 68.2,
+      "tells": "They let you look at the fish.",
+      "put": {
+       "x": 50.9,
+       "y": 97.7
+      }
+     },
+     {
+      "name": "Fins",
+      "color": "#f472b6",
+      "x": 87.4,
+      "y": 34.7,
+      "tells": "They steer it up, down and around.",
+      "put": {
+       "x": 82.2,
+       "y": 21.5
+      }
+     },
+     {
+      "name": "Propeller",
+      "color": "#fb923c",
+      "x": 93.5,
+      "y": 58.6,
+      "tells": "It spins and pushes the submarine.",
+      "put": {
+       "x": 99.4,
+       "y": 73.3
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "submarine-inside-7b485e89.webp",
+    "from": "8b2e5f1d14923ea8",
+    "says": "To dive, it lets sea water into its tanks and gets heavy. To come up, it blows the water out.",
+    "labels": [
+     {
+      "name": "Water tanks",
+      "color": "#22d3ee",
+      "x": 47.8,
+      "y": 79.5,
+      "tells": "They fill with water to make it sink.",
+      "put": {
+       "x": 37.1,
+       "y": 94.6
+      }
+     },
+     {
+      "name": "Batteries",
+      "color": "#fbbf24",
+      "x": 68,
+      "y": 71.9,
+      "tells": "They give power to the motor.",
+      "put": {
+       "x": 69.7,
+       "y": 91.6
+      }
+     },
+     {
+      "name": "Motor",
+      "color": "#c084fc",
+      "x": 79.3,
+      "y": 54.4,
+      "tells": "It turns the propeller.",
+      "put": {
+       "x": 75.3,
+       "y": 36.7
+      }
+     },
+     {
+      "name": "Propeller",
+      "color": "#fb923c",
+      "x": 93.5,
+      "y": 58.6,
+      "tells": "It pushes the submarine along.",
+      "put": {
+       "x": 96.7,
+       "y": 73.3
+      }
+     },
+     {
+      "name": "Periscope",
+      "color": "#f472b6",
+      "x": 46.6,
+      "y": 32.4,
+      "tells": "It lets them look above the water.",
+      "put": {
+       "x": 34.5,
+       "y": 18.4
+      }
+     },
+     {
+      "name": "Control room",
+      "color": "#60a5fa",
+      "x": 32.7,
+      "y": 69.6,
+      "tells": "It is where people steer.",
+      "put": {
+       "x": 16.8,
+       "y": 55
       }
      }
     ]
@@ -20673,92 +22732,278 @@
  },
  "telescope": {
   "words": [
-   "telescope",
-   "telescopes"
+   "telescope"
   ],
-  "width": 791,
-  "height": 769,
+  "width": 737,
+  "height": 986,
   "views": {
    "whole": {
-    "file": "telescope-whole-116c047c.webp",
-    "from": "4cf5a94c956556e7",
-    "says": "A telescope makes far things look near.",
+    "file": "telescope-whole-d9f3b303.webp",
+    "from": "28269e8b23c264f1",
+    "says": "A telescope helps you see things that are very far away, like the moon.",
     "labels": []
    },
    "parts": {
-    "file": "telescope-parts-592d8c0e.webp",
-    "from": "36d5c606c0107c6f",
-    "says": "Point the big end at the sky. Put your eye to the small end.",
+    "file": "telescope-parts-b4b38d8a.webp",
+    "from": "b4855cbf64bcd234",
+    "says": "Point the wide end at the sky. Look into the small end with your eye.",
     "labels": [
      {
-      "name": "Big lens end",
-      "color": "#f472b6",
-      "x": 20.2,
-      "y": 16.1,
-      "tells": "It lets lots of light in."
+      "name": "Front",
+      "color": "#60a5fa",
+      "x": 31.6,
+      "y": 17.6,
+      "tells": "It points at the sky.",
+      "put": {
+       "x": 45.6,
+       "y": 10.4
+      }
      },
      {
       "name": "Tube",
-      "color": "#60a5fa",
-      "x": 47.6,
-      "y": 33.8,
-      "tells": "It keeps other light out."
+      "color": "#22d3ee",
+      "x": 51.2,
+      "y": 27.7,
+      "tells": "It keeps other light out.",
+      "put": {
+       "x": 63.2,
+       "y": 19.5
+      }
      },
      {
       "name": "Finder",
-      "color": "#fb923c",
-      "x": 55.5,
-      "y": 29,
-      "tells": "It helps you point the right way."
-     },
-     {
-      "name": "Focus knob",
-      "color": "#fbbf24",
-      "x": 84,
-      "y": 57.5,
-      "tells": "It makes the picture sharp."
+      "color": "#f472b6",
+      "x": 79.8,
+      "y": 33.8,
+      "tells": "It helps you aim.",
+      "put": {
+       "x": 82,
+       "y": 19.5
+      }
      },
      {
       "name": "Eyepiece",
-      "color": "#c084fc",
-      "x": 91.1,
-      "y": 62,
-      "tells": "It is where you put your eye."
+      "color": "#fbbf24",
+      "x": 96.4,
+      "y": 41.7,
+      "tells": "It is where you look.",
+      "put": {
+       "x": 100.8,
+       "y": 31.7
+      }
      },
      {
-      "name": "Legs",
-      "color": "#22d3ee",
-      "x": 54.8,
-      "y": 52.9,
-      "tells": "They keep the telescope still."
+      "name": "Focus knob",
+      "color": "#c084fc",
+      "x": 85.4,
+      "y": 47.7,
+      "tells": "It makes the picture sharp.",
+      "put": {
+       "x": 65.5,
+       "y": 53
+      }
+     },
+     {
+      "name": "Tripod",
+      "color": "#fb923c",
+      "x": 77.9,
+      "y": 66.5,
+      "tells": "It holds the telescope still.",
+      "put": {
+       "x": 92.8,
+       "y": 62.2
+      }
      }
     ]
    },
    "inside": {
-    "file": "telescope-inside-299e6a6b.webp",
-    "from": "992e78f371cf6c9b",
+    "file": "telescope-inside-1fba1024.webp",
+    "from": "d914a94294cf6693",
     "says": "The big lens gathers light and bends it to a point. The small lens makes the picture look big.",
     "labels": [
      {
-      "name": "Big lens",
-      "color": "#f472b6",
-      "x": 23.3,
-      "y": 18.2,
-      "tells": "It gathers light from far away."
-     },
-     {
       "name": "Light",
       "color": "#fbbf24",
-      "x": 67.4,
-      "y": 46.8,
-      "tells": "It bends when it goes through glass."
+      "x": 12.9,
+      "y": 9,
+      "tells": "It comes from the moon and stars.",
+      "put": {
+       "x": -0.3,
+       "y": 16.5
+      }
+     },
+     {
+      "name": "Big lens",
+      "color": "#22d3ee",
+      "x": 38.4,
+      "y": 19.4,
+      "tells": "It gathers lots of light.",
+      "put": {
+       "x": 46.8,
+       "y": 10.4
+      }
+     },
+     {
+      "name": "Mirror",
+      "color": "#c084fc",
+      "x": 90,
+      "y": 49.3,
+      "tells": "It turns the light up to you.",
+      "put": {
+       "x": 82,
+       "y": 59.1
+      }
      },
      {
       "name": "Small lens",
+      "color": "#f472b6",
+      "x": 95.9,
+      "y": 41.8,
+      "tells": "It makes the picture look big.",
+      "put": {
+       "x": 87.2,
+       "y": 31.7
+      }
+     }
+    ]
+   }
+  }
+ },
+ "television": {
+  "words": [
+   "television",
+   "TV"
+  ],
+  "width": 873,
+  "height": 986,
+  "views": {
+   "whole": {
+    "file": "television-whole-548d8740.webp",
+    "from": "120cc2b71dd1eaf3",
+    "says": "This is an old television. It shows moving pictures and plays sounds.",
+    "labels": []
+   },
+   "parts": {
+    "file": "television-parts-7922b139.webp",
+    "from": "65c729e9d1ef57c7",
+    "says": "The antenna catches the show from the air. Turn a knob to choose what to watch.",
+    "labels": [
+     {
+      "name": "Antenna",
+      "color": "#f472b6",
+      "x": 33,
+      "y": 12.8,
+      "tells": "It catches the show from the air.",
+      "put": {
+       "x": 23.9,
+       "y": 22.6
+      }
+     },
+     {
+      "name": "Screen",
+      "color": "#60a5fa",
+      "x": 42.6,
+      "y": 63.4,
+      "tells": "It shows the moving pictures.",
+      "put": {
+       "x": 60.4,
+       "y": 92.7
+      }
+     },
+     {
+      "name": "Knobs",
+      "color": "#fbbf24",
+      "x": 88.3,
+      "y": 43.2,
+      "tells": "They change the show and the sound.",
+      "put": {
+       "x": 107.8,
+       "y": 40.9
+      }
+     },
+     {
+      "name": "Case",
       "color": "#c084fc",
-      "x": 88.2,
-      "y": 62.7,
-      "tells": "It makes the picture bigger."
+      "x": 46.5,
+      "y": 85.7,
+      "tells": "It holds all the parts together.",
+      "put": {
+       "x": 41.6,
+       "y": 95.7
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "television-inside-8c6ccaad.webp",
+    "from": "77260e56dbd3ea23",
+    "says": "A beam shoots from the back and hits the screen. Where it hits, the screen glows.",
+    "labels": [
+     {
+      "name": "Antenna",
+      "color": "#f472b6",
+      "x": 33,
+      "y": 12.8,
+      "tells": "It catches the show from the air.",
+      "put": {
+       "x": 23.9,
+       "y": 22.6
+      }
+     },
+     {
+      "name": "Beam",
+      "color": "#fbbf24",
+      "x": 22.3,
+      "y": 45.7,
+      "tells": "It paints the picture with light.",
+      "put": {
+       "x": 22.7,
+       "y": 56.1
+      }
+     },
+     {
+      "name": "Beam maker",
+      "color": "#fb923c",
+      "x": 35.6,
+      "y": 59.3,
+      "tells": "It shoots the beam at the screen.",
+      "put": {
+       "x": 35.8,
+       "y": 71.3
+      }
+     },
+     {
+      "name": "Picture tube",
+      "color": "#60a5fa",
+      "x": 35.3,
+      "y": 79.1,
+      "tells": "It glows where the beam hits.",
+      "put": {
+       "x": 32,
+       "y": 100
+      }
+     },
+     {
+      "name": "Speaker",
+      "color": "#c084fc",
+      "x": 88.4,
+      "y": 78.4,
+      "tells": "It makes the sounds.",
+      "put": {
+       "x": 104.9,
+       "y": 83.5
+      }
+     },
+     {
+      "name": "Circuits",
+      "color": "#22d3ee",
+      "x": 84.4,
+      "y": 61,
+      "tells": "They sort out sound and picture.",
+      "put": {
+       "x": 103.5,
+       "y": 53
+      }
      }
     ]
    }
@@ -21131,6 +23376,156 @@
       "put": {
        "x": 50.7,
        "y": 4.5
+      }
+     }
+    ]
+   }
+  }
+ },
+ "toaster": {
+  "words": [
+   "toaster"
+  ],
+  "width": 803,
+  "height": 736,
+  "views": {
+   "whole": {
+    "file": "toaster-whole-bf0747fb.webp",
+    "from": "3e7d58383e784f12",
+    "says": "A toaster turns soft bread into hot, crunchy toast.",
+    "labels": []
+   },
+   "parts": {
+    "file": "toaster-parts-da99a2e8.webp",
+    "from": "751855e397a17f09",
+    "says": "Bread goes in the slots. Push the lever down, and the toast pops up when it is ready.",
+    "labels": [
+     {
+      "name": "Toast",
+      "color": "#fbbf24",
+      "x": 58.8,
+      "y": 16.3,
+      "tells": "It is bread made hot and crunchy.",
+      "put": {
+       "x": 67.2,
+       "y": -1.8
+      }
+     },
+     {
+      "name": "Slots",
+      "color": "#22d3ee",
+      "x": 77.3,
+      "y": 25.3,
+      "tells": "They are where the bread goes in.",
+      "put": {
+       "x": 88.9,
+       "y": 16.5
+      }
+     },
+     {
+      "name": "Lever",
+      "color": "#f472b6",
+      "x": 6.5,
+      "y": 53.2,
+      "tells": "It pushes the bread down.",
+      "put": {
+       "x": -8.4,
+       "y": 50
+      }
+     },
+     {
+      "name": "Dial",
+      "color": "#c084fc",
+      "x": 17.3,
+      "y": 78.8,
+      "tells": "It sets how brown the toast gets.",
+      "put": {
+       "x": 3.8,
+       "y": 89.6
+      }
+     },
+     {
+      "name": "Cord",
+      "color": "#fb923c",
+      "x": 93.2,
+      "y": 62.5,
+      "tells": "It brings in the electricity.",
+      "put": {
+       "x": 101.1,
+       "y": 53
+      }
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 71.4,
+      "y": 59.4,
+      "tells": "It keeps your fingers safe from the heat.",
+      "put": {
+       "x": 82.2,
+       "y": 83.5
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "toaster-inside-0f9576f9.webp",
+    "from": "9caa6ab68d5dbb6e",
+    "says": "Electricity makes thin wires glow hot, and they toast the bread. Then a spring pops it up.",
+    "labels": [
+     {
+      "name": "Hot wires",
+      "color": "#fb923c",
+      "x": 70.4,
+      "y": 46.4,
+      "tells": "They glow and toast the bread.",
+      "put": {
+       "x": 88.6,
+       "y": 47
+      }
+     },
+     {
+      "name": "Bread",
+      "color": "#fbbf24",
+      "x": 51.5,
+      "y": 37.7,
+      "tells": "It sits between the hot wires.",
+      "put": {
+       "x": 40.2,
+       "y": 22.6
+      }
+     },
+     {
+      "name": "Spring",
+      "color": "#c084fc",
+      "x": 25.1,
+      "y": 53.7,
+      "tells": "It pops the toast up.",
+      "put": {
+       "x": 6.4,
+       "y": 50
+      }
+     },
+     {
+      "name": "Lever",
+      "color": "#f472b6",
+      "x": 8.3,
+      "y": 80,
+      "tells": "It pushes the bread down.",
+      "put": {
+       "x": 2.4,
+       "y": 89.6
+      }
+     },
+     {
+      "name": "Bread tray",
+      "color": "#22d3ee",
+      "x": 55.3,
+      "y": 70.8,
+      "tells": "It holds the bread up.",
+      "put": {
+       "x": 65.5,
+       "y": 80.5
       }
      }
     ]
@@ -21570,6 +23965,159 @@
       "x": 82.1,
       "y": 58.2,
       "tells": "It spins to power the farm tools."
+     }
+    ]
+   }
+  }
+ },
+ "tram": {
+  "words": [
+   "tram",
+   "streetcar",
+   "trolley",
+   "train car"
+  ],
+  "width": 1136,
+  "height": 734,
+  "views": {
+   "whole": {
+    "file": "tram-whole-035c018c.webp",
+    "from": "3cf088a7842ec255",
+    "says": "A tram is a bus that rolls on rails in the street.",
+    "labels": []
+   },
+   "parts": {
+    "file": "tram-parts-1eabb6b6.webp",
+    "from": "4e6f7610eef632e3",
+    "says": "The wheels follow the rails, so the tram always knows the way.",
+    "labels": [
+     {
+      "name": "Pole",
+      "color": "#fbbf24",
+      "x": 72.7,
+      "y": 9.5,
+      "tells": "It takes electricity from a wire above.",
+      "put": {
+       "x": 63.2,
+       "y": -1.2
+      }
+     },
+     {
+      "name": "Roof",
+      "color": "#c084fc",
+      "x": 40.5,
+      "y": 24.7,
+      "tells": "It keeps the rain off.",
+      "put": {
+       "x": 49.7,
+       "y": 14
+      }
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 54.1,
+      "y": 65.6,
+      "tells": "It is where the people ride.",
+      "put": {
+       "x": 47,
+       "y": 96.3
+      }
+     },
+     {
+      "name": "Light",
+      "color": "#f472b6",
+      "x": 12.4,
+      "y": 66.2,
+      "tells": "It lights up the street ahead.",
+      "put": {
+       "x": -0.3,
+       "y": 59.7
+      }
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 72.4,
+      "y": 78.2,
+      "tells": "They roll on the rails.",
+      "put": {
+       "x": 90.1,
+       "y": 87.2
+      }
+     },
+     {
+      "name": "Rails",
+      "color": "#fb923c",
+      "x": 58.8,
+      "y": 83.1,
+      "tells": "They show the tram where to go.",
+      "put": {
+       "x": 69.9,
+       "y": 93.3
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "tram-inside-cbc23043.webp",
+    "from": "12b039bac9eb308a",
+    "says": "Electricity comes down the pole and along the wires. It turns the motors, and they turn the wheels.",
+    "labels": [
+     {
+      "name": "Pole",
+      "color": "#fbbf24",
+      "x": 72.7,
+      "y": 9.5,
+      "tells": "It takes electricity from a wire above.",
+      "put": {
+       "x": 63.2,
+       "y": -1.2
+      }
+     },
+     {
+      "name": "Wires",
+      "color": "#22d3ee",
+      "x": 66.9,
+      "y": 40.3,
+      "tells": "They carry electricity to the motors.",
+      "put": {
+       "x": 78,
+       "y": 32.3
+      }
+     },
+     {
+      "name": "Motors",
+      "color": "#c084fc",
+      "x": 37,
+      "y": 78.8,
+      "tells": "They turn the wheels.",
+      "put": {
+       "x": 36.1,
+       "y": 90.2
+      }
+     },
+     {
+      "name": "Seats",
+      "color": "#60a5fa",
+      "x": 51.7,
+      "y": 62.3,
+      "tells": "They are where people sit.",
+      "put": {
+       "x": 51,
+       "y": 75
+      }
+     },
+     {
+      "name": "Controls",
+      "color": "#f472b6",
+      "x": 22.3,
+      "y": 66.4,
+      "tells": "They make it start and stop.",
+      "put": {
+       "x": 8.9,
+       "y": 78
+      }
      }
     ]
    }
@@ -22771,6 +25319,145 @@
    }
   }
  },
+ "washing-machine": {
+  "words": [
+   "washing machine"
+  ],
+  "width": 738,
+  "height": 895,
+  "views": {
+   "whole": {
+    "file": "washing-machine-whole-de877f38.webp",
+    "from": "2b32e8d64d799d9a",
+    "says": "A washing machine is a box that washes your dirty clothes.",
+    "labels": []
+   },
+   "parts": {
+    "file": "washing-machine-parts-79225d12.webp",
+    "from": "f12606e6e7f83edf",
+    "says": "Clothes go in the round door, and soap goes in the drawer. Then you choose with the knob.",
+    "labels": [
+     {
+      "name": "Soap drawer",
+      "color": "#22d3ee",
+      "x": 37.8,
+      "y": 19,
+      "tells": "It is where the soap goes.",
+      "put": {
+       "x": 20.9,
+       "y": -1.8
+      }
+     },
+     {
+      "name": "Knob",
+      "color": "#fbbf24",
+      "x": 66.3,
+      "y": 20.7,
+      "tells": "It chooses how to wash.",
+      "put": {
+       "x": 76.8,
+       "y": -1.8
+      }
+     },
+     {
+      "name": "Buttons",
+      "color": "#f472b6",
+      "x": 91,
+      "y": 18.3,
+      "tells": "They start and stop the washing.",
+      "put": {
+       "x": 99.5,
+       "y": 1.2
+      }
+     },
+     {
+      "name": "Door",
+      "color": "#c084fc",
+      "x": 49.1,
+      "y": 75.8,
+      "tells": "It keeps the water in.",
+      "put": {
+       "x": 55.1,
+       "y": 98.8
+      }
+     },
+     {
+      "name": "Body",
+      "color": "#60a5fa",
+      "x": 83.7,
+      "y": 81.6,
+      "tells": "It covers all the moving parts.",
+      "put": {
+       "x": 95.7,
+       "y": 86.6
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "washing-machine-inside-1d6e4e7b.webp",
+    "from": "aa74173de84a66fa",
+    "says": "Water fills the drum. A motor spins it so the clothes tumble. Then a pump takes the dirty water away.",
+    "labels": [
+     {
+      "name": "Drum",
+      "color": "#c084fc",
+      "x": 40.2,
+      "y": 44.3,
+      "tells": "It spins the clothes round.",
+      "put": {
+       "x": 22.7,
+       "y": 28.7
+      }
+     },
+     {
+      "name": "Clothes",
+      "color": "#f472b6",
+      "x": 59.4,
+      "y": 53.2,
+      "tells": "They tumble in the soapy water.",
+      "put": {
+       "x": 66,
+       "y": 18
+      }
+     },
+     {
+      "name": "Water",
+      "color": "#22d3ee",
+      "x": 60.6,
+      "y": 68.1,
+      "tells": "It washes the dirt away.",
+      "put": {
+       "x": 83.4,
+       "y": 71.3
+      }
+     },
+     {
+      "name": "Motor",
+      "color": "#fb923c",
+      "x": 68.3,
+      "y": 78.2,
+      "tells": "It turns the drum.",
+      "put": {
+       "x": 56.4,
+       "y": 86.6
+      }
+     },
+     {
+      "name": "Pump",
+      "color": "#fbbf24",
+      "x": 37.1,
+      "y": 82.6,
+      "tells": "It pushes the dirty water out.",
+      "put": {
+       "x": 25.4,
+       "y": 89.6
+      }
+     }
+    ]
+   }
+  }
+ },
  "water-drop": {
   "words": [
    "water droplet",
@@ -23239,6 +25926,123 @@
       "x": 85.6,
       "y": 59.1,
       "tells": "They turn the wheels."
+     }
+    ]
+   }
+  }
+ },
+ "wind-turbine": {
+  "words": [
+   "wind turbine"
+  ],
+  "width": 350,
+  "height": 916,
+  "views": {
+   "whole": {
+    "file": "wind-turbine-whole-1d8ddf4d.webp",
+    "from": "4e54006b9314a2d1",
+    "says": "A wind turbine is a tall machine that makes electricity from the wind.",
+    "labels": []
+   },
+   "parts": {
+    "file": "wind-turbine-parts-e3f5192a.webp",
+    "from": "864d4574b52144ef",
+    "says": "The wind pushes the long blades round. The tower holds them up high, where it is windy.",
+    "labels": [
+     {
+      "name": "Blades",
+      "color": "#22d3ee",
+      "x": 41.8,
+      "y": 18.1,
+      "tells": "They catch the wind and turn.",
+      "put": {
+       "x": 57.7,
+       "y": 13.4
+      }
+     },
+     {
+      "name": "Hub",
+      "color": "#f472b6",
+      "x": 38.2,
+      "y": 34.7,
+      "tells": "It holds the three blades together.",
+      "put": {
+       "x": 10,
+       "y": 26
+      }
+     },
+     {
+      "name": "Machine room",
+      "color": "#fbbf24",
+      "x": 85.2,
+      "y": 35.2,
+      "tells": "It hides the parts that make electricity.",
+      "put": {
+       "x": 73.5,
+       "y": 25.6
+      }
+     },
+     {
+      "name": "Tower",
+      "color": "#60a5fa",
+      "x": 71,
+      "y": 69.5,
+      "tells": "It holds the blades up high.",
+      "put": {
+       "x": 86.1,
+       "y": 65.2
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "wind-turbine-inside-3fec5881.webp",
+    "from": "caf15bd3cb5f65ac",
+    "says": "The blades turn a shaft. Gears make it spin faster, and the generator turns that spin into electricity.",
+    "labels": [
+     {
+      "name": "Shaft",
+      "color": "#f472b6",
+      "x": 53.9,
+      "y": 34.9,
+      "tells": "It turns when the blades turn.",
+      "put": {
+       "x": 22,
+       "y": 20
+      }
+     },
+     {
+      "name": "Gears",
+      "color": "#c084fc",
+      "x": 67.1,
+      "y": 34.3,
+      "tells": "They make it spin faster.",
+      "put": {
+       "x": 66,
+       "y": 14
+      }
+     },
+     {
+      "name": "Generator",
+      "color": "#fbbf24",
+      "x": 85.1,
+      "y": 35.3,
+      "tells": "It turns spinning into electricity.",
+      "put": {
+       "x": 102.1,
+       "y": 28.7
+      }
+     },
+     {
+      "name": "Wires",
+      "color": "#22d3ee",
+      "x": 65.7,
+      "y": 67.6,
+      "tells": "They carry electricity down to homes.",
+      "put": {
+       "x": 53.7,
+       "y": 74.4
+      }
      }
     ]
    }

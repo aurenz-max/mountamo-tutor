@@ -1,0 +1,23 @@
+{
+ "id": "washing-machine",
+ "words": [
+  "washing machine",
+  "washer"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a white front-loading washing machine with a round glass door",
+ "about": "A white box with a round door, a knob, buttons and a drawer for the soap. Clothes show behind the glass.",
+ "shows": [
+  "laundry",
+  "clean clothes",
+  "chores",
+  "water",
+  "turning"
+ ],
+ "lesson": {
+  "category": "object",
+  "clue": "it washes your dirty clothes",
+  "stand_in": "🧺"
+ }
+}
