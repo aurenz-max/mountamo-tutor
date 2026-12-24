@@ -80,11 +80,11 @@ function Display({ params, lumina }) {
         <g style={{ pointerEvents: 'none' }}>
           <Art.Shadow x={bx + 4} y={356} w={200} />
           <path d={`M ${bx - 84} 270 L ${bx - 66} 244 H ${bx + 66} L ${bx + 84} 270 Z`} fill="#5b3410" />
-          <path d={`M ${bx - 66} 244 L ${bx - 96} 226 L ${bx - 112} 250 L ${bx - 84} 270 Z M ${bx + 66} 244 L ${bx + 96} 226 L ${bx + 112} 250 L ${bx + 84} 270 Z`} fill="#e0b07a" stroke="#92400e" strokeWidth="2" />
+          <path d={`M ${bx - 66} 244 L ${bx - 96} 226 L ${bx - 112} 250 L ${bx - 84} 270 Z M ${bx + 66} 244 L ${bx + 96} 226 L ${bx + 112} 250 L ${bx + 84} 270 Z`} fill="#e0b07a" stroke="#ffbb6e" strokeWidth="2" />
         </g>
         {!drag && at.place === 'in' && friend()}
         <g id="box" style={{ pointerEvents: 'none' }}>
-          <rect x={bx - 84} y="270" width="168" height="84" fill="#d29a5b" stroke="#92400e" strokeWidth="2" /><rect x={bx - 84} y="270" width="168" height="84" fill="url(#wkShade)" /><rect x={bx - 16} y="270" width="32" height="84" fill="#f3d9a4" opacity="0.8" />
+          <rect x={bx - 84} y="270" width="168" height="84" fill="#d29a5b" stroke="#ffbb6e" strokeWidth="2" /><rect x={bx - 84} y="270" width="168" height="84" fill="url(#wkShade)" /><rect x={bx - 16} y="270" width="32" height="84" fill="#f3d9a4" opacity="0.8" />
         </g>
         {(drag || at.place === 'on' || at.place === 'floor') && friend()}
         <Art.Burst x={at.x} y={at.y + 40} kind="dust" play={drops} />

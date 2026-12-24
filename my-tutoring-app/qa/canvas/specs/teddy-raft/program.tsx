@@ -86,7 +86,7 @@ function Display({ params, lumina }) {
   const D = 6;
   const block = (kind, x, y, w, h) => kind === 'stone' ? (
     <g>
-      <path d={`M ${x + 4} ${y + h} Q ${x - 2} ${y + h * 0.4} ${x + w * 0.35} ${y + 3} Q ${x + w * 0.7} ${y - 3} ${x + w - 3} ${y + h * 0.45} Q ${x + w + 3} ${y + h} ${x + w - 4} ${y + h} Z`} fill="#64748b" stroke="#1e293b" strokeWidth="2" />
+      <path d={`M ${x + 4} ${y + h} Q ${x - 2} ${y + h * 0.4} ${x + w * 0.35} ${y + 3} Q ${x + w * 0.7} ${y - 3} ${x + w - 3} ${y + h * 0.45} Q ${x + w + 3} ${y + h} ${x + w - 4} ${y + h} Z`} fill="#64748b" stroke="#6ea9ff" strokeWidth="2" />
       <circle cx={x + w * 0.4} cy={y + h * 0.4} r="3" fill="#94a3b8" />
     </g>
   ) : (
@@ -115,8 +115,8 @@ function Display({ params, lumina }) {
     <Panel title="A Raft for Teddy" caption="Drag wood and stones from the bin into the water. Drag a piece back to the bin to take it off. Tap Sail to try it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="tr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#bae6fd" /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
-          <linearGradient id="tr-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" /><stop offset="1" stopColor="#1d4ed8" /></linearGradient>
+          <linearGradient id="tr-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
+          <linearGradient id="tr-water" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#2a86c4" /><stop offset="1" stopColor="#173a8a" /></linearGradient>
           <style>{'@keyframes trWave{from{transform:translateX(0)}to{transform:translateX(-44px)}}.tr-wave{animation:trWave 3s linear infinite}'}</style>
           <clipPath id="tr-pond"><rect x={xOf(L)} y={yOf(WATER) - 10} width={(R - L) * CELL} height={WATER * CELL + 10} /></clipPath>
         </defs>
@@ -134,7 +134,7 @@ function Display({ params, lumina }) {
         {/* the dock on the left, the picnic on the far bank */}
         <g style={{ pointerEvents: 'none' }}>
           <rect x={xOf(0)} y={yOf(DOCK)} width={L * CELL} height={DOCK * CELL} fill="#78350f" />
-          {Array.from({ length: L * 2 }, (_, i) => <rect key={i} x={xOf(0) + i * 22} y={yOf(DOCK)} width="21" height="14" fill="#a16207" stroke="#451a03" />)}
+          {Array.from({ length: L * 2 }, (_, i) => <rect key={i} x={xOf(0) + i * 22} y={yOf(DOCK)} width="21" height="14" fill="#a16207" stroke="#ffc46e" />)}
           <rect x={xOf(R)} y={yOf(DOCK)} width={(COLS - R) * CELL} height={DOCK * CELL} fill="#a16207" />
           <rect x={xOf(R)} y={yOf(DOCK)} width={(COLS - R) * CELL} height="12" fill="#65a30d" />
           <text x={xOf(R) + 22} y={yOf(DOCK) - 6} fontSize="34">🧺</text>

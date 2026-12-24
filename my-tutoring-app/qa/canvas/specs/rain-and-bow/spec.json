@@ -13,7 +13,8 @@
     "A tap on a window or a card says its name and nothing else, so a child who cannot read hears every word.",
     "One wrong card goes with the first word in meaning and the other with the second, so the child has to put the two words together.",
     "The last two problems run it backwards: the whole word and one part are there and the other part is missing.",
-    "Every card sits in the window the same way."
+    "Every card sits in the window the same way.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

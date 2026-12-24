@@ -142,8 +142,8 @@ function Display({ params, lumina }) {
   const roomShade = (id, x, w) => (has(id) && st[id] === 'off' ? <rect x={x} y="0" width={w} height={H} fill="#020617" opacity="0.45" pointerEvents="none" /> : null);
 
   const classroom = () => <g>
-    <rect width={W} height="300" fill="#334155" /><rect y="300" width={W} height={H - 300} fill="#78350f" />
-    <rect x="150" y="30" width="150" height="100" rx="4" fill="#7dd3fc" stroke="#e2e8f0" strokeWidth="5" /><line x1="225" y1="30" x2="225" y2="130" stroke="#e2e8f0" strokeWidth="4" />
+    <rect width={W} height="300" fill="#1c2940" /><rect y="300" width={W} height={H - 300} fill="#3b1d0c" />
+    <rect x="150" y="30" width="150" height="100" rx="4" fill="#123a6e" stroke="#e2e8f0" strokeWidth="5" /><line x1="225" y1="30" x2="225" y2="130" stroke="#e2e8f0" strokeWidth="4" />
     {/* sink */}
     <rect x="20" y="200" width="110" height="18" rx="4" fill="#cbd5e1" /><rect x="34" y="218" width="82" height="82" fill="#64748b" />
     {has('sink') && <g {...tapProps('sink')}>
@@ -165,7 +165,7 @@ function Display({ params, lumina }) {
   </g>;
 
   const park = () => <g>
-    <rect width={W} height="210" fill="#7dd3fc" /><rect y="210" width={W} height={H - 210} fill="#4d7c0f" />
+    <rect width={W} height="210" fill="#0f2f5c" /><rect y="210" width={W} height={H - 210} fill="#1d4a22" />
     <rect y="270" width={W} height="40" fill="#d6d3d1" opacity="0.7" />
     <rect x="70" y="80" width="22" height="140" fill="#78350f" /><circle cx="81" cy="80" r="56" fill="#15803d" />
     <rect x="200" y="226" width="130" height="10" fill="#a16207" /><rect x="210" y="236" width="8" height="26" fill="#78350f" /><rect x="312" y="236" width="8" height="26" fill="#78350f" />
@@ -182,10 +182,10 @@ function Display({ params, lumina }) {
   </g>;
 
   const home = () => <g>
-    <rect width="340" height={H} fill="#fde68a" /><rect x="340" width="340" height={H} fill="#fde68a" />
-    <rect y="420" width={W} height="100" fill="#a8a29e" /><rect x="336" width="8" height={H} fill="#57534e" />
+    <rect width="340" height={H} fill="#4a3410" /><rect x="340" width="340" height={H} fill="#4a3410" />
+    <rect y="420" width={W} height="100" fill="#2f2a27" /><rect x="336" width="8" height={H} fill="#57534e" />
     {/* kitchen */}
-    <rect x="20" y="300" width="200" height="120" fill="#94a3b8" /><rect x="20" y="292" width="200" height="12" fill="#cbd5e1" /><rect x="70" y="296" width="70" height="10" rx="3" fill="#64748b" />
+    <rect x="20" y="300" width="200" height="120" fill="#33445c" /><rect x="20" y="292" width="200" height="12" fill="#cbd5e1" /><rect x="70" y="296" width="70" height="10" rx="3" fill="#64748b" />
     {has('tap') && <g {...tapProps('tap')}>
       <rect x="70" y="220" width="70" height="80" fill="transparent" />
       <path d="M 94 296 L 94 258 L 124 258 L 124 270" fill="none" stroke="#e2e8f0" strokeWidth="8" strokeLinecap="round" />

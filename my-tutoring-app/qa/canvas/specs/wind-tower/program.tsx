@@ -122,7 +122,7 @@ function Display({ params, lumina }) {
     <Panel title="Wind Tower" caption="Drag pieces from the yard onto the hill. Tap a beam to stand it up. Drag a piece back to the yard to take it off.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="wt-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
+          <linearGradient id="wt-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="wt-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.18" /><stop offset="1" stopColor="#000" stopOpacity="0.22" /></linearGradient>
         </defs>
         <rect width={W} height={H} fill="#0f172a" />
@@ -133,7 +133,7 @@ function Display({ params, lumina }) {
         <ellipse cx={BX + 7 * CELL} cy={bottom + 2} rx={150} ry={6} fill="#000" opacity="0.15" style={{ pointerEvents: 'none' }} />
         {/* the flag: how high the tower must reach */}
         <g style={{ pointerEvents: 'none' }}>
-          <path d={`M ${BX} ${yOf(goalHeight)} H ${BX + COLS * CELL}`} stroke="#475569" strokeWidth="3" strokeDasharray="6 5" />
+          <path d={`M ${BX} ${yOf(goalHeight)} H ${BX + COLS * CELL}`} stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" />
           <text x={BX + COLS * CELL - 34} y={yOf(goalHeight) - 6} fontSize="30">🚩</text>
         </g>
         {/* the wind: streaks on the side it blows from, more of them for a stronger wind */}
@@ -148,7 +148,7 @@ function Display({ params, lumina }) {
           </g>
         ))}
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={BX + c * CELL} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
-        {b.ghost && <rect x={BX + b.ghost.col * CELL} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#475569" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
+        {b.ghost && <rect x={BX + b.ghost.col * CELL} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="4" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
         {b.pieces.map((p) => {
           if (b.held && b.held.id === p.id) return null;
           const r = b.rect(p);

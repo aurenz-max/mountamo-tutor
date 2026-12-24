@@ -36,10 +36,10 @@ function Display({ params, lumina }) {
 
   const home = i => ({ x: 60 + (i % 2) * 70, y: 368 - Math.floor(i / 2) * 84 });
   const look = (shape, c, w, h) => shape === 'ball'
-    ? <g><circle r={h / 2} fill={c} stroke="#1f2937" strokeWidth="3" /><path d={`M ${-h / 2 + 6} 0 Q 0 ${-h / 3} ${h / 2 - 6} 0`} fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="4" /></g>
+    ? <g><circle r={h / 2} fill={c} stroke={Art.line(c)} strokeWidth="3" /><path d={`M ${-h / 2 + 6} 0 Q 0 ${-h / 3} ${h / 2 - 6} 0`} fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="4" /></g>
     : shape === 'cone'
-      ? <g><path d={`M ${-w / 2} ${h / 2} L 0 ${-h / 2} L ${w / 2} ${h / 2} Z`} fill={c} stroke="#1f2937" strokeWidth="3" strokeLinejoin="round" /><path d={`M ${-w / 4} ${h / 6} H ${w / 4}`} stroke="#fff" strokeWidth="6" /></g>
-      : <g><rect x={-w / 2} y={-h / 2} width={w} height={h} rx="6" fill={c} stroke="#1f2937" strokeWidth="3" /><rect x={-w / 2 + 10} y={-h / 2 + 10} width={w - 20} height={h - 20} rx="4" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="3" /></g>;
+      ? <g><path d={`M ${-w / 2} ${h / 2} L 0 ${-h / 2} L ${w / 2} ${h / 2} Z`} fill={c} stroke={Art.line(c)} strokeWidth="3" strokeLinejoin="round" /><path d={`M ${-w / 4} ${h / 6} H ${w / 4}`} stroke="#fff" strokeWidth="6" /></g>
+      : <g><rect x={-w / 2} y={-h / 2} width={w} height={h} rx="6" fill={c} stroke={Art.line(c)} strokeWidth="3" /><rect x={-w / 2 + 10} y={-h / 2 + 10} width={w - 20} height={h - 20} rx="4" fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="3" /></g>;
 
   return (
     <Panel title="The Nest" caption="Drag a block to the grass, or tap a block and then the grass.">
@@ -53,7 +53,7 @@ function Display({ params, lumina }) {
           <path d={`M 590 ${FLOOR} Q 600 240 586 40 L 624 36 Q 632 240 640 ${FLOOR} Z`} fill="#92400e" /><path d={`M 590 ${FLOOR} Q 600 240 586 40 L 624 36 Q 632 240 640 ${FLOOR} Z`} fill={Art.fill.cylinder} />
           <path d={`M 600 ${nestY + 8} Q 560 ${nestY + 2} 520 ${nestY + 10}`} stroke="#92400e" strokeWidth="12" fill="none" strokeLinecap="round" />
           <circle cx="640" cy="40" r="60" fill="#4d9a3a" /><circle cx="640" cy="40" r="60" fill={Art.fill.sheen} /><circle cx="590" cy="20" r="40" fill="#63b04f" /><circle cx="590" cy="20" r="40" fill={Art.fill.sheen} />
-          <path d={`M 504 ${nestY + 4} Q 530 ${nestY + 26} 560 ${nestY + 4} Z`} fill="#a16207" stroke="#713f12" strokeWidth="3" />
+          <path d={`M 504 ${nestY + 4} Q 530 ${nestY + 26} 560 ${nestY + 4} Z`} fill="#a16207" stroke="#ffc46e" strokeWidth="3" />
           <path d={`M 190 ${nestY} H 520`} stroke="#1e293b" strokeOpacity="0.25" strokeWidth="3" strokeDasharray="8 8" />
           <text x="520" y={FLOOR + 32} fontSize="34">🐣</text>
           <Buddy kind="bear" x={556} y={FLOOR + 2} size={0.5} mood="sad" />

@@ -47,7 +47,7 @@ function Display({ params, lumina }) {
         <g style={{ pointerEvents: 'none' }}>
           <Art.Shadow x={376} y={302} w={190} h={7} />
           {Array.from({ length: 6 }, (_, i) => <g key={i}>
-            <path d={`M ${300 + i * 26} 300 V 120 l 12 -16 l 12 16 V 300 Z`} fill="#d6a36a" stroke="#7c4a1e" strokeWidth="3" />
+            <path d={`M ${300 + i * 26} 300 V 120 l 12 -16 l 12 16 V 300 Z`} fill="#d6a36a" stroke="#ffbb6e" strokeWidth="3" />
             <path d={`M ${300 + i * 26} 300 V 120 l 12 -16 l 12 16 V 300 Z`} fill={Art.fill.cylinder} />
           </g>)}
           <rect x="296" y="150" width="160" height="14" fill="#b07a45" /><rect x="296" y="150" width="160" height="14" fill={Art.fill.shade} />
@@ -56,7 +56,7 @@ function Display({ params, lumina }) {
           <rect x="140" y="230" width="20" height="62" rx="4" fill="#b07a45" /><rect x="140" y="230" width="20" height="62" rx="4" fill={Art.fill.cylinder} />
           <g transform="translate(150 170)">
             <rect x="-86" y="-76" width="172" height="152" rx="14" fill={Art.fill.wood} />
-            <rect x="-80" y="-70" width="160" height="140" rx="12" fill="#fff7ed" stroke="#92400e" strokeWidth="6" />
+            <rect x="-80" y="-70" width="160" height="140" rx="12" fill="#fff7ed" stroke="#cbd5e1" strokeWidth="6" />
             <rect x="-74" y="-64" width="148" height="40" rx="8" fill="#fff" opacity="0.45" />
             {thing(show, 1)}
           </g>
@@ -72,7 +72,7 @@ function Display({ params, lumina }) {
           return <g key={c} id={'card-' + c} onClick={() => { lumina.say(THINGS[c].say); tell(c); setTapped(t => ({ ...t, [c]: (t[c] || 0) + 1 })); }} style={{ cursor: 'pointer' }}>
             <Art.Shadow x={x} y={434} w={116} h={6} />
             <Art.Bounce play={tapped[c] || 0} kind="squash">
-              <rect x={x - 60} y="320" width="120" height="112" rx="14" fill="#fff" stroke="#475569" strokeWidth="3" />
+              <rect x={x - 60} y="320" width="120" height="112" rx="14" fill="#fff" stroke="#cbd5e1" strokeWidth="3" />
               <rect x={x - 60} y="320" width="120" height="112" rx="14" fill={Art.fill.shade} opacity="0.35" style={{ pointerEvents: 'none' }} />
               <g transform={`translate(${x} 376)`} style={{ pointerEvents: 'none' }}>{thing(c, 0.8)}</g>
             </Art.Bounce>

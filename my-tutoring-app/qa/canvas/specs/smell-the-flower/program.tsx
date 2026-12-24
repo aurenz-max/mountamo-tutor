@@ -52,21 +52,21 @@ function Display({ params, lumina }) {
             <path d={`M ${FX} ${FY + 10} V ${FY + 110}`} stroke="#15803d" strokeWidth="9" />
             <path d={`M ${FX} ${FY + 70} q -40 -10 -50 -40 q 36 0 50 40`} fill="#22c55e" />
             <g transform={`translate(${FX} ${FY - 30}) scale(${1 + f * 0.15})`}>
-              {Array.from({ length: 6 }, (_, k) => <ellipse key={k} cx="0" cy="-30" rx="20" ry="32" fill="#f472b6" stroke="#9d174d" strokeWidth="3" transform={`rotate(${k * 60})`} />)}
+              {Array.from({ length: 6 }, (_, k) => <ellipse key={k} cx="0" cy="-30" rx="20" ry="32" fill="#f472b6" stroke="#ff6eba" strokeWidth="3" transform={`rotate(${k * 60})`} />)}
               {Array.from({ length: 6 }, (_, k) => <ellipse key={'s' + k} cx="0" cy="-30" rx="20" ry="32" fill={Art.fill.shade} transform={`rotate(${k * 60})`} />)}
-              <circle r="18" fill="#fde047" stroke="#a16207" strokeWidth="3" /><circle r="18" fill={Art.fill.sheen} />
+              <circle r="18" fill="#fde047" stroke="#ffe86e" strokeWidth="3" /><circle r="18" fill={Art.fill.sheen} />
             </g>
             </Art.Sway>
-            <path d={`M ${FX - 34} ${FY + 72} H ${FX + 34} L ${FX + 26} ${FY + 112} H ${FX - 26} Z`} fill="#c2410c" stroke="#7c2d12" strokeWidth="3" strokeLinejoin="round" />
+            <path d={`M ${FX - 34} ${FY + 72} H ${FX + 34} L ${FX + 26} ${FY + 112} H ${FX - 26} Z`} fill="#c2410c" stroke="#ff986e" strokeWidth="3" strokeLinejoin="round" />
             <path d={`M ${FX - 34} ${FY + 72} H ${FX + 34} L ${FX + 26} ${FY + 112} H ${FX - 26} Z`} fill={Art.fill.clay} />
-            <rect x={FX - 38} y={FY + 66} width="76" height="12" rx="4" fill="#ea580c" stroke="#7c2d12" strokeWidth="3" />
+            <rect x={FX - 38} y={FY + 66} width="76" height="12" rx="4" fill="#ea580c" stroke="#ffa06e" strokeWidth="3" />
           </g>
         </g>
         <Buddy id="friend" kind={friend} x={340} y={380} size={1} mood={mood} talking={false} />
         <g transform={`translate(${CX} 360)`} style={{ pointerEvents: 'none' }}>
           {!blowing && <Art.Glow x={0} y={-140} r={70} color="#fde68a" />}
-          <ellipse cx="0" cy="-2" rx="40" ry="9" fill="#94a3b8" stroke="#475569" strokeWidth="3" /><ellipse cx="0" cy="-2" rx="40" ry="9" fill={Art.fill.metal} />
-          <rect x="-20" y="-110" width="40" height="110" rx="6" fill="#fef3c7" stroke="#92400e" strokeWidth="3" />
+          <ellipse cx="0" cy="-2" rx="40" ry="9" fill="#94a3b8" stroke="#6eaaff" strokeWidth="3" /><ellipse cx="0" cy="-2" rx="40" ry="9" fill={Art.fill.metal} />
+          <rect x="-20" y="-110" width="40" height="110" rx="6" fill="#fef3c7" stroke="#ffe26e" strokeWidth="3" />
           <rect x="-20" y="-110" width="40" height="110" rx="6" fill={Art.fill.cylinder} />
           <path d="M 0 -110 v -12" stroke="#1e293b" strokeWidth="3" />
           <g transform={`translate(0 -124) ${blowing ? 'rotate(50) scale(0.8 1.1)' : ''}`} style={{ transition: 'transform .3s' }}>

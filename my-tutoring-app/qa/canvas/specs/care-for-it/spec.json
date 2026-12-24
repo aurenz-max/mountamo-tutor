@@ -13,7 +13,8 @@
     "Loose cap and lid drawn larger so a cap left off is visible beside the marker",
     "Problem 4 starts with the fridge door already shut, so tapping every thing (all off) opens it: the child must judge each thing, not switch everything (canvas-eval tap-all, 11-15).",
     "Eval heal 11-15: Panel title names the place (Our Classroom / Our Park / Our House) and one caption says how to work it (tap to change, drag to move only where something can be dragged), per the house look.",
-    "Eval heal 11-22: the kitchen wall is the same warm yellow as the living room when its light is on, so a lit kitchen reads as lit (problems 4-5); off still darkens it."
+    "Eval heal 11-22: the kitchen wall is the same warm yellow as the living room when its light is on, so a lit kitchen reads as lit (problems 4-5); off still darkens it.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

@@ -15,7 +15,8 @@
   "The said answer is the number: the tutor can take \"three\" out loud as well as a tapped hand. The misrules are counting one twice and naming the last one touched instead of how many.",
   "Support comes off in steps: the last bug counted keeps a glow (the last number tells), then counted bugs keep a star, then nothing marks them and they scatter or sit round a pond.",
   "A wrong hand sends wrong-try, so trying every hand is recorded as a first miss.",
-  "12-17: restyled onto the art kit (Art.Scene farm with life off, so nothing extra to count; a touched one hops (Art.Bounce) in an Art.Burst of dust on every touch, a tapped hand squashes); goals and plays unchanged."
+  "12-17: restyled onto the art kit (Art.Scene farm with life off, so nothing extra to count; a touched one hops (Art.Bounce) in an Art.Burst of dust on every touch, a tapped hand squashes); goals and plays unchanged.",
+  "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
  ],
  "problems": [
   {

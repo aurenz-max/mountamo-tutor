@@ -69,7 +69,7 @@ function Display({ params, lumina }) {
   }, [met, level, boatWord, kiteWord, hatWord]);
 
   const sway = [0, 3, 9, 16][L], speed = [0, 3, 1.1, 0.45][L];
-  const skyTop = L === 3 ? '#64748b' : '#38bdf8';
+  const skyTop = L === 3 ? '#2a3550' : '#081228';
   const bend = (x0, y0, h, k) => `M ${x0} ${y0} Q ${x0 + k * 0.3} ${y0 - h * 0.6} ${x0 + k} ${y0 - h}`;
 
   return (
@@ -77,8 +77,8 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}
         style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <linearGradient id="wdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={skyTop} style={{ transition: 'stop-color .8s' }} /><stop offset="0.75" stopColor="#bae6fd" /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
-          <linearGradient id="wdWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#38bdf8" /><stop offset="1" stopColor="#0369a1" /></linearGradient>
+          <linearGradient id="wdSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={skyTop} style={{ transition: 'stop-color .8s' }} /><stop offset="0.75" stopColor="#0f2f5c" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
+          <linearGradient id="wdWater" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1d4e64" /><stop offset="1" stopColor="#102836" /></linearGradient>
           <linearGradient id="wdShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.25" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
           <linearGradient id="wdMetal" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#e2e8f0" /><stop offset="1" stopColor="#64748b" /></linearGradient>
           <filter id="wdSoft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3" /></filter>
@@ -98,8 +98,8 @@ function Display({ params, lumina }) {
           {[0, 1].map(k => <g key={k} className={L ? 'wdCloud' : ''} style={{ '--sp': [0, 40, 16, 7][L] + 's', animationDelay: -k * [0, 20, 8, 3.5][L] + 's' }}>
             <g transform={`translate(${L ? 0 : 260 + k * 220} ${54 + k * 30})`} fill={L === 3 ? '#94a3b8' : '#fff'} opacity="0.95"><circle cx="0" cy="10" r="20" /><circle cx="26" cy="0" r="26" /><circle cx="54" cy="12" r="18" /><rect x="-4" y="10" width="62" height="20" rx="10" /></g>
           </g>)}
-          <path d="M 120 300 Q 300 240 460 290 T 680 270 V 360 H 120 Z" fill="#86efac" opacity="0.6" />
-          <path d={`M 0 330 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#22c55e" />
+          <path d="M 120 300 Q 300 240 460 290 T 680 270 V 360 H 120 Z" fill="#153423" opacity="0.6" />
+          <path d={`M 0 330 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#153423" />
           {/* the windmill, far back */}
           <g transform="translate(300 330)">
             <path d="M -14 0 L -6 -130 H 6 L 14 0 Z" fill="url(#wdMetal)" />

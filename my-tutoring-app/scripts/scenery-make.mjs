@@ -19,9 +19,9 @@ const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, headless: true,
 const page = await browser.newPage();
 for (const [id, { view, build, side }] of Object.entries(scenery)) {
   // A skin is a rule for the colour at each spot, so a few spots of it stand for it.
-  const model = build(), from = createHash('sha256').update(JSON.stringify([view, side, model.solids], (_, v) => (typeof v === 'function' ? [[0.1, 0.2, 0.3], [0.7, 0.4, 0.6], [1.75, 0.25, 0]].map((p) => v(p)) : v))).digest('hex').slice(0, 12);
+  const model = build(), from = createHash('sha256').update(JSON.stringify(['night', view, side, model.solids], (_, v) => (typeof v === 'function' ? [[0.1, 0.2, 0.3], [0.7, 0.4, 0.6], [1.75, 0.25, 0]].map((p) => v(p)) : v))).digest('hex').slice(0, 12);
   if (old[id]?.from === from && !again.includes(id)) { pieces[id] = old[id]; continue; }
-  const { svg } = drawSvg(model, camera(view), { ground: false });
+  const { svg } = drawSvg(model, camera(view), { ground: false, night: true });
   const made = await page.evaluate(async ([text, side]) => {
     const img = new Image();
     img.src = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' }));

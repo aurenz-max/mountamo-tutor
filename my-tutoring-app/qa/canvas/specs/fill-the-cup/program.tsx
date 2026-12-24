@@ -50,7 +50,7 @@ function Display({ params, lumina }) {
       <rect x={x - 60} y="20" width="120" height="110" fill="transparent" />
       <g style={{ pointerEvents: 'none' }}>
         <rect x={x - 14} y={TOP} width="28" height="30" fill="#64748b" />
-        <circle cx={x} cy={down ? 74 : 68} r="40" fill="#a855f7" stroke="#3b0764" strokeWidth="5" />
+        <circle cx={x} cy={down ? 74 : 68} r="40" fill="#a855f7" stroke="#b86eff" strokeWidth="5" />
         <circle cx={x} cy={down ? 74 : 68} r="40" fill={Art.fill.sheen} />
         <circle cx={x - 12} cy={down ? 62 : 56} r="10" fill="#fff" opacity="0.35" />
       </g>

@@ -93,7 +93,7 @@ function Display({ params, lumina }) {
     <Panel title="Puppy's Rain House" caption="Drag blocks from the bin onto the grass. Drag a block back to the bin to take it off. Tap a tall block to turn it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ph-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#64748b" /><stop offset="1" stopColor="#cbd5e1" /></linearGradient>
+          <linearGradient id="ph-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#141d30" /><stop offset="1" stopColor="#3b4a63" /></linearGradient>
           <style>{'@keyframes phFall{from{stroke-dashoffset:0}to{stroke-dashoffset:-40}}.ph-drop{animation:phFall .35s linear infinite}@keyframes phShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}.ph-wet{animation:phShake .25s linear infinite}'}</style>
         </defs>
         <rect width={W} height={H} fill="#0f172a" />

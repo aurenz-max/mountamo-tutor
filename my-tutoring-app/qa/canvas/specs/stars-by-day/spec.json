@@ -14,7 +14,8 @@
     "Eval heal 11-22: problem 1 goal, drawing and scene share one line: the patterns show in full only once the Sun is 5 degrees under the ground, and just above that they are a faint glimmer; a Sun at the ground edge drew the Dipper at 0.6 yet failed.",
     "Eval heal 11-22: the pin lands where the child taps and counts anywhere on the pattern (its stars' box plus a 24px margin); it snapped to cell centres and a pin on the Big Dipper's end star was refused.",
     "Eval heal 11-22 (round 3): a tree, a house, a pine tree and a cow stand on the hill by day and by night, so the child can remember a pattern as over one of them instead of pinning a blank sky from memory.",
-    "Eval heal 11-22 (round 3): a pin on the pattern stays right when the child makes night again to check; the goal needed the Sun up at Check."
+    "Eval heal 11-22 (round 3): a pin on the pattern stays right when the child makes night again to check; the goal needed the Sun up at Check.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

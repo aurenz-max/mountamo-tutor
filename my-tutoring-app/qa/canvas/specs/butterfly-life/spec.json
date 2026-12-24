@@ -12,7 +12,8 @@
   "The child runs the life cycle instead of ordering pictures of it (How It Grows, the nearest canvas, puts stages in a row). Tapping the sun lets a day go by, with a short night, and the world does what a monarch does that day.",
   "Each stage needs its own thing, and the world shows when it does not get it: a caterpillar on the rose or the twig eats nothing and stays small; a big caterpillar on the milkweed keeps eating and never changes; a butterfly on the rose drinks nectar and lays no eggs.",
   "The milkweed leaves show bites where the caterpillar ate, so the cause of its growth stays on screen.",
-  "Each miss is a real idea: any leaf will do, a caterpillar grows wings by eating more, a butterfly lays eggs on the prettiest flower."
+  "Each miss is a real idea: any leaf will do, a caterpillar grows wings by eating more, a butterfly lays eggs on the prettiest flower.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
  ],
  "serves": {
   "grades": [

@@ -226,8 +226,8 @@ function Display({ params, lumina }) {
             <stop offset="1" stopColor="#000" stopOpacity="0.25" />
           </linearGradient>
           <linearGradient id="btTable" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0" stopColor="#c58b3c" />
-            <stop offset="1" stopColor="#9a6327" />
+            <stop offset="0" stopColor="#543419" />
+            <stop offset="1" stopColor="#402712" />
           </linearGradient>
           <linearGradient id="btRamp" x1="0" y1="0" x2="1" y2="0">
             <stop offset="0" stopColor="#fcd34d" />

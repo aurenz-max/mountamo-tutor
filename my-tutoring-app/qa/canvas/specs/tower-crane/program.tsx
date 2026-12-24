@@ -146,7 +146,7 @@ function Display({ params, lumina }) {
     <Panel title="Tower Crane" caption="Drag concrete blocks from the yard onto the counter-jib. Drag a block back to the yard to take it off. Tap Lift to try it.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="tc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#7dd3fc" /><stop offset="1" stopColor="#e0f2fe" /></linearGradient>
+          <linearGradient id="tc-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="tc-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.2" /><stop offset="1" stopColor="#000" stopOpacity="0.25" /></linearGradient>
           <clipPath id="tc-clip"><rect x="10" y="10" width={W - 20} height={GY + 14} rx="14" /></clipPath>
         </defs>
@@ -164,7 +164,7 @@ function Display({ params, lumina }) {
           <rect x="10" y={GY} width={W - 20} height="14" fill="#a16207" />
           <rect x="10" y={GY} width={W - 20} height="4" fill="#ca8a04" />
           <g style={{ pointerEvents: 'none' }}>
-            {Array.from({ length: 6 }, (_, i) => <rect key={i} x={20 + i * 34} y={GY - 30} width="4" height="30" fill="#475569" />)}
+            {Array.from({ length: 6 }, (_, i) => <rect key={i} x={20 + i * 34} y={GY - 30} width="4" height="30" fill="#94a3b8" />)}
             <path d={`M 20 ${GY - 26} H 194 M 20 ${GY - 12} H 194`} stroke="#f97316" strokeWidth="3" />
           </g>
           <ellipse cx={X0} cy={GY + 2} rx="70" ry="6" fill="#000" opacity="0.2" style={{ pointerEvents: 'none' }} />
@@ -216,7 +216,7 @@ function Display({ params, lumina }) {
             {/* the board's cells, unseen, so plays can aim */}
             <rect {...b.board()} x={X0 - 6.5 * S} y={DY - ROWS * S} width={COLS * S} height={ROWS * S} fill="transparent" />
             {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={X0 - 6.5 * S + c * S} y={DY - (r + 1) * S} width={S} height={S} fill="none" style={{ pointerEvents: 'none' }} />; })}
-            {b.ghost && <rect x={X0 - 6.5 * S + b.ghost.col * S} y={DY - (b.ghost.row + 1) * S} width={S} height={S} rx="4" fill="none" stroke="#475569" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
+            {b.ghost && <rect x={X0 - 6.5 * S + b.ghost.col * S} y={DY - (b.ghost.row + 1) * S} width={S} height={S} rx="4" fill="none" stroke="#94a3b8" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
             {b.pieces.map((p) => {
               if (b.held && b.held.id === p.id) return null;
               const r = b.rect(p);

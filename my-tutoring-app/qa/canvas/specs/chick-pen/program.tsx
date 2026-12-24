@@ -88,11 +88,11 @@ function Display({ params, lumina }) {
     const across = w >= h;
     return <g>
       {across
-        ? <g><rect x={x + 3} y={y + h / 2 - 9} width={w - 6} height="6" rx="3" fill="#a16207" stroke="#451a03" strokeWidth="1.5" /><rect x={x + 3} y={y + h / 2 + 3} width={w - 6} height="6" rx="3" fill="#a16207" stroke="#451a03" strokeWidth="1.5" /></g>
-        : <g><rect x={x + w / 2 - 9} y={y + 3} width="6" height={h - 6} rx="3" fill="#a16207" stroke="#451a03" strokeWidth="1.5" /><rect x={x + w / 2 + 3} y={y + 3} width="6" height={h - 6} rx="3" fill="#a16207" stroke="#451a03" strokeWidth="1.5" /></g>}
+        ? <g><rect x={x + 3} y={y + h / 2 - 9} width={w - 6} height="6" rx="3" fill="#a16207" stroke="#ffc46e" strokeWidth="1.5" /><rect x={x + 3} y={y + h / 2 + 3} width={w - 6} height="6" rx="3" fill="#a16207" stroke="#ffc46e" strokeWidth="1.5" /></g>
+        : <g><rect x={x + w / 2 - 9} y={y + 3} width="6" height={h - 6} rx="3" fill="#a16207" stroke="#ffc46e" strokeWidth="1.5" /><rect x={x + w / 2 + 3} y={y + 3} width="6" height={h - 6} rx="3" fill="#a16207" stroke="#ffc46e" strokeWidth="1.5" /></g>}
       {Array.from({ length: Math.round(Math.max(w, h) / CELL) }, (_, i) => {
         const cx = across ? x + (i + 0.5) * (w / Math.round(w / CELL)) : x + w / 2, cy = across ? y + h / 2 : y + (i + 0.5) * (h / Math.round(h / CELL));
-        return <circle key={i} cx={cx} cy={cy} r="9" fill="#78350f" stroke="#451a03" strokeWidth="2" />;
+        return <circle key={i} cx={cx} cy={cy} r="9" fill="#78350f" stroke="#ffa26e" strokeWidth="2" />;
       })}
     </g>;
   };
@@ -103,7 +103,7 @@ function Display({ params, lumina }) {
     <Panel title="Pen for the Chicks" caption="Drag fence pieces from the bin into the yard. Drag a piece back to the bin to take it off. Tap Fox! to see if the fox can get in.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <pattern id="cp-grass" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#86efac" /><path d="M 4 16 l 2 -6 l 2 6 M 14 8 l 2 -6 l 2 6" stroke="#4ade80" strokeWidth="2" fill="none" /></pattern>
+          <pattern id="cp-grass" width="22" height="22" patternUnits="userSpaceOnUse"><rect width="22" height="22" fill="#1f5a40" /><path d="M 4 16 l 2 -6 l 2 6 M 14 8 l 2 -6 l 2 6" stroke="#2f8a5c" strokeWidth="2" fill="none" /></pattern>
         </defs>
         <rect width={W} height={H} fill="#0f172a" />
         <rect x={BX - 12} y={BY - 12} width={COLS * CELL + 24} height={ROWS * CELL + 24} rx="14" fill="#65a30d" />
@@ -114,7 +114,7 @@ function Display({ params, lumina }) {
           {Array.from({ length: ROWS + 1 }, (_, i) => <path key={'h' + i} d={`M ${BX} ${BY + i * CELL} H ${BX + COLS * CELL}`} stroke="#14532d" />)}
         </g>
         {pond && <g style={{ pointerEvents: 'none' }}>
-          <rect x={xOf(pond.col) + 2} y={yOf(pond.row + pond.h - 1) + 2} width={pond.w * CELL - 4} height={pond.h * CELL - 4} rx="22" fill="#38bdf8" stroke="#0369a1" strokeWidth="3" />
+          <rect x={xOf(pond.col) + 2} y={yOf(pond.row + pond.h - 1) + 2} width={pond.w * CELL - 4} height={pond.h * CELL - 4} rx="22" fill="#38bdf8" stroke="#6ed2ff" strokeWidth="3" />
           <text x={xOf(pond.col) + pond.w * CELL / 2} y={yOf(pond.row + pond.h - 1) + pond.h * CELL / 2 + 8} textAnchor="middle" fontSize="24">🦆</text>
         </g>}
         {chicks.map(([c, r], i) => { const m = mid(c, r); return <text key={i} x={m.x} y={m.y + 11} textAnchor="middle" fontSize="30" style={{ pointerEvents: 'none' }}>🐥</text>; })}

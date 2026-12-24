@@ -111,10 +111,10 @@ function Display({ params, lumina }) {
   const wheel = x => (
     <g transform={'translate(' + x + ' 305)'}>
       <g style={{ transform: 'rotate(' + turn + 'deg)', transition: roll ? 'transform 1.05s ease-in-out' : 'none' }}>
-        <circle r="24" fill="#475569" stroke="#1e293b" strokeWidth="3" />
-        <circle r="17" fill="#fde68a" stroke="#b45309" strokeWidth="3" />
+        <circle r="24" fill="#475569" stroke="#6eaaff" strokeWidth="3" />
+        <circle r="17" fill="#fde68a" stroke="#ffe26e" strokeWidth="3" />
         {[0, 60, 120].map(a => <path key={a} d="M -16 0 H 16" stroke="#b45309" strokeWidth="4" strokeLinecap="round" transform={'rotate(' + a + ')'} />)}
-        <circle r="6" fill="#ef4444" stroke="#991b1b" strokeWidth="2.5" />
+        <circle r="6" fill="#ef4444" stroke="#ff6e6e" strokeWidth="2.5" />
       </g>
     </g>
   );
@@ -134,13 +134,13 @@ function Display({ params, lumina }) {
         <Art.Scene w={W} h={H} place="meadow" ground={200} sun={{ x: mx(80), y: 58 }} clouds={0} life={false} decor={false}>
           <g style={{ pointerEvents: 'none' }}><Art.Cloud x={mx(300)} y={70} s={0.9} /><Art.Cloud x={mx(470)} y={110} s={0.7} /></g>
           <g style={{ pointerEvents: 'none' }} transform={left ? 'translate(' + W + ' 0) scale(-1 1)' : undefined}>
-            <path d="M 0 278 Q 340 264 680 278 V 330 Q 340 344 0 330 Z" fill="#ecd19a" stroke="#c49a55" strokeWidth="3" />
+            <path d="M 0 278 Q 340 264 680 278 V 330 Q 340 344 0 330 Z" fill="#673f1e" stroke="#c49a55" strokeWidth="3" />
             {/* the little house the road leads to */}
             <Art.Shadow x={628} y={262} w={110} />
-            <rect x="592" y="196" width="74" height="68" rx="4" fill="#fef3c7" stroke="#b45309" strokeWidth="3" /><rect x="592" y="196" width="74" height="68" rx="4" fill={Art.fill.shade} />
-            <path d="M 580 200 L 629 150 L 676 200 Z" fill="#ef4444" stroke="#991b1b" strokeWidth="3" strokeLinejoin="round" /><path d="M 580 200 L 629 150 L 676 200 Z" fill={Art.fill.shade} />
-            <path d="M 602 264 V 232 Q 614 218 626 232 V 264 Z" fill="#92400e" stroke="#451a03" strokeWidth="3" />
-            <rect x="636" y="214" width="20" height="20" rx="3" fill="#bae6fd" stroke="#b45309" strokeWidth="3" />
+            <rect x="592" y="196" width="74" height="68" rx="4" fill="#fef3c7" stroke="#ffe26e" strokeWidth="3" /><rect x="592" y="196" width="74" height="68" rx="4" fill={Art.fill.shade} />
+            <path d="M 580 200 L 629 150 L 676 200 Z" fill="#ef4444" stroke="#ff6e6e" strokeWidth="3" strokeLinejoin="round" /><path d="M 580 200 L 629 150 L 676 200 Z" fill={Art.fill.shade} />
+            <path d="M 602 264 V 232 Q 614 218 626 232 V 264 Z" fill="#2a180c" stroke="#ffa56e" strokeWidth="3" />
+            <rect x="636" y="214" width="20" height="20" rx="3" fill="#bae6fd" stroke="#6ecdff" strokeWidth="3" />
           </g>
 
           {spot('place-wagon')}
@@ -151,13 +151,13 @@ function Display({ params, lumina }) {
 
           <g style={{ ...rolling, pointerEvents: 'none' }}>
             <g transform={left ? 'translate(' + W + ' 0) scale(-1 1)' : undefined}>
-              <path d={body} fill="#dc2626" stroke="#7f1d1d" strokeWidth="3" strokeLinejoin="round" />
+              <path d={body} fill="#dc2626" stroke="#ff6e6e" strokeWidth="3" strokeLinejoin="round" />
               <path d={body} fill={Art.fill.shade} />
-              <rect x="144" y="256" width="182" height="12" rx="6" fill="#fff3d6" stroke="#b45309" strokeWidth="3" />
+              <rect x="144" y="256" width="182" height="12" rx="6" fill="#fff3d6" stroke="#ffd56e" strokeWidth="3" />
               {/* the handle reaches forward to paw height */}
               <path d="M 312 294 L 420 274" stroke="#7a4a1e" strokeWidth="11" strokeLinecap="round" />
               <path d="M 312 294 L 420 274" stroke="#c98a45" strokeWidth="6" strokeLinecap="round" />
-              <rect x="414" y="262" width="56" height="17" rx="8.5" fill="#c98a45" stroke="#7a4a1e" strokeWidth="3" />
+              <rect x="414" y="262" width="56" height="17" rx="8.5" fill="#c98a45" stroke="#ffba6e" strokeWidth="3" />
             </g>
             {wheel(mx(184))}
             {wheel(mx(288))}
@@ -170,7 +170,7 @@ function Display({ params, lumina }) {
 
           {/* with somebody at the handle, the grip lies across them and both paws hold it */}
           {puller && dnd.held !== id(puller) && <g style={{ ...rolling, pointerEvents: 'none' }}>
-            <rect x={mx(440) - 28} y="262" width="56" height="17" rx="8.5" fill="#c98a45" stroke="#7a4a1e" strokeWidth="3" />
+            <rect x={mx(440) - 28} y="262" width="56" height="17" rx="8.5" fill="#c98a45" stroke="#ffba6e" strokeWidth="3" />
             {[-17, 17].map(dx => <ellipse key={dx} cx={mx(440) + dx} cy="270" rx="9" ry="11" fill={FUR[puller] || FUR.bear} stroke="#3b2410" strokeWidth="3" />)}
           </g>}
         </Art.Scene>

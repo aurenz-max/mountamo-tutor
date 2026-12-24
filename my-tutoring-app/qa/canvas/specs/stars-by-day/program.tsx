@@ -25,7 +25,7 @@ function Display({ params, lumina }) {
   // The patterns count as seen only when drawn in full: the goal, the drawing and the scene use this one line.
   const starsShow = elev <= -5;
   const mix = (a, b) => Math.round(a + (b - a) * t);
-  const sky = 'rgb(' + mix(2, 56) + ',' + mix(6, 189) + ',' + mix(23, 248) + ')';
+  const sky = 'rgb(' + mix(2, 28) + ',' + mix(6, 110) + ',' + mix(23, 196) + ')';
 
   const SHAPES = {
     dipper: [[-70, -20], [-40, -14], [-12, -2], [14, 8], [22, 40], [60, 46], [64, 12]],

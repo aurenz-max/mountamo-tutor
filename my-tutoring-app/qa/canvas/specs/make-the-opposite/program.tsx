@@ -44,10 +44,10 @@ function Display({ params, lumina }) {
     if (thing === 'bear') {
       const k = [0.28, 0.62, 0.84, 1.04, 1.25][s.size ?? 2], c = COLORS[s.color ?? 0];
       return <g>
-        <ellipse cx={cx} cy={ground - 48 * k} rx={46 * k} ry={50 * k} fill={c} stroke="#0f172a" strokeWidth="2" />
-        <circle cx={cx} cy={ground - 118 * k} r={32 * k} fill={c} stroke="#0f172a" strokeWidth="2" />
-        <circle cx={cx - 24 * k} cy={ground - 144 * k} r={11 * k} fill={c} stroke="#0f172a" strokeWidth="2" />
-        <circle cx={cx + 24 * k} cy={ground - 144 * k} r={11 * k} fill={c} stroke="#0f172a" strokeWidth="2" />
+        <ellipse cx={cx} cy={ground - 48 * k} rx={46 * k} ry={50 * k} fill={c} stroke={Art.line(c)} strokeWidth="2" />
+        <circle cx={cx} cy={ground - 118 * k} r={32 * k} fill={c} stroke={Art.line(c)} strokeWidth="2" />
+        <circle cx={cx - 24 * k} cy={ground - 144 * k} r={11 * k} fill={c} stroke={Art.line(c)} strokeWidth="2" />
+        <circle cx={cx + 24 * k} cy={ground - 144 * k} r={11 * k} fill={c} stroke={Art.line(c)} strokeWidth="2" />
         <ellipse cx={cx} cy={ground - 108 * k} rx={13 * k} ry={9 * k} fill="#fde68a" />
         <circle cx={cx} cy={ground - 111 * k} r={4 * k} fill="#0f172a" />
         <circle cx={cx - 11 * k} cy={ground - 126 * k} r={3.5 * k} fill="#0f172a" /><circle cx={cx + 11 * k} cy={ground - 126 * k} r={3.5 * k} fill="#0f172a" />
@@ -67,7 +67,7 @@ function Display({ params, lumina }) {
       return <g>
         <rect x={cx - dw / 2 - 10} y={top - 10} width={dw + 20} height="210" fill="#334155" />
         <rect x={cx - dw / 2} y={top} width={dw} height="200" fill={o ? '#fde68a' : '#0f172a'} />
-        <path d={`M${cx - dw / 2} ${top} l${panel} ${o ? 14 : 0} v${200 - (o ? 28 : 0)} l${-panel} ${o ? 14 : 0} z`} fill={c} stroke="#0f172a" strokeWidth="2" />
+        <path d={`M${cx - dw / 2} ${top} l${panel} ${o ? 14 : 0} v${200 - (o ? 28 : 0)} l${-panel} ${o ? 14 : 0} z`} fill={c} stroke={Art.line(c)} strokeWidth="2" />
         <circle cx={cx - dw / 2 + panel - 12} cy={top + 104} r="5" fill="#fbbf24" />
       </g>;
     }

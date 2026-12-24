@@ -82,10 +82,10 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="rpShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.3" /></linearGradient>
-          <linearGradient id="rpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#60a5fa" /><stop offset="1" stopColor="#dbeafe" /></linearGradient>
-          <linearGradient id="rpGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#65a30d" /><stop offset="1" stopColor="#3f6212" /></linearGradient>
-          <linearGradient id="rpWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#c8894b" /><stop offset="1" stopColor="#8a5426" /></linearGradient>
-          <pattern id="rpCheck" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#fef2f2" /><rect width="20" height="20" fill="#ef4444" opacity="0.75" /><rect x="20" y="20" width="20" height="20" fill="#ef4444" opacity="0.75" /><rect width="40" height="20" fill="#ef4444" opacity="0.18" /></pattern>
+          <linearGradient id="rpSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
+          <linearGradient id="rpGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#163524" /><stop offset="1" stopColor="#0e2318" /></linearGradient>
+          <linearGradient id="rpWood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#5a371b" /><stop offset="1" stopColor="#3a2411" /></linearGradient>
+          <pattern id="rpCheck" width="40" height="40" patternUnits="userSpaceOnUse"><rect width="40" height="40" fill="#5a1f2c" /><rect width="20" height="20" fill="#a82a34" opacity="0.75" /><rect x="20" y="20" width="20" height="20" fill="#a82a34" opacity="0.75" /><rect width="40" height="20" fill="#ef4444" opacity="0.18" /></pattern>
           <style>{`.rpHop{animation:rpHop .55s ease-out}@keyframes rpHop{0%{transform:translateY(0)}35%{transform:translateY(-26px)}65%{transform:translateY(0)}82%{transform:translateY(-8px)}100%{transform:translateY(0)}}.rpPlop{animation:rpPlop .4s ease-out;transform-box:fill-box;transform-origin:50% 50%}@keyframes rpPlop{40%{transform:scale(1.06)}100%{transform:scale(1)}}`}</style>
         </defs>
         {/* the garden: sky, hills, a fence, grass, a wooden board at the left and a picnic blanket at the right */}
@@ -94,15 +94,15 @@ function Display({ params, lumina }) {
           <rect width={W} height={H} rx="14" fill="url(#rpSky)" />
           <circle cx="610" cy="46" r="22" fill="#fde047" /><circle cx="610" cy="46" r="32" fill="#fde047" opacity="0.25" />
           {[[150, 40], [420, 58]].map(([x, y]) => <g key={x} fill="#fff" opacity="0.9"><ellipse cx={x} cy={y} rx="36" ry="13" /><ellipse cx={x + 22} cy={y - 8} rx="22" ry="13" /><ellipse cx={x - 18} cy={y - 5} rx="17" ry="10" /></g>)}
-          <path d={`M 0 ${GRASS} Q 140 ${GRASS - 50} 300 ${GRASS - 12} T ${W} ${GRASS - 22} V ${GRASS + 20} H 0 Z`} fill="#84cc16" opacity="0.7" />
-          {Array.from({ length: 18 }, (_, i) => <g key={i}><rect x={i * 40 + 8} y={GRASS - 44} width="18" height="56" rx="3" fill="#fef3c7" stroke="#a16207" strokeOpacity="0.4" /><path d={`M ${i * 40 + 8} ${GRASS - 40} l 9 -10 l 9 10`} fill="#fef3c7" /></g>)}
-          <rect y={GRASS - 30} width={W} height="8" fill="#fde68a" /><rect y={GRASS - 8} width={W} height="8" fill="#fde68a" />
+          <path d={`M 0 ${GRASS} Q 140 ${GRASS - 50} 300 ${GRASS - 12} T ${W} ${GRASS - 22} V ${GRASS + 20} H 0 Z`} fill="#1f5a45" />
+          {Array.from({ length: 18 }, (_, i) => <g key={i}><rect x={i * 40 + 8} y={GRASS - 44} width="18" height="56" rx="3" fill="#fef3c7" stroke="#ffe26e" strokeOpacity="0.4" /><path d={`M ${i * 40 + 8} ${GRASS - 40} l 9 -10 l 9 10`} fill="#fef3c7" /></g>)}
+          <rect y={GRASS - 30} width={W} height="8" fill="#673f1e" /><rect y={GRASS - 8} width={W} height="8" fill="#673f1e" />
           <path d={`M 0 ${GRASS} H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="url(#rpGrass)" />
           {Array.from({ length: 30 }, (_, i) => <path key={i} d={`M ${(i * 53) % W} ${GRASS + 20 + ((i * 37) % 260)} l 3 -9 l 3 9`} fill="none" stroke="#a3e635" strokeWidth="2" opacity="0.6" />)}
           <rect x="18" y={rowY(0) - 70} width="276" height={rowY(keys.length - 1) - rowY(0) + 140} rx="14" fill="#000" opacity="0.22" transform="translate(5 6)" />
           <rect x="18" y={rowY(0) - 70} width="276" height={rowY(keys.length - 1) - rowY(0) + 140} rx="14" fill="url(#rpWood)" stroke="#5b3410" strokeWidth="2.5" />
           {keys.map((_, k) => k > 0 && <path key={k} d={`M 30 ${(rowY(k - 1) + rowY(k)) / 2} H 282`} stroke="#5b3410" strokeWidth="2" opacity="0.5" />)}
-          {[34, 278].map(x => [rowY(0) - 56, rowY(keys.length - 1) + 56].map(y => <circle key={x + '-' + y} cx={x} cy={y} r="4" fill="#fcd34d" stroke="#78350f" />))}
+          {[34, 278].map(x => [rowY(0) - 56, rowY(keys.length - 1) + 56].map(y => <circle key={x + '-' + y} cx={x} cy={y} r="4" fill="#fcd34d" stroke="#ffdd6e" />))}
           <path d={`M 316 ${H - 30} L 340 ${GRASS + 18} H 656 L 670 ${H - 30} Z`} fill="#000" opacity="0.2" transform="translate(4 6)" />
           <path d={`M 316 ${H - 30} L 340 ${GRASS + 18} H 656 L 670 ${H - 30} Z`} fill="url(#rpCheck)" stroke="#b91c1c" strokeWidth="2" />
         </g>

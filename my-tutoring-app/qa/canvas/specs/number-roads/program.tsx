@@ -35,7 +35,7 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <defs><linearGradient id="nrGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a6d98a" /><stop offset="1" stopColor="#7cbf5e" /></linearGradient><clipPath id="nrView"><rect width={W} height={H} rx="14" /></clipPath></defs>
+        <defs><linearGradient id="nrGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1a412c" /><stop offset="1" stopColor="#1a412c" /></linearGradient><clipPath id="nrView"><rect width={W} height={H} rx="14" /></clipPath></defs>
         <g clipPath="url(#nrView)" style={{ pointerEvents: 'none' }}>
           <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#nrGrass)" />
           {Array.from({ length: 22 }, (_, i) => <path key={i} d={`M ${18 + ((i * i * 37 + i * 97) % 640)} ${24 + ((i * i * 53 + i * 31) % 420)} l -4 -9 m 4 9 l 0 -12 m 0 12 l 5 -8`} stroke="#4d9a3a" strokeWidth="2.5" strokeLinecap="round" opacity="0.6" />)}
@@ -45,11 +45,11 @@ function Display({ params, lumina }) {
           {!thin && strokes.map((st, s) => <path key={s} d={st.d} fill="none" stroke="#f8fafc" strokeWidth="4" strokeDasharray="14 14" strokeLinecap="round" />)}
           {strokes.slice(0, done).map((st, s) => <path key={s} d={st.d} fill="none" stroke="#facc15" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />)}
           {cur && prog > 0 && <path d={'M ' + cur.pts.slice(0, idx + 1).map(p => p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join(' L ')} fill="none" stroke="#facc15" strokeWidth="24" strokeLinecap="round" strokeLinejoin="round" />}
-          {cur && <circle cx={cur.pts[0][0]} cy={cur.pts[0][1]} r="34" fill="#22c55e" stroke="#14532d" strokeWidth="3" opacity="0.9" />}
+          {cur && <circle cx={cur.pts[0][0]} cy={cur.pts[0][1]} r="34" fill="#22c55e" stroke="#6effa3" strokeWidth="3" opacity="0.9" />}
           {ways.map(w => <circle key={w.id} id={w.id} cx={w.p[0]} cy={w.p[1]} r="3" fill="#fff" fillOpacity="0.001" />)}
         </g>
         <g id="car" onPointerDown={grab} style={{ cursor: 'grab', touchAction: 'none' }} transform={`translate(${car[0]} ${car[1]})`}><circle r="42" fill="#fff" fillOpacity="0.001" /><g transform={`rotate(${turn})`} style={{ pointerEvents: 'none' }}>
-          <rect x="-28" y="-15" width="60" height="38" rx="12" fill="#000" opacity="0.25" />{[[-18, -20], [14, -20], [-18, 14], [14, 14]].map(([x, y], i) => <rect key={i} x={x} y={y} width="14" height="7" rx="3" fill="#111827" />)}<rect x="-30" y="-18" width="60" height="36" rx="12" fill="#ef4444" stroke="#7f1d1d" strokeWidth="3" /><rect x="-12" y="-13" width="26" height="26" rx="7" fill="#b91c1c" /><path d="M 14 -11 Q 21 0 14 11 L 9 8 V -8 Z" fill="#bae6fd" /><circle cx="27" cy="-10" r="3.5" fill="#fef9c3" /><circle cx="27" cy="10" r="3.5" fill="#fef9c3" /></g></g>
+          <rect x="-28" y="-15" width="60" height="38" rx="12" fill="#000" opacity="0.25" />{[[-18, -20], [14, -20], [-18, 14], [14, 14]].map(([x, y], i) => <rect key={i} x={x} y={y} width="14" height="7" rx="3" fill="#111827" />)}<rect x="-30" y="-18" width="60" height="36" rx="12" fill="#ef4444" stroke="#ff6e6e" strokeWidth="3" /><rect x="-12" y="-13" width="26" height="26" rx="7" fill="#b91c1c" /><path d="M 14 -11 Q 21 0 14 11 L 9 8 V -8 Z" fill="#bae6fd" /><circle cx="27" cy="-10" r="3.5" fill="#fef9c3" /><circle cx="27" cy="10" r="3.5" fill="#fef9c3" /></g></g>
       </svg>
     </Panel>
   );

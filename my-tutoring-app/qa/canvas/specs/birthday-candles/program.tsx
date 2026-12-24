@@ -12,14 +12,14 @@ function Display({ params, lumina }) {
   return (
     <Panel>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
-        <defs><linearGradient id="bcIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff1f6" /><stop offset="1" stopColor="#fbcfe0" /></linearGradient><linearGradient id="bcSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f7a8c4" /><stop offset="1" stopColor="#d9668f" /></linearGradient><clipPath id="bcView"><rect width={W} height={H} rx="14" /></clipPath></defs>
+        <defs><linearGradient id="bcIce" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff1f6" /><stop offset="1" stopColor="#fbcfe0" /></linearGradient><linearGradient id="bcSide" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#862749" /><stop offset="1" stopColor="#691f39" /></linearGradient><clipPath id="bcView"><rect width={W} height={H} rx="14" /></clipPath></defs>
         <g clipPath="url(#bcView)">
           <g style={{ pointerEvents: 'none' }}>
-            <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="#dbeafe" />{Array.from({ length: 9 }, (_, i) => <rect key={i} x={i * 80 + 20} width="36" height={H} fill="#bfdbfe" opacity="0.6" />)}
+            <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="#244a7d" />{Array.from({ length: 9 }, (_, i) => <rect key={i} x={i * 80 + 20} width="36" height={H} fill="#bfdbfe" opacity="0.07" />)}
             <path d="M 0 18 Q 170 58 340 18 T 680 18" stroke="#64748b" strokeWidth="3" fill="none" />{[40, 110, 180, 250, 320].map((x, i) => <path key={x} d={`M ${x - 16} ${18 + 19 * Math.sin((x / 340) * Math.PI)} h 32 l -16 30 Z`} fill={COL[i]} />)}
-            <path d="M 0 410 H 680 V 470 H 0 Z" fill="#b7793e" /><path d="M 0 410 H 680" stroke="#d6a36a" strokeWidth="10" />
+            <path d="M 0 410 H 680 V 470 H 0 Z" fill="#3e2815" /><path d="M 0 410 H 680" stroke="#d6a36a" strokeWidth="10" />
             <Buddy kind={kind} x={200} y={250} size={1.06} mood="happy" act={taps ? 'nod' : null} actKey={taps} />
-            <g transform="translate(440 132)"><rect x="-72" y="-74" width="152" height="158" rx="16" fill="#000" opacity="0.16" /><rect x="-76" y="-80" width="152" height="158" rx="16" fill="#fffdf5" stroke="#2563eb" strokeWidth="7" /><text y="4" textAnchor="middle" dominantBaseline="central" fontSize="124" fontWeight="700" fontFamily="'Trebuchet MS', Verdana, sans-serif" fill="#1e3a8a">{age}</text></g>
+            <g transform="translate(440 132)"><rect x="-72" y="-74" width="152" height="158" rx="16" fill="#000" opacity="0.16" /><rect x="-76" y="-80" width="152" height="158" rx="16" fill="#fffdf5" stroke="#cbd5e1" strokeWidth="7" /><text y="4" textAnchor="middle" dominantBaseline="central" fontSize="124" fontWeight="700" fontFamily="'Trebuchet MS', Verdana, sans-serif" fill="#1e3a8a">{age}</text></g>
             <path d="M 88 328 V 396 Q 88 448 340 448 Q 592 448 592 396 V 328 Z" fill="url(#bcSide)" stroke="#9d3b63" strokeWidth="4" /><ellipse cx="340" cy="328" rx="252" ry="92" fill="url(#bcIce)" stroke="#9d3b63" strokeWidth="4" />
           </g>
           {Array.from({ length: 10 }, (_, i) => <g key={i} id={'place-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer' }}>

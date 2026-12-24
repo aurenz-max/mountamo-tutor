@@ -51,7 +51,7 @@ function Display({ params, lumina }) {
             <ellipse cy="236" rx="60" ry="62" fill={fur} {...ln} /><ellipse cy="240" rx="36" ry="42" fill="#f3d9b1" /><circle cy="122" r="62" fill={fur} {...ln} /><ellipse cy="144" rx="31" ry="23" fill="#f3d9b1" /><ellipse cy="134" rx="11" ry="8" fill="#1c1917" /><path d="M -13 150 Q 0 161 13 150" fill="none" stroke="#1c1917" strokeWidth="4" strokeLinecap="round" />{[-25, 25].map(x => <g key={x}><circle cx={x} cy="114" r="8" fill="#1c1917" /><circle cx={x + 2.5} cy="111" r="2.8" fill="#fff" /></g>)}
           </g>
           {/* the pegs */}
-          <path d={`M 0 328 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#e9c9a0" /><path d={`M 0 328 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={Art.fill.woodLight} /><rect y="324" width={W} height="14" fill={Art.fill.wood} />{all.map(i => <g key={i}><rect x={BX + (i - 1) * 190 - 68} y="344" width="136" height="108" rx="16" fill="#fff7ed" stroke="#a16207" strokeWidth="3" /></g>)}
+          <path d={`M 0 328 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill="#683f1e" /><path d={`M 0 328 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={Art.fill.woodLight} /><rect y="324" width={W} height="14" fill={Art.fill.wood} />{all.map(i => <g key={i}><rect x={BX + (i - 1) * 190 - 68} y="344" width="136" height="108" rx="16" fill="#fff7ed" stroke="#cbd5e1" strokeWidth="3" /></g>)}
         </g>
         <rect id="bear" x={BX - 10} y="206" width="20" height="20" fill="#fff" fillOpacity="0.001" style={{ pointerEvents: 'none' }} />
         <Art.Burst x={BX} y={170} kind="pop" play={dons || null} color="#fde68a" size={1.4} />

@@ -68,7 +68,7 @@ function Display({ params, lumina }) {
     if (thing === 'banana') return <g>
       <path d="M 252 92 Q 286 236 448 176 Q 456 168 446 158 Q 312 186 282 86 Z" style={paintStyle} stroke={ink} strokeWidth="5" strokeLinejoin="round" />
       <path d="M 252 92 Q 286 236 448 176 Q 456 168 446 158 Q 312 186 282 86 Z" fill="url(#ppShade)" />
-      <path d="M 266 84 L 262 62 L 280 60 L 282 86 Z" fill="#78350f" stroke={ink} strokeWidth="3" />
+      <path d="M 266 84 L 262 62 L 280 60 L 282 86 Z" fill="#78350f" stroke={Art.line('#78350f')} strokeWidth="3" />
       <path d="M 300 168 Q 340 200 420 178" fill="none" stroke={ink} strokeOpacity="0.35" strokeWidth="3" />
     </g>;
     if (thing === 'frog') return <g>
@@ -142,11 +142,11 @@ function Display({ params, lumina }) {
         </defs>
         <Art.Scene w={W} h={H} place="room" ground={TABLE} wall="#fde9c8" window={false} life={false}>
         <g style={{ pointerEvents: 'none' }}>
-          {Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 70 + 20} width="34" height={TABLE} fill="#f5c98a" opacity="0.28" />)}
+          {Array.from({ length: 10 }, (_, i) => <rect key={i} x={i * 70 + 20} width="34" height={TABLE} fill="#f5c98a" opacity="0.06" />)}
           {/* the table */}
           <rect y={TABLE} width={W} height={H - TABLE} fill={Art.fill.wood} />
           <rect y={TABLE} width={W} height={H - TABLE} fill="#fff" opacity="0.12" />
-          <rect y={TABLE - 6} width={W} height="10" fill="#e0b47e" />
+          <rect y={TABLE - 6} width={W} height="10" fill="#5c381b" />
           {Array.from({ length: 4 }, (_, i) => <path key={i} d={`M 0 ${TABLE + 30 + i * 34} Q 340 ${TABLE + 22 + i * 34} ${W} ${TABLE + 34 + i * 34}`} fill="none" stroke="#7c4a1e" strokeOpacity="0.25" strokeWidth="2" />)}
           {mode === 'picture' && <g>
             {/* the easel and its paper */}

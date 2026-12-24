@@ -34,7 +34,7 @@ function Display({ params, lumina }) {
         </g>
         <rect {...dnd.zone('board')} x={BOARD.x} y={BOARD.y} width={BOARD.w} height={BOARD.h} rx="6" fill="#2f6b58" stroke={dnd.hover ? '#e2f3ec' : '#1e4a3c'} strokeWidth="4" style={{ cursor: dnd.picked ? 'pointer' : 'default' }} />
         <g style={{ pointerEvents: 'none' }}>
-          <rect y="318" width={W} height={H - 318} fill="#dfae76" /><rect y="318" width={W} height={H - 318} fill={Art.fill.shade} opacity="0.7" /><path d="M 0 318 H 680" stroke="#8a5426" strokeWidth="6" />
+          <rect y="318" width={W} height={H - 318} fill="#5a371a" /><rect y="318" width={W} height={H - 318} fill={Art.fill.shade} opacity="0.7" /><path d="M 0 318 H 680" stroke="#8a5426" strokeWidth="6" />
           <g transform={`translate(${LX} ${LY})`}>{stick('M 0 0 V 160', '#e8b04a')}</g>
         </g>
         {parts.map((k, i) => { const id = ids[i], p = PART[k], inb = !!dnd.at[id], [x, y, w, h] = p.box, held = dnd.held === id, cx = x + w / 2, cy = y + h / 2, s = inb ? 1 : k === 'big' ? 0.62 : 0.8, q = dnd.pos(id, inb ? { x: LX + cx, y: LY + cy } : home(i)), pw = Math.max(w + 30, inb ? 40 : 92 / s), ph = Math.max(h + 30, inb ? 40 : 92 / s);

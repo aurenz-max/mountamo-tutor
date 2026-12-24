@@ -36,7 +36,7 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <style>{'@keyframes faShake { 0%,100% { transform: translateX(0) } 25% { transform: translateX(-8px) } 75% { transform: translateX(8px) } }'}</style>
-          <linearGradient id="faGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#a6d68a" /><stop offset="1" stopColor="#7dbb60" /></linearGradient>
+          <linearGradient id="faGrass" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1a412c" /><stop offset="1" stopColor="#1a412c" /></linearGradient>
           <clipPath id="faView"><rect width={W} height={H} rx="14" /></clipPath>
         </defs>
         <g clipPath="url(#faView)">
@@ -45,14 +45,14 @@ function Display({ params, lumina }) {
             <rect x={X0 - 10} y={Y0 - 6} width={COLS * S + 20} height={ROWS * S + 20} rx="12" fill="#000" opacity="0.16" /><rect x={X0 - 9} y={Y0 - 9} width={COLS * S + 18} height={ROWS * S + 18} rx="12" fill="#8a6236" />
           </g>
           {Array.from({ length: ROWS * COLS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <g key={i} style={{ pointerEvents: 'none' }}>
-            <rect x={X0 + c * S + 1.5} y={Y0 + r * S + 1.5} width={S - 3} height={S - 3} rx="8" fill={(c + r) % 2 ? '#dcb27b' : '#e8c592'} />
+            <rect x={X0 + c * S + 1.5} y={Y0 + r * S + 1.5} width={S - 3} height={S - 3} rx="8" fill={(c + r) % 2 ? '#6b4526' : '#7a5230'} />
             <path d={`M ${X0 + c * S + 14} ${cy(r) - 18} h 64 M ${X0 + c * S + 14} ${cy(r)} h 64 M ${X0 + c * S + 14} ${cy(r) + 18} h 64`} stroke="#b98a50" strokeWidth="3" strokeDasharray="10 8" opacity="0.5" style={{ pointerEvents: 'none' }} /></g>; })}
           <g style={{ pointerEvents: 'none' }}>
             <g style={{ transform: `translate(${cx(at[0])}px, ${cy(at[1])}px)`, transition: 'transform .45s ease-in-out' }}>
               <ellipse cy="32" rx="34" ry="6" fill="#000" opacity="0.25" /><Drawn textAnchor="middle" dominantBaseline="central" fontSize="70" transform={facesLeft ? undefined : 'scale(-1 1)'}>🚜</Drawn>
             </g>
             {/* the strip of arrows, read from the left; driven ones grey, the next one ringed */}
-            <rect x={340 - arrows.length * 39 - 34} y="326" width={arrows.length * 78 + 68} height="88" rx="18" fill="#fffaf0" stroke="#8a6236" strokeWidth="5" />
+            <rect x={340 - arrows.length * 39 - 34} y="326" width={arrows.length * 78 + 68} height="88" rx="18" fill="#fffaf0" stroke="#cbd5e1" strokeWidth="5" />
             <circle cx={340 - arrows.length * 39 - 15} cy="370" r="7" fill="#94a3b8" /><circle cx={340 + arrows.length * 39 + 15} cy="370" r="7" fill="#94a3b8" />
             {arrows.map((a, i) => <g key={i} transform={`translate(${340 + (i - (arrows.length - 1) / 2) * 78} 370)`}>
               {i === done && <rect x="-38" y="-38" width="76" height="76" rx="13" fill="none" stroke="#f59e0b" strokeWidth="5" />}
@@ -62,7 +62,7 @@ function Display({ params, lumina }) {
           {/* the drive buttons */}
           {PAD.map((way, k) => <g key={way} transform={`translate(${340 + (k - 1.5) * 116} 490)`}><g key={shake.i === k ? shake.n : 0} style={{ animation: shake.i === k && shake.n ? 'faShake .35s' : 'none' }}>
             <rect id={'drive-' + way} onClick={() => drive(way)} style={{ cursor: 'pointer' }} x="-48" y="-48" width="96" height="96" rx="20" fill="#fb923c" stroke="#9a3412" strokeWidth="5" />
-            <path d="M -28 -10 H 4 V -28 L 32 0 L 4 28 V 10 H -28 Z" fill="#fff" stroke="#9a3412" strokeWidth="3" strokeLinejoin="round" transform={`rotate(${TURN[way]})`} style={{ pointerEvents: 'none' }} /></g></g>)}
+            <path d="M -28 -10 H 4 V -28 L 32 0 L 4 28 V 10 H -28 Z" fill="#fff" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" transform={`rotate(${TURN[way]})`} style={{ pointerEvents: 'none' }} /></g></g>)}
         </g>
       </svg>
     </Panel>

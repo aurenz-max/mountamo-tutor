@@ -79,14 +79,14 @@ function Display({ params, lumina }) {
     <Panel title="Marble Run" caption="Drag blocks from the bin onto the floor. Drag a block back to the bin to take it off. Tap a tall block to turn it. Tap Let go to roll the marble.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="mr-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fde68a" /><stop offset="1" stopColor="#fed7aa" /></linearGradient>
+          <linearGradient id="mr-wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1c2b4a" /><stop offset="1" stopColor="#2a3a63" /></linearGradient>
           <radialGradient id="mr-ball" cx="0.35" cy="0.35"><stop offset="0" stopColor="#e0f2fe" /><stop offset="0.35" stopColor="#38bdf8" /><stop offset="1" stopColor="#1e3a8a" /></radialGradient>
         </defs>
         <rect width={W} height={H} fill="#0f172a" />
         <rect x={BX - 14} y={12} width={COLS * CELL + 28} height={bottom - 12 + 16} rx="14" fill="url(#mr-wall)" />
         {/* a playroom: a window and wallpaper dots */}
         <g style={{ pointerEvents: 'none' }} opacity="0.5">
-          {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={BX + 20 + (i % 10) * 60 + (Math.floor(i / 10) % 2) * 30} cy={36 + Math.floor(i / 10) * 70} r="4" fill="#f59e0b" />)}
+          {Array.from({ length: 40 }, (_, i) => <circle key={i} cx={BX + 20 + (i % 10) * 60 + (Math.floor(i / 10) % 2) * 30} cy={36 + Math.floor(i / 10) * 70} r="4" fill="#60a5fa" opacity="0.5" />)}
         </g>
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
         <rect x={BX - 14} y={bottom} width={COLS * CELL + 28} height="16" fill="#92400e" style={{ pointerEvents: 'none' }} />
@@ -95,7 +95,7 @@ function Display({ params, lumina }) {
           <rect x={xOf(0)} y={yOf(shelf)} width={2 * CELL} height={shelf * CELL} fill="#7c2d12" />
           <rect x={xOf(0) - 6} y={yOf(shelf)} width={2 * CELL + 6} height="10" rx="3" fill="#c2410c" />
           {box && <g>
-            <rect x={xOf(box.col) + 2} y={yOf(box.h)} width={box.w * CELL - 4} height={box.h * CELL} rx="6" fill="#7c3aed" stroke="#3b0764" strokeWidth="2" />
+            <rect x={xOf(box.col) + 2} y={yOf(box.h)} width={box.w * CELL - 4} height={box.h * CELL} rx="6" fill="#7c3aed" stroke="#a36eff" strokeWidth="2" />
             <text x={xOf(box.col) + box.w * CELL / 2} y={yOf(box.h) + 30} textAnchor="middle" fontSize="22">🧸</text>
           </g>}
           {cup.stool > 0 && <g>
@@ -103,7 +103,7 @@ function Display({ params, lumina }) {
             <rect x={xOf(cup.col) + 8} y={yOf(cup.stool) + 8} width="5" height={cup.stool * CELL - 8} fill="#b45309" />
             <rect x={xOf(cup.col) + CELL - 13} y={yOf(cup.stool) + 8} width="5" height={cup.stool * CELL - 8} fill="#b45309" />
           </g>}
-          <path d={`M ${xOf(cup.col) + 2} ${yOf(RIM)} L ${xOf(cup.col) + 8} ${yOf(cup.stool)} H ${xOf(cup.col) + CELL - 8} L ${xOf(cup.col) + CELL - 2} ${yOf(RIM)} Z`} fill="#f472b6" stroke="#831843" strokeWidth="2" />
+          <path d={`M ${xOf(cup.col) + 2} ${yOf(RIM)} L ${xOf(cup.col) + 8} ${yOf(cup.stool)} H ${xOf(cup.col) + CELL - 8} L ${xOf(cup.col) + CELL - 2} ${yOf(RIM)} Z`} fill="#f472b6" stroke="#ff6eba" strokeWidth="2" />
           <ellipse cx={xOf(cup.col) + CELL / 2} cy={yOf(RIM)} rx={CELL / 2 - 2} ry="5" fill="#831843" />
         </g>
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, rr = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${rr}`} x={xOf(c)} y={yOf(rr + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}

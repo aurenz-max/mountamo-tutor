@@ -43,10 +43,10 @@ function Display({ params, lumina }) {
     <Panel title="Frog Pond" caption="Count out loud, or tap a frog.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'manipulation', userSelect: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
-        <rect width={W} height={H} rx="14" fill="#bbf7d0" />
-        <ellipse cx="520" cy="360" rx="160" ry="80" fill="#38bdf8" stroke="#0369a1" strokeWidth="5" style={{ pointerEvents: 'none' }} />
-        <rect x={LOG.x} y={LOG.y} width={LOG.w} height="44" rx="22" fill="#a16207" stroke="#713f12" strokeWidth="4" style={{ pointerEvents: 'none' }} />
-        {n > 5 && <rect x={LOG.x} y={LOG.y - 100} width={LOG.w} height="40" rx="20" fill="#92400e" stroke="#713f12" strokeWidth="4" style={{ pointerEvents: 'none' }} />}
+        <rect width={W} height={H} rx="14" fill="#153423" />
+        <ellipse cx="520" cy="360" rx="160" ry="80" fill="#38bdf8" stroke="#6ed2ff" strokeWidth="5" style={{ pointerEvents: 'none' }} />
+        <rect x={LOG.x} y={LOG.y} width={LOG.w} height="44" rx="22" fill="#a16207" stroke="#ffc46e" strokeWidth="4" style={{ pointerEvents: 'none' }} />
+        {n > 5 && <rect x={LOG.x} y={LOG.y - 100} width={LOG.w} height="40" rx="20" fill="#92400e" stroke="#ffa56e" strokeWidth="4" style={{ pointerEvents: 'none' }} />}
         {Array.from({ length: n }, (_, i) => {
           const k = inPond.indexOf(i), p = k >= 0 ? pondSpot(k) : { x: logX(i), y: logY(i) };
           return <g key={i} id={'frog-' + i} onClick={() => tap(i)} style={{ cursor: 'pointer', transform: `translate(${p.x}px, ${p.y}px)`, transition: 'transform .45s ease-out' }}>

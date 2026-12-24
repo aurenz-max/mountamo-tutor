@@ -59,7 +59,7 @@ function Display({ params, lumina }) {
 
         {hasLion && <g>
           <Art.Shadow x={520} y={300} w={240} h={14} />
-          <path d="M 410 300 Q 420 236 500 228 Q 600 224 630 300 Z" fill="#94a3b8" stroke="#475569" strokeWidth="3" /><path d="M 410 300 Q 420 236 500 228 Q 600 224 630 300 Z" fill={Art.fill.shade} />
+          <path d="M 410 300 Q 420 236 500 228 Q 600 224 630 300 Z" fill="#94a3b8" stroke="#6eaaff" strokeWidth="3" /><path d="M 410 300 Q 420 236 500 228 Q 600 224 630 300 Z" fill={Art.fill.shade} />
           <path d="M 440 270 Q 470 250 500 254" stroke="#cbd5e1" strokeWidth="5" fill="none" strokeLinecap="round" />
           <Buddy id="lion" kind="lion" x={520} y={246} size={0.78} mood={lion === 'asleep' ? 'sleepy' : 'surprised'} act={lion === 'asleep' ? 'sleep' : 'jump'} actKey={lion} />
           <Art.Burst x={520} y={250} kind="dust" play={lion === 'awake' ? 1 : null} size={1.3} />
@@ -81,7 +81,7 @@ function Display({ params, lumina }) {
         <g transform={`translate(${W / 2} ${H - 30})`}>
           {[1, 2, 3].map(k => <path key={k} d={`M ${-40 - k * 26} 0 A ${40 + k * 26} ${40 + k * 26} 0 0 1 ${40 + k * 26} 0`} fill="none" stroke="#f8fafc" strokeWidth="5" strokeLinecap="round"
             opacity={ring * 3 >= k - 0.6 ? 0.85 : 0.12} style={{ transition: 'opacity .1s' }} />)}
-          <circle r="34" fill="#fde68a" stroke="#92400e" strokeWidth="3" /><circle r="34" fill={Art.fill.sheen} />
+          <circle r="34" fill="#fde68a" stroke="#ffe26e" strokeWidth="3" /><circle r="34" fill={Art.fill.sheen} />
           <text y="12" textAnchor="middle" fontSize="34">🧒</text>
         </g>
         </Art.Scene>

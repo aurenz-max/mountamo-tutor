@@ -119,8 +119,8 @@ function Display({ params, lumina }) {
 
   const carrot = (x, y, s) => (
     <g transform={'translate(' + x + ' ' + y + ') scale(' + s + ')'}>
-      <path d="M -3 -24 C -16 -40 -26 -34 -24 -30 C -20 -26 -10 -24 -3 -22 C -6 -40 4 -46 6 -42 C 8 -36 4 -28 1 -23 C 10 -36 24 -36 22 -31 C 18 -26 10 -22 2 -21 Z" fill="#4ade80" stroke="#15803d" strokeWidth="2.5" strokeLinejoin="round" />
-      <path d="M -14 -18 C -10 -26 10 -26 14 -18 C 12 2 5 24 0 34 C -5 24 -12 2 -14 -18 Z" fill="#fb923c" stroke="#c2410c" strokeWidth="3" strokeLinejoin="round" />
+      <path d="M -3 -24 C -16 -40 -26 -34 -24 -30 C -20 -26 -10 -24 -3 -22 C -6 -40 4 -46 6 -42 C 8 -36 4 -28 1 -23 C 10 -36 24 -36 22 -31 C 18 -26 10 -22 2 -21 Z" fill="#4ade80" stroke="#6effa3" strokeWidth="2.5" strokeLinejoin="round" />
+      <path d="M -14 -18 C -10 -26 10 -26 14 -18 C 12 2 5 24 0 34 C -5 24 -12 2 -14 -18 Z" fill="#fb923c" stroke="#ffaf6e" strokeWidth="3" strokeLinejoin="round" />
       <path d="M -14 -18 C -10 -26 10 -26 14 -18 C 12 2 5 24 0 34 C -5 24 -12 2 -14 -18 Z" fill={Art.fill.shade} />
       <path d="M -10 -6 q 6 3 11 1 M 8 6 q -5 3 -9 1" fill="none" stroke="#c2410c" strokeWidth="2.5" strokeLinecap="round" />
     </g>
@@ -139,9 +139,9 @@ function Display({ params, lumina }) {
           + '@keyframes itWobble{0%,100%{transform:rotate(0deg)}30%{transform:rotate(-2.5deg)}65%{transform:rotate(2deg)}}'}</style>
         <Art.Scene w={W} h={H} place="meadow" ground={215} sun={{ x: 600, y: 56 }} clouds={2} life={false} decor={false}>
           <g style={{ pointerEvents: 'none' }}>
-            <path d="M 0 276 Q 90 266 190 278 L 330 278 L 340 312 Q 160 322 0 310 Z" fill="#ecd19a" stroke="#c49a55" strokeWidth="3" />
+            <path d="M 0 276 Q 90 266 190 278 L 330 278 L 340 312 Q 160 322 0 310 Z" fill="#6b4a2a" stroke="#d9a85c" strokeWidth="3" />
             <Art.Shadow x={547} y={306} w={250} h={14} />
-            <path d="M 446 262 H 648 L 668 312 H 426 Z" fill="#fff7ed" stroke="#b91c1c" strokeWidth="3" strokeLinejoin="round" />
+            <path d="M 446 262 H 648 L 668 312 H 426 Z" fill="#fff7ed" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" />
             {[0, 1, 2, 3].map(i => <path key={'v' + i} d={'M ' + (462 + i * 50) + ' 262 h 18 l ' + (1 + i * 3) + ' 50 h -' + 22 + ' Z'} fill="#ef4444" opacity="0.45" />)}
             <path d="M 440 277 H 654 M 432 297 H 662" stroke="#ef4444" strokeOpacity="0.45" strokeWidth="9" />
           </g>
@@ -159,11 +159,11 @@ function Display({ params, lumina }) {
               {/* the two flaps: pulled to the sides when open, meeting in the middle when shut */}
               {[-1, 1].map(d => (
                 <g key={d} style={{ transform: shut ? 'scaleX(1)' : 'scaleX(0.18)', transformOrigin: (300 + d * 52) + 'px ' + FEET + 'px', transition: 'transform .45s ease-out' }}>
-                  <path d={'M 300 150 L ' + (300 + d * 52) + ' ' + FEET + ' L 300 ' + FEET + ' Z'} fill="#fd9a86" stroke="#b02a30" strokeWidth="3" strokeLinejoin="round" />
+                  <path d={'M 300 150 L ' + (300 + d * 52) + ' ' + FEET + ' L 300 ' + FEET + ' Z'} fill="#fd9a86" stroke="#ff866e" strokeWidth="3" strokeLinejoin="round" />
                   <path d={'M 300 150 L ' + (300 + d * 52) + ' ' + FEET + ' L 300 ' + FEET + ' Z'} fill={Art.fill.shade} />
                 </g>
               ))}
-              {shut && <circle cx="300" cy="236" r="6" fill="#fde047" stroke="#854d0e" strokeWidth="2.5" />}
+              {shut && <circle cx="300" cy="236" r="6" fill="#fde047" stroke="#ffe86e" strokeWidth="2.5" />}
             </g>
           </g>
 
@@ -188,7 +188,7 @@ function Display({ params, lumina }) {
 
           {/* the card shelf comes up with the cards, so there is no empty slab while the bunnies hop */}
           {cards && <g style={{ animation: 'itUp .4s ease-out both' }}>
-            <path d="M 24 328 H 656 Q 668 328 668 342 V 442 H 12 V 342 Q 12 328 24 328 Z" fill="#4d9b4a" stroke="#2f6b2e" strokeWidth="3" />
+            <path d="M 24 328 H 656 Q 668 328 668 342 V 442 H 12 V 342 Q 12 328 24 328 Z" fill="#153423" stroke="#73ff6e" strokeWidth="3" />
             <path d="M 24 328 H 656 Q 668 328 668 342 V 442 H 12 V 342 Q 12 328 24 328 Z" fill={Art.fill.shade} />
           </g>}
           {cards && [1, 2, 3].map(n => {

@@ -13,7 +13,8 @@
     "The car only goes forward along the road, and only near the finger, so a number can only be made from its start and in its direction.",
     "Four and five have a second road. The car moves to its start by itself.",
     "The last number has no road, only a thin line.",
-    "There is no one: it is a single straight pull, which half of the random plays finished."
+    "There is no one: it is a single straight pull, which half of the random plays finished.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "problems": [
     {

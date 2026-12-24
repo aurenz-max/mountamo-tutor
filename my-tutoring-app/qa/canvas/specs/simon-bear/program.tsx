@@ -64,7 +64,7 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <radialGradient id="siBall" cx="0.38" cy="0.28" r="0.85"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.55" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.26" /></radialGradient>
-          <linearGradient id="siCloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#9f1239" /><stop offset="0.5" stopColor="#e11d48" /><stop offset="1" stopColor="#9f1239" /></linearGradient>
+          <linearGradient id="siCloth" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#3a111c" /><stop offset="0.5" stopColor="#541825" /><stop offset="1" stopColor="#3a111c" /></linearGradient>
           <style>{`.siHit{animation:siHit .35s ease-out}@keyframes siHit{0%{transform:scale(1)}40%{transform:scale(1.18) rotate(-5deg)}100%{transform:scale(1)}}`}</style>
         </defs>
         <Art.Scene w={W} h={H} place="room" time="night" ground={262} wall="#3730a3" window={false}>
@@ -76,19 +76,19 @@ function Display({ params, lumina }) {
           {turns.map((_, i) => <circle key={i} cx={W / 2 + (i - (turns.length - 1) / 2) * 34} cy="20" r="9" fill={i < turn ? '#475569' : '#fde68a'} stroke="#1e1b4b" strokeWidth="2.5" />)}
           <Art.Shadow x={250} y={276} w={200} h={12} />
           <g id="bear" transform="translate(250 20)">
-            {[-1, 1].map(s => <g key={s}><circle cx={s * 42} cy="76" r="19" fill={fur} stroke={line} strokeWidth="3" /><circle cx={s * 42} cy="76" r="10" fill="#e7c78f" /><ellipse cx={s * 28} cy="252" rx="27" ry="15" fill={fur} stroke={line} strokeWidth="3" /></g>)}
-            <path d="M -50 248 Q -66 166 0 160 Q 66 166 50 248 Z" fill="#1d4ed8" stroke="#1e3a8a" strokeWidth="3" />{[186, 208, 230].map(y => <circle key={y} cy={y} r="4.5" fill="#fde047" />)}
-            <circle cy="114" r="58" fill={fur} stroke={line} strokeWidth="3" /><circle cy="114" r="58" fill="url(#siBall)" /><ellipse cy="134" rx="30" ry="21" fill="#e7c78f" />
+            {[-1, 1].map(s => <g key={s}><circle cx={s * 42} cy="76" r="19" fill={fur} stroke={Art.line(fur)} strokeWidth="3" /><circle cx={s * 42} cy="76" r="10" fill="#e7c78f" /><ellipse cx={s * 28} cy="252" rx="27" ry="15" fill={fur} stroke={Art.line(fur)} strokeWidth="3" /></g>)}
+            <path d="M -50 248 Q -66 166 0 160 Q 66 166 50 248 Z" fill="#1d4ed8" stroke="#6e94ff" strokeWidth="3" />{[186, 208, 230].map(y => <circle key={y} cy={y} r="4.5" fill="#fde047" />)}
+            <circle cy="114" r="58" fill={fur} stroke={Art.line(fur)} strokeWidth="3" /><circle cy="114" r="58" fill="url(#siBall)" /><ellipse cy="134" rx="30" ry="21" fill="#e7c78f" />
             {[-22, 22].map(x => <g key={x}><circle cx={x} cy="106" r="7.5" fill="#1c1917" /><circle cx={x + 2.5} cy="103" r="2.6" fill="#fff" /></g>)}<ellipse cy="124" rx="9" ry="6.5" fill="#1c1917" /><path d="M -12 138 Q 0 148 12 138" fill="none" stroke="#1c1917" strokeWidth="4" strokeLinecap="round" />
-            <ellipse cx="-50" cy="204" rx="13" ry="28" fill="#1d4ed8" stroke="#1e3a8a" strokeWidth="3" transform="rotate(20 -50 204)" />
+            <ellipse cx="-50" cy="204" rx="13" ry="28" fill="#1d4ed8" stroke="#6e94ff" strokeWidth="3" transform="rotate(20 -50 204)" />
             {/* the hat: on his head, or down in his paw */}
-            <g id="hat" style={{ transform: hatOn ? 'translate(0px, 66px)' : 'translate(-92px, 240px) rotate(-14deg)', transition: 'transform .3s ease-out' }}><path d="M -30 0 L -35 -42 Q 0 -54 35 -42 L 30 0 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="3" /><path d="M -32 -14 H 32" stroke="#fde047" strokeWidth="9" /><path d="M -40 2 Q 0 -10 40 2 Q 0 16 -40 2 Z" fill="#1e293b" /><circle cy="-30" r="7" fill="#fde047" /></g>
+            <g id="hat" style={{ transform: hatOn ? 'translate(0px, 66px)' : 'translate(-92px, 240px) rotate(-14deg)', transition: 'transform .3s ease-out' }}><path d="M -30 0 L -35 -42 Q 0 -54 35 -42 L 30 0 Z" fill="#dc2626" stroke="#ff6e6e" strokeWidth="3" /><path d="M -32 -14 H 32" stroke="#fde047" strokeWidth="9" /><path d="M -40 2 Q 0 -10 40 2 Q 0 16 -40 2 Z" fill="#1e293b" /><circle cy="-30" r="7" fill="#fde047" /></g>
           </g>
           {!over && !pause && <g transform="translate(456 130)"><circle cx="-102" cy="20" r="8" fill="#fff" /><circle cx="-82" cy="8" r="12" fill="#fff" /><path d="M -56 38 Q -82 6 -56 -24 Q -44 -70 4 -62 Q 56 -76 68 -28 Q 92 2 64 36 Q 46 68 4 56 Q -38 68 -56 38 Z" fill="#fff" stroke="#c7d2fe" strokeWidth="3" /><Drawn x="6" y="0" textAnchor="middle" dominantBaseline="central" fontSize="74">{PIC[now.play]}</Drawn></g>}
         </g>
         {band.map((b, i) => <g key={b} id={'play-' + b} onClick={() => touch(b)} style={{ cursor: 'pointer' }} transform={`translate(${X(i)} 366)`}>
           <rect x="-76" y="-66" width="152" height="136" fill="transparent" />
-          <g style={{ pointerEvents: 'none' }}><Art.Shadow x={0} y={60} w={160} h={12} /><ellipse cy="50" rx="72" ry="17" fill="#c7d2fe" stroke="#4338ca" strokeWidth="3" /><ellipse cy="50" rx="72" ry="17" fill={Art.fill.sheen} /><g key={hit && hit.what === b ? hit.n : 0} className={hit && hit.what === b ? 'siHit' : ''}><Drawn textAnchor="middle" dominantBaseline="central" fontSize="96">{PIC[b]}</Drawn></g></g>
+          <g style={{ pointerEvents: 'none' }}><Art.Shadow x={0} y={60} w={160} h={12} /><ellipse cy="50" rx="72" ry="17" fill="#c7d2fe" stroke="#6e8bff" strokeWidth="3" /><ellipse cy="50" rx="72" ry="17" fill={Art.fill.sheen} /><g key={hit && hit.what === b ? hit.n : 0} className={hit && hit.what === b ? 'siHit' : ''}><Drawn textAnchor="middle" dominantBaseline="central" fontSize="96">{PIC[b]}</Drawn></g></g>
         </g>)}
         {band.map((b, i) => <Art.Burst key={'n' + b} x={X(i)} y={326} kind="notes" play={hit && hit.what === b ? hit.n : 0} />)}
         </Art.Scene>

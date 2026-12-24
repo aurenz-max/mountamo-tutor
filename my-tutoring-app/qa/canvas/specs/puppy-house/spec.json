@@ -13,7 +13,8 @@
     "An open build: blocks from a bin with no limit, anywhere on the grass. The goal reads what the build does (something stands over every square of every puppy, so straight-down rain cannot reach it), never one layout: a red roof on two posts, a plank on two towers, or one wide roof on posts between two puppies all pass.",
     "The puppy needs room: a block that comes to rest on a puppy's head is shaken off and lands beside it, and whatever it held falls too. A roof held at one end tips off (the kit's settleBlocks). Those are the two misconceptions the misses play.",
     "Make it rain is a test the child may skip: drops fall to the first thing under them and a wet puppy shakes. Before the test the puppy only sleeps, so nothing on screen says whether the house works. Check judges the build, not the test.",
-    "Problem 1 is a small puppy; problem 2 a big dog, so the posts must be taller and the roof wider; problem 3 two puppies with a gap between them, so one roof has to cover both or each needs its own."
+    "Problem 1 is a small puppy; problem 2 a big dog, so the posts must be taller and the roof wider; problem 3 two puppies with a gap between them, so one roof has to cover both or each needs its own.",
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
   ],
   "serves": {
     "grades": [

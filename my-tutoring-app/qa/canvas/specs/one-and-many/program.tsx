@@ -61,13 +61,13 @@ function Display({ params, lumina }) {
     const x = penX(i), sp = signParts(p, i), n = Math.max(1, Math.min(4, Number(p.count) || 1)), heldS = drag && drag.kind === 's' && drag.from === p.id;
     return <g key={p.id}>
       <g id={'sign-' + p.id}>
-        <rect x={x} y={SIGN_Y - 6} width={PW} height={SIGN_H} rx="12" fill="#78350f" stroke="#451a03" strokeWidth="3" />
+        <rect x={x} y={SIGN_Y - 6} width={PW} height={SIGN_H} rx="12" fill="#78350f" stroke="#ffa26e" strokeWidth="3" />
         <rect x={x + 40} y={SIGN_Y + SIGN_H - 6} width="12" height="26" fill="#451a03" /><rect x={x + PW - 52} y={SIGN_Y + SIGN_H - 6} width="12" height="26" fill="#451a03" />
         {tile(sp.wx, SIGN_Y + 4, sp.ww, signs[p.id].word, true)}
         <rect x={sp.sx} y={SIGN_Y + 4} width="50" height="56" rx="10" fill="none" stroke="#fde68a" strokeWidth="2" strokeDasharray="6 5" />
       </g>
       {signs[p.id].s && grabbable('s-on-' + p.id, { kind: 's', from: p.id }, heldS ? tile(drag.x - 25, drag.y - 28, 50, 's') : tile(sp.sx, SIGN_Y + 4, 50, 's'))}
-      <rect id={'pen-' + p.id} x={x} y={SIGN_Y + SIGN_H + 22} width={PW} height="150" rx="14" fill="#14532d" stroke="#a16207" strokeWidth="4" strokeDasharray="14 6" />
+      <rect id={'pen-' + p.id} x={x} y={SIGN_Y + SIGN_H + 22} width={PW} height="150" rx="14" fill="#14532d" stroke="#6effa8" strokeWidth="4" strokeDasharray="14 6" />
       {Array.from({ length: n }, (_, k) => <Drawn key={k} x={x + PW / 2 + (k - (n - 1) / 2) * 72} y={SIGN_Y + SIGN_H + 100} textAnchor="middle" dominantBaseline="middle" fontSize="56">{p.pic}</Drawn>)}
     </g>;
   };

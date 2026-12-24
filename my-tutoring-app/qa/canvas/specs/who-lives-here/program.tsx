@@ -44,7 +44,7 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <Art.Scene w={W} h={H} place="meadow" ground={214} decor={false} sun={{ x: 450, y: 44 }} clouds={1}>
         <g style={{ pointerEvents: 'none' }}>
-          <rect y="318" width={W} height={H - 318} fill="#eacb93" /><rect y="318" width={W} height={H - 318} fill={Art.fill.shade} opacity="0.6" />
+          <rect y="318" width={W} height={H - 318} fill="#643d1d" /><rect y="318" width={W} height={H - 318} fill={Art.fill.shade} opacity="0.6" />
           <path d="M 0 318 H 680" stroke="#b98d4c" strokeWidth="5" />
           {[[60, 350], [250, 420], [470, 346], [640, 410]].map(([x, y]) => <ellipse key={x} cx={x} cy={y} rx="9" ry="4" fill="#b98d4c" opacity="0.45" />)}
           {homes.map((h, i) => <g key={i} transform={`translate(${X(i)} ${HY})`}>{!['nest', 'hive', 'web'].includes(h) && <Art.Shadow x={0} y={68} w={220} h={10} />}{home(h)}</g>)}
