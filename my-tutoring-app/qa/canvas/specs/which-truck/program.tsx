@@ -48,7 +48,7 @@ function Display({ params, lumina }) {
         <circle r={r * 0.2} fill="#52525b" /></g>
       <path d={`M ${-r * 0.84} ${-r * 0.26} A ${r * 0.88} ${r * 0.88} 0 0 1 ${-r * 0.2} ${-r * 0.86}`} fill="none" stroke="#9ca3af" strokeWidth="2" opacity="0.6" />
     </g>;
-    const driver = (x, y, s) => <text x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">👷</text>;
+    const driver = (x, y, s) => <Drawn x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">👷</Drawn>;
     // A hydraulic ram: a dark sleeve and a bright rod.
     const ram = (a, b) => { const m = { x: a.x + (b.x - a.x) * 0.55, y: a.y + (b.y - a.y) * 0.55 }; return <g strokeLinecap="round"><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#e5e7eb" strokeWidth="4" /><line x1={a.x} y1={a.y} x2={m.x} y2={m.y} stroke="#3f3f46" strokeWidth="8" /><line x1={a.x} y1={a.y - 1.5} x2={m.x} y2={m.y - 1.5} stroke="#71717a" strokeWidth="2" /></g>; };
     const pin = (p, r) => <g><circle cx={p.x} cy={p.y} r={r} fill="#3f3f46" stroke={Art.line('#3f3f46')} strokeWidth="1" /><circle cx={p.x - r * 0.2} cy={p.y - r * 0.2} r={r * 0.42} fill="#d4d4d8" /></g>;
@@ -267,7 +267,7 @@ function Display({ params, lumina }) {
     else if (right) pose = {};
     const dug = w < 0 ? 0 : (w > 900 ? 0.6 : 0) + (w > 2000 ? 0.4 : 0);
     const tx = 598 + (HX - 598) * plant, ty = G + 6 - Math.sin(plant * Math.PI) * 70 + plant * 18;
-    const tree = <g transform={`translate(${tx} ${ty})`}><path d="M -20 -34 Q -26 2 0 4 Q 26 2 20 -34 Z" fill="#8a5a30" stroke="#ffb26e" strokeWidth="2" /><rect x="-5" y="-66" width="10" height="34" fill="#78350f" /><circle cy="-92" r="34" fill="#3f8f4a" /><circle cx="-22" cy="-76" r="21" fill="#357d40" /><circle cx="23" cy="-78" r="20" fill="#357d40" /><circle cx="-10" cy="-104" r="15" fill="#62ad63" /></g>;
+    const tree = <g transform={`translate(${tx} ${ty})`}><path d="M -20 -34 Q -26 2 0 4 Q 26 2 20 -34 Z" fill="#8a5a30" stroke="#ffb26e" strokeWidth="2" /><Art.Tree x={0} y={-30} s={0.46} /></g>;
     behind = <g>
       {depth === 0 && <g><ellipse cx={HX} cy={G + 8} rx="46" ry="10" fill="none" stroke="#fffbeb" strokeWidth="5" strokeDasharray="13 9" /><path d={`M ${HX + 52} ${G + 10} v -66`} stroke="#e5e7eb" strokeWidth="5" strokeLinecap="round" /><path d={`M ${HX + 52} ${G - 56} l 38 14 l -38 14 Z`} fill="#ec4899" /></g>}
       {depth > 0 && <g><path d={`M ${HX - 48} ${G + 4} Q ${HX - 38} ${G + 4 + 44 * depth} ${HX} ${G + 4 + 48 * depth} Q ${HX + 38} ${G + 4 + 44 * depth} ${HX + 48} ${G + 4} Q ${HX} ${G - 4} ${HX - 48} ${G + 4} Z`} fill="#2b190c" /><path d={`M ${HX - 48} ${G + 4} Q ${HX} ${G - 6} ${HX + 48} ${G + 4}`} fill="none" stroke="#55341a" strokeWidth="4" /></g>}
@@ -300,7 +300,7 @@ function Display({ params, lumina }) {
     behind = <g>
       {[TX - 62, TX + 62].map(px => <g key={px}>{MA.slab(px - 8, top, 16, G - top + 6, '#be123c', 2)}</g>)}
       {[0, 1].map(k => <g key={k}>{MA.slab(TX - 62, top + 52 + k * 62, 124, 10, '#9f1239', 2)}<path d={`M ${TX - 54} ${top + 58 + k * 62} L ${TX + 54} ${Math.min(G, top + 116 + k * 62)}`} stroke="#9f1239" strokeWidth="5" /></g>)}
-      <text x={TX} y={top + 34} fontSize="40" textAnchor="middle" dominantBaseline="middle">👷</text>
+      <Drawn x={TX} y={top + 34} fontSize="40" textAnchor="middle" dominantBaseline="middle">👷</Drawn>
     </g>;
     front = <g style={{ pointerEvents: 'none' }} transform={`translate(${beam.x} ${beam.y})`}>
       {held && <path d="M -44 0 L 0 -26 L 44 0" fill="none" stroke="#1f2937" strokeWidth="3" />}

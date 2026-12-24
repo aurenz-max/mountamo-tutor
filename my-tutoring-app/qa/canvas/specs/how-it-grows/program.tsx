@@ -32,7 +32,7 @@ function Display({ params, lumina }) {
   const soil = <g><path d="M -34 22 L -26 52 H 26 L 34 22 Z" fill="#c2693a" stroke="#ffa06e" strokeWidth="2.5" strokeLinejoin="round" /><rect x="-38" y="12" width="76" height="13" rx="4" fill="#d97f4d" stroke="#ffa26e" strokeWidth="2.5" /></g>;
   const leaf = (x, y, s, f) => <path d="M 0 0 Q 8 -20 30 -18 Q 24 2 0 0 Z" transform={`translate(${x} ${y}) scale(${s * f} ${s})`} fill="#4caf50" stroke="#6eff74" strokeWidth="2" strokeLinejoin="round" />;
   const picture = s => {
-    if (EMOJI[s]) return <text y="2" textAnchor="middle" dominantBaseline="central" fontSize={{ baby: 62, child: 72 }[s] || 84}>{EMOJI[s]}</text>;
+    if (EMOJI[s]) return <Drawn y="2" textAnchor="middle" dominantBaseline="central" fontSize={{ baby: 62, child: 72 }[s] || 84}>{EMOJI[s]}</Drawn>;
     if (s === 'seed') return <g><path d="M -50 -6 H 50 V 40 Q 50 52 38 52 H -38 Q -50 52 -50 40 Z" fill="#7a4a26" /><path d="M -50 -6 Q -30 -14 -10 -7 T 30 -8 T 50 -6" stroke="#5a3417" strokeWidth="4" fill="none" />{[[-34, 34], [30, 40], [36, 8]].map(([x, y]) => <circle key={x} cx={x} cy={y} r="3.5" fill="#a06a3d" />)}<path d="M 0 2 Q 18 20 0 38 Q -18 20 0 2 Z" fill="#f1e3c0" stroke="#ffd66e" strokeWidth="3" /><path d="M 0 10 V 30 M 7 15 V 26 M -7 15 V 26" stroke="#3f2410" strokeWidth="2.5" strokeLinecap="round" /></g>;
     if (s === 'sprout') return <g>{soil}<path d="M 0 14 V -8" stroke="#4caf50" strokeWidth="6" strokeLinecap="round" />{leaf(0, -6, 0.9, 1)}{leaf(0, -6, 0.9, -1)}</g>;
     if (s === 'tall plant') return <g>{soil}<path d="M 0 14 V -38" stroke="#4caf50" strokeWidth="6" strokeLinecap="round" />{leaf(0, 4, 1, 1)}{leaf(0, -8, 1, -1)}{leaf(0, -20, 0.9, 1)}<path d="M -11 -32 Q -13 -52 0 -56 Q 13 -52 11 -32 Z" fill="#7cb342" stroke="#b8ff6e" strokeWidth="2.5" /></g>;
@@ -51,14 +51,12 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={move} onPointerUp={up} onPointerCancel={() => setDrag(null)} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="hgSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
-          <linearGradient id="hgPath" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#865227" /><stop offset="1" stopColor="#744722" /></linearGradient>
           <clipPath id="hgView"><rect width={W} height={H} rx="14" /></clipPath>
         </defs>
         <g clipPath="url(#hgView)">
           <g style={{ pointerEvents: 'none' }}>
-            <rect width={W} height={H} fill="#0f172a" /><rect width={W} height={H} fill="url(#hgSky)" /><circle cx="628" cy="40" r="24" fill="#fde047" stroke="#f59e0b" strokeWidth="3" />
-            <path d="M 0 84 Q 170 48 340 74 T 680 70 V 460 H 0 Z" fill="#153423" /><path d="M 0 98 H 680 V 250 H 0 Z" fill="url(#hgPath)" stroke="#b8935a" strokeWidth="3" /><path d="M 0 256 H 680 V 460 H 0 Z" fill="#153423" />
+            <Art.Scene w={W} h={H} place="meadow" ground={92} life={false} decor={false} sun={{ x: 628, y: 44 }} />
+            <path d="M 0 98 H 680 V 250 H 0 Z" fill={Art.fill.soil} stroke="#b8935a" strokeWidth="2" />
             {order.map((_, k) => <rect key={k} x={gx(k) - 63} y={GY - 65} width="126" height="130" rx="16" fill="#fff" fillOpacity="0.1" stroke="#cbd5e1" strokeWidth="3" strokeDasharray="9 8" />)}
             {order.slice(1).map((_, k) => <path key={k} d={`M ${(gx(k) + gx(k + 1)) / 2 - 8} ${GY - 12} l 14 12 l -14 12`} stroke="#8a6236" strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" />)}
           </g>

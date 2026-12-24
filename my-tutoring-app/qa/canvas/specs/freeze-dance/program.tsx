@@ -76,7 +76,7 @@ function Display({ params, lumina }) {
           <Buddy kind="bear" x={590} y={330} size={0.7} mood="calm" />
           <path d="M 548 250 V 170" stroke="#475569" strokeWidth="6" />
           <polygon points="548,96 572,106 582,130 572,154 548,164 524,154 514,130 524,106" fill="#3b82f6" stroke="#fff" strokeWidth="4" />
-          <text x="548" y="140" textAnchor="middle" fontSize="34">✋</text>
+          <Drawn x="548" y="140" textAnchor="middle" fontSize="34">✋</Drawn>
         </g>
         <g id="mat" onClick={dance} style={{ cursor: 'pointer' }}>
           <rect x="250" y="350" width="260" height="88" rx="18" fill="#fde047" stroke="#ffe86e" strokeWidth="5" />
@@ -84,8 +84,7 @@ function Display({ params, lumina }) {
         </g>
         <g style={{ pointerEvents: 'none' }}>
           <Art.Bounce play={n} kind="hop">
-            <text x="330" y="410" fontSize="44" textAnchor="middle">👣</text>
-            <text x="430" y="410" fontSize="44" textAnchor="middle">👣</text>
+            {[330, 430].map(x => <g key={x} fill="#1d4ed8">{[-1, 1].map(d => <g key={d} transform={`translate(${x + d * 14} ${394 - d * 5}) rotate(${d * 8})`}><path d="M 0 -13 C 9 -13 10 -3 7 4 C 5 9 8 17 0 18 C -8 17 -5 9 -7 4 C -10 -3 -9 -13 0 -13 Z" />{[-8, -4, 0, 4, 8].map((t, k) => <circle key={k} cx={t} cy={-18 + Math.abs(t + d * 4) * 0.35} r={2.2 + (d < 0 ? k : 4 - k) * 0.3} />)}</g>)}</g>)}
           </Art.Bounce>
         </g>
         <Art.Burst x={380} y={420} kind="dust" play={n} />
