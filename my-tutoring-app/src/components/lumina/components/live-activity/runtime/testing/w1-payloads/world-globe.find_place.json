@@ -1,0 +1,85 @@
+{
+ "source": "generated through /api/lumina, 2026-12-24",
+ "primitiveId": "world-globe",
+ "evalMode": "find_place",
+ "data": {
+  "title": "South America Countries",
+  "description": "Come explore the countries of South America and see what you can discover!",
+  "challenges": [
+   {
+    "id": "globe-1",
+    "type": "find_place",
+    "scope": {
+     "kind": "country",
+     "parent": "south_america"
+    },
+    "targetId": "BOL",
+    "instruction": "Find Bolivia. Spin the globe and tap it.",
+    "wonder": "Bolivia has snowy Andes peaks and a bright salt flat called Salar de Uyuni."
+   },
+   {
+    "id": "globe-2",
+    "type": "find_place",
+    "scope": {
+     "kind": "country",
+     "parent": "south_america"
+    },
+    "targetId": "URY",
+    "instruction": "Find Uruguay. Spin the globe and tap it.",
+    "wonder": "Uruguay has rolling grasslands where cattle graze and people enjoy grilled beef called asado."
+   },
+   {
+    "id": "globe-3",
+    "type": "find_place",
+    "scope": {
+     "kind": "country",
+     "parent": "south_america"
+    },
+    "targetId": "VEN",
+    "instruction": "Find Venezuela. Spin the globe and tap it.",
+    "wonder": "Venezuela’s Angel Falls drops from a tabletop mountain into green rainforest."
+   },
+   {
+    "id": "globe-4",
+    "type": "find_place",
+    "scope": {
+     "kind": "country",
+     "parent": "south_america"
+    },
+    "targetId": "CHL",
+    "instruction": "Find Chile. Spin the globe and tap it.",
+    "wonder": "Chile stretches beside the Pacific Ocean, with the Andes rising along its eastern side."
+   },
+   {
+    "id": "globe-5",
+    "type": "find_place",
+    "scope": {
+     "kind": "country",
+     "parent": "south_america"
+    },
+    "targetId": "GUY",
+    "instruction": "Find Guyana. Spin the globe and tap it.",
+    "wonder": "Guyana’s Kaieteur Falls pours through green rainforest into a deep river gorge."
+   }
+  ],
+  "challengeType": "find_place",
+  "tour": [
+   {
+    "id": "BOL",
+    "fact": "Bolivia has snowy Andes peaks and a bright salt flat called Salar de Uyuni."
+   },
+   {
+    "id": "URY",
+    "fact": "Uruguay has rolling grasslands where cattle graze and people enjoy grilled beef called asado."
+   },
+   {
+    "id": "VEN",
+    "fact": "Venezuela’s Angel Falls drops from a tabletop mountain into green rainforest."
+   },
+   {
+    "id": "CHL",
+    "fact": "Chile stretches beside the Pacific Ocean, with the Andes rising along its eastern side."
+   }
+  ]
+ }
+}
