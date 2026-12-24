@@ -28,6 +28,10 @@ describe('the things with three views', () => {
     expect(viewedThingIn('How an excavator digs')).toBe('excavator');
     expect(viewedThingIn('How do Diggers work?')).toBe('excavator');
     expect(viewedThingIn('How digger wasps build a nest')).toBeUndefined();
+    expect(viewedThingIn('How a fire truck sprays water')).toBe('fire-truck');
+    expect(viewedThingIn('How plants drink water')).toBe('seedling');
+    expect(viewedThingIn('How a flashlight works')).toBe('flashlight');
+    expect(viewedThingIn('How a power plant makes electricity')).toBeUndefined();
     expect(viewedThingIn('How volcanoes erupt')).toBeUndefined();
     expect(viewedThing('constructor')).toBeNull();
   });

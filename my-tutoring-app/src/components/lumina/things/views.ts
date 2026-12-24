@@ -14,7 +14,7 @@ const rows = list as unknown as Record<string, Omit<ViewedThing, 'id'> & { words
 export const viewedThing = (id: string | undefined): ViewedThing | null => (id && Object.hasOwn(rows, id) ? { id, ...rows[id] } : null);
 
 /** Names that hold a thing's word and mean something else. */
-const OTHER = /\bdigger (wasp|bee)s?\b/g;
+const OTHER = /\b(digger (wasp|bee)|brussels? sprout)s?\b/g;
 
 /** The thing a topic is about, when it names exactly one that has views. */
 export function viewedThingIn(topic: string): string | undefined {

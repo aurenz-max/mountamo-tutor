@@ -9,6 +9,7 @@
  *     inside: { build: () => model, shows: [{ name: 'Engine', hue: 'amber', of: ['engine'], at: [x, y, z] }] },
  *   };
  * `says`: one or two short sentences a child reads under that view (`whole: { says }` for the first one).
+ * `topics`: the words that make a lesson's topic about this thing, when the library's own words are too wide ("plant").
  * `of`: names of model parts, or a test of a piece. `at`: a place on that part the child can see, where its name points.
  * `put`: where the name is written, in percent of the picture (past 0 or 100 is beside it), when the app's own choice covers something.
  * `plain`: pieces of no named part, which stay pale.

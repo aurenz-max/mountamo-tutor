@@ -1,7 +1,7 @@
 /** A yellow flashlight, switched on. Decimetres times two. */
 import { Model, at, circle, turnY } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
-import { smooth, turned } from '../../kit/shapes.mjs';
+import { smooth, tube, turned } from '../../kit/shapes.mjs';
 
 export const view = { from: [-3.6, 2.6, 7.4], to: [0.05, 0.42, 0], fov: 23, size: 950 };
 const yellow = paint('#dda006', 0.6), black = paint('#262c36', 0.45), steel = { color: '#a8b2bf', metal: 1, gloss: 0.75 };
@@ -18,3 +18,55 @@ export function build() {
   });
   return m;
 }
+
+/** Where a place on the lying flashlight is: `y` along it from the tail to the lens, `x` up from its middle line. */
+const on = (x, y, z = 0) => { const a = (16 * Math.PI) / 180; return [-y * Math.cos(a) + z * Math.sin(a), 0.5 + x, y * Math.sin(a) + z * Math.cos(a)]; };
+
+/** Two batteries on a spring, the bulb they touch, and the metal strip that goes back past the switch to the tail. */
+function inside(m) {
+  const metal = { color: '#b9c3cf', metal: 1, gloss: 0.6 }, round = (r, a, b, mat, more) => turned(m, smooth([[0.001, a], [r * 0.94, a], [r, a + 0.02], [r, b - 0.02], [r * 0.94, b], [0.001, b]], 16), { n: 48, mat, ...more });
+  m.move(at(0, 0.5, 0).multiply(turnY(16)).multiply(at(0, 0, 0, 90)), () => {
+    m.part('spring', () => tube(m, Array.from({ length: 90 }, (_, i) => { const u = i / 89, a = u * 5 * 2 * Math.PI, r = 0.2 - 0.09 * u; return [r * Math.cos(a), -1.53 + 0.2 * u, r * Math.sin(a)]; }), 0.016, metal, { n: 8 }));
+    m.part('batteries', () => { for (const y of [-1.33, -0.52]) { round(0.225, y, y + 0.52, paint('#5b6676', 0.6)); round(0.225, y + 0.52, y + 0.72, paint('#f4f7fb', 0.6)); round(0.07, y + 0.72, y + 0.81, metal); } });
+    m.part('strip', () => {
+      m.box({ x: [0.255, 0.275], y: [-1.52, -0.04], z: [-0.05, 0.05], bevel: 0.006, mat: metal });
+      m.box({ x: [0, 0.275], y: [-1.55, -1.53], z: [-0.05, 0.05], bevel: 0.006, mat: metal });
+      m.box({ x: [0.255, 0.275], y: [0.12, 0.5], z: [-0.05, 0.05], bevel: 0.006, mat: metal });
+      m.box({ x: [0.09, 0.275], y: [0.48, 0.5], z: [-0.05, 0.05], bevel: 0.006, mat: metal });
+    });
+    m.part('bulb', () => {
+      round(0.075, 0.29, 0.42, metal); round(0.1, 0.42, 0.62, metal);
+      turned(m, smooth([[0.08, 0.62], [0.1, 0.68], [0.17, 0.82], [0.16, 0.94], [0.09, 1.02], [0.001, 1.04]], 20), { n: 44, mat: { color: '#fff6d8', glow: 1, gloss: 0 } });
+    });
+    // The shiny cup round the bulb stays faint, so the bulb shows.
+    m.part('cup', () => turned(m, smooth([[0.11, 0.62], [0.24, 0.76], [0.36, 1.0], [0.43, 1.34]], 16), { n: 56, mat: metal }));
+  });
+}
+
+export const views = {
+  topics: ['flashlight'],
+  whole: { says: 'A flashlight makes light you can carry in your hand.' },
+  parts: {
+    says: 'Hold the grip. Push the switch. Light comes out through the lens.',
+    build,
+    shows: [
+      { name: 'Lens', hue: 'amber', of: ['lens'], at: on(0, 1.4) },
+      { name: 'Head', hue: 'blue', of: ['head'], at: on(0.1, 0.8, 0.42), put: [22, -3] },
+      { name: 'Tube', hue: 'purple', of: [(s) => s.tag === 'body'], at: on(-0.05, 0.1, 0.3) },
+      { name: 'Switch', hue: 'pink', of: ['switch'], at: on(0.38, 0.17) },
+      { name: 'Grip', hue: 'cyan', of: ['grip'], at: on(-0.05, -0.7, 0.33) },
+      { name: 'End cap', hue: 'orange', of: [(s) => s.tag === 'tail'], at: on(0.1, -1.4, 0.27) },
+    ],
+  },
+  inside: {
+    says: 'The batteries push electricity round a loop. The switch joins the loop, and the bulb shines.',
+    build: () => { const m = build(); inside(m); return m; },
+    shows: [
+      { name: 'Batteries', hue: 'blue', of: ['batteries'], at: on(0, -0.2, 0.22), put: [62, 88] },
+      { name: 'Bulb', hue: 'amber', of: ['bulb'], at: on(0, 0.88, 0.16) },
+      { name: 'Switch', hue: 'pink', of: ['switch'], at: on(0.38, 0.17) },
+      { name: 'Metal strip', hue: 'cyan', of: ['strip'], at: on(0.27, -0.9) },
+      { name: 'Spring', hue: 'purple', of: ['spring'], at: on(0, -1.45, 0.16) },
+    ],
+  },
+};

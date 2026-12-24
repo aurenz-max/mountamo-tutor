@@ -10,6 +10,8 @@ import { PictureNames } from './LuminaLabeledPicture';
 const TABS: { value: PictureView; label: string }[] = [
   { value: 'whole', label: 'See it' }, { value: 'parts', label: 'Name the parts' }, { value: 'inside', label: 'Look inside' },
 ];
+/** The most height the picture takes, in rem. */
+const TALL = 38;
 /** The room round the thing for its names, as a share of the picture. */
 const ROOM = { x: 0.13, y: 0.09 };
 
@@ -24,9 +26,11 @@ export const LuminaThreeViews: React.FC<{ thing: string; className?: string }> =
   if (!it) return null;
   const tabs = TABS.filter(t => it.views[t.value]), now = it.views[view];
   const place = (l: { x: number; y: number }) => ({ x: (ROOM.x + (l.x / 100) * (1 - 2 * ROOM.x)) * 100, y: (ROOM.y + (l.y / 100) * (1 - 2 * ROOM.y)) * 100 });
+  const ratio = (it.width / (1 - 2 * ROOM.x)) / (it.height / (1 - 2 * ROOM.y));
   return (
     <figure data-three-views={it.id} className={`mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-white/10 ${className}`} style={{ background: 'radial-gradient(110% 100% at 50% 45%,#0e1830,#0b1224 70%)' }}>
-      <div className="relative w-full" style={{ aspectRatio: `${it.width / (1 - 2 * ROOM.x)} / ${it.height / (1 - 2 * ROOM.y)}` }}>
+      {/* A tall thing (a plant, a raised ladder) is held to a height that fits the screen with the buttons under it. */}
+      <div className="relative mx-auto w-full" style={{ aspectRatio: ratio, maxWidth: `${Math.round(ratio * TALL)}rem` }}>
         {tabs.map(({ value }) => (
           <img key={value} src={`/views/${it.views[value]!.file}`} alt={value === view ? it.views[value]!.says : ''} aria-hidden={value !== view} draggable={false}
             className="absolute transition-opacity duration-700 ease-in-out motion-reduce:transition-none"

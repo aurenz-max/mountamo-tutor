@@ -60,7 +60,8 @@ for (const id of ids) {
   // The same machine with one colour for each part, and with its shell faded (kit/views.mjs).
   const names = Object.keys(views ?? {}).filter(way => views[way].shows), lens = names.length && camera(view);
   const [whole, ...rest] = names.length ? together([drawn, ...names.map(way => drawSvg(dress((views[way].build ?? build)(), way, views[way]), lens, { night: true }))]) : [drawn];
-  Object.assign(drawn, { svg: whole.svg, width: whole.width, height: whole.height });
+  // The library's own picture keeps its close frame. `frame` is the one all the views share.
+  if (names.length) drawn.frame = /viewBox="([^"]+)"/.exec(whole.svg)[1];
   const ways = names.map((way, i) => [way, { ...rest[i], labels: labelsOf(views[way], lens, rest[i].svg) }]);
   for (const [way, made] of ways) { writeFileSync(resolve(previews, `${id}-${way}.svg`), made.svg); writeFileSync(resolve(previews, `${id}-${way}.png`), new Resvg(made.svg, { background: '#0b1224', fitTo: { mode: 'width', value: 1200 } }).render().asPng()); }
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
@@ -80,11 +81,11 @@ for (const id of ids) {
     const { svg, width, height } = made;
     const file = `${createHash('sha256').update(svg).digest('hex').slice(0, 16)}.svg`;
     writeFileSync(resolve(library, file), svg);
-    forms[form] = { file, width, height, ...(made.labels ? { labels: made.labels } : {}) };
+    forms[form] = { file, width, height, ...(made.frame ? { frame: made.frame } : {}), ...(made.labels ? { labels: made.labels } : {}) };
   }
   const { words, emoji = [], two_meanings, subject, about, kind, shows, moves, lesson } = spec, kept = `${id}-drawing`, old = index.pictures.find(p => p.id === kept);
   index.pictures = [...index.pictures.filter(p => p.id !== kept), {
-    id: kept, words, emoji, ...(two_meanings ? { two_meanings } : {}), subject, ...(names.length ? { says: Object.fromEntries(['whole', ...names].map(way => [way, views[way].says])) } : {}), ...(lesson ? { lesson } : {}), about, kind, shows, parts, ...(drawn.moving && moves ? { moves } : {}), forms,
+    id: kept, words, emoji, ...(two_meanings ? { two_meanings } : {}), subject, ...(names.length ? { says: Object.fromEntries(['whole', ...names].map(way => [way, views[way].says])), ...(views.topics ? { topics: views.topics } : {}) } : {}), ...(lesson ? { lesson } : {}), about, kind, shows, parts, ...(drawn.moving && moves ? { moves } : {}), forms,
     ...(old?.named && old.forms.drawing.file === forms.drawing.file ? { named: old.named } : {}), source: { kind: 'drawn', spec: `my-tutoring-app/qa/drawings/specs/${id}` },
   }].sort((a, b) => (a.id < b.id ? -1 : 1));
   writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n');
