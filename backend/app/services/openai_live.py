@@ -24,6 +24,9 @@ What differs, and where it is handled:
   * A reply arrives in about a second and plays for five or more, and OpenAI only stops a reply it is still making. When a child talks
     over the rest, `_talked_over` stops it. OpenAI and the client's detector must both have a turn open, with TALK_OVER_MS of loud
     sound in it, because either one alone can be opened by a cough, a noise or the tutor's own voice from the speakers.
+  * A child who talks just before one of the app's own lines (`alone`) starts stops it, and OpenAI then answers the talk instead: a right
+    answer never got its praise (hide-by-color, 2026-12-24). Such a line is `owed`: it is said when the child stops, in place of that answer.
+    A praise cut off near its start is owed once more.
   * No resumption handles and a 60 minute limit: the conversation is kept here as text and replayed into a new connection.
 Docs: https://developers.openai.com/api/docs/guides/realtime-conversations
 """
@@ -93,6 +96,11 @@ MAY_DECLINE = re.compile(rf"\W*(?:i|i'm|i am|i can|as|as an?|(?:i'm|i am) (?:not
 # A reply is weighed over this many words at most, and its sound waits no longer than this.
 DECLINE_WORDS = 9
 DECLINE_WAIT_S = 3.0
+
+# A praise stopped before this much of it, and before half of it, was not heard.
+PRAISE_HEARD_MS = 2500
+# OpenAI starts its reply to the child well within this. If it has not, an owed line is asked for here.
+OWED_WAIT_S = 1.5
 
 # Answered in about a second, so nothing needs saying first.
 QUICK_TOOLS = ("observe_runtime", "perform_runtime_action")
@@ -280,6 +288,11 @@ class OpenAILiveSession:
         self.active: Optional[str] = None      # id of the running response, or "asked" between the request and its start
         self.wanted = False                    # another response is due when this one ends
         self.alone: Optional[Dict[str, str]] = None  # the next reply gets only this: its own `instructions` and one `text`
+        self.mine = False                      # the running response was asked for here, not started by OpenAI
+        self.owed: Optional[Dict[str, str]] = None   # an `alone` line asked for and not heard yet
+        self.line: Optional[Dict[str, str]] = None   # the `alone` line of the newest reply, None for a reply of OpenAI's own
+        self.replaced = False                  # OpenAI's reply to this turn was already dropped for the owed line
+        self.owed_timer: Optional[asyncio.TimerHandle] = None
         self.stopped: set = set()              # responses reported as interrupted; their leftovers are dropped
         self.item: Optional[str] = None        # the spoken item, for truncation
         self.item_ms = 0.0
@@ -363,19 +376,55 @@ class OpenAILiveSession:
         logger.info("Trimmed the tutor's conversation from about %d to %d tokens", before, size)
 
     async def _respond(self) -> None:
+        if not self.manual:
+            self.owed = self.alone
         if self.speaking and not self.manual:
             self.wanted = False
             return  # OpenAI replies when the child stops, with this message already in the conversation
         self._stop_retry()
         if self.active:
             self.wanted = True
+            if self.owed and not self.mine:
+                self._watch_owed()
             return
-        self.active, self.wanted, self.voiced = "asked", False, False
+        self.active, self.wanted, self.voiced, self.mine, self.line = "asked", False, False, True, self.alone
         await self._trim(CONTEXT_MAX, CONTEXT_KEEP)
         # `input` here stands in for the conversation, for this reply only; the reply still joins the conversation.
-        only = {"response": {"instructions": self.alone["instructions"], "tools": [], "tool_choice": "none", "input": [
+        only = {"response": {"metadata": {"asked_by": "app"}, "instructions": self.alone["instructions"], "tools": [], "tool_choice": "none", "input": [
             {"type": "message", "role": "user", "content": [{"type": "input_text", "text": self.declined and self.alone.get("again") or self.alone["text"]}]}]}} if self.alone else {}
         await self._send("response.create", event_id="ask", **only)
+
+    def _watch_owed(self) -> None:
+        if self.owed_timer:
+            self.owed_timer.cancel()
+        self.owed_timer = asyncio.get_running_loop().call_later(OWED_WAIT_S, lambda: asyncio.ensure_future(self._ask_owed()))
+
+    async def _ask_owed(self) -> None:
+        """OpenAI started no reply after the child's turn, so there is none to replace with the owed line."""
+        async with self.lock:
+            if self.owed and not self.speaking and (self.active is None or self.active == "asked" and not self.mine):
+                self.stopped.discard("asked")
+                self.active, self.alone = None, self.owed
+                await self._respond()
+
+    def _praise_missed(self) -> None:
+        """Called when a line is cut off. The copy that is owed has no `praise`, so a child who keeps talking hears it once more at most."""
+        heard = (time.monotonic() - self.item_started) * 1000
+        if self.line and self.line.get("praise") and self.item and heard < min(PRAISE_HEARD_MS, self.item_ms / 2):
+            self.owed = {k: v for k, v in self.line.items() if k != "praise"}
+
+    async def drop_unheard_answer(self) -> bool:
+        """A new task's line is waiting. OpenAI's answer to the child's last words would name the new task too, and the child heard it twice
+        (hide-by-color, 2026-12-24). True when the line can go now: that answer is dropped, unless the child already hears it."""
+        async with self.lock:
+            if self.manual or self.owed or self.open_calls or self.active and (self.mine or self.voiced and self.active != "asked"):
+                return False
+            if self.active and self.active not in self.stopped:
+                self.stopped.add(self.active)
+                self.opening = []
+                if self.active != "asked":
+                    await self._send("response.cancel", response_id=self.active)
+            return True
 
     async def _stop_speaking(self) -> None:
         """End the running response and cut what the child has not heard from the model's memory of it."""
@@ -510,6 +559,7 @@ class OpenAILiveSession:
 
     async def _stop_playing(self) -> None:
         """The reply is finished here and still playing there: silence the rest, and cut it from the model's memory."""
+        self._praise_missed()
         self.note("openai-talked-over", unplayed_ms=round((self.plays_until - time.monotonic()) * 1000))
         self.plays_until = 0.0
         self._hold_turn(False)
@@ -636,15 +686,27 @@ class OpenAILiveSession:
     async def _on(self, e: Dict[str, Any]) -> None:
         kind = e.get("type")
         if kind == "response.created":
+            # Every `alone` request is marked, because OpenAI may start its own reply between the request and its start.
+            self.mine = ((e["response"].get("metadata") or {}).get("asked_by") == "app" if self.line and not self.manual
+                         else self.mine and self.active == "asked")
             self.active = e["response"]["id"]
             self.said = ""
             self.lead_in, self.lead_events, self.owes_line = None, [], False
-            self.weighed, self.opening = False, []
+            self.weighed, self.opening, self.voiced = False, [], False
+            if not self.mine:
+                self.line = None
             # Stopped between the request and its start.
             if "asked" in self.stopped:
                 self.stopped.discard("asked")
                 self.stopped.add(self.active)
                 await self._send("response.cancel", response_id=self.active)
+            elif self.owed and not self.mine and not self.replaced and not self.manual:
+                async with self.lock:
+                    self.replaced = True
+                    self.stopped.add(self.active)
+                    self.alone, self.wanted = self.owed, True
+                    self.note("openai-owed-line")
+                    await self._send("response.cancel", response_id=self.active)
         elif e.get("response_id") in self.stopped:
             return
         elif kind == "response.output_item.added":
@@ -668,7 +730,7 @@ class OpenAILiveSession:
             await self._weigh()
         elif kind == "response.output_audio.delta":
             pcm = base64.b64decode(e["delta"])
-            self.voiced = True
+            self.voiced, self.owed = True, None
             if e["item_id"] != self.item:
                 self._play_kept()
                 self.stuck = StuckSound()
@@ -714,6 +776,8 @@ class OpenAILiveSession:
                 if self._stop_retry():
                     self._interrupted()
                 if self.active and self.active not in self.stopped:
+                    if self.voiced:
+                        self._praise_missed()
                     self.stopped.add(self.active)
                     self._interrupted()
                 if not (settings.LUMINA_OPENAI_TALK_OVER and self.plays_until > self.opened):  # else it plays on until `_talked_over`
@@ -737,8 +801,12 @@ class OpenAILiveSession:
             if self.wait_timer:
                 self.wait_timer.cancel()
             self.wait_timer = asyncio.get_running_loop().call_later(TRANSCRIPT_WAIT_S, self._transcript_late)
-            if not self.manual and not self.active:
-                self.active = "asked"  # the server starts this one itself
+            if not self.manual:
+                self.alone, self.replaced = self.owed, False
+                if not self.active:
+                    self.active, self.mine = "asked", False  # the server starts this one itself
+                if self.owed:
+                    self._watch_owed()
         elif kind in ("conversation.item.input_audio_transcription.completed", "conversation.item.input_audio_transcription.failed"):
             if kind.endswith("failed"):
                 logger.warning("OpenAI could not write down the child's words: %s", e.get("error"))
@@ -902,7 +970,7 @@ class OpenAILiveSession:
         self.usage["usd"] += sum(a * b for a, b in zip(amounts, p)) / 1e6
 
     async def close(self) -> None:
-        for timer in (self.wait_timer, self.held, self.retry):
+        for timer in (self.wait_timer, self.held, self.retry, self.owed_timer):
             if timer:
                 timer.cancel()
         if self.reader:
