@@ -3,6 +3,8 @@
  * server-side reading (its programs load by id when the lesson is built). `playDays.test.ts` holds the titles and
  * subjects to the library and the strands and tiers to `qa/canvas/ladder/ladder.json`.
  */
+import { PARTS_CANVASES } from './partsCanvases';
+
 export type PlayTier = 'age-3' | 'age-4' | 'ready-for-k' | 'kindergarten';
 
 export interface PlayCanvas {
@@ -13,6 +15,8 @@ export interface PlayCanvas {
   tier: PlayTier;
   /** What the child practises: the result is recorded against this, not against the day. */
   skill: string;
+  /** It does not come back by itself on a later day, so it takes no practice time from counting and shapes. */
+  once?: boolean;
 }
 
 export const PLAY_CANVASES: Record<string, PlayCanvas> = {
@@ -321,10 +325,6 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "Sort by one attribute: the child loads rocks and logs into two trucks by kind, then bricks by color and rocks by size. Preschool sorting and grouping things that are alike." },
   "sink-or-float": { title: "Sink or Float", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
     skill: "Predict and test: the child puts each toy on a float or sink mat, watches it float or sink in a tub of water, and sorts it by what it did, learning that size does not decide." },
-  "digger-parts": { title: "Inside the Digger", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
-    skill: "Tap the parts of a digger, outside and inside, to hear each name and what it does, then find the bucket and the engine. How a machine is put together, for age 4." },
-  "fire-truck-parts": { title: "Inside the Fire Truck", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
-    skill: "Tap the parts of a fire truck, outside and inside, to hear each name and what it does, then find the ladder and the water tank. How a machine is put together, for age 4." },
   "which-truck": { title: "Which Truck?", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
     skill: "Match construction machines to their jobs: the child picks the excavator to dig, the dump truck to carry, the crane to lift or the road roller to flatten, and watches it work." },
   "whose-footprint": { title: "Whose Footprint?", subject: "SCIENCE", strand: "Sorting and the world", tier: "age-4",
@@ -656,4 +656,6 @@ export const PLAY_CANVASES: Record<string, PlayCanvas> = {
     skill: "The learner sets a thing to the opposite of a shown thing (a big bear, a full cup, an open door, a cold pot) by changing only the property the word names, all the way to its other end, which shows understanding opposite words." },
   "riddle-cards": { title: "Who Am I?", subject: "LANGUAGE_ARTS", strand: "Words", tier: "kindergarten",
     skill: "The learner hears riddle clues one at a time and turns over every picture card a clue rules out until one card fits every clue, then says what it is, which shows using describing and use clues to identify a word." },
+  // One thing and its parts, to tap and hear (partsCanvases.ts)
+  ...PARTS_CANVASES,
 };

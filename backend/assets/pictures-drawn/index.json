@@ -757,6 +757,56 @@
    "named": "Flexing an arm"
   },
   {
+   "id": "astronaut-drawing",
+   "words": [
+    "astronaut",
+    "spaceman",
+    "space suit"
+   ],
+   "emoji": [
+    "🧑‍🚀"
+   ],
+   "subject": "an astronaut in a white space suit, waving",
+   "lesson": {
+    "category": "space",
+    "clue": "they fly in a rocket and float around in space",
+    "stand_in": "🧑‍🚀"
+   },
+   "about": "The suit holds air to breathe in space.",
+   "kind": "person",
+   "shows": [
+    "space",
+    "jobs",
+    "people",
+    "letter A"
+   ],
+   "parts": [
+    "halo",
+    "backpack",
+    "legs",
+    "boots",
+    "body",
+    "arms",
+    "belt",
+    "collar",
+    "helmet",
+    "controls",
+    "visor"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "97fda9e26b299d5e.svg",
+     "width": 815,
+     "height": 964
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/astronaut"
+   },
+   "named": "Waving astronaut"
+  },
+  {
    "id": "axe-drawing",
    "words": [
     "axe"
@@ -5224,6 +5274,47 @@
    }
   },
   {
+   "id": "bubbles-drawing",
+   "words": [
+    "bubbles",
+    "soap bubbles",
+    "bubble"
+   ],
+   "emoji": [
+    "🫧"
+   ],
+   "subject": "shiny soap bubbles floating in the air",
+   "lesson": {
+    "category": "play",
+    "clue": "you blow them, and they float and pop",
+    "stand_in": "🫧"
+   },
+   "about": "They pop when you touch them.",
+   "kind": "object",
+   "shows": [
+    "play",
+    "water",
+    "air",
+    "letter B"
+   ],
+   "parts": [
+    "halo",
+    "bubbles"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "79e634923137dac4.svg",
+     "width": 860,
+     "height": 733
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/bubbles"
+   },
+   "named": "Soap bubbles"
+  },
+  {
    "id": "bucket-drawing",
    "words": [
     "bucket",
@@ -8999,6 +9090,49 @@
    "named": "Smiling boy"
   },
   {
+   "id": "chocolate-drawing",
+   "words": [
+    "chocolate",
+    "chocolate bar",
+    "candy bar"
+   ],
+   "emoji": [
+    "🍫"
+   ],
+   "subject": "a chocolate bar in an open red wrapper",
+   "lesson": {
+    "category": "food",
+    "clue": "it is brown and sweet and snaps into squares",
+    "stand_in": "🍫"
+   },
+   "about": "It is sweet and melts in warm hands.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "sweet",
+    "brown",
+    "letter C"
+   ],
+   "parts": [
+    "halo",
+    "chocolate",
+    "foil",
+    "wrapper"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "25a8ab107bdfa76a.svg",
+     "width": 570,
+     "height": 833
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/chocolate"
+   },
+   "named": "Chocolate bar"
+  },
+  {
    "id": "city-sunset-drawing",
    "words": [
     "city at sunset",
@@ -9122,6 +9256,52 @@
     "spec": "my-tutoring-app/qa/drawings/specs/clapperboard"
    },
    "named": "Clapperboard"
+  },
+  {
+   "id": "clay-pot-drawing",
+   "words": [
+    "clay pot",
+    "vase",
+    "amphora",
+    "ancient pot"
+   ],
+   "emoji": [
+    "🏺"
+   ],
+   "subject": "a tall clay pot with two handles and black patterns",
+   "lesson": {
+    "category": "history",
+    "clue": "people long ago made it from clay to hold oil or water",
+    "stand_in": "🏺"
+   },
+   "about": "People long ago kept oil and water in it.",
+   "kind": "object",
+   "shows": [
+    "history",
+    "art",
+    "clay",
+    "letter P"
+   ],
+   "parts": [
+    "halo",
+    "handles",
+    "hollow",
+    "pot",
+    "pattern",
+    "lip"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "de22ab3526c705bb.svg",
+     "width": 549,
+     "height": 823
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/clay-pot"
+   },
+   "named": "Greek amphora"
   },
   {
    "id": "clock-drawing",
@@ -9440,6 +9620,48 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cloud"
    }
+  },
+  {
+   "id": "clover-drawing",
+   "words": [
+    "four-leaf clover",
+    "clover",
+    "shamrock"
+   ],
+   "emoji": [
+    "🍀"
+   ],
+   "subject": "a green clover with four leaves",
+   "lesson": {
+    "category": "nature",
+    "clue": "it is green with four leaves, and people say it is lucky",
+    "stand_in": "🍀"
+   },
+   "about": "Most clovers have only three leaves.",
+   "kind": "plant",
+   "shows": [
+    "plants",
+    "green",
+    "luck",
+    "letter C"
+   ],
+   "parts": [
+    "halo",
+    "stem",
+    "leaves"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6e066b355e89f6c4.svg",
+     "width": 571,
+     "height": 815
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/clover"
+   },
+   "named": "Four-leaf clover"
   },
   {
    "id": "coat-drawing",
@@ -11021,6 +11243,84 @@
    "named": "Cricket bat and ball"
   },
   {
+   "id": "crocodile-drawing",
+   "words": [
+    "crocodile",
+    "alligator"
+   ],
+   "emoji": [
+    "🐊"
+   ],
+   "subject": "a long green crocodile with a row of sharp teeth",
+   "lesson": {
+    "category": "animals",
+    "clue": "it is long and green with a big mouth full of sharp teeth",
+    "stand_in": "🐊"
+   },
+   "about": "It lies still in the water and waits for food.",
+   "kind": "animal",
+   "shows": [
+    "animals",
+    "reptiles",
+    "river",
+    "letter C"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "87a8ba4101cf669e.svg",
+     "width": 1160,
+     "height": 342
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/crocodile"
+   },
+   "named": "Crocodile"
+  },
+  {
+   "id": "croissant-drawing",
+   "words": [
+    "croissant"
+   ],
+   "emoji": [
+    "🥐"
+   ],
+   "subject": "a golden croissant",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a curved bread roll with crisp layers",
+    "stand_in": "🥐"
+   },
+   "about": "It is a soft roll with thin, crisp layers.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "bread",
+    "breakfast",
+    "letter C"
+   ],
+   "parts": [
+    "halo",
+    "croissant"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2c37786d24718e31.svg",
+     "width": 732,
+     "height": 429
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/croissant"
+   },
+   "named": "Croissant"
+  },
+  {
    "id": "cube-drawing",
    "words": [
     "cube"
@@ -11950,6 +12250,48 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/delivery-truck"
    }
+  },
+  {
+   "id": "desert-drawing",
+   "words": [
+    "desert",
+    "sand dunes"
+   ],
+   "emoji": [
+    "🏜"
+   ],
+   "subject": "a sandy desert with dunes and tall cactuses",
+   "lesson": {
+    "category": "places",
+    "clue": "it is hot, dry and full of sand",
+    "stand_in": "🏜"
+   },
+   "about": "It is hot and dry, and it hardly ever rains.",
+   "kind": "place",
+   "shows": [
+    "places",
+    "hot",
+    "sand",
+    "letter D"
+   ],
+   "parts": [
+    "halo",
+    "sand",
+    "cactuses",
+    "rocks"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2cd3683eca8ae636.svg",
+     "width": 1135,
+     "height": 644
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/desert"
+   },
+   "named": "Cactus diorama"
   },
   {
    "id": "desktop-computer-drawing",
@@ -17008,6 +17350,52 @@
    }
   },
   {
+   "id": "fog-drawing",
+   "words": [
+    "fog",
+    "mist",
+    "foggy city"
+   ],
+   "emoji": [
+    "🌫"
+   ],
+   "subject": "tall city buildings half hidden in thick fog",
+   "lesson": {
+    "category": "weather",
+    "clue": "it is like a cloud on the ground and makes it hard to see",
+    "stand_in": "🌫"
+   },
+   "about": "Fog is a cloud that sits on the ground.",
+   "kind": "nature",
+   "shows": [
+    "weather",
+    "clouds",
+    "water",
+    "letter F"
+   ],
+   "parts": [
+    "halo",
+    "air",
+    "far buildings",
+    "fog",
+    "buildings",
+    "near buildings",
+    "mist"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3e14b5b83a7c94fb.svg",
+     "width": 1004,
+     "height": 800
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fog"
+   },
+   "named": "Foggy city skyline"
+  },
+  {
    "id": "foot-drawing",
    "words": [
     "foot",
@@ -19626,6 +20014,50 @@
    }
   },
   {
+   "id": "goggles-drawing",
+   "words": [
+    "goggles",
+    "safety goggles",
+    "lab goggles"
+   ],
+   "emoji": [
+    "🥽"
+   ],
+   "subject": "a pair of clear safety goggles with a blue strap",
+   "lesson": {
+    "category": "science",
+    "clue": "you wear them over your eyes to keep splashes out",
+    "stand_in": "🥽"
+   },
+   "about": "They keep your eyes safe.",
+   "kind": "object",
+   "shows": [
+    "science",
+    "safety",
+    "eyes",
+    "letter G"
+   ],
+   "parts": [
+    "halo",
+    "strap",
+    "sides",
+    "lens",
+    "frame"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "56c43ede35ccada8.svg",
+     "width": 849,
+     "height": 498
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/goggles"
+   },
+   "named": "Ski goggles"
+  },
+  {
    "id": "gold-coin-drawing",
    "words": [
     "coin",
@@ -19666,6 +20098,50 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/gold-coin"
    }
+  },
+  {
+   "id": "gold-medal-drawing",
+   "words": [
+    "gold medal",
+    "first place",
+    "first prize"
+   ],
+   "emoji": [
+    "🥇"
+   ],
+   "subject": "a gold medal with a number one on it",
+   "lesson": {
+    "category": "sports",
+    "clue": "the winner wears it, and it has a one on it",
+    "stand_in": "🥇"
+   },
+   "about": "The winner gets it for coming first.",
+   "kind": "object",
+   "shows": [
+    "sports",
+    "gold",
+    "numbers",
+    "letter M"
+   ],
+   "parts": [
+    "halo",
+    "ribbon",
+    "ring",
+    "medal",
+    "number"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "01602ceb03ac9d29.svg",
+     "width": 556,
+     "height": 941
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/gold-medal"
+   },
+   "named": "First-place medal"
   },
   {
    "id": "grandfather-drawing",
@@ -22452,12 +22928,13 @@
    "words": [
     "hot",
     "overheated",
-    "exhausted"
+    "sweating",
+    "sweaty"
    ],
    "emoji": [
     "🥵"
    ],
-   "subject": "a child who is much too hot, red and sweating",
+   "subject": "a child who is much too hot in the sun, wiping sweat from the forehead",
    "about": "How you feel in the summer sun.",
    "kind": "person",
    "shows": [
@@ -22473,9 +22950,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "3b303e292c04a6b8.webp",
-     "width": 425,
-     "height": 470
+     "file": "7a947ec9e30c6e6a.webp",
+     "width": 456,
+     "height": 484
     }
    },
    "source": {
@@ -22483,7 +22960,50 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "A child panting from the heat"
+   "named": "Feeling hot"
+  },
+  {
+   "id": "hot-spring-drawing",
+   "words": [
+    "hot spring",
+    "steam"
+   ],
+   "emoji": [
+    "♨"
+   ],
+   "subject": "a hot spring with steam rising from its blue water",
+   "lesson": {
+    "category": "nature",
+    "clue": "its water is warm because the ground under it is hot",
+    "stand_in": "♨"
+   },
+   "about": "The hot ground makes the water warm.",
+   "kind": "place",
+   "shows": [
+    "nature",
+    "water",
+    "hot",
+    "letter S"
+   ],
+   "parts": [
+    "halo",
+    "ground",
+    "rocks",
+    "water",
+    "steam"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a1a9b12851865594.svg",
+     "width": 981,
+     "height": 714
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hot-spring"
+   },
+   "named": "Steaming hot spring"
   },
   {
    "id": "house-drawing",
@@ -23108,6 +23628,50 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/igloo"
    }
+  },
+  {
+   "id": "in-tray-drawing",
+   "words": [
+    "in tray",
+    "inbox",
+    "tray"
+   ],
+   "emoji": [
+    "📥"
+   ],
+   "subject": "a tray with a blue arrow pointing down into it",
+   "lesson": {
+    "category": "school",
+    "clue": "the arrow points in because new papers go there",
+    "stand_in": "📥"
+   },
+   "about": "New papers go into it.",
+   "kind": "object",
+   "shows": [
+    "school",
+    "office",
+    "arrows",
+    "letter T"
+   ],
+   "parts": [
+    "halo",
+    "tray",
+    "papers",
+    "arrow",
+    "front"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a644c2a3065ccc70.svg",
+     "width": 809,
+     "height": 670
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/in-tray"
+   },
+   "named": "Paper tray"
   },
   {
    "id": "jam-drawing",
@@ -24466,6 +25030,52 @@
     "spec": "my-tutoring-app/qa/drawings/specs/koala"
    },
    "named": "Koala"
+  },
+  {
+   "id": "lab-coat-drawing",
+   "words": [
+    "lab coat",
+    "white coat"
+   ],
+   "emoji": [
+    "🥼"
+   ],
+   "subject": "a white lab coat with buttons and pockets",
+   "lesson": {
+    "category": "science",
+    "clue": "a scientist wears it over their clothes",
+    "stand_in": "🥼"
+   },
+   "about": "A scientist wears it to keep clean.",
+   "kind": "object",
+   "shows": [
+    "science",
+    "clothes",
+    "jobs",
+    "letter L"
+   ],
+   "parts": [
+    "halo",
+    "sleeves",
+    "shirt",
+    "body",
+    "pockets",
+    "buttons",
+    "pen",
+    "collar"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "694d8d1834ec1c57.svg",
+     "width": 539,
+     "height": 718
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/lab-coat"
+   },
+   "named": "Lab coat"
   },
   {
    "id": "ladder-drawing",
@@ -28511,6 +29121,45 @@
    }
   },
   {
+   "id": "mosquito-drawing",
+   "words": [
+    "mosquito",
+    "gnat"
+   ],
+   "emoji": [
+    "🦟"
+   ],
+   "subject": "a thin mosquito with long legs and a long pointed mouth",
+   "lesson": {
+    "category": "animals",
+    "clue": "it buzzes at night, and its bite makes you itch",
+    "stand_in": "🦟"
+   },
+   "about": "It buzzes, and its bite makes you itch.",
+   "kind": "animal",
+   "shows": [
+    "bugs",
+    "insects",
+    "flying",
+    "letter M"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "db49d9b0ca72d8d6.svg",
+     "width": 1178,
+     "height": 743
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/mosquito"
+   },
+   "named": "Mosquito"
+  },
+  {
    "id": "motorcycle-drawing",
    "words": [
     "motorcycle",
@@ -31323,6 +31972,46 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/paintbrush"
    }
+  },
+  {
+   "id": "painted-nails-drawing",
+   "words": [
+    "nail polish",
+    "painted nails",
+    "fingernails"
+   ],
+   "emoji": [
+    "💅"
+   ],
+   "subject": "a hand with shiny pink fingernails",
+   "lesson": {
+    "category": "body",
+    "clue": "they grow at the ends of your fingers, and here they are pink",
+    "stand_in": "💅"
+   },
+   "about": "Nails keep your fingertips safe.",
+   "kind": "body",
+   "shows": [
+    "body",
+    "hands",
+    "pink",
+    "letter N"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d33cd1facb5d81b1.svg",
+     "width": 729,
+     "height": 972
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/painted-nails"
+   },
+   "named": "Manicured hand"
   },
   {
    "id": "painter-drawing",
@@ -34477,6 +35166,55 @@
    "named": "Polar bear"
   },
   {
+   "id": "police-car-drawing",
+   "words": [
+    "police car"
+   ],
+   "emoji": [
+    "🚓"
+   ],
+   "subject": "a white and blue police car with flashing lights",
+   "lesson": {
+    "category": "things that go",
+    "clue": "it has flashing lights, and officers drive it",
+    "stand_in": "🚓"
+   },
+   "about": "Police officers drive it to help people.",
+   "kind": "vehicle",
+   "shows": [
+    "cars",
+    "helpers",
+    "town",
+    "letter P"
+   ],
+   "parts": [
+    "halo",
+    "body",
+    "front",
+    "wheels",
+    "mirrors",
+    "cabin",
+    "lamps"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1bd566652f41f9d9.svg",
+     "width": 749,
+     "height": 382
+    },
+    "moving": {
+     "file": "0708ee9143f6f3ca.svg",
+     "width": 749,
+     "height": 382
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/police-car"
+   },
+   "named": "Police car"
+  },
+  {
    "id": "poodle-drawing",
    "words": [
     "poodle"
@@ -36918,6 +37656,53 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/ring"
    }
+  },
+  {
+   "id": "river-park-drawing",
+   "words": [
+    "national park",
+    "river",
+    "valley",
+    "nature",
+    "landscape",
+    "mountain landscape"
+   ],
+   "emoji": [
+    "🏞"
+   ],
+   "subject": "a park with a river, pine trees and mountains",
+   "lesson": {
+    "category": "places",
+    "clue": "water runs between the trees and mountains",
+    "stand_in": "🏞"
+   },
+   "about": "Plants and animals are kept safe there.",
+   "kind": "place",
+   "shows": [
+    "nature",
+    "places",
+    "river",
+    "letter R"
+   ],
+   "parts": [
+    "halo",
+    "grass",
+    "mountains",
+    "river",
+    "trees"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a7337d6bfe79db74.svg",
+     "width": 1092,
+     "height": 744
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/river-park"
+   },
+   "named": "Mountain landscape diorama"
   },
   {
    "id": "road-barrier-drawing",
@@ -42582,6 +43367,53 @@
    }
   },
   {
+   "id": "speedboat-drawing",
+   "words": [
+    "speedboat",
+    "motorboat",
+    "powerboat"
+   ],
+   "emoji": [
+    "🚤"
+   ],
+   "subject": "a red speedboat racing over the water",
+   "lesson": {
+    "category": "things that go",
+    "clue": "it zooms over the water and leaves waves behind it",
+    "stand_in": "🚤"
+   },
+   "about": "Its motor pushes it along fast.",
+   "kind": "vehicle",
+   "shows": [
+    "boats",
+    "water",
+    "fast",
+    "letter S"
+   ],
+   "parts": [
+    "halo",
+    "water",
+    "wake",
+    "motor",
+    "hull",
+    "seats",
+    "windshield",
+    "spray"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5bc24f969f124e45.svg",
+     "width": 1101,
+     "height": 398
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/speedboat"
+   },
+   "named": "Motorboat"
+  },
+  {
    "id": "spider-drawing",
    "words": [
     "spider"
@@ -43135,6 +43967,51 @@
    }
   },
   {
+   "id": "stadium-drawing",
+   "words": [
+    "stadium",
+    "sports stadium",
+    "arena"
+   ],
+   "emoji": [
+    "🏟"
+   ],
+   "subject": "a round stadium with seats all around a green field",
+   "lesson": {
+    "category": "places",
+    "clue": "many people sit there to watch a game",
+    "stand_in": "🏟"
+   },
+   "about": "Crowds sit there to watch games.",
+   "kind": "place",
+   "shows": [
+    "places",
+    "sports",
+    "town",
+    "letter S"
+   ],
+   "parts": [
+    "halo",
+    "field",
+    "seats",
+    "stairs",
+    "wall",
+    "lamps"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6a1909650c436fb7.svg",
+     "width": 1065,
+     "height": 802
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/stadium"
+   },
+   "named": "Soccer stadium"
+  },
+  {
    "id": "stand-drawing",
    "words": [
     "stand",
@@ -43259,6 +44136,45 @@
     "spec": "my-tutoring-app/qa/drawings/specs/starfish"
    },
    "named": "Sea star"
+  },
+  {
+   "id": "statue-of-liberty-drawing",
+   "words": [
+    "statue of liberty",
+    "statue"
+   ],
+   "emoji": [
+    "🗽"
+   ],
+   "subject": "the tall green Statue of Liberty holding up a torch",
+   "lesson": {
+    "category": "places",
+    "clue": "she is tall and green and holds up a torch in New York",
+    "stand_in": "🗽"
+   },
+   "about": "It stands in New York.",
+   "kind": "place",
+   "shows": [
+    "places",
+    "america",
+    "history",
+    "letter S"
+   ],
+   "parts": [
+    "body"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4b976fd679770e60.svg",
+     "width": 499,
+     "height": 937
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/statue-of-liberty"
+   },
+   "named": "Statue of Liberty"
   },
   {
    "id": "steak-drawing",
@@ -51071,6 +51987,53 @@
    "named": "Boy using a wheelchair"
   },
   {
+   "id": "white-flag-drawing",
+   "words": [
+    "white flag",
+    "flag"
+   ],
+   "emoji": [
+    "🏳"
+   ],
+   "subject": "a white flag blowing on a pole",
+   "lesson": {
+    "category": "signs",
+    "clue": "it is plain white and blows on a pole",
+    "stand_in": "🏳"
+   },
+   "about": "Waving it means you want to stop a fight.",
+   "kind": "object",
+   "shows": [
+    "flags",
+    "white",
+    "wind",
+    "letter F"
+   ],
+   "parts": [
+    "halo",
+    "stick",
+    "cloth",
+    "ties"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a4ec85cd4161fcd5.svg",
+     "width": 741,
+     "height": 888
+    },
+    "moving": {
+     "file": "8388cc936ad30826.svg",
+     "width": 769,
+     "height": 899
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/white-flag"
+   },
+   "named": "Blank flag on a pole"
+  },
+  {
    "id": "whole-pizza-drawing",
    "words": [
     "whole pizza",
@@ -51577,6 +52540,50 @@
     "spec": "my-tutoring-app/qa/drawings/specs/window"
    },
    "named": "Window"
+  },
+  {
+   "id": "wing-drawing",
+   "words": [
+    "wing",
+    "bird wing",
+    "feathers"
+   ],
+   "emoji": [
+    "🪽"
+   ],
+   "subject": "a white feathered wing",
+   "lesson": {
+    "category": "animals",
+    "clue": "a bird flaps it to fly",
+    "stand_in": "🪽"
+   },
+   "about": "Birds flap their wings to fly.",
+   "kind": "animal",
+   "shows": [
+    "birds",
+    "flying",
+    "feathers",
+    "letter W"
+   ],
+   "parts": [
+    "halo",
+    "long feathers",
+    "middle feathers",
+    "small feathers",
+    "top"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "255754e6c04de131.svg",
+     "width": 1092,
+     "height": 938
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/wing"
+   },
+   "named": "Bird wing"
   },
   {
    "id": "wolf-drawing",

@@ -87,7 +87,7 @@ function Display({ params, lumina }) {
     const fs = Math.min(30, 300 / Math.max(4, it.word.length));
     return <g key={id} id={'card-' + id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.06 : 1})`}
       style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
-      <rect x={-TW / 2} y={-TH / 2} width={TW} height={TH} rx="12" fill="#fef3c7" stroke="#b45309" strokeWidth="2" />
+      <rect x={-TW / 2} y={-TH / 2} width={TW} height={TH} rx="12" fill="#fef3c7" stroke="#b45309" strokeWidth="2" /><rect x={-TW / 2} y={-TH / 2} width={TW} height={TH} rx="12" fill={Art.fill.shade} opacity="0.45" />
       <circle cx={-TW / 2 + 14} cy="0" r="5" fill="#b45309" />
       <text x="6" y="2" textAnchor="middle" dominantBaseline="middle" fontSize={fs} fontWeight="700" fill="#1c1917">{it.word}</text>
     </g>;
@@ -98,14 +98,15 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
+        <Art.Defs /><rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         <defs><linearGradient id="wt-grad" x1="0" y1="1" x2="0" y2="0">
           <stop offset="0" stopColor={lowColor} /><stop offset="1" stopColor={highColor} /></linearGradient></defs>
         <rect x="92" y={tubeTop} width="36" height={BOT + 30 - tubeTop} rx="18" fill="#1e293b" stroke="#94a3b8" strokeWidth="3" />
         <rect x="102" y={tubeTop + 10} width="16" height={BOT + 30 - tubeTop - 10} rx="8" fill="url(#wt-grad)" />
-        <circle cx="110" cy={BOT + 42} r="28" fill={lowColor} stroke="#94a3b8" strokeWidth="3" />
-        <text x="44" y={BOT + 44} textAnchor="middle" dominantBaseline="middle" fontSize="38">{low}</text>
-        <text x="44" y={tubeTop + 10} textAnchor="middle" dominantBaseline="middle" fontSize="38">{high}</text>
+        <path d={`M 98 ${tubeTop + 18} V ${BOT + 8}`} stroke="#fff" strokeOpacity="0.5" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="110" cy={BOT + 42} r="28" fill={lowColor} stroke="#94a3b8" strokeWidth="3" /><circle cx="110" cy={BOT + 42} r="26" fill={Art.fill.sheen} />
+        <Drawn lift x="42" y={BOT + 42} textAnchor="middle" dominantBaseline="middle" fontSize="50">{low}</Drawn>
+        <Drawn lift x="42" y={tubeTop + 10} textAnchor="middle" dominantBaseline="middle" fontSize="50">{high}</Drawn>
         {slots.map((s, i) => <g key={i}>
           <line x1="128" y1={slotY(i)} x2={SX - TW / 2} y2={slotY(i)} stroke="#94a3b8" strokeWidth="3" />
           <rect id={'box-' + i} x={SX - TW / 2 - 4} y={slotY(i) - TH / 2 - 4} width={TW + 8} height={TH + 8} rx="14"

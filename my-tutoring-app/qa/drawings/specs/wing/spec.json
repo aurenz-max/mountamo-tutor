@@ -1,0 +1,25 @@
+{
+ "id": "wing",
+ "words": [
+  "wing",
+  "bird wing",
+  "feathers"
+ ],
+ "emoji": [
+  "🪽"
+ ],
+ "kind": "animal",
+ "subject": "a white feathered wing",
+ "about": "Birds flap their wings to fly.",
+ "shows": [
+  "birds",
+  "flying",
+  "feathers",
+  "letter W"
+ ],
+ "lesson": {
+  "category": "animals",
+  "clue": "a bird flaps it to fly",
+  "stand_in": "🪽"
+ }
+}

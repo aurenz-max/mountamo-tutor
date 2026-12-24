@@ -1,0 +1,24 @@
+{
+ "id": "white-flag",
+ "words": [
+  "white flag",
+  "flag"
+ ],
+ "emoji": [
+  "🏳"
+ ],
+ "kind": "object",
+ "subject": "a white flag blowing on a pole",
+ "about": "Waving it means you want to stop a fight.",
+ "shows": [
+  "flags",
+  "white",
+  "wind",
+  "letter F"
+ ],
+ "lesson": {
+  "category": "signs",
+  "clue": "it is plain white and blows on a pole",
+  "stand_in": "🏳"
+ }
+}

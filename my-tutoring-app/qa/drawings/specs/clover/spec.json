@@ -1,0 +1,25 @@
+{
+ "id": "clover",
+ "words": [
+  "four-leaf clover",
+  "clover",
+  "shamrock"
+ ],
+ "emoji": [
+  "🍀"
+ ],
+ "kind": "plant",
+ "subject": "a green clover with four leaves",
+ "about": "Most clovers have only three leaves.",
+ "shows": [
+  "plants",
+  "green",
+  "luck",
+  "letter C"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "it is green with four leaves, and people say it is lucky",
+  "stand_in": "🍀"
+ }
+}

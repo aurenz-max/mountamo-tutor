@@ -108,8 +108,8 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
   `split` (one skin cut into parts of its own, as the snow on `specs/mountain`).
 - Give every name a `tells`: one plain sentence of 3 to 9 words a four-year-old understands ("It scoops up the dirt."), true of that very thing. In a play day the child
   taps the part, it lights up, and the tutor says the name and that sentence. The places to touch come from the model by themselves.
-- `node scripts/canvas-parts.mjs <id> --call=<everyday name> --find=<a part> --inside=<a part inside>` writes that play-day canvas; then
-  `node scripts/canvas-check.mjs --spec=<name>-parts`, and add it to `playCanvases.ts`, `playMotor.ts`, `ladder.json` and a day in `playDays.ts`.
+- To make its play-day canvas, add a row to `manifest/preschool-play/partsCanvases.ts` (the thing, what a child calls it, the parts to find, the day it comes in on)
+  and to `qa/canvas/ladder/ladder.json`, then run `node scripts/canvas-parts.mjs` and `node scripts/canvas-check.mjs --spec=<call>-parts`. The words are in that file too.
 - A lesson finds the thing by the words in its spec. Give `views.topics` when a word is too wide ("plant" is also a power plant); put a phrase that means
   something else ("baseball bat") in `OTHER` in `things/views.ts`.
 - To change only the views of a drawing the library has, add `--views`. After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then

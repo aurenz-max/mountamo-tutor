@@ -14,7 +14,8 @@
     "The miss in each problem is the misconception: one tall block as a single step, a tall stack right beside the rock, stairs that stop short of the top, and a jump down that is too big.",
     "Go! is a test the child may skip: Turtle walks until a step is too big and bumps. Nothing before it shows whether the steps are right.",
     "Problem 1: a rock two high (one step), problem 2: three high (two steps), problem 3: four high (three steps), problem 4 turns it round: Turtle starts on the rock and goes down to the pond.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
   ],
   "serves": {
     "grades": [

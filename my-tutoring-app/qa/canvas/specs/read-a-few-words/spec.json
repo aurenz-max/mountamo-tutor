@@ -10,7 +10,8 @@
  "program": "../../programs/read-the-tag.tsx",
  "polish": [
   "One new idea: reading several words in a row. Every word is a short word or a word already known at a glance.",
-  "From problem 3 the same words in another order name another picture, so each word has to be read in its place."
+  "From problem 3 the same words in another order name another picture, so each word has to be read in its place.",
+  "12-24: pictures, place and props redrawn in the new look (library drawings, lit shapes, dark scene). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
  ],
  "problems": [
   {

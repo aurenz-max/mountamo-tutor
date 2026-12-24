@@ -87,7 +87,7 @@ export const CAST = {
     'worried: inner ends of the brows raised and drawn together, eyes looking to one side, mouth closed and a little wavy, biting the lower lip slightly. No tears',
     'laughing: eyes squeezed shut into happy curves, mouth wide open in a laugh, head tipped back a little',
     'pleased: a warm closed-mouth smile, eyes gently closed in happy curves, rosy pink cheeks'),
-  'faces-3': faces(['disappointed-face', 'sleep', 'hot-face', 'cold-face'],
+  'faces-3': faces(['disappointed-face', 'sleep', '', 'cold-face'],
     'disappointed: head hanging a little, eyes looking down at the ground, brows low at the outer ends, a small closed downturned mouth. No tears',
     'fast asleep: the head rests sideways on a big white pillow, eyes closed, mouth relaxed, a dark blue blanket pulled up to the chin',
     'much too hot: bright red cheeks and face, big drops of sweat on the forehead, hair wet and sticking to the face, tired half-closed eyes, mouth open, panting with the tongue out',
@@ -159,4 +159,11 @@ Bottom left and bottom right: nothing at all, empty background.`, rule: 'Use the
 
   // On a mat, because reading activities use this emoji for the word "mat".
   'sit-still': { from: 'acts-4', cells: ['sit-still'], edit: 'Draw only the man who sits cross-legged at the top right of this picture, alone, large, in the middle of the picture: the same man, face, clothes, pose, drawing style, line, light and dark navy background. He now sits on a thick bright purple exercise mat that is plain to see: it lies flat on the ground under him, seen a little from above, and reaches well past his knees on both sides and out in front of his feet, with a crisp bright edge. Nothing else is in the picture.' },
+
+  // The first hot face looked like a crying child on a card: its drops ran under the eyes. Four tries; the one kept has no fan or tongue, which a child might say instead.
+  hot: faces(['hot-try-1', 'hot-face', 'hot-try-3', 'hot-try-4'],
+    'much too hot on a summer day: very red cheeks, three big round pale blue sweat drops high on the forehead only, cheeks puffed and lips round, blowing out air, brows relaxed, eyes open. One hand holds a yellow paper hand fan beside the face. A bright yellow sun with short rays shines at the top right, close to the hair. Not sad, no tears, nothing wet near the eyes',
+    'much too hot on a summer day: very red cheeks and nose, the back of one hand wiping the forehead, two big round pale blue sweat drops flying off the forehead to the side, mouth open in a puff of relief, brows relaxed. A big bright yellow sun with short rays shines at the top right, close to the hair. Not sad, no tears, nothing wet near the eyes',
+    'much too hot on a summer day: very red cheeks, tongue hanging out, panting, half-closed tired eyes with level brows, three big round pale blue sweat drops high on the forehead only. A big bright yellow sun with short rays shines at the top right, close to the hair. Not sad, no tears, nothing wet near the eyes',
+    'much too hot on a summer day: very red cheeks, mouth open, panting, brows level, three big round pale blue sweat drops high on the forehead only. One hand holds a small blue electric hand fan blowing at the face. Not sad, no tears, nothing wet near the eyes'),
 };

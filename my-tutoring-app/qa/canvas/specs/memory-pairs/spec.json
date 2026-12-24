@@ -15,12 +15,12 @@
     "A pair stays face up with no colour, tick or sound of its own: Check gives the verdict.",
     "Pairs are placed so turning cards in page order never makes a pair (no pair sits side by side as cards 1-2, 3-4 or 5-6).",
     "Memory evidence: when the second card does not match while the first card's partner had already been seen face up, the canvas calls lumina.event('wrong-try') once per problem.",
-    "Pairs come from params (`pair`), not identical pictures: problem 3 has a standing dog, a dog face and a poodle that pair only with their own copy; problem 4 pairs a mother with her baby (hen and chick, a big and a small cow, a big and a small sheep).",
+    "Pairs come from params (`pair`), not identical pictures: problem 3 has a big dog, a puppy and a poodle that pair only with their own copy; problem 4 pairs a mother with her baby (hen and chick, a big and a small cow, a big and a small sheep).",
     "Six cards are never counted: the scene says 'two rows of three' and 'all of them', never a number over five.",
     "The card backs change colour between problems so no two problems share a first screen.",
     "Only the first board has four cards: on four, half of all random turns finish it without a memory miss, so it is the warm-up and the look-alike dogs moved to a six-card board (12-11).",
     "12-17: restyled onto the art kit (Art.Scene table under the felt mat, Art.Burst pop on every card turned); goals and plays unchanged.",
-    "12-24: pictures, place and props redrawn in the new look (library drawings, lit shapes, dark scene). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were. Problem 3 keeps its emoji: the library has one drawing for all three dogs."
+    "12-24: pictures, place and props redrawn in the new look (library drawings, lit shapes, dark scene). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were. The dog face in problem 3 is now a puppy, so its three look-alikes are a big dog, a puppy and a poodle."
   ],
   "problems": [
     {
@@ -237,12 +237,13 @@
           {
             "pic": "🐕",
             "pair": "dog",
-            "name": "dog standing"
+            "name": "big dog"
           },
           {
             "pic": "🐶",
             "pair": "dogface",
-            "name": "dog face"
+            "name": "puppy",
+            "thing": "puppy"
           },
           {
             "pic": "🐩",
@@ -252,12 +253,13 @@
           {
             "pic": "🐶",
             "pair": "dogface",
-            "name": "dog face"
+            "name": "puppy",
+            "thing": "puppy"
           },
           {
             "pic": "🐕",
             "pair": "dog",
-            "name": "dog standing"
+            "name": "big dog"
           },
           {
             "pic": "🐩",
@@ -266,8 +268,7 @@
           }
         ],
         "cols": 3,
-        "back": "#0f766e",
-        "emoji": true
+        "back": "#0f766e"
       },
       "ask": "These dogs look alike. Find the cards that are just the same.",
       "goal": "All three pairs of dogs are face up, each with its own copy.",

@@ -4,7 +4,7 @@ function Display({ params, lumina }) {
   //
   // mode 'find': a friend stands by some signposts, each with a letter (or a word). The child hears a name or a sound in
   //   the ask and taps the signpost; the friend hops there. params.show puts the letter on a card beside the friend, so
-  //   the task is to match it (meeting a letter, or a big letter's small partner). Without it a horn repeats what to find.
+  //   the task is to match it (meeting a letter, or a big letter's small partner). Without it a speaker button repeats what to find.
   // mode 'say': one big board holds a letter, a printed word or a picture. The child says its name, its sound or the word
   //   (lumina.answer), or drags up the shell that says it. A tap on a shell only plays it, so listening is never a choice.
   //
@@ -59,8 +59,17 @@ function Display({ params, lumina }) {
     return print(s, size, c);
   };
   const print = (s, size, fill) => <text y={size * 0.03} textAnchor="middle" dominantBaseline="central" fontSize={size} fontWeight="700" fontFamily="Andika, 'Comic Sans MS', 'Trebuchet MS', Verdana, sans-serif" fill={fill || '#1e293b'} style={{ pointerEvents: 'none' }}>{s}</text>;
-  const igloo = size => <g transform={`scale(${size / 100})`} stroke="#64748b" strokeWidth="4" strokeLinejoin="round" style={{ pointerEvents: 'none' }}><path d="M -48 34 C -48 -56 48 -56 48 34 Z" fill="#e0f2fe" /><path d="M -45 8 H 45 M -34 -16 H 34 M -14 -33 V -16 M 14 -33 V -16 M -26 -16 V 8 M 0 -16 V 8 M 26 -16 V 8 M -36 8 V 34 M 36 8 V 34" fill="none" strokeWidth="3" /><path d="M -20 34 V 18 C -20 -4 20 -4 20 18 V 34 Z" fill="#1e3a5f" /></g>;
-  const art = (e, size) => e === 'igloo' ? igloo(size) : <text y="3" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{e}</text>;
+  // A snow house: a dome of cut blocks, rows bent round it, and an arched way in.
+  const igloo = size => <g transform={`scale(${size / 100})`} strokeLinejoin="round" strokeLinecap="round" style={{ pointerEvents: 'none' }}>
+    <ellipse cy="37" rx="56" ry="7" fill="#bfdbfe" />
+    {['#e0f2fe', Art.fill.sheen, Art.fill.shade].map(f => <path key={f} d="M -50 36 C -50 -54 50 -54 50 36 Q 0 44 -50 36 Z" fill={f} />)}
+    <path d="M -47 12 Q 0 22 47 12 M -36 -13 Q 0 -5 36 -13 M -13 -30 L -15 -9 M 12 -30 L 14 -9 M -29 -11 L -34 14 M -4 -7 V 17 M 25 -11 L 30 15 M -42 14 L -44 36 M 42 14 L 44 36" fill="none" stroke="#7da7cf" strokeWidth="2.6" />
+    <path d="M -50 36 C -50 -54 50 -54 50 36 Q 0 44 -50 36 Z" fill="none" stroke="#93c5fd" strokeWidth="2.5" />
+    <path d="M -26 41 V 20 C -26 -8 26 -8 26 20 V 41 Z" fill="#f0f9ff" stroke="#7da7cf" strokeWidth="2.6" /><path d="M -16 41 V 22 C -16 3 16 3 16 22 V 41 Z" fill="#1e3a5f" />
+  </g>;
+  // The button that says it again: a plain speaker.
+  const speaker = <g fill="none" stroke="#0369a1" strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" style={{ pointerEvents: 'none' }}><path d="M -28 -10 H -15 L 2 -25 V 25 L -15 10 H -28 Z" fill="#0369a1" /><path d="M 14 -13 Q 23 0 14 13 M 25 -23 Q 41 0 25 23" /></g>;
+  const art = (e, size) => e === 'igloo' ? igloo(size) : <Drawn y="0" textAnchor="middle" dominantBaseline="central" fontSize={size} style={{ pointerEvents: 'none' }}>{e}</Drawn>;
   const solid = (el, fill) => <>{React.cloneElement(el, { fill })}{React.cloneElement(el, { fill: Art.fill.shade, stroke: 'none', style: { pointerEvents: 'none' } })}</>;
 
   // ── find ──
@@ -85,7 +94,7 @@ function Display({ params, lumina }) {
     </g> : <g id="hear" onClick={() => { poke('hear'); say(target); }} style={{ cursor: 'pointer' }} transform="translate(110 118)">
       <path d="M -30 62 L -14 92 L 6 62 Z" fill="#fff" />
       <rect x="-60" y="-56" width="120" height="120" rx="26" fill="#fff" stroke="#38bdf8" strokeWidth="5" />
-      <Art.Bounce play={hop('hear')} kind="hop">{art('📣', 64)}</Art.Bounce>
+      <Art.Bounce play={hop('hear')} kind="hop">{speaker}</Art.Bounce>
     </g>}
     <g style={{ pointerEvents: 'none', transform: `translate(${at === null ? 110 : px(at)}px, 0px)`, transition: 'transform .5s cubic-bezier(.3,.9,.4,1)' }}>
       <Art.Shadow x={0} y={428} w={84} />
@@ -117,19 +126,19 @@ function Display({ params, lumina }) {
       <g id="board" onClick={() => { if (of) { poke('board'); if (params.slow) lumina.say({ slow: low(of.word) }); else lumina.say(of.word); } }} style={{ cursor: of ? 'pointer' : 'default' }}>
         {solid(<rect x="-140" y="-128" width="280" height="250" rx="24" stroke="#8a5a2b" strokeWidth="8" />, '#fff7e0')}
         {!word && !of && <g transform="translate(0 -22)">{glyph(target, 160)}</g>}
-        {of && <Art.Bounce play={hop('board')} kind="hop"><g transform="translate(0 -20)">{art(of.emoji, 128)}</g></Art.Bounce>}
+        {of && <Art.Bounce play={hop('board')} kind="hop"><g transform="translate(0 -20)">{art(of.emoji, 160)}</g></Art.Bounce>}
       </g>
       {word && <g transform="translate(0 -26)">{letters.map((l, i) => <g key={i} transform={`translate(${(i - (letters.length - 1) / 2) * step} 0)`}>
         {glyph(l, Math.min(84, step * 1.5))}
         {params.dots && <g id={'dot-' + i} onClick={() => { poke('dot-' + i); lumina.say({ sound: low(l) }); }} style={{ cursor: 'pointer' }}>
           <rect x={-step / 2} y="-56" width={step} height="130" fill="transparent" /><Art.Bounce play={hop('dot-' + i)} kind="hop"><circle cy="66" r="11" fill="#6366f1" /></Art.Bounce></g>}
       </g>)}</g>}
-      {of && params.slow && <g style={{ pointerEvents: 'none' }}>{[0, 1, 2].map(k => { const on = k === (of.at === 'last' ? 2 : of.at === 'middle' ? 1 : 0); return <circle key={k} cx={(k - 1) * 40} cy="66" r={on ? 14 : 9} fill={on ? '#6366f1' : '#cbd5e1'} />; })}<text x="-104" y="-92" textAnchor="middle" dominantBaseline="central" fontSize="40">🐌</text></g>}
+      {of && params.slow && <g style={{ pointerEvents: 'none' }}>{[0, 1, 2].map(k => { const on = k === (of.at === 'last' ? 2 : of.at === 'middle' ? 1 : 0); return <circle key={k} cx={(k - 1) * 40} cy="66" r={on ? 14 : 9} fill={on ? '#6366f1' : '#cbd5e1'} />; })}<Drawn x="-102" y="-94" textAnchor="middle" dominantBaseline="central" fontSize="50">🐌</Drawn></g>}
       {/* the place a shell goes */}
       <g transform="translate(0 122)" style={{ pointerEvents: 'none' }}><ellipse rx="74" ry="26" fill="#e7c08a" stroke="#8a5a2b" strokeWidth="4" strokeDasharray={at === null ? '9 8' : 'none'} /></g>
     </g>
     {key && <g id="key" onClick={() => { poke('key'); lumina.say(key.word); }} style={{ cursor: 'pointer' }} transform="translate(96 150)">
-      <circle r="66" fill="#fff" stroke="#6366f1" strokeWidth="5" /><Art.Bounce play={hop('key')} kind="hop">{art(key.emoji, 82)}</Art.Bounce></g>}
+      <circle r="66" fill="#fff" stroke="#6366f1" strokeWidth="5" /><Art.Bounce play={hop('key')} kind="hop">{art(key.emoji, 92)}</Art.Bounce></g>}
     {params.strip && (() => { const up = target === target.toUpperCase(), all = 'abcdefghijklmnopqrstuvwxyz', k = all.indexOf(low(target)), run = all.slice(Math.max(0, k - 3), k + 1).split(''); return <g style={{ pointerEvents: 'none' }} transform="translate(98 150)">
       <rect x="-90" y="-40" width="180" height="80" rx="18" fill="#312e81" />{run.map((l, i) => <g key={l} transform={`translate(${(i - (run.length - 1) / 2) * 42} 0)`}>{glyph(up ? l.toUpperCase() : l, i === run.length - 1 ? 52 : 38, i === run.length - 1 ? '#fde047' : '#e0e7ff')}</g>)}</g>; })()}
     {shells.map((_, i) => { const held = drag && drag.i === i, on = at === i, p = held ? drag : on ? { x: BX, y: BY + 112 } : { x: sx(i), y: SY }; return (

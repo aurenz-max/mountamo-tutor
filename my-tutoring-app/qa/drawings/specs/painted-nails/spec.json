@@ -1,0 +1,25 @@
+{
+ "id": "painted-nails",
+ "words": [
+  "nail polish",
+  "painted nails",
+  "fingernails"
+ ],
+ "emoji": [
+  "💅"
+ ],
+ "kind": "body",
+ "subject": "a hand with shiny pink fingernails",
+ "about": "Nails keep your fingertips safe.",
+ "shows": [
+  "body",
+  "hands",
+  "pink",
+  "letter N"
+ ],
+ "lesson": {
+  "category": "body",
+  "clue": "they grow at the ends of your fingers, and here they are pink",
+  "stand_in": "💅"
+ }
+}

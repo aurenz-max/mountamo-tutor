@@ -8,7 +8,7 @@ function Display({ params, lumina }) {
   // params.parts: how many of each piece (leave out for no limit; 0 to leave a kind out).
   const COLS = 14, ROWS = 6, CELL = 44, BX = 32, BY = 66, W = 680, H = 470;
   const DOCK = 3, WATER = 2, L = 3, R = 11; // the pond is columns L..R-1
-  const RIDER = { teddy: { weight: 2, w: 1, face: '🧸', size: 40 }, elephant: { weight: 5, w: 2, face: '🐘', size: 72 } };
+  const RIDER = { teddy: { weight: 2, w: 1, face: '🧸', size: 46 }, elephant: { weight: 5, w: 2, face: '🐘', size: 72 } };
   const riders = (Array.isArray(params.riders) && params.riders.length ? params.riders : ['teddy']).filter((r) => RIDER[r]).slice(0, 3);
   const load = riders.reduce((s, r) => s + RIDER[r].weight, 0), room = riders.reduce((s, r) => s + RIDER[r].w, 0);
   const pond = (c) => c >= L && c < R;
@@ -121,24 +121,24 @@ function Display({ params, lumina }) {
           <clipPath id="tr-pond"><rect x={xOf(L)} y={yOf(WATER) - 10} width={(R - L) * CELL} height={WATER * CELL + 10} /></clipPath>
         </defs>
         <rect width={W} height={H} fill="#0f172a" />
-        <rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 18} rx="14" fill="url(#tr-sky)" />
-        <circle cx={BX + 60} cy={44} r="20" fill="#fde047" style={{ pointerEvents: 'none' }} />
+        <g transform={`translate(${BX - 12} 12)`} style={{ pointerEvents: 'none' }}><Art.Scene w={COLS * CELL + 24} h={bottom - 12 + 18} place="meadow" ground={bottom - 12 + 18 - 34} life={false} decor={false} clouds={2} sun={false} /></g>
+        <Art.Sun x={BX + 60} y={48} r={18} />
         <rect {...b.board()} x={BX} y={BY} width={COLS * CELL} height={ROWS * CELL} fill="transparent" />
         {/* the pond: water, then the sunk stones on its floor */}
         <rect x={xOf(L)} y={yOf(WATER)} width={(R - L) * CELL} height={WATER * CELL} fill="url(#tr-water)" style={{ pointerEvents: 'none' }} />
         <g clipPath="url(#tr-pond)" style={{ pointerEvents: 'none' }}>
           <path className="tr-wave" d={`M ${xOf(L) - 44} ${yOf(WATER) + 4} ` + Array.from({ length: R - L + 3 }, () => 'q 11 -7 22 0 t 22 0').join(' ')} stroke="#e0f2fe" strokeWidth="3" fill="none" opacity="0.8" />
-          <text x={xOf(L) + 1.2 * CELL} y={yOf(0) - 12} fontSize="22" opacity="0.8">🐟</text>
-          <text x={xOf(R) - 1.6 * CELL} y={yOf(1) - 4} fontSize="22" opacity="0.8">🪷</text>
+          <Drawn x={xOf(L) + 1.2 * CELL} y={yOf(0) - 12} fontSize="34" opacity="0.9">🐟</Drawn>
+          <Drawn x={xOf(R) - 1.6 * CELL} y={yOf(1) - 4} fontSize="22" opacity="0.8">🪷</Drawn>
         </g>
         {/* the dock on the left, the picnic on the far bank */}
         <g style={{ pointerEvents: 'none' }}>
-          <rect x={xOf(0)} y={yOf(DOCK)} width={L * CELL} height={DOCK * CELL} fill="#78350f" />
+          <rect x={xOf(0)} y={yOf(DOCK)} width={L * CELL} height={DOCK * CELL} fill={Art.fill.wood} />
           {Array.from({ length: L * 2 }, (_, i) => <rect key={i} x={xOf(0) + i * 22} y={yOf(DOCK)} width="21" height="14" fill="#a16207" stroke="#ffc46e" />)}
-          <rect x={xOf(R)} y={yOf(DOCK)} width={(COLS - R) * CELL} height={DOCK * CELL} fill="#a16207" />
-          <rect x={xOf(R)} y={yOf(DOCK)} width={(COLS - R) * CELL} height="12" fill="#65a30d" />
-          <text x={xOf(R) + 22} y={yOf(DOCK) - 6} fontSize="34">🧺</text>
-          <text x={xOf(R) + 76} y={yOf(DOCK) - 6} fontSize="30">🍓</text>
+          <rect x={xOf(R)} y={yOf(DOCK)} width={(COLS - R) * CELL} height={DOCK * CELL} fill={Art.fill.soil} />
+          <rect x={xOf(R)} y={yOf(DOCK)} width={(COLS - R) * CELL} height="12" rx="3" fill="#2f7d46" />
+          <Drawn x={xOf(R) + 22} y={yOf(DOCK) - 6} fontSize="46">🧺</Drawn>
+          <Drawn x={xOf(R) + 76} y={yOf(DOCK) - 6} fontSize="34">🍓</Drawn>
         </g>
         {Array.from({ length: COLS * ROWS }, (_, i) => { const c = i % COLS, r = Math.floor(i / COLS); return <rect key={i} id={`c${c}-${r}`} x={xOf(c)} y={yOf(r + 1)} width={CELL} height={CELL} fill="none" style={{ pointerEvents: 'none' }} />; })}
         {b.ghost && <rect x={xOf(b.ghost.col)} y={yOf(b.ghost.row + b.ghost.h)} width={b.ghost.w * CELL} height={b.ghost.h * CELL} rx="8" fill="none" stroke="#0f172a" strokeOpacity="0.5" strokeWidth="3" strokeDasharray="6 5" style={{ pointerEvents: 'none' }} />}
@@ -152,8 +152,8 @@ function Display({ params, lumina }) {
         {/* the top of the water in front of what floats, so a raft sits in the water, not on it */}
         <rect x={xOf(L)} y={yOf(WATER) - 12} width={(R - L) * CELL} height="12" fill="#38bdf8" opacity="0.55" style={{ pointerEvents: 'none' }} />
         {/* the riders */}
-        {riderSpots.map((s, i) => <text key={i} x={s.x} y={s.y - 2} textAnchor="middle" fontSize={RIDER[s.r].size} style={{ pointerEvents: 'none' }} transform={sinks && go2 > 0.4 ? `rotate(-10 ${s.x} ${s.y})` : undefined}>{RIDER[s.r].face}</text>)}
-        {sinks && go2 > 0.3 && <text x={deckX + dx + CELL} y={yOf(WATER) - 6} fontSize="26" style={{ pointerEvents: 'none' }}>💦</text>}
+        {riderSpots.map((s, i) => <Drawn key={i} x={s.x} y={s.y - 2} textAnchor="middle" fontSize={RIDER[s.r].size} style={{ pointerEvents: 'none' }} transform={sinks && go2 > 0.4 ? `rotate(-10 ${s.x} ${s.y})` : undefined}>{RIDER[s.r].face}</Drawn>)}
+        {sinks && go2 > 0.3 && <Drawn x={deckX + dx + CELL} y={yOf(WATER) - 6} fontSize="26" style={{ pointerEvents: 'none' }}>💦</Drawn>}
         {/* the bin, and the test button at its end */}
         <rect x={20} y={bottom + 26} width={W - 40} height={H - bottom - 36} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {binKinds.map((k, i) => {
@@ -167,7 +167,7 @@ function Display({ params, lumina }) {
         })}
         <g id="sail" onClick={go} style={{ cursor: 'pointer' }}>
           <rect x={W - 110} y={bottom + 36} width={78} height={78} rx="12" fill="#334155" stroke="#94a3b8" strokeWidth="2" />
-          <text x={W - 71} y={bottom + 72} textAnchor="middle" fontSize="28">⛵</text>
+          <Drawn x={W - 71} y={bottom + 72} textAnchor="middle" fontSize="36">⛵</Drawn>
           <text x={W - 71} y={bottom + 100} textAnchor="middle" fontSize="15" fill="#e2e8f0">Sail</text>
         </g>
         {b.held && <g style={{ pointerEvents: 'none' }} opacity="0.9">{block(b.held.kind, b.held.x - b.held.w / 2, b.held.y - b.held.h / 2, b.held.w, b.held.h)}</g>}

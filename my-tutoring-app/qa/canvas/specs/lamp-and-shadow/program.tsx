@@ -112,8 +112,13 @@ function Display({ params, lumina }) {
           </radialGradient>
           <clipPath id="tableClip"><rect x={TABLE.x} y={TABLE.y} width={TABLE.w} height={TABLE.h} rx="14" /></clipPath>
         </defs>
-        <rect width="680" height="400" fill="#0f172a" />
-        <rect x={TABLE.x} y={TABLE.y} width={TABLE.w} height={TABLE.h} rx="14" fill="#5b4636" stroke="#7c5e46" strokeWidth="3" />
+        <Art.Defs />
+        <rect width="680" height="400" fill="#0f1a33" />
+        <rect x={TABLE.x} y={TABLE.y} width={TABLE.w} height={TABLE.h} rx="14" fill="#6b4024" stroke="#e0a26a" strokeWidth="2.5" />
+        <g clipPath="url(#tableClip)" style={{ pointerEvents: 'none' }}>
+          {[1, 2, 3, 4].map(k => <line key={k} x1={TABLE.x} x2={TABLE.x + TABLE.w} y1={TABLE.y + k * 60} y2={TABLE.y + k * 60} stroke="#3b2110" strokeWidth="2.5" />)}
+          <path d="M 60 44 q 60 8 130 0 M 300 50 q 80 -8 170 2 M 90 106 q 90 -8 190 2 M 420 112 q 70 8 160 -2 M 50 168 q 70 8 150 0 M 360 164 q 90 -8 200 4 M 120 226 q 80 -8 170 2 M 430 230 q 70 8 170 -2 M 70 290 q 80 8 180 0 M 380 288 q 80 -8 190 2" stroke="#8f5a33" strokeWidth="2" fill="none" />
+        </g>
         {lit.map((L, k) => <circle key={'g' + k} cx={L.x} cy={L.y} r="260" fill="url(#glow)" clipPath="url(#tableClip)" style={{ pointerEvents: 'none' }} />)}
         {!dark && shadows.map((s, k) => <polygon key={'s' + k} points={poly(s)} clipPath="url(#tableClip)" fill="#020617" opacity="0.72" style={{ pointerEvents: 'none' }} />)}
         {marks.map((m, k) => (
@@ -129,16 +134,16 @@ function Display({ params, lumina }) {
         {toys.map((t, k) => (
           <g key={'t' + k} id={'toy-' + k}>
             <ellipse cx={t.x} cy={t.y + 4} rx={R} ry={R * 0.8} fill="#1e293b" opacity="0.5" />
-            <text x={t.x} y={t.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="40" style={{ pointerEvents: 'none' }}>{t.emoji || '🧸'}</text>
+            <Drawn x={t.x} y={t.y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="50" style={{ pointerEvents: 'none' }}>{t.emoji || '🧸'}</Drawn>
           </g>
         ))}
-        <rect x="20" y="328" width="640" height="64" rx="12" fill="#1e293b" stroke="#334155" />
-        <text x="640" y="366" textAnchor="end" fontSize="15" fill="#94a3b8">shelf</text>
+        <rect x="20" y="328" width="640" height="64" rx="12" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="2" />
+        <text x="640" y="366" textAnchor="end" fontSize="15" fill="#fbe3c8">shelf</text>
         {lamps.map((L, k) => (
           <g key={'l' + k} id={'lamp-' + k} onPointerDown={(e) => down(k, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
             <circle cx={L.x} cy={L.y} r="26" fill="transparent" />
-            <circle cx={L.x} cy={L.y} r="20" fill={onTable(L) ? '#fde047' : '#a16207'} stroke="#facc15" strokeWidth="2" />
-            <text x={L.x} y={L.y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="22" style={{ pointerEvents: 'none' }}>💡</text>
+            <circle cx={L.x} cy={L.y} r="22" fill={onTable(L) ? '#7a5210' : '#22365e'} stroke={onTable(L) ? '#fef08a' : '#8fb4e8'} strokeWidth="2" />{onTable(L) && <circle cx={L.x} cy={L.y} r="40" fill={Art.fill.glow} style={{ pointerEvents: 'none' }} />}
+            <Drawn x={L.x} y={L.y} textAnchor="middle" dominantBaseline="middle" fontSize="34" opacity={onTable(L) ? 1 : 0.75} style={{ pointerEvents: 'none' }}>💡</Drawn>
           </g>
         ))}
       </svg>
