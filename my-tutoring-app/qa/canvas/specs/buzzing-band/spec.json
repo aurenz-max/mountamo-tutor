@@ -19,7 +19,8 @@
     "Shown only on every problem: each answer is a set-up on the picture, not one value to say.",
     "eval 11-29 (judge MUST): P3 every rice grain peaks at the same height (riceUp = 10 per level, within 1.5px), and the goal is that height above the dashed line; grains used to cross the line at level 6 while the goal was false",
     "eval 11-29: P3 dashed line at 75 (needs speaker level 8 of 10): with peaks drawn true, line 55 let 5 of 8 random slider drags pass",
-    "eval 11-29 (judge round 2): P3 goal text says 8 or more, matching the line at 75"
+    "eval 11-29 (judge round 2): P3 goal text says 8 or more, matching the line at 75",
+    "2026-12-24, new look: a papered wall and a plank table; the boxes, drum and finger have bright edges, and the loudness signs are small plain shapes. Only the drawing changed."
   ],
   "problems": [
     {

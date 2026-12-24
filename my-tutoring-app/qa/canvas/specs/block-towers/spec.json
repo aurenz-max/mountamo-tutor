@@ -12,7 +12,8 @@
     "Problem 1 marks the child's tower every 4 blocks (one of Ana's towers per mark); problem 2 changes only the relation word to \"more than\" and has no marks; problem 3 marks Ben's tower in units of the child's own tower, so the unknown factor is found by fitting copies.",
     "Problems 4-5 remove the marks: the child names the factor on a sign, then builds 4 × 7 with nothing to count by.",
     "Eval heal 11-22: towers without dashed marks are banded in fives (two shades of the tower colour), so problem 5 (28 blocks) and the reference towers can be counted by fives; no number readout.",
-    "Eval heal 11-22 round 3: bands are tens, not fives. A round-2 blind player saw problem 2 draw the 3 blocks beyond Ana's 5 in the second shade, which showed the answer to \"3 more\"; tens bands never start inside an answer under 10."
+    "Eval heal 11-22 round 3: bands are tens, not fives. A round-2 blind player saw problem 2 draw the 3 blocks beyond Ana's 5 in the second shade, which showed the answer to \"3 more\"; tens bands never start inside an answer under 10.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

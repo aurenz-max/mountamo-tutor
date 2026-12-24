@@ -105,9 +105,14 @@ def test_the_drawn_library_is_whole_and_safe():
     folder = DRAWN_DIR
     pictures = json.loads((folder / "index.json").read_text(encoding="utf-8"))["pictures"]
     files = {f["file"] for p in pictures for f in p["forms"].values()}
-    assert files == {f.name for f in folder.glob("*.svg")}
+    assert files == {f.name for f in [*folder.glob("*.svg"), *folder.glob("*.webp")]}
     assert all(p["named"] and p["parts"] and "drawing" in p["forms"] for p in pictures)
-    for name in files:
+    # People are pictures from the image model. Everything else is an SVG of ours.
+    made = {f["file"] for p in pictures if p["source"]["kind"] == "made" for f in p["forms"].values()}
+    for name in made:
+        assert re.fullmatch(r"[0-9a-f]{16}\.webp", name)
+        assert (folder / name).read_bytes()[8:12] == b"WEBP"
+    for name in files - made:
         svg = (folder / name).read_text(encoding="utf-8")
         assert re.fullmatch(r"[0-9a-f]{16}\.svg", name)
         assert not re.search(r"<script|<image|<foreignObject|\son\w+=|(?:href|src)=(?!\x22#)|url\((?!#)", svg, re.I)

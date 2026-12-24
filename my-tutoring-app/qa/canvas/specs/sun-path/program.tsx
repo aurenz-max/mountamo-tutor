@@ -80,11 +80,13 @@ function Display({ params, lumina }) {
     <Panel title="Sun Over the Park" caption="Drag the Sun along its path in the sky.">
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <rect width={W} height={H} fill="#0f172a" />
-        <rect x="0" y="0" width={W} height={GY} fill="#1e3a5f" fillOpacity="0.55" />
-        <path d={pathD} fill="none" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />
+        <Art.Defs />
+        <Art.Sky w={W} h={GY} time="day" />
+        <Art.Hills y={GY - 26} w={W} h={GY} amp={22} n={4} color="#3f8fb8" haze /><Art.Hills y={GY - 8} w={W} h={GY} amp={12} n={3} phase />
+        <path d={pathD} fill="none" stroke="#a9c3e6" strokeOpacity="0.75" strokeWidth="2.5" strokeDasharray="6 5" />
 
-        <rect x="0" y={GY} width={W} height={H - GY} fill="#166534" />
-        <line x1="0" y1={GY} x2={W} y2={GY} stroke="#4ade80" strokeWidth="3" />
+        <rect x="0" y={GY} width={W} height={H - GY} fill="#1c5c3c" /><rect x="0" y={GY} width={W} height={H - GY} fill={Art.fill.shade} opacity="0.35" />
+        <line x1="0" y1={GY} x2={W} y2={GY} stroke="#7be38f" strokeWidth="2.4" /><Art.Grass x={0} y={H} w={W} />
         <text x="24" y={GY + 74} fill="#e2e8f0" fontSize="22" fontWeight="700">East</text>
         <text x={W - 24} y={GY + 74} fill="#e2e8f0" fontSize="22" fontWeight="700" textAnchor="end">West</text>
 
@@ -94,10 +96,7 @@ function Display({ params, lumina }) {
         )}
         {liveShadow && sunAt !== null && <path id="tree-shadow" d={shadowPath(sunAt)} fill="#052e16" fillOpacity="0.85" />}
 
-        <rect x={CX - 9} y={GY - 70} width="18" height="72" rx="4" fill="#92400e" />
-        <circle cx={CX} cy={GY - 92} r="44" fill="#22c55e" stroke="#15803d" strokeWidth="3" />
-        <circle cx={CX - 26} cy={GY - 70} r="26" fill="#22c55e" stroke="#15803d" strokeWidth="3" />
-        <circle cx={CX + 26} cy={GY - 70} r="26" fill="#22c55e" stroke="#15803d" strokeWidth="3" />
+        <Drawn thing="tree" x={CX} y={GY - 16} fontSize={114} textAnchor="middle" />
 
         {startAt === null && (
           <rect x="22" y="18" width="96" height="96" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" strokeDasharray={sunAt === null ? undefined : '6 5'} />
@@ -106,8 +105,7 @@ function Display({ params, lumina }) {
         {spots.map((s) => <circle key={s.a} id={'spot-' + s.a} cx={s.x} cy={s.y} r="1" fill="transparent" pointerEvents="none" />)}
 
         <Handle id="sun" x={sunP.x} y={sunP.y} r={30} onDrag={moveSun} onDrop={moveSun}>
-          <circle cx="0" cy="0" r="40" fill="#fbbf24" fillOpacity="0.18" />
-          <circle cx="0" cy="0" r="30" fill="#fbbf24" stroke="#fde68a" strokeWidth="3" />
+          <circle cx="0" cy="0" r="40" fill="transparent" /><Art.Sun x={0} y={0} r={23} />
         </Handle>
       </svg>
     </Panel>

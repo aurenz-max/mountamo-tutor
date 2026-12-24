@@ -6,6 +6,30 @@ function Display({ params, lumina }) {
   // its lift) and raises the platform less far per cup.
   // params.lifts: [{ load: 'crate' | 'toolbox' | 'boulder', cups: 1-4, shelf: 0 | marks above the platform }]
   // params.tray: cylinder keys ('thin' | 'mid' | 'wide'). params.testPump: a tap on a fitted cylinder pumps the oil.
+  // ---------- drawn parts (the night look) ----------
+  // One plain shape in its own colour, lit from above, with a bright line of its own hue.
+  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
+  // A wooden crate: planks, a frame round them, a brace and nails.
+  const crate = (x, y, w, h, key) => { const t = Math.min(w, h) * 0.14; return (
+    <g key={key} style={{ pointerEvents: 'none' }}>
+      <rect x={x} y={y} width={w} height={h} rx={t * 0.4} fill="#7a4317" stroke="#f0b574" strokeWidth={Math.max(1.4, w * 0.03)} />
+      {[0.25, 0.5, 0.75].map(f => <path key={f} d={`M ${x + t} ${y + h * f} H ${x + w - t}`} stroke="#43210a" strokeWidth={Math.max(1, h * 0.025)} />)}
+      <path d={`M ${x + t} ${y + h - t} L ${x + w - t} ${y + t}`} stroke="#43210a" strokeWidth={t * 1.25} /><path d={`M ${x + t} ${y + h - t} L ${x + w - t} ${y + t}`} stroke="#b06a2c" strokeWidth={t * 0.9} />
+      <rect x={x + t / 2} y={y + t / 2} width={w - t} height={h - t} fill="none" stroke="#b06a2c" strokeWidth={t} />
+      <rect x={x + t} y={y + t} width={w - 2 * t} height={h - 2 * t} fill="none" stroke="#43210a" strokeWidth={Math.max(0.8, w * 0.015)} />
+      <rect x={x} y={y} width={w} height={h} rx={t * 0.4} fill={Art.fill.shade} />
+      {w > 26 ? [[0, 0], [1, 0], [0, 1], [1, 1]].map(([a, b]) => <circle key={a + '-' + b} cx={x + t / 2 + a * (w - t)} cy={y + t / 2 + b * (h - t)} r={t * 0.17} fill="#f3d9b8" />) : null}
+    </g>
+  ); };
+  // A boulder of radius s sitting on (x, y), with flat faces.
+  const boulder = (x, y, s, key) => (
+    <g key={key} transform={`translate(${x} ${y}) scale(${s / 30})`} style={{ pointerEvents: 'none' }}>
+      <path d="M -26 0 L -31 -18 L -23 -42 L -5 -59 L 14 -57 L 28 -38 L 31 -16 L 24 0 Z" fill="#66718a" stroke="#d5deee" strokeWidth={48 / s} strokeLinejoin="round" />
+      <path d="M -23 -42 L -5 -59 L 14 -57 L 6 -36 L -12 -30 Z" fill="#a7b2c8" /><path d="M -31 -18 L -23 -42 L -12 -30 L -15 -8 L -26 0 Z" fill="#7d889f" />
+      <path d="M 14 -57 L 28 -38 L 31 -16 L 12 -14 L 6 -36 Z" fill="#566078" /><path d="M -15 -8 L 12 -14 L 31 -16 L 24 0 H -26 Z" fill="#434c62" />
+    </g>
+  );
+
   const LOADS = {
     crate: { weight: 1, name: 'a light crate of feathers' },
     toolbox: { weight: 2, name: 'a toolbox' },
@@ -121,7 +145,7 @@ function Display({ params, lumina }) {
 
   // ---------- pictures ----------
   const oilBlock = (x, y, w, h, key) =>
-    <rect key={key} x={x} y={y} width={w} height={h} fill="#f59e0b" stroke="#92400e" strokeWidth="1.5" />;
+    <rect key={key} x={x} y={y} width={w} height={h} fill="#b9770d" stroke="#ffd766" strokeWidth="1.5" />;
 
   // A cylinder is drawn with the middle of its foot at (0, 0). The piston starts at the bottom; its rod reaches the platform.
   const cylPic = (key, cups, px) => {
@@ -137,9 +161,9 @@ function Display({ params, lumina }) {
           </g>
         </g>
         <g style={{ transform: `translateY(${-px}px)`, transition: px > 0 ? MOVE : 'none' }}>
-          <rect x="-3" y={-CYL_TOP + 2} width="6" height={CYL_TOP - 10} fill="#94a3b8" />
+          <rect x="-3" y={-CYL_TOP + 2} width="6" height={CYL_TOP - 10} fill={Art.fill.cylinder} stroke="#cbd5e1" strokeWidth="1.4" />
           <rect x="-11" y={-CYL_TOP} width="22" height="4" rx="2" fill="#cbd5e1" />
-          <rect x={-iw / 2} y="-10" width={iw} height="6" fill="#e2e8f0" stroke="#64748b" strokeWidth="1" />
+          <rect x={-iw / 2} y="-10" width={iw} height="6" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1" />
         </g>
         <rect x={-iw / 2 - 7} y="-4" width={iw + 14} height="4" fill="#64748b" />
       </g>
@@ -150,28 +174,22 @@ function Display({ params, lumina }) {
   const loadPic = kind => {
     if (kind === 'crate') return (
       <g>
-        <rect x="-22" y="-30" width="44" height="30" rx="3" fill="#d6a36a" stroke="#92400e" strokeWidth="2" />
-        <line x1="-22" y1="-15" x2="22" y2="-15" stroke="#92400e" strokeWidth="1.5" />
+        {crate(-22, -30, 44, 30)}
         <g transform="translate(2, -38) rotate(-35)">
-          <ellipse rx="18" ry="6" fill="#f8fafc" stroke="#94a3b8" strokeWidth="1.5" />
-          <line x1="-22" y1="0" x2="16" y2="0" stroke="#94a3b8" strokeWidth="1.5" />
+          <path d="M -18 0 Q -6 -9 10 -6 Q 20 -3 18 0 Q 14 6 -2 6 Q -12 5 -18 0 Z" fill="#dfe7f3" stroke="#fff" strokeWidth="1.2" />
+          <path d="M -24 0 H 14 M -8 -1 L -3 -6 M -1 -1 L 4 -6 M 6 -1 L 11 -5 M -6 1 L 0 5 M 2 1 L 8 5" stroke="#64748b" strokeWidth="1.3" strokeLinecap="round" fill="none" />
         </g>
       </g>
     );
     if (kind === 'toolbox') return (
       <g>
         <path d="M -12 -32 L -12 -42 L 12 -42 L 12 -32" fill="none" stroke="#cbd5e1" strokeWidth="4" strokeLinejoin="round" />
-        <rect x="-30" y="-34" width="60" height="34" rx="4" fill="#dc2626" stroke="#7f1d1d" strokeWidth="2" />
-        <rect x="-30" y="-24" width="60" height="5" fill="#7f1d1d" />
-        <rect x="-6" y="-27" width="12" height="11" rx="2" fill="#fbbf24" stroke="#7f1d1d" strokeWidth="1.5" />
+        {paint('#a81f2b', <rect x="-30" y="-34" width="60" height="34" rx="4" />)}
+        <path d="M -30 -21 H 30" stroke="#4c0d13" strokeWidth="3" />
+        {[-19, 13].map(x => <rect key={x} x={x} y="-26" width="7" height="11" rx="2" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1" />)}
       </g>
     );
-    return (
-      <g>
-        <path d="M -40 0 L -42 -22 L -28 -44 L -4 -52 L 24 -46 L 40 -26 L 40 0 Z" fill="#78716c" stroke="#d6d3d1" strokeWidth="2.5" strokeLinejoin="round" />
-        <path d="M -26 -20 L -12 -34 M 6 -40 L 20 -28 M -6 -12 L 14 -14" stroke="#44403c" strokeWidth="3" strokeLinecap="round" />
-      </g>
-    );
+    return boulder(0, 0, 38);
   };
 
   const lane = (l, i) => {
@@ -184,13 +202,14 @@ function Display({ params, lumina }) {
       <g key={i} transform={`translate(${laneX(i)}, 0)`}>
         <clipPath id={`lane-${i}`}><rect x="0" y="0" width={LANE_W - 6} height={LANE_H - 6} rx="12" /></clipPath>
         <g clipPath={`url(#lane-${i})`}>
-          <rect x="0" y="0" width={LANE_W} height={LANE_H} fill="#0b1224" />
-          <rect x="0" y={FLOOR} width={LANE_W} height={LANE_H - FLOOR} fill="#334155" />
+          <rect x="0" y="0" width={LANE_W} height={LANE_H} fill="#0d1730" />
+          {Array.from({ length: 7 }, (_, r) => <path key={r} d={`M 0 ${r * 44 + 10} H ${LANE_W} ${Array.from({ length: Math.ceil(LANE_W / 88) }, (_, c) => `M ${c * 88 + (r % 2 ? 44 : 0)} ${r * 44 + 10} v 44`).join(' ')}`} stroke="#5b7bb0" strokeOpacity="0.16" strokeWidth="1.6" fill="none" />)}
+          <rect x="0" y={FLOOR} width={LANE_W} height={LANE_H - FLOOR} fill="#2a3650" /><path d={`M 0 ${FLOOR} H ${LANE_W}`} stroke="#8ea3c7" strokeWidth="2" />
         </g>
         <g transform={`translate(${shift}, 0)`}>
           {/* the hose, from the tank along the floor to the lift */}
-          <path d={`M 40 ${FLOOR - 2} L 40 ${FLOOR + 12} L ${PLACE_X} ${FLOOR + 12} L ${PLACE_X} ${FLOOR}`} fill="none" stroke="#0f172a" strokeWidth="9" strokeLinejoin="round" />
-          <path d={`M 40 ${FLOOR - 2} L 40 ${FLOOR + 12} L ${PLACE_X} ${FLOOR + 12} L ${PLACE_X} ${FLOOR}`} fill="none" stroke="#f59e0b" strokeWidth="4" strokeLinejoin="round" />
+          <path d={`M 40 ${FLOOR - 2} L 40 ${FLOOR + 12} L ${PLACE_X} ${FLOOR + 12} L ${PLACE_X} ${FLOOR}`} fill="none" stroke="#8ea3c7" strokeWidth="11" strokeLinejoin="round" /><path d={`M 40 ${FLOOR - 2} L 40 ${FLOOR + 12} L ${PLACE_X} ${FLOOR + 12} L ${PLACE_X} ${FLOOR}`} fill="none" stroke="#141b2b" strokeWidth="8.5" strokeLinejoin="round" />
+          <path d={`M 40 ${FLOOR - 2} L 40 ${FLOOR + 12} L ${PLACE_X} ${FLOOR + 12} L ${PLACE_X} ${FLOOR}`} fill="none" stroke="#d98a10" strokeWidth="4" strokeLinejoin="round" />
           {/* the tank and its cups of oil */}
           <rect x="18" y={FLOOR - 104} width="44" height="104" rx="4" fill="rgba(186,230,253,0.10)" stroke="#bae6fd" strokeWidth="2.5" />
           {Array.from({ length: inTank }, (_, c) => oilBlock(24, FLOOR - 4 - 24 * (c + 1), 32, 24, c))}
@@ -198,8 +217,8 @@ function Display({ params, lumina }) {
           <g key={t ? t.n : 0} transform={`translate(40, ${FLOOR - 104})`}>
             <g>
               {t && <animateTransform attributeName="transform" type="rotate" values="0;22;0;22;0" dur="1s" fill="freeze" />}
-              <line x1="0" y1="0" x2="40" y2="-26" stroke="#94a3b8" strokeWidth="6" strokeLinecap="round" />
-              <circle cx="40" cy="-26" r="8" fill="#fb7185" stroke="#9f1239" strokeWidth="2" />
+              <line x1="0" y1="0" x2="40" y2="-26" stroke="#dbe5f5" strokeWidth="7" strokeLinecap="round" /><line x1="0" y1="0" x2="40" y2="-26" stroke="#64748b" strokeWidth="4" strokeLinecap="round" />
+              <circle cx="40" cy="-26" r="8" fill="#b81c3c" stroke="#fda4af" strokeWidth="1.8" /><circle cx="40" cy="-26" r="8" fill={Art.fill.sheen} />
             </g>
             <circle r="6" fill="#64748b" stroke="#cbd5e1" strokeWidth="2" />
           </g>
@@ -209,17 +228,17 @@ function Display({ params, lumina }) {
           <line x1="238" y1={PLAT_TOP - MAX_MARKS * MARK} x2="238" y2={FLOOR} stroke="#94a3b8" strokeWidth="2" />
           {l.shelf > 0 && (
             <g>
-              <rect x="240" y={shelfY} width="88" height="8" rx="2" fill="#b45309" stroke="#fbbf24" strokeWidth="1.5" />
-              <path d={`M 322 ${shelfY + 8} L 322 ${shelfY + 30} L 300 ${shelfY + 8}`} fill="none" stroke="#b45309" strokeWidth="3" />
+              <rect x="240" y={shelfY} width="88" height="8" rx="2" fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.5" />
+              <path d={`M 322 ${shelfY + 8} L 322 ${shelfY + 30} L 300 ${shelfY + 8}`} fill="none" stroke="#c98d5c" strokeWidth="3" />
             </g>
           )}
           {/* the posts the platform rests on, and the place for a cylinder */}
-          {[-50, 50].map(dx => <rect key={dx} x={PLACE_X + dx - 4} y={PLAT_TOP + 6} width="8" height={FLOOR - PLAT_TOP - 6} fill="#475569" stroke="#64748b" strokeWidth="1" />)}
+          {[-50, 50].map(dx => <rect key={dx} x={PLACE_X + dx - 4} y={PLAT_TOP + 6} width="8" height={FLOOR - PLAT_TOP - 6} fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1" />)}
           {!k && <rect x={PLACE_X - 22} y={FLOOR - 112} width="44" height="110" rx="6" fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="6 5" />}
           <circle id={`lift-${i + 1}`} cx={PLACE_X} cy={FLOOR - 60} r="6" fill="transparent" style={{ pointerEvents: 'none' }} />
           {/* the platform and its load */}
           <g style={{ transform: `translateY(${-px}px)`, transition: px > 0 ? MOVE : 'none' }}>
-            <rect x={PLACE_X - 58} y={PLAT_TOP} width="116" height="6" rx="2" fill="#cbd5e1" stroke="#64748b" strokeWidth="1.5" />
+            <rect x={PLACE_X - 58} y={PLAT_TOP} width="116" height="6" rx="2" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.2" />
             <g transform={`translate(${PLACE_X}, ${PLAT_TOP})`}>{loadPic(l.load)}</g>
           </g>
         </g>
@@ -249,7 +268,8 @@ function Display({ params, lumina }) {
     <Panel title="Oil Lift" caption={testPump ? 'Drag a cylinder under a platform. Tap it there to pump the oil in.' : 'Drag a cylinder under a platform, or back to the tray.'}>
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <Art.Defs />
+        <rect width={W} height={H} fill="#0b1224" />
         {lifts.map(lane)}
         <rect x="3" y={TRAY_Y} width={W - 6} height={TRAY_H - 6} rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {tray.map((k, i) => fitted.includes(k) || dragging === k

@@ -93,7 +93,7 @@ function Display({ params, lumina }) {
   const used = fixed === 'tiles' ? Math.min(cells.length, amount) : Math.min(fence.length, amount);
   const left = amount - used;
 
-  const tile = (x, y, s, key) => <rect key={key} x={x + 2} y={y + 2} width={s - 4} height={s - 4} rx="4" fill="#fde68a" stroke="#d97706" strokeWidth="1.5" />;
+  const tile = (x, y, s, key) => <rect key={key} x={x + 2} y={y + 2} width={s - 4} height={s - 4} rx="4" fill="#f3c969" stroke="#fef3c7" strokeWidth="1.2" />;
 
   // The small last garden: tiles and fence, no numbers.
   const S = 15, LX = 40, LY = 286;
@@ -101,14 +101,14 @@ function Display({ params, lumina }) {
     <g>
       <text x={LX} y={LY - 12} fontSize="15" fill="#cbd5e1">{lastLabel}</text>
       {Array.from({ length: last.rows }).map((_, j) => Array.from({ length: last.cols }).map((_, i) => tile(LX + i * S, LY + j * S, S, 'l' + i + '-' + j)))}
-      <rect x={LX} y={LY} width={last.cols * S} height={last.rows * S} fill="none" stroke="#a16207" strokeWidth="3" />
+      <rect x={LX} y={LY} width={last.cols * S} height={last.rows * S} fill="none" stroke="#fb923c" strokeWidth="3" />
     </g>
   );
 
   return (
     <Panel title="Garden Fence" caption="Drag the round corner to change the garden.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
 
         <rect x={GX} y={GY} width={MAXC * CELL} height={MAXR * CELL} fill="#1e293b" stroke="#475569" strokeWidth="2" rx="6" />
         {Array.from({ length: MAXC }).map((_, i) => Array.from({ length: MAXR }).map((_, j) => (
@@ -120,8 +120,8 @@ function Display({ params, lumina }) {
 
         {shed && (
           <g>
-            <rect x={px(0)} y={py(0)} width={shed.cols * CELL} height={shed.rows * CELL} fill="#57534e" stroke="#a8a29e" strokeWidth="2" />
-            <text x={px(0) + (shed.cols * CELL) / 2} y={py(0) + (shed.rows * CELL) / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="34">🛖</text>
+            <rect x={px(0)} y={py(0)} width={shed.cols * CELL} height={shed.rows * CELL} fill="#263244" stroke="#94a3b8" strokeWidth="2" />
+            <Drawn x={px(0) + (shed.cols * CELL) / 2} y={py(0) + (shed.rows * CELL) / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="64">🛖</Drawn>
           </g>
         )}
 
@@ -129,12 +129,12 @@ function Display({ params, lumina }) {
           fixed === 'tiles'
             ? (k < amount ? tile(px(i), py(j), CELL, 'c' + i + '-' + j)
               : <rect key={'c' + i + '-' + j} x={px(i) + 3} y={py(j) + 3} width={CELL - 6} height={CELL - 6} rx="4" fill="none" stroke="#64748b" strokeDasharray="6 5" />)
-            : <rect key={'c' + i + '-' + j} x={px(i) + 2} y={py(j) + 2} width={CELL - 4} height={CELL - 4} rx="3" fill="#5b3a1e" stroke="#7c4a1e" strokeWidth="1" />
+            : <rect key={'c' + i + '-' + j} x={px(i) + 2} y={py(j) + 2} width={CELL - 4} height={CELL - 4} rx="3" fill="#3a2618" stroke="#a9744a" strokeWidth="1" />
         )}
 
         {fence.map(([a, b, c, d], k) => {
           const short = fixed === 'fence' && k >= amount;
-          return <line key={'f' + k} x1={px(a)} y1={py(b)} x2={px(c)} y2={py(d)} stroke={short ? '#64748b' : '#a16207'} strokeWidth={short ? 3 : 5} strokeDasharray={short ? '6 5' : undefined} strokeLinecap="round" />;
+          return <line key={'f' + k} x1={px(a)} y1={py(b)} x2={px(c)} y2={py(d)} stroke={short ? '#64748b' : '#fb923c'} strokeWidth={short ? 3 : 5} strokeDasharray={short ? '6 5' : undefined} strokeLinecap="round" />;
         })}
         {(posts || fixed === 'fence') && fence.map(([a, b, c, d], k) => (
           <g key={'p' + k}>
@@ -151,7 +151,7 @@ function Display({ params, lumina }) {
           const col = k % 4, row = Math.floor(k / 4);
           return fixed === 'tiles'
             ? tile(TRAY.x + 14 + col * 34, TRAY.y + 42 + row * 34, 32, 'tr' + k)
-            : <rect key={'tr' + k} x={TRAY.x + 18 + col * 34} y={TRAY.y + 50 + row * 30} width="26" height="7" rx="3" fill="#a16207" />;
+            : <rect key={'tr' + k} x={TRAY.x + 18 + col * 34} y={TRAY.y + 50 + row * 30} width="26" height="7" rx="3" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="1" />;
         })}
 
         {lastPic}

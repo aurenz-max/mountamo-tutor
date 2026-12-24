@@ -22,11 +22,16 @@ SCHEMA = {"type": "object", "required": ["name", "other_names", "wrong"], "prope
     "wrong": {**TEXT, "description": "A part that is missing, misplaced, floating or could not work in real life. Empty if none."}}}
 
 
+THING = "What is the one thing drawn here? Name it as exactly as you can in one to four words, and if it holds food or a drink, say what (soup in a bowl). Then up to four other names people use for it. "
+# "The one thing" of a baker is the rolling pin, so a person is asked for differently. It still says nothing of what is expected.
+PERSON = "This drawing is about a person, or a part of one. In one to four words, what does it show: who it is, their job, what they are doing, or how they feel, whichever stands out most? Then up to four other answers a person could give, of different kinds. "
+
+
 async def look(p) -> bool:
     picture = (PREVIEWS / f"{p['id'].removesuffix('-drawing')}-small.png").read_bytes()
     answer = await openai_generate(os.environ.get("OPENAI_API_KEY") or "sk-added-by-the-network", "standard", [{"role": "user", "parts": [
         {"inline_data": {"mime_type": "image/png", "data": picture}},
-        {"text": "What is the one thing drawn here? Name it as exactly as you can in one to four words, and if it holds food or a drink, say what (soup in a bowl). Then up to four other names people use for it. "
+        {"text": (PERSON if p["kind"] == "person" else THING) +
                  "Then look at how it is built, as someone who knows the real thing."}]}], {"response_schema": SCHEMA})
     said = json.loads(answer.text)
     names = [f" {plain_word(n)} " for n in [said["name"], *said["other_names"]]]

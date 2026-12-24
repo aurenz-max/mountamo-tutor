@@ -100,16 +100,16 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Pet Shop" caption="Drag a fish into another tank.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
         <path d={`M${W / 2 - 60} 0 L${W / 2 - 50} 22 M${W / 2 + 60} 0 L${W / 2 + 50} 22`} stroke="#64748b" strokeWidth="2" />
-        <rect id="sign" x={W / 2 - 110} y="22" width="220" height="56" rx="10" fill="#78350f" stroke="#a16207" strokeWidth="3" />
+        <rect id="sign" x={W / 2 - 110} y="22" width="220" height="56" rx="10" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="2.5" />
         <text x={W / 2} y="58" textAnchor="middle" fontSize="24" fontWeight="600" fill="#fef3c7">{signText}</text>
         {tanks.map((_, k) => {
           const x = tankX(k), t = TANK[k];
           return <g key={'t' + k}>
             <rect id={'tank-' + k} x={x} y={TY} width={TW} height={TH} rx="12" fill={t.water} fillOpacity="0.55" stroke={t.rim} strokeWidth="3" />
             <path d={`M${x + 6} ${TY + 14} q ${TW / 8} -8 ${TW / 4} 0 t ${TW / 4} 0 t ${TW / 4} 0 t ${TW / 4 - 12} 0`} stroke={t.rim} strokeOpacity="0.5" strokeWidth="2" fill="none" />
-            <rect x={x + 10} y={TY + TH - 14} width={TW - 20} height="8" rx="4" fill="#a8a29e" opacity="0.5" />
+            <rect x={x + 10} y={TY + TH - 14} width={TW - 20} height="8" rx="4" fill="#c9a26b" stroke="#fde68a" strokeWidth="1" opacity="0.8" />
           </g>;
         })}
         {drawOrder.map(i => {
@@ -117,7 +117,7 @@ function Display({ params, lumina }) {
           return <g key={'f' + i} id={'fish-' + i} transform={`translate(${p.x}, ${p.y})`} onPointerDown={e => grab(i, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
             <circle r={big ? 27 : 22} fill="transparent" />
             {away && <circle r={big ? 25 : 19} fill="none" stroke={TANK[fish[i].home].rim} strokeWidth="3" style={{ pointerEvents: 'none' }} />}
-            <Drawn textAnchor="middle" dominantBaseline="central" fontSize={big ? 46 : 30} style={{ pointerEvents: 'none' }}>🐟</Drawn>
+            <Drawn textAnchor="middle" dominantBaseline="central" lift fontSize={big ? 50 : 36} style={{ pointerEvents: 'none' }}>🐟</Drawn>
           </g>;
         })}
       </svg>

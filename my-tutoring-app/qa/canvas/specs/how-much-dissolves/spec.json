@@ -14,7 +14,8 @@
     "Serves grades 4-5, not 3-5: the answer is the spoonfuls put in less the one that stayed, and two problems take about 18 drags.",
     "Judge 11-22: problem 5 asked for exactly 1 spoonful back, which the screen cannot show apart from 2. It now asks for sugar to come back out at all: any cooling that leaves the water holding less than was dissolved.",
     "The judge asked for the sand problem to accept more than one spoonful. Not done: the gate showed the wrong attempt (keep adding sand) then passes and random play meets the goal in 6 of 8 runs.",
-    "Judge 11-22 round 2: spoonfuls dissolve in the order they went in (twice the per-grain rate, one spoonful at a time), every grain lands on the floor, and settled grains are drawn as one tray-sized mound per spoonful, so 1 spoonful left at 4 and 2 at 5 read apart."
+    "Judge 11-22 round 2: spoonfuls dissolve in the order they went in (twice the per-grain rate, one spoonful at a time), every grain lands on the floor, and settled grains are drawn as one tray-sized mound per spoonful, so 1 spoonful left at 4 and 2 at 5 read apart.",
+    "2026-12-24, new look: the glass, water, spoon, dishes, flames, burner and thermometer are drawn as real ones. Only the drawing changed."
   ],
   "problems": [
     {

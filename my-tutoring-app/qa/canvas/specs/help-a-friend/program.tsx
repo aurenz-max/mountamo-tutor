@@ -19,7 +19,7 @@ function Display({ params, lumina }) {
   }, [pick]);
 
   const fur = '#b7791f', line = '#713f12', tan = '#e7c78f';
-  const E = (t, x, y, s, r = 0) => <text transform={`translate(${x} ${y}) rotate(${r})`} textAnchor="middle" dominantBaseline="central" fontSize={s}>{t}</text>;
+  const E = (t, x, y, s, r = 0) => <Drawn transform={`translate(${x} ${y}) rotate(${r})`} textAnchor="middle" dominantBaseline="central" fontSize={s}>{t}</Drawn>;
   const paw = (x, y, r) => <ellipse cx={x} cy={y} rx="12" ry="27" fill={fur} stroke={Art.line(fur)} strokeWidth="2.5" transform={`rotate(${r} ${x} ${y})`} />;
   // Bear, feet on 0,0, about 190 tall, facing left towards Bunny.
   const bear = deed => {

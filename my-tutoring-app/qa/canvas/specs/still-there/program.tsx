@@ -122,10 +122,27 @@ function Display({ params, lumina }) {
   const f = inCup >= 0 ? Math.min(strokes, STIR) / STIR : 0;
   const grainColor = material === 'sand' ? '#d6a85c' : material === 'salt' ? '#e5e7eb' : '#f8fafc';
 
+  // The bench in Lumina's look: lit glass, water with a surface, real flames, brushed steel, a wooden board.
+  const still = { pointerEvents: 'none' };
+  const water3 = (x, y, w, h) => h > 0 && <g style={still}>
+    <rect x={x} y={y} width={w} height={h} fill={Art.fill.water} opacity="0.5" />
+    <rect x={x + w * 0.07} y={y + 2} width={w * 0.09} height={Math.max(0, h - 4)} rx="3" fill="#fff" opacity="0.13" />
+    <ellipse cx={x + w / 2} cy={y} rx={w / 2} ry={Math.min(4, h / 2)} fill="#bae6fd" opacity="0.5" />
+  </g>;
+  const glass3 = d => <g style={still} strokeLinejoin="round" strokeLinecap="round"><path d={d} fill="#bae6fd" fillOpacity="0.06" stroke="#bae6fd" strokeOpacity="0.16" strokeWidth="9" /><path d={d} fill="none" stroke="#dbeafe" strokeWidth="2.6" /></g>;
+  const flame3 = (x, y, s, key) => <g key={key} transform={`translate(${x} ${y}) scale(${s || 1})`} style={still}>
+    <circle cy="-9" r="19" fill={Art.fill.glow} />
+    <path d="M -9 0 Q -13 -10 -4 -17 Q -4 -12 0 -11 Q 3 -17 0 -24 Q 13 -14 9 0 Z" fill="#f97316" stroke="#fdba74" strokeWidth="1.2" strokeLinejoin="round" />
+    <path d="M -5 0 Q -7 -7 0 -14 Q 7 -7 5 0 Z" fill="#fde047" /><path d="M -5 0 Q 0 -6 5 0 Z" fill="#60a5fa" />
+  </g>;
+  const steel = (x, y, w, h, rx) => <g style={still}><rect x={x} y={y} width={w} height={h} rx={rx} fill="#475569" /><rect x={x} y={y} width={w} height={h} rx={rx} fill={Art.fill.metal} opacity="0.45" stroke="#e2e8f0" strokeWidth="1.6" /></g>;
+  const board = (x, y, w, h) => <g style={still}><rect x={x} y={y} width={w} height={h} rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.6" /><path d={`M ${x + 14} ${y + h * 0.55} H ${x + w * 0.4} M ${x + w * 0.52} ${y + h * 0.45} H ${x + w - 18}`} stroke="#e0a26a" strokeOpacity="0.35" strokeWidth="1.2" /></g>;
+  const ice3 = (l, t, s) => { const d = s * 0.22; return <g strokeLinejoin="round" stroke="#f0f9ff" strokeWidth="1.4"><path d={`M ${l} ${t} l ${d} ${-d} h ${s} l ${-d} ${d} Z`} fill="#e0f2fe" fillOpacity="0.85" /><path d={`M ${l + s} ${t} l ${d} ${-d} v ${s} l ${-d} ${d} Z`} fill="#60a5d8" fillOpacity="0.8" /><rect x={l} y={t} width={s} height={s} rx={s * 0.08} fill="#a5d8f5" fillOpacity="0.8" /><path d={`M ${l + s * 0.2} ${t + s * 0.65} L ${l + s * 0.55} ${t + s * 0.2}`} stroke="#fff" strokeOpacity="0.7" strokeWidth={Math.max(1, s * 0.08)} strokeLinecap="round" /></g>; };
   const pile = (g, cx, cy) => {
-    if (melts) { const s = 24 + g * 0.35; return <rect x={cx - s / 2} y={cy - s + 6} width={s} height={s} rx="5" fill="#bae6fd" fillOpacity="0.85" stroke="#f0f9ff" strokeWidth="2" />; }
+    if (melts) { const s = 24 + g * 0.35; return ice3(cx - s / 2, cy - s + 6, s); }
     const w = Math.min(70, 26 + g * 1.1), h = Math.min(30, 8 + g * 0.45);
-    return <path d={'M' + (cx - w / 2) + ' ' + (cy + 6) + ' Q' + cx + ' ' + (cy + 6 - h * 2) + ' ' + (cx + w / 2) + ' ' + (cy + 6) + ' Z'} fill={grainColor} stroke={material === 'sand' ? '#a16207' : '#cbd5e1'} strokeWidth="1.5" />;
+    const d = 'M' + (cx - w / 2) + ' ' + (cy + 6) + ' Q' + cx + ' ' + (cy + 6 - h * 2) + ' ' + (cx + w / 2) + ' ' + (cy + 6) + ' Z';
+    return <g><path d={d} fill={grainColor} /><path d={d} fill={Art.fill.shade} stroke={material === 'sand' ? '#ffe0a3' : '#ffffff'} strokeWidth="1.5" strokeLinejoin="round" /></g>;
   };
 
   const beaker = () => {
@@ -142,15 +159,14 @@ function Display({ params, lumina }) {
           : <circle key={k} cx={gx} cy={gy} r="3.5" fill={grainColor} />);
       }
     }
-    const ice = melts && inCup >= 0 && f < 1 ? (() => { const s = (24 + scoops[inCup] * 0.35) * (1 - f * 0.8); return <rect x={x - s / 2} y={y + 68 - level - s * 0.4} width={s} height={s} rx="5" fill="#bae6fd" fillOpacity="0.85" stroke="#f0f9ff" strokeWidth="2" />; })() : null;
+    const ice = melts && inCup >= 0 && f < 1 ? (() => { const s = (24 + scoops[inCup] * 0.35) * (1 - f * 0.8); return ice3(x - s / 2, y + 68 - level - s * 0.4, s); })() : null;
     return (
       <g id="beaker" onPointerDown={e => grab('beaker', e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>
         <rect x={x - 60} y={y - 74} width="120" height="148" fill="transparent" />
-        <rect x={x - 52} y={y + 68 - level} width="104" height={level} fill="#38bdf8" fillOpacity="0.45" />
+        {water3(x - 52, y + 68 - level, 104, level)}
         {grains}
         {ice}
-        <path d={'M' + (x - 55) + ' ' + (y - 70) + ' L' + (x - 55) + ' ' + (y + 60) + ' Q' + (x - 55) + ' ' + (y + 70) + ' ' + (x - 45) + ' ' + (y + 70) + ' L' + (x + 45) + ' ' + (y + 70) + ' Q' + (x + 55) + ' ' + (y + 70) + ' ' + (x + 55) + ' ' + (y + 60) + ' L' + (x + 55) + ' ' + (y - 70)}
-          fill="none" stroke="#cbd5e1" strokeWidth="3" strokeLinejoin="round" />
+        {glass3('M' + (x - 55) + ' ' + (y - 70) + ' L' + (x - 55) + ' ' + (y + 60) + ' Q' + (x - 55) + ' ' + (y + 70) + ' ' + (x - 45) + ' ' + (y + 70) + ' L' + (x + 45) + ' ' + (y + 70) + ' Q' + (x + 55) + ' ' + (y + 70) + ' ' + (x + 55) + ' ' + (y + 60) + ' L' + (x + 55) + ' ' + (y - 70))}
         {!beakerOn && !(drag && drag.id === 'beaker') && <text x={x} y={y + 94} textAnchor="middle" fontSize="16" fill="#cbd5e1">water</text>}
       </g>
     );
@@ -164,7 +180,7 @@ function Display({ params, lumina }) {
     return (
       <g key={id} id={id} onPointerDown={e => grab(id, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>
         <rect x={x - 46} y={y - 40} width="92" height="70" fill="transparent" />
-        <ellipse cx={x} cy={y + 14} rx="42" ry="13" fill={held ? '#475569' : '#334155'} stroke="#64748b" strokeWidth="2" />
+        <ellipse cx={x} cy={y + 14} rx="42" ry="13" fill="#475569" /><ellipse cx={x} cy={y + 14} rx="42" ry="13" fill={Art.fill.metal} opacity={held ? 0.65 : 0.5} stroke="#e2e8f0" strokeWidth="1.8" />
         {pile(scoops[i], x, y + 6)}
         {scoopAt[i] !== 'pan' && !held && <text x={x} y={y + 50} textAnchor="middle" fontSize="16" fill="#cbd5e1">{names[i]}</text>}
       </g>
@@ -181,8 +197,8 @@ function Display({ params, lumina }) {
       <g id="spoon" onPointerDown={e => grab('spoon', e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}
         transform={'translate(' + p.x + ' ' + p.y + ')' + (flat ? ' rotate(90)' : '')}>
         <rect x="-24" y="-66" width="48" height="128" fill="transparent" />
-        <rect x="-5" y="-62" width="10" height="92" rx="5" fill="#cbd5e1" stroke="#94a3b8" strokeWidth="1.5" />
-        <ellipse cx="0" cy="42" rx="11" ry="16" fill="#cbd5e1" stroke="#94a3b8" strokeWidth="1.5" />
+        <path d="M -3 28 L -3.5 -20 L -6 -56 Q 0 -66 6 -56 L 3.5 -20 L 3 28 Z" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.3" strokeLinejoin="round" />
+        <ellipse cx="0" cy="42" rx="11" ry="16" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.5" /><ellipse cx="1" cy="43" rx="7" ry="11.5" fill="#475569" opacity="0.55" />
       </g>
     );
   };
@@ -195,6 +211,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Kitchen Scale" caption="Drag a thing onto the scale or into the cup. Drag the spoon side to side in the cup to stir.">
       <svg ref={svgRef} viewBox="0 0 680 420" onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <Art.Defs />
         <rect width="680" height="420" fill="#0f172a" />
         <rect id="tray" x="24" y="16" width="316" height="388" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
 
@@ -207,9 +224,8 @@ function Display({ params, lumina }) {
 
         <rect id="pan" x="372" y="134" width="280" height="156" rx="14" fill="transparent"
           stroke={onPan.length ? 'none' : '#475569'} strokeWidth="2" strokeDasharray="6 5" pointerEvents="none" />
-        <rect x="380" y="296" width="260" height="12" rx="6" fill="#94a3b8" />
-        <rect x="500" y="308" width="20" height="14" fill="#64748b" />
-        <rect x="400" y="322" width="220" height="84" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
+        <Art.Shadow x={510} y={407} w={250} />{steel(500, 306, 20, 18, 2)}{steel(380, 296, 260, 12, 6)}
+        <rect x="400" y="322" width="220" height="84" rx="12" fill="#a83246" /><rect x="400" y="322" width="220" height="84" rx="12" fill={Art.fill.shade} stroke="#f9a8b4" strokeWidth="2" />
         <rect x="446" y="338" width="128" height="52" rx="8" fill="#0b1220" stroke="#475569" strokeWidth="2" />
         <text x="510" y="374" textAnchor="middle" fontSize="28" fill="#fbbf24" fontFamily="monospace">{display}</text>
 

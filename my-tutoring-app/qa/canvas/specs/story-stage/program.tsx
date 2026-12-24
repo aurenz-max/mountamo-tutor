@@ -85,7 +85,7 @@ function Display({ params, lumina }) {
 
   const duck = (key, x, y, onClick, id) => <g key={key} id={id} onClick={onClick} style={{ cursor: onClick ? 'pointer' : 'default' }}>
     <circle cx={x} cy={y} r="24" fill="transparent" />
-    <text x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="36">🦆</text>
+    <Drawn x={x} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="46" lift>🦆</Drawn>
   </g>;
 
   return (
@@ -95,20 +95,21 @@ function Display({ params, lumina }) {
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         {cardBox}
-        <rect x={STAGE.x} y={STAGE.y} width={STAGE.w} height={STAGE.h} rx="14" fill="#14532d" />
-        <ellipse cx={STAGE.x + STAGE.w / 2} cy={STAGE.y + STAGE.h / 2 + 10} rx={STAGE.w / 2 - 20} ry={STAGE.h / 2 - 22} fill="#0369a1" opacity="0.75" />
+        <rect x={STAGE.x} y={STAGE.y} width={STAGE.w} height={STAGE.h} rx="14" fill="#123c2b" stroke="#34d399" strokeOpacity="0.5" strokeWidth="2" />
+        <ellipse cx={STAGE.x + STAGE.w / 2} cy={STAGE.y + STAGE.h / 2 + 10} rx={STAGE.w / 2 - 20} ry={STAGE.h / 2 - 22} fill="#0b4a73" stroke="#38bdf8" strokeOpacity="0.6" strokeWidth="2" />
         {mode === 'act' && <g>
-          <rect x="20" y="120" width="160" height="282" rx="12" fill="#7f1d1d" stroke="#991b1b" strokeWidth="3" />
+          <rect x="20" y="120" width="160" height="282" rx="12" fill="#5f1220" stroke="#fb7185" strokeWidth="2" />
+        {[1, 2, 3, 4, 5, 6].map(k => <path key={'fold' + k} d={`M ${20 + k * 22.8} 124 V 398`} stroke="#fb7185" strokeOpacity="0.16" strokeWidth="6" pointerEvents="none" />)}
           <text x="100" y="140" textAnchor="middle" fontSize="15" fill="#fecaca">wings</text>
           {Array.from({ length: N }, (_, id) => id).filter(id => !shown.includes(id)).map(id => { const p = wingPos(id); return duck('w' + id, p.x, p.y + 14, () => tapWing(id), 'duck-' + id); })}
           {shown.map((id, k) => { const p = stagePos(k); return duck('s' + id, p.x, p.y, () => tapStage(id), 'duck-' + id); })}
           <g id="clap" onClick={clap} style={{ cursor: part === 1 && log.length ? 'pointer' : 'default' }} opacity={part === 1 && log.length ? 1 : 0.35}>
             <rect x="190" y="338" width="200" height="56" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
-            <text x="290" y="367" textAnchor="middle" dominantBaseline="middle" fontSize="18" fill="#e2e8f0">🎬 Clap</text>
+            <text x="290" y="367" textAnchor="middle" dominantBaseline="middle" fontSize="18" fill="#e2e8f0">Clap</text>
           </g>
           <g id="playback" onClick={playBack} style={{ cursor: log.length ? 'pointer' : 'default' }} opacity={log.length ? 1 : 0.35}>
             <rect x="410" y="338" width="200" height="56" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
-            <text x="510" y="367" textAnchor="middle" dominantBaseline="middle" fontSize="18" fill="#e2e8f0">▶ Play it back</text>
+            <text x="510" y="367" textAnchor="middle" dominantBaseline="middle" fontSize="18" fill="#e2e8f0">Play it back</text>
           </g>
           <text x="646" y="150" textAnchor="end" fontSize="16" fill="#e2e8f0">part {part}</text>
         </g>}

@@ -14,7 +14,8 @@
     "How close a moon must be to Galileo's dot grows with its path (12% of the path, at least 6 px): a fixed 12 px let Io match from almost a quarter of its path.",
     "Judge 11-22: the problem 3 and 4 dots moved in from the path ends (Ganymede -85, Io -40), so the end of the path, which sat inside the drawn ring, is no longer a refused match. Widening the match to the ring radius was tried and reverted: random play then solved problem 1 in 4 of 8 runs.",
     "Judge 11-22: problem 4 parks Ganymede at 60 degrees, away from where Callisto is dragged, and a still moon hides its name while a moved moon is within 40 px, so names never overlap.",
-    "Judge 11-22 round 3: problems 3 and 4 (no telescope view) draw a faint line up from each of Galileo dots into the view from above, and match within 20% of the path (at least 12 px); problem 1 keeps 12% so random play stays rare. Problem 4 Io dot at -45, clear of Jupiter."
+    "Judge 11-22 round 3: problems 3 and 4 (no telescope view) draw a faint line up from each of Galileo dots into the view from above, and match within 20% of the path (at least 12 px); problem 1 keeps 12% so random play stays rare. Problem 4 Io dot at -45, clear of Jupiter.",
+    "2026-12-24, new look: Jupiter has its bands and red spot, each moon has its own face, and the sky is starry. Only the drawing changed."
   ],
   "problems": [
     {

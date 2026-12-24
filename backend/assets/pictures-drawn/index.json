@@ -83,6 +83,84 @@
    "named": "Admission ticket"
   },
   {
+   "id": "amazed-face-drawing",
+   "words": [
+    "amazed",
+    "surprised",
+    "excited",
+    "astonished",
+    "surprise"
+   ],
+   "emoji": [
+    "😲"
+   ],
+   "subject": "an amazed child with both hands at the cheeks",
+   "about": "How you feel when you see something wonderful.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "af53b2452a195051.webp",
+     "width": 425,
+     "height": 483
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A surprised child"
+  },
+  {
+   "id": "angry-face-drawing",
+   "words": [
+    "angry",
+    "mad",
+    "anger"
+   ],
+   "emoji": [
+    "😠"
+   ],
+   "subject": "an angry child, brows pulled down",
+   "about": "How you feel when something is not fair.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6e8c40f437da5877.webp",
+     "width": 437,
+     "height": 478
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Angry girl"
+  },
+  {
    "id": "ant-drawing",
    "words": [
     "ant"
@@ -210,6 +288,44 @@
    "named": "Apple"
   },
   {
+   "id": "arm-drawing",
+   "words": [
+    "arm",
+    "muscle",
+    "biceps",
+    "flexed arm"
+   ],
+   "emoji": [
+    "💪"
+   ],
+   "subject": "a strong bent arm",
+   "about": "Your arm bends at the elbow.",
+   "kind": "person",
+   "shows": [
+    "body",
+    "strong",
+    "letter A"
+   ],
+   "parts": [
+    "upper arm",
+    "elbow",
+    "fist"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2a1c94498f38ecdd.webp",
+     "width": 435,
+     "height": 426
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Flexing an arm"
+  },
+  {
    "id": "axe-drawing",
    "words": [
     "axe"
@@ -327,6 +443,43 @@
     "spec": "my-tutoring-app/qa/drawings/specs/baby-bottle"
    },
    "named": "Baby bottle for milk"
+  },
+  {
+   "id": "baby-drawing",
+   "words": [
+    "baby"
+   ],
+   "emoji": [
+    "👶"
+   ],
+   "subject": "a baby in a light blue sleepsuit, smiling",
+   "about": "A very young child who cannot walk or talk yet.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "family",
+    "growing up",
+    "letter B"
+   ],
+   "parts": [
+    "head",
+    "face",
+    "arms",
+    "hands"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "43339493f5dac45a.webp",
+     "width": 369,
+     "height": 437
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Baby"
   },
   {
    "id": "backpack-drawing",
@@ -524,6 +677,46 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/baguette"
    }
+  },
+  {
+   "id": "baker-drawing",
+   "words": [
+    "baker",
+    "chef",
+    "cook"
+   ],
+   "emoji": [
+    "👩‍🍳",
+    "🧑‍🍳"
+   ],
+   "subject": "a baker in a tall white hat holding a rolling pin",
+   "about": "Bakers make bread and cakes.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b1a266a1c7a659aa.webp",
+     "width": 445,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Chef"
   },
   {
    "id": "ball-drawing",
@@ -1221,6 +1414,43 @@
     "spec": "my-tutoring-app/qa/drawings/specs/bear"
    },
    "named": "Brown bear"
+  },
+  {
+   "id": "bearded-man-drawing",
+   "words": [
+    "man",
+    "father",
+    "bearded man"
+   ],
+   "emoji": [
+    "🧔"
+   ],
+   "subject": "a man with a full dark beard and an orange checked shirt, smiling",
+   "about": "A grown-up man with a beard.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "family"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "82f9dfb35aeb7c68.webp",
+     "width": 459,
+     "height": 468
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Bearded man"
   },
   {
    "id": "bed-drawing",
@@ -2635,6 +2865,201 @@
    }
   },
   {
+   "id": "boy-dark-drawing",
+   "words": [
+    "boy",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👦🏿"
+   ],
+   "subject": "a boy with black glasses and a light blue shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "cbca40698ff780ce.webp",
+     "width": 428,
+     "height": 477
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy with glasses"
+  },
+  {
+   "id": "boy-drawing",
+   "words": [
+    "boy",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👦"
+   ],
+   "subject": "a boy with short black hair and a blue shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5c300c4a5edeac57.webp",
+     "width": 415,
+     "height": 476
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
+  },
+  {
+   "id": "boy-light-drawing",
+   "words": [
+    "boy",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👦🏻"
+   ],
+   "subject": "a boy with blond hair and a striped shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "98314b6573e25b23.webp",
+     "width": 403,
+     "height": 479
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
+  },
+  {
+   "id": "boy-medium-dark-drawing",
+   "words": [
+    "boy",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👦🏾"
+   ],
+   "subject": "a boy with a flat top and an orange striped shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3090540f5d5d8533.webp",
+     "width": 405,
+     "height": 468
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
+  },
+  {
+   "id": "boy-medium-drawing",
+   "words": [
+    "boy",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👦🏽"
+   ],
+   "subject": "a boy with wavy black hair and a purple shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3b5f50c1e4c5e1f7.webp",
+     "width": 409,
+     "height": 459
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy"
+  },
+  {
    "id": "bread-drawing",
    "words": [
     "bread",
@@ -3059,6 +3484,44 @@
     "spec": "my-tutoring-app/qa/drawings/specs/bug"
    },
    "named": "Green stink bug"
+  },
+  {
+   "id": "builder-drawing",
+   "words": [
+    "builder",
+    "construction worker"
+   ],
+   "emoji": [
+    "👷"
+   ],
+   "subject": "a builder in a yellow hard hat and an orange vest",
+   "about": "Builders make houses, roads and bridges.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e763317c5c9ef347.webp",
+     "width": 640,
+     "height": 629
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Construction worker"
   },
   {
    "id": "bulldozer-drawing",
@@ -3580,6 +4043,47 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cake-slice"
    }
+  },
+  {
+   "id": "calm-face-drawing",
+   "words": [
+    "smile",
+    "smiling face",
+    "calm face",
+    "smiling child",
+    "child",
+    "girl"
+   ],
+   "emoji": [
+    "🙂"
+   ],
+   "subject": "a child with a small calm smile",
+   "about": "Feeling fine.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6075163d556896d7.webp",
+     "width": 575,
+     "height": 640
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling young girl"
   },
   {
    "id": "camera-drawing",
@@ -4971,6 +5475,196 @@
    "named": "Chick"
   },
   {
+   "id": "child-dark-drawing",
+   "words": [
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "🧒🏿"
+   ],
+   "subject": "a child with short black curls and a yellow shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "9bec79bb9961f0a5.webp",
+     "width": 429,
+     "height": 480
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
+  },
+  {
+   "id": "child-drawing",
+   "words": [
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "🧒"
+   ],
+   "subject": "a child with straight brown hair and a yellow shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7f1f6380d0c852df.webp",
+     "width": 406,
+     "height": 466
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
+  },
+  {
+   "id": "child-light-drawing",
+   "words": [
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "🧒🏻"
+   ],
+   "subject": "a child with chin-length dark hair and a pink top, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "c71a5198cb92e676.webp",
+     "width": 387,
+     "height": 451
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling girl"
+  },
+  {
+   "id": "child-medium-drawing",
+   "words": [
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "🧒🏽"
+   ],
+   "subject": "a child with curly hair, blue glasses and an orange top, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "aabc1af0688ae29e.webp",
+     "width": 407,
+     "height": 468
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling child"
+  },
+  {
+   "id": "child-medium-light-drawing",
+   "words": [
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "🧒🏼"
+   ],
+   "subject": "a child with short spiky hair and a grey shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1cb45879adb8fbfe.webp",
+     "width": 424,
+     "height": 482
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling boy"
+  },
+  {
    "id": "city-sunset-drawing",
    "words": [
     "city at sunset",
@@ -5013,6 +5707,45 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/city-sunset"
    }
+  },
+  {
+   "id": "clap-drawing",
+   "words": [
+    "clap",
+    "clapping",
+    "clapping hands",
+    "applause"
+   ],
+   "emoji": [
+    "👏"
+   ],
+   "subject": "two hands clapping",
+   "about": "You put your hands together to make a sound.",
+   "kind": "person",
+   "shows": [
+    "sounds",
+    "music",
+    "actions"
+   ],
+   "parts": [
+    "hand",
+    "fingers",
+    "thumb",
+    "sleeve"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "ca9a559f69f37380.webp",
+     "width": 399,
+     "height": 490
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Clapping hands"
   },
   {
    "id": "clapperboard-drawing",
@@ -5514,6 +6247,44 @@
     "spec": "my-tutoring-app/qa/drawings/specs/coin"
    },
    "named": "Gold star coins"
+  },
+  {
+   "id": "cold-face-drawing",
+   "words": [
+    "cold",
+    "freezing",
+    "shivering"
+   ],
+   "emoji": [
+    "🥶"
+   ],
+   "subject": "a child who is freezing, with snow in the hair",
+   "about": "How you feel in the snow without a coat.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "876bf88fa2b5ea35.webp",
+     "width": 438,
+     "height": 469
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A shivering girl"
   },
   {
    "id": "computer-drawing",
@@ -6862,6 +7633,44 @@
    }
   },
   {
+   "id": "dance-drawing",
+   "words": [
+    "dance",
+    "dancing",
+    "dancer",
+    "ballerina"
+   ],
+   "emoji": [
+    "💃"
+   ],
+   "subject": "a child dancing in a pink skirt",
+   "about": "You move your body to music.",
+   "kind": "person",
+   "shows": [
+    "actions",
+    "moving"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "67585f63dfe8c0b1.webp",
+     "width": 288,
+     "height": 490
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Girl dancing"
+  },
+  {
    "id": "delivery-truck-drawing",
    "words": [
     "delivery truck",
@@ -7046,6 +7855,45 @@
    "named": "Tyrannosaurus rex"
   },
   {
+   "id": "disappointed-face-drawing",
+   "words": [
+    "disappointed",
+    "sad",
+    "sadness",
+    "disappointment"
+   ],
+   "emoji": [
+    "😞"
+   ],
+   "subject": "a disappointed child looking down",
+   "about": "How you feel when what you hoped for does not happen.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d4796bac01a38153.webp",
+     "width": 414,
+     "height": 464
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A sad child"
+  },
+  {
    "id": "dish-drawing",
    "words": [
     "plate",
@@ -7086,6 +7934,43 @@
     "spec": "my-tutoring-app/qa/drawings/specs/dish"
    },
    "named": "Dinner plate"
+  },
+  {
+   "id": "doctor-drawing",
+   "words": [
+    "doctor"
+   ],
+   "emoji": [
+    "🧑‍⚕"
+   ],
+   "subject": "a doctor in a white coat with a stethoscope",
+   "about": "Doctors help you get well.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6896d319a14afde1.webp",
+     "width": 461,
+     "height": 468
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Doctor"
   },
   {
    "id": "dog-drawing",
@@ -7465,6 +8350,46 @@
     "spec": "my-tutoring-app/qa/drawings/specs/dress-shoe"
    },
    "named": "Lace-up shoe"
+  },
+  {
+   "id": "driver-drawing",
+   "words": [
+    "driver",
+    "pilot",
+    "captain",
+    "chauffeur"
+   ],
+   "emoji": [
+    "🧑‍✈"
+   ],
+   "subject": "a driver in a peaked cap and a dark blue uniform",
+   "about": "Someone who drives a bus, a train or a plane.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0e251c4342d28df7.webp",
+     "width": 461,
+     "height": 487
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Pilot"
   },
   {
    "id": "drum-drawing",
@@ -8436,6 +9361,43 @@
    }
   },
   {
+   "id": "eyes-drawing",
+   "words": [
+    "eyes",
+    "see",
+    "look"
+   ],
+   "emoji": [
+    "👀"
+   ],
+   "subject": "two wide open brown eyes",
+   "about": "You see with your eyes.",
+   "kind": "person",
+   "shows": [
+    "body",
+    "five senses",
+    "letter E"
+   ],
+   "parts": [
+    "eyes",
+    "brows",
+    "lashes"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "eae34788974d2285.webp",
+     "width": 640,
+     "height": 222
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Eyes and eyebrows"
+  },
+  {
    "id": "factory-drawing",
    "words": [
     "factory"
@@ -8664,6 +9626,44 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/fan"
    }
+  },
+  {
+   "id": "farmer-drawing",
+   "words": [
+    "farmer"
+   ],
+   "emoji": [
+    "🧑‍🌾",
+    "👨‍🌾"
+   ],
+   "subject": "a farmer in a straw hat and dungarees",
+   "about": "Farmers grow food and look after animals.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7b9ea7b4c43284a0.webp",
+     "width": 456,
+     "height": 471
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Farmer"
   },
   {
    "id": "feather-drawing",
@@ -9060,6 +10060,45 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/fire-truck"
    }
+  },
+  {
+   "id": "firefighter-drawing",
+   "words": [
+    "firefighter",
+    "fireman"
+   ],
+   "emoji": [
+    "👨‍🚒",
+    "🧑‍🚒"
+   ],
+   "subject": "a firefighter in a red helmet and a dark coat with yellow bands",
+   "about": "Firefighters put out fires.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "82cab426401384c2.webp",
+     "width": 472,
+     "height": 480
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Firefighter"
   },
   {
    "id": "fish-drawing",
@@ -10436,6 +11475,45 @@
    }
   },
   {
+   "id": "ginger-child-drawing",
+   "words": [
+    "child",
+    "boy",
+    "kid"
+   ],
+   "emoji": [
+    "🧑‍🦰"
+   ],
+   "subject": "a child with ginger hair and freckles, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "55e0e62fc2ce2df0.webp",
+     "width": 416,
+     "height": 483
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A boy"
+  },
+  {
    "id": "giraffe-drawing",
    "words": [
     "giraffe"
@@ -10483,6 +11561,240 @@
     "spec": "my-tutoring-app/qa/drawings/specs/giraffe"
    },
    "named": "Giraffe"
+  },
+  {
+   "id": "girl-dark-drawing",
+   "words": [
+    "girl",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👧🏿"
+   ],
+   "subject": "a girl with beads in her braids and a purple shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "bb4ab79ba3f2443b.webp",
+     "width": 407,
+     "height": 470
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Girl with braids"
+  },
+  {
+   "id": "girl-drawing",
+   "words": [
+    "girl",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👧"
+   ],
+   "subject": "a girl with brown bunches and a purple shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "7d46d83f5a5fe575.webp",
+     "width": 434,
+     "height": 450
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling girl"
+  },
+  {
+   "id": "girl-light-drawing",
+   "words": [
+    "girl",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👧🏻"
+   ],
+   "subject": "a girl with long blond hair and a blue hairband, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "9430455c51ba5c66.webp",
+     "width": 424,
+     "height": 477
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling girl"
+  },
+  {
+   "id": "girl-medium-dark-drawing",
+   "words": [
+    "girl",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👧🏾"
+   ],
+   "subject": "a girl with two buns and a pink shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "865d8741edb2cc13.webp",
+     "width": 400,
+     "height": 480
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling girl"
+  },
+  {
+   "id": "girl-medium-drawing",
+   "words": [
+    "girl",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👧🏽"
+   ],
+   "subject": "a girl with one long plait and an orange shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0b1e8b0b52df6f30.webp",
+     "width": 416,
+     "height": 455
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling girl"
+  },
+  {
+   "id": "girl-medium-light-drawing",
+   "words": [
+    "girl",
+    "child",
+    "kid"
+   ],
+   "emoji": [
+    "👧🏼"
+   ],
+   "subject": "a girl with long straight hair and a light blue shirt, smiling",
+   "about": "A child about six years old.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children",
+    "family",
+    "friends"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "be33ce7885f3e179.webp",
+     "width": 415,
+     "height": 467
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling girl"
   },
   {
    "id": "glasses-drawing",
@@ -10740,6 +12052,84 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/gold-coin"
    }
+  },
+  {
+   "id": "grandfather-drawing",
+   "words": [
+    "grandfather",
+    "grandpa",
+    "old man",
+    "elderly man"
+   ],
+   "emoji": [
+    "👴"
+   ],
+   "subject": "an old man with white hair, a moustache and glasses, smiling",
+   "about": "Your mother or father's father.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "family",
+    "growing old"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8a4b10c3a232f456.webp",
+     "width": 448,
+     "height": 448
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Elderly man"
+  },
+  {
+   "id": "grandmother-drawing",
+   "words": [
+    "grandmother",
+    "grandma",
+    "old woman",
+    "elderly woman"
+   ],
+   "emoji": [
+    "👵"
+   ],
+   "subject": "an old woman with a grey bun, glasses and a pink cardigan, smiling",
+   "about": "Your mother or father's mother.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "family",
+    "growing old"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "017abf68112c607a.webp",
+     "width": 409,
+     "height": 456
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Older woman"
   },
   {
    "id": "grapes-drawing",
@@ -11035,6 +12425,44 @@
    "named": "Windy cloud"
   },
   {
+   "id": "haircut-drawing",
+   "words": [
+    "haircut",
+    "hair",
+    "hair cutting"
+   ],
+   "emoji": [
+    "💇"
+   ],
+   "subject": "a child having a haircut, with a comb and scissors",
+   "about": "Someone cuts your hair to make it shorter.",
+   "kind": "person",
+   "shows": [
+    "jobs",
+    "daily life",
+    "hair"
+   ],
+   "parts": [
+    "hair",
+    "comb",
+    "scissors",
+    "cape"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "bd3177d1c6138838.webp",
+     "width": 462,
+     "height": 422
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Getting a haircut"
+  },
+  {
    "id": "ham-drawing",
    "words": [
     "ham"
@@ -11249,6 +12677,79 @@
     "spec": "my-tutoring-app/qa/drawings/specs/hand"
    },
    "named": "Human hand"
+  },
+  {
+   "id": "handshake-drawing",
+   "words": [
+    "handshake",
+    "shaking hands"
+   ],
+   "emoji": [
+    "🤝"
+   ],
+   "subject": "two hands shaking",
+   "about": "People shake hands when they meet or agree.",
+   "kind": "person",
+   "shows": [
+    "greetings",
+    "friends"
+   ],
+   "parts": [
+    "two hands",
+    "sleeves"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1a46a734aebc959a.webp",
+     "width": 490,
+     "height": 270
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Handshake"
+  },
+  {
+   "id": "happy-face-drawing",
+   "words": [
+    "happy",
+    "happiness",
+    "joy",
+    "smiling"
+   ],
+   "emoji": [
+    "😀"
+   ],
+   "subject": "a child with a big happy smile",
+   "about": "How you feel when something good happens.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a1b00c6b9e0fd809.webp",
+     "width": 435,
+     "height": 478
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling child"
   },
   {
    "id": "hat-drawing",
@@ -12052,6 +13553,44 @@
    "named": "Hospital"
   },
   {
+   "id": "hot-face-drawing",
+   "words": [
+    "hot",
+    "overheated",
+    "exhausted"
+   ],
+   "emoji": [
+    "🥵"
+   ],
+   "subject": "a child who is much too hot, red and sweating",
+   "about": "How you feel in the summer sun.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3b303e292c04a6b8.webp",
+     "width": 425,
+     "height": 470
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A child panting from the heat"
+  },
+  {
    "id": "house-drawing",
    "words": [
     "house",
@@ -12183,6 +13722,84 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/house"
    }
+  },
+  {
+   "id": "hug-drawing",
+   "words": [
+    "hug",
+    "hugging"
+   ],
+   "emoji": [
+    "🤗"
+   ],
+   "subject": "two children hugging",
+   "about": "You put your arms round someone you like.",
+   "kind": "person",
+   "shows": [
+    "friends",
+    "feelings",
+    "letter H",
+    "short u"
+   ],
+   "parts": [
+    "two children",
+    "arms"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "118b230b4f491ed9.webp",
+     "width": 403,
+     "height": 433
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Children hugging"
+  },
+  {
+   "id": "hurt-knee-drawing",
+   "words": [
+    "hurt knee",
+    "injured knee",
+    "knee injury",
+    "bandaged knee",
+    "hurt",
+    "injured child",
+    "knee pain"
+   ],
+   "emoji": [
+    "🤕"
+   ],
+   "subject": "a child holding a hurt knee with a plaster on it",
+   "about": "When you fall you may hurt your knee.",
+   "kind": "person",
+   "shows": [
+    "body",
+    "feeling hurt",
+    "helpers"
+   ],
+   "parts": [
+    "knee",
+    "plaster",
+    "hands",
+    "face"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "865e4b8569031cff.webp",
+     "width": 335,
+     "height": 468
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A sad, injured child"
   },
   {
    "id": "hut-drawing",
@@ -13582,6 +15199,45 @@
    }
   },
   {
+   "id": "laughing-face-drawing",
+   "words": [
+    "laughing",
+    "happy",
+    "laughter",
+    "joy"
+   ],
+   "emoji": [
+    "😄"
+   ],
+   "subject": "a child laughing with eyes shut",
+   "about": "You laugh when something is funny.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "fd227e411b5d2f20.webp",
+     "width": 439,
+     "height": 480
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Laughing child"
+  },
+  {
    "id": "leaf-drawing",
    "words": [
     "leaf"
@@ -14592,6 +16248,46 @@
    }
   },
   {
+   "id": "mail-carrier-drawing",
+   "words": [
+    "mail carrier",
+    "postal worker",
+    "mailman",
+    "mailwoman"
+   ],
+   "emoji": [
+    "🧑‍💼"
+   ],
+   "subject": "a mail carrier in a blue cap with a bag and a letter",
+   "about": "Mail carriers bring letters and parcels.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b2a4e072b7793f81.webp",
+     "width": 465,
+     "height": 478
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Mail carrier"
+  },
+  {
    "id": "mail-drawing",
    "words": [
     "mail",
@@ -14696,6 +16392,45 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/mail"
    }
+  },
+  {
+   "id": "man-drawing",
+   "words": [
+    "man",
+    "father",
+    "dad"
+   ],
+   "emoji": [
+    "👨"
+   ],
+   "subject": "a man with short brown hair and a blue shirt, smiling",
+   "about": "A grown-up man.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "family",
+    "letter M",
+    "short a"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "09415d621c7bcf4d.webp",
+     "width": 464,
+     "height": 472
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Young man"
   },
   {
    "id": "map-drawing",
@@ -14950,6 +16685,45 @@
     "spec": "my-tutoring-app/qa/drawings/specs/mat"
    },
    "named": "Rolled yoga mat"
+  },
+  {
+   "id": "mechanic-drawing",
+   "words": [
+    "mechanic",
+    "repair worker",
+    "plumber"
+   ],
+   "emoji": [
+    "🧑‍🔧"
+   ],
+   "subject": "a mechanic in dark blue overalls holding a wrench",
+   "about": "Mechanics fix machines.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5ad48dc78f42cc1c.webp",
+     "width": 467,
+     "height": 469
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Mechanic"
   },
   {
    "id": "medal-drawing",
@@ -16967,6 +18741,44 @@
    }
   },
   {
+   "id": "open-hands-drawing",
+   "words": [
+    "open hands",
+    "open palms",
+    "cupped hands",
+    "hands"
+   ],
+   "emoji": [
+    "🤲"
+   ],
+   "subject": "two open hands held out",
+   "about": "You hold out your hands to give or to share.",
+   "kind": "person",
+   "shows": [
+    "sharing",
+    "body"
+   ],
+   "parts": [
+    "hand",
+    "fingers",
+    "thumb",
+    "sleeve"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4633a35db9def9ad.webp",
+     "width": 449,
+     "height": 371
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Open palms"
+  },
+  {
    "id": "orange-drawing",
    "words": [
     "orange"
@@ -17225,6 +19037,44 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/paintbrush"
    }
+  },
+  {
+   "id": "painter-drawing",
+   "words": [
+    "painter",
+    "house painter"
+   ],
+   "emoji": [
+    "🧑‍🎨"
+   ],
+   "subject": "a painter in white overalls holding a wide brush with blue paint",
+   "about": "Painters paint houses and walls.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5b499c86b94b129f.webp",
+     "width": 453,
+     "height": 462
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A painter"
   },
   {
    "id": "pan-drawing",
@@ -17563,6 +19413,46 @@
     "spec": "my-tutoring-app/qa/drawings/specs/parachute"
    },
    "named": "Cargo parachute"
+  },
+  {
+   "id": "party-face-drawing",
+   "words": [
+    "party",
+    "celebrating",
+    "party blower",
+    "celebration",
+    "birthday child"
+   ],
+   "emoji": [
+    "🥳"
+   ],
+   "subject": "a child in a party hat blowing a party blower",
+   "about": "People have a party to celebrate.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "cf8f237b304f28b5.webp",
+     "width": 450,
+     "height": 522
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Blowing a party horn"
   },
   {
    "id": "paw-prints-drawing",
@@ -18067,6 +19957,82 @@
     "spec": "my-tutoring-app/qa/drawings/specs/penguin"
    },
    "named": "King penguin"
+  },
+  {
+   "id": "person-drawing",
+   "words": [
+    "person",
+    "grown-up",
+    "adult",
+    "man"
+   ],
+   "emoji": [
+    "🧑"
+   ],
+   "subject": "a grown-up with wavy black hair and an orange jumper, smiling",
+   "about": "A grown-up person.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "family"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d406900bf3eff7db.webp",
+     "width": 486,
+     "height": 479
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Young man"
+  },
+  {
+   "id": "person-medium-dark-drawing",
+   "words": [
+    "person",
+    "grown-up",
+    "adult",
+    "woman"
+   ],
+   "emoji": [
+    "🧑🏾"
+   ],
+   "subject": "a grown-up with short locs and a light blue jacket, smiling",
+   "about": "A grown-up person.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "family"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "aa97696fc695c439.webp",
+     "width": 442,
+     "height": 478
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling woman"
   },
   {
    "id": "phone-drawing",
@@ -18828,6 +20794,46 @@
    "named": "Terracotta flower pot"
   },
   {
+   "id": "pleased-face-drawing",
+   "words": [
+    "pleased",
+    "happy",
+    "content",
+    "contentment",
+    "smiling"
+   ],
+   "emoji": [
+    "😊"
+   ],
+   "subject": "a child smiling with eyes closed and pink cheeks",
+   "about": "A warm, glad feeling.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "48fefc9268df7adb.webp",
+     "width": 438,
+     "height": 480
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Happy child"
+  },
+  {
    "id": "plug-drawing",
    "words": [
     "plug",
@@ -19376,6 +21382,81 @@
    "named": "Jigsaw puzzle pieces"
   },
   {
+   "id": "queen-drawing",
+   "words": [
+    "queen"
+   ],
+   "emoji": [
+    "👸"
+   ],
+   "subject": "a queen with a gold crown and a purple cloak",
+   "about": "A woman who rules a country, or a king's wife.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "story",
+    "letter Q"
+   ],
+   "parts": [
+    "crown",
+    "head",
+    "cloak",
+    "necklace"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "9ac2a4bc77414014.webp",
+     "width": 462,
+     "height": 496
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Queen"
+  },
+  {
+   "id": "quiet-drawing",
+   "words": [
+    "quiet",
+    "shh",
+    "hush",
+    "silence"
+   ],
+   "emoji": [
+    "🤫"
+   ],
+   "subject": "a child with one finger on closed lips",
+   "about": "It means: make no noise.",
+   "kind": "person",
+   "shows": [
+    "sounds",
+    "rules",
+    "letter Q"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e0ba8720a3f401ea.webp",
+     "width": 390,
+     "height": 458
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A girl shushing"
+  },
+  {
    "id": "rabbit-drawing",
    "words": [
     "rabbit",
@@ -19673,6 +21754,44 @@
     "spec": "my-tutoring-app/qa/drawings/specs/rainbow"
    },
    "named": "Rainbow"
+  },
+  {
+   "id": "raised-hand-drawing",
+   "words": [
+    "raising a hand",
+    "raised hand",
+    "raising hand",
+    "hand up"
+   ],
+   "emoji": [
+    "🙋"
+   ],
+   "subject": "a child raising one hand to ask",
+   "about": "You raise your hand when you want to speak.",
+   "kind": "person",
+   "shows": [
+    "school",
+    "rules"
+   ],
+   "parts": [
+    "hand",
+    "arm",
+    "head",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a6bc502f192747bb.webp",
+     "width": 395,
+     "height": 496
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Waving girl"
   },
   {
    "id": "rat-drawing",
@@ -20645,6 +22764,45 @@
    "named": "Rose"
   },
   {
+   "id": "row-drawing",
+   "words": [
+    "row",
+    "rowing",
+    "rowboat",
+    "rowing boat"
+   ],
+   "emoji": [
+    "🚣"
+   ],
+   "subject": "a person rowing a small wooden boat",
+   "about": "You pull the oars to move the boat.",
+   "kind": "person",
+   "shows": [
+    "actions",
+    "water",
+    "boats"
+   ],
+   "parts": [
+    "boat",
+    "oars",
+    "person",
+    "water"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "6c758c64edcaa8b4.webp",
+     "width": 512,
+     "height": 408
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Rowing a boat"
+  },
+  {
    "id": "rug-drawing",
    "words": [
     "rug",
@@ -20723,6 +22881,85 @@
     "spec": "my-tutoring-app/qa/drawings/specs/ruler"
    },
    "named": "Ruler"
+  },
+  {
+   "id": "run-drawing",
+   "words": [
+    "run",
+    "running",
+    "runner",
+    "running child",
+    "running boy"
+   ],
+   "emoji": [
+    "🏃"
+   ],
+   "subject": "a child running fast",
+   "about": "You move fast on your feet.",
+   "kind": "person",
+   "shows": [
+    "actions",
+    "moving",
+    "letter R",
+    "short u"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "446735beb6c42362.webp",
+     "width": 364,
+     "height": 391
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy running"
+  },
+  {
+   "id": "sad-face-drawing",
+   "words": [
+    "sad",
+    "crying",
+    "sadness"
+   ],
+   "emoji": [
+    "😢"
+   ],
+   "subject": "a sad child with a tear on one cheek",
+   "about": "How you feel when you lose something you love.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0c03408c292c872d.webp",
+     "width": 435,
+     "height": 479
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad child"
   },
   {
    "id": "safety-pin-drawing",
@@ -21229,6 +23466,46 @@
    "named": "Saxophone"
   },
   {
+   "id": "scared-face-drawing",
+   "words": [
+    "scared",
+    "afraid",
+    "fear",
+    "frightened",
+    "nervous"
+   ],
+   "emoji": [
+    "😨"
+   ],
+   "subject": "a scared child with wide eyes and raised shoulders",
+   "about": "How you feel when something seems dangerous.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "dd6c534ce8669604.webp",
+     "width": 437,
+     "height": 477
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A frightened child"
+  },
+  {
    "id": "scarf-drawing",
    "words": [
     "scarf"
@@ -21700,6 +23977,47 @@
     "spec": "my-tutoring-app/qa/drawings/specs/scooter"
    },
    "named": "Motor scooter"
+  },
+  {
+   "id": "screaming-face-drawing",
+   "words": [
+    "screaming",
+    "scream",
+    "terrified",
+    "scared",
+    "shocked",
+    "fear"
+   ],
+   "emoji": [
+    "😱"
+   ],
+   "subject": "a child screaming in fright, hands on the cheeks",
+   "about": "What you do when you get a big fright.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8da8bea7ef7811a6.webp",
+     "width": 426,
+     "height": 468
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Shocked girl"
   },
   {
    "id": "seal-drawing",
@@ -22595,6 +24913,45 @@
    }
   },
   {
+   "id": "sleep-drawing",
+   "words": [
+    "sleep",
+    "nap",
+    "sleeping",
+    "asleep"
+   ],
+   "emoji": [
+    "😴"
+   ],
+   "subject": "a child asleep on a pillow under a blanket",
+   "about": "You rest and close your eyes at night.",
+   "kind": "person",
+   "shows": [
+    "bedtime",
+    "daily routine",
+    "letter N",
+    "short a"
+   ],
+   "parts": [
+    "head",
+    "pillow",
+    "blanket"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d0dc604dc2eea791.webp",
+     "width": 481,
+     "height": 440
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "sleeping child"
+  },
+  {
    "id": "slide-drawing",
    "words": [
     "slide",
@@ -22775,6 +25132,44 @@
     "spec": "my-tutoring-app/qa/drawings/specs/snake"
    },
    "named": "Snake"
+  },
+  {
+   "id": "snorkel-drawing",
+   "words": [
+    "snorkel",
+    "diving mask",
+    "snorkel mask"
+   ],
+   "emoji": [
+    "🤿"
+   ],
+   "subject": "a diving mask with a snorkel",
+   "about": "You wear it to look and breathe in the water.",
+   "kind": "object",
+   "shows": [
+    "water",
+    "sea",
+    "sports"
+   ],
+   "parts": [
+    "mask",
+    "glass",
+    "snorkel",
+    "mouthpiece"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5e8cb397551f4b66.webp",
+     "width": 451,
+     "height": 458
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Snorkel mask set"
   },
   {
    "id": "snow-cloud-drawing",
@@ -23470,6 +25865,44 @@
     "spec": "my-tutoring-app/qa/drawings/specs/squirrel"
    },
    "named": "Squirrel"
+  },
+  {
+   "id": "stand-drawing",
+   "words": [
+    "stand",
+    "standing",
+    "person",
+    "man"
+   ],
+   "emoji": [
+    "🧍"
+   ],
+   "subject": "a grown-up standing still",
+   "about": "You stay up on your feet.",
+   "kind": "person",
+   "shows": [
+    "actions",
+    "moving"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "401fcae2b199f1b7.webp",
+     "width": 195,
+     "height": 515
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A casually dressed man"
   },
   {
    "id": "star-drawing",
@@ -24415,6 +26848,81 @@
    "named": "Sunrise over hills"
   },
   {
+   "id": "surprised-face-drawing",
+   "words": [
+    "surprised",
+    "surprise"
+   ],
+   "emoji": [
+    "😮"
+   ],
+   "subject": "a surprised child with a round open mouth",
+   "about": "How you feel when something happens that you did not expect.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "ac65ea20be33658a.webp",
+     "width": 436,
+     "height": 479
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Surprised girl"
+  },
+  {
+   "id": "swim-drawing",
+   "words": [
+    "swim",
+    "swimming",
+    "swimmer"
+   ],
+   "emoji": [
+    "🏊"
+   ],
+   "subject": "a child in goggles and an orange cap swimming",
+   "about": "You move through the water with your arms and legs.",
+   "kind": "person",
+   "shows": [
+    "actions",
+    "water",
+    "sports"
+   ],
+   "parts": [
+    "cap",
+    "goggles",
+    "arm",
+    "water"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8bb5c783dac74b81.webp",
+     "width": 516,
+     "height": 151
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Swimming the front crawl"
+  },
+  {
    "id": "swimsuit-drawing",
    "words": [
     "swimsuit",
@@ -24630,6 +27138,42 @@
     "spec": "my-tutoring-app/qa/drawings/specs/tag"
    },
    "named": "Luggage tag"
+  },
+  {
+   "id": "talking-drawing",
+   "words": [
+    "talking",
+    "speaking",
+    "speech"
+   ],
+   "emoji": [
+    "🗣"
+   ],
+   "subject": "a child talking, seen from the side",
+   "about": "You use words to tell someone something.",
+   "kind": "person",
+   "shows": [
+    "sounds",
+    "speaking"
+   ],
+   "parts": [
+    "head",
+    "mouth",
+    "sound"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "31875655c0456cc1.webp",
+     "width": 431,
+     "height": 462
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Child speaking"
   },
   {
    "id": "tall-boot-drawing",
@@ -25525,6 +28069,44 @@
    }
   },
   {
+   "id": "thinking-face-drawing",
+   "words": [
+    "thinking",
+    "think",
+    "wondering"
+   ],
+   "emoji": [
+    "🤔"
+   ],
+   "subject": "a child thinking, one hand at the chin",
+   "about": "What you do when you try to work something out.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a1785a2e30589bbc.webp",
+     "width": 414,
+     "height": 471
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Thinking girl"
+  },
+  {
    "id": "thread-drawing",
    "words": [
     "thread",
@@ -25566,6 +28148,78 @@
     "spec": "my-tutoring-app/qa/drawings/specs/thread"
    },
    "named": "Sewing thread spool"
+  },
+  {
+   "id": "thumbs-down-drawing",
+   "words": [
+    "thumbs down",
+    "thumbs-down"
+   ],
+   "emoji": [
+    "👎"
+   ],
+   "subject": "a hand with its thumb down",
+   "about": "It means no.",
+   "kind": "person",
+   "shows": [
+    "signs",
+    "yes and no"
+   ],
+   "parts": [
+    "hand",
+    "fingers",
+    "thumb",
+    "sleeve"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "67dad9c690ab2d35.webp",
+     "width": 365,
+     "height": 334
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Thumbs down"
+  },
+  {
+   "id": "thumbs-up-drawing",
+   "words": [
+    "thumbs up",
+    "thumbs-up"
+   ],
+   "emoji": [
+    "👍"
+   ],
+   "subject": "a hand with its thumb up",
+   "about": "It means yes, or well done.",
+   "kind": "person",
+   "shows": [
+    "signs",
+    "yes and no"
+   ],
+   "parts": [
+    "hand",
+    "fingers",
+    "thumb",
+    "sleeve"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "791813cc675dd22b.webp",
+     "width": 377,
+     "height": 348
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Giving a thumbs-up"
   },
   {
    "id": "thunderstorm-drawing",
@@ -27557,6 +30211,45 @@
    "named": "Venus"
   },
   {
+   "id": "vet-drawing",
+   "words": [
+    "nurse",
+    "vet",
+    "doctor"
+   ],
+   "emoji": [
+    "👩‍⚕"
+   ],
+   "subject": "a woman in teal scrubs with a stethoscope, who may be a vet, a nurse or a doctor",
+   "about": "Someone who helps sick people or animals get well.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "helpers",
+    "jobs",
+    "community"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f82acaf4488e3678.webp",
+     "width": 433,
+     "height": 463
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Nurse"
+  },
+  {
    "id": "violin-drawing",
    "words": [
     "violin",
@@ -27793,6 +30486,43 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/wagon"
    }
+  },
+  {
+   "id": "walk-drawing",
+   "words": [
+    "walk",
+    "walking",
+    "walking man"
+   ],
+   "emoji": [
+    "🚶"
+   ],
+   "subject": "a grown-up walking",
+   "about": "You go one step after another.",
+   "kind": "person",
+   "shows": [
+    "actions",
+    "moving"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1476fd54ae7b0184.webp",
+     "width": 281,
+     "height": 423
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Man walking"
   },
   {
    "id": "washing-machine-drawing",
@@ -28191,6 +30921,44 @@
     "spec": "my-tutoring-app/qa/drawings/specs/wave"
    },
    "named": "Breaking ocean wave"
+  },
+  {
+   "id": "wave-hello-drawing",
+   "words": [
+    "waving hand",
+    "waving",
+    "hello",
+    "hand waving"
+   ],
+   "emoji": [
+    "👋"
+   ],
+   "subject": "a hand waving hello",
+   "about": "You wave to say hello or goodbye.",
+   "kind": "person",
+   "shows": [
+    "signs",
+    "greetings"
+   ],
+   "parts": [
+    "hand",
+    "fingers",
+    "thumb",
+    "sleeve"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "a0d2bb18ff4eacb9.webp",
+     "width": 392,
+     "height": 480
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Waving hello"
   },
   {
    "id": "web-drawing",
@@ -28624,6 +31392,42 @@
    }
   },
   {
+   "id": "wheelchair-drawing",
+   "words": [
+    "wheelchair",
+    "boy in a wheelchair"
+   ],
+   "emoji": [
+    "🧑‍🦽"
+   ],
+   "subject": "a boy sitting in a wheelchair, smiling",
+   "about": "A wheelchair takes you places when you cannot walk.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "moving around"
+   ],
+   "parts": [
+    "wheel",
+    "seat",
+    "footrest",
+    "boy"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "48d005fca3af86bb.webp",
+     "width": 381,
+     "height": 501
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy using a wheelchair"
+  },
+  {
    "id": "whole-pizza-drawing",
    "words": [
     "whole pizza",
@@ -28977,6 +31781,44 @@
    "named": "Gray wolf"
   },
   {
+   "id": "woman-drawing",
+   "words": [
+    "woman",
+    "mother",
+    "mom"
+   ],
+   "emoji": [
+    "👩"
+   ],
+   "subject": "a woman with brown hair and a purple blouse, smiling",
+   "about": "A grown-up woman.",
+   "kind": "person",
+   "shows": [
+    "people",
+    "family",
+    "letter W"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "df7d20119f8b65c1.webp",
+     "width": 432,
+     "height": 464
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling woman"
+  },
+  {
    "id": "worm-drawing",
    "words": [
     "worm"
@@ -29022,6 +31864,45 @@
     "spec": "my-tutoring-app/qa/drawings/specs/worm"
    },
    "named": "Earthworm"
+  },
+  {
+   "id": "worried-face-drawing",
+   "words": [
+    "worried",
+    "worry",
+    "anxious",
+    "nervous"
+   ],
+   "emoji": [
+    "😟"
+   ],
+   "subject": "a worried child looking to one side",
+   "about": "How you feel when something bad might happen.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b830da05eb72869f.webp",
+     "width": 435,
+     "height": 480
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Worried"
   },
   {
    "id": "wrench-drawing",
@@ -29241,6 +32122,47 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/yo-yo"
    }
+  },
+  {
+   "id": "yummy-face-drawing",
+   "words": [
+    "yummy",
+    "delicious",
+    "tasty",
+    "licking lips",
+    "tongue out",
+    "sticking out her tongue"
+   ],
+   "emoji": [
+    "😋"
+   ],
+   "subject": "a child licking the lips after something tasty",
+   "about": "What you say when food tastes good.",
+   "kind": "person",
+   "shows": [
+    "feelings",
+    "faces",
+    "emotions"
+   ],
+   "parts": [
+    "head",
+    "hair",
+    "face",
+    "shoulders"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "c02b008e3eb0d720.webp",
+     "width": 576,
+     "height": 640
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Girl licking lips"
   },
   {
    "id": "zebra-drawing",
