@@ -14,7 +14,8 @@
     "Misrules are computed: the sum of the written lengths (10 for a 6 by 4 field) and across times down (24). On the square, across times down is also said.",
     "The program prints no count of the panels loaded. Panels sit on the trailer in fives.",
     "In problems 2 and 3 the crew can put the load up. It starts at the first marked corner, so the written numbers cover exactly the marked sides, an unmarked side stays open and the sheep walks out. Problems 1, 4 and 5 have no crew. Check judges the load only.",
-    "What changes: two sides marked, then three, then one side of a square, then a new field with the bottom and left sides marked."
+    "What changes: two sides marked, then three, then one side of a square, then a new field with the bottom and left sides marked.",
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
   ],
   "problems": [
     {

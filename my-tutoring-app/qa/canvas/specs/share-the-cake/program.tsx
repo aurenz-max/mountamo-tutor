@@ -89,7 +89,7 @@ function Display({ params, lumina }) {
     return (
       <g>
         <line x1={x - g.u.x * 22} y1={y - g.u.y * 22} x2={x + g.u.x * 10} y2={y + g.u.y * 10} stroke="#e2e8f0" strokeWidth="6" strokeLinecap="round" />
-        <line x1={x + g.u.x * 10} y1={y + g.u.y * 10} x2={x + g.u.x * 24} y2={y + g.u.y * 24} stroke="#92400e" strokeWidth="8" strokeLinecap="round" />
+        <line x1={x + g.u.x * 10} y1={y + g.u.y * 10} x2={x + g.u.x * 24} y2={y + g.u.y * 24} stroke="#c2703a" strokeWidth="8" strokeLinecap="round" />
       </g>
     );
   };
@@ -105,21 +105,22 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Share the Cake" caption="Drag a knife onto the cake to cut. Tap a cut to take it away.">
       <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="400" fill="#0f172a" />
+        <rect width="680" height="400" fill="#0f172a" /><Art.Defs />
         <defs>
           <clipPath id="cake-clip">{cakeBody({})}</clipPath>
         </defs>
-        <ellipse cx={C.x} cy={C.y + 6} rx={DIM.w / 2 + 40} ry={DIM.h / 2 + 34} fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        {seats.map((s, i) => <text key={i} x={Math.max(30, Math.min(450, s.x))} y={Math.max(30, Math.min(385, s.y))} textAnchor="middle" dominantBaseline="middle" fontSize="34">{FACES[i]}</text>)}
+        <ellipse cx={C.x} cy={C.y + 6} rx={DIM.w / 2 + 40} ry={DIM.h / 2 + 34} fill="#cbd5e1" stroke="#f8fafc" strokeWidth="2" />
+        {seats.map((s, i) => <Drawn key={i} x={Math.max(30, Math.min(450, s.x))} y={Math.max(30, Math.min(385, s.y))} textAnchor="middle" dominantBaseline="middle" fontSize="34">{FACES[i]}</Drawn>)}
         <g id="cake">
-          {cakeBody({ fill: '#f9a8d4', stroke: '#be185d', strokeWidth: 3 })}
+          {cakeBody({ fill: '#ec6fae', stroke: '#fbcfe8', strokeWidth: 3 })}
+        {cakeBody({ fill: Art.fill.shade, opacity: 0.7, pointerEvents: 'none' })}
           {cakeBody({ fill: 'none', stroke: '#fdf2f8', strokeWidth: 2, strokeDasharray: '3 9', opacity: 0.6, transform: 'translate(0,0)' })}
         </g>
         <g clipPath="url(#cake-clip)">
           {cuts.map((c, i) => { const l = lineAt(c.knife, c.k); return (
             <g key={i} id={'cut-' + i} onClick={() => setCuts((cs) => cs.filter((_, j) => j !== i))} style={{ cursor: 'pointer' }}>
               <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="transparent" strokeWidth="22" />
-              <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="#4c0519" strokeWidth="4" />
+              <line x1={l.x1} y1={l.y1} x2={l.x2} y2={l.y2} stroke="#3b0a20" strokeWidth="4" />
             </g>); })}
           {preview ? <line x1={preview.x1} y1={preview.y1} x2={preview.x2} y2={preview.y2} stroke="#22d3ee" strokeWidth="3" strokeDasharray="8 6" /> : null}
         </g>

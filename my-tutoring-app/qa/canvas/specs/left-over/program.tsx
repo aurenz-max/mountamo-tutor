@@ -60,8 +60,8 @@ function Display({ params, lumina }) {
   // The loose ones in reading order, centred on the tray.
   const lineW = Math.min(N, perLine) * IT;
   const pile = Array.from({ length: loose }, (_, k) => (
-    <text key={'p' + k} x={(W - lineW) / 2 + (k % perLine) * IT + IT / 2} y={PILE_Y + 10 + Math.floor(k / perLine) * IT + 31}
-      textAnchor="middle" fontSize="30">{LOOK.item}</text>
+    <Drawn key={'p' + k} x={(W - lineW) / 2 + (k % perLine) * IT + IT / 2} y={PILE_Y + 10 + Math.floor(k / perLine) * IT + 31}
+      textAnchor="middle" fontSize="30">{LOOK.item}</Drawn>
   ));
 
   const boxOf = b => {
@@ -80,7 +80,7 @@ function Display({ params, lumina }) {
               {here && (
                 <g id={'item-' + b + '-' + s} onClick={e => take(b, e)} style={{ cursor: 'pointer' }}>
                   <rect x={sx} y={sy} width={SEAT} height={SEAT} fill="transparent" />
-                  <text x={sx + SEAT / 2} y={sy + SEAT / 2 + 11} textAnchor="middle" fontSize="30" pointerEvents="none">{LOOK.item}</text>
+                  <Drawn x={sx + SEAT / 2} y={sy + SEAT / 2 + 11} textAnchor="middle" fontSize="34" lift pointerEvents="none">{LOOK.item}</Drawn>
                 </g>
               )}
             </g>
@@ -88,7 +88,7 @@ function Display({ params, lumina }) {
         })}
         <g id={'box-' + b} onClick={() => add(b)} style={{ cursor: 'pointer' }}>
           <rect x={x + 4} y={y + BH - BAND} width={BW - 8} height={BAND - 4} rx="10" fill="#334155" stroke="#64748b" strokeWidth="2" />
-          <text x={x + BW / 2} y={y + BH - BAND + 34} textAnchor="middle" fontSize="30" pointerEvents="none">{LOOK.box}</text>
+          <Drawn x={x + BW / 2} y={y + BH - BAND + 34} textAnchor="middle" fontSize="38" pointerEvents="none">{LOOK.box}</Drawn>
         </g>
       </g>
     );

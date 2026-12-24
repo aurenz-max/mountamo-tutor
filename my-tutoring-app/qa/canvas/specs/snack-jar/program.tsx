@@ -45,8 +45,10 @@ function Display({ params, lumina }) {
 
   const cracker = (x, y) => (
     <g>
-      <circle cx={x} cy={y} r="22" fill="#e9b872" stroke="#92400e" strokeWidth="2.5" />
-      {[[-8, -7], [8, -7], [0, 1], [-8, 9], [8, 9]].map((d, k) => <circle key={k} cx={x + d[0]} cy={y + d[1]} r="2.2" fill="#92400e" />)}
+      <circle cx={x} cy={y} r="21" fill="#d6924a" stroke="#fed7aa" strokeWidth="2" />
+      <circle cx={x} cy={y} r="21" fill={Art.fill.shade} />
+      <circle cx={x} cy={y} r="16.5" fill="none" stroke="#fed7aa" strokeWidth="1" opacity="0.45" />
+      {[[-8, -7], [8, -7], [0, 1], [-8, 9], [8, 9]].map((d, k) => <circle key={k} cx={x + d[0]} cy={y + d[1]} r="2.2" fill="#7c2d12" />)}
     </g>
   );
   const place = (x, y) => <circle cx={x} cy={y} r="21" fill="none" stroke="#64748b" strokeWidth="2" strokeDasharray="6 5" />;
@@ -63,16 +65,18 @@ function Display({ params, lumina }) {
       ? 'Tap the jar to take a cracker out. Tap a cracker on the plate to put it back.'
       : (canEat ? 'Tap a place in the jar to put a cracker in. Tap Eat to see what is left.' : 'Tap a place in the jar to put a cracker in. Tap a cracker to take it out.')}>
       <svg viewBox="0 0 680 330" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="330" fill="#0f172a" />
-        <rect x="0" y="312" width="680" height="18" fill="#1e293b" />
-        <rect x="70" y="50" width="224" height="30" rx="8" fill="#94a3b8" stroke="#64748b" strokeWidth="2" />
-        <rect x="40" y="78" width="284" height="234" rx="22" fill="#bae6fd" fillOpacity="0.08" stroke="#94a3b8" strokeWidth="3" />
+        <rect width="680" height="330" fill="#0f172a" /><Art.Defs />
+        <rect x="0" y="312" width="680" height="18" fill={Art.fill.wood} />
+        <line x1="0" x2="680" y1="312" y2="312" stroke="#fdba74" strokeWidth="1.5" />
+        <rect x="70" y="50" width="224" height="30" rx="8" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="2" />
+        <rect x="40" y="78" width="284" height="234" rx="22" fill={Art.fill.glass} fillOpacity="0.35" stroke="#a5d8ff" strokeWidth="3" />
+        <path d="M58 118 V270" stroke="#e0f2fe" strokeWidth="5" strokeLinecap="round" opacity="0.35" pointerEvents="none" />
         {find === 'eaten' ? (
           <g id="jar" onPointerDown={add} style={{ cursor: 'pointer' }}>
             <rect x="42" y="82" width="280" height="228" fill="#000" fillOpacity="0" />
             {wrapped ? (
               <g>
-                <rect x="42" y="90" width="280" height="150" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
+                <rect x="42" y="90" width="280" height="150" fill="#fef3c7" stroke="#fbbf24" strokeWidth="2" />
                 <text x="182" y="150" textAnchor="middle" dominantBaseline="middle" fontSize="44" fontWeight="800" fill="#451a03">{start}</text>
                 <text x="182" y="200" textAnchor="middle" dominantBaseline="middle" fontSize="20" fontWeight="700" fill="#78350f">crackers</text>
               </g>
@@ -90,10 +94,10 @@ function Display({ params, lumina }) {
           })
         )}
         <g transform="rotate(-3 182 276)">
-          <rect x="122" y="254" width="120" height="44" rx="4" fill="#fef3c7" stroke="#78350f" strokeWidth="2" />
+          <rect x="122" y="254" width="120" height="44" rx="4" fill="#fef3c7" stroke="#fbbf24" strokeWidth="2" />
           <text x="182" y="277" textAnchor="middle" dominantBaseline="middle" fontSize="24" fontWeight="800" fill="#451a03">{left + ' left'}</text>
         </g>
-        <rect x="376" y="100" width="280" height={find === 'eaten' ? 132 : 80} rx="40" fill="#1e293b" stroke="#cbd5e1" strokeWidth="3" />
+        <rect x="376" y="100" width="280" height={find === 'eaten' ? 132 : 80} rx="40" fill="#26334a" stroke="#e2e8f0" strokeWidth="3" />
         {find === 'eaten'
           ? Array.from({ length: onPlate }, (_, j) => (
             <g key={j} id={'eaten-' + j} onPointerDown={take} style={{ cursor: 'pointer' }}>
@@ -105,7 +109,7 @@ function Display({ params, lumina }) {
         {canEat && (
           <g id="eat" onPointerDown={run} style={{ cursor: eatReady ? 'pointer' : 'default' }} opacity={eatReady ? 1 : 0.6}>
             <rect x="436" y="204" width="160" height="50" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
-            <text x="516" y="230" textAnchor="middle" dominantBaseline="middle" fontSize="20" fontWeight="700" fill="#e2e8f0">{ran ? 'Put back' : '😋 Eat'}</text>
+            <text x="516" y="230" textAnchor="middle" dominantBaseline="middle" fontSize="20" fontWeight="700" fill="#e2e8f0">{ran ? 'Put back' : 'Eat'}</text>
           </g>
         )}
       </svg>

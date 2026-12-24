@@ -47,11 +47,12 @@ function Display({ params, lumina }) {
   );
   const brownie = (x, y, w, h, key) => (
     <g key={key}>
-      <rect x={x} y={y} width={w} height={h} fill="#78350f" />
-      <rect x={x + 3} y={y + 3} width={Math.max(0, w - 6)} height={Math.max(0, h - 6)} fill="#92400e" />
+      <rect x={x} y={y} width={w} height={h} fill="#4a2410" stroke="#c08457" strokeWidth="1.5" />
+      <rect x={x + 3} y={y + 3} width={Math.max(0, w - 6)} height={Math.max(0, h - 6)} fill="#6f3a1c" />
+      <rect x={x + 3} y={y + 3} width={Math.max(0, w - 6)} height={Math.max(0, h - 6)} fill={Art.fill.shade} />
     </g>
   );
-  const panFrame = (x, y, w, h) => <rect x={x - 6} y={y - 6} width={w + 12} height={h + 12} rx="8" fill="#94a3b8" opacity="0.25" stroke="#64748b" strokeWidth="2" />;
+  const panFrame = (x, y, w, h) => <rect x={x - 6} y={y - 6} width={w + 12} height={h + 12} rx="8" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1.8" />;
 
   const signCard = (y, text1, text2) => (
     <g>
@@ -83,7 +84,7 @@ function Display({ params, lumina }) {
     return (
       <Panel title="Brownie Bake Sale" caption="Tap − or + under a pan to cut it. Tap − or + on the sign to set it.">
         <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-          <rect width={W} height={H} fill="#0f172a" />
+          <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
           <rect x="14" y="22" width={W - 28} height="240" rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2" />
           {Array.from({ length: pans }, (_, i) => {
             const x = px(i), open = i < cuttable, n = cuts[i];
@@ -96,12 +97,12 @@ function Display({ params, lumina }) {
                 ))}
                 {!open && (
                   <g>
-                    <rect x={x - 6} y={PY - 6} width={PW + 12} height={PH + 12} rx="8" fill="#cbd5e1" />
-                    <path d={`M ${x + 6} ${PY + 20} l 30 18 l 24 -12 l 30 22 l 16 -8`} stroke="#94a3b8" strokeWidth="2" fill="none" />
-                    <text x={x + PW / 2} y={PY + PH - 12} textAnchor="middle" fontSize="15" fill="#334155">foil</text>
+                    <rect x={x - 6} y={PY - 6} width={PW + 12} height={PH + 12} rx="8" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.8" />
+                    <path d={`M ${x + 6} ${PY + 20} l 30 18 l 24 -12 l 30 22 l 16 -8`} stroke="#f8fafc" strokeWidth="1.5" fill="none" opacity="0.7" />
+                    <text x={x + PW / 2} y={PY + PH - 12} textAnchor="middle" fontSize="15" fontWeight="700" fill="#0f172a">foil</text>
                   </g>
                 )}
-                {open && stepper(`cut-${i}`, x + PW / 2, PY + PH + 50, () => setCut(i, -1), () => setCut(i, 1), `🔪 ${n}`, n <= 1, n >= 12)}
+                {open && stepper(`cut-${i}`, x + PW / 2, PY + PH + 50, () => setCut(i, -1), () => setCut(i, 1), `cut ${n}`, n <= 1, n >= 12)}
               </g>
             );
           })}
@@ -123,7 +124,7 @@ function Display({ params, lumina }) {
   return (
     <Panel title="Leftover Brownies" caption="Tap − or + beside the pan to cut the brownie that is left. Tap − or + on the sign to set it.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
-        <rect width={W} height={H} fill="#0f172a" />
+        <rect width={W} height={H} fill="#0f172a" /><Art.Defs />
         <rect x="14" y="22" width={W - 28} height="300" rx="16" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {panFrame(PX, PY, PW, PH)}
         <rect x={PX} y={PY} width={PW} height={PH} fill="#0f172a" opacity="0.6" />
@@ -141,7 +142,7 @@ function Display({ params, lumina }) {
           <line key={'gv' + k} x1={PX + stripW * (k + 1)} y1={PY} x2={PX + stripW * (k + 1)} y2={PY + PH} stroke="#94a3b8" strokeWidth="1.5" strokeDasharray="6 5" />
         ))}
         <rect x={PX} y={PY} width={PW} height={PH} fill="none" stroke="#64748b" strokeWidth="2" />
-        {stepper('cut-0', PX + PW + 110, PY + PH / 2, () => setCut(0, -1), () => setCut(0, 1), `🔪 ${n}`, n <= 1, n >= 12)}
+        {stepper('cut-0', PX + PW + 110, PY + PH / 2, () => setCut(0, -1), () => setCut(0, 1), `cut ${n}`, n <= 1, n >= 12)}
         <text x={PX + PW / 2} y={PY + PH + 28} textAnchor="middle" fontSize="16" fill="#cbd5e1">{'one whole pan'}</text>
         <g>
           {Array.from({ length: friends }, (_, k) => (
