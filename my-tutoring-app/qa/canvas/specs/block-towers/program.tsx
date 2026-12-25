@@ -19,7 +19,9 @@ function Display({ params, lumina }) {
     });
   }, [h, sign]);
 
-  const W = 680, H = 470, GROUND = 430, B = 12, TW = 66, MAXB = 32;
+  // The child's tower can go to 18 blocks, or 32 when a tower in the problem is taller than that; the blocks fill the height.
+  const MAXB = Math.max(target, mode === 'build' ? 0 : big) > 16 && mode !== 'sign' ? 32 : 18;
+  const W = 680, H = 446, GROUND = 406, B = 374 / MAXB, TW = 124;
   const yOf = n => GROUND - n * B;
 
   // A tower with no dashed marks is banded in tens (two shades), so 28 blocks can be counted 10, 20 and 8 more without a number.
@@ -34,15 +36,14 @@ function Display({ params, lumina }) {
         const y = yOf((k + 1) * marksEvery);
         return <line key={'m' + k} x1={x - 10} y1={y} x2={x + TW + 10} y2={y} stroke="#e2e8f0" strokeWidth="2" strokeDasharray="6 5" />;
       })}
-      <text x={x + TW / 2} y={GROUND + 28} textAnchor="middle" fontSize="18" fill="#e2e8f0">{name}</text>
+      <text x={x + TW / 2} y={GROUND + 31} textAnchor="middle" fontSize="21" fontWeight="600" fill="#e2e8f0">{name}</text>
     </g>
   );
 
   const ladder = 600; // invisible level marks the plays aim at
-  const XA = 110, XB = 270, XC = 430;
-  const refX = mode === 'sign' ? XA : 200;
-  const childX = 400;
-  const bigX = mode === 'buildUnit' ? 200 : XB + 40;
+    const refX = mode === 'sign' ? 60 : 130;
+  const childX = 390;
+  const bigX = mode === 'buildUnit' ? 130 : 246;
   const onDrag = p => setH(Math.max(1, Math.min(MAXB, Math.round((GROUND - p.y) / B))));
 
   return (
@@ -57,10 +58,10 @@ function Display({ params, lumina }) {
         {mode !== 'sign' && (
           <g>
             {tower(childX, h, '#22d3ee', '#155e75', names[2], 'mine', mode === 'build' && chunks ? ref : 0)}
-            <Handle id="tower-top" x={childX + TW / 2} y={yOf(h) - 4} r={22} color="cyan" onDrag={onDrag} onDrop={onDrag}>
+            <Handle id="tower-top" x={childX + TW / 2} y={yOf(h) - 6} r={30} color="cyan" onDrag={onDrag} onDrop={onDrag}>
               <g>
-                <rect x="-26" y="-10" width="52" height="16" rx="6" fill="#0891b2" stroke="#e2e8f0" strokeWidth="2" />
-                <path d="M -8 -14 L 0 -22 L 8 -14 Z" fill="#e2e8f0" />
+                <rect x="-46" y="-14" width="92" height="22" rx="8" fill="#0891b2" stroke="#e2e8f0" strokeWidth="2" />
+                <path d="M -12 -19 L 0 -31 L 12 -19 Z" fill="#e2e8f0" />
               </g>
             </Handle>
           </g>

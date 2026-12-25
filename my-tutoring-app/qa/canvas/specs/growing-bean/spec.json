@@ -14,7 +14,8 @@
     "Judge 11-22: problem 4 cut to heights 2, 3, 5 (10 cube drags, grows 3) with a 16-word ask; the miss marks the whole Day 3 stack as growth.",
     "Judge 11-22: a Take Day N off the chart button returns the newest day to the bean, shown only when no new cubes, star or marks would be lost, so one wrong stack is redone without Start over.",
     "Judge 11-22 round 3: a dashed place shows where the next cube goes, and a drop within one cube of it lands there (20px-off drops used to float a cube). A drop two or more cubes clear still leaves a gap, so the problem 1 miss now starts Day 2 two cubes up.",
-    "2026-12-24, new look: the bean plant, its planter, the cubes and the star are drawn as real ones. Only the drawing changed."
+    "2026-12-24, new look: the bean plant, its planter, the cubes and the star are drawn as real ones. Only the drawing changed.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

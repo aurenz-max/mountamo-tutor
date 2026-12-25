@@ -22,7 +22,7 @@ function Display({ params, lumina }) {
   const earth = params.earth || null;
   const hasSwitch = params.switch === true;
   const choices = Array.isArray(params.choices) && params.choices.length ? params.choices : ['lamp', 'apple', 'eye', 'nowhere'];
-  const H = Number(params.h) || 340, W = 680;
+  const H = (Number(params.h) || 340) + 8, W = 680;
   const byId = {};
   points.forEach(p => { byId[p.id] = p; });
   const nameOf = id => (byId[id] ? byId[id].name : id);
@@ -35,7 +35,8 @@ function Display({ params, lumina }) {
   const svgRef = useRef(null);
 
   // ---------- geometry: does the straight line between two things cross a wall or the Earth? ----------
-  const R = 30; // the part of each end that belongs to the thing itself
+  const BIG = 1.45; // how much bigger than their own art the things are drawn
+  const R = 46; // the part of each end that belongs to the thing itself
   const trimmed = (a, b) => {
     const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
     return { x1: a.x + ux * R, y1: a.y + uy * R, x2: b.x - ux * R, y2: b.y - uy * R };
@@ -107,7 +108,7 @@ function Display({ params, lumina }) {
 
   // ---------- drawing arrows ----------
   const nearest = (x, y, not) => {
-    let best = null, bd = 46;
+    let best = null, bd = 60;
     points.forEach(p => { const d = Math.hypot(p.x - x, p.y - y); if (p.id !== not && d < bd) { bd = d; best = p.id; } });
     return best;
   };
@@ -208,17 +209,17 @@ function Display({ params, lumina }) {
     const ch = { apple: '🍎', teddy: '🧸', cup: '☕', book: '📕', star: '⭐' }[p.kind] || '🍎';
     return emoji(ch, 52);
   };
-  const LABEL_DY = { lamp: 50, flashlight: 42, candle: 48, sun: 56, moon: -36, mirror: -20, eye: 40 };
+  const LABEL_DY = { lamp: 70, flashlight: 60, candle: 68, sun: 92, moon: -48, mirror: -26, eye: 58 };
 
   const arrowLine = (a, i) => {
     const s = trimmed(byId[a.from], byId[a.to]);
     const L = Math.hypot(s.x2 - s.x1, s.y2 - s.y1) || 1, ux = (s.x2 - s.x1) / L, uy = (s.y2 - s.y1) / L;
-    const hx = s.x2 - ux * 16, hy = s.y2 - uy * 16;
+    const hx = s.x2 - ux * 21, hy = s.y2 - uy * 21;
     return (
       <g key={a.from + a.to} id={`arrow-${a.from}-${a.to}`} onClick={() => removeArrow(a)} style={{ cursor: 'pointer' }}>
         <line x1={s.x1} y1={s.y1} x2={s.x2} y2={s.y2} stroke="transparent" strokeWidth="30" />
-        <line x1={s.x1} y1={s.y1} x2={hx} y2={hy} stroke="#fbbf24" strokeWidth="5" strokeLinecap="round" />
-        <path d={`M ${s.x2} ${s.y2} L ${hx - uy * 11} ${hy + ux * 11} L ${hx + uy * 11} ${hy - ux * 11} Z`} fill="#fbbf24" />
+        <line x1={s.x1} y1={s.y1} x2={hx} y2={hy} stroke="#fbbf24" strokeWidth="7" strokeLinecap="round" />
+        <path d={`M ${s.x2} ${s.y2} L ${hx - uy * 14} ${hy + ux * 14} L ${hx + uy * 14} ${hy - ux * 14} Z`} fill="#fbbf24" />
       </g>
     );
   };
@@ -226,7 +227,7 @@ function Display({ params, lumina }) {
   const caption = hasSwitch
     ? `Drag from one thing to another to draw light going that way. Tap a light line to take it away. Tap the switch to turn the ${nameOf(source)} on or off.`
     : 'Drag from one thing to another to draw light going that way. Tap a light line to take it away.';
-  const sw = hasSwitch ? { x: byId[source].x - 26, y: byId[source].y + 76 } : null;
+  const sw = hasSwitch ? { x: byId[source].x - 26, y: byId[source].y + 84 } : null;
 
   return (
     <Panel title="Light Paths" caption={caption}>
@@ -243,14 +244,14 @@ function Display({ params, lumina }) {
               <g transform={`scale(${earth.r / 66})`}><path d="M -42 -34 Q -22 -52 -4 -44 Q 8 -30 -8 -22 Q -14 -10 -26 -12 Q -30 -2 -22 4 Q -6 6 -4 20 Q -10 40 -20 50 Q -30 34 -34 16 Q -46 0 -50 -14 Z M 14 -30 Q 30 -40 44 -28 Q 52 -10 46 8 Q 34 26 24 14 Q 20 0 12 -4 Q 4 -18 14 -30 Z" fill="#2f9e5b" stroke="#8ee6ae" strokeWidth="1.4" strokeLinejoin="round" /><path d="M -34 -50 Q 0 -62 34 -50 M -56 8 Q -40 2 -28 10 M 4 34 Q 20 28 38 36" stroke="#fff" strokeOpacity="0.6" strokeWidth="5" fill="none" strokeLinecap="round" /></g>
               <circle r={earth.r} fill={Art.fill.sheen} stroke="#93c5fd" strokeWidth="1.8" />
               <path d={`M 0 ${-earth.r} A ${earth.r} ${earth.r} 0 0 1 0 ${earth.r} Z`} fill="#050d24" opacity="0.78" /></g>
-            <text x={earth.x} y={earth.y + earth.r + 22} textAnchor="middle" fontSize="16" fill="#cbd5e1">Earth</text>
+            <text x={earth.x} y={earth.y + earth.r + 22} textAnchor="middle" fontSize="19" fill="#cbd5e1">Earth</text>
           </g>
         )}
         {walls.map((w, i) => (
           <g key={'w' + i} pointerEvents="none">
-            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#f0c9a0" strokeWidth="19" /><line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#8a4b36" strokeWidth="16" />
-            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#4a2519" strokeWidth="16" strokeDasharray="2 12" /><line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#4a2519" strokeWidth="1.6" />
-            <text x={Math.max(w.x1, w.x2) + 16} y={Math.max(w.y1, w.y2) - 6} fontSize="16" fill="#cbd5e1">wall</text>
+            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#f0c9a0" strokeWidth="27" /><line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#8a4b36" strokeWidth="24" />
+            <line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#4a2519" strokeWidth="24" strokeDasharray="2 14" /><line x1={w.x1} y1={w.y1} x2={w.x2} y2={w.y2} stroke="#4a2519" strokeWidth="1.6" />
+            <text x={Math.max(w.x1, w.x2) + 20} y={Math.max(w.y1, w.y2) - 6} fontSize="19" fill="#cbd5e1">wall</text>
           </g>
         ))}
         {arrows.map(arrowLine)}
@@ -261,9 +262,9 @@ function Display({ params, lumina }) {
         {points.map(p => (
           <g key={p.id} id={`pt-${p.id}`} transform={`translate(${p.x}, ${p.y})`} onPointerDown={e => grab(p.id, e)}
             style={{ cursor: 'grab', touchAction: 'none' }}>
-            <circle r="34" fill="#1e293b" fillOpacity="0.01" stroke={drag && drag.from === p.id ? '#64748b' : 'none'} strokeWidth="2" strokeDasharray="6 5" />
-            {thing(p)}
-            <text y={LABEL_DY[p.kind] || 44} textAnchor="middle" fontSize="16" fill="#cbd5e1" pointerEvents="none">{p.name}</text>
+            <circle r="48" fill="#1e293b" fillOpacity="0.01" stroke={drag && drag.from === p.id ? '#64748b' : 'none'} strokeWidth="2" strokeDasharray="6 5" />
+            <g transform={`scale(${BIG})`}>{thing(p)}</g>
+            <text y={LABEL_DY[p.kind] || 60} textAnchor="middle" fontSize="19" fill="#cbd5e1" pointerEvents="none">{p.name}</text>
           </g>
         ))}
         {sw && (

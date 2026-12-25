@@ -16,7 +16,8 @@
     "Nothing printed answers it: no unwritten mark is labelled, a placed flag looks the same right or wrong, and the scene says where each flag sits relative to a written number, not which number its mark is.",
     "Problems 1 and 2 are the minimal pair: the same line, 3 and 7 then -3 and -7. Problem 4 looks different: 0 is a flag and the written numbers are 2 and 3, so the child finds 0 too. Problem 5 is the transfer: three flags, say the smallest.",
     "The tray order varies (the smaller flag sits left on problems 1 and 3, right on 2, 4 and 5) so the tray does not carry the key.",
-    "What the picture leaves out: only whole numbers, and the line's arrows are drawn but never used; the record's 'or the middle' option on the transfer item is dropped because the digit misrule gives the same middle (-4) as the rule."
+    "What the picture leaves out: only whole numbers, and the line's arrows are drawn but never used; the record's 'or the middle' option on the transfer item is dropped because the digit misrule gives the same middle (-4) as the rule.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

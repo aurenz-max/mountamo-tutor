@@ -25,7 +25,8 @@
   "polish": [
     "Written by Claude Code from hopper entry number-pyramid (12-08). The pile always holds decoys, including the number the 'adds where it must subtract' rule gives. Plus signs between bricks are a support param, shown on problem 1 and offered as the help on problem 4.",
     "Read 12-08: asks no longer state the wall's rule (it is what the practice assumes is known); problem 1's miss is the top as the sum of the whole bottom row (9).",
-    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change."
+    "Drawing only (12-24): moved to the shared night look (drawn things, lit wood, metal and clay, bright outlines). The problems, the asks and the goals did not change.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

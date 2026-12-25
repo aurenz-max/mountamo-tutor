@@ -499,3 +499,19 @@ it('a canvas is drawn bigger only when both the card and the window have room', 
   expect(frameScale(300, 1200, 522)).toBe(1);
   expect(frameScale(2000, 2000, 300)).toBe(1.5);
 });
+
+it('a canvas for any grade fills a wide card, not only a preschool one', () => {
+  const wide = vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockReturnValue(1000);
+  const tall = window.innerHeight;
+  window.innerHeight = 2000;
+  try {
+    for (const gradeBand of ['PK', 'Grade 4']) {
+      const h = preschool({ gradeBand });
+      expect(frame(h)!.style.transform, gradeBand).toBe(`scale(${1000 / 744})`);
+      h.close();
+    }
+  } finally {
+    window.innerHeight = tall;
+    wide.mockRestore();
+  }
+});

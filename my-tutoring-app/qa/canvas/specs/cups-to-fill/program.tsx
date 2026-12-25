@@ -10,7 +10,8 @@ function Display({ params, lumina }) {
     .map(j => ({ name: String(j.name || 'jar'), width: Math.max(50, Math.min(220, Number(j.width) || 110)), cap: Math.max(1, Math.min(9, Number(j.cap) || 4)) }));
   const rule = String(params.rule || 'full');
   const card = Array.isArray(params.card) ? params.card : jars.map(() => 'full');
-  const UNIT = 4000; // drawn area of one cup of water
+  const BIG = jars.length === 1 ? 1.65 : 1.25; // every jar is drawn this much bigger than its width in params
+  const UNIT = 4000 * BIG; // drawn area of one cup of water, for a jar BIG times as wide
   const hOf = j => (j.cap * UNIT) / j.width;
 
   const [cups, setCups] = useState(() => jars.map(() => 0));
@@ -57,8 +58,8 @@ function Display({ params, lumina }) {
   };
   const tipOut = i => setCups(c => c.map((v, k) => (k === i ? 0 : v)));
 
-  const W = 680, H = 430, FLOOR = 318;
-  const cx = i => (jars.length === 1 ? 430 : [320, 540][i]);
+  const W = 680, H = 444, FLOOR = 326;
+  const cx = i => (jars.length === 1 ? 445 : [292, 516][i]);
 
   // The bench in Lumina's look: lit glass, water with a surface, real flames, brushed steel, a wooden board.
   const still = { pointerEvents: 'none' };
@@ -76,7 +77,7 @@ function Display({ params, lumina }) {
   const steel = (x, y, w, h, rx) => <g style={still}><rect x={x} y={y} width={w} height={h} rx={rx} fill="#475569" /><rect x={x} y={y} width={w} height={h} rx={rx} fill={Art.fill.metal} opacity="0.45" stroke="#e2e8f0" strokeWidth="1.6" /></g>;
   const board = (x, y, w, h) => <g style={still}><rect x={x} y={y} width={w} height={h} rx="3" fill={Art.fill.wood} stroke="#e0a26a" strokeWidth="1.6" /><path d={`M ${x + 14} ${y + h * 0.55} H ${x + w * 0.4} M ${x + w * 0.52} ${y + h * 0.45} H ${x + w - 18}`} stroke="#e0a26a" strokeOpacity="0.35" strokeWidth="1.2" /></g>;
   const jar = i => {
-    const j = jars[i], h = hOf(j), x = cx(i) - j.width / 2, top = FLOOR - h;
+    const j = { ...jars[i], width: jars[i].width * BIG }, h = hOf(jars[i]), x = cx(i) - j.width / 2, top = FLOOR - h;
     const wh = level(i) * h;
     return <g key={i}>
       <g id={'jar-' + i} onClick={() => pour(i)} style={{ cursor: cupFull ? 'pointer' : 'default' }}>
@@ -84,7 +85,7 @@ function Display({ params, lumina }) {
         {water3(x, FLOOR - wh, j.width, wh)}
         {glass3(`M ${x} ${top - 8} L ${x} ${FLOOR} L ${x + j.width} ${FLOOR} L ${x + j.width} ${top - 8}`)}
       </g>
-      <text x={cx(i)} y={FLOOR + 26} textAnchor="middle" fontSize="15" fill="#cbd5e1">{j.name} jar</text>
+      <text x={cx(i)} y={FLOOR + 28} textAnchor="middle" fontSize="18" fill="#cbd5e1">{j.name} jar</text>
       <g>{Array.from({ length: cups[i] }, (_, k) => {
         const g = Math.floor(k / 5), m = k % 5, bx = cx(i) - 40 + g * 44;
         return m < 4
@@ -93,7 +94,7 @@ function Display({ params, lumina }) {
       })}</g>
       <g id={'empty-' + i} onClick={() => tipOut(i)} style={{ cursor: cups[i] ? 'pointer' : 'default' }} opacity={cups[i] ? 1 : 0.35}>
         <rect x={cx(i) - 50} y={FLOOR + 70} width="100" height="44" rx="10" fill="#334155" stroke="#64748b" strokeWidth="2" />
-        <text x={cx(i)} y={FLOOR + 93} textAnchor="middle" dominantBaseline="middle" fontSize="16" fill="#e2e8f0">Tip out</text>
+        <text x={cx(i)} y={FLOOR + 93} textAnchor="middle" dominantBaseline="middle" fontSize="18" fill="#e2e8f0">Tip out</text>
       </g>
     </g>;
   };
@@ -104,6 +105,7 @@ function Display({ params, lumina }) {
         <Art.Defs />
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         {board(20, FLOOR + 1, W - 40, 8)}
+        <g transform="translate(-6 32) scale(1.25)">
         <g id="tap" onClick={fill} style={{ cursor: 'pointer' }}>
           <rect x="20" y="40" width="150" height="70" fill="transparent" />
           <rect x="18" y="50" width="12" height="36" rx="3" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.5" />
@@ -116,11 +118,12 @@ function Display({ params, lumina }) {
           <path d="M 147 162 Q 168 168 145 189" fill="none" stroke="#dbeafe" strokeWidth="3.6" />{glass3('M 98 151 L 104 200 L 142 200 L 148 151')}
           <text x="123" y="222" textAnchor="middle" fontSize="15" fill="#cbd5e1">cup</text>
         </g>
-        {spilled > 0 && (() => { const rx = Math.min(40, 20 + spilled * 10); return <ellipse cx={cx(spillAt) - jars[spillAt].width / 2 - 6 - rx} cy={FLOOR - 2} rx={rx} ry="8" fill="#38bdf8" opacity="0.5" />; })()}
+        </g>
+        {spilled > 0 && (() => { const rx = Math.min(40, 20 + spilled * 10); return <ellipse cx={cx(spillAt) - (jars[spillAt].width * BIG) / 2 - 6 - rx} cy={FLOOR - 2} rx={rx} ry="8" fill="#38bdf8" opacity="0.5" />; })()}
         <g>
-          <rect x="450" y="14" width="210" height={30 + jars.length * 30} rx="12" fill="#1c2c4e" stroke="#8fb4e8" strokeWidth="1.8" />
-          <text x="555" y="34" textAnchor="middle" fontSize="15" fill="#bfdbfe" fontWeight="700">Order</text>
-          {jars.map((j, i) => <text key={i} x="466" y={60 + i * 30} fontSize="17" fill="#f1f5f9">{j.name} jar: {card[i]}</text>)}
+          <rect x="20" y="10" width="640" height="48" rx="12" fill="#1c2c4e" stroke="#8fb4e8" strokeWidth="1.8" />
+          <text x="42" y="40" fontSize="18" fill="#bfdbfe" fontWeight="700">Order</text>
+          {jars.map((j, i) => <text key={i} x={cx(i)} y="40" textAnchor="middle" fontSize="18" fill="#f1f5f9">{j.name} jar: {card[i]}</text>)}
         </g>
         {jars.map((_, i) => jar(i))}
       </svg>

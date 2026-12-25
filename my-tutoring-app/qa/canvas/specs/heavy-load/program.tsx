@@ -19,26 +19,38 @@ function Display({ params, lumina }) {
       <circle r={r * 0.15} fill="#e2e8f0" />
     </g>
   );
-  // A lorry's cab facing right: raked windscreen, door, lamp and bumper. (x, y) is its top left corner.
-  const cab = (x, y, w, h, color = '#2563eb') => (
-    <g transform={`translate(${x} ${y})`}>
-      {paint(color, <path d={`M 0 ${h} V 6 Q 0 0 6 0 H ${w * 0.62} Q ${w * 0.7} 0 ${w * 0.74} 5 L ${w * 0.88} ${h * 0.46} L ${w * 0.96} ${h * 0.52} Q ${w} ${h * 0.55} ${w} ${h * 0.62} V ${h} Z`} />)}
-      <path d={`M ${w * 0.2} ${h * 0.46} V ${h * 0.14} H ${w * 0.6} Q ${w * 0.65} ${h * 0.14} ${w * 0.67} ${h * 0.18} L ${w * 0.78} ${h * 0.46} Z`} fill="#17466b" stroke="#a5dcff" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d={`M ${w * 0.27} ${h * 0.42} L ${w * 0.4} ${h * 0.18} H ${w * 0.5} L ${w * 0.37} ${h * 0.42} Z`} fill="#e0f2fe" opacity="0.45" />
-      <path d={`M ${w * 0.16} ${h * 0.1} V ${h * 0.92} M ${w * 0.56} ${h * 0.46} V ${h * 0.92}`} stroke="#0b1224" strokeOpacity="0.45" strokeWidth="1.4" fill="none" />
-      <rect x={w * 0.4} y={h * 0.55} width={w * 0.11} height={Math.max(1.6, h * 0.045)} rx="1" fill="#e2e8f0" />
-      <circle cx={w * 0.92} cy={h * 0.7} r={h * 0.075} fill="#fff3b0" stroke="#fde68a" strokeWidth="1" />
-      <rect x={w * 0.8} y={h * 0.88} width={w * 0.26} height={h * 0.12} rx="2" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" />
-    </g>
-  );
-  // A lorry's tipping bed, cut open so the load can be seen and counted: a painted steel frame round a dark inside.
-  const bed = (x, y, w, h, color = '#d98a10') => (
-    <g>
-      {paint(color, <path d={`M ${x - 3} ${y} H ${x + w} V ${y + h} H ${x + 5} Q ${x} ${y + h} ${x - 1} ${y + h - 6} Z`} />)}
-      <rect x={x + 3} y={y + 3.5} width={w - 6} height={h - 8} rx="3" fill="#0d1526" stroke="#0b1224" strokeOpacity="0.6" />
-      <path d={`M ${x} ${y + h + 3} H ${x + w + 4}`} stroke="#64748b" strokeWidth="5" strokeLinecap="round" />
-    </g>
-  );
+  // A dump truck facing right, seen from the side: rear wheels in pairs, a steel frame, a fuel tank, a cab with a long
+  // hood. Its bed is cut open so the load can be seen and counted. (x, G) is the bed's left end and the ground.
+  const CAB_W = 138;
+  const dumpTruck = (x, G, w) => {
+    const c = x + w + 10, R = 25;
+    return (
+      <g>
+        <rect x={x + 8} y={G - 49} width={w + 122} height="11" rx="2" fill="#334155" stroke="#94a3b8" strokeWidth="1.2" />
+        <path d={`M ${x + 150} ${G - 38} H ${x + w - 14} M ${x + 150} ${G - 30} H ${x + w - 14}`} stroke="#475569" strokeWidth="3" />
+        {paint('#94a3b8', <rect x={c - 34} y={G - 40} width="58" height="22" rx="10" />, { over: Art.fill.cylinder })}
+        {/* the bed: a ribbed steel box with a lip over the cab, open on this side */}
+        {paint('#94a3b8', <path d={`M ${x - 8} ${G - 138} H ${x + w + 34} L ${x + w + 26} ${G - 126} H ${x + w + 4} V ${G - 52} H ${x + 4} Z`} />)}
+        <path d={`M ${x + 3} ${G - 128} H ${x + w - 4} V ${G - 62} H ${x + 9} Z`} fill="#0d1526" stroke="#0b1224" strokeOpacity="0.6" />
+        <path d={`M ${x - 4} ${G - 134} H ${x + w + 26}`} stroke="#f1f5f9" strokeOpacity="0.8" strokeWidth="2" />
+        {/* exhaust stack, then the cab and the hood */}
+        <rect x={c - 3} y={G - 124} width="7" height="80" rx="3" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" />
+        {paint('#c0262d', <path d={`M ${c + 6} ${G - 34} V ${G - 112} Q ${c + 6} ${G - 118} ${c + 12} ${G - 118} H ${c + 50} Q ${c + 56} ${G - 118} ${c + 58} ${G - 112} L ${c + 68} ${G - 82} L ${c + 116} ${G - 74} Q ${c + 122} ${G - 72} ${c + 122} ${G - 66} V ${G - 34} Z`} />)}
+        <path d={`M ${c + 15} ${G - 80} V ${G - 108} H ${c + 47} Q ${c + 51} ${G - 108} ${c + 52} ${G - 104} L ${c + 60} ${G - 80} Z`} fill="#17466b" stroke="#a5dcff" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d={`M ${c + 20} ${G - 83} L ${c + 31} ${G - 105} H ${c + 39} L ${c + 28} ${G - 83} Z`} fill="#e0f2fe" opacity="0.45" />
+        <path d={`M ${c + 12} ${G - 110} V ${G - 40} H ${c + 58} L ${c + 62} ${G - 78}`} stroke="#4a0a0d" strokeOpacity="0.7" strokeWidth="1.6" fill="none" />
+        <rect x={c + 46} y={G - 72} width="10" height="3.5" rx="1.5" fill="#e2e8f0" />
+        <path d={[0, 1, 2, 3].map(k => `M ${c + 80 + k * 6} ${G - 64} v 14`).join(' ')} stroke="#4a0a0d" strokeOpacity="0.75" strokeWidth="2" />
+        <rect x={c + 119} y={G - 70} width="7" height="34" rx="2" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
+        <circle cx={c + 111} cy={G - 58} r="5.5" fill="#fff3b0" stroke="#fde68a" strokeWidth="1.4" />
+        <path d={`M ${c + 65} ${G - 100} v 17`} stroke="#cbd5e1" strokeWidth="5" strokeLinecap="round" />
+        <rect x={c + 102} y={G - 36} width="28" height="13" rx="3" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
+        <rect x={c + 14} y={G - 32} width="34" height="5" rx="2" fill="#64748b" />
+        <path d={`M ${c + 54} ${G - 30} A 32 32 0 0 1 ${c + 118} ${G - 30} Z`} fill="#0b1224" />
+        {tyre(x + 40, G - R, R)}{tyre(x + 96, G - R, R)}{tyre(c + 86, G - R, R)}
+      </g>
+    );
+  };
   // One scoop of a loose material: a rough lump with its lit and its shaded side. r is about half its width.
   const clod = (x, y, r, color, key) => (
     <g key={key} transform={`translate(${x} ${y}) scale(${r / 11})`} style={{ pointerEvents: 'none' }}>
@@ -94,23 +106,28 @@ function Display({ params, lumina }) {
   const takeOut = i => setInBed(b => b.map((n, k) => (k === i && n > 0 ? n - 1 : n)));
 
   // ---------- the drawing ----------
-  const W = 720, ROW = 148, H = loads.length * ROW + 4;
+  // One truck fills the stage; two trucks share it, one above the other. S is the room one scoop takes, in the pile and
+  // in the bed alike.
+  const W = 720, SKY = scale ? 344 : 196, ROW = SKY + 60, H = loads.length * ROW;
+  const S = Math.min(48, 344 / slots), k = S / 26;
   const scoop = (x, y, m, key) => m === 'leaves' ? (
-    <g key={key} transform={`translate(${x} ${y})`} style={{ pointerEvents: 'none' }}>
-      <path d="M -11 6 Q -12 -3 -5 -8 Q 2 -12 8 -6 Q 13 1 10 7 Q 0 11 -11 6 Z" fill="#3c6b12" stroke="#c6f26a" strokeWidth="1.8" />
+    <g key={key} transform={`translate(${x} ${y}) scale(${k})`} style={{ pointerEvents: 'none' }}>
+      <path d="M -11 6 Q -12 -3 -5 -8 Q 2 -12 8 -6 Q 13 1 10 7 Q 0 11 -11 6 Z" fill="#3c6b12" stroke="#c6f26a" strokeWidth="1.4" />
       {[[-5, 2, -30], [4, -3, 25], [3, 5, -8], [-3, -5, 50]].map(([a, b, r], i) => <path key={i} d="M -5 0 Q 0 -5 5 0 Q 0 5 -5 0 Z M -5 0 H 5" fill={i % 2 ? '#84b52a' : '#a3d13c'} stroke="#2c5209" strokeWidth="0.8" transform={`translate(${a} ${b}) rotate(${r})`} />)}
     </g>
-  ) : clod(x, y, 11, FILL[m], key);
-  const blocks = (x, y, n, key) => Array.from({ length: n }, (_, k) => (
-    <rect key={key + k} x={x + k * 17} y={y} width="13" height="13" rx="2" fill="#818cf8" stroke="#c7d2fe" strokeWidth="1" />
+  ) : clod(x, y, 11 * k, FILL[m], key);
+  const blocks = (x, y, n, key) => Array.from({ length: n }, (_, j) => (
+    <rect key={key + j} x={x + j * 27} y={y} width="21" height="21" rx="3" fill="#818cf8" stroke="#c7d2fe" strokeWidth="1.4" />
   ));
+  const LABEL_W = { leaves: 207, gravel: 202, dirt: 175, sand: 190 };
 
   const row = i => {
-    const m = loads[i], w = WEIGHT[m], G = i * ROW + 104; // G: the ground line of this row
+    const m = loads[i], w = WEIGHT[m], G = i * ROW + SKY; // G: the ground line of this row
     const pileN = slots + 2 - inBed[i];
-    const bedW = slots * 26 + 10, cabW = 46, tx = scale ? 236 : 300;
+    const bedW = slots * S + 14, tx = W - 12 - CAB_W - bedW;
+    const perRow = Math.max(3, Math.floor((tx - 24) / S));
     const dial = () => {
-      const cx = 622, cy = G - 18, r = 60, top = Math.round(limit * 1.5);
+      const cx = 440, cy = G - 172, r = 116, top = Math.round(limit * 1.5);
       const at = (v, rad) => {
         const a = Math.PI * (1 - Math.min(v, top) / top);
         return [cx + rad * Math.cos(a), cy - rad * Math.sin(a)];
@@ -119,48 +136,46 @@ function Display({ params, lumina }) {
         const [x1, y1] = at(from, r), [x2, y2] = at(to, r);
         return 'M ' + x1 + ' ' + y1 + ' A ' + r + ' ' + r + ' 0 0 1 ' + x2 + ' ' + y2;
       };
-      const [nx, ny] = at(inBed[i] * w, r - 12), [lx, ly] = at(limit, r + 16);
+      const [nx, ny] = at(inBed[i] * w, r - 20), [lx, ly] = at(limit, r + 22);
       return (
         <g id="scale">
-          <path d={arc(0, limit)} fill="none" stroke="#5b7bb0" strokeWidth="8" />
-          <path d={arc(limit, top)} fill="none" stroke="#fb7185" strokeWidth="8" />
+          <path d={`M ${cx - r - 26} ${cy + 30} V ${cy} A ${r + 26} ${r + 26} 0 0 1 ${cx + r + 26} ${cy} V ${cy + 30} Z`} fill="#0b1224" fillOpacity="0.75" />
+          <path d={arc(0, limit)} fill="none" stroke="#5b7bb0" strokeWidth="13" />
+          <path d={arc(limit, top)} fill="none" stroke="#fb7185" strokeWidth="13" />
           {Array.from({ length: top + 1 }, (_, v) => {
-            const [a, b] = at(v, r - 5), [c, d] = at(v, r + 5);
-            return <line key={'tk' + v} x1={a} y1={b} x2={c} y2={d} stroke="#e2e8f0" strokeWidth={v === limit ? 3 : 1.5} />;
+            const [a, b] = at(v, r - 9), [c, d] = at(v, r + 9);
+            return <line key={'tk' + v} x1={a} y1={b} x2={c} y2={d} stroke="#e2e8f0" strokeWidth={v === limit ? 4.5 : 2} />;
           })}
-          <text x={lx} y={ly + 5} textAnchor="middle" fontSize="16" fontWeight="700" fill="#e2e8f0">{limit}</text>
-          <text x={cx - r - 4} y={cy + 20} textAnchor="middle" fontSize="14" fill="#cbd5e1">0</text>
-          <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" />
-          <circle cx={cx} cy={cy} r="6" fill="#fbbf24" />
-          <rect x={tx - 10} y={G - 3} width={bedW + cabW + 20} height="6" rx="3" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
+          <text x={lx} y={ly + 8} textAnchor="middle" fontSize="24" fontWeight="700" fill="#e2e8f0">{limit}</text>
+          <text x={cx - r} y={cy + 25} textAnchor="middle" fontSize="20" fill="#cbd5e1">0</text>
+          <line x1={cx} y1={cy} x2={nx} y2={ny} stroke="#fbbf24" strokeWidth="7" strokeLinecap="round" />
+          <circle cx={cx} cy={cy} r="11" fill="#fbbf24" />
+          <rect x={tx - 10} y={G - 4} width={bedW + CAB_W + 14} height="9" rx="4" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1.2" />
         </g>
       );
     };
     return (
       <g key={'row' + i}>
-        <g transform={`translate(0 ${i * ROW})`}><clipPath id={'sky' + i}><rect width={W} height="144" rx="8" /></clipPath><g clipPath={`url(#sky${i})`}>{night(W, 144, 104)}</g></g>
-        <rect x="0" y={G} width={W} height="40" fill="#222c42" /><path d={`M 0 ${G} H ${W}`} stroke="#8ea3c7" strokeWidth="2" />
+        <g transform={`translate(0 ${i * ROW})`}><clipPath id={'sky' + i}><rect width={W} height={ROW - 4} rx="8" /></clipPath><g clipPath={`url(#sky${i})`}>{night(W, ROW - 4, SKY)}<rect y={SKY} width={W} height="60" fill="#222c42" /><path d={`M 0 ${SKY} H ${W}`} stroke="#8ea3c7" strokeWidth="2.4" /></g></g>
         <g id={'pile-' + i} onClick={() => add(i)} style={{ cursor: 'pointer' }}>
-          <rect x="14" y={G - 84} width="150" height="84" fill="transparent" />
-          {Array.from({ length: pileN }, (_, k) => scoop(34 + (k % 5) * 26, G - 13 - Math.floor(k / 5) * 24, m, 'p' + i + '-' + k))}
+          <rect x="6" y={G - 4 * S} width={tx - 20} height={4 * S} fill="transparent" />
+          {Array.from({ length: pileN }, (_, j) => scoop(10 + S / 2 + (j % perRow) * S, G - S * 0.44 - Math.floor(j / perRow) * S * 0.9, m, 'p' + i + '-' + j))}
         </g>
-        <text x="16" y={G + 26} fontSize="15" fill="#e2e8f0">{'1 scoop of ' + m + ' ='}</text>
-        {blocks(m === 'leaves' ? 158 : m === 'gravel' ? 154 : m === 'dirt' ? 136 : 146, G + 14, w, 'w' + i)}
+        <text x="16" y={G + 37} fontSize="22" fill="#e2e8f0">{'1 scoop of ' + m + ' ='}</text>
+        {blocks(LABEL_W[m] + 18, G + 19, w, 'w' + i)}
         <g id={'truck-' + i} onClick={() => takeOut(i)} style={{ cursor: 'pointer' }}>
-          <rect x={tx - 4} y={G - 74} width={bedW + cabW + 8} height="74" fill="transparent" />
-          {bed(tx, G - 53, bedW, 37)}
-          {Array.from({ length: slots }, (_, k) => (
-            k < inBed[i]
-              ? scoop(tx + 18 + k * 26, G - 35, m, 'b' + i + '-' + k)
-              : <circle key={'b' + i + '-' + k} cx={tx + 18 + k * 26} cy={G - 35} r="10.5" fill="none" stroke="#c08a48" strokeWidth="1.5" strokeDasharray="3 3" />
+          <rect x={tx - 8} y={G - 142} width={bedW + CAB_W + 8} height="142" fill="transparent" />
+          {dumpTruck(tx, G, bedW)}
+          {Array.from({ length: slots }, (_, j) => (
+            j < inBed[i]
+              ? scoop(tx + 8 + S / 2 + j * S, G - 95, m, 'b' + i + '-' + j)
+              : <circle key={'b' + i + '-' + j} cx={tx + 8 + S / 2 + j * S} cy={G - 95} r={S * 0.42} fill="none" stroke="#c9a36a" strokeWidth="2" strokeDasharray="5 5" />
           ))}
-          {cab(tx + bedW + 1, G - 68, cabW, 54)}
-          {tyre(tx + 20, G - 11, 11)}{tyre(tx + bedW + 25, G - 11, 11)}
         </g>
         {scale ? dial() : (
           <g id={'plate-' + i}>
-            <text x={tx + 30} y={G + 26} fontSize="15" fill="#e2e8f0">{'truck can carry ' + limit}</text>
-            {blocks(tx + (limit > 9 ? 164 : 154), G + 14, 1, 'l' + i)}
+            <text x="444" y={G + 37} fontSize="22" fill="#e2e8f0">{'truck can carry ' + limit}</text>
+            {blocks(limit > 9 ? 637 : 624, G + 19, 1, 'l' + i)}
           </g>
         )}
       </g>
@@ -169,7 +184,7 @@ function Display({ params, lumina }) {
 
   return (
     <Panel title="Heavy Load" caption="Tap a pile to load a scoop. Tap the truck to take a scoop out.">
-      <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
+      <svg viewBox={'0 0 ' + W + ' ' + (H - 4)} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
         <Art.Defs />
         <rect width={W} height={H} fill="#0b1224" />
         {loads.map((_, i) => row(i))}

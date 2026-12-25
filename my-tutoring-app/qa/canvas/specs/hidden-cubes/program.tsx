@@ -53,11 +53,12 @@ function Display({ params, lumina }) {
 
   // Layout: the stack (or box) in the first column, one shelf place per layer that can be lifted.
   const cols = maxLift + 1;
-  const GAP = 28, VW = 680, VH = 430;
-  const S = Math.max(30, Math.min(44, Math.floor((650 - cols * GAP) / (cols * (L + W) * 0.866))));
+  const GAP = 28, VW = 680;
+  const S = Math.max(30, Math.min(74, Math.floor(300 / ((L + W) / 2 + H)), Math.floor((660 - cols * GAP) / (cols * (L + W) * 0.866))));
   const colW = (L + W) * 0.866 * S + GAP;
   const left0 = (VW - cols * colW) / 2 + GAP / 2;
-  const FLOOR = 330; // y of the lowest corner of every footprint
+  const FLOOR = Math.round(((L + W) / 2 + H) * S) + (box ? 76 : 24); // y of the lowest corner of every footprint
+  const VH = FLOOR + 86;
   const origin = c => [left0 + c * colW + W * 0.866 * S, FLOOR - (L + W) * 0.5 * S];
   const P = (i, j, k, o) => [o[0] + (i - j) * S * 0.866, o[1] + (i + j) * S * 0.5 - k * S];
   const poly = pts => pts.map(p => p.map(v => Math.round(v * 10) / 10).join(',')).join(' ');
@@ -114,8 +115,8 @@ function Display({ params, lumina }) {
 
   const btn = (id, x, label, act, can) => (
     <g id={id} onClick={can ? act : undefined} style={{ cursor: can ? 'pointer' : 'default' }} opacity={can ? 1 : 0.35}>
-      <rect x={x} y={360} width="130" height="50" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
-      <text x={x + 65} y={391} textAnchor="middle" fontSize="18" fill="#e2e8f0">{label}</text>
+      <rect x={x} y={FLOOR + 22} width="130" height="50" rx="12" fill="#334155" stroke="#64748b" strokeWidth="2" />
+      <text x={x + 65} y={FLOOR + 53} textAnchor="middle" fontSize="18" fill="#e2e8f0">{label}</text>
     </g>
   );
   const bx = Math.max(16, o0[0] - 135);

@@ -20,7 +20,8 @@
     "Eval heal 11-22: the liquid moves by how far the child drags, so a tap on the thermometer no longer jumps the liquid to the tapped height (tapping every control met the warm goal on problem 4).",
     "Eval heal 11-22: on the compare problem each day is one framed unit (picture above its thermometer, Day name under it) and the sun counts when dropped anywhere on a unit; the Day 1 picture sat between the two thermometers and a sun dropped on a picture did nothing.",
     "Eval heal 11-22: the compare problem has three warm days, not two, so a random pick is one in three (the framed units made a two-way pick a coin flip for random play).",
-    "2026-12-24, new look: each window looks out on a kit place (snow, garden, beach) with the library's snowman, umbrella and sun. Only the drawing changed."
+    "2026-12-24, new look: each window looks out on a kit place (snow, garden, beach) with the library's snowman, umbrella and sun. Only the drawing changed.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "serves": {
     "subject": "SCIENCE",
@@ -111,14 +112,14 @@
         {
           "do": "drag",
           "target": "#level-handle",
-          "dy": 103
+          "dy": 128
         }
       ],
       "miss": [
         {
           "do": "drag",
           "target": "#level-handle",
-          "dy": -113
+          "dy": -140
         }
       ],
       "missIdea": "higher means colder (snow is up high): the liquid goes to the top for the snowy day"
@@ -137,14 +138,14 @@
         {
           "do": "drag",
           "target": "#level-handle",
-          "dy": -113
+          "dy": -140
         }
       ],
       "miss": [
         {
           "do": "drag",
           "target": "#level-handle",
-          "dy": -226
+          "dy": -280
         }
       ],
       "missIdea": "a nice day is a hot day: the liquid goes all the way to the top"

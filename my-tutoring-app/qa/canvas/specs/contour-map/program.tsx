@@ -8,7 +8,13 @@ function Display({ params, lumina }) {
   const markerKind = params?.marker ?? 'flag';
   const minHeight = params?.minHeight ?? 0;
 
-  const W = 680, H = 420, START = { x: 36, y: 392 };
+  const W = 680, H = 420; // the whole map, in map units
+  // The picture shows the hills and a margin round them, so the lines fill it.
+  const M = 26, view = {
+    x: Math.min(...hills.map((hl) => hl.cx - hl.w)) - M, y: Math.min(...hills.map((hl) => hl.cy - hl.n)) - M / 2,
+    r: Math.max(...hills.map((hl) => hl.cx + hl.e)) + M, b: Math.max(...hills.map((hl) => hl.cy + hl.s)) + M / 2,
+  };
+  const START = { x: view.x + 26, y: view.b - 18 };
   const [pos, setPos] = useState(START);
   const [placed, setPlaced] = useState(false);
 
@@ -109,7 +115,7 @@ function Display({ params, lumina }) {
   }, [pos, placed, find, hills, interval, labelEvery, minHeight, map]);
 
   const move = ({ x, y }) => {
-    setPos({ x: Math.max(14, Math.min(W - 14, x)), y: Math.max(14, Math.min(H - 14, y)) });
+    setPos({ x: Math.max(view.x + 14, Math.min(view.r - 14, x)), y: Math.max(view.y + 14, Math.min(view.b - 14, y)) });
     setPlaced(true);
   };
 
@@ -117,7 +123,7 @@ function Display({ params, lumina }) {
     <Panel title="Contour Map" caption={'Drag the ' + markerKind + ' onto the map.'}>
       <Stack gap={10}>
         <div style={{ width: '100%', background: '#1e293b', borderRadius: 12, overflow: 'hidden' }}>
-          <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', display: 'block', userSelect: 'none', touchAction: 'none' }}>
+          <svg viewBox={[view.x, view.y, view.r - view.x, view.b - view.y].join(' ')} style={{ width: '100%', display: 'block', userSelect: 'none', touchAction: 'none' }}>
             {lines.map((ln) => (
               <polygon key={ln.key} points={ln.points} fill="none" stroke="#d6b88a" strokeWidth={ln.index && labelEvery > 1 ? 2.6 : 1.4} />
             ))}
@@ -127,15 +133,14 @@ function Display({ params, lumina }) {
                 <text x={ln.lx} y={ln.ly + 4} fill="#f1f5f9" fontSize="12" fontWeight="600" textAnchor="middle">{ln.L}</text>
               </g>
             ))}
-            {spots.map((p) => (
+            {spots.filter((p) => p.x > view.x && p.x < view.r && p.y > view.y && p.y < view.b).map((p) => (
               <circle key={p.x + '-' + p.y} id={'spot-' + p.x + '-' + p.y} cx={p.x} cy={p.y} r="1" fill="transparent" pointerEvents="none" />
             ))}
             <Handle id="marker" x={pos.x} y={pos.y} r={24} onDrag={move} onDrop={move}>
               {markerKind === 'tent' ? (
                 <g>
-                  <path d="M -16 8 L 0 -18 L 16 8 Z" fill="#fbbf24" stroke="#f8fafc" strokeWidth="2" strokeLinejoin="round" />
-                  <path d="M 0 -18 L 0 8" stroke="#0f172a" strokeWidth="2" />
-                  <circle cx="0" cy="0" r="3" fill="#f8fafc" />
+                  <Drawn thing="tent" x="0" y="-4" textAnchor="middle" dominantBaseline="middle" fontSize="38" lift />
+                  <circle cx="0" cy="0" r="3" fill="#f8fafc" stroke="#0f172a" strokeWidth="1" />
                 </g>
               ) : (
                 <g>

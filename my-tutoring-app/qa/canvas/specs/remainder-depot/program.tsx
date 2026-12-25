@@ -41,12 +41,12 @@ function Display({ params, lumina }) {
   }, [boxes, sign]);
 
   const W = 680;
-  const cols = Math.ceil(d / 2), SEAT = 24;
-  const BW = cols * SEAT + 18, BH = 2 * SEAT + 30;
+  const cols = Math.ceil(d / 2), SEAT = 31;
+  const BW = cols * SEAT + 18, BH = 2 * SEAT + 38;
   const perRow = Math.max(1, Math.floor((W - 40) / (BW + 10)));
   const shown = Math.min(boxes + 1, maxBoxes);
   const boxRows = tool ? Math.ceil(shown / perRow) : 0;
-  const CURB_Y = 20, perLine = 17, IT = 36;
+  const CURB_Y = 14, perLine = N > 33 ? 14 : 11, IT = N > 33 ? 45 : 57; // rows that are no group of the problem
   const curbRows = Math.ceil(N / perLine);
   const CURB_H = Math.max(70, curbRows * IT + 26);
   const CTRL_Y = CURB_Y + CURB_H + 16;
@@ -65,7 +65,7 @@ function Display({ params, lumina }) {
   const curbItems = [];
   for (let k = placed; k < N; k++) {
     const idx = k - placed;
-    curbItems.push(<Drawn key={'w' + k} x={34 + (idx % perLine) * IT + IT / 2} y={CURB_Y + 40 + Math.floor(idx / perLine) * IT} textAnchor="middle" fontSize="32">{LOOK.item}</Drawn>);
+    curbItems.push(<Drawn key={'w' + k} x={26 + (idx % perLine) * IT + IT / 2} y={CURB_Y + 12 + Math.floor(idx / perLine) * IT + IT / 2} textAnchor="middle" dominantBaseline="middle" fontSize={IT * 0.8}>{LOOK.item}</Drawn>);
   }
 
   return (
@@ -77,16 +77,16 @@ function Display({ params, lumina }) {
 
         {tool && (
           <g>
-            <text x="28" y={CTRL_Y + 29} fontSize="18" fill="#cbd5e1">{LOOK.name}</text>
+            <text x="28" y={CTRL_Y + 29} fontSize="22" fill="#cbd5e1">{LOOK.name}</text>
             {btn('box-minus', 150, CTRL_Y, '−', () => setBoxes(b => b - 1), boxes <= 0)}
-            <text x="224" y={CTRL_Y + 30} textAnchor="middle" fontSize="22" fontWeight="700" fill="#e2e8f0">{boxes}</text>
+            <text x="224" y={CTRL_Y + 30} textAnchor="middle" fontSize="28" fontWeight="700" fill="#e2e8f0">{boxes}</text>
             {btn('box-plus', 250, CTRL_Y, '+', () => setBoxes(b => b + 1), boxes >= maxBoxes)}
           </g>
         )}
         {signLabel && (
           <g>
             <rect x={20} y={SIGN_Y - 6} width={W - 40} height="56" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-            <text x={40} y={SIGN_Y + 29} fontSize="16" fill="#e2e8f0">{signLabel}</text>
+            <text x={40} y={SIGN_Y + 29} fontSize="20" fill="#e2e8f0">{signLabel}</text>
             {btn('sign-minus', 420, SIGN_Y, '−', () => setSign(s => s - 1), sign <= 0)}
             <rect x={474} y={SIGN_Y - 2} width="58" height="48" rx="10" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 5" />
             <text x={503} y={SIGN_Y + 31} textAnchor="middle" fontSize="24" fontWeight="700" fill="#22d3ee">{sign === 0 ? '?' : sign}</text>
@@ -100,14 +100,14 @@ function Display({ params, lumina }) {
           return (
             <g key={'box' + b}>
               <rect x={x} y={y} width={BW} height={BH} rx="12" fill={here ? '#334155' : 'none'} stroke="#475569" strokeWidth="2" strokeDasharray={here ? undefined : '6 5'} opacity={here ? 1 : 0.5} />
-              {here && <Drawn x={x + 8} y={y + 22} fontSize="22">{LOOK.icon}</Drawn>}
+              {here && <Drawn x={x + 8} y={y + 28} fontSize="30">{LOOK.icon}</Drawn>}
               {here && Array.from({ length: d }, (_, s) => {
-                const sx = x + 9 + (s % cols) * SEAT, sy = y + 26 + Math.floor(s / cols) * SEAT;
+                const sx = x + 9 + (s % cols) * SEAT, sy = y + 34 + Math.floor(s / cols) * SEAT;
                 const k = b * d + s;
                 return (
                   <g key={s}>
                     <rect x={sx} y={sy} width={SEAT - 3} height={SEAT - 3} rx="5" fill="#0f172a" stroke="#475569" strokeWidth="1" />
-                    {k < N && <Drawn x={sx + (SEAT - 3) / 2} y={sy + SEAT - 8} textAnchor="middle" fontSize="21">{LOOK.item}</Drawn>}
+                    {k < N && <Drawn x={sx + (SEAT - 3) / 2} y={sy + (SEAT - 3) / 2} textAnchor="middle" dominantBaseline="middle" fontSize="27">{LOOK.item}</Drawn>}
                   </g>
                 );
               })}

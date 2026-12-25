@@ -66,7 +66,8 @@ function Display({ params, lumina }) {
 
   const GROUND = 320, TX = 470, STEP = 10;
   const MIN_RUN = 30;
-  const leftEdge = wall !== null ? wall + 14 : 34;
+  const VIEW = [152, 118, 520, 286]; // the part of the yard the child works in, filling the stage
+  const leftEdge = wall !== null ? wall + 14 : 190;
   const maxRun = TX - leftEdge;
   const allow = (worker === 'strong' ? 1 : 0.5) * (barrel === 'heavy' ? 0.5 : 1);
 
@@ -146,23 +147,23 @@ function Display({ params, lumina }) {
     ? { x: footX + (TX - footX) * a, y: GROUND - 4 + (topY + 2 - (GROUND - 4)) * a }
     : { x: footX + a * len, y: GROUND };
   const pb = at(along);
-  const cx = onBed ? TX + 80 : pb.x + uy * (bR + 6);
+  const cx = onBed ? TX + 88 : pb.x + uy * (bR + 6);
   const cy = onBed ? topY - bR : pb.y - ux * (bR + 6);
   const pw = onBed ? { x: TX + 38, y: topY } : at(along - (bR + 22) / len);
   const wx = pw.x, wy = Math.min(GROUND, pw.y);
   const pushing = !onBed && (roll.n === 0 || ok || roll.t < 0.6 || roll.t >= 1);
   const arrowLen = worker === 'strong' ? 60 : 26;
-  const aex = cx - ux * 4 + uy * (bR + 16), aey = cy - uy * 4 - ux * (bR + 16);
+  const aex = cx - ux * 4 + uy * (bR + 34), aey = cy - uy * 4 - ux * (bR + 34);
   const ax0 = aex - ux * arrowLen, ay0 = aey - uy * arrowLen;
   const dirx = ux, diry = uy;
 
   return (
     <Panel title="Barrel Ramp" caption={'Drag the foot of the plank along the ground.' + (heights.length > 1 ? ' Tap the truck bed to raise or lower it.' : '') + ' Roll tries the push.'}>
-      <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={up}
+      <svg ref={svgRef} viewBox={VIEW.join(' ')} onPointerMove={move} onPointerUp={up}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <Art.Defs />
-        {night(680, 400, GROUND)}
-        {earth(0, GROUND, 680, 400 - GROUND)}
+        <g transform="translate(152 118)">{night(520, 286, GROUND - 118)}</g>
+        {earth(152, GROUND, 520, 84)}
         {wall !== null ? (
           <g>
             {Array.from({ length: 8 }, (_, k) => (
@@ -172,10 +173,12 @@ function Display({ params, lumina }) {
         ) : null}
 
         <g id="truck" onClick={flipBed} style={{ cursor: heights.length > 1 ? 'pointer' : 'default' }}>
-          {paint('#64748b', <path d={`M ${TX} ${topY} H ${TX + 136} V ${topY + 13} H ${TX + 4} Z`} />)}
-          <rect x={TX + 6} y={topY + 14} width="164" height={Math.max(4, GROUND - topY - 38)} fill="#1b2740" stroke="#6f84aa" strokeWidth="1.4" />
-          {GROUND - topY > 54 ? <path d={Array.from({ length: 5 }, (_, k) => `M ${TX + 14 + k * 26} ${topY + 18} L ${TX + 38 + k * 26} ${GROUND - 28} M ${TX + 38 + k * 26} ${topY + 18} L ${TX + 14 + k * 26} ${GROUND - 28}`).join(' ')} stroke="#6f84aa" strokeWidth="2.4" /> : null}
-          {cab(TX + 122, topY - 52, 62, 68 + Math.max(0, GROUND - topY - 40))}
+          {paint('#64748b', <path d={`M ${TX} ${topY} H ${TX + 122} V ${topY + 13} H ${TX + 4} Z`} />)}
+          <rect x={TX + 6} y={topY + 14} width="114" height={Math.max(4, GROUND - topY - 38)} fill="#1b2740" stroke="#6f84aa" strokeWidth="1.4" />
+          {GROUND - topY > 54 ? <path d={Array.from({ length: 4 }, (_, k) => `M ${TX + 14 + k * 26} ${topY + 18} L ${TX + 38 + k * 26} ${GROUND - 28} M ${TX + 38 + k * 26} ${topY + 18} L ${TX + 14 + k * 26} ${GROUND - 28}`).join(' ')} stroke="#6f84aa" strokeWidth="2.4" /> : null}
+          {cab(TX + 126, GROUND - 134, 66, 112)}
+          <rect x={TX + 2} y={GROUND - 26} width="136" height="7" rx="2" fill="#334155" stroke="#94a3b8" strokeWidth="1" />
+          <path d={`M ${TX + 122} ${GROUND - 118} v 22`} stroke="#cbd5e1" strokeWidth="4" strokeLinecap="round" />
           {tyre(TX + 30, GROUND - 17, 17)}{tyre(TX + 152, GROUND - 17, 17)}
           {heights.length > 1 ? (
             <g>

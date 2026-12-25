@@ -20,7 +20,8 @@
     "Order: the record's 3 against 3 at rest, then the minimal pair (the same pushes while the crate already slides), then a sliding crate with the stronger push against the slide (bear 2, robot 5: slower), then 5 against 3 with the bear on the losing side, then the transfer (three pushes), then a sliding crate with balanced pushes the other way, then the Check-carried problem. Answers: stays the same, stays the same, slower, right, left, stays the same, (shown only).",
     "Random play: problems 1-6 need two or three exact pushes; problem 7 needs one exact push of 6 on a track of 0 to 8.",
     "Trimmed 11-16 by the coordinator to 6 problems (a canvas lesson holds at most 6): dropped the balanced crate sliding left, a repeat of problem 2 in the other direction.",
-    "12-24: library drawings for the pushers, a planked crate and clear ice at night. Only the drawing changed."
+    "12-24: library drawings for the pushers, a planked crate and clear ice at night. Only the drawing changed.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

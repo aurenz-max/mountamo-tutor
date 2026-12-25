@@ -526,9 +526,9 @@ function Display({ params, lumina }) {
   };
 
   // ---------- layout ----------
-  const W = 680, H = 470, TRAY = 344;
+  const W = 680, H = 436, TRAY = 292;
   const headPt = at(head);
-  const Z = 0.85, LIFT = 52, S = 0.37;
+  const Z = 0.85, LIFT = 0, S = 0.46;
   const camX = Math.max(0, Math.min(3000 - W / Z, headPt.x - 640));
   const units = [...Array(engines).fill('engine'), ...Array(full).fill('full'), ...Array(empty).fill('empty')];
   const lenOf = u => (u === 'engine' ? 200 : 160) * S;
@@ -544,7 +544,7 @@ function Display({ params, lumina }) {
     if (!drag || !svgRef.current) return;
     const p = pointOf(e), d = drag;
     setDrag(null);
-    const onTrain = p.y > 150 && p.y < TRAY - 8;
+    const onTrain = p.y > 110 && p.y < TRAY - 8;
     if (d.kind === 'spare' && onTrain && engines < firstEngineHome + spare) setEngines(n => n + 1);
     if (d.kind === 'engine' && !onTrain) setEngines(n => Math.max(0, n - 1));
     if (d.kind === 'siding' && onTrain && full < 7) setFull(n => n + 1);
@@ -572,7 +572,7 @@ function Display({ params, lumina }) {
     return <g key={i} id={u === 'engine' ? 'engine-' + i : 'car-' + (i - engines)} transform={`translate(${p.x} ${p.y}) rotate(${p.a})`}
       style={{ cursor: what && grabbable ? 'grab' : 'default', touchAction: 'none' }}
       onPointerDown={what && grabbable ? e => grab(what, e) : undefined} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
-      <rect x={-len / 2} y="-52" width={len} height="56" fill="transparent" />
+      <rect x={-len / 2} y="-66" width={len} height="72" fill="transparent" />
       {u === 'engine' ? engineArt(rot, spinning, S) : carArt(u === 'full', rot, S)}
     </g>;
   });
@@ -607,8 +607,8 @@ function Display({ params, lumina }) {
         <rect x="0" y="0" width={W} height={TRAY} fill="url(#taSky)" />
         {[[60, 30], [180, 60], [320, 24], [470, 50], [610, 34], [540, 110], [110, 90], [400, 70], [250, 18]].map(([sx, sy], k) => <circle key={k} cx={sx} cy={sy} r={k % 3 ? 1.2 : 1.8} fill="#e2e8f0" opacity="0.75" />)}
         <circle cx="500" cy="60" r="18" fill="#fef3c7" opacity="0.9" /><circle cx="492" cy="54" r="17" fill="#141e45" />
-        {ridge(0.15, '#1e1b4b', 90, 250, 0.3)}
-        {ridge(0.35, '#272449', 60, 292, 2.1)}
+        {ridge(0.15, '#1e1b4b', 90, 200, 0.3)}
+        {ridge(0.35, '#272449', 60, 242, 2.1)}
         <g transform={`translate(${-camX * Z} ${LIFT}) scale(${Z})`}>
           <path d={mountain} fill="#57534e" />
           <path d={mountain} fill="url(#taShade)" />
@@ -619,7 +619,7 @@ function Display({ params, lumina }) {
           <rect x="-10" y={GROUND + 4} width="3020" height="5" fill="#3f6212" />
           {trees.map(([tx, k]) => pine(tx, GROUND + 6, k))}
           {/* the mine at the start, drawn only while the camera shows all of it */}
-          {camX <= 186 && <g transform="translate(200 0)">
+          {camX <= 186 && <g transform={`translate(${200 - 125 * 0.3} ${-GROUND * 0.3}) scale(1.3)`}>
             {TA.slab(40, GROUND - 96, 110, 96, '#57534e')}
             <path d={`M 34 ${GROUND - 96} L 95 ${GROUND - 138} L 158 ${GROUND - 96} Z`} fill="#44403c" />
             {TA.slab(150, GROUND - 74, 60, 8, '#78716c', { d: 0.6 })}
@@ -637,7 +637,7 @@ function Display({ params, lumina }) {
           {TA.trackOn(trackPath)}
           <g id="train">{trainArt}</g>
         </g>
-        <rect id="train-zone" x={Math.max(10, (HEAD0 - trainLen - camX) * Z)} y="250" width={Math.max(120, trainLen * Z)} height="50" fill="transparent" style={{ pointerEvents: 'none' }} />
+        <rect id="train-zone" x={Math.max(10, (HEAD0 - trainLen - camX) * Z)} y="190" width={Math.max(120, trainLen * Z)} height="62" fill="transparent" style={{ pointerEvents: 'none' }} />
         {/* Go */}
         {engines > 0 && (!run || finished) && <g id="go" onClick={go} style={{ cursor: 'pointer' }}>
           <rect x={W - 140} y="16" width="124" height="54" rx="14" fill="#1e293b" stroke="#fbbf24" strokeWidth="2.5" />
@@ -645,20 +645,20 @@ function Display({ params, lumina }) {
         </g>}
         {/* the engine house, or the siding of full cars */}
         <rect x="8" y={TRAY + 4} width={W - 16} height={H - TRAY - 12} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <text x="24" y={TRAY + 30} fontSize="15" fill="#cbd5e1" fontWeight="700">{addCars ? 'Siding: full coal cars' : 'Engine house'}</text>
-        {TA.track(150, W - 20, TRAY + 98)}
-        {!addCars && Array.from({ length: inHouse }, (_, k) => <g key={k} id={'spare-' + k} transform={`translate(${220 + k * 118} ${TRAY + 98})`} style={{ cursor: 'grab', touchAction: 'none' }}
+        <text x="24" y={TRAY + 30} fontSize="17" fill="#cbd5e1" fontWeight="700">{addCars ? 'Siding: full coal cars' : 'Engine house'}</text>
+        {TA.track(28, W - 28, TRAY + 118)}
+        {!addCars && Array.from({ length: inHouse }, (_, k) => <g key={k} id={'spare-' + k} transform={`translate(${156 + k * 144} ${TRAY + 118})`} style={{ cursor: 'grab', touchAction: 'none' }}
           onPointerDown={e => grab({ kind: 'spare' }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
-          <rect x="-56" y="-62" width="112" height="66" fill="transparent" />
-          {engineArt(0, false, 0.54)}
+          <rect x="-68" y="-78" width="136" height="84" fill="transparent" />
+          {engineArt(0, false, 0.67)}
         </g>)}
-        {addCars && <g id="siding" transform={`translate(${400} ${TRAY + 98})`} style={{ cursor: 'grab', touchAction: 'none' }}
+        {addCars && <g id="siding" transform={`translate(${W / 2} ${TRAY + 118})`} style={{ cursor: 'grab', touchAction: 'none' }}
           onPointerDown={e => grab({ kind: 'siding' }, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
-          <rect x="-256" y="-60" width="512" height="64" fill="transparent" />
-          {Array.from({ length: Math.max(0, 8 - full) }, (_, j) => <g key={j} transform={`translate(${(j - (Math.max(1, 8 - full) - 1) / 2) * 62} 0)`}>{carArt(true, 0, 0.42)}</g>)}
+          <rect x="-312" y="-74" width="624" height="80" fill="transparent" />
+          {Array.from({ length: Math.max(0, 8 - full) }, (_, j) => <g key={j} transform={`translate(${(j - (Math.max(1, 8 - full) - 1) / 2) * 78} 0)`}>{carArt(true, 0, 0.5)}</g>)}
         </g>}
         {drag && <g transform={`translate(${drag.x} ${drag.y + 24})`} style={{ pointerEvents: 'none' }} opacity="0.92">
-          {drag.kind === 'spare' || drag.kind === 'engine' ? engineArt(0, false, 0.54) : carArt(true, 0, 0.6)}
+          {drag.kind === 'spare' || drag.kind === 'engine' ? engineArt(0, false, 0.67) : carArt(true, 0, 0.67)}
         </g>}
       </svg>
     </Panel>

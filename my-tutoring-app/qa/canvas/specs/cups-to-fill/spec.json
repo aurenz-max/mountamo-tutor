@@ -21,7 +21,8 @@
     "canvas-eval 12-06: problem 1 jar is named \"glass\" instead of \"flower\": no flower is drawn.",
     "canvas-eval 12-06: the spill puddle is drawn on the floor beside the jar that overflowed, not at a fixed spot near the cup.",
     "canvas-eval 12-06: with two jars the scene names which jar the water stands higher in (a fact for the tutor).",
-    "2026-12-24, new look: the tap, cup, jars, water and board are drawn as real ones and the order card is dark; every level and width is as it was. Only the drawing changed."
+    "2026-12-24, new look: the tap, cup, jars, water and board are drawn as real ones and the order card is dark; every level and width is as it was. Only the drawing changed.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

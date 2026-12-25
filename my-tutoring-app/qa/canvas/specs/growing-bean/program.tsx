@@ -5,14 +5,16 @@ function Display({ params, lumina }) {
   const starWord = params?.starWord ?? 'Tallest';
 
   const days = heights.length;
-  const CUBE = 30;
-  const SLOTS = 8;
-  const SCENE_W = 310;
-  const SCENE_H = 310;
-  const SOIL = 270;
-  const STEM = 112;
-  const COL_X = STEM + 26;
-  const CH = 28;
+  // Two spare places above the tallest bean; the cubes are as big as that leaves room for.
+  const SLOTS = Math.min(8, Math.max(...heights) + 2);
+  const CUBE = Math.min(48, Math.floor(300 / SLOTS));
+  const B = CUBE / 30; // the bean is drawn to the size of the cubes
+  const SCENE_W = 346;
+  const SOIL = SLOTS * CUBE + 24;
+  const SCENE_H = SOIL + 44;
+  const STEM = 92;
+  const COL_X = STEM + Math.round(28 * B);
+  const CH = CUBE - 4;
 
   const [day, setDay] = useState(0);
   const [cubes, setCubes] = useState([]);
@@ -136,13 +138,13 @@ function Display({ params, lumina }) {
     const nibbled = shownDay === nibbleDay;
     const leaves = [];
     for (let k = 1; k < h; k += 1) {
-      const y = SOIL - k * CUBE + 8;
-      const rx = k % 2 === 1 ? 16 : 12;
+      const y = SOIL - k * CUBE + 8 * B;
+      const rx = (k % 2 === 1 ? 16 : 12) * B;
       leaves.push(<g key={k}>{leaf(STEM, y - 4, (rx * 2) / 26, -14)}</g>);
     }
     return (
       <g>
-        <line x1={STEM} y1={SOIL} x2={STEM} y2={top} stroke="#2f8f3f" strokeWidth="7" /><line x1={STEM - 1.5} y1={SOIL} x2={STEM - 1.5} y2={top} stroke="#a7f3a0" strokeWidth="2" />
+        <line x1={STEM} y1={SOIL} x2={STEM} y2={top} stroke="#2f8f3f" strokeWidth={7 * B} /><line x1={STEM - 1.5} y1={SOIL} x2={STEM - 1.5} y2={top} stroke="#a7f3a0" strokeWidth="2" />
         {leaves}
         {nibbled ? (
           <g>
@@ -152,7 +154,7 @@ function Display({ params, lumina }) {
           </g>
         ) : (
           <g>
-            {leaf(STEM, top + 1, 0.86, -26)}<g transform={'translate(' + 2 * STEM + ' 0) scale(-1 1)'}>{leaf(STEM, top + 1, 0.86, -26)}</g>
+            {leaf(STEM, top + 1, 0.86 * B, -26)}<g transform={'translate(' + 2 * STEM + ' 0) scale(-1 1)'}>{leaf(STEM, top + 1, 0.86 * B, -26)}</g>
           </g>
         )}
       </g>
@@ -181,16 +183,16 @@ function Display({ params, lumina }) {
       ))}
       {!allMeasured ? (
         <div id="bin" onPointerDown={onBinDown} onPointerMove={onBinMove} onPointerUp={onBinUp}
-          style={{ position: 'absolute', left: 236, top: SOIL - 70, width: 70, height: 66, borderRadius: 10, border: '2px solid #475569', background: '#1e293b', cursor: 'grab', display: 'flex', flexWrap: 'wrap', gap: 3, padding: 6, boxSizing: 'border-box', alignContent: 'flex-start' }}>
-          {Array.from({ length: 6 }, (_, k) => <div key={k} style={{ width: 16, height: 16, borderRadius: 3, background: 'linear-gradient(140deg, #93c5fd, #3b82f6 55%, #2563eb)', boxShadow: 'inset 0 0 0 1px #bfdbfe' }} />)}
-          <div style={{ width: '100%', textAlign: 'center', color: '#cbd5e1', fontSize: 12, marginTop: 2 }}>cubes</div>
+          style={{ position: 'absolute', left: 244, top: SOIL - 88, width: 98, height: 86, borderRadius: 10, border: '2px solid #475569', background: '#1e293b', cursor: 'grab', display: 'flex', flexWrap: 'wrap', gap: 5, padding: 8, boxSizing: 'border-box', alignContent: 'flex-start' }}>
+          {Array.from({ length: 6 }, (_, k) => <div key={k} style={{ width: 21, height: 21, borderRadius: 4, background: 'linear-gradient(140deg, #93c5fd, #3b82f6 55%, #2563eb)', boxShadow: 'inset 0 0 0 1px #bfdbfe' }} />)}
+          <div style={{ width: '100%', textAlign: 'center', color: '#cbd5e1', fontSize: 15, marginTop: 0 }}>cubes</div>
         </div>
       ) : null}
       {drag ? <div style={cubeStyle({ left: drag.x - CUBE / 2, top: drag.y - CUBE / 2, opacity: 0.8, pointerEvents: 'none' })} /> : null}
     </div>
   );
 
-  const BAR_W = 58;
+  const BAR_W = 64;
   const chart = (
     <div style={{ flex: '0 0 auto' }}>
       <div style={{ color: '#cbd5e1', fontSize: 15, marginBottom: 6, textAlign: 'center' }}>Bean chart: cubes tall</div>
@@ -203,7 +205,7 @@ function Display({ params, lumina }) {
               {list.map((_, k) => {
                 const key = d + '-' + k;
                 const on = marked.includes(key);
-                return <div key={key} id={'chart-' + key} onClick={() => toggleMark(key)} style={{ width: 44, height: CH - 1, borderRadius: 4, background: on ? 'linear-gradient(140deg, #fbcfe8, #ec4899 60%, #db2777)' : 'linear-gradient(140deg, #93c5fd, #3b82f6 55%, #2563eb)', border: '1.5px solid ' + (on ? '#fce7f3' : '#bfdbfe'), boxSizing: 'border-box', cursor: answer === 'grew' && allMeasured ? 'pointer' : 'default' }} />;
+                return <div key={key} id={'chart-' + key} onClick={() => toggleMark(key)} style={{ width: 54, height: CH - 1, borderRadius: 4, background: on ? 'linear-gradient(140deg, #fbcfe8, #ec4899 60%, #db2777)' : 'linear-gradient(140deg, #93c5fd, #3b82f6 55%, #2563eb)', border: '1.5px solid ' + (on ? '#fce7f3' : '#bfdbfe'), boxSizing: 'border-box', cursor: answer === 'grew' && allMeasured ? 'pointer' : 'default' }} />;
               })}
               {star === d ? starChip(false, true) : null}
             </div>
@@ -235,7 +237,7 @@ function Display({ params, lumina }) {
 
   return (
     <Panel title="Growing Bean" caption={allMeasured ? (answer === 'grew' ? 'Tap cubes on the chart to mark them. Tap again to unmark.' : usesStar ? 'Drag the star onto a day on the chart.' : 'Every day is on the chart.') : 'Drag cubes from the box to stand beside the bean. Tap a cube to take it off. Put the day on the chart when you are done.'}>
-      <div ref={worldRef} style={{ position: 'relative', display: 'flex', gap: 28, alignItems: 'flex-start', justifyContent: 'center' }}>
+      <div ref={worldRef} style={{ position: 'relative', display: 'flex', gap: 16, alignItems: 'flex-start', justifyContent: 'center' }}>
         <Stack gap={10}>
           {sceneBox}
           {!allMeasured ? (

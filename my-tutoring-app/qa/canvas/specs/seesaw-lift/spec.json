@@ -13,7 +13,8 @@
     "Problem 2 ask cut from 19 to 17 words (K-1 budget 18).",
     "Judge heal (must): pivot-next-to-the-animal always won, so P4 and P5 needed no judgment. P1, P2, P4 and P5 now ask for the farthest spot that still lifts (params.farthest; the goal also fails one notch farther). P5 is the dog and the cow side by side.",
     "Blind round 2: the kid left the top of the frame at a steep tilt (the high end is now capped); the bear was a head emoji with no readable weight (now a full-body cow); a balanced plank looked like no change (it now wobbles and settles level).",
-    "12-24: library drawings for the animals and the child, a timber plank and open ground at night. Only the drawing changed."
+    "12-24: library drawings for the animals and the child, a timber plank and open ground at night. Only the drawing changed.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

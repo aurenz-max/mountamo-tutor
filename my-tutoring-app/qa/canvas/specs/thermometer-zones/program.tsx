@@ -42,15 +42,16 @@ function Display({ params, lumina }) {
 
   // ---- layout ----
   const nWin = days.length;
-  const WIN_W = nWin === 3 ? 130 : 180;
-  const WIN_GAP = nWin === 3 ? 12 : 24;
+  const WIN_W = nWin === 3 ? 154 : 226;
+  const WIN_GAP = nWin === 3 ? 8 : 14;
   const WIN_X0 = W - 16 - (nWin * WIN_W + (nWin - 1) * WIN_GAP);
   const winX = (j) => WIN_X0 + j * (WIN_W + WIN_GAP);
   const WIN_Y = 24;
-  const WIN_H = 120;
-  const homeX = (i) => 70 + i * 110;
-  const SET_X = 170;
-  const SET_TOP = 60;
+  const WIN_H = nWin === 3 ? 126 : 150;
+  const homeX = (i) => 56 + i * 110;
+  const SET_X = 146;
+  const SET_TOP = 14;
+  const SET_BIG = 1.24; // the one thermometer the child sets is drawn this much bigger
   // Compare: each day is one framed unit, its picture above its thermometer and its name under it.
   const CMP_U = levels.length >= 3 ? [95, 275, 455] : [170, 400];
   const UNIT_HALF = levels.length >= 3 ? 85 : 90;
@@ -69,7 +70,7 @@ function Display({ params, lumina }) {
     setDrag(d);
   };
   // The liquid moves by how far the child drags, so a tap on the thermometer leaves it where it is.
-  const levelAt = (d, p) => Math.round(Math.max(0, Math.min(100, d.startLevel + (d.startY - p.y) / PER)));
+  const levelAt = (d, p) => Math.round(Math.max(0, Math.min(100, d.startLevel + (d.startY - p.y) / (PER * SET_BIG))));
   const onMove = (e) => {
     const d = dragRef.current;
     if (!d) return;
@@ -129,7 +130,7 @@ function Display({ params, lumina }) {
     // The view through the window is a kit place, wide enough to fill the panes.
     const sw = 560, sh = (sw * h) / w, g = sh * 0.7;
     return (
-      <g key={id} id={id}>
+      <g key={id}>
         <svg x={x} y={y} width={w} height={h} viewBox={`0 0 ${sw} ${sh}`} preserveAspectRatio="none">
           <Art.Scene w={sw} h={sh} place={place} time="day" ground={g} clouds={kind === 'warm' ? 2 : 0} life={kind === 'cold'} sun={kind === 'cold' ? false : kind === 'warm' ? { x: 110, y: sh * 0.24 } : { x: 425, y: sh * 0.27 }}>
             {kind === 'cold' ? <Drawn thing="snowman" x={405} y={g + 24} fontSize={150} textAnchor="middle" />
@@ -137,7 +138,7 @@ function Display({ params, lumina }) {
               : <Drawn thing="umbrella" x={130} y={g + 40} fontSize={165} textAnchor="middle" />}
           </Art.Scene>
         </svg>
-        <rect x={x} y={y} width={w} height={h} rx={10} fill="none" stroke="#8fb4e8" strokeWidth={7} /><rect x={x} y={y} width={w} height={h} rx={10} fill="none" stroke="#22365e" strokeWidth={4} />
+        <rect id={id} x={x} y={y} width={w} height={h} rx={10} fill="none" stroke="#8fb4e8" strokeWidth={7} /><rect x={x} y={y} width={w} height={h} rx={10} fill="none" stroke="#22365e" strokeWidth={4} />
         <line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#8fb4e8" strokeWidth={5} /><line x1={x + w / 2} y1={y} x2={x + w / 2} y2={y + h} stroke="#22365e" strokeWidth={2.6} />
       </g>
     );
@@ -151,15 +152,15 @@ function Display({ params, lumina }) {
       const isDrag = drag && drag.what === i;
       if (isDrag) return null;
       let x = homeX(i);
-      let top = 60;
-      let scale = 1;
+      let top = 34;
+      let scale = 1.18;
       if (hung[i]) {
         const j = days.indexOf(hung[i]);
         const mates = levels.map((_, k) => k).filter((k) => hung[k] === hung[i]);
         const m = mates.indexOf(i);
         x = winX(j) + WIN_W / 2 - 8 + (m - (mates.length - 1) / 2) * 44;
-        top = WIN_Y + WIN_H + 26;
-        scale = 0.68;
+        top = WIN_Y + WIN_H + 24;
+        scale = 0.7;
       }
       return (
         <g key={'th' + i} id={'thermo-' + i} style={{ cursor: 'grab' }} onPointerDown={(e) => begin(e, i, { x, y: top })}>
@@ -182,22 +183,22 @@ function Display({ params, lumina }) {
       </g>
     );
   } else if (mode === 'set') {
-    const hy = SET_TOP + yOf(level);
+    const hy = SET_TOP + yOf(level) * SET_BIG;
     body = (
       <g>
         <g id="thermo-set" onPointerDown={(e) => begin(e, 'level', { x: SET_X, y: hy })} style={{ cursor: 'grab' }}>
-          {thermo('t', SET_X, SET_TOP, level, 1, null)}
+          {thermo('t', SET_X, SET_TOP, level, SET_BIG, null)}
         </g>
-        <g id="level-handle" onPointerDown={(e) => begin(e, 'level', { x: SET_X, y: hy })} style={{ cursor: 'grab' }} transform={`translate(${SET_X - 70} ${hy})`}>
+        <g id="level-handle" onPointerDown={(e) => begin(e, 'level', { x: SET_X, y: hy })} style={{ cursor: 'grab' }} transform={`translate(${SET_X - 78} ${hy})`}>
           <rect x={-26} y={-24} width={52} height={48} fill="transparent" />
           <polygon points="-20,-16 12,0 -20,16" fill="#f8fafc" stroke="#0f172a" strokeWidth={2} />
           <line x1={12} y1={0} x2={44} y2={0} stroke="#f8fafc" strokeWidth={2} />
         </g>
-        {scenePic(target, 300, 40, 330, 210, 'day-' + target)}
+        {scenePic(target, 268, 44, 386, 322, 'day-' + target)}
       </g>
     );
   } else {
-    const sunPos = drag && drag.what === 'sun' ? { x: drag.p.x + drag.off.x, y: drag.p.y + drag.off.y } : sunOn != null ? { x: CMP_U[sunOn] + 55, y: 400 } : SUN_HOME;
+    const sunPos = drag && drag.what === 'sun' ? { x: drag.p.x + drag.off.x, y: drag.p.y + drag.off.y } : sunOn != null ? { x: CMP_U[sunOn] + 56, y: 390 } : SUN_HOME;
     body = (
       <g>
         {levels.map((lv, i) => (
@@ -209,8 +210,8 @@ function Display({ params, lumina }) {
           </g>
         ))}
         <g id="sun" style={{ cursor: 'grab' }} onPointerDown={(e) => begin(e, 'sun', sunPos)}>
-          <circle cx={sunPos.x} cy={sunPos.y} r={30} fill="transparent" />
-          {sunIcon(sunPos.x, sunPos.y, 18)}
+          <circle cx={sunPos.x} cy={sunPos.y} r={40} fill="transparent" />
+          {sunIcon(sunPos.x, sunPos.y, sunOn == null || (drag && drag.what === 'sun') ? 36 : 20)}
         </g>
       </g>
     );

@@ -10,10 +10,12 @@ function Display({ params, lumina }) {
   const flagWord = params?.flagWord ?? 'Done first';
 
   const n = lanes.length;
-  const TIMER_W = answer === 'first' ? 150 : 96;
+  // One lane has the picture to itself, so it is taller and its animal and timer are bigger.
+  const BIG = n === 1 ? 1.75 : 1.45;
+  const TIMER_W = answer === 'first' ? 150 : n === 1 ? 128 : 108;
   const TRACK_W = 646 - TIMER_W;
-  const LANE_H = answer === 'count' ? 170 : answer === 'first' ? 200 : 140;
-  const GROUND = LANE_H - 26;
+  const LANE_H = answer === 'count' ? 240 : answer === 'first' ? 262 : n === 1 ? 240 : 184;
+  const GROUND = LANE_H - 36;
 
   const [start, setStart] = useState(() => lanes.map(() => null));
   const [flips, setFlips] = useState(() => lanes.map(() => []));
@@ -189,7 +191,7 @@ function Display({ params, lumina }) {
         onClick={() => tapTimer(i)}
         style={{ position: 'relative', width: TIMER_W, height: LANE_H, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: answer === 'first' ? 'flex-start' : 'center', paddingTop: answer === 'first' ? 12 : 0, boxSizing: 'border-box', cursor: live ? 'pointer' : 'default', opacity: live || flips[i].length ? 1 : 0.4, borderRadius: 14, border: live ? '2px dashed #fbbf24' : '2px solid transparent' }}
       >
-        <svg width="64" height="90" viewBox="0 0 64 90">
+        <svg width={64 * BIG} height={90 * BIG} viewBox="0 0 64 90" style={{ flex: 'none' }}>
           <Art.Defs /><path d="M 11 7 V 83 M 53 7 V 83" stroke="#f0b574" strokeWidth="3.6" /><path d="M 11 7 V 83 M 53 7 V 83" stroke="#6f3d14" strokeWidth="2" /><rect x="5" y="1.5" width="54" height="7" rx="2" fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.2" />
           <rect x="5" y="81.5" width="54" height="7" rx="2" fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.2" />
           <path d="M8 8 L56 8 L34 45 L56 82 L8 82 L30 45 Z" fill="#17304d" stroke="#bae6fd" strokeWidth="2" strokeLinejoin="round" />
@@ -213,20 +215,20 @@ function Display({ params, lumina }) {
     const l = lanes[i];
     const s = start[i];
     const p = s == null ? 0 : Math.max(0, Math.min(1, (refill ? activeAt(i, done[i] ? doneAt[i] : now) : now - s) / dur[i]));
-    const x0 = 40;
-    const dist = (l.reach ?? 1) * (TRACK_W - 110);
+    const x0 = 34 * BIG;
+    const dist = (l.reach ?? 1) * (TRACK_W - 72 * BIG);
     const mirror = l.mirror ? 'scale(-1,1)' : '';
     if (l.move === 'stack') {
       const steps = l.steps ?? 10;
       const placed = Math.floor(p * steps + 1e-9);
-      const bh = Math.min(11, (GROUND - 10) / steps);
+      const bh = Math.min(14, (GROUND - 10) / steps);
       return (
         <g>
-          <Drawn x={x0} y={GROUND + 2} textAnchor="middle" fontSize="46">{l.who}</Drawn>
+          <Drawn x={x0} y={GROUND + 2} textAnchor="middle" fontSize="80">{l.who}</Drawn>
           {Array.from({ length: placed }, (_, k) => (
-            <rect key={k} x={x0 + 50 + (k % 2) * 3} y={GROUND - (k + 1) * bh} width="34" height={bh - 1} rx="2" fill={['#a83a3a', '#2f68b5', '#2b8a52', '#b98a18'][k % 4]} stroke={['#ffb4b4', '#b4d4ff', '#a6f0c0', '#ffe9a0'][k % 4]} strokeWidth="1" />
+            <rect key={k} x={x0 + 66 + (k % 2) * 4} y={GROUND - (k + 1) * bh} width="56" height={bh - 1} rx="2" fill={['#a83a3a', '#2f68b5', '#2b8a52', '#b98a18'][k % 4]} stroke={['#ffb4b4', '#b4d4ff', '#a6f0c0', '#ffe9a0'][k % 4]} strokeWidth="1" />
           ))}
-          <rect x={x0 + 40} y={GROUND} width="60" height="3" fill="#64748b" />
+          <rect x={x0 + 56} y={GROUND} width="80" height="3" fill="#64748b" />
         </g>
       );
     }
@@ -237,16 +239,16 @@ function Display({ params, lumina }) {
       const k = p * steps;
       const frac = p >= 1 ? 0 : k - Math.floor(k);
       const hopLen = dist / steps;
-      y = GROUND - Math.min(70, 8 + hopLen * 0.45) * Math.sin(Math.PI * frac);
+      y = GROUND - Math.min(GROUND * 0.5, 8 + hopLen * 0.45) * Math.sin(Math.PI * frac);
     } else if (l.move === 'fly') {
-      y = GROUND - (40 + 8 * Math.sin(p * Math.PI * 6)) * Math.sin(p * Math.PI);
+      y = GROUND - (56 + 8 * Math.sin(p * Math.PI * 6)) * Math.sin(p * Math.PI);
     }
     const padColor = l.pad === 'blue' ? '#1d74a8' : '#237a42';
     return (
       <g>
-        <ellipse cx={x0 + dist} cy={GROUND + 4} rx="34" ry="9" fill={padColor} stroke={Art.line(padColor)} strokeWidth="1.6" />
+        <ellipse cx={x0 + dist} cy={GROUND + 4} rx={36 * BIG} ry={9 * BIG} fill={padColor} stroke={Art.line(padColor)} strokeWidth="1.6" />
         <g transform={'translate(' + x + ',' + y + ') ' + mirror}>
-          <Drawn x="0" y="2" textAnchor="middle" fontSize={(l.size ?? 38) * 1.2}>{l.who}</Drawn>
+          <Drawn x="0" y="2" textAnchor="middle" fontSize={(l.size ?? 38) * 1.2 * BIG}>{l.who}</Drawn>
         </g>
       </g>
     );
@@ -270,7 +272,7 @@ function Display({ params, lumina }) {
     </div>
   );
 
-  const keyStyle = (d) => ({ width: 56, height: 52, borderRadius: 12, border: '2px solid ' + (chosen === d ? '#fbbf24' : '#475569'), background: chosen === d ? 'rgba(251,191,36,0.15)' : '#1e293b', color: '#f1f5f9', fontSize: 24, fontWeight: 800, cursor: 'pointer' });
+  const keyStyle = (d) => ({ width: 72, height: 60, borderRadius: 12, border: '2px solid ' + (chosen === d ? '#fbbf24' : '#475569'), background: chosen === d ? 'rgba(251,191,36,0.15)' : '#1e293b', color: '#f1f5f9', fontSize: 24, fontWeight: 800, cursor: 'pointer' });
 
   return (
     <Panel title="Sand Timer Race" caption={refill ? 'Tap a sand timer to flip it. When the sand runs out, you can flip it again.' : 'Tap a sand timer to flip it. The sand falls while the animal goes. When the animal is done, its timer stops.'}>
