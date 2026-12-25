@@ -3510,6 +3510,19 @@ export interface SkidSteerYardMetrics extends BasePrimitiveMetrics {
   averageAttemptsPerChallenge: number;
 }
 
+export interface WorldGlobeMetrics extends BasePrimitiveMetrics {
+  type: 'world-globe';
+  challengeType: 'find_place' | 'true_size' | 'place_piece' | 'name_place' | 'mystery_place' | 'fly_in' | 'neighbors';
+  totalChallenges: number;
+  correctCount: number;
+  attemptsCount: number;
+  firstTryCount: number;
+  /** Places shown on the tour before the first ask. */
+  placesMet: number;
+  overallAccuracy: number;
+  averageAttemptsPerChallenge: number;
+}
+
 export interface MapExplorerMetrics extends BasePrimitiveMetrics {
   type: 'map-explorer';
   challengeType: 'find_by_direction' | 'name_direction' | 'build_route' | 'find_on_globe' | 'world_direction';
@@ -4093,6 +4106,7 @@ export type PrimitiveMetrics =
   | SkidSteerYardMetrics
   | MachineWorkshopMetrics
   | BodyWorkshopMetrics
+  | WorldGlobeMetrics
   | MapExplorerMetrics
   | EcosystemDioramaMetrics
   // Creation

@@ -194,6 +194,7 @@ import WaveTank from '../primitives/visual-primitives/physics/WaveTank';
 // History Primitives
 import CauseEffectChain from '../primitives/visual-primitives/history/CauseEffectChain';
 import EraExplorer from '../primitives/visual-primitives/history/EraExplorer';
+import WorldGlobe from '../primitives/visual-primitives/history/WorldGlobe';
 import MapExplorer from '../primitives/visual-primitives/history/MapExplorer';
 // Literacy Primitives (Wave 1 - K-6 ELA)
 import ParagraphArchitect from '../primitives/visual-primitives/literacy/ParagraphArchitect';
@@ -2074,6 +2075,15 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
   'era-explorer': {
     component: EraExplorer,
     sectionTitle: 'Era Explorer',
+    showDivider: true,
+    dividerStyle: 'left',
+    allowMultiple: true,
+    containerClassName: 'max-w-6xl mx-auto mb-20',
+    supportsEvaluation: true,
+  },
+  'world-globe': {
+    component: WorldGlobe,
+    sectionTitle: 'World Globe',
     showDivider: true,
     dividerStyle: 'left',
     allowMultiple: true,

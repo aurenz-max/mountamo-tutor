@@ -185,7 +185,8 @@ def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) ->
     credit = "Say yes and the good thing that just happened, in one short, happy sentence of ten words at most, without listing every part or saying that it was checked. Then stop: the app moves on, so say nothing about what comes next."
     checked = (workspace.get("lastResponse") or {}).get("correct") if task.get("phase") == "checked" else None
     if checked is True:
-        return f"Their try is right. {credit}"
+        return f"Their try is right. {credit}" + ("" if alone else " If they are only talking, answer in a few happy words: this one is done, so there "
+                                                  "is nothing left to try or work out.")
     # A checked try that was wrong leaves the item open: the child is still on it, and often says so ("I'm stuck").
     if task.get("phase") != "working" and checked is not False:
         return ""
@@ -251,8 +252,10 @@ Every word you produce is spoken to the child, in English. No lead-in, no greeti
 
 def just_the_line(line: str, grade_level: str) -> Dict[str, str]:
     """A reply that is one exact line. The words to say when a task opens sat under a page of notes, and three of four first tasks were
-    never said: "Start with the boxes on the picture. Tap the letter you want to see" for "Find the letter S" (real screens, 2026-12-23)."""
-    return {"instructions": alone(grade_level), "text": f"Say exactly this to the child, every word of it, and nothing else:\n\"{line}\""}
+    never said: "Start with the boxes on the picture. Tap the letter you want to see" for "Find the letter S" (real screens, 2026-12-23).
+    `again` asks for the same line when the model turned the first request down: "I can't do it exactly as written" (2026-12-24)."""
+    return {"instructions": alone(grade_level), "text": f"Say exactly this to the child, every word of it, and nothing else:\n\"{line}\"",
+            "again": f"It is your turn in the game. These are your words, Pip. Say them to the child:\n\"{line}\""}
 
 
 NOT_YET = ("Uh-oh, not yet! Try again!", "Hmm, not quite! One more try!", "Not yet! Let's have another go!")
@@ -309,7 +312,8 @@ def just_the_facts(state: Optional[Dict[str, Any]], grade_level: str, helped: An
     if demand.get("constraints") and not right:
         facts.append(f"Keep to this: {demand['constraints']}")
     words = "one sentence, ten words at most" if right else "two short sentences, twenty words at most in all"
-    return {"instructions": alone(grade_level),
+    # `praise`: said once more when the child talked over its start (openai_live.py).
+    return {"instructions": alone(grade_level), **({"praise": "yes"} if right else {}),
             "text": "\n".join(facts) + f"\n\nThese facts are for you; the child hears only your line. Your line: {reply} Use {words}."}
 
 

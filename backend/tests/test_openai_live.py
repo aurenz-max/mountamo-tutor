@@ -13,6 +13,7 @@ from app.services import ai_types as types
 
 from app.services import ai_provider, openai_live
 from app.services.live_runtime_tools import runtime_tool
+from app.services.tutor_instructions import just_the_line
 
 
 class Socket:
@@ -75,8 +76,8 @@ def seen(s):
     return out
 
 
-def created(i="r1"):
-    return {"type": "response.created", "response": {"id": i}}
+def created(i="r1", app=False):
+    return {"type": "response.created", "response": {"id": i, **({"metadata": {"asked_by": "app"}} if app else {})}}
 
 
 def audio(i="r1", ms=100, item="a1"):
@@ -822,6 +823,70 @@ def test_a_reply_that_gets_only_its_line():
     run(scenario)
 
 
+REFUSAL = ["I", " can\u2019t", " do", " it", " exactly", " as written, but I can help with something fun instead."]
+
+
+def test_a_reply_that_turns_the_line_down_is_never_heard_and_the_line_is_asked_for_in_other_words():
+    """Fence the Sheep opened with "I can't do it exactly as written, but I can help with something fun instead." (2026-12-24)."""
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line("Two sheep! One fence round them both!", "preschool"))
+        await server(created(), audio(), *(words(w) for w in REFUSAL), audio(), done(status="cancelled"))
+        assert seen(s) == [] and "response.cancel" in ws.kinds()
+        assert {"type": "conversation.item.delete", "item_id": "a1"} in ws.sent
+        asks = [e["response"]["input"][0]["content"][0]["text"] for e in ws.sent if e["type"] == "response.create"]
+        assert len(asks) == 2 and "exactly" not in asks[1] and "Two sheep! One fence round them both!" in asks[1]
+        await server(created("r2"), audio("r2", item="a2"), words("Two sheep!", "r2"), done("r2"))
+        assert [x for x in seen(s) if x != "session_resumption_update"] == ["audio", "tutor:Two sheep!", "turn_complete"]
+        assert not any("can't" in t["text"] or "\u2019t" in t["text"] for t in s.history)
+        # The next line is asked for the usual way.
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line("Three sheep!", "preschool"))
+        assert "Say exactly this" in ws.sent[-1]["response"]["input"][0]["content"][0]["text"]
+    run(scenario)
+
+
+def test_turned_down_twice_the_turn_ends_in_silence():
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="Hello")
+        for r in ("r1", "r2"):
+            await server(created(r), audio(r, item=r), words("I'm sorry, but I can't help with that.", r), done(r))
+        assert seen(s) == ["turn_complete"] and ws.kinds().count("response.create") == 2
+    run(scenario)
+
+
+def test_a_child_who_talks_while_a_reply_is_weighed_hears_none_of_it():
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="Hello")
+        await server(created(), audio(), words("I can't"))
+        await speak(s)
+        await server(words(" do it exactly as written"), done(status="cancelled"))
+        assert "audio" not in seen(s) and ws.kinds().count("response.create") == 2
+    run(scenario)
+
+
+@pytest.mark.parametrize("line", [
+    "I can't hear you! Say it again!", "I can't tell you, but I can help you start!", "I can't do it for you, but let's start together!",
+    "I can't find my sheep! Can you help?", "I can't do it! Can you?", "Sorry, I can't say it for you, but you can!", "I see two sheep!", "I'm so happy! You did it!",
+    "Two sheep! One fence round them both!", "I",
+])
+def test_what_pip_may_say_is_heard_whole(line):
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="Hello")
+        parts = line.split(" ")
+        await server(created(), audio(), *(words(w + " ") for w in parts), audio(), done())
+        got = seen(s)
+        assert "".join(x[6:] for x in got if x.startswith("tutor:")).split() == parts and got.count("audio") == 2
+        assert ws.kinds().count("response.create") == 1
+    run(scenario)
+
+
+@pytest.mark.parametrize("line", [
+    "I can't do it exactly as written, but I can help with something fun instead.", "I cannot say that word for word.", "Sorry, I can't do that.",
+    "I'm not able to help with that.", "I can't do that, but I can help with a game!", "As an AI, I can't draw a fence.",
+])
+def test_the_ways_a_model_turns_a_request_down(line):
+    assert openai_live.DECLINES.match(line)
+
+
 def test_the_watched_screen_is_a_note_from_the_first_update():
     async def scenario(s, ws, server):
         await s.send_tool_response(function_responses=[types.FunctionResponse(id="watch", name="observe_runtime", response={"n": 1}, scheduling="SILENT")])
@@ -861,3 +926,171 @@ def test_a_sound_held_on_purpose_is_heard_whole():
         got = seen(s)
         assert got.count("audio") == 10 and "turn_complete" in got and "interrupted" not in got
     run(go)
+
+
+COMMITTED = {"type": "input_audio_buffer.committed", "item_id": "u1"}
+PRAISE = {"instructions": "Be Pip.", "text": "Their try is right.", "praise": "yes"}
+
+
+def asked_lines(ws):
+    return [e["response"]["input"][0]["content"][0]["text"] for e in ws.sent if e["type"] == "response.create" and "response" in e]
+
+
+def test_a_praise_that_came_while_the_child_talked_is_said_when_they_stop():
+    """Hide by Color, 2026-12-24: sent 0.7 s into the child's turn, the praise was never heard."""
+    async def scenario(s, ws, server):
+        await server(STARTED)
+        await s.send_realtime_input(text="The board checked it: right.", alone=PRAISE)
+        assert asked_lines(ws) == []
+        # The child stops and starts again at once: OpenAI's reply is cancelled before it begins.
+        await server(STOPPED, COMMITTED, STARTED, created(), done(status="cancelled"))
+        assert asked_lines(ws) == []
+        await server(STOPPED, {**COMMITTED, "item_id": "u2"}, created("r2"))
+        assert ws.sent[-1] == {"type": "response.cancel", "response_id": "r2"}
+        await server(audio("r2"), words("Tell me more", "r2"), done("r2", status="cancelled"))
+        assert asked_lines(ws) == ["Their try is right."]
+        await server(heard("yay"), {**heard("yay"), "item_id": "u2"}, created("r3", app=True), audio("r3"), words("Yes, you hid Froggy!", "r3"), done("r3"))
+        got = seen(s)
+        assert "tutor:Yes, you hid Froggy!" in got and "tutor:Tell me more" not in got and got.count("turn_complete") == 1
+        # Heard, so the child's next words get an answer of their own.
+        await server(STARTED, STOPPED, {**COMMITTED, "item_id": "u3"}, created("r4"), words("Hi!", "r4"))
+        assert ws.kinds()[-1] != "response.cancel" and len(asked_lines(ws)) == 1
+    run(scenario, manual=False)
+
+
+def test_a_line_stopped_before_any_sound_is_said_when_the_child_stops():
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line("Find S.", "K"))
+        await server(created(app=True), STARTED, done(status="cancelled"), STOPPED, COMMITTED, created("r2"), done("r2", status="cancelled"))
+        assert len(asked_lines(ws)) == 2 and asked_lines(ws)[0] == asked_lines(ws)[1]
+    run(scenario, manual=False)
+
+
+def test_an_owed_line_does_not_wait_for_a_reply_openai_never_starts(monkeypatch):
+    monkeypatch.setattr(openai_live, "OWED_WAIT_S", 0.02)
+
+    async def scenario(s, ws, server):
+        await server(STARTED)
+        await s.send_realtime_input(text="right", alone=PRAISE)
+        await server(STOPPED, COMMITTED)
+        assert asked_lines(ws) == []
+        await asyncio.sleep(0.05)
+        assert asked_lines(ws) == ["Their try is right."]
+    run(scenario, manual=False)
+
+
+@pytest.mark.parametrize("alone,again", [(PRAISE, 1), (just_the_line("Find S.", "K"), 0)])
+def test_a_praise_talked_over_at_its_start_is_said_once_more_and_no_more(alone, again):
+    """Fence the Sheep, 2026-12-24: one word over the praise got "I heard you spot a change, let's figure out what it should do"."""
+    async def talk_over(s, server, n):
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        await server(STARTED)
+        for _ in range(6):
+            await s.send_realtime_input(audio=sound(0.2))
+        await server(STOPPED, {**COMMITTED, "item_id": f"u{n}"}, created(f"theirs{n}"), done(f"theirs{n}", status="cancelled"))
+        await s.send_realtime_input(activity_end=types.ActivityEnd())
+
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="right", alone=alone)
+        await server(created(app=True), audio(ms=6000), words("Yes, the sheep are inside!"), done())
+        await talk_over(s, server, 1)
+        assert len(asked_lines(ws)) == 1 + again
+        if again:
+            await server(created("r2", app=True), audio("r2", ms=6000, item="a2"), words("Yes!", "r2"), done("r2"))
+            await talk_over(s, server, 2)
+            assert len(asked_lines(ws)) == 2
+    run(scenario, manual=False)
+
+
+def test_a_new_tasks_line_takes_the_place_of_an_answer_nobody_has_heard():
+    """Hide by Color, 2026-12-24: a turn with no words was answered with Kitty's task, and then the task's own line said it again."""
+    async def unheard(s, ws, server):
+        await server(STARTED, STOPPED, COMMITTED, created())
+        assert await s.drop_unheard_answer() is True
+        await server(audio(), words("Kitty wants to hide, so touch the cat."), heard(""))
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line("Which colour hides Kitty?", "K"))
+        await server(done(status="cancelled"), created("r2", app=True), audio("r2"), words("Which colour hides Kitty?", "r2"), done("r2"))
+        got = seen(s)
+        assert [x for x in got if x.startswith("tutor:")] == ["tutor:Which colour hides Kitty?"] and "interrupted" not in got
+
+    async def not_started_yet(s, ws, server):
+        await server(STARTED, STOPPED, COMMITTED)
+        assert await s.drop_unheard_answer() is True
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line("Which colour hides Kitty?", "K"))
+        await server(created(), done(status="cancelled"))
+        assert len(asked_lines(ws)) == 1
+
+    async def already_heard(s, ws, server):
+        await server(STARTED, STOPPED, COMMITTED, created(), audio(), words("Kitty wants to hide."))
+        assert await s.drop_unheard_answer() is False
+
+    async def the_apps_own_line(s, ws, server):
+        await s.send_realtime_input(text="right", alone=PRAISE)
+        await server(created(app=True))
+        assert await s.drop_unheard_answer() is False
+    for scenario in (unheard, not_started_yet, already_heard, the_apps_own_line):
+        run(scenario, manual=False)
+
+
+def test_openais_reply_is_told_from_the_apps_whatever_order_the_events_come_in():
+    async def the_old_reply_ends_late(s, ws, server):
+        await s.send_realtime_input(text="right", alone=PRAISE)
+        await server(created(app=True), STARTED, STOPPED, COMMITTED, done(status="cancelled"), created("r2"))
+        assert ws.sent[-1] == {"type": "response.cancel", "response_id": "r2"}
+        await server(done("r2", status="cancelled"))
+        assert len(asked_lines(ws)) == 2
+
+    async def both_at_once(s, ws, server):
+        await s.send_realtime_input(text="right", alone=PRAISE)
+        await server(created("theirs"), {"type": "error", "error": {"code": "conversation_already_has_active_response", "event_id": "ask"}},
+                     words("Tell me more", "theirs"), done("theirs", status="cancelled"))
+        assert len(asked_lines(ws)) == 2 and "tutor:Tell me more" not in seen(s)
+    for scenario in (the_old_reply_ends_late, both_at_once):
+        run(scenario, manual=False)
+
+
+def test_a_second_task_line_waits_for_a_praise_that_is_owed():
+    async def scenario(s, ws, server):
+        await server(STARTED)
+        await s.send_realtime_input(text="right", alone=PRAISE)
+        await server(STOPPED, COMMITTED)
+        assert await s.drop_unheard_answer() is False
+    run(scenario, manual=False)
+
+
+def test_through_the_endpoint_a_new_task_is_said_once_when_a_noise_was_being_answered(monkeypatch):
+    """The whole path of the Kitty case: the gate, the adapter and what the page is sent."""
+    got = []
+
+    async def openai_side(ws):
+        async def say(*events):
+            for e in events:
+                await ws.send(json.dumps(e))
+        async for raw in ws:
+            e = json.loads(raw)
+            got.append(e)
+            if e["type"] == "session.update":
+                await say({"type": "session.created"}, {"type": "session.updated"})
+            elif e["type"] == "input_audio_buffer.append" and sum(x["type"] == "input_audio_buffer.append" for x in got) == 1:
+                await say(STARTED, STOPPED, COMMITTED, created("theirs"))
+            elif e["type"] == "response.cancel":
+                await say(audio("theirs"), words("Kitty wants to hide, so touch the cat.", "theirs"), done("theirs", status="cancelled"))
+            elif e["type"] == "response.create":
+                await say(created("ours", app=True), audio("ours", item="a2"), words("Which colour hides Kitty?", "ours"), done("ours"), heard(""))
+
+    said, kinds = [], []
+    with tutor_endpoint(monkeypatch, openai_side, "semantic_vad") as c:
+        while c.receive_json()["type"] != "auth_success":
+            pass
+        c.send_json({"type": "activity_start"})
+        c.send_json({"type": "audio", "data": base64.b64encode(BLOB.data).decode()})
+        c.send_json({"type": "activity_end"})
+        time.sleep(0.2)
+        c.send_json({"type": "text", "content": "A task opened.", "end_of_turn": True, "say": "Which colour hides Kitty?"})
+        while not kinds or kinds[-1] != "ai_turn_end":
+            m = c.receive_json()
+            kinds.append(m["type"])
+            if m["type"] == "ai_transcription" and m["content"]:
+                said.append(m["content"])
+    assert said == ["Which colour hides Kitty?"] and "ai_interrupted" not in kinds
+    assert [e["response_id"] for e in got if e["type"] == "response.cancel"] == ["theirs"]

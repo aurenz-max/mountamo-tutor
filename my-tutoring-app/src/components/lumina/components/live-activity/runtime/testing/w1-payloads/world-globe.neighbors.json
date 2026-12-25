@@ -1,0 +1,85 @@
+{
+ "source": "generated through /api/lumina, 2026-12-24",
+ "primitiveId": "world-globe",
+ "evalMode": "neighbors",
+ "data": {
+  "title": "Western State Borders",
+  "description": "Explore the western states and see how their borders fit together!",
+  "challenges": [
+   {
+    "id": "globe-1",
+    "type": "neighbors",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "nevada",
+    "instruction": "Tap every state that touches Nevada. Then press Check.",
+    "wonder": "Nevada has dry valleys and mountain ranges, and blue Lake Tahoe sits along its western edge."
+   },
+   {
+    "id": "globe-2",
+    "type": "neighbors",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "montana",
+    "instruction": "Tap every state that touches Montana. Then press Check.",
+    "wonder": "Montana's Rocky Mountains hold glacier-carved lakes where grizzly bears roam."
+   },
+   {
+    "id": "globe-3",
+    "type": "neighbors",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "idaho",
+    "instruction": "Tap every state that touches Idaho. Then press Check.",
+    "wonder": "Idaho's Snake River winds through deep Hells Canyon, while farms grow many potatoes."
+   },
+   {
+    "id": "globe-4",
+    "type": "neighbors",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "california",
+    "instruction": "Tap every state that touches California. Then press Check.",
+    "wonder": "California's giant sequoias grow so wide that several children holding hands can circle some trunks."
+   },
+   {
+    "id": "globe-5",
+    "type": "neighbors",
+    "scope": {
+     "kind": "state",
+     "parent": "USA"
+    },
+    "targetId": "massachusetts",
+    "instruction": "Tap every state that touches Massachusetts. Then press Check.",
+    "wonder": "In Massachusetts, cranberries grow in bogs that farmers flood during harvest."
+   }
+  ],
+  "challengeType": "neighbors",
+  "tour": [
+   {
+    "id": "nevada",
+    "fact": "Nevada has dry valleys and mountain ranges, and blue Lake Tahoe sits along its western edge."
+   },
+   {
+    "id": "montana",
+    "fact": "Montana's Rocky Mountains hold glacier-carved lakes where grizzly bears roam."
+   },
+   {
+    "id": "idaho",
+    "fact": "Idaho's Snake River winds through deep Hells Canyon, while farms grow many potatoes."
+   },
+   {
+    "id": "california",
+    "fact": "California's giant sequoias grow so wide that several children holding hands can circle some trunks."
+   }
+  ]
+ }
+}

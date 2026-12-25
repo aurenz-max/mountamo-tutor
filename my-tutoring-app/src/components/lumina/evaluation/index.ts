@@ -70,6 +70,7 @@ export type {
   SkidSteerYardMetrics,
   MachineWorkshopMetrics,
   BodyWorkshopMetrics,
+  WorldGlobeMetrics,
   MapExplorerMetrics,
   EcosystemDioramaMetrics,
   // Creation metrics
