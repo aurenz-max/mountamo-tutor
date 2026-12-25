@@ -56,8 +56,8 @@ function Display({ params, lumina }) {
   const pile = inside(250, 328);
   const snow = inside(322, 40);
   const falling = inside(232, 312);
-  const sky = { winter: '#24324c', spring: '#174a73', summer: '#0c3d80', fall: '#2f2b52' }[season];
-  const grass = snow ? '#cbd8ec' : season === 'fall' ? '#4d441b' : '#17603a';
+  const sky = { winter: '#4c6a96', spring: '#3a86cc', summer: '#1f68b8', fall: '#3f6fa8' }[season];
+  const grass = snow ? '#cbd8ec' : season === 'fall' ? '#4d441b' : '#23703f';
 
   const met = { 'leaf-pile': pile && season === 'fall', snow, apples: red && apples > 0, spring: season === 'spring' }[want];
   const key = (() => {
@@ -180,7 +180,7 @@ function Display({ params, lumina }) {
           </g>
           <g className="tyCloud"><Art.Cloud x={328} y={64} s={0.95} /></g>
           {season === 'spring' && Array.from({ length: 8 }, (_, k) => <line key={k} className="tyRain" x1={300 + k * 9} y1="92" x2={296 + k * 9} y2="104" stroke="#60a5fa" strokeWidth="2.5" strokeLinecap="round" style={{ animationDelay: (k * 0.11).toFixed(2) + 's' }} />)}
-          <path d="M 220 330 Q 360 270 500 310 T 680 290 V 400 H 220 Z" fill={snow ? '#9fb2cd' : season === 'fall' ? '#5d6330' : '#1f6a4a'} opacity="0.8" style={{ transition: 'fill .8s ease' }} />
+          <path d="M 220 330 Q 360 270 500 310 T 680 290 V 400 H 220 Z" fill={snow ? '#9fb2cd' : season === 'fall' ? '#5d6330' : '#2f8a5c'} opacity="0.8" style={{ transition: 'fill .8s ease' }} />
           <path d={`M 0 ${GROUND - 10} Q 340 ${GROUND - 24} ${W} ${GROUND - 10} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 14 Q 0 ${H} 0 ${H - 14} Z`} fill={grass} style={{ transition: 'fill .8s ease' }} />
           {!snow && Array.from({ length: 30 }, (_, k) => <path key={k} d={`M ${236 + k * 15} ${448 - (k % 3) * 5} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill={season === 'fall' ? '#65a30d' : '#15803d'} />)}
           {season === 'spring' && [270, 330, 540, 610, 640].map((x, k) => <g key={k} transform={`translate(${x} ${420 + (k % 2) * 14})`}>{[0, 72, 144, 216, 288].map(a => <circle key={a} cx="0" cy="-5" r="5" fill={k % 2 ? '#fde047' : '#f9a8d4'} transform={`rotate(${a})`} />)}<circle r="3" fill="#f59e0b" /></g>)}
