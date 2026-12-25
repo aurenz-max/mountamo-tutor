@@ -564,8 +564,10 @@ const some = (list, n = 160) => (list.length <= n ? list : Array.from({ length: 
  * began. It is drawn once, or twice when it turns (its light at the start and at the end). A piece with `when: [a, b]` is there only from
  * time a to time b (0..1; past the end when a > b). A `loose` piece (a tumbling stone) shades nothing and may turn further before it is drawn afresh.
  * A piece with `blink: 0` or `1` is a lamp that is lit half the time.
+ *
+ * `once`: the thing changes (a seed grows) and stays as it is at the end. There a piece with `when: [a, 1]` stays too.
  */
-function film({ seconds, frames, build, turn = 9, slip = 2.2 }, cam) {
+function film({ seconds, frames, build, turn = 9, slip = 2.2, once = false }, cam) {
   const at = Array.from({ length: frames + 1 }, (_, k) => build(k / frames).solids), first = at[0], P = cam.project;
   if (at.some(l => l.length !== first.length)) throw new Error('the moving model gains or loses pieces, so they cannot be matched');
   const pct = (k, n = frames) => +((k / n) * 100).toFixed(2);
@@ -574,8 +576,9 @@ function film({ seconds, frames, build, turn = 9, slip = 2.2 }, cam) {
   const rules = [], times = new Map(), cuts = new Set();
   /** A class for what is there only part of the time. */
   const shownIn = ([a, b]) => {
+    if (once && b >= 1) b = 2;
     const k = `${a}-${b}`, v = (on) => `{visibility:${on ? 'visible' : 'hidden'}}`;
-    if (!times.has(k)) { const n = `w${times.size}`, wrap = a > b; times.set(k, n); rules.push(`@keyframes ${n}{0%${v(shown([a, b], 0))}${pct(Math.min(a, b), 1)}%${v(!wrap)}${pct(Math.max(a, b), 1)}%${v(wrap)}100%${v(wrap)}}.${n}{animation:${n} ${seconds}s step-end infinite${shown([a, b], 0) ? '' : ';visibility:hidden'}}`); }
+    if (!times.has(k)) { const n = `w${times.size}`, wrap = a > b; times.set(k, n); rules.push(`@keyframes ${n}{0%${v(shown([a, b], 0))}${pct(Math.min(a, b), 1)}%${v(!wrap)}${b === 2 ? `100%${v(true)}` : `${pct(Math.max(a, b), 1)}%${v(wrap)}100%${v(wrap)}`}}.${n}{animation:${n} ${seconds}s step-end infinite${shown([a, b], 0) ? '' : ';visibility:hidden'}}`); }
     return times.get(k);
   };
   const still = [], groups = new Map(), looped = new Map(), reachOf = [];
@@ -609,6 +612,13 @@ function film({ seconds, frames, build, turn = 9, slip = 2.2 }, cam) {
 
   const teams = [...groups.values()].map(list => ({ list, pts: at.map(l => some(list.flatMap(i => vertsOf(l[i]))).map(P)), way: at.map(l => basis(vertsOf(l[list[0]]), pose(first[list[0]]))) }));
   teams.forEach(t => t.pts.forEach(p => reachOf.push(...p)));
+  // A blade seen from its edge has no width to stretch, so while it opens it is only slid along until it is drawn afresh.
+  const carried = (a, b) => {
+    const { m } = fit(a, b);
+    if (!once || (Math.max(...m.slice(0, 4).map(Math.abs)) < 1.8 && m[0] * m[3] - m[1] * m[2] > 0.3)) return m;
+    const mid = (l) => [0, 1].map(i => l.reduce((s, p) => s + p[i], 0) / l.length), [p, q] = [mid(a), mid(b)];
+    return [1, 0, 0, 1, +(q[0] - p[0]).toFixed(2), +(q[1] - p[1]).toFixed(2)];
+  };
   const passing = [], floors = [], seenIn = new Map();
   /** The rule that shows a drawing from frame i to frame j. */
   const during = (i, j) => {
@@ -629,7 +639,7 @@ function film({ seconds, frames, build, turn = 9, slip = 2.2 }, cam) {
       const rests = t.pts.slice(from, j + 1).every(l => l.every((p, q) => Math.hypot(p[0] - t.pts[d][q][0], p[1] - t.pts[d][q][1]) < 0.15));
       const carryBy = (name, a, to) => {
         const runs = [];
-        if (!rests) { const keys = []; for (let k = from; k <= j; k++) keys.push(`${pct(k)}%{transform:matrix(${fit(a, to(k)).m.join()})}`); rules.push(`@keyframes ${name}{${keys.join('')}}`); runs.push(`${name} ${seconds}s linear infinite`); }
+        if (!rests) { const keys = []; for (let k = from; k <= j; k++) keys.push(`${pct(k)}%{transform:matrix(${carried(a, to(k)).join()})}`); rules.push(`@keyframes ${name}{${keys.join('')}}`); runs.push(`${name} ${seconds}s linear infinite`); }
         if (!whole) runs.push(during(from, j));
         rules.push(`.${name}{${runs.length ? `animation:${runs.join()}` : ''}${from ? ';visibility:hidden' : ''}}`);
       };
@@ -644,5 +654,5 @@ function film({ seconds, frames, build, turn = 9, slip = 2.2 }, cam) {
   });
   for (const b of [0, 1]) if (still.some(s => s.blink === b)) { rules.push(`@keyframes b${b}{0%{visibility:${b ? 'hidden' : 'visible'}}50%{visibility:${b ? 'visible' : 'hidden'}}100%{visibility:${b ? 'hidden' : 'visible'}}}.b${b}{animation:b${b} .9s step-end infinite}`); }
   const css = `<style>${rules.join('')}@media (prefers-reduced-motion:reduce){g,path{animation:none!important}}#still:target *{animation:none!important}</style>`;
-  return { still, passing, among: (k) => at[k], floors, css: rules.length ? css : '', reachOf };
+  return { still, passing, among: (k) => at[k], floors, css: rules.length ? (once ? css.replaceAll(' infinite', ' both') : css) : '', reachOf };
 }

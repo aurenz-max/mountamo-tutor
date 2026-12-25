@@ -219,7 +219,8 @@ function areaOf(d) {
 /** A mark smaller than this (an eye, its glint) has no line, which would cover it. */
 const TINY = 170;
 
-export function toSvg(frames, box, { seconds, q: Q = 2 } = {}) {
+/** `once`: the frames are shown one time, and the last one stays. `pace` says at what share of the time each share of the frames comes, for a change that rests and then hurries. */
+export function toSvg(frames, box, { seconds, q: Q = 2, once = false, pace = (k) => k } = {}) {
   const [x, y, w, h] = box;
   /** The light round the body, then the body, with a bright line round each material. The fill goes over the line's inner half, so its width never flickers. */
   const art = ({ paths }, n = 0) => {
@@ -228,8 +229,8 @@ export function toSvg(frames, box, { seconds, q: Q = 2 } = {}) {
   };
   const head = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w * Q} ${h * Q}">`;
   if (frames.length === 1) return `${head}<g data-part="body" stroke-linejoin="round">${art(frames[0])}</g></svg>\n`;
-  const n = frames.length, pc = (i) => +((i / n) * 100).toFixed(3);
-  const css = `svg>g{visibility:hidden;animation:${seconds}s step-end infinite}` + frames.map((_, i) => `@keyframes f${i}{0%{visibility:${i ? 'hidden' : 'visible'}}${i ? `${pc(i)}%{visibility:visible}` : ''}${i < n - 1 ? `${pc(i + 1)}%{visibility:hidden}` : ''}}#f${i}{animation-name:f${i}}`).join('') + '#f0{visibility:visible}@media(prefers-reduced-motion:reduce){svg>g{animation:none!important}}';
+  const n = frames.length, pc = (i) => +(pace(i / n) * 100).toFixed(3);
+  const css = `svg>g{visibility:hidden;animation:${seconds}s step-end ${once ? 'both' : 'infinite'}}` + frames.map((_, i) => `@keyframes f${i}{0%{visibility:${i ? 'hidden' : 'visible'}}${i ? `${pc(i)}%{visibility:visible}` : ''}${i < n - 1 ? `${pc(i + 1)}%${once ? ',100%' : ''}{visibility:hidden}` : once ? '100%{visibility:visible}' : ''}}#f${i}{animation-name:f${i}}`).join('') + '#f0{visibility:visible}@media(prefers-reduced-motion:reduce){svg>g{animation:none!important}}';
   return `${head}<style>${css}</style>${frames.map((f, i) => `<g id="f${i}">${art(f, i)}</g>`).join('\n')}</svg>\n`;
 }
 
@@ -247,10 +248,10 @@ export function room(bodies, cam, pad = 14) {
 
 /** Draws a creature: `still` in fine steps of light, and `moving` as `frames` moments. Works on several moments at once. */
 export async function drawLiving(file, quick = false) {
-  const spec = (await import(pathToFileURL(file).href)).creature, cam = camera(spec.view), n = quick ? 0 : spec.motion?.frames ?? 0;
+  const spec = (await import(pathToFileURL(file).href)).creature, cam = camera(spec.view), n = quick ? 0 : spec.motion?.frames ?? 0, last = spec.motion?.once ? n - 1 : n;
   // The still has a frame of its own, so a spread wing in some other moment leaves no empty space round it.
-  const rest = room([spec.build(spec.still ?? 0)], cam), box = n ? room(Array.from({ length: n }, (_, i) => spec.build(i / n)), cam) : rest;
-  const jobs = [spec.still ?? 0, ...Array.from({ length: n }, (_, i) => i / n)], shots = [];
+  const rest = room([spec.build(spec.still ?? 0)], cam), box = n ? room(Array.from({ length: n }, (_, i) => spec.build(i / last)), cam) : rest;
+  const jobs = [spec.still ?? 0, ...Array.from({ length: n }, (_, i) => i / last)], shots = [];
   let next = 0;
   await Promise.all(Array.from({ length: Math.min(jobs.length, availableParallelism()) }, () => new Promise((done, fail) => {
     const w = new Worker(new URL(import.meta.url), { workerData: { living: file } }), give = () => { if (next < jobs.length) w.postMessage({ i: next, box: next ? box : rest, t: jobs[next++] }); else { w.terminate(); done(); } };

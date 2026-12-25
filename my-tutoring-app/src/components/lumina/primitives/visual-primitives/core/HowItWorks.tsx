@@ -34,6 +34,7 @@ import {
   LuminaPanel,
   LuminaPrompt,
   LuminaSectionLabel,
+  LuminaChange,
   LuminaThreeViews,
   answerStateClasses,
   surface,
@@ -112,6 +113,8 @@ export interface HowItWorksData {
 
   /** The thing the process is about, when Lumina can show it whole, in parts and inside (`things/views.ts`). */
   thing?: string;
+  /** The change the process is, when Lumina can play it (`things/changes.ts`). It shows the order, so it stays with the steps and not the questions. */
+  change?: string;
 
   /** The eval modes this session asks (the lesson's pin); absent: one question of each kind. */
   modes?: HowMode[];
@@ -856,6 +859,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
             <p className="text-slate-100 text-xl font-semibold text-center">{title}</p>
             {/* The dock above, the picture story as Pip's region. */}
             <PipDock />
+            {data.change && <LuminaChange change={data.change} />}
             <PipWorkspace className="flex justify-center gap-4 flex-wrap">
               {pSteps.map((s, i) => (
                 <div key={i} className="w-28 h-32 flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-white/15 bg-slate-800/60">
@@ -907,7 +911,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
         <>
           {/* The dock above, the steps as Pip's region while the learner reads. */}
           <PipDock />
-          {!pictures && data.thing && <LuminaThreeViews thing={data.thing} />}
+          {data.change ? <LuminaChange change={data.change} /> : data.thing && <LuminaThreeViews thing={data.thing} />}
           {/* ── Two-Column Layout: Timeline + Sidebar ── */}
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
             <PipWorkspace className="lg:col-span-2 space-y-2">

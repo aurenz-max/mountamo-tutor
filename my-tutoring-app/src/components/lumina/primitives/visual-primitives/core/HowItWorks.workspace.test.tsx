@@ -352,6 +352,16 @@ describe('the pure rules', () => {
   });
 });
 
+it('plays the change while the steps are read, and never beside the questions, which ask for its order', () => {
+  const h = mountWorkspace({ primitiveId: 'how-it-works', evalMode: 'sequence', instanceId: 'how-it-works', data: { ...data('sequence'), change: 'butterfly' } as never });
+  h.settle(1000);
+  const change = () => h.view.container.querySelector('[data-change="butterfly"]');
+  expect(change()).not.toBeNull();
+  start(h);
+  expect(change()).toBeNull();
+  h.close();
+});
+
 // Moved from the scripted reader-fit suite (HowItWorks.reader-fit.test.tsx, 2026-07-21) onto a bound mount.
 it('pre-reader: the picture story (read aloud), then the picture order with no Check button; a full tray checks itself', async () => {
   seam.evaluationContext = { lesson: 'test' };
