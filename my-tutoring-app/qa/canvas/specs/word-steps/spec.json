@@ -14,7 +14,8 @@
     "Three words, then four; then two long words, where a child who counts beats puts in too many; then five; then too many stones to start with.",
     "The wrong attempts leave a small word out, or count the beats of a long word.",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
+    "2026-12-25: no real animal stands beside a cartoon one. The third sentence is about helicopters, and the last one shows the watermelon."
   ],
   "problems": [
     {
@@ -109,11 +110,11 @@
     },
     {
       "params": {
-        "sentence": "Caterpillars wiggle",
-        "picture": "🐛",
+        "sentence": "Helicopters hover",
+        "picture": "🚁",
         "friend": "frog"
       },
-      "ask": "Long words now! A stone for each word: Caterpillars wiggle.",
+      "ask": "Long words now! A stone for each word: Helicopters hover.",
       "goal": "Two stones are in the water.",
       "proof": [
         {
@@ -220,7 +221,7 @@
     {
       "params": {
         "sentence": "Elephants eat watermelon",
-        "picture": "🐘",
+        "picture": "🍉",
         "friend": "lion",
         "start": 6
       },

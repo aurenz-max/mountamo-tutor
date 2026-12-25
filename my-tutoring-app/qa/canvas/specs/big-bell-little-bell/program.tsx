@@ -3,7 +3,7 @@ function Display({ params, lumina }) {
   // beam. A tap rings one: it swings and sounds, and stays marked with sound lines until another is rung. Every bell may
   // be tried as often as the child likes; the last one rung is the one that counts.
   // params.bells: 3 sizes left to right, 0 little, 1 middle, 2 big. params.want: the size that was asked for.
-  // params.friend: 'mouse' or a Buddy kind that listens. params.colors: the 3 bells' colours. params.sky: a tint on the sky.
+  // params.friend: the Buddy kind that listens. params.colors: the 3 bells' colours. params.sky: a tint on the sky.
   // It stands in the kit's Art.Scene (a meadow); a rung bell sends out a burst of notes, whichever bell it is.
   const W = 680, H = 460, bells = (Array.isArray(params.bells) && params.bells.length ? params.bells : [1, 2, 0]).slice(0, 3).map(Number), colors = params.colors || ['#facc15', '#f59e0b', '#fde047'];
   const [last, setLast] = useState(-1), [n, setN] = useState(0);
@@ -23,7 +23,7 @@ function Display({ params, lumina }) {
           {params.sky && <rect width={W} height={330} fill={params.sky} opacity="0.3" />}
           {[26, 654].map(x => <Art.Shadow key={x} x={x} y={390} w={60} />)}
           {[26, 654].map(x => <g key={x}><rect x={x - 14} y="26" width="28" height="364" rx="5" fill="#a8682f" stroke="#ffb26e" strokeWidth="4" /><rect x={x - 12} y="28" width="24" height="360" rx="4" fill={Art.fill.cylinder} /><path d={`M ${x - 6} 60 V 370`} stroke="#c98a4e" strokeWidth="4" /></g>)}<rect x="6" y="24" width="668" height="32" rx="8" fill="#a8682f" stroke="#ffb26e" strokeWidth="4" /><rect x="8" y="26" width="664" height="28" rx="7" fill={Art.fill.shade} /><path d="M 22 34 H 656" stroke="#c98a4e" strokeWidth="5" strokeLinecap="round" />
-          {params.friend === 'mouse' ? <g><Art.Shadow x={340} y={434} w={92} /><Drawn x="340" y="398" textAnchor="middle" dominantBaseline="central" fontSize="76">🐭</Drawn></g> : <Buddy kind={params.friend || 'bear'} x={340} y={446} size={0.72} mood={last >= 0 ? 'happy' : 'calm'} act={last >= 0 ? 'nod' : null} actKey={n} />}
+          <Buddy kind={params.friend || 'bear'} x={340} y={446} size={params.friend === 'mouse' ? 0.56 : 0.72} mood={last >= 0 ? 'happy' : 'calm'} act={last >= 0 ? 'nod' : null} actKey={n} />
         </g>
         {bells.map((b, i) => { const s = S[b], on = last === i; return <g key={i} id={'bell-' + i} onClick={() => ring(i)} style={{ cursor: 'pointer' }} transform={`translate(${X[i]} 56)`}><rect x="-98" y="0" width="196" height="256" fill="transparent" />
           <g style={{ pointerEvents: 'none' }}><g key={on ? n : 'still'} style={{ transformOrigin: '0px 0px', animation: on ? `bbSwing ${[0.7, 1, 1.5][b]}s ease-in-out` : 'none' }}><path d="M 0 0 V 34" stroke="#5b3413" strokeWidth="7" /><g transform={`translate(0 30) scale(${s})`}><circle cy="158" r="16" fill="#6b4a1a" stroke="#ffc46e" strokeWidth="4" /><path d="M 0 0 C 46 0 46 44 52 92 C 56 122 68 134 80 146 Q 0 166 -80 146 C -68 134 -56 122 -52 92 C -46 44 -46 0 0 0 Z" fill={colors[i]} stroke="#6b4a1a" strokeWidth="5" strokeLinejoin="round" /><path d="M 0 0 C 46 0 46 44 52 92 C 56 122 68 134 80 146 Q 0 166 -80 146 C -68 134 -56 122 -52 92 C -46 44 -46 0 0 0 Z" fill="url(#bbShine)" /><path d="M -56 112 Q 0 126 56 112" stroke="#6b4a1a" strokeWidth="4" fill="none" opacity="0.6" /></g></g>
