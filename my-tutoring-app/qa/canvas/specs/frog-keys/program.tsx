@@ -66,7 +66,11 @@ function Display({ params, lumina }) {
           <ellipse cx={PX(i)} cy="300" rx="58" ry="20" fill={Art.fill.shade} />
           <path d={`M ${PX(i)} 300 L ${PX(i) + 40} 286`} stroke="#38bdf8" strokeWidth="6" />
           {home === i && <g transform={`translate(${PX(i) + 30} 281)`}>{[0, 72, 144, 216, 288].map(a => <ellipse key={a} cy="-10" rx="7.5" ry="10" fill="#f9a8d4" stroke="#fbcfe8" strokeWidth="1.5" transform={`rotate(${a})`} />)}<circle r="5" fill="#fde047" /></g>}
-          {flies.includes(i) && <Drawn x={PX(i)} y="200" fontSize="54" textAnchor="middle">🪰</Drawn>}
+          {flies.includes(i) && <g transform={`translate(${PX(i)} 184)`}>
+            {[-1, 1].map(d => <ellipse key={d} cx={d * 13} cy="-10" rx="15" ry="8" fill="#e0f2fe" fillOpacity="0.85" stroke="#fff" strokeWidth="1.5" transform={`rotate(${d * -28} ${d * 13} -10)`} />)}
+            <ellipse cx="0" cy="2" rx="11" ry="14" fill="#334155" stroke="#cbd5e1" strokeWidth="2" />
+            {[-6, 6].map(x => <g key={x}><circle cx={x} cy="-9" r="6" fill="#fff" stroke="#334155" strokeWidth="1.5" /><circle cx={x} cy="-8" r="2.6" fill="#0f172a" /></g>)}
+          </g>}
         </g>)}
         <g style={{ transform: `translateX(${PX(at)}px)`, transition: 'transform .3s ease-out', pointerEvents: 'none' }}>
           <Buddy kind="frog" x={0} y={302} size={0.62} mood="happy" act={act.a} actKey={act.k} />

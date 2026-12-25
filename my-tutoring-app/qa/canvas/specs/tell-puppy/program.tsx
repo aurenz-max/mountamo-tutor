@@ -12,7 +12,7 @@ function Display({ params, lumina }) {
     banana: { words: [['banana']], say: 'banana', pic: '🍌' }, apple: { words: [['apple']], say: 'apple', pic: '🍎' }, hat: { words: [['hat', 'cap']], say: 'hat', pic: '🧢' },
     'red-ball': { words: [['red'], ['ball']], say: 'red ball', ball: '#ef4444' }, 'blue-ball': { words: [['blue'], ['ball']], say: 'blue ball', ball: '#3b82f6' },
     'red-car': { words: [['red'], ['car']], say: 'red car', pic: '🚗' }, bear: { words: [['bear', 'teddy']], say: 'teddy bear', pic: '🧸' },
-    duck: { words: [['duck', 'ducky']], say: 'duck', pic: '🦆' }, spoon: { words: [['spoon']], say: 'spoon', pic: '🥄' },
+    robot: { words: [['robot']], say: 'robot', pic: '🤖' }, spoon: { words: [['spoon']], say: 'spoon', pic: '🥄' },
   };
   const show = THINGS[params.show] ? params.show : 'ball';
   const cards = (Array.isArray(params.cards) ? params.cards : ['cup', 'ball', 'shoe']).filter(c => THINGS[c]).slice(0, 3);
