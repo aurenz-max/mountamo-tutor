@@ -389,6 +389,8 @@ const BUDDY_KINDS = {
   bunny: { fur: '#b9c4d6', belly: '#e8eef8', ear: 'long' },
   lion: { fur: '#f5b041', belly: '#fde9b5', ear: 'round', mane: '#a0522d', snout: true },
   frog: { fur: '#2fae63', belly: '#d9f99d', ear: 'none', frog: true },
+  mouse: { fur: '#94a3b8', belly: '#e2e8f0', ear: 'big', whiskers: true },
+  fox: { fur: '#e2662a', belly: '#fff1e0', ear: 'point', snout: true },
 };
 const BUDDY_CSS = '.lxb{transform-box:fill-box;transform-origin:50% 100%}'
   + '.lxb-jump{animation:lxbJump .8s ease-out}@keyframes lxbJump{0%{transform:none}15%{transform:scaleY(.88)}50%{transform:translateY(-70px)}80%{transform:none}90%{transform:scaleY(.94)}100%{transform:none}}'
@@ -406,7 +408,7 @@ const BUDDY_CSS = '.lxb{transform-box:fill-box;transform-origin:50% 100%}'
   + '@media (prefers-reduced-motion: reduce){.lxb,.lxb *{animation:none!important}}';
 
 /**
- * An animal friend. kind: 'bear'|'dog'|'cat'|'bunny'|'lion'|'frog'. mood: 'calm'|'happy'|'sad'|'sleepy'|'surprised'|'scared'|'cross'.
+ * An animal friend. kind: 'bear'|'dog'|'cat'|'bunny'|'lion'|'frog'|'mouse'|'fox'. mood: 'calm'|'happy'|'sad'|'sleepy'|'surprised'|'scared'|'cross'.
  * act: 'jump'|'spin'|'dance'|'wave'|'nod'|'shake'|'sleep'|'eat'|'hide'|null, played once each time actKey changes ('sleep' loops).
  * talking: true moves the mouth. Use it inside an <svg>; give it an id and onClick when the child can tap it.
  */
@@ -434,6 +436,7 @@ function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClic
     : m === 'sleepy' ? <ellipse cx="0" cy={my + 1} rx="4" ry="3.5" fill="#7f1d1d" />
     : <path d={'M -9 ' + (my - 1) + ' Q 0 ' + (my + 7) + ' 9 ' + (my - 1)} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" />;
   const ears = k.ear === 'round' ? [-30, 30].map((ex) => <g key={ex}><circle cx={ex} cy={-146} r="15" fill={fur} stroke={rim} strokeWidth="2.4" /><circle cx={ex} cy={-146} r="7" fill={k.belly} /></g>)
+    : k.ear === 'big' ? [-36, 36].map((ex) => <g key={ex}><circle cx={ex} cy={-146} r="24" fill={fur} stroke={rim} strokeWidth="2.4" /><circle cx={ex} cy={-146} r="14" fill="#f9a8d4" /></g>)
     : k.ear === 'point' ? [-1, 1].map((d) => <path key={d} d={'M ' + d * 14 + ' -146 L ' + d * 34 + ' -168 L ' + d * 38 + ' -128 Z'} fill={fur} stroke={rim} strokeWidth="2.4" strokeLinejoin="round" />)
     : k.ear === 'long' ? [-1, 1].map((d) => <g key={d}><ellipse cx={d * 16} cy={-180} rx="11" ry="34" fill={fur} stroke={rim} strokeWidth="2.4" transform={'rotate(' + d * 10 + ' ' + d * 16 + ' -150)'} /><ellipse cx={d * 16} cy={-178} rx="5" ry="24" fill="#fbcfe8" transform={'rotate(' + d * 10 + ' ' + d * 16 + ' -150)'} /></g>)
     : k.ear === 'flop' ? [-1, 1].map((d) => <ellipse key={d} cx={d * 38} cy={-112} rx="12" ry="26" fill="#8b5a2b" stroke={rim} strokeWidth="2.4" transform={'rotate(' + d * -14 + ' ' + d * 38 + ' -132)'} />)
@@ -465,7 +468,7 @@ function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClic
             {k.snout && <ellipse cx="0" cy="-99" rx="17" ry="13" fill={k.belly} />}
             {k.frog ? [-20, 20].map((ex) => <g key={ex}><circle cx={ex} cy={-138} r="9" fill="#fff" />{(m === 'sleepy' || act === 'sleep' || m === 'happy') ? <path d={'M ' + (ex - 6) + ' -138 q 6 ' + (m === 'happy' ? -7 : 5) + ' 12 0'} fill="none" stroke={ink} strokeWidth="3.5" strokeLinecap="round" /> : <circle cx={ex} cy={-137} r={m === 'scared' ? 3 : 5} fill={ink} />}</g>)
               : <g>{eye(-14)}{eye(14)}{brow(-14, -1)}{brow(14, 1)}</g>}
-            {!k.frog && <ellipse cx="0" cy="-106" rx="6" ry="4.5" fill={kind === 'cat' || kind === 'bunny' ? '#f472b6' : ink} />}
+            {!k.frog && <ellipse cx="0" cy="-106" rx="6" ry="4.5" fill={kind === 'cat' || kind === 'bunny' || kind === 'mouse' ? '#f472b6' : ink} />}
             {k.whiskers && [-1, 1].map((d) => <g key={d} stroke="#fff3d6" strokeWidth="1.8" strokeLinecap="round"><path d={'M ' + d * 14 + ' -102 L ' + d * 36 + ' -106'} /><path d={'M ' + d * 14 + ' -98 L ' + d * 36 + ' -94'} /></g>)}
             {(m === 'happy' || m === 'scared') && [-26, 26].map((cx) => <circle key={cx} cx={cx} cy={-100} r="6" fill="#fb7185" opacity={m === 'happy' ? 0.55 : 0} />)}
             <g className="lxb-mouth">{mouth}</g>
@@ -1299,7 +1302,7 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - Handle({ id, x, y, r, color, label, onDrag: ({x, y}) => void, onDrop: ({x, y}) => void, children }): inside an <svg>, a thing the child drags; positions are in the svg's viewBox units. With children it draws them at (x, y) instead of a round handle.
 - svgPoint(svgElement, pointerEvent): the event's position in the svg's viewBox units, for your own pointer handlers.
 - Colors: 'cyan' | 'amber' | 'emerald' | 'pink' | 'indigo' | 'rose' | 'slate' | 'white'.
-- Buddy({ id, kind: 'bear'|'dog'|'cat'|'bunny'|'lion'|'frog', x, y, size, mood: 'calm'|'happy'|'sad'|'sleepy'|'surprised'|'scared'|'cross', act: 'jump'|'spin'|'dance'|'wave'|'nod'|'shake'|'sleep'|'eat'|'hide', actKey, talking, onClick }): inside an <svg>, an animated animal friend standing on (x, y), about 170 units tall at size 1. Its face shows the mood; act plays once each time actKey changes ('sleep' loops). Use it for a character the child helps, feeds, wakes or tells what to do, instead of drawing your own. Its mood or act is the world's reply to what the child did, never a sign that the child is right.
+- Buddy({ id, kind: 'bear'|'dog'|'cat'|'bunny'|'lion'|'frog'|'mouse'|'fox', x, y, size, mood: 'calm'|'happy'|'sad'|'sleepy'|'surprised'|'scared'|'cross', act: 'jump'|'spin'|'dance'|'wave'|'nod'|'shake'|'sleep'|'eat'|'hide', actKey, talking, onClick }): inside an <svg>, an animated animal friend standing on (x, y), about 170 units tall at size 1. Its face shows the mood; act plays once each time actKey changes ('sleep' loops). Use it for a character the child helps, feeds, wakes or tells what to do, instead of drawing your own. Buddies are cartoons and the picture library's animals are true to life: never put both in one scene. Its mood or act is the world's reply to what the child did, never a sign that the child is right.
 - playNote(note, { voice: 'bell'|'xylophone'|'pipe'|'bird', len, loud }): note is 'C4'..'G5', 'low'|'middle'|'high', or hertz. playDrum('big'|'little'|'clap'|'shaker'|'tap', { loud }). playSound('pop'|'boing'|'chime'|'whoosh'|'splash'|'munch'|'snore'). Call them from a tap or an effect; never write your own AudioContext.
 - useBeat(bpm, on, { sound, beats }): a steady beat while on: { count, period, offset(at?) }; with sound, each beat plays that drum; with beats, it stops after that many. steadyTaps(tapTimes, period, tol): how many of the last taps (performance.now() times) keep that beat, each gap within tol (0.3) of the period.
 - useVoice({ soft, loud }): the child's voice, for a canvas worked by speaking up or speaking softly: { level 0-1, band 'quiet'|'soft'|'loud', ms (time in this band now), softMs, loudMs, reset }. The lesson shows the child it is listening while the hook is mounted. Count time in a band (ms, softMs, loudMs), never a single frame. The level is smoothed and the band holds through the short gaps between words, so a child saying a few words softly is one soft stretch; prefer softMs/loudMs (time added up across tries) over ms for a goal a child reaches by talking.

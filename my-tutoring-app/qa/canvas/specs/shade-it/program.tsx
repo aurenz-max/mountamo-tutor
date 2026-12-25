@@ -245,9 +245,9 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
           <linearGradient id="siSky" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0" stopColor="#0c1830" />
-            <stop offset="0.6" stopColor="#123a68" />
-            <stop offset="1" stopColor="#2373a0" />
+            <stop offset="0" stopColor="#0f4c9e" />
+            <stop offset="0.6" stopColor="#2474c6" />
+            <stop offset="1" stopColor="#69b1e6" />
           </linearGradient>
           <linearGradient id="siShade" x1="0" y1="0" x2="0" y2="1">
             <stop offset="0" stopColor="#ffffff" stopOpacity="0.18" />
@@ -268,8 +268,8 @@ function Display({ params, lumina }) {
         <rect width={W} height={H} fill="#0f172a" />
         <rect x="0" y="0" width={W} height={GY} fill="url(#siSky)" />
         {/* far hills in haze, then a fence */}
-        <path d={'M 0 ' + (GY - 40) + ' Q 120 ' + (GY - 90) + ' 250 ' + (GY - 52) + ' Q 380 ' + (GY - 20) + ' 470 ' + (GY - 70) + ' Q 590 ' + (GY - 110) + ' 680 ' + (GY - 56) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#164257" stroke="#67c5d8" strokeOpacity="0.6" strokeWidth="1.8" />
-        <path d={'M 0 ' + (GY - 18) + ' Q 160 ' + (GY - 46) + ' 330 ' + (GY - 22) + ' Q 500 ' + (GY - 2) + ' 680 ' + (GY - 30) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#15493d" stroke="#5fd6a4" strokeOpacity="0.75" strokeWidth="1.8" />
+        <path d={'M 0 ' + (GY - 40) + ' Q 120 ' + (GY - 90) + ' 250 ' + (GY - 52) + ' Q 380 ' + (GY - 20) + ' 470 ' + (GY - 70) + ' Q 590 ' + (GY - 110) + ' 680 ' + (GY - 56) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#2f6f92" stroke="#a5dcef" strokeOpacity="0.6" strokeWidth="1.8" />
+        <path d={'M 0 ' + (GY - 18) + ' Q 160 ' + (GY - 46) + ' 330 ' + (GY - 22) + ' Q 500 ' + (GY - 2) + ' 680 ' + (GY - 30) + ' L 680 ' + GY + ' L 0 ' + GY + ' Z'} fill="#226e4c" stroke="#86e3b0" strokeOpacity="0.75" strokeWidth="1.8" />
         {/* the Sun's path and its three places */}
         {sunMoves && <path d={'M ' + (CX - R) + ' ' + BY + ' A ' + R + ' ' + R + ' 0 0 1 ' + (CX + R) + ' ' + BY} fill="none" stroke="#94a3b8" strokeOpacity="0.5" strokeWidth="2" strokeDasharray="6 5" />}
         {sunMoves && STOPS.map(a => { const p = pathPt(a); return <circle key={a} id={'sun-' + a} cx={p.x} cy={p.y} r="30" fill="none" stroke="#cbd5e1" strokeOpacity="0.45" strokeWidth="2" strokeDasharray="6 5" />; })}

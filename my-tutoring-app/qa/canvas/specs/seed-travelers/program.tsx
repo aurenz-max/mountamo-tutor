@@ -130,13 +130,11 @@ function Display({ params, lumina }) {
           </g>}
           {here.includes('bird') && <g>
             <g transform="translate(192 160)" style={{ pointerEvents: 'none' }}><Art.Bounce play={moved.by === 'bird' ? moved.n : null} kind="hop">
-              <ellipse cx="0" cy="0" rx="22" ry="16" fill="#2563eb" /><path d="M -18 -4 L -38 -12 L -33 7 Z" fill="#1d4ed8" stroke="#bfdbfe" strokeWidth="2" strokeLinejoin="round" /><path d="M 8 -20 A 11 11 0 1 1 22 -4 Q 20 14 0 16 Q -22 15 -21 -2 Q -10 -16 8 -20 Z" fill="#2563eb" /><path d="M 8 -20 A 11 11 0 1 1 22 -4 Q 20 14 0 16 Q -22 15 -21 -2 Q -10 -16 8 -20 Z" fill={Art.fill.sheen} stroke="#bfdbfe" strokeWidth="2" strokeLinejoin="round" />
-              <path d="M -14 0 Q -2 -8 8 0 Q -2 12 -14 0 Z" fill="#1e40af" stroke="#93c5fd" strokeWidth="1.5" /><path d="M 6 12 Q 17 8 18 -2 Q 12 4 2 6 Z" fill="#fde68a" opacity="0.85" />
-              <circle cx="19" cy="-16" r="3.2" fill="#0f172a" /><circle cx="20" cy="-17" r="1.1" fill="#fff" /><path d="M 26 -15 L 38 -11 L 25 -8 Z" fill="#f59e0b" stroke="#fde68a" strokeWidth="1.2" strokeLinejoin="round" /></Art.Bounce></g>
+              <Drawn thing="bird" x="0" y="-2" textAnchor="middle" dominantBaseline="central" fontSize="66" lift /></Art.Bounce></g>
             <rect {...dnd.zone('bird')} x={MZ.bird.x} y={MZ.bird.y} width={MZ.bird.w} height={MZ.bird.h} fill="transparent" />
           </g>}
           {here.includes('dog') && <g>
-            <g style={{ pointerEvents: 'none' }}><g className="stTrot"><Buddy kind="dog" x={260} y={384} size={0.48} mood="happy" act={moved.by === 'dog' ? 'jump' : null} actKey={moved.n} /></g></g>
+            <g style={{ pointerEvents: 'none' }}><g className="stTrot"><Art.Shadow x={260} y={382} w={84} h={9} /><Art.Bounce play={moved.by === 'dog' ? moved.n : null} kind="hop"><Drawn x="260" y="342" textAnchor="middle" dominantBaseline="central" fontSize="96">🐕</Drawn></Art.Bounce></g></g>
             <rect {...dnd.zone('dog')} x={MZ.dog.x} y={MZ.dog.y} width={MZ.dog.w} height={MZ.dog.h} fill="transparent" />
           </g>}
           {list.map(seed)}
