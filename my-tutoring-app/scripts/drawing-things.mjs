@@ -17,6 +17,8 @@ const root = resolve(import.meta.dirname, '..'), library = resolve(root, '../bac
 const out = resolve(root, 'public/things'), lists = resolve(root, 'src/components/lumina/things'), listFile = resolve(lists, 'things-night.json'), dayFile = resolve(lists, 'things.json');
 /** Longest side in pixels: twice the largest size an activity shows a thing at. */
 const SIDE = 400;
+/** These fill a whole activity. */
+const LARGE = { 'child-with-hands': 1200 };
 const QUALITY = 0.86;
 /** Bump when the way copies are made changes, so all are made again. */
 const RECIPE = 1;
@@ -75,7 +77,7 @@ for (const p of pictures) {
     g.imageSmoothingQuality = 'high';
     g.drawImage(img, -x0 * s, -y0 * s, W * s, H * s);
     return { data: c.toDataURL('image/webp', quality).split(',')[1], w: cw, h: ch };
-  }, [given, web, SIDE, QUALITY]);
+  }, [given, web, LARGE[id] ?? SIDE, QUALITY]);
   const bytes = Buffer.from(small.data, 'base64');
   const name = `${id}-${createHash('sha256').update(bytes).digest('hex').slice(0, 8)}.webp`;
   writeFileSync(resolve(out, name), bytes);

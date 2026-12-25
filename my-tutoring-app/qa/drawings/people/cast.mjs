@@ -29,6 +29,12 @@ const feelingsOf = (child) => Object.fromEntries(FELT.map(([names, looks], i) =>
 const things = (cells, ...list) => ({ from: ['test-child', 'test-builder'], cells, show: `${GRID}
 Four different subjects. Each is complete, large in its quarter, with a simple outline that reads at once even as small as a thumbnail, and a thin bright line all round. Hands are true to life with five fingers. Nobody real.
 ${four(list)}`, rule: STYLE });
+/** Whole children, head to shoes. `from` are their own portraits. */
+const whole = (from, cells, note, ...list) => ({ from, cells, show: `${GRID}
+Each is one whole child about six years old unless said, drawn from the top of the hair to the soles of the shoes, with nothing cut off, filling most of the height of its quarter. A real child's build, with a large head about a quarter of the whole height. The same faces, hair, skin and drawing style, line and light as in the given pictures. A thin bright line all round. Hands are true to life with five fingers. No floor, no shadow, no other things. Nobody real.
+${note}
+${four(list)}` });
+const BLANK = 'All four faces are left completely blank, like a paper doll before the face is drawn on: smooth even skin with no eyes, no brows, no nose, no mouth and no freckles. The hair and both ears are drawn as usual. Each head is level and turned straight to the viewer.';
 const single = (who) => `${who} A kind, calm, closed-mouth smile, looking at the viewer. ${BUST}`;
 
 export const CAST = {
@@ -166,4 +172,71 @@ Bottom left and bottom right: nothing at all, empty background.`, rule: 'Use the
     'much too hot on a summer day: very red cheeks and nose, the back of one hand wiping the forehead, two big round pale blue sweat drops flying off the forehead to the side, mouth open in a puff of relief, brows relaxed. A big bright yellow sun with short rays shines at the top right, close to the hair. Not sad, no tears, nothing wet near the eyes',
     'much too hot on a summer day: very red cheeks, tongue hanging out, panting, half-closed tired eyes with level brows, three big round pale blue sweat drops high on the forehead only. A big bright yellow sun with short rays shines at the top right, close to the hair. Not sad, no tears, nothing wet near the eyes',
     'much too hot on a summer day: very red cheeks, mouth open, panting, brows level, three big round pale blue sweat drops high on the forehead only. One hand holds a small blue electric hand fan blowing at the face. Not sad, no tears, nothing wet near the eyes'),
+
+  // Whole children, so that nobody stands on a stand-in body. Each is a child the cast already has, drawn from their own portrait.
+  // A blank face waits for a feeling: Feeling Faces lays the same child's face over it, so the head looks straight out and level.
+  'blank-1': whole(['boy-light', 'girl-medium', 'boy-medium-dark'], ['blank-blue', 'blank-red', 'blank-purple', 'blank-yellow-reach'], `${BLANK}`,
+    'the girl of the second picture, in a plain bright blue T-shirt, dark jeans and white shoes, standing, shoulders dropped, both arms hanging straight down',
+    'the boy of the third picture, in a plain bright red T-shirt, dark jeans and white shoes, standing straight, arms a little away from the sides, open hands',
+    'the boy of the first picture, in a plain bright purple T-shirt, dark jeans and white shoes, standing, shoulders dropped, arms hanging, both hands empty and a little open',
+    'the girl of the second picture, in a plain bright yellow T-shirt, dark jeans and white shoes, standing, both arms stretched out low toward the right side of the picture, palms down, as if to pet a dog there'),
+  'blank-2': whole(['boy-light', 'girl-medium', 'boy-medium-dark'], ['blank-green-back', 'blank-yellow', 'blank-dark-blue', 'mia-turned'], `${BLANK.replace('All four', 'The first three')} The fourth child is seen from behind.`,
+    'the boy of the third picture, in a plain bright green T-shirt, dark jeans and white shoes, stepping back to the right, both hands held up in front of the chest with the palms toward the left side of the picture',
+    'the boy of the first picture, in a plain bright yellow T-shirt, dark jeans and white shoes, standing straight, arms a little away from the sides, open hands',
+    'the boy of the third picture, in a plain bright blue T-shirt, dark jeans and white shoes, standing straight, arms a little away from the sides, open hands',
+    'the girl of the second picture seen fully from behind, in a plain pink T-shirt, dark jeans and white shoes, head hanging down, shoulders dropped, arms hanging. Only the back of the head with the long black plait shows, no part of the face'),
+  'clues': whole(['boy-light', 'girl-medium', 'boy-medium-dark', 'test-child'], ['mia-sad', 'sam-playing', 'ben-sad', 'ana-laughing'], '',
+    'the girl of the second picture, in a plain pink T-shirt, dark jeans and white shoes, standing, arms hanging, plainly sad: inner ends of the brows raised, mouth turned well down, one big blue tear on a cheek',
+    'the boy of the first picture, in a plain indigo T-shirt, grey trousers and socks, sitting on the floor with crossed legs, facing the viewer, calm closed-mouth smile, hands on the knees, no toys',
+    'the boy of the third picture, in a plain mint green T-shirt, dark jeans and white shoes, standing, shoulders dropped, arms hanging, head a little down, plainly sad and disappointed: brows raised at the inner ends, eyes down, mouth turned well down',
+    'the child of the fourth picture, in a plain pink T-shirt, dark jeans and white shoes, standing, laughing with an open mouth, the arm on the left side of the picture raised straight up with the fist closed as if holding a balloon string (no string, no balloon), the other arm hanging'),
+  // The feeling is the question here, so no part of a face may show.
+  'turned-away': whole(['boy-light', 'boy-medium-dark', 'children-1', 'test-child'], ['boy-stamping-off', 'boy-with-book', 'boy-with-trophy', 'child-on-track'], 'All four are seen from behind, and not one bit of any face shows: no eye, nose, mouth or cheek outline.',
+    'the boy with short tidy black hair at the bottom left of the third picture, seen from behind, in a plain green T-shirt, dark jeans and white shoes, walking off with a hard stamping step, one knee lifted, both arms stiff and straight down, fists closed',
+    'the boy of the first picture, seen from behind, in a plain red T-shirt, dark jeans and white shoes, standing still, holding one open book out to the left with one hand so that the book shows beside him, the other arm hanging',
+    'the boy of the second picture, seen from behind, in a plain blue T-shirt, white shorts and trainers, standing with both arms straight up, holding one gold trophy cup high over the head with both hands',
+    'the child of the fourth picture, seen from behind, in a plain orange T-shirt, dark shorts and trainers, sitting on the ground, one knee drawn up and held with both hands, the other leg out to the right, head bent over the knee so only hair shows'),
+  'sam-grows': whole(['boy-light'], ['sam-baby', 'sam-toddler', 'sam-school', 'sam-big'], 'All four are the same boy as in the given picture at four ages, with the same straw-blond hair, light skin and freckles, always in plain sky blue, always a calm closed-mouth smile, facing the viewer. No toys and nothing held.',
+    'as a baby of eight months, very little hair, chubby, in a plain sky blue sleepsuit, sitting on the floor with the legs out in front',
+    'as a toddler of two and a half, short, round tummy, big head for the body, short legs, sky blue T-shirt, dark trousers, small white shoes, standing',
+    'as a child of five, sky blue T-shirt, dark jeans, white shoes, standing',
+    'as a child of nine, tall and slim with long legs, a smaller head for the body, sky blue T-shirt, dark jeans, white shoes, standing'),
+  'busy-1': whole(['children-1', 'boy-light'], ['child-sitting', 'child-pushing', 'child-reaching', 'sam-helmet'], 'The first three are the child with the bowl of straight brown hair and the amber yellow T-shirt at the top left of the first picture, with dark jeans and white shoes.',
+    'seen from the side, facing left, sitting upright on an edge that is not drawn, thighs level, both lower legs hanging down, both hands beside the hips, a happy smile. Nothing under the child',
+    'seen from the side, facing left, leaning hard into a push: both arms straight out to the left at chest height with flat upright palms, one leg bent in front, the other stretched out behind, mouth closed tight with effort. Nothing is pushed',
+    'standing, facing the viewer and turned a little to the right, one arm straight out to the right at chest height with the hand closed as if round a rope, the other arm hanging, a calm smile. Nothing is held',
+    'the boy of the second picture as a child of nine, tall and slim with long legs, plain sky blue T-shirt, dark jeans, white shoes, standing, facing the viewer, wearing a red bicycle helmet with the strap done up, a calm closed-mouth smile'),
+  'busy-2': whole(['children-1'], ['child-standing', 'child-throwing', 'child-calling', 'child-tapping'], 'All four are the child with the bowl of straight brown hair and the amber yellow T-shirt at the top left of the given picture, with dark jeans and white shoes.',
+    'standing, facing the viewer, arms hanging, a calm closed-mouth smile',
+    'seen from the side, facing right, about to throw a paper plane: one arm raised and bent beside the head with thumb and finger pinched together, the other arm out in front, one foot forward. The hand is empty, no plane',
+    'seen from the side, facing right, calling out: mouth open wide, both hands cupped round the mouth',
+    'seen from the side, facing right, one arm raised in front at head height with a fist-sized grey stone in the hand, knocking to the right, the other arm hanging. Nothing else is drawn'),
+  'busy-3': whole(['children-1', 'helpers-2'], ['girl-listening', 'child-cup', 'worker-pulling', 'child-kite'], 'The first is the girl with two bunches at the top right of the first picture, the second and fourth are the child with the bowl of straight brown hair at the top left of it, the third is the man in dark blue overalls at the top right of the second picture. All with dark jeans or overalls and shoes.',
+    'the girl in her purple T-shirt, seen from the side, facing left, holding one plain yellow paper cup flat over her ear with one hand, the open end at the ear and the bottom of the cup pointing left, listening, a calm smile. No string',
+    'the child in the amber yellow T-shirt, seen from the side, facing right, holding one plain yellow paper cup to the mouth with one hand, the bottom of the cup pointing right, talking into it. No string',
+    'the man, a grown-up of 40 with an adult\'s height, seen from the side, facing left, leaning back to the right with both arms stretched out to the left at chest height, both fists closed one behind the other as if round a rope, feet apart. No rope, no spanner',
+    'the child in the amber yellow T-shirt, standing, looking up to the right, one arm raised up to the right with the fist closed as if holding a kite line, happy open smile. No line, no kite'),
+  'seated': whole(['children-1', 'girl-medium', 'boy-light'], ['girl-sitting', 'boy-sitting', 'mia-sitting', 'sam-sitting'], 'All four sit on the floor with crossed legs, facing the viewer, hands on the knees, with the same plain calm face, mouth closed, neither happy nor sad. Dark jeans and white socks. Nothing under them.',
+    'the girl with two bunches at the top right of the first picture, purple T-shirt',
+    'the boy with short tidy black hair at the bottom left of the first picture, blue T-shirt',
+    'the girl of the second picture, amber T-shirt',
+    'the boy of the third picture, blue and white striped T-shirt'),
+  'cheering': whole(['children-1', 'girl-medium'], ['girl-cheering', 'boy-cheering', 'child-cheering', 'girl-standing'], 'The first three stand facing the viewer with both arms up high and open hands, cheering with a big open smile.',
+    'the girl with two bunches at the top right of the first picture, purple T-shirt, dark jeans, white shoes',
+    'the boy with short tidy black hair at the bottom left of the first picture, blue T-shirt, dark jeans, white shoes',
+    'the child with the bowl of straight brown hair at the top left of the first picture, amber yellow T-shirt, dark jeans, white shoes',
+    'the girl with two bunches at the top right of the first picture, purple T-shirt, dark jeans, white shoes, standing with the arms hanging and a calm closed-mouth smile'),
+  // Hard Hats: the hat is its own drawing, so that a child can put it on each head.
+  'site-1': whole(['test-builder', 'boy-light', 'girl-medium-dark-tile', 'boy-medium-dark'], ['builder-bare-1', 'builder-bare-2', 'builder-bare-3', 'yellow-hard-hat'], 'Three children with a head a third of the whole height, facing the viewer, dressed as builders: an orange safety vest with pale reflective stripes over a T-shirt, dark work trousers, brown boots. Bare heads, no hat. Each lays the palm of one hand, the one on the left side of the picture, flat on top of the bare hair, with brows raised and a small round open mouth, as if to say "oh, no hat!" The other arm hangs. The fourth drawing is a thing, not a child.',
+    'the boy of the second picture, blue T-shirt under the vest',
+    'the girl of the third picture, green T-shirt under the vest',
+    'the boy of the fourth picture, purple T-shirt under the vest',
+    'one yellow builder\'s hard hat like the one in the first picture, empty, seen straight from the front, a round dome with a raised rib down the middle and a short brim, as wide as the other drawings are'),
+  'site-2': whole(['site-1', 'girl-medium'], ['builder-happy-1', 'builder-happy-2', 'builder-happy-3', 'girl-peeking'], 'The first three are the same three children as in the first picture, in the same clothes, at the same size and with the same bare heads, facing the viewer straight on, heads level. Now both arms hang down and each has a big happy open smile. No hats.',
+    'the boy at the top left of the first picture',
+    'the girl at the top right of the first picture',
+    'the boy at the bottom left of the first picture',
+    'not a whole child: only the top of the head of the girl of the second picture, from the crown down to just above the brows, all dark hair with the parting and no face at all, with the fingers of both hands beside it, bent down over an edge that is not drawn. Everything ends below in one straight level line, with nothing under it'),
+  // Five Senses fills the screen with this one: eyes, ears, nose, mouth and both hands all have to be plain to tap.
+  'five-senses': { from: ['boy-medium-dark'], cells: ['child-with-hands'], wide: true, show: `One child, alone, wide in the picture: the very same boy as in the given picture, same face, high flat top of short black curls, skin and orange and white striped T-shirt. Head and shoulders, facing the viewer straight on, head level, in the middle. His head is large, about three quarters of the height of the picture. Both ears show whole and plain. Both forearms come up from the bottom edge, one on each side, well away from the head, and both open hands are raised level with the chin, palms flat toward the viewer, five spread fingers each, with a clear gap between each hand and the head. A happy open smile with the upper teeth showing. Nothing else in the picture. Nobody real.` },
 };

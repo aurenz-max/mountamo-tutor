@@ -13,10 +13,10 @@ import { PEOPLE } from './people.mjs';
 const app = resolve(import.meta.dirname, '../../..'), library = resolve(app, '../backend/assets/pictures-drawn'), indexFile = resolve(library, 'index.json'), previews = resolve(app, 'qa/drawings/previews');
 const args = process.argv.slice(2), keep = args.includes('--keep'), [sheets, ...only] = args.filter((a) => !a.startsWith('--'));
 const MODEL = 'gpt-image-2.6-flare';
-const where = new Map(Object.entries(CAST).flatMap(([sheet, c]) => (c.cells ?? []).map((cell, i) => [cell, { sheet, i, of: c.cells.length }])));
+const where = new Map(Object.entries(CAST).flatMap(([sheet, c]) => (c.cells ?? []).map((cell, i) => [cell, { sheet, i, of: c.cells.length, side: c.wide ? 1200 : 640 }])));
 
 /** Runs in the page. The drawing with its glow, without the navy: solid inside its bright outline; outside, only light brighter than the navy stays. */
-async function cutOut([data, i, of]) {
+async function cutOut([data, i, of, side]) {
   const img = new Image(); img.src = `data:image/jpeg;base64,${data}`; await img.decode();
   const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
@@ -60,7 +60,7 @@ async function cutOut([data, i, of]) {
     if (a > 0.05) { const x = o % W, y = (o / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (a > 0.5 && border(o)) cutOff++; }
   }
   g.putImageData(im, 0, 0);
-  const w = x1 - x0 + 1, h = y1 - y0 + 1, s = Math.min(1, 640 / Math.max(w, h)), cw = Math.round(w * s), ch = Math.round(h * s);
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, s = Math.min(1, side / Math.max(w, h)), cw = Math.round(w * s), ch = Math.round(h * s);
   const draw = (tw, th, back) => { const t = document.createElement('canvas'); t.width = tw; t.height = th; const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; if (back) { q.fillStyle = '#0b1224'; q.fillRect(0, 0, tw, th); } q.drawImage(c, x0, y0, w, h, 0, 0, tw, th); return t; };
   const small = 400 / Math.max(w, h);
   return { webp: draw(cw, ch).toDataURL('image/webp', 0.88).split(',')[1], png: draw(cw, ch, true).toDataURL().split(',')[1], small: draw(Math.round(w * small), Math.round(h * small), true).toDataURL().split(',')[1], w: cw, h: ch, cutOff };
@@ -72,7 +72,7 @@ const made = [];
 for (const p of PEOPLE.filter((q) => !only.length || only.includes(q.id))) {
   const at = where.get(p.cell), file = at && resolve(sheets, `${at.sheet}.jpg`);
   if (!file || !existsSync(file)) { console.log(`--  ${p.id}: not drawn yet`); continue; }
-  const r = await page.evaluate(cutOut, [readFileSync(file).toString('base64'), at.i, at.of]);
+  const r = await page.evaluate(cutOut, [readFileSync(file).toString('base64'), at.i, at.of, at.side]);
   writeFileSync(resolve(previews, `${p.id}.png`), Buffer.from(r.png, 'base64')); writeFileSync(resolve(previews, `${p.id}-small.png`), Buffer.from(r.small, 'base64'));
   const bytes = Buffer.from(r.webp, 'base64');
   console.log(`${r.cutOff ? 'EDGE' : 'ok  '} ${p.id}: ${r.w}x${r.h}, ${Math.round(bytes.length / 1024)} KB`);

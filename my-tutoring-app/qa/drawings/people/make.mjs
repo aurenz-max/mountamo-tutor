@@ -19,7 +19,7 @@ async function draw(id) {
   const from = [c.from ?? []].flat().map((f) => ({ inlineData: { mimeType: 'image/jpeg', data: readFileSync(resolve(out, `${f}.jpg`)).toString('base64') } }));
   // An edit carries the look in the drawing it starts from.
   const text = c.edit ?? picturePrompt({ show: c.show, rule: c.rule });
-  const r = await ai.models.generateContent({ model: 'image', contents: [{ role: 'user', parts: [...from, { text }] }], config: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: '1:1' } } });
+  const r = await ai.models.generateContent({ model: 'image', contents: [{ role: 'user', parts: [...from, { text }] }], config: { responseModalities: ['IMAGE'], imageConfig: { aspectRatio: c.wide ? '3:2' : '1:1' } } });
   writeFileSync(resolve(out, `${id}.jpg`), Buffer.from(r.candidates[0].content.parts[0].inlineData.data, 'base64'));
   console.log(id, `$${r.usageMetadata.usd?.toFixed(3)}`);
 }

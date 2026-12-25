@@ -44,6 +44,12 @@ def test_search_covers_both_folders_and_ranks_by_meaning(shelf):
     assert shelf.search("a horse") == []
 
 
+def test_a_picture_made_for_one_activity_is_never_offered(tmp_path):
+    (tmp_path / "index.json").write_text(json.dumps({"pictures": [entry("blank", "child", "a child with a blank face", scene=True)]}), encoding="utf-8")
+    library = PictureLibrary((tmp_path,), tmp_path / "made")
+    assert library.find("child") is None and library.everything() == [] and library.file("blank.svg")
+
+
 def test_nothing_fits_is_an_answer(shelf, monkeypatch):
     assert choose(shelf, monkeypatch, ["hammer", "none"], ["a tool", "a horse"])[0] == ["hammer", None]
 

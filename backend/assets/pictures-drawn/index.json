@@ -195,6 +195,44 @@
    "named": "A surprised child"
   },
   {
+   "id": "ana-laughing-drawing",
+   "words": [
+    "happy",
+    "laughing",
+    "cheering",
+    "girl",
+    "child"
+   ],
+   "emoji": [],
+   "subject": "a laughing child in a pink shirt with one arm up",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "81966bc59a4f33c7.webp",
+     "width": 216,
+     "height": 496
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Cheering girl"
+  },
+  {
    "id": "angry-boy-light-drawing",
    "words": [
     "angry",
@@ -3006,6 +3044,42 @@
    }
   },
   {
+   "id": "ben-sad-drawing",
+   "words": [
+    "sad",
+    "boy",
+    "disappointed"
+   ],
+   "emoji": [],
+   "subject": "a boy in a green shirt standing with his eyes cast down",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "8c09566f34fde7d7.webp",
+     "width": 168,
+     "height": 490
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "sad boy"
+  },
+  {
    "id": "bib-drawing",
    "words": [
     "bib"
@@ -3540,6 +3614,268 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/bird"
    }
+  },
+  {
+   "id": "blank-blue-drawing",
+   "words": [
+    "girl",
+    "child",
+    "paper doll",
+    "faceless"
+   ],
+   "emoji": [],
+   "subject": "a girl in a blue shirt whose face is still blank",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "b6abada08b2d0f4e.webp",
+     "width": 150,
+     "height": 484
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A young girl"
+  },
+  {
+   "id": "blank-dark-blue-drawing",
+   "words": [
+    "boy",
+    "child",
+    "paper doll",
+    "faceless"
+   ],
+   "emoji": [],
+   "subject": "a dark-haired boy in a blue shirt whose face is still blank",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "eabca42a5b0347f4.webp",
+     "width": 216,
+     "height": 479
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy"
+  },
+  {
+   "id": "blank-green-back-drawing",
+   "words": [
+    "boy",
+    "child",
+    "paper doll",
+    "faceless",
+    "stop",
+    "backing away"
+   ],
+   "emoji": [],
+   "subject": "a boy in a green shirt leaning away with his hands up, whose face is still blank",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "b70bed20d42f853f.webp",
+     "width": 259,
+     "height": 469
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Dancing boy"
+  },
+  {
+   "id": "blank-purple-drawing",
+   "words": [
+    "boy",
+    "child",
+    "paper doll",
+    "faceless"
+   ],
+   "emoji": [],
+   "subject": "a boy in a purple shirt whose face is still blank",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "d8c6a99c1dd6a42b.webp",
+     "width": 176,
+     "height": 493
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Standing boy"
+  },
+  {
+   "id": "blank-red-drawing",
+   "words": [
+    "boy",
+    "child",
+    "paper doll",
+    "faceless"
+   ],
+   "emoji": [],
+   "subject": "a boy in a red shirt whose face is still blank",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "55a30e947a44c529.webp",
+     "width": 224,
+     "height": 484
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Standing boy"
+  },
+  {
+   "id": "blank-yellow-drawing",
+   "words": [
+    "boy",
+    "child",
+    "paper doll",
+    "faceless"
+   ],
+   "emoji": [],
+   "subject": "a boy in a yellow shirt whose face is still blank",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "50ef8e13488e3336.webp",
+     "width": 211,
+     "height": 476
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy"
+  },
+  {
+   "id": "blank-yellow-reach-drawing",
+   "words": [
+    "girl",
+    "child",
+    "paper doll",
+    "faceless",
+    "reaching"
+   ],
+   "emoji": [],
+   "subject": "a girl in a yellow shirt reaching out, whose face is still blank",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "840782b3b4f5c236.webp",
+     "width": 289,
+     "height": 484
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Balancing with arms out"
   },
   {
    "id": "block-drawing",
@@ -4539,6 +4875,43 @@
    }
   },
   {
+   "id": "boy-cheering-drawing",
+   "words": [
+    "cheering",
+    "happy",
+    "boy",
+    "excited"
+   ],
+   "emoji": [],
+   "subject": "a boy in a blue shirt cheering with both arms up",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "af6989946018c77e.webp",
+     "width": 329,
+     "height": 494
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy celebrating"
+  },
+  {
    "id": "boy-dark-drawing",
    "words": [
     "boy",
@@ -4732,6 +5105,155 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Boy"
+  },
+  {
+   "id": "boy-sitting-drawing",
+   "words": [
+    "sitting",
+    "boy",
+    "child",
+    "meditating"
+   ],
+   "emoji": [],
+   "subject": "a boy in a blue shirt sitting on the floor",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "a7ca3f1d50d17337.webp",
+     "width": 324,
+     "height": 486
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A boy sitting cross-legged"
+  },
+  {
+   "id": "boy-stamping-off-drawing",
+   "words": [
+    "walking",
+    "boy",
+    "child",
+    "marching",
+    "stomping"
+   ],
+   "emoji": [],
+   "subject": "a boy in a green shirt stamping off, seen from behind",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "c0f870617e2031a1.webp",
+     "width": 191,
+     "height": 469
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy walking away"
+  },
+  {
+   "id": "boy-with-book-drawing",
+   "words": [
+    "book",
+    "reading",
+    "boy",
+    "child"
+   ],
+   "emoji": [],
+   "subject": "a boy in a red shirt holding a book, seen from behind",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "ab367751a67ad7bd.webp",
+     "width": 274,
+     "height": 466
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy reading"
+  },
+  {
+   "id": "boy-with-trophy-drawing",
+   "words": [
+    "trophy",
+    "winner",
+    "boy",
+    "champion"
+   ],
+   "emoji": [],
+   "subject": "a boy in a blue shirt holding up a trophy, seen from behind",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "0057ffa958ebcc20.webp",
+     "width": 184,
+     "height": 510
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Lifting a trophy"
   },
   {
    "id": "brain-drawing",
@@ -5593,6 +6115,120 @@
    }
   },
   {
+   "id": "builder-bare-1-drawing",
+   "words": [
+    "surprised",
+    "worker",
+    "builder",
+    "shocked",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a blue shirt in a builder's vest, one hand on a bare head",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "1aa1a3ccb8648f8a.webp",
+     "width": 209,
+     "height": 488
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Construction worker"
+  },
+  {
+   "id": "builder-bare-2-drawing",
+   "words": [
+    "surprised",
+    "worker",
+    "builder",
+    "shocked",
+    "girl"
+   ],
+   "emoji": [],
+   "subject": "a girl with two buns and a green shirt in a builder's vest, one hand on a bare head",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "81deca6b2661a8e3.webp",
+     "width": 203,
+     "height": 482
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Surprised construction worker"
+  },
+  {
+   "id": "builder-bare-3-drawing",
+   "words": [
+    "surprised",
+    "worker",
+    "builder",
+    "shocked",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a purple shirt in a builder's vest, one hand on a bare head",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "e9d1e792808f427c.webp",
+     "width": 207,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Construction worker"
+  },
+  {
    "id": "builder-drawing",
    "words": [
     "builder",
@@ -5629,6 +6265,117 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Construction worker"
+  },
+  {
+   "id": "builder-happy-1-drawing",
+   "words": [
+    "worker",
+    "builder",
+    "happy",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair and a blue shirt in a builder's vest, smiling",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "fc700ddef63eb164.webp",
+     "width": 186,
+     "height": 491
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Construction worker"
+  },
+  {
+   "id": "builder-happy-2-drawing",
+   "words": [
+    "worker",
+    "builder",
+    "happy",
+    "girl"
+   ],
+   "emoji": [],
+   "subject": "a girl with two buns and a green shirt in a builder's vest, smiling",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "04651414f26a2d74.webp",
+     "width": 191,
+     "height": 484
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Construction worker"
+  },
+  {
+   "id": "builder-happy-3-drawing",
+   "words": [
+    "worker",
+    "builder",
+    "happy",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a boy with a flat top and a purple shirt in a builder's vest, smiling",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "8708e9c9bdf3d753.webp",
+     "width": 186,
+     "height": 494
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Young construction worker"
   },
   {
    "id": "bulldozer-drawing",
@@ -8900,6 +9647,120 @@
    }
   },
   {
+   "id": "child-calling-drawing",
+   "words": [
+    "calling",
+    "shouting",
+    "yelling",
+    "child",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt calling out, seen from the side",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "3b450d8ea89500ac.webp",
+     "width": 262,
+     "height": 479
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Calling out"
+  },
+  {
+   "id": "child-cheering-drawing",
+   "words": [
+    "cheering",
+    "happy",
+    "child",
+    "boy",
+    "excited"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt cheering with both arms up",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "f7e4dc82cf4665f5.webp",
+     "width": 329,
+     "height": 504
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Cheering boy"
+  },
+  {
+   "id": "child-cup-drawing",
+   "words": [
+    "drinking",
+    "child",
+    "boy",
+    "cup",
+    "shouting"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt with a paper cup at the mouth",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "5b566e29d46f2afd.webp",
+     "width": 209,
+     "height": 474
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy drinking"
+  },
+  {
    "id": "child-dark-drawing",
    "words": [
     "child",
@@ -8974,6 +9835,44 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Smiling boy"
+  },
+  {
+   "id": "child-kite-drawing",
+   "words": [
+    "cheering",
+    "child",
+    "boy",
+    "happy",
+    "pointing"
+   ],
+   "emoji": [],
+   "subject": "a happy child in a yellow shirt looking up with one arm raised",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "935905b5544527e3.webp",
+     "width": 248,
+     "height": 475
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy cheering"
   },
   {
    "id": "child-light-drawing",
@@ -9088,6 +9987,303 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Smiling boy"
+  },
+  {
+   "id": "child-on-track-drawing",
+   "words": [
+    "sad",
+    "sitting",
+    "child",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a child in an orange shirt sitting on the ground holding one knee, seen from behind",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "5e7690ab6347f4b6.webp",
+     "width": 324,
+     "height": 339
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Person sitting with head bowed"
+  },
+  {
+   "id": "child-pushing-drawing",
+   "words": [
+    "pushing",
+    "push",
+    "child",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt pushing hard, seen from the side",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "2dce2d1256fe4eb1.webp",
+     "width": 395,
+     "height": 446
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Pushing a wall"
+  },
+  {
+   "id": "child-reaching-drawing",
+   "words": [
+    "child",
+    "boy",
+    "pointing",
+    "reaching",
+    "punching"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt with one arm held out",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "7fb364f425d0271f.webp",
+     "width": 278,
+     "height": 534
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Young boy"
+  },
+  {
+   "id": "child-sitting-drawing",
+   "words": [
+    "sitting",
+    "child",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt sitting on an edge, seen from the side",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "aaa0fdf9abb00274.webp",
+     "width": 230,
+     "height": 439
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sitting boy"
+  },
+  {
+   "id": "child-standing-drawing",
+   "words": [
+    "child",
+    "boy",
+    "standing"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt standing",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "60b43009286f5244.webp",
+     "width": 163,
+     "height": 476
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy"
+  },
+  {
+   "id": "child-tapping-drawing",
+   "words": [
+    "throwing",
+    "child",
+    "boy",
+    "rock",
+    "stone"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt knocking with a stone, seen from the side",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "4680cd471f514bf9.webp",
+     "width": 264,
+     "height": 480
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy throwing a rock"
+  },
+  {
+   "id": "child-throwing-drawing",
+   "words": [
+    "throwing",
+    "throw",
+    "child",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt about to throw, seen from the side",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "e4b850f30781bafd.webp",
+     "width": 312,
+     "height": 474
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy walking"
+  },
+  {
+   "id": "child-with-hands-drawing",
+   "words": [
+    "boy",
+    "child",
+    "hands up",
+    "happy"
+   ],
+   "emoji": [],
+   "subject": "a smiling boy holding up both open hands",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "eyes",
+    "ears",
+    "nose",
+    "mouth",
+    "hands"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "9c218349439792e1.webp",
+     "width": 1045,
+     "height": 822
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Waving child"
   },
   {
    "id": "chocolate-drawing",
@@ -19382,6 +20578,43 @@
    }
   },
   {
+   "id": "girl-cheering-drawing",
+   "words": [
+    "cheering",
+    "happy",
+    "girl",
+    "excited"
+   ],
+   "emoji": [],
+   "subject": "a girl in a purple shirt cheering with both arms up",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "aa90c2bb08b3a3f9.webp",
+     "width": 318,
+     "height": 487
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Joyful girl"
+  },
+  {
    "id": "girl-dark-drawing",
    "words": [
     "girl",
@@ -19499,6 +20732,43 @@
    "named": "Smiling girl"
   },
   {
+   "id": "girl-listening-drawing",
+   "words": [
+    "listening",
+    "girl",
+    "child",
+    "cup phone"
+   ],
+   "emoji": [],
+   "subject": "a girl in a purple shirt with a paper cup at her ear",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "f3dfa94a6f736088.webp",
+     "width": 217,
+     "height": 477
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Pretending to use a phone"
+  },
+  {
    "id": "girl-medium-dark-drawing",
    "words": [
     "girl",
@@ -19614,6 +20884,115 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Smiling girl"
+  },
+  {
+   "id": "girl-peeking-drawing",
+   "words": [
+    "hiding",
+    "peeking",
+    "hair",
+    "girl",
+    "child"
+   ],
+   "emoji": [],
+   "subject": "the top of a girl's head and her fingers over an edge",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "hair",
+    "fingers"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "1399fe5119ea2175.webp",
+     "width": 391,
+     "height": 197
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Woman peeking over an edge"
+  },
+  {
+   "id": "girl-sitting-drawing",
+   "words": [
+    "sitting",
+    "girl",
+    "child",
+    "meditating"
+   ],
+   "emoji": [],
+   "subject": "a girl in a purple shirt sitting on the floor",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "6e6e97c82e7e1330.webp",
+     "width": 323,
+     "height": 481
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sitting cross-legged"
+  },
+  {
+   "id": "girl-standing-drawing",
+   "words": [
+    "girl",
+    "child",
+    "standing"
+   ],
+   "emoji": [],
+   "subject": "a girl in a purple shirt standing",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "0dae8a937f8505cb.webp",
+     "width": 227,
+     "height": 499
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Young girl"
   },
   {
    "id": "glasses-drawing",
@@ -28359,6 +29738,116 @@
     "spec": "my-tutoring-app/qa/drawings/specs/megaphone"
    },
    "named": "Megaphone"
+  },
+  {
+   "id": "mia-sad-drawing",
+   "words": [
+    "sad",
+    "crying",
+    "girl"
+   ],
+   "emoji": [],
+   "subject": "a girl in a pink shirt standing with a tear on one cheek",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "ac0eb7c095bd1291.webp",
+     "width": 170,
+     "height": 477
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad little girl"
+  },
+  {
+   "id": "mia-sitting-drawing",
+   "words": [
+    "sitting",
+    "girl",
+    "child",
+    "meditating"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait and an orange shirt sitting on the floor",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "f772a5440e9ecd78.webp",
+     "width": 328,
+     "height": 492
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Girl sitting cross-legged"
+  },
+  {
+   "id": "mia-turned-drawing",
+   "words": [
+    "girl",
+    "child",
+    "back view",
+    "standing"
+   ],
+   "emoji": [],
+   "subject": "a girl with a long plait seen from behind, her head down",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "ceb6d9309f87a7a5.webp",
+     "width": 159,
+     "height": 472
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Girl standing with a braid"
   },
   {
    "id": "microscope-drawing",
@@ -39162,6 +40651,256 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/sailboat"
    }
+  },
+  {
+   "id": "sam-baby-drawing",
+   "words": [
+    "baby"
+   ],
+   "emoji": [],
+   "subject": "a blond baby in a blue sleepsuit, sitting",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "78b80fd487c76516.webp",
+     "width": 264,
+     "height": 363
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sitting baby"
+  },
+  {
+   "id": "sam-big-drawing",
+   "words": [
+    "boy",
+    "child"
+   ],
+   "emoji": [],
+   "subject": "a tall blond boy of nine in a blue shirt",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "e55156dcbb9d1439.webp",
+     "width": 159,
+     "height": 533
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Standing boy"
+  },
+  {
+   "id": "sam-helmet-drawing",
+   "words": [
+    "boy",
+    "child",
+    "helmet",
+    "cyclist"
+   ],
+   "emoji": [],
+   "subject": "a tall blond boy of nine in a red bicycle helmet",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "1f161f4c1d15b8b0.webp",
+     "width": 165,
+     "height": 539
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy wearing a bike helmet"
+  },
+  {
+   "id": "sam-playing-drawing",
+   "words": [
+    "sitting",
+    "boy",
+    "child"
+   ],
+   "emoji": [],
+   "subject": "a boy with blond hair sitting on the floor",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "5898cab8a97dad47.webp",
+     "width": 293,
+     "height": 441
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy sitting cross-legged"
+  },
+  {
+   "id": "sam-school-drawing",
+   "words": [
+    "boy",
+    "child"
+   ],
+   "emoji": [],
+   "subject": "a blond boy of five in a blue shirt",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "3274c82970f8b243.webp",
+     "width": 169,
+     "height": 527
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Young boy"
+  },
+  {
+   "id": "sam-sitting-drawing",
+   "words": [
+    "sitting",
+    "boy",
+    "child",
+    "meditating"
+   ],
+   "emoji": [],
+   "subject": "a blond boy in a striped shirt sitting on the floor",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "0ddbad61dd13f355.webp",
+     "width": 330,
+     "height": 517
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Smiling child sitting cross-legged"
+  },
+  {
+   "id": "sam-toddler-drawing",
+   "words": [
+    "toddler",
+    "boy",
+    "child"
+   ],
+   "emoji": [],
+   "subject": "a blond toddler in a blue shirt",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "70b5c42ee38c8670.webp",
+     "width": 164,
+     "height": 423
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Young boy"
   },
   {
    "id": "sandwich-drawing",
@@ -52850,6 +54589,43 @@
    "named": "Smiling woman"
   },
   {
+   "id": "worker-pulling-drawing",
+   "words": [
+    "pulling",
+    "mechanic",
+    "worker",
+    "man"
+   ],
+   "emoji": [],
+   "subject": "a man in dark blue overalls pulling with both arms, seen from the side",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "bed2cf615a461f38.webp",
+     "width": 306,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Man pulling"
+  },
+  {
    "id": "worm-drawing",
    "words": [
     "worm"
@@ -53301,6 +55077,40 @@
     "spec": "my-tutoring-app/qa/drawings/specs/yarn"
    },
    "named": "ball of yarn"
+  },
+  {
+   "id": "yellow-hard-hat-drawing",
+   "words": [
+    "hard hat",
+    "helmet"
+   ],
+   "emoji": [],
+   "subject": "an empty yellow hard hat",
+   "about": "",
+   "kind": "object",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "dome",
+    "rib",
+    "brim"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "ed25cf748e9aef9c.webp",
+     "width": 427,
+     "height": 289
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Hard hat"
   },
   {
    "id": "yo-yo-drawing",
