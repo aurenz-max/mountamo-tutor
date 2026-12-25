@@ -21,17 +21,18 @@ const over = ([x, y, w, h], [X, Y, W, H]) => [(x - X) / W, (y - Y) / H, w / W, h
 
 const browser = await chromium.launch({ args: TEST_BROWSER_ARGS, headless: true, executablePath: process.env.LUMINA_CHROME_PATH || undefined }), page = await browser.newPage();
 /** What is left of a still when it is trimmed to the thing, as drawing-things.mjs trims it, in the still's own numbers. */
-async function trimmed(svg) {
-  const [x, y, w, h] = frame(svg), [l, t, r, b] = await page.evaluate(async (text) => {
-    const img = new Image(); img.src = URL.createObjectURL(new Blob([text], { type: 'image/svg+xml' })); await img.decode();
+async function trimmed(src, [x, y, w, h]) {
+  const [l, t, r, b] = await page.evaluate(async (src) => {
+    const img = new Image(); img.src = src; await img.decode();
     const k = 1000 / Math.max(img.width, img.height), W = Math.round(img.width * k), H = Math.round(img.height * k), c = document.createElement('canvas'); c.width = W; c.height = H;
     const g = c.getContext('2d'); g.drawImage(img, 0, 0, W, H);
     const px = g.getImageData(0, 0, W, H).data; let x0 = W, y0 = H, x1 = -1, y1 = -1;
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (px[(y * W + x) * 4 + 3] > 24) { x0 = Math.min(x0, x); x1 = Math.max(x1, x); y0 = Math.min(y0, y); y1 = Math.max(y1, y); }
     return [x0 / W, y0 / H, (x1 + 1) / W, (y1 + 1) / H];
-  }, svg.replace(/(<svg[^>]*>)/, '$1<style>[data-part="shadow"]{display:none}</style>'));
+  }, src);
   return [x + l * w, y + t * h, (r - l) * w, (b - t) * h];
 }
+const noShadow = (svg) => `data:image/svg+xml;base64,${Buffer.from(svg.replace(/(<svg[^>]*>)/, '$1<style>[data-part="shadow"]{display:none}</style>')).toString('base64')}`;
 /** The moving file's frame in the still's numbers. A solid thing has one set of numbers for both. A living one starts at 0 in each, and counts half pixels in the still. */
 async function placed(id, still, moving) {
   const { creature } = await import(pathToFileURL(resolve(root, 'qa/drawings/specs', id, 'model.mjs')).href);
@@ -47,8 +48,10 @@ for (const p of pictures) {
   if (moving) {
     if (had?.file === moving.file && had.from === from) Object.assign(row, { file: had.file, over: had.over });
     else {
-      const still = read(drawing), film = read(moving), at = await placed(id, still, film);
-      Object.assign(row, { file: moving.file, over: { drawing: over(at, frame(still)), thing: over(at, await trimmed(still)), ...(shared ? { view: over(at, shared) } : {}) } });
+      // A person is a WebP in both forms, and backend/scripts/move_people.py wrote down where the moving one lies.
+      const person = drawing.file.endsWith('.webp'), still = person ? null : read(drawing), whole = person ? [0, 0, drawing.width, drawing.height] : frame(still);
+      const at = person ? moving.box : await placed(id, still, read(moving)), src = person ? `data:image/webp;base64,${readFileSync(resolve(library, drawing.file)).toString('base64')}` : noShadow(still);
+      Object.assign(row, { file: moving.file, over: { drawing: over(at, whole), thing: over(at, await trimmed(src, whole)), ...(shared ? { view: over(at, shared) } : {}) } });
       made++;
     }
     // One that is only pretty waits to be asked for, so a page is not busy for nothing.

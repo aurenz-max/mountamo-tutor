@@ -93,10 +93,11 @@ if (keep) {
   try {
     const index = JSON.parse(readFileSync(indexFile, 'utf8'));
     for (const { p, bytes, w, h } of made) {
-      const id = `${p.id}-drawing`, file = `${createHash('sha256').update(bytes).digest('hex').slice(0, 16)}.webp`, old = index.pictures.find((q) => q.id === id), { cell: _, id: __, ...said } = p;
+      const id = `${p.id}-drawing`, file = `${createHash('sha256').update(bytes).digest('hex').slice(0, 16)}.webp`, old = index.pictures.find((q) => q.id === id), { cell: _, id: __, ...said } = p, same = old?.forms.drawing.file === file;
       if (old && old.source.kind !== 'made') throw new Error(`${id} is already a drawing from the kit`);
+      if (old?.forms.moving && !same) console.log(`${p.id} has changed, so it holds still now: backend/scripts/move_people.py`);
       writeFileSync(resolve(library, file), bytes);
-      index.pictures = [...index.pictures.filter((q) => q.id !== id), { id, ...said, forms: { drawing: { file, width: w, height: h } }, ...(old?.named && old.forms.drawing.file === file ? { named: old.named } : {}), source: { kind: 'made', model: MODEL, spec: 'my-tutoring-app/qa/drawings/people' } }];
+      index.pictures = [...index.pictures.filter((q) => q.id !== id), { id, ...said, ...(same && old.moves ? { moves: old.moves } : {}), forms: { drawing: { file, width: w, height: h }, ...(same && old.forms.moving ? { moving: old.forms.moving } : {}) }, ...(same && old.named ? { named: old.named } : {}), source: { kind: 'made', model: MODEL, spec: 'my-tutoring-app/qa/drawings/people' } }];
     }
     index.pictures.sort((a, b) => (a.id < b.id ? -1 : 1));
     writeFileSync(indexFile, JSON.stringify(index, null, 1) + '\n');
