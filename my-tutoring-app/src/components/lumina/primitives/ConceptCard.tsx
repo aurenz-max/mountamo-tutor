@@ -188,7 +188,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, insta
             {preReader ? (
               /* Pre-reader FACE: a big emoji + the title (voiced by the tutor). */
               <div className="relative z-10 flex-grow my-6 flex flex-col items-center justify-center gap-6 text-center">
-                <span className="text-[7rem] leading-none" aria-hidden><LuminaDrawn set={drawnSet([cardEmoji])} emoji={cardEmoji} grow={1.2} /></span>
+                <span className="text-[7rem] leading-none" aria-hidden><LuminaDrawn set={drawnSet([cardEmoji])} emoji={cardEmoji} grow={1.2} moves={!isFlipped && 'by-itself'} /></span>
                 <h3 className="text-3xl font-bold text-white">{data.title}</h3>
                 <span className="text-3xl animate-bounce" aria-hidden title="Tap the card">👆</span>
               </div>

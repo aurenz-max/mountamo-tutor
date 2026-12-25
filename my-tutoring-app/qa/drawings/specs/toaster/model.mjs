@@ -1,6 +1,7 @@
 /** A two-slice toaster, 30 cm long, its lever at the left end. Centimetres; it stands on y = 0. */
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
+import { ease } from '../../kit/parts.mjs';
 import { hoses, without } from '../../kit/workings.mjs';
 
 export const view = { from: [-44, 38, 58], to: [0, 11.5, 0], fov: 30, size: 900 };
@@ -22,15 +23,23 @@ export function build() {
 }
 
 // ── Views ────────────────────────────────────────────────────────────────────
-/** The toast is drawn down in the slots, between the hot wires, held there by the lever. */
-function inside(m) {
-  const wires = (z) => { m.part('wires', () => { for (let i = 0; i < 7; i++) m.rod([-9, 5.2 + i * 1.9, z], [9, 5.2 + i * 1.9, z], 0.28, M.lamp, { n: 10 }); for (const x of [-9.3, 9.3]) m.box({ x: [x - 0.3, x + 0.3], y: [4.4, 17.4], z: [z - 0.3, z + 0.3], bevel: 0.05, mat: M.steel }); }); };
-  for (const z of [-6.2, 0, 6.2]) wires(z);
-  m.part('toast', () => { for (const z of SLOTS) m.ext({ pts: bread(-7, 7, 4.8, 17.2), from: z - 0.75, to: z + 0.75, bevel: 0.2, mat: M.white }); });
-  m.part('tray', () => { for (const z of SLOTS) m.box({ x: [-11.4, 9], y: [4.0, 4.6], z: [z - 0.9, z + 0.9], bevel: 0.1, mat: M.steel }); m.box({ x: [-12.4, -11.4], y: [4.0, 4.9], z: [-4.5, 4.5], bevel: 0.1, mat: M.steel }); });
+/** One round, from bread in the hot wires: it pops up, new bread goes down, and the wires glow again. */
+const POP = 0.5, UP = 0.56, NEW = 0.8, DOWN = 0.9, HOT = 0.94;
+const lift = (t) => 9.5 * (t < POP ? 0 : t < UP ? ease((t - POP) / (UP - POP)) : t < NEW ? 1 : 1 - ease((t - NEW) / (DOWN - NEW)));
+/** The bread gets darker as it toasts: how dark, and when. */
+const TOASTED = [['#f8fafc', [NEW, 0.12]], ['#b9bfc9', [0.12, 0.32]], ['#858d9c', [0.32, NEW]]];
+
+/** The toast is drawn down in the slots, between the hot wires, held there by the lever. `t`: a moment of the round, or none for the still. */
+function inside(m, t) {
+  const films = t !== undefined, y = films ? lift(t) : 0;
+  const wires = (z, part = 'wires', when) => { m.part(part, () => { for (let i = 0; i < 7; i++) m.rod([-9, 5.2 + i * 1.9, z], [9, 5.2 + i * 1.9, z], 0.28, part === 'wires' ? M.lamp : M.worn, { n: 10, when }); if (part === 'wires') for (const x of [-9.3, 9.3]) m.box({ x: [x - 0.3, x + 0.3], y: [4.4, 17.4], z: [z - 0.3, z + 0.3], bevel: 0.05, mat: M.steel }); }); };
+  for (const z of [-6.2, 0, 6.2]) if (films) { wires(z, 'wires', [HOT, POP + 0.04]); wires(z, 'cool wires', [POP + 0.04, HOT]); } else wires(z);
+  const slice = (more) => m.part('toast', () => { for (const z of SLOTS) m.ext({ pts: bread(-7, 7, 4.8 + y, 17.2 + y), from: z - 0.75, to: z + 0.75, bevel: 0.2, mat: M.white, ...more }); });
+  if (films) for (const [color, when] of TOASTED) slice({ mat: { ...M.white, color }, when }); else slice();
+  m.part('tray', () => { for (const z of SLOTS) m.box({ x: [-11.4, 9], y: [4.0 + y, 4.6 + y], z: [z - 0.9, z + 0.9], bevel: 0.1, mat: M.steel }); m.box({ x: [-12.4, -11.4], y: [4.0 + y, 4.9 + y], z: [-4.5, 4.5], bevel: 0.1, mat: M.steel }); });
   // The lever is pushed down in this view, so its handle stands low.
-  m.part('lever-down', () => { m.box({ x: [-14.6, -12.4], y: [4.2, 4.8], z: [-0.6, 0.6], mat: M.steel }); m.box({ x: [-17.4, -14.95], y: [4.4, 6.2], z: [-2.4, 2.4], bevel: 0.4, r: 0.6, mat: M.steel }); });
-  hoses(m, 'spring', [Array.from({ length: 57 }, (_, i) => [-11.9 + 0.95 * Math.cos(i * Math.PI / 4), 5.2 + i * 0.2, 3.6 + 0.95 * Math.sin(i * Math.PI / 4)])], 0.2);
+  m.part('lever-down', () => { m.box({ x: [-14.6, -12.4], y: [4.2 + y, 4.8 + y], z: [-0.6, 0.6], mat: M.steel }); m.box({ x: [-17.4, -14.95], y: [4.4 + y, 6.2 + y], z: [-2.4, 2.4], bevel: 0.4, r: 0.6, mat: M.steel }); });
+  hoses(m, 'spring', [Array.from({ length: 57 }, (_, i) => [-11.9 + 0.95 * Math.cos(i * Math.PI / 4), 5.2 + y + i * 0.2 * (1 - y / 12), 3.6 + 0.95 * Math.sin(i * Math.PI / 4)])], 0.2);
 }
 export const views = {
   whole: { says: 'A toaster turns soft bread into hot, crunchy toast.' },
@@ -48,6 +57,9 @@ export const views = {
   inside: {
     says: 'Electricity makes thin wires glow hot, and they toast the bread. Then a spring pops it up.',
     build: () => { const m = without(build(), 'toast', 'lever', 'slots'); inside(m); return m; },
+    motion: { seconds: 7, frames: 50, travels: true, build: (t) => { const m = without(build(), 'toast', 'lever', 'slots'); inside(m, t); return m; } },
+    // Cool wires are no part of their own, so they stay grey.
+    plain: (s) => s.part === 'cool wires',
     shows: [
       { name: 'Hot wires', hue: 'orange', of: ['wires'], at: [5, 12.8, 6.4], tells: 'They glow and toast the bread.' },
       { name: 'Bread', hue: 'amber', of: ['toast'], at: [-2, 16.6, 4.3], tells: 'It sits between the hot wires.' },

@@ -18,6 +18,7 @@
   "oval"
  ],
  "moves": "it rocks from side to side",
+ "calm": true,
  "lesson": {
   "category": "food",
   "clue": "a hen lays it",

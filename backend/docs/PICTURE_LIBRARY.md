@@ -69,7 +69,12 @@ Before anything is made for a lesson, what is stored is looked through twice. An
 
 What a child sees follows three rules. Pictures show only when every card in the set has one, since one photo among three emoji is a hint, and photographs are never mixed with drawings. An item never changes once it has been seen. After 0.9 seconds without an answer, the emoji stay.
 
-A drawing with a `moving` form stays still while the child has to answer. When the card is answered it starts to move (`moves` on `LuminaPicture`).
+A drawing with a `moving` form stays still while the child has to choose, count, sort or drag. It moves:
+
+- by itself, when it is the one main picture of a lesson that shows or explains the thing (`moves="by-itself"` on `LuminaPicture` and `LuminaDrawn`; the whole and inside views of `LuminaThreeViews` do so on their own);
+- once the child has the answer (`moves`), as the reward.
+
+One picture moves at a time, a tap stops it, and all hold still when the device asks for less motion. A drawing marked `"calm": true` in its `spec.json` (a star, a cake) moves only as a reward. `things/moving.json` (`scripts/drawing-moving.mjs`) says where each moving file lies over its still, so nothing jumps when one takes the other's place. A thing's inside can move too (`insideMoving`): the heart beats, the lungs breathe, the toaster pops.
 
 What is never made: people, feelings, actions, brands and characters, anything frightening, and exact things that code draws. A word with a capital letter is never sent out, because it may be a name. A word that was refused or failed its check is left alone for a week.
 
@@ -125,4 +130,4 @@ A real animal needs about 44 pixels to be told apart. A face emoji that plays a 
 - **More activities.** Picture Vocabulary, Rhyme Studio, Letter Sound Link, Phoneme Explorer, CVC Speller, Word Sorter and Flashcards ask. Another one calls `useActivityPictures` when showing, and `lessonPictureWords` when writing if its words can follow the pictures.
 - **Real photographs as a second source.** For real things a public-domain or CC0 photo is true by definition. The index's `source` has room for `{"kind": "photo", "by", "licence", "from"}`. Each would pass the same check, and the credit would be kept.
 - **Canvases and activities that still show emoji.** `node scripts/canvas-drawn.mjs` lists the canvases that can change and the emoji the others have no drawing for.
-- **Moving drawings in more activities.** Only Picture Vocabulary shows one, on a card that has been answered. Another activity passes `moves` to `LuminaPicture` once its question is done.
+- **Moving drawings in canvases.** The native activities ask for them. The canvas kit's `Drawn` and `Views` still show only stills.

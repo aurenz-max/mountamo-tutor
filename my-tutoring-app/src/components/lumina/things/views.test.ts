@@ -10,7 +10,7 @@ describe('the things with three views', () => {
     const drawn = index.pictures.filter(p => 'says' in p);
     expect(Object.keys(list)).toEqual(drawn.map(p => p.id.replace(/-drawing$/, '')));
     for (const p of drawn) {
-      const { views } = viewedThing(p.id.replace(/-drawing$/, ''))!, forms = p.forms as Record<string, { file: string }>;
+      const { views } = viewedThing(p.id.replace(/-drawing$/, ''))!, forms = p.forms as unknown as Record<string, { file: string }>;
       for (const [way, form] of [['whole', 'drawing'], ['parts', 'parts'], ['inside', 'inside']] as const) {
         const v = views[way];
         if (!forms[form]) { expect(v).toBeUndefined(); continue; }

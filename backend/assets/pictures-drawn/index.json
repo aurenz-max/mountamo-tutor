@@ -1332,6 +1332,7 @@
     "string"
    ],
    "moves": "it floats up and down",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "94a522cd818a4efc.svg",
@@ -4832,6 +4833,7 @@
     "box"
    ],
    "moves": "its flaps fold shut and open again",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "e23b26dca00a55e6.svg",
@@ -7112,6 +7114,7 @@
     "candles"
    ],
    "moves": "its candle flames flicker",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "1920818371995ac9.svg",
@@ -8107,6 +8110,7 @@
    "parts": [
     "body"
    ],
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "b21fe50e4dbf10dd.svg",
@@ -8119,11 +8123,11 @@
      "height": 730
     }
    },
+   "named": "Carousel horse",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/carousel-horse"
-   },
-   "named": "Carousel horse"
+   }
   },
   {
    "id": "carrot-drawing",
@@ -10733,6 +10737,7 @@
     "face"
    ],
    "moves": "its second hand ticks round",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "c761243c60f6932e.svg",
@@ -16250,6 +16255,7 @@
     "egg"
    ],
    "moves": "it rocks from side to side",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "893874df9378bfca.svg",
@@ -17543,6 +17549,7 @@
     "quill"
    ],
    "moves": "it floats down and up",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "a96b16690ba1af4b.svg",
@@ -20572,6 +20579,7 @@
     "bow"
    ],
    "moves": "its lid lifts and drops back",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "161976f315927286.svg",
@@ -23312,7 +23320,8 @@
     "human heart",
     "heart and blood",
     "inside a heart",
-    "the heart"
+    "the heart",
+    "our heart"
    ],
    "lesson": {
     "category": "body",
@@ -23470,13 +23479,18 @@
        }
       }
      ]
+    },
+    "insideMoving": {
+     "file": "13a08013edd4c5ab.svg",
+     "width": 644,
+     "height": 758
     }
    },
+   "named": "Human heart",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/heart-organ"
-   },
-   "named": "Human heart"
+   }
   },
   {
    "id": "hedgehog-drawing",
@@ -29366,13 +29380,18 @@
        }
       }
      ]
+    },
+    "insideMoving": {
+     "file": "3be76d702f723cfc.svg",
+     "width": 931,
+     "height": 813
     }
    },
+   "named": "Lungs with trachea",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/lungs"
-   },
-   "named": "Lungs with trachea"
+   }
   },
   {
    "id": "magnet-drawing",
@@ -30967,6 +30986,7 @@
     "handle"
    ],
    "moves": "it swishes from side to side and its strings follow",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "e35516381863dbd0.svg",
@@ -42751,7 +42771,7 @@
     "stem",
     "leaves"
    ],
-   "moves": "it grows up out of the soil",
+   "moves": "its stem and leaves sway in the breeze",
    "forms": {
     "drawing": {
      "file": "1a59a2c3b05ba756.svg",
@@ -44971,6 +44991,7 @@
     "heart"
    ],
    "moves": "it turns slowly",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "38ed5f0bead1b65e.svg",
@@ -46227,6 +46248,7 @@
     "star"
    ],
    "moves": "it turns from side to side and glints",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "d62755f511715924.svg",
@@ -46239,11 +46261,11 @@
      "height": 850
     }
    },
+   "named": "Five-pointed star",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/star"
-   },
-   "named": "Five-pointed star"
+   }
   },
   {
    "id": "starfish-drawing",
@@ -47152,6 +47174,7 @@
     "sun"
    ],
    "moves": "its rays turn slowly round it",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "12e4968df697090a.svg",
@@ -47263,6 +47286,7 @@
     "middle"
    ],
    "moves": "it nods in the wind",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "88a6d15aeea687d1.svg",
@@ -49912,6 +49936,12 @@
        }
       }
      ]
+    },
+    "insideMoving": {
+     "file": "162a6704e50d0ff6.svg",
+     "width": 757,
+     "height": 751,
+     "travels": true
     }
    },
    "named": "Two-slice toaster",
@@ -51840,6 +51870,7 @@
     "petals"
    ],
    "moves": "it sways in the wind",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "8877f3b40d5c04fd.svg",
@@ -52328,6 +52359,7 @@
    "parts": [
     "body"
    ],
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "7950edbb27bcdb97.svg",
@@ -52340,11 +52372,11 @@
      "height": 769
     }
    },
+   "named": "Unicorn",
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/unicorn"
-   },
-   "named": "Unicorn"
+   }
   },
   {
    "id": "van-drawing",
@@ -52842,6 +52874,7 @@
     "handle"
    ],
    "moves": "it rolls along while its handle dips and lifts",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "660f7fb19869ecd2.svg",
@@ -53535,6 +53568,7 @@
     "web"
    ],
    "moves": "it sways in the breeze",
+   "calm": true,
    "forms": {
     "drawing": {
      "file": "5c945a83201ace34.svg",

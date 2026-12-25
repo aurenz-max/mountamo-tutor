@@ -307,7 +307,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
                   : 'bg-white/5 border-white/10 hover:border-white/25'}
               `}
             >
-              {(ch?.showChoiceEmoji !== false) && <LuminaPicture set={pictures} word={card.word} emoji={card.emoji} emojiSize="text-3xl" className="h-20 w-32" />}
+              {(ch?.showChoiceEmoji !== false) && <LuminaPicture set={pictures} word={card.word} emoji={card.emoji} emojiSize="text-3xl" className="h-20 w-32" moves={revealed && isAnswer} />}
               {(!hidePrintedWords || revealed) ? (
                 <span className="text-lg font-bold text-slate-100">{card.word}</span>
               ) : (
@@ -473,7 +473,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
       {revealed && (
         <LuminaPanel className="p-3 text-center">
           <span className="text-emerald-300 text-xl font-black">
-            {item.answerEmoji && <LuminaDrawn set={drawnSet([item.answerEmoji])} emoji={item.answerEmoji} word={item.answer} grow={2} />} {item.answer}
+            {item.answerEmoji && <LuminaDrawn set={drawnSet([item.answerEmoji])} emoji={item.answerEmoji} word={item.answer} grow={2} moves />} {item.answer}
           </span>
         </LuminaPanel>
       )}
@@ -571,7 +571,7 @@ function ExplorerWorkspace({ data, items, instanceId, className, runtimePlanItem
       {revealed && (
         <LuminaPanel className="p-3 text-center">
           <span className="text-emerald-300 text-xl font-black">
-            {item.answerEmoji && <LuminaDrawn set={drawnSet([item.answerEmoji])} emoji={item.answerEmoji} word={item.answer} grow={2} />} {item.answer}
+            {item.answerEmoji && <LuminaDrawn set={drawnSet([item.answerEmoji])} emoji={item.answerEmoji} word={item.answer} grow={2} moves />} {item.answer}
           </span>
         </LuminaPanel>
       )}
