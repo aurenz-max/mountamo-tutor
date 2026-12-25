@@ -19,6 +19,7 @@ export function build({ t = 0, loop } = {}) {
   m.part('roof', () => { m.ext({ pts: [...arc(0, 3.0, 1.28, 0, 180, 20, 0.34)], axis: 'x', from: -L - 0.15, to: L + 0.15, bevel: 0.05, mat: dk, crease: 50 }); m.rod([0.6, 3.3, 0], [2.6, 4.3, 0], 0.035, M.steel, { n: 8 }); m.box({ x: [2.45, 2.75], y: [4.26, 4.36], z: [-0.4, 0.4], bevel: 0.02, mat: M.steel }); });
   return m;
 }
+export const motion = { seconds: 6, frames: 24, build: (t) => build({ t, loop: 15 }) };
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** Electricity comes down the pole from a wire above the street, and goes to a motor by each pair of wheels. Laid far to near. */

@@ -6,12 +6,13 @@ import { smooth } from '../../kit/shapes.mjs';
 export const view = { from: [-1.8, 2.2, 10], to: [0, 0.6, 0], fov: 26, size: 950 };
 const red = paint('#c0182a', 0.5), yellow = paint('#e0a106', 0.5), blue = paint('#1b62b8', 0.5), steel = { color: '#b0b9c5', metal: 1, gloss: 0.7 }, TILT = 13;
 
-export function build() {
-  const m = new Model();
+/** One end goes down, rests a moment, and then the other. */
+export function build(t = 0) {
+  const m = new Model(), tilt = TILT * Math.sin((Math.PI / 2) * Math.cos(2 * Math.PI * t));
   m.part('stand', () => { for (const z of [-0.26, 0.26]) m.ext({ pts: round([[-0.5, 0], [0.5, 0], [0.12, 0.66], [-0.12, 0.66]], 0.06), from: z - 0.05, to: z + 0.05, bevel: 0.015, mat: blue, tag: z < 0 ? 'back' : 'front', over: z < 0 ? undefined : ['back', 'board', 'axle'] }); });
   m.part('pivot', () => m.rod([0, 0.56, -0.36], [0, 0.56, 0.36], 0.06, steel, { over: 'back', tag: 'axle' }));
   m.part('pivot', () => m.rod([0, 0.56, 0.31], [0, 0.56, 0.36], 0.085, steel, { over: ['front', 'axle', 'back'], bevel: 0.01 }));
-  m.move(at(0, 0.56, 0, TILT), () => {
+  m.move(at(0, 0.56, 0, tilt), () => {
     m.part('board', () => m.box({ x: [-2.2, 2.2], y: [0.05, 0.13], z: [-0.16, 0.16], r: 0.03, bevel: 0.02, mat: yellow, over: ['back', 'axle'], tag: 'board' }));
     for (const s of [-1, 1]) {
       m.part('seats', () => { m.box({ x: [s * 1.86 - 0.24, s * 1.86 + 0.24], y: [0.13, 0.19], z: [-0.2, 0.2], r: 0.03, bevel: 0.02, mat: red, over: 'board', tag: 'seat' }); });
@@ -20,6 +21,7 @@ export function build() {
   });
   return m;
 }
+export const motion = { seconds: 4, frames: 32, build };
 
 export const views = {
   topics: ['seesaw', 'seesaws', 'see saw', 'teeter totter', 'lever', 'levers'],

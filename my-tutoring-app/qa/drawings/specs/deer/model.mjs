@@ -42,4 +42,4 @@ export function paint(name, u, up, side, p) {
   if (name === 'neck' && p[0] < -0.6 && p[1] < 1.42 - (p[0] + 0.6) * 1.2 - 0.12 && p[1] > 1.3) return ['white', 0.9 * h];
   return ['coat', h * (1 - 0.35 * clamp((0.55 - p[1]) / 0.4))];
 }
-export const creature = { view: { from: [-4.8, 2.3, 9.2], to: [-0.1, 1.2, 0], fov: 17.6, size: 1000 }, still: 0.36, step: 0.05, fill: 0.2, build, mats, paint, base: 'coat', cell: 0.0098 };
+export const creature = { view: { from: [-4.8, 2.3, 9.2], to: [-0.1, 1.2, 0], fov: 17.6, size: 1000 }, motion: { seconds: 1.4, frames: 22 }, still: 0.36, step: 0.05, fill: 0.2, build, mats, paint, base: 'coat', cell: 0.0098 };

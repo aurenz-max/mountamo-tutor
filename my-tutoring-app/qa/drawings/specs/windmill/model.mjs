@@ -25,6 +25,8 @@ export function build({ t = 0, loop } = {}) {
   }); m.ext({ pts: circle(0.12, 32), from: 0.02, to: 0.13, bevel: 0.02, mat: dark, over: ['tower', 'cap', 'axle', 'cloth'] }); }));
   return m;
 }
+export const motion = { seconds: 10, frames: 24, build: (t) => build({ t, loop: 8 }) };
+
 /** The sails turn a big gear on their own shaft. It turns the tall shaft, and that turns the top millstone on the still one. */
 function inside(m, { t, turns } = {}) {
   // The small gear has fewer teeth, so it and the stone go round faster than the sails. The stone has as many grooves as it has teeth.

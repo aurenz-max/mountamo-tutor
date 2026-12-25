@@ -1,8 +1,16 @@
 /** A mosquito standing, facing left. One unit is about 5 mm. */
 import { Body } from '../../kit/flesh.mjs';
+import { moved } from '../../kit/critters.mjs';
+import { TAU, clamp } from '../../kit/legs.mjs';
 
-export function build() {
-  const b = new Body(), A = (p, s) => [p[0], p[1], s * p[2]];
+/** Its wings beat, far slower than real ones, and its body bobs on its legs. */
+export function build(t = 0) {
+  const flap = (24 * (1 - Math.cos(2 * TAU * t)) * TAU) / 360, bob = 0.02 * Math.sin(TAU * t);
+  const move = ([x, y, z], name) => {
+    if (name === 'wing' || name === 'vein') { const s = Math.sign(z) || 1, h = y - 0.88, d = Math.abs(z) - 0.07; [y, z] = [0.88 + h * Math.cos(flap) + d * Math.sin(flap), s * (0.07 + d * Math.cos(flap) - h * Math.sin(flap))]; }
+    return [x, y + bob * clamp(y / 0.6), z];
+  };
+  const body = new Body(), b = moved(body, move), A = (p, s) => [p[0], p[1], s * p[2]];
   b.tube('chest', [[-0.3, 0.72, 0, 0.09, 0.09], [-0.18, 0.79, 0, 0.145, 0.13], [-0.02, 0.78, 0, 0.135, 0.12], [0.08, 0.72, 0, 0.07, 0.07]], { k: 0.02, steps: 8 });
   b.tube('rear', [[0.06, 0.71, 0, 0.065, 0.065], [0.25, 0.66, 0, 0.09, 0.085], [0.5, 0.57, 0, 0.088, 0.085], [0.75, 0.47, 0, 0.075, 0.07], [0.95, 0.39, 0, 0.045, 0.042], [1.02, 0.36, 0, 0.015, 0.015]], { k: 0.015, steps: 9 });
   b.tube('chest', [[-0.32, 0.69, 0, 0.04, 0.04], [-0.4, 0.66, 0, 0.045, 0.045]], { k: 0.02 }); b.tube('head', [[-0.42, 0.65, 0, 0.085, 0.085]], { k: 0.02 });
@@ -21,7 +29,7 @@ export function build() {
     const vein = (l, r = 0.0045) => b.lock('vein', l.map(([u, v]) => { const q = S(u, v); return [q[0], q[1] + 0.004, q[2] + s * 0.003]; }), r, { flat: 1, root: 1, tip: 0.5, n: 14 });
     vein([[0, 0.05], [0.4, 0], [0.75, 0], [0.95, 0.2]], 0.007); vein([[0.02, 0.4], [0.5, 0.35], [0.97, 0.45]]); vein([[0.05, 0.7], [0.4, 0.7], [0.8, 0.85]]);
   }
-  return b;
+  return body;
 }
 export const mats = { brown: { color: '#5b4634', gloss: 0.4 }, dark: { color: '#2b2422', gloss: 0.45 }, pale: { color: '#c9b795', gloss: 0.3 }, eye: { color: '#7c1d12', gloss: 0.8 }, wing: { color: '#a9b4bd', rgb: [0.3, 0.33, 0.36], gloss: 0.8, thin: 0.72 }, vein: { color: '#3e3830', gloss: 0.3 } };
 export function paint(name, u, up, side, p) {
@@ -31,4 +39,4 @@ export function paint(name, u, up, side, p) {
   if (name === 'chest') return Math.abs(Math.sin(p[2] * 40)) < 0.28 ? 'pale' : ['brown', 1.1];
   return name === 'head' ? ['brown', 0.9] : ['dark', 1.1];
 }
-export const creature = { view: { from: [-4.6, 2.5, 6.2], to: [0.08, 0.52, 0], fov: 17, size: 1050 }, still: 0, step: 0.05, fill: 0.3, build, mats, paint, base: 'brown', cell: 0.0095 };
+export const creature = { view: { from: [-4.6, 2.5, 6.2], to: [0.08, 0.52, 0], fov: 17, size: 1050 }, motion: { seconds: 0.6, frames: 16 }, still: 0, step: 0.05, fill: 0.3, build, mats, paint, base: 'brown', cell: 0.0095 };
