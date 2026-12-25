@@ -113,7 +113,7 @@ function Display({ params, lumina }) {
   };
 
   const rainy = sky === 'rain', snowy = sky === 'snow';
-  const skyFill = sky === 'sun' ? (temp === 'cold' ? '#16335c' : '#0f2f5c') : rainy ? '#26324a' : '#33435f';
+  const skyFill = sky === 'sun' ? (temp === 'cold' ? '#2f6db0' : '#1f68b8') : rainy ? '#26324a' : '#33435f';
   return (
     <Panel title="Dress for the Day" caption="Drag clothes onto Bear, or tap one and then Bear. Drag a thing off Bear to take it off.">
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
@@ -135,10 +135,10 @@ function Display({ params, lumina }) {
           {sky === 'sun' && <g>
             <Art.Sun x={590} y={70} r={34} />
           </g>}
-          <g className="ddCloud"><Art.Cloud x={330} y={56} s={0.9} />{sky !== 'sun' && <Art.Cloud x={540} y={58} s={1.15} />}</g>
+          <g className="ddCloud" style={{ filter: sky === 'sun' ? undefined : 'brightness(0.62)' }}><Art.Cloud x={330} y={56} s={0.9} />{sky !== 'sun' && <Art.Cloud x={540} y={58} s={1.15} />}</g>
           {/* far hills and the yard */}
-          <path d="M 240 300 Q 400 240 520 284 T 680 262 V 360 H 240 Z" fill={snowy ? '#56698a' : temp === 'cold' ? '#33463a' : '#1a4a34'} />
-          <path d={`M 240 340 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 254 Z`} fill={snowy ? '#7f93b3' : temp === 'cold' ? '#28402f' : '#14532d'} />
+          <path d="M 240 300 Q 400 240 520 284 T 680 262 V 360 H 240 Z" fill={snowy ? '#56698a' : temp === 'cold' ? '#4a6a58' : '#2f8a5c'} />
+          <path d={`M 240 340 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 254 Z`} fill={snowy ? '#7f93b3' : temp === 'cold' ? '#3a5c48' : '#23703f'} />
           {rainy && [[300, 420, 50], [560, 440, 70]].map(([x, y, r], k) => <ellipse key={k} cx={x} cy={y} rx={r} ry="10" fill="#7dd3fc" opacity="0.8" />)}
           {temp === 'cold' && sky === 'sun' && [[300, 400], [600, 430], [520, 380]].map(([x, y], k) => <path key={k} d={`M ${x - 30} ${y} l 8 -6 l 8 6 l 8 -6 l 8 6 l 8 -6 l 8 6`} stroke="#f1f5f9" strokeWidth="3" fill="none" opacity="0.8" />)}
           {/* the porch Bear stands on */}

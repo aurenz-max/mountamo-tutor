@@ -130,10 +130,10 @@ function Display({ params, lumina }) {
     <rect x={x - 3} y={y - 4} width={w + 6} height="7" rx="3.5" fill={Art.fill.wood} stroke="#ffcb8a" strokeWidth="1" />
   </g>; };
   const sky = () => {
-    const bg = { rain: '#22304a', sun: '#0d3a63', hot: '#6b2a17', snow: '#2c3d5c' }[weather];
+    const bg = { rain: '#22304a', sun: '#1f68b8', hot: '#6b2a17', snow: '#2c3d5c' }[weather];
     const cloud = (cx, cy, fill) => { const d = `M ${cx - 45} ${cy + 28} q -22 -2 -14 -22 q 6 -14 24 -12 q 8 -30 36 -28 q 24 2 29 22 q 28 -4 32 20 q 1 20 -20 20 z`; return <g><path d={d} fill={fill} /><path d={d} fill={Art.fill.shade} stroke="#f1f5fd" strokeWidth="1.5" /></g>; };
     return <g>
-      <rect x="0" y="0" width={W} height="100" rx="8" fill={bg} /><path d="M 0 100 V 88 q 90 -22 190 -4 q 120 -24 240 0 q 130 -20 250 2 V 100 Z" fill="#12313f" stroke="#4fa3b8" strokeOpacity="0.5" strokeWidth="1.2" />
+      <rect x="0" y="0" width={W} height="100" rx="8" fill={bg} /><path d="M 0 100 V 88 q 90 -22 190 -4 q 120 -24 240 0 q 130 -20 250 2 V 100 Z" fill={weather === 'sun' ? '#226e4c' : '#12313f'} stroke="#4fa3b8" strokeOpacity="0.5" strokeWidth="1.2" />
       {(weather === 'sun' || weather === 'hot') && <g>
         <circle cx="590" cy="50" r={weather === 'hot' ? 50 : 40} fill={Art.fill.glow} opacity="0.5" /><circle cx="590" cy="50" r={weather === 'hot' ? 34 : 26} fill="#facc15" /><circle cx="590" cy="50" r={weather === 'hot' ? 34 : 26} fill={Art.fill.sheen} stroke="#fff3b0" strokeWidth="1.5" />
         {Array.from({ length: 10 }, (_, k) => { const a = (k / 10) * Math.PI * 2, r0 = weather === 'hot' ? 42 : 34; return <line key={k} x1={590 + Math.cos(a) * r0} y1={50 + Math.sin(a) * r0} x2={590 + Math.cos(a) * (r0 + 12)} y2={50 + Math.sin(a) * (r0 + 12)} stroke="#facc15" strokeWidth="4" strokeLinecap="round" />; })}
