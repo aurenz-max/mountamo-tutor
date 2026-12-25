@@ -540,12 +540,13 @@ function carry(a, b) {
   return [...r.flat(), ...[0, 1, 2].map(i => b.o[i] - dot(r[i], a.o))];
 }
 /** The flat slide, turn and stretch that best takes one set of screen points to another, and how far off it is at worst. */
-function fit(from, to) {
+function fit(from, to, even = false) {
   const c = (l) => [l.reduce((s, p) => s + p[0], 0) / l.length, l.reduce((s, p) => s + p[1], 0) / l.length], p0 = c(from), q0 = c(to);
   let xx = 0, xy = 0, yy = 0, ax = 0, ay = 0, bx = 0, by = 0;
   from.forEach((p, i) => { const x = p[0] - p0[0], y = p[1] - p0[1], u = to[i][0] - q0[0], v = to[i][1] - q0[1]; xx += x * x; xy += x * y; yy += y * y; ax += u * x; ay += u * y; bx += v * x; by += v * y; });
   // A thin bar says little about its own width, so a plain turn is mixed in.
-  const w = Math.atan2(bx - ay, ax + by), k = (xx + yy) * 0.002 + 1e-6, cw = Math.cos(w) * k, sw = Math.sin(w) * k;
+  // `even`: and its change in size, so a bar that shrinks gets thinner too.
+  const w = Math.atan2(bx - ay, ax + by), k = (xx + yy) * 0.002 + 1e-6, z = k * (even ? Math.hypot(bx - ay, ax + by) / (xx + yy || 1) : 1), cw = Math.cos(w) * z, sw = Math.sin(w) * z;
   xx += k; yy += k; ax += cw; ay -= sw; bx += sw; by += cw;
   const det = xx * yy - xy * xy, a = (ax * yy - ay * xy) / det, g = (ay * xx - ax * xy) / det, b = (bx * yy - by * xy) / det, h = (by * xx - bx * xy) / det;
   const e = q0[0] - a * p0[0] - g * p0[1], f = q0[1] - b * p0[0] - h * p0[1];
@@ -565,9 +566,10 @@ const some = (list, n = 160) => (list.length <= n ? list : Array.from({ length: 
  * time a to time b (0..1; past the end when a > b). A `loose` piece (a tumbling stone) shades nothing and may turn further before it is drawn afresh.
  * A piece with `blink: 0` or `1` is a lamp that is lit half the time.
  *
+ * `even`: things grow and shrink the same way in every direction, thin bars too.
  * `once`: the thing changes (a seed grows) and stays as it is at the end. There a piece with `when: [a, 1]` stays too.
  */
-function film({ seconds, frames, build, turn = 9, slip = 2.2, once = false }, cam) {
+function film({ seconds, frames, build, turn = 9, slip = 2.2, once = false, even = false }, cam) {
   const at = Array.from({ length: frames + 1 }, (_, k) => build(k / frames).solids), first = at[0], P = cam.project;
   if (at.some(l => l.length !== first.length)) throw new Error('the moving model gains or loses pieces, so they cannot be matched');
   const pct = (k, n = frames) => +((k / n) * 100).toFixed(2);
@@ -614,7 +616,7 @@ function film({ seconds, frames, build, turn = 9, slip = 2.2, once = false }, ca
   teams.forEach(t => t.pts.forEach(p => reachOf.push(...p)));
   // A blade seen from its edge has no width to stretch, so while it opens it is only slid along until it is drawn afresh.
   const carried = (a, b) => {
-    const { m } = fit(a, b);
+    const { m } = fit(a, b, even);
     if (!once || (Math.max(...m.slice(0, 4).map(Math.abs)) < 1.8 && m[0] * m[3] - m[1] * m[2] > 0.3)) return m;
     const mid = (l) => [0, 1].map(i => l.reduce((s, p) => s + p[i], 0) / l.length), [p, q] = [mid(a), mid(b)];
     return [1, 0, 0, 1, +(q[0] - p[0]).toFixed(2), +(q[1] - p[1]).toFixed(2)];

@@ -15,4 +15,5 @@ export function build(t = 0, moves = false) {
   m.part('cloud', () => puffs(m, paint('#aab8cb', 0.05)));
   return m;
 }
-export const motion = { seconds: 6, frames: 36, build: (t) => build(t, true) };
+// A flake is flat, so each is drawn once and carried down. Drawn afresh as they turn, they made the page run at 15 frames a second.
+export const motion = { seconds: 6, frames: 36, turn: 360, slip: 500, even: true, build: (t) => build(t, true) };

@@ -17955,9 +17955,15 @@
      "frame": "-362.4 -267.1 725 637"
     },
     "moving": {
-     "file": "d719e059beb1a174.svg",
-     "width": 725,
-     "height": 738
+     "file": "f64b14da4fa148a9.webp",
+     "width": 629,
+     "height": 640,
+     "box": [
+      -362.4,
+      -368.4,
+      725,
+      738
+     ]
     },
     "parts": {
      "file": "7dce3e0f923cf79c.svg",
@@ -45580,7 +45586,7 @@
      "height": 725
     },
     "moving": {
-     "file": "e6be8adef33da187.svg",
+     "file": "e2194fddcfc65766.svg",
      "width": 710,
      "height": 804
     }
@@ -45637,7 +45643,7 @@
      "frame": "-426.8 -486.9 831 959"
     },
     "moving": {
-     "file": "f089874b1958b87f.svg",
+     "file": "e663d7acc90e293f.svg",
      "width": 946,
      "height": 959
     },
@@ -51249,9 +51255,15 @@
      "height": 1053
     },
     "moving": {
-     "file": "ae7905de1b767b75.svg",
-     "width": 1030,
-     "height": 1054
+     "file": "4d1d9971e1df59da.webp",
+     "width": 469,
+     "height": 480,
+     "box": [
+      -564.5,
+      -552.8,
+      1030,
+      1054
+     ]
     }
    },
    "named": "Tornado",
