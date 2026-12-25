@@ -105,11 +105,11 @@ function Display({ params, lumina }) {
   const build = () => (
     <g>
       {/* the clipboard */}
-      <rect x="18" y="22" width="202" height="146" rx="10" fill="#7c4f1e" /><rect x="18" y="22" width="202" height="146" rx="10" fill="url(#htShade)" />
-      <rect x="28" y="38" width="182" height="122" rx="4" fill="#fdf6e3" /><rect x="88" y="14" width="62" height="18" rx="5" fill="#9ca3af" /><rect x="88" y="14" width="62" height="18" rx="5" fill="url(#htShade)" />
-      <text x="40" y="82" fontSize="16" fill="#44403c">In the store</text><text x="40" y="136" fontSize="16" fill="#44403c">Truck took</text>
-      {[[store, 88], [takes, 142]].map(([n, y]) => String(n).split('').reverse().map((d, i) => <text key={y + '-' + i} x={190 - i * 23} y={y} textAnchor="middle" fontSize="36" fontWeight="800" fill="#1c1917">{d}</text>))}
-      <path d="M 38 102 H 200" stroke="#d6c7a1" strokeWidth="1.5" />
+      <rect x="18" y="22" width="202" height="118" rx="10" fill="#7c4f1e" /><rect x="18" y="22" width="202" height="118" rx="10" fill="url(#htShade)" />
+      <rect x="28" y="38" width="182" height="95" rx="4" fill="#fdf6e3" /><rect x="88" y="14" width="62" height="18" rx="5" fill="#9ca3af" /><rect x="88" y="14" width="62" height="18" rx="5" fill="url(#htShade)" />
+      <text x="40" y="68" fontSize="16" fill="#44403c">In the store</text><text x="40" y="116" fontSize="16" fill="#44403c">Truck took</text>
+      {[[store, 74], [takes, 122]].map(([n, y]) => String(n).split('').reverse().map((d, i) => <text key={y + '-' + i} x={190 - i * 23} y={y} textAnchor="middle" fontSize="36" fontWeight="800" fill="#1c1917">{d}</text>))}
+      <path d="M 38 84 H 200" stroke="#d6c7a1" strokeWidth="1.5" />
       {/* the truck, loaded and shut */}
       <ellipse cx="118" cy="240" rx="104" ry="5" fill="#000" opacity="0.4" />
       <Machine part="cars/box-truck" x={152} y={238} s={27} /><path d="M 89 190 l 13 7.5 v 15 l -13 7.5 -13 -7.5 v -15 Z" fill="#d97706" /><path d="M 89 197 l 7 4 v 8 l -7 4 -7 -4 v -8 Z" fill="#fef3c7" />
