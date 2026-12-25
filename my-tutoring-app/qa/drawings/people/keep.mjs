@@ -13,10 +13,10 @@ import { PEOPLE } from './people.mjs';
 const app = resolve(import.meta.dirname, '../../..'), library = resolve(app, '../backend/assets/pictures-drawn'), indexFile = resolve(library, 'index.json'), previews = resolve(app, 'qa/drawings/previews');
 const args = process.argv.slice(2), keep = args.includes('--keep'), [sheets, ...only] = args.filter((a) => !a.startsWith('--'));
 const MODEL = 'gpt-image-2.6-flare';
-const where = new Map(Object.entries(CAST).flatMap(([sheet, c]) => (c.cells ?? []).map((cell, i) => [cell, { sheet, i, of: c.cells.length }])));
+const where = new Map(Object.entries(CAST).flatMap(([sheet, c]) => (c.cells ?? []).map((cell, i) => [cell, { sheet, i, of: c.cells.length, side: c.wide ? 1200 : 640 }])));
 
 /** Runs in the page. The drawing with its glow, without the navy: solid inside its bright outline; outside, only light brighter than the navy stays. */
-async function cutOut([data, i, of]) {
+async function cutOut([data, i, of, side, seal]) {
   const img = new Image(); img.src = `data:image/jpeg;base64,${data}`; await img.decode();
   const W = img.width, H = img.height, c = document.createElement('canvas'); c.width = W; c.height = H;
   const g = c.getContext('2d', { willReadFrequently: true }); g.drawImage(img, 0, 0);
@@ -26,9 +26,15 @@ async function cutOut([data, i, of]) {
   const bg = edge.map((a) => a.sort((x, y) => x - y)[a.length >> 1]), far = new Float32Array(n), lit = new Float32Array(n);
   for (let o = 0; o < n; o++) for (let q = 0; q < 3; q++) { const d = P[o * 4 + q] - bg[q]; far[o] = Math.max(far[o], Math.abs(d) / 255); lit[o] = Math.max(lit[o], d / (255 - bg[q])); }
   const out = new Uint8Array(n), todo = [];
-  const seed = (o) => { if (!out[o] && far[o] < 0.2) { out[o] = 1; todo.push(o); } };
+  // Dark jeans are close to the navy, so a gap in their bright outline would let it in. `seal` closes gaps up to twice that many
+  // pixels wide: the way in is made narrower first, and what that left over is taken back after.
+  let open = Uint8Array.from(far, (f) => (f < 0.2 ? 1 : 0));
+  const shrink = (m) => { const t = new Uint8Array(n); for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) { const o = y * W + x; t[o] = m[o] && (!x || m[o - 1]) && (x === W - 1 || m[o + 1]) && (!y || m[o - W]) && (y === H - 1 || m[o + W]) ? 1 : 0; } return t; };
+  const all = open; for (let q = 0; q < seal; q++) open = shrink(open);
+  const seed = (o) => { if (!out[o] && open[o]) { out[o] = 1; todo.push(o); } };
   for (let o = 0; o < n; o++) if (border(o)) seed(o);
   while (todo.length) { const o = todo.pop(), x = o % W; if (x) seed(o - 1); if (x < W - 1) seed(o + 1); if (o >= W) seed(o - W); if (o < n - W) seed(o + W); }
+  for (let q = 0; q < seal * 2; q++) { const t = Uint8Array.from(out); for (let o = W; o < n - W; o++) if (!t[o] && all[o] && (t[o - 1] || t[o + 1] || t[o - W] || t[o + W])) out[o] = 1; }
   // On a sheet of four, the largest piece in each quarter is its drawing, and every smaller piece (a drop, a sound line, a held
   // brush) goes with the drawing it is nearest to, so what crosses the middle line stays whole.
   const mine = new Uint8Array(n);
@@ -43,7 +49,8 @@ async function cutOut([data, i, of]) {
     }
     const gap = (p, m) => { let d = 1e9; for (let q = 0; q < m.at.length; q += 7) d = Math.min(d, Math.hypot((m.at[q] % W) - p.x, ((m.at[q] / W) | 0) - p.y)); return d; };
     for (const p of pieces) {
-      const own = main.includes(p) ? main.indexOf(p) : [0, 1, 2, 3].filter((h) => main[h]).reduce((a, h) => { const d = gap(p, main[h]); return d < a[1] ? [h, d] : a; }, [-1, 1e9])[0];
+      if (seal && p.at.length < 300) { for (const o of p.at) out[o] = 1; continue; } // a crumb of glow
+      const near = main[(p.x > W / 2) + 2 * (p.y > H / 2)], own = main.includes(p) ? main.indexOf(p) : seal && near && gap(p, near) < 90 ? main.indexOf(near) : [0, 1, 2, 3].filter((h) => main[h]).reduce((a, h) => { const d = gap(p, main[h]); return d < a[1] ? [h, d] : a; }, [-1, 1e9])[0];
       for (const o of p.at) if (own === i) mine[o] = 1; else out[o] = 1;
     }
   } else for (let o = 0; o < n; o++) mine[o] = 1 - out[o];
@@ -60,7 +67,7 @@ async function cutOut([data, i, of]) {
     if (a > 0.05) { const x = o % W, y = (o / W) | 0; if (x < x0) x0 = x; if (x > x1) x1 = x; if (y < y0) y0 = y; if (y > y1) y1 = y; if (a > 0.5 && border(o)) cutOff++; }
   }
   g.putImageData(im, 0, 0);
-  const w = x1 - x0 + 1, h = y1 - y0 + 1, s = Math.min(1, 640 / Math.max(w, h)), cw = Math.round(w * s), ch = Math.round(h * s);
+  const w = x1 - x0 + 1, h = y1 - y0 + 1, s = Math.min(1, side / Math.max(w, h)), cw = Math.round(w * s), ch = Math.round(h * s);
   const draw = (tw, th, back) => { const t = document.createElement('canvas'); t.width = tw; t.height = th; const q = t.getContext('2d'); q.imageSmoothingQuality = 'high'; if (back) { q.fillStyle = '#0b1224'; q.fillRect(0, 0, tw, th); } q.drawImage(c, x0, y0, w, h, 0, 0, tw, th); return t; };
   const small = 400 / Math.max(w, h);
   return { webp: draw(cw, ch).toDataURL('image/webp', 0.88).split(',')[1], png: draw(cw, ch, true).toDataURL().split(',')[1], small: draw(Math.round(w * small), Math.round(h * small), true).toDataURL().split(',')[1], w: cw, h: ch, cutOff };
@@ -72,7 +79,7 @@ const made = [];
 for (const p of PEOPLE.filter((q) => !only.length || only.includes(q.id))) {
   const at = where.get(p.cell), file = at && resolve(sheets, `${at.sheet}.jpg`);
   if (!file || !existsSync(file)) { console.log(`--  ${p.id}: not drawn yet`); continue; }
-  const r = await page.evaluate(cutOut, [readFileSync(file).toString('base64'), at.i, at.of]);
+  const r = await page.evaluate(cutOut, [readFileSync(file).toString('base64'), at.i, at.of, at.side, p.scene ? 3 : 0]);
   writeFileSync(resolve(previews, `${p.id}.png`), Buffer.from(r.png, 'base64')); writeFileSync(resolve(previews, `${p.id}-small.png`), Buffer.from(r.small, 'base64'));
   const bytes = Buffer.from(r.webp, 'base64');
   console.log(`${r.cutOff ? 'EDGE' : 'ok  '} ${p.id}: ${r.w}x${r.h}, ${Math.round(bytes.length / 1024)} KB`);

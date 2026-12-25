@@ -79,6 +79,9 @@ function Display({ params, lumina }) {
   const em = (x, y, pic, size, key, opacity) => SIGN[pic] ? sign(pic, x, y, size) : (
     <Drawn key={key} x={x} y={y} lift={pic === '⚽' || pic === '🪑' || undefined} textAnchor="middle" dominantBaseline="middle" fontSize={size} opacity={opacity || 1}>{pic}</Drawn>
   );
+  // The children are drawn whole: on the rug, on a chair or standing.
+  const WHO = { '👧': 'girl', '👦': 'boy', '🧒': 'child', '👧🏽': 'mia', '👦🏻': 'sam' };
+  const kid = (x, foot, h, pic, how, key) => <Drawn key={key} thing={`${WHO[pic] || 'child'}-${how}`} x={x} y={foot - h * 0.154} textAnchor="middle" fontSize={h / 1.3} />;
   const nameTag = (x, y, name, key) => <text key={key} x={x} y={y} textAnchor="middle" fontSize="15" fill="#cbd5e1">{name}</text>;
   const passArrow = (x1, x2, y) => (
     <g>
@@ -115,8 +118,8 @@ function Display({ params, lumina }) {
       const thingAt = (x, y, n, key) => (pile ? crayons(x, y, n, key) : em(x, y, s.thing, 46, key));
       const nearA = ax + (pile ? 84 : 62), nearB = bx - (pile ? 84 : 62);
       inner = <g>
-        {em(ax, ky, kidA.pic, 54, 'a')}{nameTag(ax, ny, kidA.name, 'an')}
-        {em(bx, ky, kidB.pic, 54, 'b')}{nameTag(bx, ny, kidB.name, 'bn')}
+        {kid(ax, ny - 14, 96, kidA.pic, 'sitting', 'a')}{nameTag(ax, ny, kidA.name, 'an')}
+        {kid(bx, ny - 14, 96, kidB.pic, 'sitting', 'b')}{nameTag(bx, ny, kidB.name, 'bn')}
         {f === 'turns' && <g>{thingAt(nearA, ky, 6, 't')}{passArrow(nearA + (pile ? 50 : 34), nearB + 10, ky)}</g>}
         {f === 'share' && pile && <g>{thingAt(nearA, ky, 3, 'l')}{thingAt(nearB, ky, 3, 'r')}</g>}
         {f === 'one' && thingAt(nearA, ky, 6, 't')}
@@ -126,8 +129,8 @@ function Display({ params, lumina }) {
     } else if (s.kind === 'broken') {
       const gone = f === 'leave';
       inner = <g>
-        {em(ax, ky, kidA.pic, 54, 'a')}{nameTag(ax, ny, kidA.name, 'an')}
-        {em(bx, ky, gone ? '🚶' : kidB.pic, 54, 'b', gone ? 0.55 : 1)}{nameTag(bx, ny, kidB.name, 'bn')}
+        {kid(ax, ny - 14, 96, kidA.pic, 'sitting', 'a')}{nameTag(ax, ny, kidA.name, 'an')}
+        {gone ? em(bx, ky, '🚶', 80, 'b', 0.55) : kid(bx, ny - 14, 96, kidB.pic, 'sitting', 'b')}{nameTag(bx, ny, kidB.name, 'bn')}
         {tower(cx, f === 'rebuild' ? b.y + 176 : b.y + 218, f === 'rebuild')}
       </g>;
     } else {
@@ -137,8 +140,7 @@ function Display({ params, lumina }) {
         {em(b.x + b.w * 0.31, b.y + 56, '🍎', 30, 'sn')}
         <rect x={b.x + b.w * 0.12} y={b.y + 74} width={b.w * (f === 'room' ? 0.76 : 0.38)} height="10" rx="3" fill={Art.fill.wood} stroke="#ffcf96" strokeWidth="1.5" />
         {[kidA, kidB, kidC].map((k, n) => <g key={n}>
-          {n < chairs && em(xs[n], ky + 58, '🪑', 40, 'c' + n)}
-          {em(xs[n], ky + (n < chairs ? 4 : 14), gone && n === 2 ? '🚶' : k.pic, 50, 'k' + n, gone && n === 2 ? 0.55 : 1)}
+          {gone && n === 2 ? em(xs[n], ky + 30, '🚶', 84, 'k' + n, 0.55) : kid(xs[n], b.y + 206, 116, k.pic, n < chairs ? 'on-chair' : 'standing', 'k' + n)}
           {nameTag(xs[n], b.y + 222, k.name, 'n' + n)}
         </g>)}
       </g>;

@@ -25,7 +25,8 @@
     "One strength rule for the goal and the drive: a beam holds when its longest stretch with nothing under it is short enough for its material and the truck (wood 2 squares at 12 t, 1 at 20 t, none at 30 t; steel 2 at any weight); a beam hanging past its last support counts double.",
     "Prices are on the pieces in the yard and the budget is a sign; there is no running total, so adding up the cost is the child's work.",
     "Problem 3 has two right bridges at the same cost (steel on two piers, or wood on four), so the trade-off is real; problem 4's truck is too heavy for any wood within the budget.",
-    "12-24: a real truck, the library's crane truck, real timber, steel and concrete, and a gorge cut through earth at night. Only the drawing changed."
+    "12-24: a real truck, the library's crane truck, real timber, steel and concrete, and a gorge cut through earth at night. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

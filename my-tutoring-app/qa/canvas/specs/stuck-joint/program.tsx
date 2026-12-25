@@ -23,23 +23,8 @@ function Display({ params, lumina }) {
     return <g strokeLinecap="round" style={{ pointerEvents: 'none' }}><line x1={mx} y1={my} x2={x2} y2={y2} stroke="#e2e8f0" strokeWidth={w * 0.45} /><line x1={x1} y1={y1} x2={mx} y2={my} stroke="#a9b8d0" strokeWidth={w + 1.6} /><line x1={x1} y1={y1} x2={mx} y2={my} stroke="#3b4a66" strokeWidth={w} /></g>;
   };
   const pin = (x, y, r) => <g style={{ pointerEvents: 'none' }}><circle cx={x} cy={y} r={r} fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth={Math.max(1.4, r * 0.18)} /><circle cx={x} cy={y} r={r * 0.42} fill="#1e293b" /></g>;
-  // A digger's body facing right, standing on y = G with its middle at x: steel tracks, engine house, cab. s scales it.
-  const digger = (x, G, s = 1) => (
-    <g transform={`translate(${x} ${G}) scale(${s})`}>
-      <rect x="-37" y="-20" width="74" height="20" rx="10" fill="#141b2b" stroke="#8ea3c7" strokeWidth="1.8" />
-      <rect x="-37" y="-20" width="74" height="20" rx="10" fill="none" stroke="#475a7d" strokeWidth="3.4" strokeDasharray="4 3" />
-      {[-26, 26].map(k => <g key={k}><circle cx={k} cy="-10" r="6.6" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1" /><circle cx={k} cy="-10" r="2.4" fill="#1e293b" /></g>)}
-      {[-13, 0, 13].map(k => <circle key={k} cx={k} cy="-7" r="3.6" fill="#64748b" stroke="#cbd5e1" strokeWidth="0.8" />)}
-      <rect x="-13" y="-25" width="26" height="6" rx="2" fill="#33415c" stroke="#8ea3c7" strokeWidth="1" />
-      {paint('#d98a10', <path d="M -40 -28 V -44 Q -40 -51 -32 -51 H 2 V -24 H -34 Q -40 -24 -40 -28 Z" />)}
-      <path d="M -40 -31 V -42 H -33 V -24 H -35 Q -40 -25 -40 -31 Z" fill="#33415c" stroke="#8ea3c7" strokeWidth="1" />
-      {[0, 1, 2, 3].map(k => <path key={k} d={`M -26 ${-44 + k * 4} H -10`} stroke="#5b3706" strokeWidth="1.8" strokeLinecap="round" />)}
-      {paint('#e9a21a', <path d="M 0 -24 V -56 Q 0 -61 5 -61 H 20 Q 24 -61 25.5 -57 L 33 -38 V -24 Z" />)}
-      <path d="M 5 -38 V -56 H 19 Q 21 -56 22 -54 L 28 -38 Z" fill="#17466b" stroke="#a5dcff" strokeWidth="1.5" strokeLinejoin="round" />
-      <path d="M 7 -40 L 13 -55 H 17 L 11 -40 Z" fill="#e0f2fe" opacity="0.45" />
-      <path d="M 14 -36 V -26" stroke="#5b3706" strokeWidth="1.4" /><circle cx="30" cy="-32" r="2.4" fill="#fff3b0" />
-    </g>
-  );
+  // The kit's digger without its arm, facing right, standing on y = G with its middle at x.
+  const digger = (x, G, s = 1) => <g><Machine part="digger/tracks" x={x} y={G - 2} s={17.5 * s} /><Machine part="digger/house" x={x} y={G - 2} s={17.5 * s} /></g>;
   // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
   const night = (w, h, G) => (
     <g style={{ pointerEvents: 'none' }}>
@@ -134,8 +119,8 @@ function Display({ params, lumina }) {
           {beam(`M ${px} ${GROUND - 48} V ${PY}`, 12)}
           {digger(px, GROUND, 1)}
           {ram(px + 14, PY + 34, px + (elbow.x - px) * 0.45, PY + (elbow.y - PY) * 0.45 + 6, 6)}
-          {beam(`M ${px} ${PY} L ${elbow.x} ${elbow.y}`, 12)}
-          {beam(`M ${elbow.x} ${elbow.y} L ${tip.x} ${tip.y}`, 9)}
+          <Machine part="digger/stick" x={elbow.x} y={elbow.y} to={tip} s={27} />
+          <Machine part="digger/boom" x={px} y={PY} to={elbow} s={22} />
           <circle id="bucket" cx={tip.x} cy={tip.y} r="7" fill="#fbbf24" stroke="#0f172a" strokeWidth="2" />
         </g>
         {joint('near-joint', { x: px, y: PY }, stuck === 'near', () => setNear(step))}

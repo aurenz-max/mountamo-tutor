@@ -97,34 +97,16 @@ function Display({ params, lumina }) {
       <rect x={x} y={y} width={w} height={h} fill="none" stroke="#0b0f19" strokeOpacity="0.5" />
     </g>;
   };
-  const wheel = (cx, cy, r) => <g>
-    <circle cx={cx} cy={cy} r={r} fill="#18181b" />
-    <circle cx={cx} cy={cy} r={r - 3} fill="#27272a" />
-    <circle cx={cx} cy={cy} r={r * 0.5} fill="url(#ppChrome)" />
-    {[0, 72, 144, 216, 288].map(a => <circle key={a} cx={cx + Math.cos(a * Math.PI / 180) * r * 0.3} cy={cy + Math.sin(a * Math.PI / 180) * r * 0.3} r="1.3" fill="#3f3f46" />)}
-    <path d={`M ${cx - r + 2} ${cy - 3} A ${r - 2} ${r - 2} 0 0 1 ${cx - 3} ${cy - r + 2}`} fill="none" stroke="#a1a1aa" strokeOpacity="0.6" strokeWidth="1.6" />
-  </g>;
   // The toy truck, drawn with its back bumper at x = 0 and its wheels on y = 0, facing right.
   const truck = load => <g>
     <ellipse cx={TRUCK_L / 2} cy="3" rx={TRUCK_L * 0.56} ry="6" fill="url(#ppShadow)" />
-    {/* the open bed */}
-    {slab(2, -34, 52, 20, '#dc2626')}
-    <rect x="6" y="-31" width="44" height="3" fill="#7f1d1d" opacity="0.6" />
-    {/* the cab */}
-    {slab(54, -52, 26, 38, '#ef4444')}
-    <path d="M 58 -48 H 74 L 78 -36 H 58 Z" fill="url(#ppGlass)" stroke="#0b0f19" strokeOpacity="0.5" />
-    {slab(80, -30, 8, 16, '#ef4444', 0.6)}
-    <rect x="84" y="-27" width="5" height="5" rx="1" fill="#fde68a" />
-    <rect x="-2" y="-18" width="6" height="5" rx="1.5" fill="#94a3b8" />
-    <rect x="84" y="-18" width="6" height="5" rx="1.5" fill="#94a3b8" />
     {/* wooden blocks in the bed */}
     {Array.from({ length: load }, (_, k) => {
-      const bx = 6 + (k % 2) * 22, by = -34 - 20 - Math.floor(k / 2) * 21;
+      const bx = 6 + (k % 2) * 22, by = -16 - 20 - Math.floor(k / 2) * 21;
       return <g key={k}>{slab(bx, by, 20, 20, ['#d97706', '#b45309', '#ca8a04'][k % 3])}
         <rect x={bx + 4} y={by + 4} width="12" height="12" fill="none" stroke="#78350f" strokeOpacity="0.5" /></g>;
     })}
-    {wheel(20, -9, 10)}
-    {wheel(70, -9, 10)}
+    <Machine part="cars/pickup-truck" x={44} y={-3} s={17.4} />
   </g>;
 
   const lane = (c, i) => {

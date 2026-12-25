@@ -8,28 +8,10 @@ function Display({ params, lumina }) {
   // ---------- drawn parts (the night look) ----------
   // One plain shape in its own colour, lit from above, with a bright line of its own hue.
   const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
-  const tyre = (cx, cy, r, key) => (
-    <g key={key} transform={`translate(${cx} ${cy})`} style={{ pointerEvents: 'none' }}>
-      <circle r={r} fill="#141b2b" stroke="#8ea3c7" strokeWidth={Math.max(1.2, r * 0.07)} />
-      <circle r={r * 0.86} fill="none" stroke="#33415c" strokeWidth={r * 0.16} strokeDasharray={`${r * 0.2} ${r * 0.14}`} />
-      <circle r={r * 0.6} fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
-      <circle r={r * 0.42} fill="#475569" />
-      {r > 8 ? [0, 72, 144, 216, 288].map(a => <circle key={a} cy={-r * 0.3} r={r * 0.07} fill="#e2e8f0" transform={`rotate(${a})`} />) : null}
-      <circle r={r * 0.15} fill="#e2e8f0" />
-    </g>
-  );
-  // A lorry's cab facing right: raked windscreen, door, lamp and bumper. (x, y) is its top left corner.
-  const cab = (x, y, w, h, color = '#2563eb') => (
-    <g transform={`translate(${x} ${y})`}>
-      {paint(color, <path d={`M 0 ${h} V 6 Q 0 0 6 0 H ${w * 0.62} Q ${w * 0.7} 0 ${w * 0.74} 5 L ${w * 0.88} ${h * 0.46} L ${w * 0.96} ${h * 0.52} Q ${w} ${h * 0.55} ${w} ${h * 0.62} V ${h} Z`} />)}
-      <path d={`M ${w * 0.2} ${h * 0.46} V ${h * 0.14} H ${w * 0.6} Q ${w * 0.65} ${h * 0.14} ${w * 0.67} ${h * 0.18} L ${w * 0.78} ${h * 0.46} Z`} fill="#17466b" stroke="#a5dcff" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d={`M ${w * 0.27} ${h * 0.42} L ${w * 0.4} ${h * 0.18} H ${w * 0.5} L ${w * 0.37} ${h * 0.42} Z`} fill="#e0f2fe" opacity="0.45" />
-      <path d={`M ${w * 0.16} ${h * 0.1} V ${h * 0.92} M ${w * 0.56} ${h * 0.46} V ${h * 0.92}`} stroke="#0b1224" strokeOpacity="0.45" strokeWidth="1.4" fill="none" />
-      <rect x={w * 0.4} y={h * 0.55} width={w * 0.11} height={Math.max(1.6, h * 0.045)} rx="1" fill="#e2e8f0" />
-      <circle cx={w * 0.92} cy={h * 0.7} r={h * 0.075} fill="#fff3b0" stroke="#fde68a" strokeWidth="1" />
-      <rect x={w * 0.8} y={h * 0.88} width={w * 0.26} height={h * 0.12} rx="2" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" />
-    </g>
-  );
+  // The kit's truck wheel, its middle at (cx, cy).
+  const tyre = (cx, cy, r, key) => <Machine key={key} part="truck/wheel" pin="hub" x={cx} y={cy} s={r * 2} />;
+  // The kit's flat-fronted cab, facing right, filling this box.
+  const cab = (x, y, w, h) => <Machine part="truck/flat-cab-blue" x={x} y={y} w={w} h={h} />;
   // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
   const night = (w, h, G) => (
     <g style={{ pointerEvents: 'none' }}>
@@ -120,13 +102,14 @@ function Display({ params, lumina }) {
         <rect y={HY + HH + 44} width={W} height={H} fill="#222c42" /><path d={`M 0 ${HY + HH + 44} H ${W}`} stroke="#8ea3c7" strokeWidth="2" />
         <rect x="24" y="132" width="632" height="8" rx="4" fill="#5b6b88" stroke="#a9b8d0" strokeWidth="1.2" />
         <g id="truck">
-          <rect x={HX - 6} y={HY - 6} width={space * CELL + 12} height={HH + 12} rx="10" fill="#0b1626" stroke="#34a67f" strokeWidth="4" />
+          <path d={`M ${HX - 6} ${HY - 6} l 14 -10 h ${space * CELL + 6} l -8 10 Z`} fill="#2f9a68" stroke="#7ff0b8" strokeWidth="1.4" strokeLinejoin="round" />
+          <rect x={HX - 6} y={HY - 6} width={space * CELL + 12} height={HH + 12} rx="4" fill="#0b1626" stroke="#7ff0b8" strokeWidth="6.4" /><rect x={HX - 6} y={HY - 6} width={space * CELL + 12} height={HH + 12} rx="4" fill="none" stroke="#12824a" strokeWidth="4.4" />
           {Array.from({ length: space }, (_, c) => (
             <rect key={'cell' + c} x={HX + c * CELL + 4} y={HY + 8} width={CELL - 8} height="76" rx="10" fill="none" stroke="#7f8fab" strokeWidth="2" strokeDasharray="6 5" />
           ))}
-          <rect x={HX - 10} y={HY + HH + 7} width={space * CELL + 92} height="10" rx="4" fill="#475569" stroke="#94a3b8" strokeWidth="1.2" />
-          {cab(cabX + 4, HY + 10, 76, HH - 1)}
-          {tyre(HX + 40, HY + HH + 26, 18)}{tyre(cabX + 44, HY + HH + 26, 18)}
+          <Machine part="truck/rail" x={HX - 4} y={HY + HH + 5} w={space * CELL + 30} h={16} />
+          {cab(cabX + 4, HY + 10, 92, HH + 8)}
+          {[HX + 40, HX + 82, cabX + 43].map(x => tyre(x, HY + HH + 26, 18, x))}
         </g>
         {noRoom ? <text id="no-room" x={HX + (space * CELL) / 2} y="172" textAnchor="middle" fontSize="20" fontWeight="700" fill="#fbbf24">No room</text> : null}
         {items.map((_, i) => thing(i))}

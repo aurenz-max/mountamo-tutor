@@ -1,10 +1,12 @@
 // What each drawing of the cast is called, and the emoji it stands for. keep.mjs puts these in the picture library.
-// [id, sheet cell, words, emoji, subject, about, shows, parts]
+// [id, sheet cell, words, emoji, subject, about, shows, parts, scene]. `scene`: made for an activity that names it, so the library never
+// offers it to a lesson (picture_library.py).
 const BUST = ['head', 'hair', 'face', 'shoulders'], HAND = ['hand', 'fingers', 'thumb', 'sleeve'], ALL = ['head', 'arms', 'body', 'legs'];
 const kid = (id, emoji, words, subject) => [id, id, words, emoji, `${subject}, smiling`, 'A child about six years old.', ['people', 'children', 'family', 'friends'], BUST];
 const feels = (id, emoji, words, subject, about) => [id, id, words, emoji, subject, about, ['feelings', 'faces', 'emotions'], BUST];
 const helps = (id, cell, emoji, words, subject, about) => [id, cell, words, emoji, subject, about, ['people', 'helpers', 'jobs', 'community'], BUST];
 const does = (id, emoji, words, subject, about, shows = ['actions', 'moving'], parts = ALL) => [id, id, words, emoji, subject, about, shows, parts];
+const posed = (id, words, subject, parts = ALL) => [id, id, words, [], subject, '', ['people', 'children'], parts, true];
 
 export const PEOPLE = [
   kid('child', ['🧒'], ['child', 'kid'], 'a child with straight brown hair and a yellow shirt'),
@@ -100,4 +102,63 @@ export const PEOPLE = [
     ['scared', ['scared', 'afraid', 'fear', 'frightened', 'nervous'], 'a scared face'], ['surprised', ['surprised', 'surprise'], 'a surprised face'], ['worried', ['worried', 'worry', 'anxious', 'nervous'], 'a worried face'],
     ['laughing', ['laughing', 'happy', 'laughter', 'joy'], 'a laughing face'], ['disappointed', ['disappointed', 'sad', 'sadness', 'disappointment'], 'eyes cast down'],
   ].map(([feeling, words, says]) => feels(`${feeling}-${child}`, [], words, `a ${word} ${look} and ${says}`, `This child feels ${feeling === 'laughing' ? 'very happy' : feeling}.`))),
-].map(([id, cell, words, emoji, subject, about, shows, parts]) => ({ id, cell, words, emoji, subject, about, kind: ['snorkel', 'life-jacket'].includes(id) ? 'object' : 'person', shows, parts }));
+  // Whole children for one activity each. They have no emoji and no lesson finds them by a word: an activity names the one it needs.
+  posed('blank-blue', ['girl', 'child', 'paper doll', 'faceless'], 'a girl in a blue shirt whose face is still blank'),
+  posed('blank-red', ['boy', 'child', 'paper doll', 'faceless'], 'a boy in a red shirt whose face is still blank'),
+  posed('blank-purple', ['boy', 'child', 'paper doll', 'faceless'], 'a boy in a purple shirt whose face is still blank'),
+  posed('blank-yellow-reach', ['girl', 'child', 'paper doll', 'faceless', 'reaching'], 'a girl in a yellow shirt reaching out, whose face is still blank'),
+  posed('blank-green-back', ['boy', 'child', 'paper doll', 'faceless', 'stop', 'backing away'], 'a boy in a green shirt leaning away with his hands up, whose face is still blank'),
+  posed('blank-yellow', ['boy', 'child', 'paper doll', 'faceless'], 'a boy in a yellow shirt whose face is still blank'),
+  posed('blank-dark-blue', ['boy', 'child', 'paper doll', 'faceless'], 'a dark-haired boy in a blue shirt whose face is still blank'),
+  posed('mia-turned', ['girl', 'child', 'back view', 'standing'], 'a girl with a long plait seen from behind, her head down'),
+  posed('mia-sad', ['sad', 'crying', 'girl'], 'a girl in a pink shirt standing with a tear on one cheek'),
+  posed('sam-playing', ['sitting', 'boy', 'child'], 'a boy with blond hair sitting on the floor'),
+  posed('ben-sad', ['sad', 'boy', 'disappointed'], 'a boy in a green shirt standing with his eyes cast down'),
+  posed('ana-laughing', ['happy', 'laughing', 'cheering', 'girl', 'child'], 'a laughing child in a pink shirt with one arm up'),
+  posed('boy-stamping-off', ['walking', 'boy', 'child', 'marching', 'stomping'], 'a boy in a green shirt stamping off, seen from behind'),
+  posed('boy-with-book', ['book', 'reading', 'boy', 'child'], 'a boy in a red shirt holding a book, seen from behind'),
+  posed('boy-with-trophy', ['trophy', 'winner', 'boy', 'champion'], 'a boy in a blue shirt holding up a trophy, seen from behind'),
+  posed('child-on-track', ['sad', 'sitting', 'child', 'boy'], 'a child in an orange shirt sitting on the ground holding one knee, seen from behind'),
+  posed('sam-baby', ['baby'], 'a blond baby in a blue sleepsuit, sitting'),
+  posed('sam-toddler', ['toddler', 'boy', 'child'], 'a blond toddler in a blue shirt'),
+  posed('sam-school', ['boy', 'child'], 'a blond boy of five in a blue shirt'),
+  posed('sam-big', ['boy', 'child'], 'a tall blond boy of nine in a blue shirt'),
+  posed('sam-helmet', ['boy', 'child', 'helmet', 'cyclist'], 'a tall blond boy of nine in a red bicycle helmet'),
+  posed('child-sitting', ['sitting', 'child', 'boy'], 'a child in a yellow shirt sitting on an edge, seen from the side'),
+  posed('child-pushing', ['pushing', 'push', 'child', 'boy'], 'a child in a yellow shirt pushing hard, seen from the side'),
+  posed('child-reaching', ['child', 'boy', 'pointing', 'reaching', 'punching'], 'a child in a yellow shirt with one arm held out'),
+  posed('child-standing', ['child', 'boy', 'standing'], 'a child in a yellow shirt standing'),
+  posed('child-throwing', ['throwing', 'throw', 'child', 'boy'], 'a child in a yellow shirt about to throw, seen from the side'),
+  posed('child-calling', ['calling', 'shouting', 'yelling', 'child', 'boy'], 'a child in a yellow shirt calling out, seen from the side'),
+  posed('child-tapping', ['throwing', 'child', 'boy', 'rock', 'stone'], 'a child in a yellow shirt knocking with a stone, seen from the side'),
+  posed('girl-listening', ['listening', 'girl', 'child', 'cup phone'], 'a girl in a purple shirt with a paper cup at her ear'),
+  posed('child-cup', ['drinking', 'child', 'boy', 'cup', 'shouting'], 'a child in a yellow shirt with a paper cup at the mouth'),
+  posed('worker-pulling', ['pulling', 'mechanic', 'worker', 'man'], 'a man in dark blue overalls pulling with both arms, seen from the side'),
+  posed('child-kite', ['cheering', 'child', 'boy', 'happy', 'pointing'], 'a happy child in a yellow shirt looking up with one arm raised'),
+  posed('girl-sitting', ['sitting', 'girl', 'child', 'meditating'], 'a girl in a purple shirt sitting on the floor'),
+  posed('boy-sitting', ['sitting', 'boy', 'child', 'meditating'], 'a boy in a blue shirt sitting on the floor'),
+  posed('mia-sitting', ['sitting', 'girl', 'child', 'meditating'], 'a girl with a long plait and an orange shirt sitting on the floor'),
+  posed('sam-sitting', ['sitting', 'boy', 'child', 'meditating'], 'a blond boy in a striped shirt sitting on the floor'),
+  posed('girl-cheering', ['cheering', 'happy', 'girl', 'excited'], 'a girl in a purple shirt cheering with both arms up'),
+  posed('boy-cheering', ['cheering', 'happy', 'boy', 'excited'], 'a boy in a blue shirt cheering with both arms up'),
+  posed('child-cheering', ['cheering', 'happy', 'child', 'boy', 'excited'], 'a child in a yellow shirt cheering with both arms up'),
+  posed('girl-standing', ['girl', 'child', 'standing'], 'a girl in a purple shirt standing'),
+  posed('curly-kite', ['happy', 'cheering', 'child', 'girl', 'pointing'], 'a happy child with wavy hair and an orange shirt looking up with one arm raised'),
+  posed('curly-worried', ['worried', 'scared', 'surprised', 'child', 'girl', 'shocked'], 'a worried child with wavy hair and an orange shirt, hands on the cheeks'),
+  posed('curly-sad', ['sad', 'crying', 'child', 'girl'], 'a sad child with wavy hair and an orange shirt'),
+  posed('curly-ice-cream', ['happy', 'child', 'girl'], 'a happy child with wavy hair and an orange shirt, one hand held out'),
+  posed('girl-on-chair', ['sitting', 'girl', 'child'], 'a girl in a purple shirt on a wooden chair'),
+  posed('boy-on-chair', ['sitting', 'boy', 'child'], 'a boy in a blue shirt on a wooden chair'),
+  posed('child-on-chair', ['sitting', 'child', 'boy'], 'a child in a yellow shirt on a wooden chair'),
+  posed('boy-standing', ['boy', 'child', 'standing'], 'a boy in a blue shirt standing'),
+  posed('woman-giving', ['woman', 'mother', 'giving', 'offering'], 'a woman in a purple blouse holding one hand out'),
+  posed('girl-walking', ['walking', 'girl', 'student', 'going to school'], 'a girl in a purple shirt walking with a school bag'),
+  posed('child-underwater', ['diving', 'swimming', 'snorkeling', 'diver', 'child', 'boy'], 'a child in a diving mask knocking two stones together'),
+  posed('child-swinging', ['sitting', 'swinging', 'child', 'boy', 'happy'], 'a child in a yellow shirt sitting on a swing, with no ropes'),
+  ...[['1', 'boy', 'blond hair and a blue shirt'], ['2', 'girl', 'two buns and a green shirt'], ['3', 'boy', 'a flat top and a purple shirt']].flatMap(([n, who, look]) => [
+    posed(`builder-bare-${n}`, ['surprised', 'worker', 'builder', 'shocked', who], `a ${who} with ${look} in a builder's vest, one hand on a bare head`),
+    posed(`builder-happy-${n}`, ['worker', 'builder', 'happy', who], `a ${who} with ${look} in a builder's vest, smiling`)]),
+  posed('yellow-hard-hat', ['hard hat', 'helmet'], 'an empty yellow hard hat', ['dome', 'rib', 'brim']),
+  posed('girl-peeking', ['hiding', 'peeking', 'hair', 'girl', 'child'], 'the top of a girl\'s head and her fingers over an edge', ['hair', 'fingers']),
+  posed('child-with-hands', ['boy', 'child', 'hands up', 'happy'], 'a smiling boy holding up both open hands', ['eyes', 'ears', 'nose', 'mouth', 'hands']),
+].map(([id, cell, words, emoji, subject, about, shows, parts, scene]) => ({ id, cell, words, emoji, subject, about, kind: ['snorkel', 'life-jacket', 'yellow-hard-hat'].includes(id) ? 'object' : 'person', shows, parts, ...(scene ? { scene } : {}) }));

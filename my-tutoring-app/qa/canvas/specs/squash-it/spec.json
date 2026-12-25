@@ -11,7 +11,8 @@
   "polish": [
     "Eval heal 11-22: a thing tapped when the truck has no room shakes and the truck says No room for a moment (neutral amber, also in the scene as lastTry); before, the refusal did nothing visible and read as a broken button.",
     "Eval heal 11-22 (blind too-hard on problem 4: keeping track of two squashes): the squashes-left dots sit under the Squash button, larger (9px) and filled until used, so a child can see there are two and when one is spent.",
-    "12-24: library drawings for the things thrown away, and a real garbage truck on a street at night. Only the drawing changed."
+    "12-24: library drawings for the things thrown away, and a real garbage truck on a street at night. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

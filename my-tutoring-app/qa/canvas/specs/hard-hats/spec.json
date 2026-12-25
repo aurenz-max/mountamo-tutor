@@ -13,10 +13,11 @@
     "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
     "There are more hats than builders, so an empty rack never says when to stop.",
     "A second hat on a head slides off and rolls back to the rack; a builder with no hat pats their own head.",
-    "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx.",
     "12-17: restyled onto the art kit (Art.Scene meadow with a dug dirt ground, a pop on a head or a dust puff at the rack on every drop); goals and plays unchanged.",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same.",
+    "2026-12-25: only the drawing changed. Three drawn children in builder's vests and a drawn hat; a bare head still has a hand on it."
   ],
   "problems": [
     {
