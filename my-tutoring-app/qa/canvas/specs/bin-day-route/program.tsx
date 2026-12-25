@@ -53,8 +53,8 @@ function Display({ params, lumina }) {
   }, [visited.join('|')]);
 
   // ---------- the drawing ----------
-  const W = 680, H = 356;
-  const X = c => 80 + c * 130, Y = r => 112 + r * 100;
+  const W = 680, H = 412;
+  const X = c => 78 + c * 131, Y = r => 142 + r * 112;
   const nodes = [];
   for (let r = 0; r < ROWS; r++) for (let c = 0; c < COLS; c++) nodes.push([c, r]);
   const streets = [];
@@ -67,13 +67,18 @@ function Display({ params, lumina }) {
     const mx = (X(s[0][0]) + X(s[1][0])) / 2, my = (Y(s[0][1]) + Y(s[1][1])) / 2;
     return (
       <g key={'s' + i}>
-        <line x1={X(s[0][0])} y1={Y(s[0][1])} x2={X(s[1][0])} y2={Y(s[1][1])} stroke="#3b4a66" strokeWidth="23" strokeLinecap="round" /><line x1={X(s[0][0])} y1={Y(s[0][1])} x2={X(s[1][0])} y2={Y(s[1][1])} stroke="#232f47" strokeWidth="20" strokeLinecap="round" /><line x1={X(s[0][0])} y1={Y(s[0][1])} x2={X(s[1][0])} y2={Y(s[1][1])} stroke="#94a3b8" strokeOpacity="0.55" strokeWidth="1.6" strokeDasharray="8 8" />
-        {shut ? <Drawn x={mx} y={my} textAnchor="middle" dominantBaseline="middle" fontSize="40">🚧</Drawn> : null}
+        {shut ? <Drawn x={mx} y={my} textAnchor="middle" dominantBaseline="middle" fontSize="66">🚧</Drawn> : null}
       </g>
     );
   };
+  // Every street is laid in three passes, so where streets meet the road is one piece.
+  const road = [['#3b4a66', 37], ['#232f47', 33], ['#94a3b8', 2.2]].map(([color, w]) => (
+    <g key={color} stroke={color} strokeWidth={w} strokeLinecap="round" strokeOpacity={w < 3 ? 0.55 : 1} strokeDasharray={w < 3 ? '10 9' : undefined}>
+      {streets.map((s, i) => <line key={i} x1={X(s[0][0])} y1={Y(s[0][1])} x2={X(s[1][0])} y2={Y(s[1][1])} />)}
+    </g>
+  ));
   const driven = path.slice(1).map((n, i) => (
-    <line key={'d' + i} x1={X(path[i][0])} y1={Y(path[i][1])} x2={X(n[0])} y2={Y(n[1])} stroke="#22d3ee" strokeWidth="5" strokeLinecap="round" />
+    <line key={'d' + i} x1={X(path[i][0])} y1={Y(path[i][1])} x2={X(n[0])} y2={Y(n[1])} stroke="#22d3ee" strokeWidth="8" strokeLinecap="round" />
   ));
   const corner = n => {
     const here = key(n) === key(pos), can = canDrive(n);
@@ -81,19 +86,19 @@ function Display({ params, lumina }) {
     const isDump = key(n) === key(dump);
     return (
       <g key={'n' + key(n)} id={'n-' + key(n)} onClick={() => drive(n)} style={{ cursor: can ? 'pointer' : 'default' }}>
-        <circle cx={X(n[0])} cy={Y(n[1])} r="26" fill="transparent" />
-        {can ? <circle cx={X(n[0])} cy={Y(n[1])} r="22" fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeDasharray="6 5" /> : null}
-        {isDump ? <Drawn x={X(n[0])} y={Y(n[1]) - 30} textAnchor="middle" dominantBaseline="middle" fontSize="44">🏭</Drawn> : null}
-        {isDump ? <text x={X(n[0])} y={Y(n[1]) + 42} textAnchor="middle" fontSize="15" fill="#cbd5e1">dump</text> : null}
-        {b >= 0 ? <Drawn x={X(n[0]) - 32} y={Y(n[1]) - 30} textAnchor="middle" dominantBaseline="middle" fontSize="38">🏠</Drawn> : null}
-        {b >= 0 ? <g opacity={emptied[b] ? 0.25 : 1}><Drawn x={X(n[0]) + 6} y={Y(n[1]) - 30} textAnchor="middle" dominantBaseline="middle" fontSize="36">🗑️</Drawn></g> : null}
-        {here ? <Drawn thing="trash-truck" x={X(n[0])} y={Y(n[1]) + 2} textAnchor="middle" dominantBaseline="middle" fontSize="48">🚛</Drawn> : null}
+        <circle cx={X(n[0])} cy={Y(n[1])} r="36" fill="transparent" />
+        {can ? <circle cx={X(n[0])} cy={Y(n[1])} r="33" fill="none" stroke="#cbd5e1" strokeWidth="3" strokeDasharray="6 5" /> : null}
+        {isDump ? <Drawn x={X(n[0])} y={Y(n[1]) - 50} textAnchor="middle" dominantBaseline="middle" fontSize="74">🏭</Drawn> : null}
+        {isDump ? <text x={X(n[0])} y={Y(n[1]) + 62} textAnchor="middle" fontSize="18" fontWeight="700" fill="#cbd5e1">dump</text> : null}
+        {b >= 0 ? <Drawn x={X(n[0]) - 43} y={Y(n[1]) - 44} textAnchor="middle" dominantBaseline="middle" fontSize="60">🏠</Drawn> : null}
+        {b >= 0 ? <g opacity={emptied[b] ? 0.25 : 1}><Drawn x={X(n[0]) + 8} y={Y(n[1]) - 40} textAnchor="middle" dominantBaseline="middle" fontSize="50">🗑️</Drawn></g> : null}
+        {here ? <Drawn thing="trash-truck" x={X(n[0])} y={Y(n[1]) + 2} textAnchor="middle" dominantBaseline="middle" fontSize="82">🚛</Drawn> : null}
       </g>
     );
   };
   const can = i => (
     <g key={'f' + i}>
-      {i < left ? fuelCan(25 + i * 30, 12, 23) : <rect x={27 + i * 30} y="16" width="20" height="26" rx="4" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="4 3" />}
+      {i < left ? fuelCan(22 + i * 42, 10, 34) : <rect x={25 + i * 42} y="15" width="29" height="38" rx="5" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="4 3" />}
     </g>
   );
 
@@ -101,10 +106,10 @@ function Display({ params, lumina }) {
     <Panel title="Bin Day Route" caption="Tap the next corner to drive one block. Each block uses one fuel can.">
       <svg viewBox={'0 0 ' + W + ' ' + H} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
         <Art.Defs />
-        <rect width={W} height={H} fill="#0c1c26" />{Array.from({ length: (COLS - 1) * (ROWS - 1) }, (_, k) => { const c = k % (COLS - 1), r = Math.floor(k / (COLS - 1)); return <rect key={k} x={X(c) + 16} y={Y(r) + 16} width="98" height="68" rx="8" fill="#12302a" stroke="#2f6b52" strokeWidth="1.2" />; })}
+        <rect width={W} height={H} fill="#0c1c26" />{Array.from({ length: (COLS - 1) * (ROWS - 1) }, (_, k) => { const c = k % (COLS - 1), r = Math.floor(k / (COLS - 1)); return <rect key={k} x={X(c) + 22} y={Y(r) + 22} width="87" height="68" rx="8" fill="#12302a" stroke="#2f6b52" strokeWidth="1.2" />; })}
         <g id="fuel">{Array.from({ length: fuel }, (_, i) => can(i))}</g>
-        <text x={36 + fuel * 30} y="34" fontSize="15" fill="#cbd5e1">fuel</text>
-        {streets.map(street)}
+        <text x={32 + fuel * 42} y="41" fontSize="18" fill="#cbd5e1">fuel</text>
+        {road}{streets.map(street)}
         {driven}
         {nodes.map(corner)}
       </svg>

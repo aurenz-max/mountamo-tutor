@@ -325,7 +325,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
         <PipWorkspace className="space-y-3">
           {current && !allChallengesComplete && (
             <>
-              <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked} roomy={isPreschoolBand(gradeBand)}
+              <CanvasFrame key={swapPage ? 'one-page' : current.id} html={html} title={current.title} run={run} locked={locked} roomy
                 swap={swapPage && baked.current ? { id: current.id, params: current.params ?? {}, bakedId: baked.current.id } : undefined}
                 onGoal={met => { setGoal(met); hands.current?.goal(met); }} onScene={facts => { sceneNow.current = facts; setScene(facts); hands.current?.scene(facts); judgePick('scene'); }} onAct={onAct} voice={voice} onHearing={setHearing}
                 onSay={word => { if (!locked) progress.requestHear?.(canvasHearRequest(word)); }}

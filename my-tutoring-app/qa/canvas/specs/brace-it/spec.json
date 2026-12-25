@@ -13,7 +13,8 @@
     "Check judges the frames, not the push: frames that cannot change shape are right without tapping Push (user play 11-18).",
     "Eval heal 11-22: serves.grades starts at 2 (the request grade); a blind grade-1 player rated the no-test tower (problem 4) too hard and the exact 4-stick hexagon hard.",
     "Eval heal 11-22 round 2: a stick laid along a side (or over an earlier stick, or along a tower edge through a middle pin) is drawn 14px beside it with two short ties to its pins, so it reads as a spent stick, not a highlighted side; every stick has a 44px tap area to take it off. Still allowed: problem 1's miss is that doubled side.",
-    "12-24: timber sticks with grain and steel pins, standing in a meadow at night. Only the drawing changed."
+    "12-24: timber sticks with grain and steel pins, standing in a meadow at night. Only the drawing changed.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

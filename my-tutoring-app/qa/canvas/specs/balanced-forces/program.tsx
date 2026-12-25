@@ -31,10 +31,10 @@ function Display({ params, lumina }) {
   ); };
 
   const KINDS = {
-    mouse: { emoji: '🐭', size: 44, rank: 1, body: 'small' },
-    kid: { emoji: '🧒', size: 56, rank: 2, body: 'medium' },
-    robot: { emoji: '🤖', size: 66, rank: 3, body: 'large' },
-    bear: { emoji: '🐻', size: 92, rank: 4, body: 'very large' },
+    mouse: { emoji: '🐭', size: 70, rank: 1, body: 'small' },
+    kid: { emoji: '🧒', size: 86, rank: 2, body: 'medium' },
+    robot: { emoji: '🤖', size: 100, rank: 3, body: 'large' },
+    bear: { emoji: '🐻', size: 142, rank: 4, body: 'very large' },
   };
   const MAX = 8;
   const sliding = ['left', 'right'].includes(params.sliding) ? params.sliding : 'none';
@@ -86,11 +86,11 @@ function Display({ params, lumina }) {
   }, [L]);
 
   // Layout: push lanes above, the crate on the ice below. Arrow heads end on the crate's edges (BL, BR).
-  const U = 27, BL = 290, BR = 390, TOP = 16, GAP = 74;
+  const U = 25, BL = 262, BR = 418, TOP = 16, GAP = 80;
   const lanesOf = side => pushers.filter(p => p.side === side);
   const nLanes = Math.max(1, lanesOf('left').length, lanesOf('right').length);
   const laneY = i => TOP + 30 + i * GAP;
-  const boxTop = laneY(nLanes - 1) + 70, BOX_H = 96, floorY = boxTop + BOX_H;
+  const boxTop = laneY(nLanes - 1) + 62, BOX_H = 150, floorY = boxTop + BOX_H;
   const H = floorY + (sliding === 'none' ? 34 : 70);
 
   const setFrom = e => {
@@ -114,7 +114,7 @@ function Display({ params, lumina }) {
       ticks.push(
         <g key={k}>
           <line id={i === 0 ? 'tick-' + p.side + '-' + k : undefined} x1={x} y1={y - 6} x2={x} y2={y + 6} stroke="#64748b" strokeWidth="2" />
-          <text x={x} y={y + 44} textAnchor="middle" fontSize="15" fill="#94a3b8">{k}</text>
+          <text x={x} y={y + 44} textAnchor="middle" fontSize="18" fill="#cbd5e1">{k}</text>
         </g>
       );
     }
@@ -122,11 +122,11 @@ function Display({ params, lumina }) {
       <g key={p.id}>
         <line x1={edge} y1={y} x2={end} y2={y} stroke="#475569" strokeWidth="3" strokeLinecap="round" />
         {ticks}
-        <Drawn x={left ? 30 : 650} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="40" lift>{KINDS[p.kind].emoji}</Drawn>
+        <Drawn x={left ? 30 : 650} y={y + 2} textAnchor="middle" dominantBaseline="middle" fontSize="42" lift>{KINDS[p.kind].emoji}</Drawn>
         {len > 0 ? (
           <g pointerEvents="none">
-            <line x1={tail} y1={y} x2={edge - s * 14} y2={y} stroke={col} strokeWidth="9" strokeLinecap="round" />
-            <path d={`M ${edge} ${y} L ${edge - s * 20} ${y - 13} L ${edge - s * 20} ${y + 13} Z`} fill={col} />
+            <line x1={tail} y1={y} x2={edge + s * 14} y2={y} stroke={col} strokeWidth="12" strokeLinecap="round" />
+            <path d={`M ${edge} ${y} L ${edge + s * 24} ${y - 16} L ${edge + s * 24} ${y + 16} Z`} fill={col} />
           </g>
         ) : null}
         {p.fixed ? null : (
@@ -143,10 +143,17 @@ function Display({ params, lumina }) {
   const bodies = side => {
     let edge = side === 'left' ? BL : BR;
     return lanesOf(side).map(p => {
-      const k = KINDS[p.kind], w = k.size * 1.02;
+      const k = KINDS[p.kind], w = k.size * (p.kind === 'bear' || p.kind === 'mouse' ? 1.26 : 1.05);
       const cx = side === 'left' ? edge - w / 2 - 2 : edge + w / 2 + 2;
       edge = side === 'left' ? edge - w : edge + w;
-      return <Drawn key={'body-' + p.id} x={cx} y={floorY - k.size * 0.1} textAnchor="middle" fontSize={k.size * 1.12} lift>{k.emoji}</Drawn>;
+      // The drawings face or push to the left, so on the left side they are turned round to face the crate.
+      return (
+        <g key={'body-' + p.id} transform={`translate(${cx} 0) scale(${side === 'left' ? -1 : 1} 1)`}>
+          {p.kind === 'kid'
+            ? <Drawn thing="child-pushing" x="0" y={floorY - 66} textAnchor="middle" dominantBaseline="middle" fontSize="108" lift />
+            : <Drawn x="0" y={floorY - k.size * 0.1} textAnchor="middle" fontSize={k.size * 1.12} lift>{k.emoji}</Drawn>}
+        </g>
+      );
     });
   };
 
@@ -174,7 +181,7 @@ function Display({ params, lumina }) {
         {lanesOf('right').map((p, i) => lane(p, i))}
 
         {sliding !== 'none' ? (
-          <text x="340" y={floorY + 52} textAnchor="middle" fontSize="17" fill="#e2e8f0">
+          <text x="340" y={floorY + 52} textAnchor="middle" fontSize="20" fill="#e2e8f0">
             {sliding === 'left' ? chev + chev + chev + '  Already sliding to the left' : 'Already sliding to the right  ' + chev + chev + chev}
           </text>
         ) : null}

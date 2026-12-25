@@ -32,11 +32,13 @@ function Display({ params, lumina }) {
     }
   }, [base, layers, sign, dims]);
 
-  const W = 680, H = 470;
-  // pack mode: the floor squares are the child's buttons, so the crate draws as big as the left side allows (44 at most)
-  const S = mode === 'pack' ? Math.min(44, Math.floor(380 / ((L + Wd) * 0.866)), Math.floor(380 / ((L + Wd) / 2 + Hh))) : 26;
-  const OX = mode === 'pack' ? Math.round(220 - (L - Wd) * S * 0.433) : 228;
-  const OY = mode === 'pack' ? Math.round(245 + (Hh * S - (L + Wd) * S / 2) / 2) : 190;
+  const W = 680, H = mode === 'pack' ? 390 : 430;
+  // pack mode: the floor squares are the child's buttons, so the crate draws as big as the left side allows
+  // design mode: the box draws big until it grows too long or too tall for the left side, then smaller
+  const designFits = dims.l + dims.w <= 10 && (dims.l + dims.w) / 2 + dims.h <= 9;
+  const S = mode === 'pack' ? Math.min(64, Math.floor(380 / ((L + Wd) * 0.866)), Math.floor(350 / ((L + Wd) / 2 + Hh))) : designFits ? 44 : 26;
+  const OX = mode === 'pack' ? Math.round(220 - (L - Wd) * S * 0.433) : Math.round(216 - (dims.l - dims.w) * S * 0.433);
+  const OY = mode === 'pack' ? Math.round(H / 2 + (Hh * S - (L + Wd) * S / 2) / 2) : Math.round(H / 2 + (dims.h * S - (dims.l + dims.w) * S / 2) / 2);
   const P = (i, j, k, s = S, ox = OX, oy = OY) => [ox + (i - j) * s * 0.866, oy + (i + j) * s * 0.5 - k * s];
   const poly = pts => pts.map(p => p.join(',')).join(' ');
 
@@ -135,7 +137,7 @@ function Display({ params, lumina }) {
             {card(refTop, refH)}
             <text x={PX + 6} y={refTop + 26} fontSize="16" fill="#cbd5e1">Grey crate</text>
             {(() => {
-              const s = 16, ox = PX + 92, oy = refTop + 70 + ref[2] * 4;
+              const s = 20, ox = PX + 120, oy = refTop + 28 + ref[2] * 20;
               const list = [];
               for (let i = 0; i < ref[0]; i++) for (let j = 0; j < ref[1]; j++) for (let k = 0; k < ref[2]; k++) list.push([i, j, k]);
               return sorted(list).map(([i, j, k]) => cube(i, j, k, `r${i}-${j}-${k}`, {}, s, ox, oy, true));

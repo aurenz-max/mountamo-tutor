@@ -9,7 +9,8 @@
   "from": "qa/curriculum-design-review/science-g4-2026-11-10/panel.json SCI004-05-a",
   "program": "program.tsx",
   "polish": [
-    "Problem 4: the west hill lowered to 70 m and the east hill's east reach cut to 50, so the steep side has lines about twice as close as anywhere on the taller hill; at 10 px against 14 px the difference was too small to read."
+    "Problem 4: the west hill lowered to 70 m and the east hill's east reach cut to 50, so the steep side has lines about twice as close as anywhere on the taller hill; at 10 px against 14 px the difference was too small to read.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {
@@ -240,7 +241,9 @@
   ],
   "serves": {
     "subject": "SOCIAL_STUDIES",
-    "action": ["place"],
+    "action": [
+      "place"
+    ],
     "mechanism": "contour lines show height and slope",
     "grades": [
       "4",
