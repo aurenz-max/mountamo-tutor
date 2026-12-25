@@ -71,6 +71,8 @@ const LessonAIBootstrap: React.FC<{
 
 interface LessonScreenProps {
   exhibit: ExhibitData;
+  /** The child who is playing: a play canvas's result is saved under them. */
+  studentId?: string;
   gradeLevel: GradeLevel;
   curriculumContext: CurriculumContext | null;
   sessionReturn: string | null;
@@ -89,6 +91,7 @@ interface LessonScreenProps {
 
 export const LessonScreen: React.FC<LessonScreenProps> = ({
   exhibit,
+  studentId,
   gradeLevel,
   curriculumContext,
   sessionReturn,
@@ -143,6 +146,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
     <EvaluationProvider
       sessionId={sessionId}
       exhibitId={exhibit.topic || 'unknown'}
+      playStudentId={studentId}
       topic={exhibit.topic}
       gradeLevel={gradeLevel}
       curriculumSubject={curriculumContext?.subject ?? exhibit.manifest?.subject}

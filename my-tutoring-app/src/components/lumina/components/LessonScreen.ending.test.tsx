@@ -20,8 +20,13 @@ vi.mock('./KindergartenStage', () => ({ KindergartenStage: ({ onFinished }: any)
   const evaluations = useEvaluationContext()!;
   const answer = () => void evaluations.submitEvaluation({ attemptId: 'a1', instanceId: 'x', primitiveType: 'counting-board', success: true,
     score: 100, durationMs: 1000, metrics: {} } as any).catch(() => {});
-  return <><button onClick={answer}>answer</button><button onClick={onFinished}>finish</button></>;
+  const play = () => void evaluations.submitEvaluation({ attemptId: 'p1', instanceId: 'y', primitiveType: 'agent-canvas', activityId: 'letter-cookies',
+    success: true, score: 100, durationMs: 1000, metrics: { totalChallenges: 4, correctCount: 4, firstTryCount: 3 } } as any).catch(() => {});
+  return <><button onClick={answer}>answer</button><button onClick={play}>play</button><button onClick={onFinished}>finish</button></>;
 } }));
+
+const post = vi.hoisted(() => vi.fn(async () => ({})));
+vi.mock('@/lib/authApiClient', () => ({ authApi: { post, get: vi.fn(async () => ({})) } }));
 
 const exit = vi.fn();
 const lesson = (props = {}) => render(<LessonScreen exhibit={{ topic: 'Counting', orderedComponents: [] } as any} gradeLevel={'kindergarten' as any}
@@ -66,4 +71,12 @@ it('leaves a daily-session block to its own ending', async () => {
   await press('finish');
   expect(screen.queryByText('All done!')).toBeNull();
   expect(screen.getByRole('button', { name: /Continue/ })).toBeTruthy();
+});
+
+it('saves a finished play canvas under the child who is playing', async () => {
+  submit.mockResolvedValue({});
+  lesson({ studentId: '7' });
+  await press('play');
+  expect(post).toHaveBeenCalledWith('/api/daily-activities/play-days/7/canvases/letter-cookies',
+    expect.objectContaining({ of: 4, solved: 4, first_try: 3 }));
 });
