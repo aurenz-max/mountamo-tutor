@@ -96,16 +96,7 @@ function Display({ params, lumina }) {
     </g>
   );
   const plank = (x, y, w) => <g><path d={`M ${x} ${y} l 7 -7 h ${w - 14} l 7 7 Z`} fill="#c98d4b" /><rect x={x} y={y} width={w} height="8" fill="#8a5a2b" /><rect x={x} y={y} width={w} height="8" fill="url(#htShade)" /></g>;
-  const tyre = (x, y, r) => <g transform={`translate(${x} ${y})`}><circle r={r} fill="#0b0f19" /><circle r={r * 0.6} fill="#9ca3af" /><circle r={r * 0.6} fill="url(#htShade)" />{[0, 45, 90, 135].map(a => <circle key={a} cx={Math.cos(a / 28.65) * r * 0.38} cy={Math.sin(a / 28.65) * r * 0.38} r={r * 0.07} fill="#374151" />)}<circle r={r * 0.2} fill="#e5e7eb" /><path d={`M ${-r * 0.88} ${-r * 0.3} A ${r * 0.94} ${r * 0.94} 0 0 1 ${-r * 0.1} ${-r * 0.93}`} fill="none" stroke="#6b7280" strokeWidth={r * 0.09} /></g>;
-  const cab = (x, y) => (
-    <g transform={`translate(${x} ${y})`}>
-      <path d="M 0 -92 l 6 -6 h 32 l 22 44 -4 8 Z" fill="#fecaca" opacity="0.8" />
-      <path d="M 0 0 V -92 H 34 L 54 -50 L 62 -44 Q 66 -41 66 -34 V 0 Z" fill="#dc2626" /><path d="M 0 0 V -92 H 34 L 54 -50 L 62 -44 Q 66 -41 66 -34 V 0 Z" fill="url(#htShade)" />
-      <path d="M 10 -84 H 31 L 46 -50 H 10 Z" fill="url(#htWindow)" stroke="#0f172a" strokeWidth="1.2" />
-      <path d="M 7 -46 V -4 M 50 -46 V -4" stroke="#450a0a" strokeOpacity="0.6" /><rect x="13" y="-39" width="11" height="3" rx="1.5" fill="#fee2e2" />
-      <rect x="59" y="-30" width="7" height="10" rx="2.5" fill="#fef9c3" /><rect x="48" y="-8" width="22" height="8" rx="2" fill="#6b7280" />
-    </g>
-  );
+  const tyre = (x, y, r) => <Machine part="truck/wheel" pin="hub" x={x} y={y} s={r * 2} />;
 
   // ======== build mode: the clipboard, the empty shelf and the supply ========
   const add = (kind, d) => setShelf(s => ({ ...s, [kind]: Math.max(0, Math.min(9, s[kind] + d)) }));
@@ -121,8 +112,8 @@ function Display({ params, lumina }) {
       <path d="M 38 102 H 200" stroke="#d6c7a1" strokeWidth="1.5" />
       {/* the truck, loaded and shut */}
       <ellipse cx="118" cy="240" rx="104" ry="5" fill="#000" opacity="0.4" />
-      {face(20, 182, 138, 46, '#fbbf24', 5)}<path d="M 89 190 l 13 7.5 v 15 l -13 7.5 -13 -7.5 v -15 Z" fill="#d97706" /><path d="M 89 197 l 7 4 v 8 l -7 4 -7 -4 v -8 Z" fill="#fef3c7" />
-      <g transform="translate(160 228) scale(0.62)">{cab(0, 0)}</g><rect x="20" y="226" width="180" height="5" fill="#1f2937" />{tyre(48, 230, 11)}{tyre(76, 230, 11)}{tyre(182, 230, 11)}
+      <Machine part="cars/box-truck" x={152} y={238} s={27} /><path d="M 89 190 l 13 7.5 v 15 l -13 7.5 -13 -7.5 v -15 Z" fill="#d97706" /><path d="M 89 197 l 7 4 v 8 l -7 4 -7 -4 v -8 Z" fill="#fef3c7" />
+      
       {/* the shelf the child fills */}
       {boards(SH.x, SH.y, SH.w, SH.h)}
       {[0, 1, 2].map(r => <g key={r}>{plank(SH.x + 4, SH.y + 68 + r * 72, SH.w - 8)}</g>)}
@@ -196,8 +187,8 @@ function Display({ params, lumina }) {
       <rect id="truck" x="350" y="42" width="244" height={FLOOR - 42} fill="#1e293b" /><rect x="350" y="42" width="244" height={FLOOR - 42} fill="url(#htWall)" />
       <text x="472" y="35" textAnchor="middle" fontSize="19" fontWeight="800" fill="#451a03">Order: {takes} jars</text>
       {KINDS.map(k => <rect key={k} x="350" y={ZY[k] + ROWS[k][0] * ROWS[k][1] + 1} width="244" height="4" fill="#64748b" />)}
-      {cab(604, FLOOR + 16)}
-      <rect x="340" y={FLOOR + 6} width="330" height="10" rx="2" fill="#111827" />{tyre(394, FLOOR + 24, 21)}{tyre(444, FLOOR + 24, 21)}{tyre(632, FLOOR + 24, 21)}
+      <Machine part="truck/flat-cab-red" x={603} y={FLOOR - 78} w={74} h={108} />
+      <Machine part="truck/rail" x={346} y={FLOOR + 4} w={280} h={16} />{tyre(394, FLOOR + 24, 21)}{tyre(444, FLOOR + 24, 21)}{tyre(632, FLOOR + 24, 21)}
       {places && KINDS.map(k => Array.from({ length: order[k] }, (_, i) => { const [x, y] = spot('truck', k, i); return place(k, x, y); }))}
       {KINDS.map(k => held('store', k))}{KINDS.map(k => held('truck', k))}
       {drag && <g style={{ pointerEvents: 'none' }}>{thing(drag.kind, drag.x, drag.y, {})}</g>}

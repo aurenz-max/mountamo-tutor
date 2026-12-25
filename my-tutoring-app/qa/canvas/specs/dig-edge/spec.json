@@ -10,7 +10,8 @@
   "polish": [
     "Problems 3 and 4: the truck's bed was exactly as wide as the right edge (6 blocks = wide, 3 blocks = middle), so matching widths by eye gave the answer. The trucks now need 5 and 2 blocks; no edge is the bed's width.",
     "Problem 5: try dig turned on (testDig) and the ask names the tap, so the child can see the small digger fail with the wide edge and the big digger cut with it; before, the big push was never shown and the answer read as size-matching.",
-    "12-24: real diggers with steel arms and a real truck work at night on sand, clay and stony ground cut open. Only the drawing changed."
+    "12-24: real diggers with steel arms and a real truck work at night on sand, clay and stony ground cut open. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

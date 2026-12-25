@@ -13,14 +13,14 @@
     "The wrong machine drives in, tries its own move, changes nothing and drives home. It can be tapped again at once and another machine can be tapped while it is still there.",
     "The right machine does the job on the site. That is the world answering, as the user asked; Check still gives the verdict, and the goal holds from the tap, so Check during the work is right.",
     "The right machine is parked in a different place from one problem to the next.",
-    "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx.",
     "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
     "Shown only: the same machine is called excavator or digger, truck or dump truck, so a one-word said key would refuse right names.",
     "Once the right machine starts work the job stays done: a tap on another machine no longer undoes it. During the drive in, the last machine tapped is the choice.",
     "The right machine is parked middle, right, left, right: never the same place twice in a row. The first machine tapped is in the scene, so it is in the recorded work.",
     "12-17: restyled onto the art kit (Art.Scene meadow with a dug site and a paved lot, dust Art.Burst on every tap of a parking place); goals and plays unchanged.",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

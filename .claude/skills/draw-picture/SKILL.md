@@ -124,6 +124,14 @@ scripts/drawing-scene.mjs <id> --keep` writes them to `public/drawn-scenes/<id>.
 the machine. The sandboxed frame has no network, so the host fetches the file and hands it in. `load-the-truck` is in the canvas
 `digger-scoops` (Digger Day) and `rail-yard` in `next-train-car` (Train Day), `harbour` in `load-the-ship` (Ship Day: one container layer used many times, carried up with `dy`, its `shadow` hidden while it hangs). Give things that are counted room between them.
 
+## Machines a canvas moves
+
+A canvas never draws its own truck or digger. `qa/drawings/machines/parts.mjs` takes the library's models apart (excavator, dump truck, crane truck,
+pickup, car) and adds a road roller, box truck, tow truck, van and long flatbed, all from one near-side camera. `node scripts/machine-parts.mjs`
+writes them to `public/drawn-scenes/machines-<group>.json`. The kit's `Machine` puts one piece at a joint and can turn or stretch it; `Digger` is the
+whole excavator, whose arm bends to the `reach` point it is given (`gen-display/sdkSource.ts`). `which-truck` uses most of them. Add a missing
+machine to `parts.mjs`, not to the program.
+
 ## Things a child turns
 
 A drawing's model can be turned by hand and seen from every side, as live SVG: `node scripts/drawing-spin.mjs <id>` (from

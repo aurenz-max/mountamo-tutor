@@ -13,7 +13,8 @@
     "The tyre-track result card drew two zigzag lines that read as springs: it now draws two tread bands with cross bars.",
     "Eval heal: the Panel had no title or caption; it now has the house title and one line on how to work the cards, and the stage rect uses the stage colour #0f172a.",
     "Eval heal: the viewBox starts 84 units lower, cutting empty sky above the boom, so the canvas is under the 640px height bar.",
-    "12-24: the backhoe has real steel, glass, tyres and oil rams and stands in a meadow at night; the card pictures are drawn on dark cards. Only the drawing changed."
+    "12-24: the backhoe has real steel, glass, tyres and oil rams and stands in a meadow at night; the card pictures are drawn on dark cards. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

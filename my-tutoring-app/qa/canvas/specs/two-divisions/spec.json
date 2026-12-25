@@ -14,7 +14,8 @@
     "No number is printed but the order's given number: the yard and the trucks are counted by eye, the stepper says only 'trucks'.",
     "The order card states which number is fixed (trucks, or crates on each truck), so the minimal pairs (15 both ways, 12 both ways) start on different screens.",
     "The record's order (12 pair, 15 pair, transfer) gives answers 4,4,3,3,3, which the rule check refuses (three 3s in a row); the pairs are swapped (15 pair first) so the answers run 3,3,4,4,3. No problem was changed.",
-    "12-24: real flatbed trucks and planked crates in a yard at night. Only the drawing changed."
+    "12-24: real flatbed trucks and planked crates in a yard at night. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

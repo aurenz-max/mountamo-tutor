@@ -9,28 +9,6 @@ function Display({ params, lumina }) {
   // ---------- drawn parts (the night look) ----------
   // One plain shape in its own colour, lit from above, with a bright line of its own hue.
   const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
-  const tyre = (cx, cy, r, key) => (
-    <g key={key} transform={`translate(${cx} ${cy})`} style={{ pointerEvents: 'none' }}>
-      <circle r={r} fill="#141b2b" stroke="#8ea3c7" strokeWidth={Math.max(1.2, r * 0.07)} />
-      <circle r={r * 0.86} fill="none" stroke="#33415c" strokeWidth={r * 0.16} strokeDasharray={`${r * 0.2} ${r * 0.14}`} />
-      <circle r={r * 0.6} fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
-      <circle r={r * 0.42} fill="#475569" />
-      {r > 8 ? [0, 72, 144, 216, 288].map(a => <circle key={a} cy={-r * 0.3} r={r * 0.07} fill="#e2e8f0" transform={`rotate(${a})`} />) : null}
-      <circle r={r * 0.15} fill="#e2e8f0" />
-    </g>
-  );
-  // A lorry's cab facing right: raked windscreen, door, lamp and bumper. (x, y) is its top left corner.
-  const cab = (x, y, w, h, color = '#2563eb') => (
-    <g transform={`translate(${x} ${y})`}>
-      {paint(color, <path d={`M 0 ${h} V 6 Q 0 0 6 0 H ${w * 0.62} Q ${w * 0.7} 0 ${w * 0.74} 5 L ${w * 0.88} ${h * 0.46} L ${w * 0.96} ${h * 0.52} Q ${w} ${h * 0.55} ${w} ${h * 0.62} V ${h} Z`} />)}
-      <path d={`M ${w * 0.2} ${h * 0.46} V ${h * 0.14} H ${w * 0.6} Q ${w * 0.65} ${h * 0.14} ${w * 0.67} ${h * 0.18} L ${w * 0.78} ${h * 0.46} Z`} fill="#17466b" stroke="#a5dcff" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d={`M ${w * 0.27} ${h * 0.42} L ${w * 0.4} ${h * 0.18} H ${w * 0.5} L ${w * 0.37} ${h * 0.42} Z`} fill="#e0f2fe" opacity="0.45" />
-      <path d={`M ${w * 0.16} ${h * 0.1} V ${h * 0.92} M ${w * 0.56} ${h * 0.46} V ${h * 0.92}`} stroke="#0b1224" strokeOpacity="0.45" strokeWidth="1.4" fill="none" />
-      <rect x={w * 0.4} y={h * 0.55} width={w * 0.11} height={Math.max(1.6, h * 0.045)} rx="1" fill="#e2e8f0" />
-      <circle cx={w * 0.92} cy={h * 0.7} r={h * 0.075} fill="#fff3b0" stroke="#fde68a" strokeWidth="1" />
-      <rect x={w * 0.8} y={h * 0.88} width={w * 0.26} height={h * 0.12} rx="2" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" />
-    </g>
-  );
   // The place outdoors at night: sky, far hills, ground line at G. The parts below G are drawn over it.
   const night = (w, h, G, stars = 24) => (
     <g style={{ pointerEvents: 'none' }}>
@@ -172,7 +150,7 @@ function Display({ params, lumina }) {
           return <g key={p.id} {...b.piece(p.id)} transform={tilt}>{block(p.kind, r.x, r.y, r.w, r.h, broken)}</g>;
         })}
         <g transform={`translate(${BX + truckX * CELL + CELL / 2}, ${yOf(t.top[truckC]) + (drive && drive.broke ? 18 : 0)})`} style={{ pointerEvents: 'none' }}>
-          {crate(-22, -34, 16, 16, 1)}{crate(-7, -30, 12, 12, 2)}{paint('#d98a10', <rect x="-25" y="-19" width="32" height="8" rx="2" />)}{cab(7, -36, 19, 27)}{tyre(-15, -7, 7, 3)}{tyre(14, -7, 7, 4)}
+          <Machine part="cars/flatbed-truck" pin="top" x={8} y={-10.6} s={8.4} />{crate(-26, -28, 16, 16, 1)}{crate(-9, -24, 12, 12, 2)}
           <rect x="-22" y="-66" width="44" height="22" rx="6" fill="#1e293b" />
           <text x="0" y="-50" textAnchor="middle" fontSize="14" fill="#e2e8f0">{truckWeight} t</text>
         </g>
