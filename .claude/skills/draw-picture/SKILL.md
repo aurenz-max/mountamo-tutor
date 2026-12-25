@@ -107,7 +107,7 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
   --views --keep`, `drawing-views.mjs` and `drawing-moving.mjs` put it in the app.
   `kit/workings.mjs` has `flow` (pale beads of oil, water or electricity along a pipe or wire) and `stepOf` (how far a wheel with n equal marks has
   turned). A plain round thing does not show that it turns: give it bolts or holes. Do not `loop` a long piece that turns while seen from its end, or a flat
-  one seen edge-on: its drawing cannot follow, and stray lines show. When a piece in a case is hidden at some moments, name the case in its `over`
+  one seen edge-on: its drawing cannot follow, and stray lines show. A loop goes in eight steps, and more than about 15 degrees a step makes a wheel wobble. When a piece in a case is hidden at some moments, name the case in its `over`
   (`specs/washing-machine`). A key or other helper that has no name stays pale (`specs/lock`).
 - `kit/plants.mjs` has seeds, stones, cores, tubes and roots for fruit and plants; `specs/apple` is the example.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
