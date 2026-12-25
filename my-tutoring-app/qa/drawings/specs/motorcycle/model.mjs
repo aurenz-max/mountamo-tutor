@@ -38,6 +38,7 @@ export function build({ t = 0, loop } = {}) {
   m.part('handlebars', () => { tube(m, [[-0.27, 1.08, -0.36], [-0.36, 1.1, -0.24], [-0.45, 1.02, -0.1], [-0.46, 1.0, 0], [-0.45, 1.02, 0.1], [-0.36, 1.1, 0.24], [-0.27, 1.08, 0.36]], 0.013, M.chrome); for (const s of [-1, 1]) m.rod([-0.31, 1.09, s * 0.3], [-0.25, 1.075, s * 0.41], 0.02, M.rubber, { n: 16, bevel: 0.004 }); for (const s of [-1, 1]) { m.rod([-0.38, 1.1, s * 0.22], [-0.38, 1.22, s * 0.27], 0.006, M.chrome, { n: 8 }); m.rod([-0.385, 1.25, s * 0.28], [-0.37, 1.25, s * 0.28], 0.048, dark, { n: 24, bevel: 0.004 }); } });
   return m;
 }
+export const motion = { seconds: 6, frames: 24, build: (t) => build({ t, loop: 30 }) };
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** Petrol burns above the piston and pushes it down, that turns the gears, and a chain takes the turning to the back wheel. */

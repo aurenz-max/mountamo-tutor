@@ -38,4 +38,4 @@ export function paint(name, u, up, side, p) {
   const h = 1 + 0.08 * hair((p[0] + 0.5 * p[1]) * 0.8, (p[1] - 0.3 * p[0]) * 0.8);
   return ['coat', h * (name === 'hump' ? 1 - 0.28 * ease(clamp((p[1] - 1.55) / 0.25)) : 1) * (/trunk/.test(name) ? 1 + 0.2 * clamp((1.0 - p[1]) / 0.15) : 1)];
 }
-export const creature = { view: { from: [-5, 2.4, 9.6], to: [-0.17, 1.0, 0], fov: 17.5, size: 1000 }, still: 0.36, step: 0.05, fill: 0.2, build, mats, paint, base: 'coat', cell: 0.0105 };
+export const creature = { view: { from: [-5, 2.4, 9.6], to: [-0.17, 1.0, 0], fov: 17.5, size: 1000 }, motion: { seconds: 1.7, frames: 22 }, still: 0.36, step: 0.05, fill: 0.2, build, mats, paint, base: 'coat', cell: 0.0105 };

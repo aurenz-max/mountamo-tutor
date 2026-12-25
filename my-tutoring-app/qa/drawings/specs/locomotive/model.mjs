@@ -13,7 +13,7 @@ const louvres = (m, x0, y0, x1, y1, z, n) => { for (let i = 0; i < n; i++) { con
 
 /** A train uses it with its own model and track, and `t`, `seconds` and `speed` to turn the wheels. */
 export function build({ m = new Model(), track: rails1 = true, ...roll } = {}) {
-  if (rails1) track(m);
+  if (rails1) track(m, roll);
   for (const x of [-6.9, 6.9]) truck(m, x, roll);
   frame(m);
   hood(m);
@@ -22,9 +22,11 @@ export function build({ m = new Model(), track: rails1 = true, ...roll } = {}) {
   return m;
 }
 
-function track(m) {
+/** Moving, the sleepers slide back under it, one place at a time. */
+function track(m, { t = 0, sleepers }) {
+  const on = sleepers ? ((t * sleepers) % 1) * 0.6 : 0;
   m.part('track', () => {
-    for (let i = 0; i < 40; i++) { const x = -12 + i * 0.6; m.box({ x: [x, x + 0.24], y: [-0.36, -0.18], z: [-1.3, 1.3], bevel: 0.01, mat: paint('#54483d', 0.1), noShadow: true }); }
+    for (let i = 0; i < 40; i++) { const x = -12 + i * 0.6 + on; m.box({ x: [x, x + 0.24], y: [-0.36, -0.18], z: [-1.3, 1.3], bevel: 0.01, mat: paint('#54483d', 0.1), noShadow: true, loop: sleepers }); }
     for (const z of [-0.75, 0.75]) {
       m.box({ x: [-12.1, 11.9], y: [-0.18, -0.03], z: [z - 0.05, z + 0.05], mat: paint('#5a3d2b', 0.2) });
       m.box({ x: [-12.1, 11.9], y: [-0.03, 0], z: [z - 0.036, z + 0.036], mat: M.chrome });
@@ -143,6 +145,9 @@ function rails(m) {
     m.rod([F + 0.02, 0.5, 1.6], [F + 0.02, 2.4, 1.6], 0.024, rail, { n: 10, noShadow: true });
   });
 }
+
+// Eighteen sleepers and thirteen quarter turns of a wheel are the same way along the track.
+export const motion = { seconds: 6, frames: 24, build: (t) => build({ t, seconds: 6, speed: 1.804, sleepers: 18 }) };
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** A diesel-electric: the engine only turns a generator. Electricity goes down wires to a motor on every axle. */

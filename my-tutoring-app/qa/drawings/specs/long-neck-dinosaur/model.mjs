@@ -31,4 +31,4 @@ export function paint(name, u, up, side, p) {
   const spot = Math.sin(x * 17 + 1.5 * Math.sin(y * 9)) * Math.sin(y * 19 + 1.2 * Math.sin(x * 11));
   return ['skin', scale * (spot > 0.45 && !/foreleg|gaskin|cannon|pastern/.test(name) ? 0.68 : 1)];
 }
-export const creature = { view: { from: [-5.6, 2.4, 9.6], to: [0.25, 1.14, 0], fov: 20.5, size: 1000 }, still: 0.36, step: 0.055, fill: 0.22, build, mats, paint, base: 'skin', cell: 0.0115 };
+export const creature = { view: { from: [-5.6, 2.4, 9.6], to: [0.25, 1.14, 0], fov: 20.5, size: 1000 }, motion: { seconds: 2.4, frames: 22 }, still: 0.36, step: 0.055, fill: 0.22, build, mats, paint, base: 'skin', cell: 0.0115 };

@@ -1,11 +1,15 @@
 /** A scarlet macaw on a branch, facing left. One unit is about 45 cm. */
 import { unit } from '../../kit/solids.mjs';
 import { Body, hair } from '../../kit/flesh.mjs';
-import { clamp } from '../../kit/legs.mjs';
+import { about, moved } from '../../kit/critters.mjs';
+import { TAU, clamp, ease } from '../../kit/legs.mjs';
 
-export function build() {
-  const b = new Body();
-  b.floating = true;
+/** It talks: the beak opens three times while the head nods. */
+export function build(t = 0) {
+  const nod = 7 * Math.sin(TAU * t), open = 16 * Math.sin(1.5 * TAU * t) ** 2;
+  const move = (p, name) => { if (['quill', 'mid', 'cover', 'wing', 'tail', 'leg', 'foot', 'bough'].includes(name)) return p; return about(name === 'jaw' ? about(p, [-0.32, 1.1], open) : p, [-0.17, 0.95], nod * ease(clamp((p[1] - 0.86) / 0.2))); };
+  const body = new Body(), b = moved(body, move);
+  body.floating = true;
   b.tube('body', [[-0.17, 1.0, 0, 0.13, 0.12], [-0.12, 0.84, 0, 0.19, 0.17], [-0.02, 0.64, 0, 0.2, 0.18], [0.08, 0.44, 0, 0.15, 0.14], [0.15, 0.3, 0, 0.09, 0.09]], { k: 0.05, steps: 9 });
   b.tube('head', [[-0.17, 1.02, 0, 0.135, 0.125], [-0.19, 1.14, 0, 0.145, 0.13], [-0.25, 1.17, 0, 0.12, 0.11]], { k: 0.04, steps: 7 });
   b.tube('beak', [[-0.33, 1.19, 0, 0.085, 0.055], [-0.42, 1.18, 0, 0.074, 0.046], [-0.485, 1.12, 0, 0.05, 0.034], [-0.5, 1.045, 0, 0.026, 0.02], [-0.485, 0.985, 0, 0.007, 0.007]], { k: 0.01, steps: 9 });
@@ -20,7 +24,7 @@ export function build() {
   }
   for (let i = 0; i < 11; i++) { const s = i % 2 ? 1 : -1, q = Math.floor(i / 2) / 5; b.feather('tail', [0.13, 0.36, s * (0.01 + 0.03 * q)], unit([0.42, -1, s * 0.05 * q]), unit([1, 0.42, s * 0.25]), 1.0 - 0.45 * q, 0.045, { rows: 12, narrow: 0.4 }); }
   b.tube('bough', [[-0.02, 0.21, -0.75, 0.06, 0.06], [-0.03, 0.225, -0.2, 0.066, 0.066], [-0.03, 0.215, 0.3, 0.062, 0.062], [-0.05, 0.235, 0.8, 0.054, 0.054]], { k: 0.003, axis: [0, 1, 0], steps: 8 });
-  return b;
+  return body;
 }
 export const mats = { red: { color: '#c01c1e', gloss: 0.3 }, yellow: { color: '#e0a81c', gloss: 0.3 }, blue: { color: '#1c58b8', gloss: 0.4 }, mask: { color: '#e2dacb', gloss: 0.2 }, beak: { color: '#cdbf9e', gloss: 0.5 }, dark: { color: '#26221f', gloss: 0.5 }, bough: { color: '#7a5230', gloss: 0.08 }, eye: { color: '#0a0706', gloss: 0.96 } };
 export function paint(name, u, up, side, p) {
@@ -35,4 +39,4 @@ export function paint(name, u, up, side, p) {
   if (name === 'cover' || name === 'wing') return ['red', 0.85 + 0.15 * u + rim];
   return ['red', 1 + 0.06 * hair(p[0], p[1])];
 }
-export const creature = { view: { from: [-5.2, 2.0, 6.6], to: [0.1, 0.32, 0], fov: 14.2, size: 1000 }, still: 0, step: 0.055, fill: 0.24, floating: true, build, mats, paint, base: 'red', cell: 0.0078 };
+export const creature = { view: { from: [-5.2, 2.0, 6.6], to: [0.1, 0.32, 0], fov: 14.2, size: 1000 }, motion: { seconds: 2.4, frames: 24 }, still: 0, step: 0.055, fill: 0.24, floating: true, build, mats, paint, base: 'red', cell: 0.0078 };
