@@ -3,6 +3,20 @@ import { bone, pipe } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 import { add, unit } from '../../kit/solids.mjs';
 
+/** Sound goes in: a ripple runs down the tunnel, the drum shakes, and the tiny bones shake with it. */
+const motion = {
+  seconds: 1.8, frames: 18, shell: (t, body) => body,
+  build: (t, inside) => {
+    const b = inside(), rings = [...new Set(b.tubes.filter(d => d.name === 'tunnel').map(d => d.pts[0][2]))].sort((x, y) => y - x);
+    const shake = 0.045 * Math.sin(2 * Math.PI * t * 6);
+    for (const d of b.tubes) {
+      if (d.name === 'tunnel') { const far = Math.abs((((t * 1 - rings.indexOf(d.pts[0][2]) / rings.length) % 1) + 1.5) % 1 - 0.5), more = 1 + 0.9 * Math.max(0, 1 - far * 5); d.pts = d.pts.map(([x, y, z, ...r]) => [x, y, z, ...r.map(v => v * more)]); }
+      if (d.name === 'drum' || d.name === 'tiny bones') d.pts = d.pts.map(([x, y, z, ...r]) => [x - shake * 0.6, y + shake * (d.name === 'drum' ? 0.3 : 0.7), z + shake, ...r]);
+    }
+    return b;
+  },
+};
+
 export const views = {
   topics: ["ear", "ears", "hearing"],
   whole: { says: "Ears catch sound." },
@@ -17,6 +31,7 @@ export const views = {
     ],
   },
   inside: {
+    motion,
     says: "Sound goes down a tunnel and shakes a tiny drum. That is how you hear.",
     build: () => {
       // Seen from the side of the head, these lie one behind the other, going in.

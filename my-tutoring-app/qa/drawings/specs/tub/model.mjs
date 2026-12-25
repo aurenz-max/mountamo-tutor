@@ -1,7 +1,8 @@
 /** A white bathtub full of bubbles. Decimetres divided by five. */
 import { at, Model } from '../../kit/solids.mjs';
 import { mesh, oval, smooth, tube } from '../../kit/shapes.mjs';
-import { dice } from '../../kit/parts.mjs';
+import { flow } from '../../kit/workings.mjs';
+import { dice, through } from '../../kit/parts.mjs';
 import { paint } from '../../kit/materials.mjs';
 
 export const view = { from: [-2.4, 3.6, 8.6], to: [0, 0.85, 0], fov: 25, size: 900 };
@@ -21,13 +22,32 @@ export function build() {
   return m;
 }
 
+/** The outline of the water, [how wide, how high], when it stands at `level`. */
+function sides(level) {
+  const wall = [[0.55, 0.32], [0.72, 0.44], [0.85, 0.7], [0.91, 1.0]], wide = (y) => { const i = Math.max(1, wall.findIndex(w => w[1] >= y - 1e-9)), [a, b] = [wall[i - 1], wall[i]]; return a[0] + ((b[0] - a[0]) * (y - a[1])) / (b[1] - a[1]); };
+  const rows = wall.map(([k, y]) => (y <= level ? [k, y] : [wide(level), level]));
+  return [[0.001, 0.31], ...rows, [0.6, level + 0.005], [0.001, level + 0.01]];
+}
 /** Clean water comes up to the faucet. Used water goes down the drain and through a bend that holds back smells. */
-function inside(m) {
+function inside(m, { level = 1.0, up = 0 } = {}) {
   const pipe = paint('#c3ccd8', 0.6), skin = (k, y) => Array.from({ length: 80 }, (_, j) => { const a = (j / 80) * 2 * Math.PI, c = Math.cos(a), s = Math.sin(a), e = 2 / 2.6; return [1.7 * k * Math.sign(c) * Math.abs(c) ** e, y, 0.86 * k * Math.sign(s) * Math.abs(s) ** e]; });
   m.part('drain', () => m.hose({ pts: smooth([[1.0, 0.26, 0.1], [1.0, 0.1, 0.1], [1.12, -0.06, 0.1], [1.28, 0.02, 0.1], [1.42, 0.12, 0.1], [1.6, 0.04, 0.1], [2.1, 0.02, 0.1]], 30), r: 0.06, mat: pipe, tag: 'drain' }));
   m.part('supply', () => { m.hose({ pts: [[2.1, 0.22, 0], [1.88, 0.22, 0], [1.8, 0.34, 0], [1.78, 1.35, 0]], r: 0.045, mat: pipe, over: 'drain', tag: 'supply' }); });
-  m.part('water', () => mesh(m, [[0.001, 0.31], [0.55, 0.32], [0.72, 0.44], [0.85, 0.7], [0.91, 1.0], [0.6, 1.005], [0.001, 1.01]].map(([k, y]) => skin(k, y)), { mat: { color: '#5fb6ea', gloss: 0.8 }, over: ['drain', 'supply'], tag: 'water' }));
-  m.part('plug', () => m.move(at(1.0, 0.33, 0.1), () => m.lathe({ line: [[0.1, 0], [0.13, 0.08], [0.05, 0.1]], n: 28, mat: pipe, over: ['water', 'drain'] })));
+  m.part('water', () => mesh(m, sides(level).map(([k, y]) => skin(k, y)), { mat: { color: '#5fb6ea', gloss: 0.8 }, over: ['drain', 'supply', 'fall bead'], tag: 'water' }));
+  m.part('plug', () => m.move(at(1.0, 0.33 + up, 0.1), () => m.lathe({ line: [[0.1, 0], [0.13, 0.08], [0.05, 0.1]], n: 28, mat: pipe, over: ['water', 'drain'] })));
+}
+
+/** The plug comes up and the water runs out. Then the plug goes back, and clean water fills the tub again. */
+function empty(t) {
+  const level = through(t, [[0.1, 1.0], [0.44, 0.36], [0.56, 0.36], [0.96, 1.0]]), up = through(t, [[0.03, 0], [0.09, 0.3], [0.46, 0.3], [0.51, 0]]), m = build(), all = ['drain', 'supply', 'water', 'tub', 'inside', 'rim', 'foot', 'tap'];
+  m.solids = m.solids.filter(s => s.part !== 'bubbles' && s.part !== 'loose');
+  inside(m, { level, up });
+  flow(m, 'drain', smooth([[1.0, 0.26, 0.17], [1.0, 0.1, 0.17], [1.12, -0.06, 0.17], [1.28, 0.02, 0.17], [1.42, 0.12, 0.17], [1.6, 0.04, 0.17], [2.1, 0.02, 0.17]], 24), { t, during: [0.09, 0.47], full: true, takes: 0.12, gap: 0.14, r: 0.04, over: all });
+  flow(m, 'supply', [[2.1, 0.22, 0.06], [1.88, 0.22, 0.06], [1.8, 0.34, 0.06], [1.78, 1.35, 0.06], ...smooth([[1.78, 1.35, 0.08], [1.8, 1.85, 0.08], [1.62, 2.05, 0.08], [1.38, 1.98, 0.08], [1.33, 1.82, 0.08]], 14)], { t, during: [0.54, 0.95], full: true, takes: 0.16, gap: 0.15, r: 0.036, over: all });
+  // It falls as far as the bottom, and the water that stands there hides the rest.
+  flow(m, 'water', [[1.33, 1.78, 0.05], [1.31, 0.42, 0.05]], { t, during: [0.56, 0.96], full: true, takes: 0.09, gap: 0.14, r: 0.05, over: all.filter(s => s !== 'water'), tag: 'fall bead' });
+  m.solids.forEach((s, i) => { s.id = i; });
+  return m;
 }
 
 export const views = {
@@ -45,6 +65,7 @@ export const views = {
   inside: {
     says: 'One pipe brings clean water in. Pull the plug, and the used water runs out down the drain pipe.',
     build: () => { const m = build(); m.solids = m.solids.filter(s => s.part !== 'bubbles' && s.part !== 'loose'); inside(m); return m; },
+    motion: { seconds: 9, frames: 72, slip: 3, travels: true, build: empty },
     shows: [
       { name: 'Clean water', hue: 'amber', of: ['supply', 'tap'], tells: 'It brings water to the faucet.', at: [1.85, 1.54, -0.01] },
       { name: 'Water', hue: 'cyan', of: ['water'], tells: 'It is held in by the plug.', at: [-0.35, 0.66, -0.09] },

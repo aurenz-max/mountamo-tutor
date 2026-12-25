@@ -2,7 +2,7 @@
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { dice, lump } from '../../kit/parts.mjs';
-import { pipe, without } from '../../kit/workings.mjs';
+import { flow, pipe, without } from '../../kit/workings.mjs';
 
 export const view = { from: [-17, 6.2, 19], to: [0.9, 1.75, 0], fov: 35, size: 1400 };
 const green = paint('#1d6b3f', 0.7, 0.2), black = paint('#262c37', 0.5, 0.25), red = paint('#b3262b', 0.55, 0.2), brass = { color: '#e0a93a', metal: 1, gloss: 0.85 }, cream = paint('#f0dfb0', 0.5);
@@ -110,17 +110,20 @@ function tender(m, t) {
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** The fire boils the water, the steam goes down a pipe to the cylinder, and there it pushes the piston. */
-function inside(m) {
+function inside(m, t) {
   const cut = (lo, hi, n = 16) => { const p = []; for (let i = 0; i <= n; i++) { const a = lo + (hi - lo) * i / n; p.push([0.7 * Math.cos(a), Y + 0.7 * Math.sin(a)]); } return p; };
-  m.part('water', () => m.ext({ pts: cut(-Math.PI - 0.25, 0.25, 30), axis: 'x', from: -4.4, to: -0.05, bevel: 0.03, mat: M.steel }));
+  m.part('water', () => m.ext({ pts: cut(-Math.PI - 0.25, 0.25, 30), axis: 'x', from: -4.4, to: -0.05, bevel: 0.03, mat: M.steel, tag: 'water' }));
   m.part('steam', () => m.ext({ pts: cut(0.32, Math.PI - 0.32), axis: 'x', from: -4.4, to: 1.3, bevel: 0.03, mat: M.white, tag: 'steam' }));
   // The pipe is drawn on the near side, outside the water, so that it shows.
   pipe(m, 'steam', [[-4.62, Y + 0.45, 0.45], [-4.62, Y + 0.1, 0.95], [-4.75, 1.45, 1.0], [-4.75, 1.0, 1.1]], 0.085, M.white);
+  flow(m, 'steam', [[-4.62, Y + 0.45, 0.55], [-4.62, Y + 0.1, 1.05], [-4.75, 1.45, 1.1], [-4.75, 1.0, 1.2]], { t, loop: 6, gap: 0.3, r: 0.07, over: ['steam'] });
+  // Bubbles going up in the boiling water, along its near side.
+  for (const x of [-3.9, -3.1, -2.2, -1.4, -0.5]) flow(m, 'water', [1.78, 2.0, 2.25, 2.5].map((y, i) => [x + 0.05 * (i % 2), y, Math.sqrt(0.49 - (y - Y) ** 2) + 0.03]), { t, loop: 3, gap: 0.24, r: 0.045, over: ['water'] });
   m.part('fire', () => {
     m.box({ x: [0.05, 1.32], y: [1.56, 1.7], z: [-0.6, 0.6], bevel: 0.02, mat: M.dark });
-    for (const [x, h, z] of [[0.28, 0.62, -0.2], [0.72, 0.68, -0.25], [1.1, 0.55, -0.2], [0.25, 0.5, 0.25], [0.62, 0.72, 0.3], [1.02, 0.56, 0.25]]) m.move(at(x, 1.7, z), () => m.lathe({ line: [[0.12, 0], [0.19, h * 0.2], [0.16, h * 0.45], [0.08, h * 0.75], [0, h]], mat: M.lamp, n: 20 }));
+    for (const [x, h, z] of [[0.28, 0.62, -0.2], [0.72, 0.68, -0.25], [1.1, 0.55, -0.2], [0.25, 0.5, 0.25], [0.62, 0.72, 0.3], [1.02, 0.56, 0.25]].map(([x, h, z], i) => [x, t === undefined ? h : h * (1 + 0.16 * Math.sin(2 * Math.PI * (((t * 4) % 1) + i * 0.37))), z])) m.move(at(x, 1.7, z), () => m.lathe({ line: [[0.12, 0], [0.19, h * 0.2], [0.16, h * 0.45], [0.08, h * 0.75], [0, h]], mat: M.lamp, n: 20, loop: t === undefined ? undefined : 4 }));
   });
-  m.part('piston', () => { const x = PISTON; m.rod([x, CY, 1.12], [x + 0.2, CY, 1.12], 0.27, M.steel, { n: 32, bevel: 0.02 }); m.rod([x + 0.2, CY, 1.12], [-4.02, CY, 1.12], 0.05, M.chrome, { n: 14 }); });
+  m.part('piston', () => { const x = PISTON + slider(t ?? 0) - slider(0); m.rod([x, CY, 1.12], [x + 0.2, CY, 1.12], 0.27, M.steel, { n: 32, bevel: 0.02 }); m.rod([x + 0.2, CY, 1.12], [-4.02, CY, 1.12], 0.05, M.chrome, { n: 14 }); });
 }
 export const views = {
   whole: { says: 'A steam locomotive is a train engine from long ago. It runs on fire and water.' },
@@ -139,6 +142,7 @@ export const views = {
   inside: {
     says: 'The fire boils the water, and that makes steam. The steam pushes a piston, and the piston turns the wheels.',
     build: () => { const m = build(); inside(m); return without(m, 'track'); },
+    motion: { seconds: 3, frames: 24, build: (t) => { const m = build(t); inside(m, t); return without(m, 'track'); } },
     shows: [
       { name: 'Coal', hue: 'amber', of: ['coal'], at: [6.1, 3.1, 0.4], tells: 'It burns to feed the fire.' },
       { name: 'Fire', hue: 'orange', of: ['fire'], at: [0.65, 2.0, 0.45], tells: 'It makes the water very hot.' },

@@ -4481,56 +4481,72 @@
       "color": "#f472b6",
       "x": 40.8,
       "y": 48.1,
-      "tells": "It points to the hour."
+      "tells": "It points to the hour.",
+      "put": {
+       "x": -2,
+       "y": 28.7
+      }
      },
      {
       "name": "Long hand",
       "color": "#22d3ee",
       "x": 70.6,
       "y": 45.8,
+      "tells": "It points to the minutes.",
       "put": {
        "x": 86,
        "y": 32
-      },
-      "tells": "It points to the minutes."
+      }
      },
      {
       "name": "Thin hand",
       "color": "#fb923c",
       "x": 65.5,
       "y": 72.3,
+      "tells": "It counts the seconds.",
       "put": {
        "x": 86,
        "y": 88
-      },
-      "tells": "It counts the seconds."
+      }
      },
      {
       "name": "Face",
       "color": "#60a5fa",
       "x": 38.6,
       "y": 70,
-      "tells": "It has marks for the hours."
+      "tells": "It has marks for the hours.",
+      "put": {
+       "x": 33.5,
+       "y": 95.7
+      }
      },
      {
       "name": "Bells",
       "color": "#fbbf24",
       "x": 83.5,
       "y": 10.6,
-      "tells": "They ring to wake you up."
+      "tells": "They ring to wake you up.",
+      "put": {
+       "x": 97,
+       "y": 4.3
+      }
      },
      {
       "name": "Case",
       "color": "#c084fc",
       "x": 7.2,
       "y": 64.2,
-      "tells": "It keeps the inside safe."
+      "tells": "It keeps the inside safe.",
+      "put": {
+       "x": -4.3,
+       "y": 71.3
+      }
      }
     ]
    },
    "inside": {
-    "file": "clock-inside-fef29961.webp",
-    "from": "74f036c3396e708f",
+    "file": "clock-inside-8e1bf963.webp",
+    "from": "af8232e659ac20b2",
     "says": "You wind up the spring. As it unwinds, it turns the gears, and the gears move the hands.",
     "labels": [
      {
@@ -4538,51 +4554,55 @@
       "color": "#22d3ee",
       "x": 30.8,
       "y": 71.8,
+      "tells": "It pushes the gears round.",
       "put": {
        "x": 8,
        "y": 88
-      },
-      "tells": "It pushes the gears round."
+      }
      },
      {
       "name": "Gears",
       "color": "#fbbf24",
       "x": 69,
       "y": 65.6,
+      "tells": "They turn each other.",
       "put": {
        "x": 90,
        "y": 84
-      },
-      "tells": "They turn each other."
+      }
      },
      {
       "name": "Balance wheel",
       "color": "#c084fc",
       "x": 66.5,
       "y": 30.8,
+      "tells": "It rocks to and fro: tick, tock.",
       "put": {
        "x": 98,
        "y": 28
-      },
-      "tells": "It rocks to and fro: tick, tock."
+      }
      },
      {
       "name": "Hands",
       "color": "#60a5fa",
       "x": 38.4,
       "y": 46.8,
+      "tells": "They show the time.",
       "put": {
        "x": 6,
        "y": 42
-      },
-      "tells": "They show the time."
+      }
      },
      {
       "name": "Hammer",
       "color": "#f472b6",
       "x": 50.2,
       "y": 5.5,
-      "tells": "It hits the bells to wake you."
+      "tells": "It hits the bells to wake you.",
+      "put": {
+       "x": 36.1,
+       "y": -1.8
+      }
      }
     ]
    }
@@ -8820,46 +8840,66 @@
       "color": "#fbbf24",
       "x": 12.5,
       "y": 55.8,
-      "tells": "It lets the light shine out."
+      "tells": "It lets the light shine out.",
+      "put": {
+       "x": -4.3,
+       "y": 73.7
+      }
      },
      {
       "name": "Head",
       "color": "#60a5fa",
       "x": 41.9,
       "y": 46.3,
+      "tells": "It holds the light at the front.",
       "put": {
        "x": 22,
        "y": -3
-      },
-      "tells": "It holds the light at the front."
+      }
      },
      {
       "name": "Tube",
       "color": "#c084fc",
       "x": 59.1,
       "y": 46.2,
-      "tells": "It keeps the batteries inside."
+      "tells": "It keeps the batteries inside.",
+      "put": {
+       "x": 68.6,
+       "y": 64.6
+      }
      },
      {
       "name": "Switch",
       "color": "#f472b6",
       "x": 49.7,
       "y": 13,
-      "tells": "It turns the light on."
+      "tells": "It turns the light on.",
+      "put": {
+       "x": 60.4,
+       "y": 0.6
+      }
      },
      {
       "name": "Grip",
       "color": "#22d3ee",
       "x": 80.3,
       "y": 36.9,
-      "tells": "It helps your hand hold on."
+      "tells": "It helps your hand hold on.",
+      "put": {
+       "x": 87.6,
+       "y": 55.4
+      }
      },
      {
       "name": "End cap",
       "color": "#fb923c",
       "x": 95,
       "y": 19.2,
-      "tells": "It keeps the batteries in."
+      "tells": "It keeps the batteries in.",
+      "put": {
+       "x": 104.9,
+       "y": 3.6
+      }
      }
     ]
    },
@@ -8873,39 +8913,55 @@
       "color": "#60a5fa",
       "x": 65.1,
       "y": 38,
+      "tells": "They give the light its power.",
       "put": {
        "x": 62,
        "y": 88
-      },
-      "tells": "They give the light its power."
+      }
      },
      {
       "name": "Bulb",
       "color": "#fbbf24",
       "x": 33,
       "y": 50.9,
-      "tells": "It glows and makes the light."
+      "tells": "It glows and makes the light.",
+      "put": {
+       "x": 41.6,
+       "y": 64.6
+      }
      },
      {
       "name": "Switch",
       "color": "#f472b6",
       "x": 49.7,
       "y": 13,
-      "tells": "It turns the light on."
+      "tells": "It turns the light on.",
+      "put": {
+       "x": 30.7,
+       "y": 9.7
+      }
      },
      {
       "name": "Metal strip",
       "color": "#22d3ee",
       "x": 77.1,
       "y": 10.2,
-      "tells": "It takes the power to the bulb."
+      "tells": "It takes the power to the bulb.",
+      "put": {
+       "x": 58.7,
+       "y": 0.6
+      }
      },
      {
       "name": "Spring",
       "color": "#c084fc",
       "x": 93.2,
       "y": 23.9,
-      "tells": "It holds the batteries tight."
+      "tells": "It holds the batteries tight.",
+      "put": {
+       "x": 103.6,
+       "y": 37.2
+      }
      }
     ]
    }
@@ -9800,8 +9856,8 @@
     ]
    },
    "inside": {
-    "file": "gas-pump-inside-4318c9d2.webp",
-    "from": "01d98623a9bd488c",
+    "file": "gas-pump-inside-39a60a49.webp",
+    "from": "13558ecf36ef3c94",
     "says": "The fuel is in a tank under the ground. A motor turns a pump, and the pump lifts the fuel up.",
     "labels": [
      {
@@ -14780,8 +14836,8 @@
     ]
    },
    "inside": {
-    "file": "motorcycle-inside-0048111d.webp",
-    "from": "6b2e9fb9997fdd03",
+    "file": "motorcycle-inside-83f4caae.webp",
+    "from": "1ee57286752a630c",
     "says": "Burning fuel pushes a piston up and down. That turns the gears, and a chain turns the back wheel.",
     "labels": [
      {
@@ -16797,42 +16853,66 @@
       "color": "#fbbf24",
       "x": 97.5,
       "y": 6.6,
-      "tells": "It pushes the tip out."
+      "tells": "It pushes the tip out.",
+      "put": {
+       "x": 106.4,
+       "y": 16.5
+      }
      },
      {
       "name": "Clip",
       "color": "#f472b6",
       "x": 74.9,
       "y": 19,
-      "tells": "It holds the pen in a pocket."
+      "tells": "It holds the pen in a pocket.",
+      "put": {
+       "x": 63.2,
+       "y": 10.4
+      }
      },
      {
       "name": "Barrel",
       "color": "#60a5fa",
       "x": 51.8,
       "y": 39.9,
-      "tells": "It holds the ink inside."
+      "tells": "It holds the ink inside.",
+      "put": {
+       "x": 63.1,
+       "y": 50
+      }
      },
      {
       "name": "Grip",
       "color": "#c084fc",
       "x": 40.4,
       "y": 48.9,
-      "tells": "It is where your fingers go."
+      "tells": "It is where your fingers go.",
+      "put": {
+       "x": 30.8,
+       "y": 37.8
+      }
      },
      {
       "name": "Tip",
       "color": "#fb923c",
       "x": 13.8,
       "y": 70.1,
-      "tells": "It touches the paper."
+      "tells": "It touches the paper.",
+      "put": {
+       "x": 5.2,
+       "y": 59.1
+      }
      },
      {
       "name": "Ink line",
       "color": "#22d3ee",
       "x": 13.5,
       "y": 97.7,
-      "tells": "It is the mark the pen makes."
+      "tells": "It is the mark the pen makes.",
+      "put": {
+       "x": 30.5,
+       "y": 98.8
+      }
      }
     ]
    },
@@ -16846,35 +16926,55 @@
       "color": "#60a5fa",
       "x": 38.5,
       "y": 50.5,
-      "tells": "It is full of ink."
+      "tells": "It is full of ink.",
+      "put": {
+       "x": 27.8,
+       "y": 40.9
+      }
      },
      {
       "name": "Ball",
       "color": "#f472b6",
       "x": 3.5,
       "y": 78.5,
-      "tells": "It rolls ink onto the paper."
+      "tells": "It rolls ink onto the paper.",
+      "put": {
+       "x": -7,
+       "y": 71.3
+      }
      },
      {
       "name": "Spring",
       "color": "#c084fc",
       "x": 30.7,
       "y": 59.1,
-      "tells": "It pulls the tip back in."
+      "tells": "It pulls the tip back in.",
+      "put": {
+       "x": 44.2,
+       "y": 65.2
+      }
      },
      {
       "name": "Push rod",
       "color": "#fbbf24",
       "x": 83.7,
       "y": 14.7,
-      "tells": "It moves when you click the button."
+      "tells": "It moves when you click the button.",
+      "put": {
+       "x": 73.8,
+       "y": 4.3
+      }
      },
      {
       "name": "Ink line",
       "color": "#22d3ee",
       "x": 13.5,
       "y": 97.7,
-      "tells": "It is the ink the ball rolled out."
+      "tells": "It is the ink the ball rolled out.",
+      "put": {
+       "x": 30.5,
+       "y": 98.8
+      }
      }
     ]
    }
@@ -23324,34 +23424,50 @@
       "color": "#f472b6",
       "x": 53.5,
       "y": 23.2,
-      "tells": "It keeps the heat in."
+      "tells": "It keeps the heat in.",
+      "put": {
+       "x": 64.7,
+       "y": 11.1
+      }
      },
      {
       "name": "Spout",
       "color": "#22d3ee",
       "x": 17.8,
       "y": 58.4,
-      "tells": "It is where the tea comes out."
+      "tells": "It is where the tea comes out.",
+      "put": {
+       "x": 7.8,
+       "y": 69
+      }
      },
      {
       "name": "Handle",
       "color": "#fb923c",
       "x": 90.8,
       "y": 31.8,
-      "tells": "It stays cool enough to hold."
+      "tells": "It stays cool enough to hold.",
+      "put": {
+       "x": 100.9,
+       "y": 20.3
+      }
      },
      {
       "name": "Pot",
       "color": "#60a5fa",
       "x": 53.8,
       "y": 65.3,
-      "tells": "It holds the hot tea."
+      "tells": "It holds the hot tea.",
+      "put": {
+       "x": 56.6,
+       "y": 81.2
+      }
      }
     ]
    },
    "inside": {
-    "file": "teapot-inside-8f1f8165.webp",
-    "from": "a0f0c3190b377c35",
+    "file": "teapot-inside-d11a50d4.webp",
+    "from": "4c6936e0f6a428b2",
     "says": "The tea is just as high in the spout as in the pot. Tip the pot, and tea runs out of the spout.",
     "labels": [
      {
@@ -23359,14 +23475,22 @@
       "color": "#fbbf24",
       "x": 54.6,
       "y": 64.5,
-      "tells": "It fills the pot and the spout."
+      "tells": "It fills the pot and the spout.",
+      "put": {
+       "x": 67.4,
+       "y": 32.5
+      }
      },
      {
       "name": "Leaves",
       "color": "#c084fc",
       "x": 66.5,
       "y": 86.8,
-      "tells": "They turn the hot water into tea."
+      "tells": "They turn the hot water into tea.",
+      "put": {
+       "x": 79.3,
+       "y": 93.4
+      }
      }
     ]
    }
@@ -24798,8 +24922,8 @@
     ]
    },
    "inside": {
-    "file": "tram-inside-cbc23043.webp",
-    "from": "12b039bac9eb308a",
+    "file": "tram-inside-2f7e18c0.webp",
+    "from": "55a8649bbcaac358",
     "says": "Electricity comes down the pole and along the wires. It turns the motors, and they turn the wheels.",
     "labels": [
      {
@@ -25287,28 +25411,44 @@
       "color": "#f472b6",
       "x": 95.8,
       "y": 17.1,
-      "tells": "It is where you buzz your lips."
+      "tells": "It is where you buzz your lips.",
+      "put": {
+       "x": 95.3,
+       "y": 0.9
+      }
      },
      {
       "name": "Valves",
       "color": "#c084fc",
       "x": 50.5,
       "y": 88.3,
-      "tells": "They change the note when you push."
+      "tells": "They change the note when you push.",
+      "put": {
+       "x": 36.1,
+       "y": 98.5
+      }
      },
      {
       "name": "Pipe",
       "color": "#60a5fa",
       "x": 72.8,
       "y": 29.3,
-      "tells": "It carries the air round and round."
+      "tells": "It carries the air round and round.",
+      "put": {
+       "x": 71.4,
+       "y": 10.1
+      }
      },
      {
       "name": "Bell",
       "color": "#fbbf24",
       "x": 8.6,
       "y": 54,
-      "tells": "It sends the sound out loud."
+      "tells": "It sends the sound out loud.",
+      "put": {
+       "x": 17.3,
+       "y": 31.4
+      }
      }
     ]
    },
@@ -25322,21 +25462,33 @@
       "color": "#22d3ee",
       "x": 9,
       "y": 54.1,
-      "tells": "It shakes all the way through the pipe."
+      "tells": "It shakes all the way through the pipe.",
+      "put": {
+       "x": 16,
+       "y": 71
+      }
      },
      {
       "name": "Pistons",
       "color": "#c084fc",
       "x": 50,
       "y": 76.1,
-      "tells": "They open and close the way for air."
+      "tells": "They open and close the way for air.",
+      "put": {
+       "x": 37.4,
+       "y": 61.9
+      }
      },
      {
       "name": "Springs",
       "color": "#fbbf24",
       "x": 50.7,
       "y": 87.5,
-      "tells": "They push the pistons back up."
+      "tells": "They push the pistons back up.",
+      "put": {
+       "x": 37.4,
+       "y": 98.5
+      }
      }
     ]
    }
@@ -25369,28 +25521,44 @@
       "color": "#fbbf24",
       "x": 93.5,
       "y": 28.6,
-      "tells": "It lets the water in."
+      "tells": "It lets the water in.",
+      "put": {
+       "x": 106.4,
+       "y": 19.5
+      }
      },
      {
       "name": "Bubbles",
       "color": "#22d3ee",
       "x": 47.8,
       "y": 37.5,
-      "tells": "They are soap and air."
+      "tells": "They are soap and air.",
+      "put": {
+       "x": 34.7,
+       "y": 16.5
+      }
      },
      {
       "name": "Tub",
       "color": "#60a5fa",
       "x": 29.4,
       "y": 69,
-      "tells": "It holds the water."
+      "tells": "It holds the water.",
+      "put": {
+       "x": 34.9,
+       "y": 92.7
+      }
      },
      {
       "name": "Feet",
       "color": "#fb923c",
       "x": 24.6,
       "y": 93,
-      "tells": "They hold the tub up."
+      "tells": "They hold the tub up.",
+      "put": {
+       "x": 14.6,
+       "y": 101.8
+      }
      }
     ]
    },
@@ -25404,28 +25572,44 @@
       "color": "#fbbf24",
       "x": 93.6,
       "y": 28.9,
-      "tells": "It brings water to the faucet."
+      "tells": "It brings water to the faucet.",
+      "put": {
+       "x": 72.2,
+       "y": 34.8
+      }
      },
      {
       "name": "Water",
       "color": "#22d3ee",
       "x": 39.4,
       "y": 64,
-      "tells": "It is held in by the plug."
+      "tells": "It is held in by the plug.",
+      "put": {
+       "x": 37.5,
+       "y": 89.6
+      }
      },
      {
       "name": "Plug",
       "color": "#f472b6",
       "x": 74.8,
       "y": 72.1,
-      "tells": "It stops the water running out."
+      "tells": "It stops the water running out.",
+      "put": {
+       "x": 90.3,
+       "y": 89.6
+      }
      },
      {
       "name": "Drain pipe",
       "color": "#c084fc",
       "x": 76.1,
       "y": 85,
-      "tells": "It takes the used water away."
+      "tells": "It takes the used water away.",
+      "put": {
+       "x": 62.8,
+       "y": 95.7
+      }
      }
     ]
    }
@@ -25722,34 +25906,50 @@
       "color": "#60a5fa",
       "x": 34.4,
       "y": 15.1,
-      "tells": "It keeps the rain off."
+      "tells": "It keeps the rain off.",
+      "put": {
+       "x": 21.3,
+       "y": 16.5
+      }
      },
      {
       "name": "Point",
       "color": "#f472b6",
       "x": 45.2,
       "y": 11,
-      "tells": "It is the very top."
+      "tells": "It is the very top.",
+      "put": {
+       "x": 32.1,
+       "y": 4.3
+      }
      },
      {
       "name": "Handle",
       "color": "#fb923c",
       "x": 63,
       "y": 94.7,
-      "tells": "It is where you hold on."
+      "tells": "It is where you hold on.",
+      "put": {
+       "x": 49.6,
+       "y": 101.8
+      }
      },
      {
       "name": "Shaft",
       "color": "#22d3ee",
       "x": 57.2,
       "y": 76.8,
-      "tells": "It is the long stick in the middle."
+      "tells": "It is the long stick in the middle.",
+      "put": {
+       "x": 69.9,
+       "y": 74.4
+      }
      }
     ]
    },
    "inside": {
-    "file": "umbrella-inside-e037a106.webp",
-    "from": "52285c978c0eeee0",
+    "file": "umbrella-inside-3090193c.webp",
+    "from": "1e0926783a3af966",
     "says": "Push the runner up the shaft. The struts push the ribs out, and the ribs stretch the cloth.",
     "labels": [
      {
@@ -25757,28 +25957,44 @@
       "color": "#c084fc",
       "x": 50.9,
       "y": 12.3,
-      "tells": "They stretch the cloth wide."
+      "tells": "They stretch the cloth wide.",
+      "put": {
+       "x": 44.3,
+       "y": 1.2
+      }
      },
      {
       "name": "Struts",
       "color": "#22d3ee",
       "x": 63.5,
       "y": 26.4,
-      "tells": "They push the ribs open."
+      "tells": "They push the ribs open.",
+      "put": {
+       "x": 79.3,
+       "y": 28.7
+      }
      },
      {
       "name": "Runner",
       "color": "#fbbf24",
       "x": 48.1,
       "y": 37.4,
-      "tells": "It slides up to open the umbrella."
+      "tells": "It slides up to open the umbrella.",
+      "put": {
+       "x": 38.8,
+       "y": 47
+      }
      },
      {
       "name": "Shaft",
       "color": "#60a5fa",
       "x": 49.1,
       "y": 32.2,
-      "tells": "It holds everything up."
+      "tells": "It holds everything up.",
+      "put": {
+       "x": 67.2,
+       "y": 40.9
+      }
      }
     ]
    }
