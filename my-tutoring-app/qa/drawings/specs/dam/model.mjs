@@ -1,6 +1,7 @@
 /** A dam with its lake on the left, and the power house and river on the right. Metres divided by forty. */
 import { at, turnY, rect, Model } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
+import { flow, stepOf } from '../../kit/workings.mjs';
 import { smooth, mesh, tube, turned } from '../../kit/shapes.mjs';
 
 export const view = { from: [-3.0, 4.2, 10], to: [0, 0.55, 0], fov: 27, size: 1000 };
@@ -17,12 +18,17 @@ export function build() {
   return m;
 }
 /** Water falls down a big pipe and spins the turbine. Its shaft spins the generator, which makes electricity. */
-function inside(m) {
-  const pale = paint('#c3ccd8', 0.5);
-  m.part('pipe', () => { tube(m, smooth([[-0.75, 0.62, 0], [-0.3, 0.6, 0], [0.2, 0.36, 0], [0.75, 0.13, 0], [1.0, 0.1, 0]], 30), 0.11, pale, { n: 24, tag: 'pipe', noShadow: true }); tube(m, smooth([[1.12, 0.08, 0], [1.4, 0.04, 0], [1.8, 0.1, 0]], 14), 0.09, pale, { n: 20, noShadow: true }); });
-  m.part('turbine', () => m.move(at(1.06, 0.12, 0), () => { turned(m, [[0.07, -0.08], [0.09, 0], [0.07, 0.08]], { n: 24, mat: pale, over: 'pipe', tag: 'hub', noShadow: true }); for (let i = 0; i < 9; i++) m.move(turnY(i * 40), () => mesh(m, [[0.08, -0.07, -0.03], [0.24, -0.09, -0.06]].map(([x, y, z]) => [[x, y, z], [x, -y, -z]]), { mat: pale, ring: false, over: ['pipe', 'hub'], noShadow: true })); }));
+function inside(m, { t, loop } = {}) {
+  const pale = paint('#c3ccd8', 0.5), down = smooth([[-0.75, 0.62, 0], [-0.3, 0.6, 0], [0.2, 0.36, 0], [0.75, 0.13, 0], [1.0, 0.1, 0]], 30), out = smooth([[1.12, 0.08, 0], [1.4, 0.04, 0], [1.8, 0.1, 0]], 14);
+  m.part('pipe', () => { tube(m, down, 0.11, pale, { n: 24, tag: 'pipe', noShadow: true }); tube(m, out, 0.09, pale, { n: 20, tag: 'pipe', noShadow: true }); });
+  for (const [path, z] of [[down, 0.11], [out, 0.09]]) flow(m, 'pipe', path.map(p => [p[0], p[1], z]), { t, loop, gap: 0.2, r: 0.045, over: ['pipe', 'ground', 'lake', 'river', 'dam', 'road', 'house', 'roof'] });
+  // The bolts on top of the generator show that it turns with the turbine.
+  const turning = stepOf(t, loop, 9);
+  m.part('turbine', () => m.move(at(1.06, 0.12, 0), () => { turned(m, [[0.07, -0.08], [0.09, 0], [0.07, 0.08]], { n: 24, mat: pale, over: 'pipe', tag: 'hub', noShadow: true }); for (let i = 0; i < 9; i++) m.move(turnY(i * 40 + turning), () => mesh(m, [[0.08, -0.07, -0.03], [0.24, -0.09, -0.06]].map(([x, y, z]) => [[x, y, z], [x, -y, -z]]), { mat: pale, ring: false, over: ['pipe', 'hub'], noShadow: true, loop })); }));
   m.part('shaft', () => m.rod([1.06, 0.2, 0], [1.06, 0.42, 0], 0.035, pale, { over: ['pipe', 'hub'], noShadow: true }));
-  m.part('generator', () => m.move(at(1.06, 0, 0), () => turned(m, [[0.2, 0.4], [0.22, 0.42], [0.22, 0.62], [0.2, 0.64], [0.001, 0.64]], { n: 40, mat: pale, over: 'pipe', noShadow: true })));
+  m.part('generator', () => m.move(at(1.06, 0, 0), () => turned(m, [[0.2, 0.4], [0.22, 0.42], [0.22, 0.62], [0.2, 0.64], [0.001, 0.64]], { n: 40, mat: pale, over: 'pipe', tag: 'generator', noShadow: true })));
+  m.part('generator', () => m.move(at(1.06, 0.64, 0), () => { for (let i = 0; i < 9; i++) m.move(turnY(i * 40 + turning), () => m.rod([0.14, 0, 0], [0.14, 0.02, 0], 0.024, paint('#4a5568', 0.3), { n: 10, over: 'generator', noShadow: true, loop })); }));
+  for (const z of [-0.28, 0.28]) flow(m, 'wires', smooth([[1.3, 0.79, z], [1.65, 0.9, z], [2.05, 1.28, z]], 12), { t, loop, gap: 0.2, r: 0.022, over: ['house', 'roof', 'dam', 'lake', 'river', 'ground'] });
 }
 
 export const views = {
@@ -41,6 +47,7 @@ export const views = {
   inside: {
     says: 'Water rushes down the pipe and spins the turbine. That turns the generator, and the generator makes electricity.',
     build: () => { const m = build(); inside(m); return m; },
+    motion: { seconds: 6, frames: 24, build: (t) => { const m = build(); inside(m, { t, loop: 18 }); return m; } },
     shows: [
       { name: 'Pipe', hue: 'cyan', of: ['pipe'], tells: 'It carries fast water down.', at: [0.27, 0.29, -0.18] },
       { name: 'Turbine', hue: 'pink', of: ['turbine'], tells: 'It is a wheel the water spins.', at: [1.01, 0.09, 0] },

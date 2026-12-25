@@ -35,11 +35,15 @@ const dyed = (mat, hue, bright) => {
   return { color: `#${c}`, gloss: mat.gloss, glow: mat.glow };
 };
 
+/** A hue mixed with a lot of white, for drops and sparks that travel along a part of that hue. */
+const pale = (hue) => `#${rgb(hue).map(v => Math.round(v + (255 - v) * 0.7).toString(16).padStart(2, '0')).join('')}`;
+
 /** Colours or fades the pieces of a model for a view. */
 export function dress(model, view, { shows, plain = () => false }) {
   const of = (s) => shows.find(p => p.of.some(o => (typeof o === 'string' ? o === s.part : o(s))));
   for (const s of model.solids) {
     const p = plain(s) ? undefined : of(s);
+    if (p && s.bead) { s.name = p.name; s.mat = { color: pale(HUES[p.hue]), glow: 0.7, gloss: 0.2 }; continue; }
     if (!p && view === 'inside') { s.ghost = true; continue; }
     if (p) s.name = p.name;
     const hue = HUES[p?.hue ?? 'slate'];

@@ -105,6 +105,10 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
 - The inside can work too: give `inside` a `motion` (`specs/toaster` for a machine, `specs/heart-organ` for a body). It starts as the still inside stands. When named
   parts leave their place, add `travels: true`, so their names wait until the child stops it. Look at `qa/drawings/previews/<id>-inside-moving.svg`. `drawing-make.mjs <id>
   --views --keep`, `drawing-views.mjs` and `drawing-moving.mjs` put it in the app.
+  `kit/workings.mjs` has `flow` (pale beads of oil, water or electricity along a pipe or wire) and `stepOf` (how far a wheel with n equal marks has
+  turned). A plain round thing does not show that it turns: give it bolts or holes. Do not `loop` a long piece that turns while seen from its end, or a flat
+  one seen edge-on: its drawing cannot follow, and stray lines show. When a piece in a case is hidden at some moments, name the case in its `over`
+  (`specs/washing-machine`). A key or other helper that has no name stays pale (`specs/lock`).
 - `kit/plants.mjs` has seeds, stones, cores, tubes and roots for fruit and plants; `specs/apple` is the example.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
 - Leave `at` and `put` out: `kit/names.mjs` looks at the drawn view and puts each dot inside its colour and each name where it

@@ -1,22 +1,24 @@
 /** An elevator seen from the hall, its doors half open. Metres; the hall floor is y = 0. */
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
+import { through } from '../../kit/parts.mjs';
 import { hoses, motor, without } from '../../kit/workings.mjs';
 
 export const view = { from: [-3.4, 2.7, 9.2], to: [0.05, 2.05, -0.3], fov: 32, size: 1000 };
 const wall = paint('#b9c4d3', 0.3), trim = { color: '#aab4c2', metal: 1, gloss: 0.7 }, door = { color: '#c3ccd8', metal: 1, gloss: 0.62 }, wood = paint('#b8763e', 0.5), dark = paint('#27303f', 0.5);
 const W = 0.62, TOP = 2.2;
 
-export function build() {
+/** `down`: how far the car has gone down its shaft. */
+export function build({ down = 0 } = {}) {
   const m = new Model();
-  m.part('car', () => {
+  m.move(at(0, -down), () => m.part('car', () => {
     m.box({ x: [-1.0, 1.0], y: [0, 0.08], z: [-1.75, -0.24], bevel: 0.01, mat: paint('#5a4a86', 0.4) });
     m.box({ x: [-1.0, 1.0], y: [0.08, 2.4], z: [-1.8, -1.75], mat: wood });
     for (const s of [-1, 1]) m.box({ x: s < 0 ? [-1.05, -1.0] : [1.0, 1.05], y: [0.08, 2.4], z: [-1.75, -0.24], mat: wood });
     m.box({ x: [-1.05, 1.05], y: [2.4, 2.5], z: [-1.8, -0.24], bevel: 0.02, mat: M.steel });
     m.rod([-0.85, 0.95, -1.66], [0.85, 0.95, -1.66], 0.035, M.chrome, { n: 14 });
     m.box({ x: [-0.6, 0.6], y: [2.37, 2.4], z: [-1.2, -0.7], mat: M.lamp });
-  });
+  }));
   m.part('doors', () => { for (const s of [-1, 1]) { const x = s < 0 ? [-1.0, -0.4] : [0.4, 1.0]; m.box({ x, y: [0.02, TOP + 0.05], z: [-0.16, -0.1], bevel: 0.01, mat: door }); } });
   m.part('wall', () => {
     for (const [x, y] of [[[-1.6, -W], [0, TOP]], [[W, 1.6], [0, TOP]], [[-1.6, 1.6], [TOP, 4.1]]]) m.box({ x, y, z: [-0.06, 0.06], mat: wall });
@@ -40,14 +42,14 @@ export function build() {
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** A rope runs from the car, over a wheel that a motor turns, and down to a weight. The weight is moved to the side so that it shows. */
-function inside(m) {
-  m.part('car', () => { for (const x of [-0.8, 0.8]) m.box({ x: [x - 0.04, x + 0.04], y: [2.5, 2.62], z: [-1.1, -0.9], mat: M.steel }); m.box({ x: [-0.9, 0.9], y: [2.62, 2.7], z: [-1.1, -0.9], bevel: 0.01, mat: M.steel }); });
+function inside(m, down = 0) {
+  m.move(at(0, -down), () => m.part('car', () => { for (const x of [-0.8, 0.8]) m.box({ x: [x - 0.04, x + 0.04], y: [2.5, 2.62], z: [-1.1, -0.9], mat: M.steel }); m.box({ x: [-0.9, 0.9], y: [2.62, 2.7], z: [-1.1, -0.9], bevel: 0.01, mat: M.steel }); }));
   const c = [0.93, 3.42], r = 0.46;
-  m.part('wheel', () => m.move(at(...c), () => { m.ext({ pts: circle(r, 40), holes: [0, 1, 2, 3, 4].map(i => circle(0.09, 16, 0.23 * Math.cos(i * 1.2566), 0.23 * Math.sin(i * 1.2566))), from: -1.03, to: -0.95, bevel: 0.01, mat: M.steel }); for (const z of [-1.07, -0.95]) m.ext({ pts: circle(r + 0.04, 40), holes: [circle(r - 0.05, 36)], from: z, to: z + 0.04, bevel: 0.008, mat: M.worn, convex: false }); }));
+  m.part('wheel', () => m.move(at(...c, 0, (down / (r + 0.06)) * (180 / Math.PI)), () => { m.ext({ pts: circle(r, 40), holes: [0, 1, 2, 3, 4].map(i => circle(0.09, 16, 0.23 * Math.cos(i * 1.2566), 0.23 * Math.sin(i * 1.2566))), from: -1.03, to: -0.95, bevel: 0.01, mat: M.steel }); for (const z of [-1.07, -0.95]) m.ext({ pts: circle(r + 0.04, 40), holes: [circle(r - 0.05, 36)], from: z, to: z + 0.04, bevel: 0.008, mat: M.worn, convex: false }); }));
   motor(m, { from: [c[0], c[1], -0.86], to: [c[0], c[1], -0.36], r: 0.24, ribs: 4 });
   const arc = Array.from({ length: 13 }, (_, i) => { const a = Math.PI * (1 - i / 12); return [c[0] + (r + 0.06) * Math.cos(a), c[1] + (r + 0.06) * Math.sin(a), -1.0]; });
-  hoses(m, 'rope', [[[c[0] - r - 0.06, 2.7, -1.0], [c[0] - r - 0.06, 3.2, -1.0], ...arc, [c[0] + r + 0.06, 3.0, -1.0], [c[0] + r + 0.06, 1.6, -1.0]]], 0.025);
-  m.part('weight', () => { for (let i = 0; i < 5; i++) m.box({ x: [1.3, 1.6], y: [0.5 + i * 0.22, 0.69 + i * 0.22], z: [-1.3, -0.7], bevel: 0.02, mat: M.steel }); });
+  hoses(m, 'rope', [[[c[0] - r - 0.06, 2.7 - down, -1.0], [c[0] - r - 0.06, 3.2, -1.0], ...arc, [c[0] + r + 0.06, 3.0 + down * 0.05, -1.0], [c[0] + r + 0.06, 1.5 + down, -1.0]]], 0.025);
+  m.move(at(0, down), () => m.part('weight', () => { for (let i = 0; i < 5; i++) m.box({ x: [1.3, 1.6], y: [0.5 + i * 0.22, 0.69 + i * 0.22], z: [-1.3, -0.7], bevel: 0.02, mat: M.steel }); }));
 }
 export const views = {
   topics: ['elevator'],
@@ -64,6 +66,7 @@ export const views = {
   inside: {
     says: 'A motor turns a wheel, and the wheel pulls the rope. The heavy weight goes down as the car goes up.',
     build: () => { const m = build(); inside(m); return without(m, 'doors'); },
+    motion: { seconds: 8, frames: 40, travels: true, build: (t) => { const down = through(t, [[0.06, 0], [0.44, 1.3], [0.56, 1.3], [0.94, 0]]), m = build({ down }); inside(m, down); return without(m, 'doors'); } },
     shows: [
       { name: 'Wheel', hue: 'pink', of: ['wheel'], at: [0.62, 3.65, -0.94], tells: 'It turns and moves the rope.' },
       { name: 'Motor', hue: 'purple', of: ['motor'], at: [0.93, 3.42, -0.36], tells: 'It turns the wheel.' },
