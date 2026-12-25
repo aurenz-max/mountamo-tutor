@@ -1,10 +1,17 @@
 /** A beaver sitting up and holding a stick, facing left. One unit is about 60 cm. */
 import { Body, frame, hair } from '../../kit/flesh.mjs';
 import { TAU, clamp, ease } from '../../kit/legs.mjs';
-import { inFrame, ear, eyes, sole } from '../../kit/critters.mjs';
+import { inFrame, ear, eyes, sole, about, moved } from '../../kit/critters.mjs';
 
-export function build() {
-  const b = new Body();
+/** It gnaws the stick, and then slaps its flat tail. */
+export function build(t = 0) {
+  const gnaw = Math.sin(4 * TAU * t) * clamp((0.75 - t) * 8), slap = t > 0.62 ? Math.sin((TAU / 2) * ((t - 0.62) / 0.38)) ** 2 : 0;
+  const move = (p, name) => {
+    if (name === 'tail') return about(p, [0.42, 0.1], 24 * slap * ease(clamp((p[0] - 0.42) / 0.3)));
+    if (name === 'stick' || (name === 'foot' && p[1] > 0.4)) return [p[0], p[1] + 0.012 * gnaw, p[2]];
+    return about(p, [-0.14, 0.84], 3 * gnaw * clamp((p[1] - 0.8) / 0.12));
+  };
+  const body = new Body(), b = moved(body, move);
   b.tube('coat', [[0.34, 0.2, 0, 0.18, 0.2], [0.2, 0.31, 0, 0.3, 0.3], [0.02, 0.5, 0, 0.275, 0.26], [-0.1, 0.7, 0, 0.205, 0.2], [-0.16, 0.84, 0, 0.165, 0.165]], { k: 0.06, steps: 10 });
   const H = frame([-0.22, 0.97], -8), T = inFrame(b, H, 0.04);
   T('coat', [[-0.05, 0.0, 0, 0.175, 0.17], [0.05, 0.01, 0, 0.18, 0.175], [0.15, -0.02, 0, 0.13, 0.13]], { steps: 7 });
@@ -24,7 +31,7 @@ export function build() {
   // The stick, and the broad scaly tail laid flat behind.
   b.tube('stick', [[-0.44, 0.555, -0.42, 0.034, 0.034], [-0.44, 0.565, 0, 0.038, 0.038], [-0.45, 0.555, 0.46, 0.033, 0.033]], { k: 0.004, axis: [0, 1, 0] });
   b.loft('tail', Array.from({ length: 22 }, (_, i) => { const q = i / 21, w = (0.07 + 0.21 * ease(clamp(q * 2.2))) * Math.sqrt(1 - clamp((q - 0.7) / 0.302) ** 2) + 0.002, h = 0.03 + 0.05 * (1 - ease(clamp(q * 3))); return Array.from({ length: 24 }, (_, j) => { const a = (j / 24) * TAU; return [0.42 + 0.66 * q, 0.1 + 0.16 * q * q + h * Math.sin(a) * (0.4 + 0.6 * Math.min(1, w / 0.1)), 0.06 + 0.24 * q + w * Math.cos(a) * 1.05]; }); }));
-  return b;
+  return body;
 }
 export const mats = { coat: { color: '#6e4424', gloss: 0.18 }, pale: { color: '#94683f', gloss: 0.18 }, tail: { color: '#4d4242', gloss: 0.35 }, tooth: { color: '#e0b25a', gloss: 0.5 }, stick: { color: '#a5763f', gloss: 0.1 }, dark: { color: '#211816', gloss: 0.5 }, foot: { color: '#4a3528', gloss: 0.3 }, eye: { color: '#0d0907', gloss: 0.97 } };
 export function paint(name, u, up, side, p) {
@@ -37,4 +44,4 @@ export function paint(name, u, up, side, p) {
   if (name === 'ear') return ['coat', 0.75];
   return ['coat', h * (p[0] + 0.5 * (p[1] - 0.5) < -0.14 ? 1.3 : 1)];
 }
-export const creature = { view: { from: [-5.2, 2.2, 7.0], to: [0.2, 0.57, 0.05], fov: 12.4, size: 1000 }, still: 0, step: 0.055, fill: 0.24, build, mats, paint, base: 'coat', cell: 0.0082 };
+export const creature = { view: { from: [-5.2, 2.2, 7.0], to: [0.2, 0.57, 0.05], fov: 12.4, size: 1000 }, motion: { seconds: 2.4, frames: 26 }, still: 0, step: 0.055, fill: 0.24, build, mats, paint, base: 'coat', cell: 0.0082 };

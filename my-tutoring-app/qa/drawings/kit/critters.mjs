@@ -34,3 +34,19 @@ export function sole(b, [x, y, z], long, { r = 0.04, toes = 4, name = 'foot', sp
 export function whiskers(b, H, f, u, z, long, n = 4) {
   for (const s of [1, -1]) for (let i = 0; i < n; i++) { const a = (i - (n - 1) / 2) * 0.28, r = b.outside(H(f, u - 0.01 * i, s * z), [-0.1, 0, s], -0.002); b.lock('whisker', [r, [r[0] + 0.01, r[1] + a * long * 0.4, r[2] + s * long * 0.5], [r[0] + 0.05, r[1] + a * long * 0.9, r[2] + s * long]], 0.0024, { n: 7, flat: 1, tip: 0.35, root: 1 }); }
 }
+/**
+ * The same body with every piece put through `move(p, name)`, so a still animal can be made to move without posing it anew. Give a
+ * `move` that leaves every point where it is at the moment the still shows. `outside` has no name to give, so go by place there.
+ */
+export function moved(b, move) {
+  const all = (l, name) => l.map(p => [...move(p.slice(0, 3), name), ...p.slice(3)]);
+  return Object.assign(Object.create(b), {
+    tube: (name, st, o) => b.tube(name, all(st, name), o), lock: (name, pts, ...o) => b.lock(name, all(pts, name), ...o),
+    loft: (name, rings, o) => b.loft(name, rings.map(r => all(r, name)), o), sheet: (name, rows, o) => b.sheet(name, rows.map(r => all(r, name)), o),
+    eye: (name, p, ...o) => b.eye(name, move(p, name), ...o), feather: (name, root, ...o) => b.feather(name, move(root, name), ...o),
+    // The point on the moved skin, told as the place it is moved from.
+    outside: (p, ...o) => { const r = b.outside(move(p), ...o); let q = r; for (let i = 0; i < 6; i++) { const f = move(q); q = q.map((v, k) => v + r[k] - f[k]); } return q; },
+  });
+}
+/** Turns p about c in the plane of the page, by so many degrees. For an animal that faces left, plus lowers its nose. */
+export const about = ([x, y, z], [cx, cy], deg) => { const a = (deg * Math.PI) / 180, C = Math.cos(a), S = Math.sin(a); return [cx + (x - cx) * C - (y - cy) * S, cy + (x - cx) * S + (y - cy) * C, z]; };

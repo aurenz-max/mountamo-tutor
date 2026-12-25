@@ -81,6 +81,11 @@ wheels, track shoes, hydraulic rams, cabs, earth and rock, are in `kit/parts.mjs
 | `blink: 0` or `1` | A lamp lit half the time |
 | `on: '<tag>'` | Fixed to the piece with that tag and painted straight after it: windows, vents, trim |
 
+When a drawing that is in the library starts to move, keep its still the same: marks that only the movement needs (dark spots on a pulley's
+wheel, ripples beside a ferry) go in when `t` is given. Something that goes round behind and in front is two pieces with `when`, one painted
+before the thing and one after it (`specs/tornado`, `specs/lighthouse`). An angle that jumps back to its start needs `loop` or `when`, or the piece
+swings back in the last step.
+
 Look at it at five or six moments, not only at the start: a piece in the wrong order often shows in the middle of a movement
 (`model.time` is the moment the still shows). Then look just before and just after every loop starts again, for each loop in the
 file: nothing may jump there. (A tractor shipped with holes that jumped back; stills at four moments had not shown it.)
@@ -199,6 +204,9 @@ one material smoothly with `gain` (`specs/cat`); a second colour with a hard edg
   hard edge looks painted on, and it shows most where the head meets the neck. Loose `lock` tufts look like spikes: build a mane
   from soft tubes that melt together (see `specs/lion`).
 - **Eyes need clear skin.** Place them with `outside` after the brow and face tubes, and look at the face up close.
+- **An animal that has no `t` yet** can move without being posed anew: `moved(body, (p, name) => ...)` in `kit/critters.mjs` puts every piece
+  through one function (`specs/puppy` wags, `specs/hamster` nibbles, `specs/lizard` bends as it runs). It must leave every point alone at `still`,
+  so the library's picture, and the name it was given when shown blind, stay as they are.
 - A moving animal is traced again at every moment, 20 to 24 of them, so any turn is lit correctly. If the file is
   over the limit: a larger `step` on hair, `join` on fine skin tones, fewer marks. `--keep` takes one to two minutes an animal.
 

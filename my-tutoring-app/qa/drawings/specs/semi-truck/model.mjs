@@ -7,7 +7,8 @@ import { axle, engine, gearbox, hoses, seat, shaft, steering, tank } from '../..
 
 export const view = { from: [-12, 6, 20], to: [0, 1.9, 0], fov: 26, size: 1100 };
 
-export function build() {
+/** `loop`: the wheels turn, one bolt at a time. */
+export function build({ t = 0, loop } = {}) {
   const m = new Laid(), W = 1.22, red = paint('#c0202a', 0.8), dk = paint('#8f1620', 0.6), sil = paint('#d5dae2', 0.5), axles = [-4.95, -2.3, -1.2, 4.0, 5.1];
   for (const x of axles) wheel(m, { x, r: 0.52, z: W, side: -1 });
   chassis(m, -5.4, 0.2, 0.62, 0.92);
@@ -18,9 +19,10 @@ export function build() {
   m.part('hood', () => { m.ext({ pts: round([[-5.45, 1.05], [-3.9, 1.05], [-3.9, 2.3], [-5.3, 2.05], [-5.45, 1.9]], [0.02, 0.02, 0.04, 0.15, 0.05]), from: -0.78, to: 0.78, bevel: 0.07, mat: red }); m.ext({ pts: [...arc(-4.95, 0.52, 0.86, 10, 170, 16), ...arc(-4.95, 0.52, 0.66, 170, 10, 16)], from: 0.55, to: W, bevel: 0.05, mat: red, crease: 50 }); m.box({ x: [-4.25, -2.6], y: [0.55, 1.0], z: [0.8, W], r: 0.1, bevel: 0.04, mat: M.chrome }); });
   m.part('grille', () => { m.box({ x: [-5.55, -5.44], y: [1.08, 1.92], z: [-0.6, 0.6], bevel: 0.03, mat: M.chrome }); for (let i = 0; i < 6; i++) m.box({ x: [-5.57, -5.55], y: [1.16 + i * 0.12, 1.22 + i * 0.12], z: [-0.5, 0.5], mat: M.gap }); m.box({ x: [-5.75, -5.45], y: [0.5, 0.85], z: [-W, W], bevel: 0.05, mat: M.chrome }); for (const z of [-0.95, 0.95]) m.rod([-5.35, 1.22, z], [-5.6, 1.22, z], 0.16, M.lamp, { n: 24, bevel: 0.03 }); });
   m.part('pipe', () => { m.rod([-1.86, 1.0, W - 0.1], [-1.86, 4.3, W - 0.1], 0.085, M.chrome, { n: 16 }); });
-  for (const x of axles) wheel(m, { x, r: 0.52, z: W + 0.03, dual: x > -4 });
+  for (const x of axles) wheel(m, { x, r: 0.52, z: W + 0.03, dual: x > -4, t, loop });
   return m;
 }
+export const motion = { seconds: 6, frames: 24, build: (t) => build({ t, loop: 30 }) };
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** The engine is under the hood, and turns the wheels behind the cab. Made far to near: this drawing is laid in order. */

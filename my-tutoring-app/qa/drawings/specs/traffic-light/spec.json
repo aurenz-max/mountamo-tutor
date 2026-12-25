@@ -17,6 +17,7 @@
   "colors",
   "road"
  ],
+ "moves": "it turns green, then yellow, then red",
  "lesson": {
   "category": "things that go",
   "clue": "red means stop and green means go",
