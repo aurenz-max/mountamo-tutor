@@ -181,7 +181,7 @@ function Display({ params, lumina }) {
     <Panel>
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <defs>
-          <linearGradient id="ipSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="0.7" stopColor="#0d264b" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
+          <linearGradient id="ipSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0f4c9e" /><stop offset="0.6" stopColor="#2474c6" /><stop offset="1" stopColor="#69b1e6" /></linearGradient>
           <linearGradient id="ipBeam" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fef08a" stopOpacity="0.5" /><stop offset="1" stopColor="#fef08a" stopOpacity="0" /></linearGradient>
           <linearGradient id="ipShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.22" /><stop offset="0.5" stopColor="#fff" stopOpacity="0" /><stop offset="1" stopColor="#000" stopOpacity="0.28" /></linearGradient>
           <linearGradient id="ipIce" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.75" /><stop offset="0.5" stopColor="#fff" stopOpacity="0.15" /><stop offset="1" stopColor="#fff" stopOpacity="0.5" /></linearGradient>
@@ -201,10 +201,10 @@ function Display({ params, lumina }) {
           {/* the hot sun over the picnic table */}
           <Art.Sun x={600} y={66} r={36} />
           <g className="ipCloud"><Art.Cloud x={386} y={62} s={0.9} /></g>
-          <path d="M 260 300 Q 400 240 520 280 T 680 262 V 340 H 260 Z" fill="#153423" opacity="0.6" />
-          <path d={`M 250 330 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 264 Z`} fill="#153423" />
-          <path d={`M 250 330 H ${W} V 344 H 250 Z`} fill="#153423" />
-          {Array.from({ length: 21 }, (_, k) => <path key={k} d={`M ${262 + k * 20} ${452 - (k % 3) * 4} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill="#15803d" />)}
+          <path d="M 260 300 Q 400 240 520 280 T 680 262 V 340 H 260 Z" fill="#2f8a5c" opacity="0.8" />
+          <path d={`M 250 330 H ${W} V ${H - 14} Q ${W} ${H} ${W - 14} ${H} H 264 Z`} fill="#23703f" />
+          <path d={`M 250 330 H ${W} V 344 H 250 Z`} fill="#23703f" />
+          {Array.from({ length: 21 }, (_, k) => <path key={k} d={`M ${262 + k * 20} ${452 - (k % 3) * 4} l 4 -12 l 3 12 l 4 -9 l 2 9`} fill="#4fb35a" />)}
           <path d="M 568 100 L 300 420 L 670 420 L 630 100 Z" fill="url(#ipBeam)" />
           {/* the picnic table with a checked cloth */}
           <ellipse cx="480" cy="440" rx="190" ry="12" fill="#0f172a" opacity="0.25" filter="url(#ipSoft)" />

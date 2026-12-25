@@ -108,7 +108,7 @@ function Display({ params, lumina }) {
     <Panel title="Shade for the Snowman" caption="Drag blocks from the bin onto the snow. Drag a block back to the bin to take it off. Tap a tall block to turn it. Tap Shine to see the sunlight.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
+          <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0f4c9e" /><stop offset="0.6" stopColor="#2474c6" /><stop offset="1" stopColor="#69b1e6" /></linearGradient>
           <radialGradient id="ss-sun"><stop offset="0" stopColor="#fef08a" /><stop offset="0.6" stopColor="#facc15" /><stop offset="1" stopColor="#f59e0b" /></radialGradient>
           <clipPath id="ss-clip"><rect x={BX - 12} y={12} width={COLS * CELL + 24} height={bottom - 12 + 18} rx="14" /></clipPath>
           <style>{'@keyframes ssRay{from{stroke-dashoffset:0}to{stroke-dashoffset:-36}}.ss-ray{animation:ssRay .5s linear infinite}@keyframes ssSpin{to{transform:rotate(360deg)}}'}</style>
