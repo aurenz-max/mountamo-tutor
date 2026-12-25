@@ -103,6 +103,12 @@ export interface EvaluationProviderProps {
   exhibitId?: string;
   studentId?: string;
 
+  /**
+   * The child whose play results are kept (`notePlayCanvasResult`). Apart from `studentId`, which also turns on the
+   * learning-observation capture (a model call) and the summary's progress.
+   */
+  playStudentId?: string;
+
   /** Lesson topic for curriculum mapping */
   topic?: string;
 
@@ -146,6 +152,7 @@ export function EvaluationProvider({
   sessionId: providedSessionId,
   exhibitId,
   studentId,
+  playStudentId,
   topic,
   gradeLevel,
   curriculumSubject,
@@ -256,7 +263,7 @@ export function EvaluationProvider({
 
   const submitEvaluation = useCallback(async (result: PrimitiveEvaluationResult): Promise<void> => {
     // A preschool play canvas also keeps its latest result, so the next play day can pick its run (`playSets.ts`).
-    notePlayCanvasResult(studentId, result);
+    notePlayCanvasResult(playStudentId ?? studentId, result);
     setFinishedResults(prev => prev.some(r => r.attemptId === result.attemptId) ? prev : [...prev, result]);
     // LOCAL-ONLY MODE: Skip backend and immediately add to submitted results
     if (localOnly) {
@@ -389,7 +396,7 @@ export function EvaluationProvider({
 
       throw error;
     }
-  }, [localOnly, isOnline, studentId, maxRetries, onCompetencyUpdate, sessionId, gradeLevel]);
+  }, [localOnly, isOnline, studentId, playStudentId, maxRetries, onCompetencyUpdate, sessionId, gradeLevel]);
 
   // =============================================================================
   // Flush All Pending to Backend

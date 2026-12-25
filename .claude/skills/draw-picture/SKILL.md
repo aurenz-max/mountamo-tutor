@@ -70,7 +70,8 @@ then `node scripts/place-art.mjs`. Never put an outlined flat shape beside a dra
 Export `motion = { seconds, frames, build: (t) => Model }`, t from 0 to 1, with the same pieces in the same order at every `t`.
 The last frame must look like the first. The machine does its real job from start to finish: the excavator digs, lifts, tips
 and goes back. A piece may move and turn any way in space; the kit redraws it when its light or outline has changed enough.
-`turn` (degrees, default 9) and `slip` (pixels, default 2.2) say how soon. Lower is truer and bigger. Shared parts, among them
+`turn` (degrees, default 9) and `slip` (pixels, default 2.2) say how soon. Lower is truer and bigger. A flat thing that turns like a wheel facing you, or only
+falls and slides, needs drawing only once: `turn: 360, slip: 500`, and `even: true` when it also shrinks (`specs/snow-cloud`, `specs/snowflake`). Shared parts, among them
 wheels, track shoes, hydraulic rams, cabs, earth and rock, are in `kit/parts.mjs`. Options on a piece:
 
 | Option | Use |
@@ -89,6 +90,9 @@ swings back in the last step.
 Look at it at five or six moments, not only at the start: a piece in the wrong order often shows in the middle of a movement
 (`model.time` is the moment the still shows). Then look just before and just after every loop starts again, for each loop in the
 file: nothing may jump there. (A tractor shipped with holes that jumped back; stills at four moments had not shown it.)
+**Light enough to play.** A moving picture that holds too much slows the whole page, Pip too. `kit/weight.mjs` has the limits (keyframes, shapes, blurs), and a
+test holds the library to them. First ask whether the kit redraws what it could carry. If the shape itself changes all the time (flames, a tornado),
+`drawing-make.mjs` films it by itself as an animated WebP (`kit/film.mjs`; needs Chromium, and Python with Pillow as `python` or `LUMINA_PYTHON`). A living thing cannot be filmed yet.
 `node scripts/drawing-moments.mjs <ids>` shows several drawings at four moments each. An activity shows the still while the child has a question to answer. A lesson's main picture moves by itself and a found answer moves as the
 reward (`things/moving.ts` has the rules). Put `"calm": true` in `spec.json` when the movement says nothing about the thing (a turning star), so it moves
 only as a reward. After `--keep`, run `node scripts/drawing-moving.mjs`, or `moves.test.tsx` fails. It holds still when the device asks for less motion, and for `file.svg#still`.

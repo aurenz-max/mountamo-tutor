@@ -1,10 +1,11 @@
 // @vitest-environment jsdom
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import React from 'react';
 import { cleanup, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import index from '../../../../../backend/assets/pictures-drawn/index.json';
+import { heavy } from '../../../../qa/drawings/kit/weight.mjs';
 import list from '../things/moving.json';
 import { movingFile, movingInside } from '../things/moving';
 import { drawnSet } from '../things/things';
@@ -25,6 +26,10 @@ describe('the list of drawings that move', () => {
       expect(!!row?.calm, why).toBe(!!p.calm);
       for (const f of [row?.file, row?.inside?.file]) if (f) expect(existsSync(resolve(process.cwd(), '../backend/assets/pictures-drawn', f)), f).toBe(true);
     }
+  });
+  it('holds none that would slow the whole page down', () => {
+    for (const p of index.pictures as unknown as { id: string; forms: Record<string, { file: string } | undefined> }[])
+      for (const f of [p.forms.moving?.file, p.forms.insideMoving?.file]) if (f?.endsWith('.svg')) expect(heavy(readFileSync(resolve(process.cwd(), '../backend/assets/pictures-drawn', f), 'utf8')), p.id).toEqual([]);
   });
   it('lets a pretty one move only as a reward', () => {
     expect(movingFile('star', 'thing', 'by-itself')).toBeNull();

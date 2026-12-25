@@ -11,10 +11,12 @@ import { resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { gzipSync } from 'node:zlib';
 import { Resvg } from '@resvg/resvg-js';
+import { filmed } from '../qa/drawings/kit/film.mjs';
 import { drawLiving, room } from '../qa/drawings/kit/living.mjs';
 import { inFrame, livingViews } from '../qa/drawings/kit/living-views.mjs';
 import { camera, drawSvg } from '../qa/drawings/kit/svg.mjs';
 import { nameSize, nameView, tracedAreas } from '../qa/drawings/kit/names.mjs';
+import { heavy } from '../qa/drawings/kit/weight.mjs';
 import { dress, labelsOf, pointAt, together } from '../qa/drawings/kit/views.mjs';
 
 const root = resolve(import.meta.dirname, '..'), specs = resolve(root, 'qa/drawings/specs'), previews = resolve(root, 'qa/drawings/previews');
@@ -48,6 +50,7 @@ export function problems(spec, svg, form = 'drawing') {
   if (/<script|<image|<foreignObject|\son\w+=|(?:href|src)=(?!"#)|url\((?!#)/i.test(svg)) out.push('the SVG may hold only its own shapes: no script, picture or link');
   if (/NaN|Infinity|undefined|null/.test(svg)) out.push('a number in the SVG is broken');
   const kb = gzipSync(svg).length / 1024;
+  if (/moving/i.test(form)) out.push(...heavy(svg).map(h => `${form}: ${h}: it would slow the whole page down`));
   if (kb > MAX_KB[form]) out.push(`${form}: ${Math.round(kb)} KB zipped, over ${MAX_KB[form]}: leave out small pieces`);
   return out;
 }
@@ -83,10 +86,12 @@ for (const id of ids) {
   const parts = [...new Set([...drawn.svg.matchAll(/<g data-part="([^"]+)"/g)].map(m => m[1]))];
   writeFileSync(resolve(previews, `${id}.svg`), drawn.svg);
   if (drawn.moving) writeFileSync(resolve(previews, `${id}-moving.svg`), drawn.moving.svg);
+  // One that is too heavy to draw afresh all the time is filmed. A living one counts in numbers of its own, so it has to be made lighter.
+  if (drawn.moving && !creature && heavy(drawn.moving.svg).length) { drawn.moving = { ...await filmed(drawn.moving.svg, motion.seconds), film: true }; writeFileSync(resolve(previews, `${id}-moving.webp`), drawn.moving.data); }
   // Large to look at, and small, as a card shows it, for check_drawings.py.
   for (const [end, value] of [['', 1200], ['-small', 400]]) writeFileSync(resolve(previews, `${id}${end}.png`), new Resvg(drawn.svg, { background: '#0b1224', fitTo: { mode: drawn.width > drawn.height ? 'width' : 'height', value } }).render().asPng());
-  const named = { ...spec, id: spec.id === id ? id : '' }, bad = [...new Set([...problems(named, drawn.svg), ...(drawn.moving ? problems(named, drawn.moving.svg, 'moving') : []), ...(works ? problems(named, works.svg, 'insideMoving') : []), ...ways.flatMap(([way, made]) => problems(named, made.svg, way))])];
-  console.log(`${bad.length ? 'NO  ' : 'ok  '}${id}: ${model ? `${model.solids.length} pieces` : 'living'}, ${drawn.width}x${drawn.height}, ${Math.round(gzipSync(drawn.svg).length / 1024)} KB zipped${drawn.moving ? ` (moving ${Math.round(gzipSync(drawn.moving.svg).length / 1024)} KB)` : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s${bad.map(b => `\n    ${b}`).join('')}`);
+  const named = { ...spec, id: spec.id === id ? id : '' }, bad = [...new Set([...problems(named, drawn.svg), ...(drawn.moving?.svg ? problems(named, drawn.moving.svg, 'moving') : []), ...(works ? problems(named, works.svg, 'insideMoving') : []), ...ways.flatMap(([way, made]) => problems(named, made.svg, way))])];
+  console.log(`${bad.length ? 'NO  ' : 'ok  '}${id}: ${model ? `${model.solids.length} pieces` : 'living'}, ${drawn.width}x${drawn.height}, ${Math.round(gzipSync(drawn.svg).length / 1024)} KB zipped${drawn.moving ? ` (${drawn.moving.film ? 'filmed' : 'moving'} ${Math.round((drawn.moving.data ?? gzipSync(drawn.moving.svg)).length / 1024)} KB)` : ''}, ${((Date.now() - t) / 1000).toFixed(1)} s${bad.map(b => `\n    ${b}`).join('')}`);
   if (bad.length) { failed++; continue; }
   if (!keep) continue;
   mkdirSync(library, { recursive: true });
@@ -95,10 +100,10 @@ for (const id of ids) {
   for (const [form, made] of [['drawing', drawn], ['moving', drawn.moving], ...ways, ['insideMoving', works]]) {
     if (!made) { if (only && form === 'moving' && kept0.forms.moving) forms.moving = kept0.forms.moving; continue; }
     if (only && form === 'drawing') { const { svg, box, ...same } = made; forms.drawing = same; continue; }
-    const { svg, width, height } = made;
-    const file = `${createHash('sha256').update(svg).digest('hex').slice(0, 16)}.svg`;
-    writeFileSync(resolve(library, file), svg);
-    forms[form] = { file, width, height, ...(made.frame ? { frame: made.frame } : {}), ...(made.labels ? { labels: made.labels } : {}), ...(made.travels ? { travels: true } : {}) };
+    const { svg, data, width, height, box } = made;
+    const file = `${createHash('sha256').update(data ?? svg).digest('hex').slice(0, 16)}.${data ? 'webp' : 'svg'}`;
+    writeFileSync(resolve(library, file), data ?? svg);
+    forms[form] = { file, width, height, ...(data ? { box } : {}), ...(made.frame ? { frame: made.frame } : {}), ...(made.labels ? { labels: made.labels } : {}), ...(made.travels ? { travels: true } : {}) };
   }
   const { words, emoji = [], two_meanings, subject, about, kind, shows, moves, calm, lesson } = spec, kept = `${id}-drawing`, old = index.pictures.find(p => p.id === kept);
   index.pictures = [...index.pictures.filter(p => p.id !== kept), {
@@ -110,6 +115,6 @@ for (const id of ids) {
 }
 if (keep) await alone(() => {
   const used = new Set(index.pictures.flatMap(p => Object.values(p.forms).map(f => f.file)));
-  for (const f of readdirSync(library)) if (f.endsWith('.svg') && !used.has(f)) rmSync(resolve(library, f));
+  for (const f of readdirSync(library)) if (/\.(svg|webp)$/.test(f) && !used.has(f)) rmSync(resolve(library, f));
 });
 process.exit(failed ? 1 : 0);

@@ -48,9 +48,9 @@ for (const p of pictures) {
   if (moving) {
     if (had?.file === moving.file && had.from === from) Object.assign(row, { file: had.file, over: had.over });
     else {
-      // A person is a WebP in both forms, and backend/scripts/move_people.py wrote down where the moving one lies.
+      // `box`: a film (a person, a fire) says itself where it lies. A person's still is a WebP too.
       const person = drawing.file.endsWith('.webp'), still = person ? null : read(drawing), whole = person ? [0, 0, drawing.width, drawing.height] : frame(still);
-      const at = person ? moving.box : await placed(id, still, read(moving)), src = person ? `data:image/webp;base64,${readFileSync(resolve(library, drawing.file)).toString('base64')}` : noShadow(still);
+      const at = moving.box ?? await placed(id, still, read(moving)), src = person ? `data:image/webp;base64,${readFileSync(resolve(library, drawing.file)).toString('base64')}` : noShadow(still);
       Object.assign(row, { file: moving.file, over: { drawing: over(at, whole), thing: over(at, await trimmed(src, whole)), ...(shared ? { view: over(at, shared) } : {}) } });
       made++;
     }

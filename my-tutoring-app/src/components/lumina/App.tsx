@@ -615,6 +615,7 @@ function LuminaApp({ initialTopic, initialGrade }: AppProps) {
         {phase === GameState.PLAYING && exhibit && (
           <LessonScreen
             exhibit={exhibit}
+            studentId={studentId}
             gradeLevel={gradeLevel}
             curriculumContext={curriculumContext}
             sessionReturn={sessionReturn}
