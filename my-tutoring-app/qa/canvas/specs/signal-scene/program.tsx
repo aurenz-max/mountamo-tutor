@@ -53,13 +53,18 @@ function Display({ params, lumina }) {
     });
   }, [goalMet, onSender]);
 
-  const LANE_H = 190;
+  // One path has the whole picture to itself, so its people and what lies between them stand taller than on two paths.
+  const one = paths.length === 1;
+  const LANE_H = one ? 330 : 228, K = one ? 2 : 1.3;
+  const GROUND = LANE_H - 34, FEET = GROUND + 12; // from the top of a lane
   const TRAY_Y = paths.length * LANE_H + 8;
-  const H = TRAY_Y + 118;
+  const H = TRAY_Y + 142;
   const W = 680;
-  const hand = i => ({ x: 128, y: i * LANE_H + 104 });
+  const DEV = 1.3; // how big the things to hold are drawn
+  const SENDER = one ? 58 : 60;
+  const hand = i => ({ x: SENDER + 25 * K + 34, y: i * LANE_H + FEET - 53 * K - 16 });
   const slotX = i => (W / (tray.length + 1)) * (i + 1);
-  const slot = i => ({ x: slotX(i), y: TRAY_Y + 50 });
+  const slot = i => ({ x: slotX(i), y: TRAY_Y + 58 });
 
   const where = key => {
     if (drag && drag.key === key && drag.x !== undefined) return { x: drag.x, y: drag.y };
@@ -94,29 +99,18 @@ function Display({ params, lumina }) {
   };
 
   // ---------- pictures ----------
-  // A person standing on (x, y). The near hand reaches out to hold a thing, or both arms go up to cheer.
-  const person = (x, y, shirt, flip, size, skin, hair, cheer) => {
-    const s = size || 1, sk = skin || '#e3ac82', hr = hair || '#5a3418', ink = Art.line(shirt);
-    const arm = (d, hx, hy) => <g key={d}><path d={d} fill="none" stroke={ink} strokeWidth="8.4" strokeLinecap="round" /><path d={d} fill="none" stroke={shirt} strokeWidth="6" strokeLinecap="round" /><circle cx={hx} cy={hy} r="3.6" fill={sk} stroke="#ffe2c4" strokeWidth="0.8" /></g>;
-    const body = 'M -10 -42 Q 0 -47 10 -42 L 11 -17 Q 0 -14 -11 -17 Z';
-    return <g key={x} transform={`translate(${x}, ${y}) scale(${flip ? -s : s}, ${s})`} strokeLinejoin="round">
-      <ellipse cy="1" rx="17" ry="3.5" fill="#020617" opacity="0.45" />
-      <path d="M -9 -19 L -9 -3 L -2 -3 L 0 -13 L 2 -3 L 9 -3 L 9 -19 Z" fill="#2f4d86" stroke="#8fb4e8" strokeWidth="1.2" />
-      <path d="M -10 0 Q -10 -5 -5 -5 L -1 -3 L -1 0 Z M 1 0 L 1 -5 L 6 -5 Q 11 -4 11 0 Z" fill="#8a4a1e" stroke="#e0a26a" strokeWidth="0.9" />
-      {cheer ? null : arm('M -8 -38 Q -15 -32 -14 -23', -14, -20)}
-      <rect x="-3.5" y="-50" width="7" height="8" fill={sk} />
-      <path d={body} fill={shirt} /><path d={body} fill={Art.fill.shade} stroke={ink} strokeWidth="1.3" />
-      {cheer ? [arm('M -8 -38 Q -16 -44 -16 -55', -16, -58), arm('M 8 -38 Q 16 -44 16 -55', 16, -58)] : arm('M 8 -39 Q 16 -42 23 -51', 25, -53)}
-      <circle cx="0" cy="-58" r="10.5" fill={sk} /><circle cx="0" cy="-58" r="10.5" fill={Art.fill.sheen} opacity="0.6" stroke="#ffe2c4" strokeWidth="0.9" />
-      <path d="M -10.5 -56 C -13 -72 9 -74 10.5 -60 C 6 -63 0 -65 -5 -63 C -8 -62 -8 -58 -10.5 -56 Z" fill={hr} stroke="#c99a72" strokeWidth="0.8" />
-      <circle cx="1.5" cy="-58" r="1.3" fill="#0f172a" /><circle cx="7" cy="-58" r="1.3" fill="#0f172a" />
-      {cheer ? <ellipse cx="4" cy="-52.5" rx="2.6" ry="3" fill="#5b1220" /> : <path d="M 1 -53.5 Q 4 -51.5 7 -53.5" fill="none" stroke="#7a3b22" strokeWidth="1.2" strokeLinecap="round" />}
-    </g>;
-  };
+  // A child drawn whole, h tall, with their feet on (x, y).
+  const person = (thing, x, y, h, flip) => (
+    <g key={thing + x} transform={`translate(${x}, ${y}) scale(${flip ? -1 : 1}, 1)`} style={{ pointerEvents: 'none' }}>
+      <ellipse cy="-1" rx={h * 0.24} ry={h * 0.05} fill="#020617" opacity="0.45" />
+      <Drawn thing={thing} x="0" y={-h / 2 + (thing === 'child-reaching' ? 9 : 0)} textAnchor="middle" dominantBaseline="middle" fontSize={h / 1.3} />
+    </g>
+  );
 
   const stars = top => [[60, 24], [190, 40], [260, 18], [420, 30], [470, 56], [560, 22], [640, 48], [330, 50]].map(([x, y], i) => (
     <circle key={i} cx={x} cy={top + y} r={i % 3 === 0 ? 2 : 1.4} fill="#e2e8f0" opacity="0.85" />
   ));
+
 
   const zig = (x, y, k) => (
     <path key={k} d={`M ${x} ${y} l 8 -8 l 8 8 l 8 -8 l 8 8`} fill="none" stroke="#fde047" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
@@ -144,7 +138,7 @@ function Display({ params, lumina }) {
     );
     if (kind === 'crowd') return (
       <g>
-        {[230, 268, 306, 344, 382, 420, 458].map((x, i) => person(x, g + (i % 2 ? 0 : 5), ['#8b5cf6', '#0891b2', '#c2570c', '#b7860b'][i % 4], i % 3 === 1, 0.82, ['#e3ac82', '#b87a4b', '#8a5530', '#d79c6c'][i % 4], ['#5a3418', '#241812', '#1c1410', '#a8672a'][i % 4], true))}
+        {[230, 268, 306, 344, 382, 420, 458].map((x, i) => person(['girl-cheering', 'boy-cheering', 'child-cheering'][i % 3], x, g + (i % 2 ? 0 : 6), 84, i > 3))}
         {zig(240, top + 40, 'z1')}{zig(320, top + 30, 'z2')}{zig(400, top + 40, 'z3')}
       </g>
     );
@@ -158,6 +152,9 @@ function Display({ params, lumina }) {
     );
   };
 
+  // What lies between keeps clear of the sender's hand, so it grows more upwards than sideways.
+  const wide = kind => (one ? { waterfall: 1.35, clear: 1.6 }[kind] || 1.08 : 1.08);
+
   const lane = (p, i) => {
     const top = i * LANE_H;
     const night = sky === 'night';
@@ -166,14 +163,14 @@ function Display({ params, lumina }) {
         <defs><clipPath id={`lane-${i}`}><rect x="0" y={top} width={W} height={LANE_H - 6} rx="12" /></clipPath></defs>
         <g clipPath={`url(#lane-${i})`}>
           <g transform={`translate(0, ${top})`}><Art.Sky w={W} h={LANE_H} time={night ? 'night' : 'day'} /></g>
-          {night ? stars(top) : <Art.Sun x={600} y={top + 40} r={17} />}
-          {night && i === 0 && <Art.Moon x={128} y={top + 34} r={14} />}
-          <rect x="0" y={top + 160} width={W} height={LANE_H - 166} fill={night ? '#12392f' : '#23703f'} /><line x1="0" y1={top + 160} x2={W} y2={top + 160} stroke={night ? '#46a886' : '#7be38f'} strokeWidth="2" />
+          {night ? stars(top) : <Art.Sun x={600} y={top + 46} r={24} />}
+          {night && i === 0 && <Art.Moon x={one ? 60 : 200} y={top + (one ? 52 : 34)} r={one ? 24 : 15} />}
+          <rect x="0" y={top + GROUND} width={W} height={LANE_H - GROUND - 6} fill={night ? '#12392f' : '#23703f'} /><line x1="0" y1={top + GROUND} x2={W} y2={top + GROUND} stroke={night ? '#46a886' : '#7be38f'} strokeWidth="2" />
         </g>
-        {between(p.between, top)}
-        {person(76, top + 170, '#d9620f', false, 1)}
-        {person(616, top + 166, '#2563eb', true, 0.7, '#b87a4b', '#241812')}
-        <circle id={`sender-${i + 1}`} cx={hand(i).x} cy={hand(i).y} r="30" fill="rgba(251,191,36,0.10)" stroke="#fbbf24" strokeWidth="2" strokeDasharray="5 4" />
+        <g transform={`translate(${one ? 384 : 376} ${top + GROUND}) scale(${wide(p.between)} ${one ? (p.between === 'waterfall' ? 1.35 : 1.6) : 1.2}) translate(-365 -160)`}>{between(p.between, 0)}</g>
+        {person('child-reaching', SENDER, top + FEET, 76 * K)}
+        {person('girl-standing', 632, top + GROUND + 6, 54 * K, true)}
+        <circle id={`sender-${i + 1}`} cx={hand(i).x} cy={hand(i).y} r={one ? 44 : 40} fill="rgba(251,191,36,0.10)" stroke="#fbbf24" strokeWidth="2" strokeDasharray="5 4" />
       </g>
     );
   };
@@ -228,9 +225,9 @@ function Display({ params, lumina }) {
     return (
       <g key={key} id={`dev-${key}`} transform={`translate(${at.x}, ${at.y})`} style={{ cursor: 'grab', touchAction: 'none' }}
         onPointerDown={e => onDown(key, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
-        <circle r="32" fill="transparent" />
-        {icon(key)}
-        {inTray && <text y="48" textAnchor="middle" fill="#e2e8f0" fontSize="15" fontWeight="600">{DEVICES[key].label}</text>}
+        <circle r="42" fill="transparent" />
+        <g transform={`scale(${DEV})`}>{icon(key)}</g>
+        {inTray && <text y="62" textAnchor="middle" fill="#e2e8f0" fontSize="18" fontWeight="600">{DEVICES[key].label}</text>}
       </g>
     );
   };
@@ -242,7 +239,7 @@ function Display({ params, lumina }) {
         <Art.Defs />
         <rect width={W} height={H} fill="#0f172a" />
         {paths.map(lane)}
-        <rect x="0" y={TRAY_Y} width={W} height="108" rx="12" fill="rgba(30,41,59,0.6)" stroke="#334155" strokeDasharray="5 5" />
+        <rect x="0" y={TRAY_Y} width={W} height="134" rx="12" fill="rgba(30,41,59,0.6)" stroke="#334155" strokeDasharray="5 5" />
         {tray.map(device)}
       </svg>
     </Panel>

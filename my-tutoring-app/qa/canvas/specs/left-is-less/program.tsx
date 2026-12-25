@@ -21,7 +21,7 @@ function Display({ params, lumina }) {
     lumina.answer(key, misrules);
   }, []);
 
-  const spaces = to - from, X0 = 34, X1 = 646, Y = 172;
+  const spaces = to - from, X0 = 40, X1 = 640, Y = 176;
   const tickX = v => X0 + ((X1 - X0) * (v - from)) / spaces;
   const where = v => {
     if (v === null) return 'in the tray';
@@ -45,7 +45,7 @@ function Display({ params, lumina }) {
     if (!drag) return;
     const p = svgPoint(svgRef.current, e), k = drag.k;
     setDrag(null);
-    const onLine = p.y > Y - 175 && p.y < Y + 45 && p.x > X0 - 24 && p.x < X1 + 24;
+    const onLine = p.y > Y - 176 && p.y < Y + 50 && p.x > X0 - 24 && p.x < X1 + 24;
     const v = Math.max(from, Math.min(to, Math.round(from + ((p.x - X0) / (X1 - X0)) * spaces)));
     setPos(s => s.map((x, i) => (i === k ? (onLine ? v : null) : x)));
   };
@@ -58,19 +58,19 @@ function Display({ params, lumina }) {
     return lv;
   })();
 
-  const TRAY = { y: 236, h: 76 }, CW = 46, CH = 46;
-  const trayX = k => 340 + (k - (nums.length - 1) / 2) * 96;
+  const TRAY = { y: 252, h: 88 }, CW = 66, CH = 60;
+  const trayX = k => 340 + (k - (nums.length - 1) / 2) * 116;
   const flag = (n, k) => {
     const dragging = drag && drag.k === k;
     const placed = pos[k] !== null && !dragging;
     const cx = dragging ? drag.x : placed ? tickX(pos[k]) : trayX(k);
-    const top = dragging ? drag.y - CH / 2 : placed ? Y - 98 - levels[k] * 56 : TRAY.y + (TRAY.h - CH) / 2;
+    const top = dragging ? drag.y - CH / 2 : placed ? Y - 102 - levels[k] * 66 : TRAY.y + (TRAY.h - CH) / 2;
     return (
       <g key={k} id={'flag-' + k} onPointerDown={e => grab(k, e)} onPointerUp={drop} style={{ cursor: 'grab', touchAction: 'none' }}>
-        {placed && <line x1={cx} y1={top + CH} x2={cx} y2={Y} stroke="#fbbf24" strokeWidth="3" />}
-        {placed && <circle cx={cx} cy={Y} r="6" fill="#fbbf24" />}
+        {placed && <line x1={cx} y1={top + CH} x2={cx} y2={Y} stroke="#fbbf24" strokeWidth="5" />}
+        {placed && <circle cx={cx} cy={Y} r="8" fill="#fbbf24" />}
         <rect x={cx - CW / 2} y={top} width={CW} height={CH} rx="10" fill={dragging ? '#334155' : '#1e293b'} stroke="#64748b" strokeWidth="2" />
-        <text x={cx} y={top + CH / 2 + 8} textAnchor="middle" fontSize="23" fontWeight="700" fill="#e2e8f0">{n}</text>
+        <text x={cx} y={top + CH / 2 + 12} textAnchor="middle" fontSize="34" fontWeight="700" fill="#e2e8f0">{n}</text>
       </g>
     );
   };
@@ -78,21 +78,21 @@ function Display({ params, lumina }) {
   const markId = v => 'mark-' + (v < 0 ? 'm' + -v : v);
   return (
     <Panel title="Flag the Line" caption="Drag a flag onto a mark of the number line. Drag it off to move it back.">
-      <svg ref={svgRef} viewBox="0 0 680 324" onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="324" fill="#0f172a" />
-        <line x1={X0 - 22} y1={Y} x2={X1 + 22} y2={Y} stroke="#64748b" strokeWidth="4" />
-        <path d={`M ${X0 - 30} ${Y} l 12 -8 l 0 16 z`} fill="#64748b" />
-        <path d={`M ${X1 + 30} ${Y} l -12 -8 l 0 16 z`} fill="#64748b" />
+      <svg ref={svgRef} viewBox="0 0 680 350" onPointerMove={move} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <rect width="680" height="350" fill="#0f172a" />
+        <line x1={X0 - 22} y1={Y} x2={X1 + 22} y2={Y} stroke="#64748b" strokeWidth="6" />
+        <path d={`M ${X0 - 30} ${Y} l 14 -11 l 0 22 z`} fill="#64748b" />
+        <path d={`M ${X1 + 30} ${Y} l -14 -11 l 0 22 z`} fill="#64748b" />
         {Array.from({ length: spaces + 1 }, (_, i) => {
           const v = from + i, written = labels.includes(v);
           return (
             <g key={v}>
-              <line id={markId(v)} x1={tickX(v)} y1={Y - 13} x2={tickX(v)} y2={Y + 13} stroke="#cbd5e1" strokeWidth={written ? 4 : 2} />
-              {written && <text x={tickX(v)} y={Y + 42} textAnchor="middle" fontSize="21" fontWeight="700" fill="#e2e8f0">{v}</text>}
+              <line id={markId(v)} x1={tickX(v)} y1={Y - 18} x2={tickX(v)} y2={Y + 18} stroke="#cbd5e1" strokeWidth={written ? 6 : 3} />
+              {written && <text x={tickX(v)} y={Y + 52} textAnchor="middle" fontSize="30" fontWeight="700" fill="#e2e8f0">{v}</text>}
             </g>
           );
         })}
-        <rect x="140" y={TRAY.y} width="400" height={TRAY.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+        <rect x="120" y={TRAY.y} width="440" height={TRAY.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {nums.map((_, k) => pos[k] === null && !(drag && drag.k === k) && (
           <rect key={'slot' + k} x={trayX(k) - CW / 2 - 4} y={TRAY.y + (TRAY.h - CH) / 2 - 4} width={CW + 8} height={CH + 8} rx="12" fill="none" stroke="#475569" strokeDasharray="6 5" />
         ))}

@@ -12,7 +12,8 @@
   "Problem 2 gives only one layer of cubes: the child must see that the layer fits 3 times up the marked height (B × h) instead of counting cubes.",
   "Design problems invert it: build any crate of a given volume (open answer, checked by l × w × h), then a crate twice the grey one, where doubling every edge (×8) is the miss.",
   "No live cube count on screen or in the scene: the sign and the child's own crate are the only numbers.",
-  "Eval heal 11-15: pack mode draws the crate at up to 44px a unit (was 26), so each floor square the child taps is at least 32px tall instead of 26."
+  "Eval heal 11-15: pack mode draws the crate at up to 44px a unit (was 26), so each floor square the child taps is at least 32px tall instead of 26.",
+  "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
  ],
  "problems": [
   {
@@ -411,7 +412,9 @@
  ],
  "serves": {
   "subject": "MATHEMATICS",
-  "action": ["build"],
+  "action": [
+   "build"
+  ],
   "mechanism": "volume as layers of unit cubes",
   "grades": [
    "5"

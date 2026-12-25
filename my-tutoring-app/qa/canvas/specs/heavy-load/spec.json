@@ -14,7 +14,8 @@
     "The program computes the said answer and its misrules: the bed count when the weight stops the load first, the weight share when the bed stops it first, and the limit itself.",
     "Problems: gravel with the scale (weight stops it), leaves with the scale (the bed stops it), dirt with no scale, a longer bed with the same limit (the answer does not grow), then two equal trucks with sand and leaves (shown only).",
     "After the first screenshots: 30px of empty sky trimmed from each row and the block marks moved next to their words.",
-    "12-24: real dump trucks cut open, and scoops of leaves, earth, gravel and sand drawn as what they are, on a road at night. Only the drawing changed."
+    "12-24: real dump trucks cut open, and scoops of leaves, earth, gravel and sand drawn as what they are, on a road at night. Only the drawing changed.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

@@ -12,9 +12,13 @@ function Display({ params, lumina }) {
   const center = params.center === null ? null : (params.center || { pic: '🚜', name: 'farm' });
   const members = Array.isArray(params.members) ? params.members : ['cow', 'pig'];
   const topic = params.topic || null;
-  const W = 680, H = 470, CX = 340, CY = 172, TRAY_Y = 400;
+  const W = 680, CX = 340;
+  // Two places leave room to draw everything bigger than three or four do.
+  const two = N === 2;
+  const P = two ? 150 : 96, C = two ? 88 : 62; // a place's side, the centre's radius
+  const CY = two ? 112 : 172, TRAY_Y = two ? 296 : 400, H = TRAY_Y + (two ? 82 : 70);
   const LAYOUT = {
-    2: [[-210, 0], [210, 0]],
+    2: [[-238, 0], [238, 0]],
     3: [[-220, 34], [220, 34], [0, -112]],
     4: [[-220, -62], [220, -62], [-220, 82], [220, 82]],
   }[N];
@@ -38,7 +42,8 @@ function Display({ params, lumina }) {
   }, [spots, goalMet]);
 
   const spotXY = k => (k === 'c' ? { x: CX, y: CY } : { x: CX + LAYOUT[+k.slice(1)][0], y: CY + LAYOUT[+k.slice(1)][1] });
-  const trayW = Math.min(96, 640 / cards.length), tx0 = (W - cards.length * trayW) / 2;
+  const trayW = Math.min(two ? 130 : 96, 640 / cards.length), tx0 = (W - cards.length * trayW) / 2;
+  const BIG = (trayW - 12) / 84; // how big the cards are drawn
   const posOf = id => {
     const k = keys.find(k => spots[k] === id);
     if (k) return spotXY(k);
@@ -54,7 +59,7 @@ function Display({ params, lumina }) {
     setDrag(null);
     if (drag.x === undefined) return;
     const from = keys.find(k => spots[k] === id);
-    const to = keys.find(k => { const s = spotXY(k); return Math.abs(pt.x - s.x) < 62 && Math.abs(pt.y - s.y) < 62; });
+    const to = keys.find(k => { const s = spotXY(k); return Math.abs(pt.x - s.x) < P * 0.64 && Math.abs(pt.y - s.y) < P * 0.64; });
     setSpots(s => {
       const n = { ...s };
       if (to) { if (to === from) return s; const was = n[to]; n[to] = id; if (from) { if (was) n[from] = was; else delete n[from]; } }
@@ -69,7 +74,7 @@ function Display({ params, lumina }) {
     const it = byId(id);
     const held = drag && drag.id === id && drag.x !== undefined;
     const p = held ? { x: drag.x, y: drag.y } : posOf(id);
-    return <g key={id} id={'card-' + id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.08 : 1})`}
+    return <g key={id} id={'card-' + id} transform={`translate(${p.x}, ${p.y}) scale(${(held ? 1.08 : 1) * BIG})`}
       style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x="-42" y="-42" width="84" height="84" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
       <Drawn lift y="0" textAnchor="middle" dominantBaseline="middle" fontSize="56">{it.pic}</Drawn>
@@ -82,16 +87,16 @@ function Display({ params, lumina }) {
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <Art.Defs /><rect x="0" y="0" width={W} height={H} fill="#0f172a" />
         {LAYOUT.map(([dx, dy], i) => <line key={i} x1={CX} y1={CY} x2={CX + dx} y2={CY + dy} stroke="#475569" strokeWidth="4" />)}
-        {LAYOUT.map(([dx, dy], i) => <rect key={i} id={'place-' + i} x={CX + dx - 48} y={CY + dy - 48} width="96" height="96" rx="16"
+        {LAYOUT.map(([dx, dy], i) => <rect key={i} id={'place-' + i} x={CX + dx - P / 2} y={CY + dy - P / 2} width={P} height={P} rx="16"
           fill="#0f172a" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />)}
         {center
           ? <g id="centre">
-              <circle cx={CX} cy={CY} r="62" fill="#334155" stroke="#64748b" strokeWidth="3" />
-              {center.pic === '🗣️' ? speaker(CX - 2, CY - 18, 2.1) : <Drawn lift x={CX} y={CY + (center.label ? -14 : 0)} textAnchor="middle" dominantBaseline="middle" fontSize={center.label ? 54 : 72}>{center.pic}</Drawn>}
-              {center.label ? <text x={CX} y={CY + 38} textAnchor="middle" fontSize="22" fontWeight="700" fill="#e2e8f0">{center.label}</text> : null}
+              <circle cx={CX} cy={CY} r={C} fill="#334155" stroke="#64748b" strokeWidth="3" />
+              {center.pic === '🗣️' ? speaker(CX - 2, CY - C * 0.3, C / 29) : <Drawn lift x={CX} y={CY + (center.label ? -C * 0.22 : 0)} textAnchor="middle" dominantBaseline="middle" fontSize={C * (center.label ? 0.87 : 1.16)}>{center.pic}</Drawn>}
+              {center.label ? <text x={CX} y={CY + C * 0.62} textAnchor="middle" fontSize={two ? 32 : 22} fontWeight="700" fill="#e2e8f0">{center.label}</text> : null}
             </g>
-          : <circle id="place-c" cx={CX} cy={CY} r="62" fill="#0f172a" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />}
-        <rect x="16" y={TRAY_Y - 56} width={W - 32} height="112" rx="18" fill="#1e293b" stroke="#475569" strokeWidth="2" />
+          : <circle id="place-c" cx={CX} cy={CY} r={C} fill="#0f172a" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />}
+        <rect x="16" y={TRAY_Y - (two ? 70 : 56)} width={W - 32} height={two ? 140 : 112} rx="18" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {cards.map(c => c.id).filter(id => !(drag && drag.id === id)).map(card)}
         {drag ? card(drag.id) : null}
       </svg>

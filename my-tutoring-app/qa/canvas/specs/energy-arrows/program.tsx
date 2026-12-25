@@ -11,8 +11,11 @@ function Display({ params, lumina }) {
     sun: '☀️', grass: '🌿', rabbit: '🐇', fox: '🦊', grasshopper: '🦗', frog: '🐸', snake: '🐍', hawk: '🦅',
     'oak tree': '🌳', caterpillar: '🐛', bird: '🐦', mushroom: '🍄', mouse: '🐭', owl: '🦉',
   };
-  const at = params.at && typeof params.at === 'object' ? params.at : { sun: [110, 100], grass: [340, 100], rabbit: [570, 100] };
-  const names = Object.keys(at);
+  const given = params.at && typeof params.at === 'object' ? params.at : { sun: [110, 100], grass: [340, 100], rabbit: [570, 100] };
+  const names = Object.keys(given);
+  // A chain longer than three in one row steps down and up instead, so its pictures and arrows have room to be big.
+  const flat = names.every(n => given[n][1] === given[names[0]][1]);
+  const at = flat && names.length > 3 ? Object.fromEntries(names.map((n, i) => [n, [given[n][0], given[n][1] + (i % 2 ? 150 : 0)]])) : given;
   const links = (Array.isArray(params.links) ? params.links : [['sun', 'grass'], ['grass', 'rabbit']])
     .filter(l => Array.isArray(l) && at[l[0]] && at[l[1]])
     .map(l => ({ food: l[0], eater: l[1], fact: l[2] || (l[0] === 'sun' ? `the ${l[1]} grows in sunlight` : `the ${l[1]} eats the ${l[0]}`) }));
@@ -56,12 +59,15 @@ function Display({ params, lumina }) {
   const flip = i => setToEater(s => s.map((v, j) => (j === i ? !v : v)));
 
   // ---------- layout ----------
-  const R = 38;
   const W = 680;
+  // The pictures are as big as the nearest two leave room for with an arrow between them.
+  const nearest = Math.min(...links.map(l => Math.hypot(at[l.food][0] - at[l.eater][0], at[l.food][1] - at[l.eater][1])));
+  const edge = Math.min(...names.map(n => Math.min(at[n][0], W - at[n][0])));
+  const R = Math.max(38, Math.min(72, nearest / 2 - 36, edge - 6)), BIG = R / 38;
   const ys = names.map(n => at[n][1]);
   const twoRows = Math.min(...ys) < Math.max(...ys);
-  const Y0 = Math.min(...ys) - (twoRows ? 80 : 52);
-  const H = Math.max(...ys) + 78 - Y0;
+  const Y0 = Math.min(...ys) - (twoRows ? R + 42 : R + 14);
+  const H = Math.max(...ys) + R + 40 - Y0;
   // On a picture with more than one row, the top row's names sit above it, clear of the slanted arrows.
   const labelAbove = n => twoRows && at[n][1] === Math.min(...ys);
 
@@ -75,8 +81,8 @@ function Display({ params, lumina }) {
       <g key={'a' + i} id={`arrow-${i + 1}`} onClick={() => flip(i)}
         style={{ cursor: 'pointer', transform: `translate(${mx}px, ${my}px) rotate(${deg}deg)`, transition: 'transform 0.3s ease-out' }}>
         <rect x={-L / 2} y={-28} width={L} height={56} fill="transparent" />
-        <line x1={-L / 2} y1={0} x2={L / 2 - 16} y2={0} stroke="#fbbf24" strokeWidth="6" strokeLinecap="round" />
-        <path d={`M ${L / 2} 0 L ${L / 2 - 22} -13 L ${L / 2 - 22} 13 Z`} fill="#fbbf24" stroke="#fbbf24" strokeWidth="2" strokeLinejoin="round" />
+        <line x1={-L / 2} y1={0} x2={L / 2 - 16} y2={0} stroke="#fbbf24" strokeWidth="8" strokeLinecap="round" />
+        <path d={`M ${L / 2} 0 L ${L / 2 - 24} -15 L ${L / 2 - 24} 15 Z`} fill="#fbbf24" stroke="#fbbf24" strokeWidth="2" strokeLinejoin="round" />
       </g>
     );
   };
@@ -87,12 +93,12 @@ function Display({ params, lumina }) {
     return (
       <g key={n} id={`thing-${n.replace(/\s+/g, '-')}`}>
         <circle cx={x} cy={y} r={R} fill={sun ? '#4a2a0a' : '#22365e'} /><circle cx={x} cy={y} r={R} fill={Art.fill.shade} opacity="0.6" stroke={sun ? '#fbbf24' : '#8fb4e8'} strokeWidth="2" />
-        {n === 'grass' ? <g transform={`translate(${x} ${y + 20})`} strokeLinejoin="round" strokeWidth="1.3">
+        {n === 'grass' ? <g transform={`translate(${x} ${y + 20 * BIG}) scale(${BIG})`} strokeLinejoin="round" strokeWidth="1.3">
           <path d="M -9 0 Q -14 -18 -25 -24 Q -10 -22 -4 0 Z M 9 0 Q 14 -18 25 -24 Q 10 -22 4 0 Z M -5 0 Q -7 -26 -15 -37 Q -1 -26 1 0 Z M 5 0 Q 8 -26 16 -36 Q 2 -27 -1 0 Z" fill="#2f8f3e" stroke="#7be38f" />
           <path d="M -4 0 Q -3 -28 1 -44 Q 5 -26 4 0 Z" fill="#46b356" stroke="#a7f3b0" /></g>
-          : <Drawn x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" fontSize="50">{EMOJI[n] || '🌱'}</Drawn>}
-        {n === 'mushroom' && <Drawn x={x + 30} y={y + 26} textAnchor="middle" dominantBaseline="middle" fontSize="30" style={{ filter: "hue-rotate(-80deg) saturate(1.2)" }}>🍂</Drawn>}
-        <text x={x} y={labelAbove(n) ? y - R - 12 : y + R + 22} textAnchor="middle" fontSize="17" fill="#e2e8f0">{n}</text>
+          : <Drawn x={x} y={y + 1} textAnchor="middle" dominantBaseline="middle" fontSize={50 * BIG}>{EMOJI[n] || '🌱'}</Drawn>}
+        {n === 'mushroom' && <Drawn x={x + 30 * BIG} y={y + 26 * BIG} textAnchor="middle" dominantBaseline="middle" fontSize={30 * BIG} style={{ filter: "hue-rotate(-80deg) saturate(1.2)" }}>🍂</Drawn>}
+        <text x={x} y={labelAbove(n) ? y - R - 12 : y + R + 24} textAnchor="middle" fontSize="19" fill="#e2e8f0">{n}</text>
       </g>
     );
   };

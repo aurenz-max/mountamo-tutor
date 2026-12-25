@@ -49,13 +49,18 @@ function Display({ params, lumina }) {
     lumina.answer(rows[r][i], mis.slice(0, 3));
   }, []);
 
-  const W = 76, H = 44, GAPX = plus ? 22 : 6;
+  // The bricks are as wide as the wall's bottom row leaves room for.
   const n0 = rows[0].length;
+  const GAPX = plus ? 24 : 6;
+  const W = Math.min(124, (420 - (n0 - 1) * GAPX) / n0), H = W > 100 ? 72 : 62;
+  const PW = 86, PH = 52; // a brick in the pile
   const wallW = n0 * W + (n0 - 1) * GAPX;
-  const X0 = 30 + (400 - wallW) / 2, Y0 = 340;
+  const pileH = Math.ceil(pile.length / 2) * 62 + 40;
+  const X0 = 14 + (428 - wallW) / 2, Y0 = 22 + Math.max(rows.length * (H + 8) + 8, pileH - 12);
+  const VH = Y0 + 26;
   const brickPos = (r, i) => ({ x: X0 + r * (W + GAPX) / 2 + i * (W + GAPX), y: Y0 - r * (H + 8) - H });
 
-  const PILE = (k) => ({ x: 470 + (k % 2) * 96, y: 70 + Math.floor(k / 2) * 58 });
+  const PILE = (k) => ({ x: 470 + (k % 2) * 98, y: 50 + Math.floor(k / 2) * 62 });
 
   const grabPile = (k, e) => {
     e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId);
@@ -82,21 +87,21 @@ function Display({ params, lumina }) {
     setHeld(null);
   };
 
-  const brick = (x, y, v, kind, extra, key) => (
+  const brick = (x, y, v, kind, extra, key, w = W, h = H) => (
     <g key={key} {...(extra || {})}>
-      <rect x={x} y={y} width={W} height={H} rx="6"
+      <rect x={x} y={y} width={w} height={h} rx="7"
         fill={kind === 'given' ? '#6b2410' : kind === 'empty' ? '#0b1222' : '#a3440c'}
         stroke={kind === 'empty' ? '#64748b' : '#fdba74'} strokeWidth="2" strokeDasharray={kind === 'empty' ? '6 5' : undefined} />
-      {kind !== 'empty' ? <rect x={x} y={y} width={W} height={H} rx="6" fill={Art.fill.shade} pointerEvents="none" /> : null}
-      {v !== undefined ? <text x={x + W / 2} y={y + H / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="24" fontWeight="800" fill="#fff7ed">{v}</text> : null}
+      {kind !== 'empty' ? <rect x={x} y={y} width={w} height={h} rx="7" fill={Art.fill.shade} pointerEvents="none" /> : null}
+      {v !== undefined ? <text x={x + w / 2} y={y + h / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize={h * 0.52} fontWeight="800" fill="#fff7ed">{v}</text> : null}
     </g>
   );
 
   return (
     <Panel title="Number Wall" caption="Drag a number brick from the pile into a gap. Drag it off the wall to take it back.">
-      <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="400" fill="#0f172a" /><Art.Defs />
-        <rect x="20" y={Y0} width="420" height="12" rx="3" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1.2" />
+      <svg ref={svgRef} viewBox={`0 0 680 ${VH}`} onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <rect width="680" height={VH} fill="#0f172a" /><Art.Defs />
+        <rect x="8" y={Y0} width="440" height="12" rx="3" fill={Art.fill.metal} stroke="#cbd5e1" strokeWidth="1.2" />
         {rows.map((row, r) => row.map((_, i) => {
           const { x, y } = brickPos(r, i);
           const key = keyOf(r, i);
@@ -108,11 +113,11 @@ function Display({ params, lumina }) {
         }))}
         {plus ? rows.slice(1).map((row, r1) => row.map((_, i) => {
           const a = brickPos(r1, i), b = brickPos(r1, i + 1);
-          return <text key={'plus' + r1 + i} x={(a.x + W + b.x) / 2} y={a.y + H / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="18" fontWeight="800" fill="#fbbf24">+</text>;
+          return <text key={'plus' + r1 + i} x={(a.x + W + b.x) / 2} y={a.y + H / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize="26" fontWeight="800" fill="#fbbf24">+</text>;
         })) : null}
-        <rect x="452" y="36" width="210" height={Math.ceil(pile.length / 2) * 58 + 30} rx="10" fill="#1e293b" stroke="#334155" />
-        <text x="466" y="56" fontSize="14" fill="#cbd5e1">brick pile</text>
-        {pile.map((v, k) => { const q = PILE(k); return brick(q.x, q.y, v, 'placed', { id: 'pile-' + k, onPointerDown: (e) => grabPile(k, e), style: { cursor: 'grab', touchAction: 'none' } }, 'pile' + k); })}
+        <rect x="458" y="14" width="208" height={pileH} rx="10" fill="#1e293b" stroke="#334155" />
+        <text x="472" y="38" fontSize="17" fill="#cbd5e1">brick pile</text>
+        {pile.map((v, k) => { const q = PILE(k); return brick(q.x, q.y, v, 'placed', { id: 'pile-' + k, onPointerDown: (e) => grabPile(k, e), style: { cursor: 'grab', touchAction: 'none' } }, 'pile' + k, PW, PH); })}
         {held ? <g pointerEvents="none" opacity="0.9">{brick(held.x - W / 2, held.y - H / 2, held.v, 'placed', {}, 'held')}</g> : null}
       </svg>
     </Panel>

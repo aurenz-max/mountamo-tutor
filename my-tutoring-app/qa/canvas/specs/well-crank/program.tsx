@@ -88,9 +88,12 @@ function Display({ params, lumina }) {
   }, [goalMet, onAxle]);
 
   // ---------- layout ----------
-  const W = 680, LANE_W = 340, LANE_H = 345, TRAY_Y = 345, TRAY_H = 175, H = TRAY_Y + TRAY_H;
-  const GROUND = 232, HUB = { x: 175, y: 110 };
-  const laneX = i => (wells.length === 1 ? (W - LANE_W) / 2 : i * LANE_W);
+  // One well has the whole width to itself, so its lane is wide and its drawing (well, animal, wheels) is Z times as big.
+  const one = wells.length === 1;
+  const Z = one ? 1.3 : 1;
+  const W = 680 / Z, LANE_W = one ? W : 340, LANE_H = 345, TRAY_Y = 345, TRAY_H = 160, H = TRAY_Y + TRAY_H;
+  const GROUND = 232, OFF = one ? 78 : 0, HUB = { x: 175 + OFF, y: 110 };
+  const laneX = i => i * LANE_W;
   const hubAt = i => ({ x: laneX(i) + HUB.x, y: HUB.y });
   const slot = i => ({ x: (W / (tray.length + 1)) * (i + 1), y: TRAY_Y + TRAY_H / 2 });
 
@@ -232,7 +235,7 @@ function Display({ params, lumina }) {
   );
 
   const lane = (w, i) => {
-    const x0 = laneX(i);
+    const x0 = laneX(i), AX = HUB.x - OFF;
     const t = tries[i];
     const BUCKET_REST = 270, BUCKET_UP = 160;
     const by = t && t.lifts ? BUCKET_UP : BUCKET_REST;
@@ -242,10 +245,12 @@ function Display({ params, lumina }) {
         <g clipPath={`url(#lane-${i})`}>
           {night(LANE_W, LANE_H, GROUND, 18)}
           {/* the ground, cut away to show the well shaft */}
-          {earth(0, GROUND, 52, LANE_H - GROUND)}{earth(138, GROUND, LANE_W - 138, LANE_H - GROUND)}
+          {earth(0, GROUND, 52 + OFF, LANE_H - GROUND)}{earth(138 + OFF, GROUND, LANE_W - 138 - OFF, LANE_H - GROUND)}
+          <g transform={`translate(${OFF}, 0)`}>
           <rect x="52" y={GROUND} width="86" height={LANE_H - GROUND} fill="#0b1120" /><path d={`M 52 ${GROUND} V ${LANE_H} M 138 ${GROUND} V ${LANE_H}`} stroke="#8490a6" strokeWidth="2" />
-          <rect x="52" y="306" width="86" height="40" fill={Art.fill.water} /><path d="M 54 307 H 136" stroke="#a5e3ff" strokeWidth="2" />
+          <rect x="52" y="306" width="86" height="40" fill={Art.fill.water} /><path d="M 54 307 H 136" stroke="#a5e3ff" strokeWidth="2" /></g>
         </g>
+        <g transform={`translate(${OFF}, 0)`}>
         {/* the well ring */}
         <rect x="44" y="198" width="102" height="34" rx="3" fill="#566078" stroke="#c3cde0" strokeWidth="2" /><rect x="44" y="198" width="102" height="34" rx="3" fill={Art.fill.shade} />
         <line x1="44" y1="215" x2="146" y2="215" stroke="#2b3242" strokeWidth="2" />
@@ -263,10 +268,11 @@ function Display({ params, lumina }) {
         </g>
         <clipPath id={`below-${i}`}><rect x="0" y={HUB.y} width={LANE_W} height={LANE_H} /></clipPath>
         {/* the roller (the axle), running out past the post to its end */}
-        <rect x="32" y={HUB.y - 8} width={HUB.x - 32} height="16" rx="8" fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.8" /><path d={`M 40 ${HUB.y - 3} H ${HUB.x - 14}`} stroke="#ffd9a8" strokeOpacity="0.45" strokeWidth="2" />
+        <rect x="32" y={HUB.y - 8} width={AX - 32} height="16" rx="8" fill="#8a4d1a" stroke="#f0b574" strokeWidth="1.8" /><path d={`M 40 ${HUB.y - 3} H ${AX - 14}`} stroke="#ffd9a8" strokeOpacity="0.45" strokeWidth="2" />
         <rect x="84" y={HUB.y - 9} width="22" height="18" rx="3" fill="#c9b186" stroke="#efdfbd" /><path d={[87, 91, 95, 99, 103].map(x => `M ${x} ${HUB.y - 8} v 16`).join(" ")} stroke="#7a643c" strokeWidth="1" />
-        {!onAxle[i] && <circle cx={HUB.x} cy={HUB.y} r="34" fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="6 5" />}
-        <circle id={`axle-${i + 1}`} cx={HUB.x} cy={HUB.y} r="10" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.6" />
+        {!onAxle[i] && <circle cx={AX} cy={HUB.y} r="34" fill="none" stroke="#fbbf24" strokeWidth="2" strokeDasharray="6 5" />}
+        <circle id={`axle-${i + 1}`} cx={AX} cy={HUB.y} r="10" fill={Art.fill.metal} stroke="#f1f5f9" strokeWidth="1.6" />
+        </g>
       </g>
     );
   };

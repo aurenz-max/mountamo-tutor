@@ -16,7 +16,8 @@
     "No degrees, no step count printed, no verdict colour; the turn and back buttons dim only at the ends of the range. The scene says which arms are longer and how many steps the child has turned (the child's own wedges), never the card's turn.",
     "Record's T item (a clock hand and a pie slice) is problem 5: the card is a pie slice with short sides, and the child turns a long clock hand an hour mark at a time.",
     "Problems: equal short arms, card 90 degrees (key 6, misrule agrees, filtered); minimal pair, the same card with the child's arms long (key 6, misrule 4); long arms and a small turn on the card, short arms for the child (key 5, misrule 10); near-equal turns, the fewest steps beating a short-armed 120 degree card with long arms (key 9, misrule 5); transfer, a pie slice corner and a clock hand turned by hour marks (key 3, misrule 2).",
-    "Keys sit at 5 or more steps of 15 degrees: the first draft keyed 4 steps on problem 1 and random taps on turn met it 4 of 8 times; at 6 steps it is 1 of 8."
+    "Keys sit at 5 or more steps of 15 degrees: the first draft keyed 4 steps on problem 1 and random taps on turn met it 4 of 8 times; at 6 steps it is 1 of 8.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

@@ -13,7 +13,8 @@
     "Principle 7: the child lifts the stack apart (Lift / Put back) and taps every cube that could not be seen in the closed stack. Check needs exactly the hidden cubes marked, so lifting alone, marking everything or marking only one layer does not meet it.",
     "Nothing printed counts cubes: no number on screen except the closed box sizes on the transfer item. A marked cube turns amber whether or not it was hidden.",
     "Misrules computed per stack: the cubes in view, the squares on the faces in view, one layer; for the closed box, the sum of the three sizes, the outside faces, one layer. Each filtered against the key and the others (3 x 3 x 3: the faces in view are 27, the key, so it is dropped).",
-    "Transfer: the closed box shows only its sizes; every cube is hidden, so the bottom layer comes out of the box too and every cube is marked."
+    "Transfer: the closed box shows only its sizes; every cube is hidden, so the bottom layer comes out of the box too and every cube is marked.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "problems": [
     {

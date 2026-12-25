@@ -42,7 +42,10 @@ function Display({ params, lumina }) {
   const test = params?.test !== false;
 
   const W = 680, H = 500, GROUND = 440;
-  const S = 110;
+  // The frames stand as big as the yard allows: width and height of each shape in units of S.
+  const UNITS = { triangle: [1, 0.9], square: [1, 1], pentagon: [1.4, 1.3], hexagon: [1.6, 1.3], tower2: [0.9, 1.8], tower3: [0.8, 2.4] };
+  const units = names.map((n) => UNITS[n] || UNITS.square);
+  const S = Math.min((test ? 290 : 330) / Math.max(...units.map((u) => u[1])), ...units.map((u) => (0.72 * W / names.length) / u[0]));
   const SHAPES = {
     triangle: { pts: [[0, 0], [S, 0], [S / 2, S * 0.9]] },
     square: { pts: [[0, 0], [S, 0], [S, S], [0, S]] },
@@ -104,11 +107,11 @@ function Display({ params, lumina }) {
     const free = [];
     for (let c = 0; c < 2 * n; c++) if (!pivots.includes(c)) free.push(c);
     if (!free.length) return null;
-    // Sum the free directions so every loose part moves, then scale to a 34 px lean.
+    // Sum the free directions so every loose part moves, then scale to a lean that suits the frame's size.
     const v = new Array(2 * n).fill(0);
     free.forEach((fc) => { v[fc] += 1; pivots.forEach((pc, r) => { v[pc] -= m[r][fc]; }); });
     const big = Math.max(...v.map(Math.abs)) || 1;
-    return v.map((x) => (x / big) * 34);
+    return v.map((x) => (x / big) * S * 0.31);
   };
 
   const rigid = frames.map((fr, f) => flex(fr, braces[f]) === null);
@@ -179,9 +182,9 @@ function Display({ params, lumina }) {
         {earth(0, GROUND, W, H - GROUND)}
 
         <rect x="18" y="16" width="250" height="64" rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
-        <text x="34" y="42" fill="#cbd5e1" fontSize="15" fontWeight="600">sticks</text>
+        <text x="34" y="54" fill="#cbd5e1" fontSize="18" fontWeight="600">sticks</text>
         {Array.from({ length: Math.max(0, left) }, (_, k) => (
-          timber(36 + k * 26, 68, 52 + k * 26, 50, 7, k)
+          timber(106 + k * 36, 64, 128 + k * 36, 34, 11, k)
         ))}
 
         {test && (
@@ -196,10 +199,10 @@ function Display({ params, lumina }) {
           const top = Math.min(...P.map((p) => p.y));
           const topPts = P.filter((p) => p.y <= top + 1);
           const cx = topPts.reduce((a, p) => a + p.x, 0) / topPts.length;
-          const dropY = result ? top - 6 - (1 - t) * 60 : null;
+          const dropY = result ? top - 12 - (1 - t) * 60 : null;
           return (
             <g key={f} id={'frame-' + f}>
-              {fr.sides.map(([a, b], k) => timber(P[a].x, P[a].y, P[b].x, P[b].y, 10, 's' + k))}
+              {fr.sides.map(([a, b], k) => timber(P[a].x, P[a].y, P[b].x, P[b].y, 16, 's' + k))}
               {braces[f].map(([a, b], k) => {
                 // A stick laid along a side (or over an earlier stick) is drawn beside it, away from the frame's middle,
                 // so the child sees a spent stick and can tap it off, not a highlighted side.
@@ -210,14 +213,14 @@ function Display({ params, lumina }) {
                   let nx = -dy / L, ny = dx / L;
                   const mx = P.reduce((s, q) => s + q.x, 0) / P.length, my = P.reduce((s, q) => s + q.y, 0) / P.length;
                   if (nx * ((A.x + B.x) / 2 - mx) + ny * ((A.y + B.y) / 2 - my) < 0) { nx = -nx; ny = -ny; }
-                  A = { x: A.x + nx * 14, y: A.y + ny * 14 }; B = { x: B.x + nx * 14, y: B.y + ny * 14 };
+                  A = { x: A.x + nx * 20, y: A.y + ny * 20 }; B = { x: B.x + nx * 20, y: B.y + ny * 20 };
                 }
                 return (
                   <g key={'b' + k} id={'brace-' + f + '-' + k} onClick={() => unbrace(f, k)} style={{ cursor: 'pointer' }}>
                     {stick(A, B, 'transparent', 44, 'hit')}
-                    {on && stick(P[a], A, '#d97706', 3, 'ta')}
-                    {on && stick(P[b], B, '#d97706', 3, 'tb')}
-                    {timber(A.x, A.y, B.x, B.y, 8, 'line')}
+                    {on && stick(P[a], A, '#d97706', 4, 'ta')}
+                    {on && stick(P[b], B, '#d97706', 4, 'tb')}
+                    {timber(A.x, A.y, B.x, B.y, 13, 'line')}
                   </g>
                 );
               })}
@@ -225,15 +228,15 @@ function Display({ params, lumina }) {
                 const on = picked && picked.f === f && picked.i === i;
                 return (
                   <g key={i} id={'j-' + f + '-' + i} onClick={() => tap(f, i)} style={{ cursor: 'pointer' }}>
-                    <circle cx={p.x} cy={p.y} r="22" fill="transparent" />
-                    <circle cx={p.x} cy={p.y} r={on ? 12 : 9} fill={on ? '#22d3ee' : Art.fill.metal} stroke={on ? '#0f172a' : '#f1f5f9'} strokeWidth="1.8" />{on ? null : <circle cx={p.x} cy={p.y} r="3" fill="#1e293b" />}
+                    <circle cx={p.x} cy={p.y} r="28" fill="transparent" />
+                    <circle cx={p.x} cy={p.y} r={on ? 18 : 14} fill={on ? '#22d3ee' : Art.fill.metal} stroke={on ? '#0f172a' : '#f1f5f9'} strokeWidth="1.8" />{on ? null : <circle cx={p.x} cy={p.y} r="4.5" fill="#1e293b" />}
                   </g>
                 );
               })}
               {dropY !== null && (
                 <g>
-                  {paint('#475569', <rect x={cx - 34} y={dropY - 34} width="68" height="34" rx="6" />)}
-                  <text x={cx} y={dropY - 12} fill="#f8fafc" fontSize="14" fontWeight="700" textAnchor="middle">heavy</text>
+                  {paint('#475569', <rect x={cx - 50} y={dropY - 48} width="100" height="48" rx="8" />)}
+                  <text x={cx} y={dropY - 17} fill="#f8fafc" fontSize="20" fontWeight="700" textAnchor="middle">heavy</text>
                 </g>
               )}
             </g>

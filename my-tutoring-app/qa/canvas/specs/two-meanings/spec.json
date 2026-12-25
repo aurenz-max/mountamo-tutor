@@ -14,7 +14,8 @@
     "Eval heal 11-15: the bell card is named \"bell\" in the scene, not \"a bell that rings\": the tutor reads what is drawn, not the meaning the child must find.",
     "Eval heal 11-22 (judge): p4 rat swapped for a hamster (rat and mouse emoji drew the same grey rodent); p2 ask says \"for the word ring\", not \"go with\" (a gem goes with a ring)",
     "canvas-eval judge 11-22: p4 hamster (a round-eared face emoji that reads as a mouse) swapped for a rabbit; the miss is still both animals.",
-    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
+    "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were.",
+    "12-25: the working part is drawn bigger, so it fills the picture instead of sitting small in a big empty space. Only the drawing changed."
   ],
   "serves": {
     "subject": "LANGUAGE_ARTS",

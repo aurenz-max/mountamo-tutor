@@ -57,11 +57,13 @@ function Display({ params, lumina }) {
     });
   }, [n]);
 
-  const pt = (v, a, L) => ({ x: v.x + L * Math.cos(rad(a)), y: v.y - L * Math.sin(rad(a)) });
+  const Z = clock ? 1 : 1.12; // both angles are drawn this much bigger than their arms in params
+  const pieArm = cardShape === 'pie' ? cardArm * 1.42 : cardArm; // the pie slice, drawn bigger
+  const pt = (v, a, L0, L = L0 * Z) => ({ x: v.x + L * Math.cos(rad(a)), y: v.y - L * Math.sin(rad(a)) });
   const sector = (v, a0, a1, r) => {
     const p0 = pt(v, a0, r), p1 = pt(v, a1, r);
     const sweep = a1 > a0 ? 0 : 1, large = Math.abs(a1 - a0) > 180 ? 1 : 0;
-    return `M ${v.x} ${v.y} L ${p0.x} ${p0.y} A ${r} ${r} 0 ${large} ${sweep} ${p1.x} ${p1.y} Z`;
+    return `M ${v.x} ${v.y} L ${p0.x} ${p0.y} A ${r * Z} ${r * Z} 0 ${large} ${sweep} ${p1.x} ${p1.y} Z`;
   };
   // Put a vertex so the points drawn from it sit in the middle of a box.
   const place = (box, pts) => {
@@ -70,16 +72,18 @@ function Display({ params, lumina }) {
     return { x: box.x + box.w / 2 - cx, y: box.y + box.h / 2 - cy };
   };
 
-  const CARD = { x: 24, y: 48, w: 300, h: 300 }, YOURS = { x: 348, y: 48, w: 308, h: 300 };
+  // Two arms need less height than a clock face, so their boxes are lower and the drawing is a little bigger.
+  const BH = clock ? 300 : 214, BTN_Y = 40 + BH + 14, VH = BTN_Y + 66;
+  const CARD = { x: 10, y: 40, w: 325, h: BH }, YOURS = { x: 345, y: 40, w: 325, h: BH };
   const o = { x: 0, y: 0 };
-  const cardV = place(CARD, [o, pt(o, cardBase, cardArm), pt(o, cardBase + cardTurn, cardArm),
-    ...Array.from({ length: 9 }, (_, i) => pt(o, cardBase + (cardTurn * i) / 8, cardShape === 'pie' ? cardArm : 0))]);
+  const cardV = place(CARD, [o, pt(o, cardBase, pieArm), pt(o, cardBase + cardTurn, pieArm),
+    ...Array.from({ length: 9 }, (_, i) => pt(o, cardBase + (cardTurn * i) / 8, cardShape === 'pie' ? pieArm : 0))]);
   const yourV = clock ? { x: YOURS.x + YOURS.w / 2, y: YOURS.y + YOURS.h / 2 }
     : place(YOURS, [o, ...Array.from({ length: maxSteps + 1 }, (_, k) => pt(o, yourBase + dir * k * stepDeg, yourArm))]);
 
   const arm = (v, a, L, w, c) => { const p = pt(v, a, L); return <line x1={v.x} y1={v.y} x2={p.x} y2={p.y} stroke={c} strokeWidth={w} strokeLinecap="round" />; };
   const turned = yourBase + dir * n * stepDeg;
-  const W = 58;
+  const W = 62;
   const wedges = () => Array.from({ length: n }, (_, i) => (
     <path key={i} d={sector(yourV, yourBase + dir * i * stepDeg, yourBase + dir * (i + 1) * stepDeg, W)}
       fill={i % 2 ? '#b45309' : '#fbbf24'} stroke="#0f172a" strokeWidth="1.5" />
@@ -96,44 +100,44 @@ function Display({ params, lumina }) {
   const can = { more: n < maxSteps, back: n > 0 };
   const btn = (id, x, label, arrow, act, ok) => (
     <g id={id} onPointerDown={ok ? act : undefined} style={{ cursor: ok ? 'pointer' : 'default' }} opacity={ok ? 1 : 0.35}>
-      <rect x={x} y="368" width="140" height="56" rx="16" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-      <text x={x + 36} y="406" textAnchor="middle" fontSize="28" fill="#e2e8f0">{arrow}</text>
-      <text x={x + 88} y="402" textAnchor="middle" fontSize="18" fill="#e2e8f0">{label}</text>
+      <rect x={x} y={BTN_Y} width="140" height="56" rx="16" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
+      <text x={x + 36} y={BTN_Y + 38} textAnchor="middle" fontSize="28" fill="#e2e8f0">{arrow}</text>
+      <text x={x + 88} y={BTN_Y + 35} textAnchor="middle" fontSize="21" fill="#e2e8f0">{label}</text>
     </g>
   );
   const moreArrow = dir > 0 ? '↺' : '↻', backArrow = dir > 0 ? '↻' : '↺';
 
   return (
     <Panel title="Same Turn" caption="Tap turn to move your arm one step. Tap back to undo a step.">
-      <svg viewBox="0 0 680 436" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
-        <rect width="680" height="436" fill="#0f172a" />
+      <svg viewBox={`0 0 680 ${VH}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
+        <rect width="680" height={VH} fill="#0f172a" />
 
-        <text x={CARD.x} y="34" fontSize="18" fill="#cbd5e1">Card</text>
+        <text x={CARD.x} y="28" fontSize="20" fill="#cbd5e1">Card</text>
         <rect x={CARD.x} y={CARD.y} width={CARD.w} height={CARD.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {cardShape === 'pie' ? (
           <g>
-            <path d={sector(cardV, cardBase, cardBase + cardTurn, cardArm)} fill="#e9b872" stroke="#a16207" strokeWidth="6" strokeLinejoin="round" />
-            <circle cx={cardV.x + cardArm * 0.4 * Math.cos(rad(cardBase + cardTurn / 2))} cy={cardV.y - cardArm * 0.4 * Math.sin(rad(cardBase + cardTurn / 2))} r="9" fill="#dc2626" />
-            <circle cx={cardV.x + cardArm * 0.7 * Math.cos(rad(cardBase + cardTurn / 3))} cy={cardV.y - cardArm * 0.7 * Math.sin(rad(cardBase + cardTurn / 3))} r="8" fill="#dc2626" />
+            <path d={sector(cardV, cardBase, cardBase + cardTurn, pieArm)} fill="#e9b872" stroke="#a16207" strokeWidth="6" strokeLinejoin="round" />
+            <circle cx={cardV.x + pieArm * 0.4 * Math.cos(rad(cardBase + cardTurn / 2))} cy={cardV.y - pieArm * 0.4 * Math.sin(rad(cardBase + cardTurn / 2))} r="13" fill="#dc2626" />
+            <circle cx={cardV.x + pieArm * 0.7 * Math.cos(rad(cardBase + cardTurn / 3))} cy={cardV.y - pieArm * 0.7 * Math.sin(rad(cardBase + cardTurn / 3))} r="11" fill="#dc2626" />
           </g>
         ) : (
           <g>
-            {arm(cardV, cardBase, cardArm, 7, '#e2e8f0')}
-            {arm(cardV, cardBase + cardTurn, cardArm, 7, '#e2e8f0')}
-            <circle cx={cardV.x} cy={cardV.y} r="7" fill="#e2e8f0" />
+            {arm(cardV, cardBase, cardArm, 9, '#e2e8f0')}
+            {arm(cardV, cardBase + cardTurn, cardArm, 9, '#e2e8f0')}
+            <circle cx={cardV.x} cy={cardV.y} r="9" fill="#e2e8f0" />
           </g>
         )}
 
-        <text x={YOURS.x} y="34" fontSize="18" fill="#cbd5e1">{clock ? 'Your clock hand' : 'Your angle'}</text>
+        <text x={YOURS.x} y="28" fontSize="20" fill="#cbd5e1">{clock ? 'Your clock hand' : 'Your angle'}</text>
         <rect x={YOURS.x} y={YOURS.y} width={YOURS.w} height={YOURS.h} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {clock ? clockFace() : null}
         {wedges()}
-        {arm(yourV, yourBase, yourArm, 7, clock ? '#64748b' : '#e2e8f0')}
-        {arm(yourV, turned, yourArm, 8, '#22d3ee')}
-        <circle cx={yourV.x} cy={yourV.y} r="8" fill="#e2e8f0" />
+        {arm(yourV, yourBase, yourArm, 9, clock ? '#64748b' : '#e2e8f0')}
+        {arm(yourV, turned, yourArm, 10, '#22d3ee')}
+        <circle cx={yourV.x} cy={yourV.y} r="10" fill="#e2e8f0" />
 
-        {btn('turn-back', 360, 'back', backArrow, () => setN(v => Math.max(0, v - 1)), can.back)}
-        {btn('turn-more', 512, 'turn', moreArrow, () => setN(v => Math.min(maxSteps, v + 1)), can.more)}
+        {btn('turn-back', 374, 'back', backArrow, () => setN(v => Math.max(0, v - 1)), can.back)}
+        {btn('turn-more', 528, 'turn', moreArrow, () => setN(v => Math.min(maxSteps, v + 1)), can.more)}
       </svg>
     </Panel>
   );

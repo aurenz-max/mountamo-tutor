@@ -37,9 +37,9 @@ function Display({ params, lumina }) {
   };
 
   const LOADS = {
-    dog: { weight: 3, name: 'a big dog', emoji: '🐕', size: 54 },
-    cow: { weight: 5, name: 'a cow', emoji: '🐄', size: 66 },
-    elephant: { weight: 8, name: 'an elephant', emoji: '🐘', size: 80 },
+    dog: { weight: 3, name: 'a big dog', emoji: '🐕', size: 100 },
+    cow: { weight: 5, name: 'a cow', emoji: '🐄', size: 118 },
+    elephant: { weight: 8, name: 'an elephant', emoji: '🐘', size: 138 },
   };
   const KID = 1, LAST = 16;
   const test = params.test === true;
@@ -100,9 +100,9 @@ function Display({ params, lumina }) {
   }, [tryN]);
 
   // ---------- layout ----------
-  const W = 680, ROW = 236, X0 = 60, STEP = 35, H = 24 + ROW * rigs.length;
+  const W = 680, ROW = rigs.length > 1 ? 300 : 370, X0 = 102, STEP = 32.5, H = ROW * rigs.length;
   const nx = n => X0 + STEP * n;
-  const plankY = s => 24 + ROW * s + 160;
+  const plankY = s => ROW * (s + 1) - 102;
   const toNotch = x => Math.round((x - X0) / STEP);
 
   const onDown = (s, e) => {
@@ -148,39 +148,39 @@ function Display({ params, lumina }) {
   const shown = tryN > 0 && !drag;
 
   const seesaw = (r, s) => {
-    const y = plankY(s), ground = y + 50;
+    const y = plankY(s), ground = y + 70;
     const dragging = drag && drag.s === s;
     const px = dragging && r.move === 'pivot' ? drag.x : nx(r.pivot);
     const kx = dragging && r.move === 'kid' ? drag.x : nx(r.kid);
     // The low end stops on the ground: the tilt is the angle that drops that end by the pivot's height.
     const dir = tip(r), reach = (dir > 0 ? nx(LAST) + 18 - px : px - (X0 - 18));
-    // ...and the high end stays in the picture: it rises at most 100 above the plank's level line.
+    // ...and the high end stays in the picture: it rises at most 90 above the plank's level line.
     const high = (dir > 0 ? px - (X0 - 18) : nx(LAST) + 18 - px);
     const deg = a => (Math.asin(Math.min(1, a)) * 180) / Math.PI;
-    const full = Math.min(20, deg(40 / Math.max(40, reach)), deg(100 / Math.max(100, high)));
+    const full = Math.min(20, deg(56 / Math.max(56, reach)), deg(90 / Math.max(90, high)));
     // Balanced: the plank wobbles and settles level, so a near miss reads differently from a load that stays down.
     const angle = !shown ? 0 : dir ? full * dir * ease : 4 * Math.sin(t * Math.PI * 3) * (1 - t);
     const L = LOADS[r.load];
     return (
       <g key={s}>
-        {earth(20, ground, W - 40, 22)}
+        {earth(20, ground, W - 40, 32)}
         <g transform={`rotate(${angle}, ${px}, ${y})`}>
-          {timber(X0 - 13, y, nx(LAST) + 13, y, 16)}
+          {timber(X0 - 13, y, nx(LAST) + 13, y, 24)}
           {Array.from({ length: LAST + 1 }, (_, n) => (
-            <rect key={n} id={`notch-${s}-${n}`} x={nx(n) - 1.5} y={y - 8} width="3" height="16" fill="#4e270b" />
+            <rect key={n} id={`notch-${s}-${n}`} x={nx(n) - 1.5} y={y - 12} width="3" height="24" fill="#4e270b" />
           ))}
-          <Drawn x={nx(0)} y={y - 12} textAnchor="middle" fontSize={L.size * 1.25} lift style={{ pointerEvents: 'none' }}>{L.emoji}</Drawn>
+          <Drawn x={nx(0)} y={y - 16} textAnchor="middle" fontSize={L.size * 1.25} lift style={{ pointerEvents: 'none' }}>{L.emoji}</Drawn>
           <g id={`kid-${s}`} onPointerDown={e => kidDown(s, e)} style={{ cursor: r.move === 'kid' ? 'grab' : test ? 'pointer' : 'default', touchAction: 'none' }}
             transform={`translate(${kx}, 0)`}>
-            <circle cx="0" cy={y - 32} r="28" fill="transparent" />
-            {r.move === 'kid' && <circle cx="0" cy={y - 32} r="26" fill="#334155" stroke="#64748b" strokeWidth="2" />}
-            <Drawn x="0" y={y - 12} textAnchor="middle" fontSize="48">🧒</Drawn>
+            <circle cx="0" cy={y - 48} r="58" fill="transparent" />
+            {r.move === 'kid' && <circle cx="0" cy={y - 48} r="66" fill="#334155" stroke="#64748b" strokeWidth="2" />}
+            <Drawn thing="child-sitting" x="0" y={y - 40} textAnchor="middle" dominantBaseline="middle" fontSize="108" lift />
           </g>
         </g>
         <g id={`pivot-${s}`} onPointerDown={e => r.move === 'pivot' && onDown(s, e)}
           style={{ cursor: r.move === 'pivot' ? 'grab' : 'default', touchAction: 'none' }} transform={`translate(${px}, 0)`}>
-          <rect x="-30" y={y + 4} width="60" height={ground - y} fill="transparent" />
-          {paint(r.move === 'pivot' ? '#0e93ad' : '#475569', <path d={`M 0 ${y + 8} L -26 ${ground} L 26 ${ground} Z`} />)}
+          <rect x="-42" y={y + 4} width="84" height={ground - y} fill="transparent" />
+          {paint(r.move === 'pivot' ? '#0e93ad' : '#475569', <path d={`M 0 ${y + 12} L -38 ${ground} L 38 ${ground} Z`} />)}
           {r.move !== 'pivot' && <path d={`M -14 ${ground - 4} h 28`} stroke="#334155" strokeWidth="3" />}
         </g>
       </g>
@@ -193,7 +193,7 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove} onPointerUp={onUp}
         style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <Art.Defs />
-        {night(W, H, plankY(0) + 50)}{rigs.length > 1 ? <g><clipPath id="second"><rect y={plankY(0) + 76} width={W} height={H} /></clipPath><g clipPath="url(#second)"><rect width={W} height={H} fill="#0b1224" />{night(W, H, plankY(1) + 50, 0)}</g></g> : null}
+        {night(W, H, plankY(0) + 70)}{rigs.length > 1 ? <g><clipPath id="second"><rect y={ROW} width={W} height={H} /></clipPath><g clipPath="url(#second)"><rect width={W} height={H} fill="#0b1224" />{night(W, H, plankY(1) + 70, 0)}</g></g> : null}
         {rigs.map(seesaw)}
       </svg>
     </Panel>
