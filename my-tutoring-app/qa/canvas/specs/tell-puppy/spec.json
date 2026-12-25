@@ -15,7 +15,8 @@
   "The third problem needs two words, a colour and a thing: 'ball' alone brings nothing more than a ball, and the cards hold a red ball, a blue ball and a red car.",
   "12-17: restyled onto the art kit (Art.Scene meadow, no life; Puppy hops in dust, tapped cards squash); goals and plays unchanged.",
   "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-  "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
+  "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
+  "2026-12-25: no real animal stands beside a cartoon one. A toy robot is in the window in place of a real duck."
  ],
  "serves": {
   "grades": [
@@ -26,7 +27,7 @@
    "choose"
   ],
   "mechanism": "a word tells someone what you see",
-  "summary": "Say the name of a thing in a window (or tap its picture) so Puppy, who cannot see over the fence, brings it: a ball, a banana among fruit, a red ball among balls and cars, a duck. Naming things out loud for a three-year-old."
+  "summary": "Say the name of a thing in a window (or tap its picture) so Puppy, who cannot see over the fence, brings it: a ball, a banana among fruit, a red ball among balls and cars, a robot. Naming things out loud for a three-year-old."
  },
  "problems": [
   {
@@ -129,19 +130,19 @@
   },
   {
    "params": {
-    "show": "duck",
+    "show": "robot",
     "cards": [
-     "duck",
+     "robot",
      "bear",
      "spoon"
     ]
    },
-   "ask": "Who is in the window? Tell Puppy.",
-   "goal": "Puppy brought the duck.",
+   "ask": "What is in the window? Tell Puppy.",
+   "goal": "Puppy brought the robot.",
    "proof": [
     {
      "do": "click",
-     "target": "#card-duck"
+     "target": "#card-robot"
     },
     {
      "do": "wait",
