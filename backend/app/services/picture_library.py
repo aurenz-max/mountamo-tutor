@@ -93,6 +93,8 @@ class PictureLibrary:
             for index in (i for i, stamp in zip(indexes, stamps) if stamp):
                 for p in json.loads(index.read_text(encoding="utf-8"))["pictures"]:
                     files.update({form["file"]: index.parent / form["file"] for form in p["forms"].values()})
+                    if p.get("scene"):
+                        continue  # made for an activity that names it, such as a child whose face is still blank
                     for word in {plain_word(w) for w in p["words"]}:
                         by_word.setdefault(word, []).append(p)
             self._by_word, self._files, self._stamps = by_word, files, stamps

@@ -121,7 +121,7 @@ function Display({ params, lumina }) {
   // The rope as a list of points: tied to the beam, down under each crate pulley, up over a beam pulley, and on.
   const ropePoints = () => {
     const pts = [];
-    const hands = { x: 590, y: 420 };
+    const hands = { x: 572, y: 387 };
     if (fixed.length === 0) {
       // No beam pulley: the rope is tied to the crate and lies slack along the ground to the worker.
       const edge = CX + CRATE_W / 2;
@@ -218,7 +218,7 @@ function Display({ params, lumina }) {
         <text x={TRAY.x + TRAY.w / 2} y={TRAY.y - 12} fill="#e2e8f0" stroke="#0b1224" strokeWidth="6" strokeLinejoin="round" paintOrder="stroke" fontSize="16" fontWeight="700" textAnchor="middle">pulleys</text>
 
         <g transform={shake}>
-          <Drawn x="600" y={GROUND - 4} fontSize="80" textAnchor="middle">🧑‍🔧</Drawn>
+          <Drawn thing="worker-pulling" x="606" y={GROUND - 20} fontSize="114" textAnchor="middle" />
         </g>
         <rect x="544" y="176" width="124" height="82" rx="12" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         <text x="606" y="202" fill="#cbd5e1" fontSize="15" fontWeight="600" textAnchor="middle">can pull</text>
@@ -228,9 +228,9 @@ function Display({ params, lumina }) {
         ))}
         {ropeM > 0 && (
           <g>
-            <circle cx="644" cy="350" r="22" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1.6" /><circle cx="644" cy="350" r="18.5" fill="#1e293b" />
-            <circle cx="644" cy="350" r={Math.max(5, 18 * (1 - pulled / ropeM))} fill="#b58a35" stroke="#ffe2a0" strokeWidth="1.4" />
-            <text x="644" y="392" fill="#e2e8f0" fontSize="15" fontWeight="600" textAnchor="middle">{ropeM} m rope</text>
+            <circle cx="644" cy="292" r="22" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1.6" /><circle cx="644" cy="292" r="18.5" fill="#1e293b" />
+            <circle cx="644" cy="292" r={Math.max(5, 18 * (1 - pulled / ropeM))} fill="#b58a35" stroke="#ffe2a0" strokeWidth="1.4" />
+            <text x="644" y="334" fill="#e2e8f0" fontSize="15" fontWeight="600" textAnchor="middle">{ropeM} m rope</text>
           </g>
         )}
 

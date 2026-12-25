@@ -54,13 +54,33 @@ function Display({ params, lumina }) {
   // Every frame of the story stands outside at the same place: a night sky, a far hill and grass.
   const ground = x => <g><path d={`M ${x + 2} ${FY + 106} q 60 -34 118 -8 q 46 -26 86 -4 V ${FY + FH - 16} q 0 14 -14 14 H ${x + 16} q -14 0 -14 -14 Z`} fill="#153f4a" stroke="#4fa3b8" strokeOpacity="0.5" strokeWidth="1.5" /><path d={`M ${x + 2} ${FY + 128} q 100 -14 204 0 V ${FY + FH - 16} q 0 14 -14 14 H ${x + 16} q -14 0 -14 -14 Z`} fill="#1a4d38" stroke="#5fd6a4" strokeOpacity="0.6" strokeWidth="1.5" />
     {[[30, 142], [92, 150], [150, 144], [186, 151]].map(([a, b]) => <path key={a} d={`M ${x + a} ${FY + b} l -3 -7 M ${x + a} ${FY + b} l 0 -9 M ${x + a} ${FY + b} l 3 -7`} stroke="#5fd6a4" strokeOpacity="0.6" strokeWidth="1.5" strokeLinecap="round" />)}</g>;
+  // The people of a story are drawn whole, doing what the frame says.
+  const cast = (q, all) => {
+    const has = e => all.some(o => o.pic === e);
+    if (q.pic === '😀') return has('🪁') ? 'curly-kite' : 'curly-ice-cream';
+    return { '😟': 'curly-worried', '😢': 'curly-sad', '👧': has('🏫') ? 'girl-walking' : 'girl-standing', '👦': 'boy-standing', '👩': 'woman-giving' }[q.pic];
+  };
+  const picture = (q, k, x, all) => {
+    const who = cast(q, all);
+    if (who) {
+      const h = (q.size || 48) * (q.pic === '👩' ? 2.45 : 2.1), foot = FY + (q.size < 40 ? 126 : 158), kite = who === 'curly-kite' && all.find(o => o.pic === '🪁'), from = who === 'curly-ice-cream' && all.some(o => o.pic === '👩');
+      return <g key={k} style={{ pointerEvents: 'none' }}>
+        {kite && <path d={`M ${x + q.x + h * 0.25} ${foot - h * 0.95} Q ${x + q.x + h * 0.42} ${foot - h * 0.95} ${x + kite.x - 4} ${FY + kite.y + 6}`} fill="none" stroke="#e2e8f0" strokeWidth="1.5" />}
+        <g transform={from ? `translate(${2 * (x + q.x)} 0) scale(-1 1)` : undefined}><Drawn thing={who} x={x + q.x} y={foot - h * 0.154} textAnchor="middle" fontSize={h / 1.3} /></g>
+      </g>;
+    }
+    // An ice cream that is not on the ground is in somebody's hand.
+    const mom = all.find(o => o.pic === '👩'), lee = all.find(o => o.pic === '😀'), held = q.pic === '🍦' && !q.rot && (mom || lee);
+    const at = held ? { x: held.x + (mom ? 40 : 28), y: mom ? 46 : 60, size: 38 } : q;
+    return <Drawn key={k} lift={q.pic === '⚽' || undefined} x={x + at.x} y={FY + at.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize={(at.size || 48) * (at.size >= 90 ? 1.1 : 1.2)}
+      transform={q.rot ? `rotate(${q.rot} ${x + q.x} ${FY + q.y})` : undefined} style={{ pointerEvents: 'none' }}>{q.pic}</Drawn>;
+  };
   const frame = (p, i) => {
     const x = fx(i), open = mode === 'fix' && i === last, on = mode === 'find' && marked === i;
     return <g key={i} id={'frame-' + (i + 1)} style={mode === 'find' ? { cursor: 'pointer' } : undefined} onClick={mode === 'find' ? () => setMarked(i) : undefined}>
       <rect x={x} y={FY} width={FW} height={FH} rx="14" fill={open ? '#0f172a' : '#142b52'} stroke={on ? '#22d3ee' : open ? '#64748b' : '#475569'} strokeWidth={on ? 5 : 2.5} strokeDasharray={open || on ? '8 6' : undefined} />
       {!open && <g style={{ pointerEvents: 'none' }}>{ground(x)}</g>}{open && <g style={{ pointerEvents: 'none' }} opacity="0.55">{ground(x)}</g>}
-      {(p.pics || []).map((q, k) => <Drawn key={k} lift={q.pic === '⚽' || undefined} x={x + q.x} y={FY + q.y + 2} textAnchor="middle" dominantBaseline="middle" fontSize={(q.size || 48) * (q.size >= 90 ? 1.1 : 1.2)}
-        transform={q.rot ? `rotate(${q.rot} ${x + q.x} ${FY + q.y})` : undefined} style={{ pointerEvents: 'none' }}>{q.pic}</Drawn>)}
+      {(p.pics || []).map((q, k) => picture(q, k, x, p.pics))}
       <circle cx={x + 22} cy={FY + 22} r="14" fill="#0f172a" stroke="#64748b" strokeWidth="2" />
       <text x={x + 22} y={FY + 23} textAnchor="middle" dominantBaseline="middle" fontSize="15" fontWeight="700" fill="#e2e8f0">{i + 1}</text>
       {open && !used && <circle cx={SLOT.x} cy={SLOT.y} r="40" fill="none" stroke="#475569" strokeWidth="2.5" strokeDasharray="6 5" />}

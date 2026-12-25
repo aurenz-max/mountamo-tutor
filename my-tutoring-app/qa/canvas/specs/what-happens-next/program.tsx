@@ -41,6 +41,8 @@ function Display({ params, lumina }) {
       <path d="M2 18.5 L3 15.5 L6 14.5 L9 16 L9.5 18.5 Z" fill="#dc2626" />
       {[[0, 13, -2, 10], [5, 11, 5, 8], [11, 11.5, 13, 9]].map(([x1, y1, x2, y2], j) => <line key={'t' + j} x1={x1} y1={y1} x2={x2} y2={y2} stroke="#7c4a1e" strokeWidth="1" />)}
     </g>;
+    // The child stands on the ground, or sits on the swing (the only place a child is drawn at 1.5).
+    if (g.e === '🧒' || g.e === '👧') { const swing = g.s === 1.5, h = swing ? 62 : 33 * (g.s || 1), foot = g.y + (swing ? 34 : 36); return <Drawn key={i} thing={g.e === '👧' ? 'girl-standing' : swing ? 'child-swinging' : 'child-standing'} x={g.x} y={foot - h * 0.154} textAnchor="middle" fontSize={h / 1.3} transform={g.rot ? `rotate(${g.rot} ${g.x} ${g.y})` : undefined} />; }
     return <Drawn key={i} x={g.e === '🚪' ? Math.max(20, g.x) : g.e === '🏠' || g.e === '☀️' ? Math.min(g.e === '🏠' ? 170 : 182, g.x) : g.x} y={g.e === '☀️' ? Math.max(21, g.y) : g.y} textAnchor="middle" dominantBaseline="central" fontSize={22 * (g.s || 1) * (g.e === '🚪' || g.e === '🏠' || g.e === '☀️' ? 0.9 : 1.15)} transform={g.rot ? `rotate(${g.rot} ${g.x} ${g.y})` : undefined}>{g.e}</Drawn>;
   };
   const frame = (x, y, k, dashed) => <g>
