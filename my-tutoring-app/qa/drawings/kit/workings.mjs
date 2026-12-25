@@ -6,22 +6,40 @@ import { at, circle } from './solids.mjs';
 import { M } from './materials.mjs';
 
 /** Takes parts out of a finished model: a heap of earth, a load that would hide the workings. Call it last. */
-export const without = (m, ...parts) => { m.solids = m.solids.filter(s => !parts.includes(s.part)); return m; };
+export const without = (m, ...parts) => { m.solids = m.solids.filter(s => !parts.includes(s.part)); m.solids.forEach((s, i) => { s.id = i; }); return m; };
 
 /** Pipes, or rods, from point to point with rounded joints. */
 export const pipe = (m, part, pts, r, mat = M.steel, n = 16) => m.part(part, () => { for (let i = 1; i < pts.length; i++) { m.rod(pts[i - 1], pts[i], r, mat, { n }); if (i < pts.length - 1) m.ball({ at: pts[i], r, mat }); } });
 /** Bent hoses or wires. */
-export const hoses = (m, part, runs, r, mat = M.steel) => m.part(part, () => { for (const pts of runs) m.hose({ pts, r, mat }); });
+export const hoses = (m, part, runs, r, mat = M.steel) => m.part(part, () => { for (const pts of runs) m.hose({ pts, r, mat, tag: part }); });
+/**
+ * What runs through a pipe or wire, as pale beads along `path`, for an inside that moves: oil, water, electricity. Without a break with `loop: n`
+ * (each bead goes on to the next one's place n times), or only from time a to time b with `during: [a, b]`, each taking `takes` of the movement.
+ * `t` is the time; nothing is drawn without it. They lie over the part they run in, or over the tags in `over`; a piece that hides them says `over: '<part> bead'`.
+ */
+export const flow = (m, part, path, { t, loop, during, takes = 0.12, gap, r, over = [part] }) => {
+  if (t === undefined) return;
+  const far = path.reduce((s, p, i) => [...s, i ? s[i - 1] + Math.hypot(...p.map((v, k) => v - path[i - 1][k])) : 0], []), all = far.at(-1);
+  const on = (d) => { const i = Math.max(1, far.findIndex(f => f >= d - 1e-9)), k = (d - far[i - 1]) / (far[i] - far[i - 1] || 1); return path[i].map((v, a) => path[i - 1][a] + (v - path[i - 1][a]) * k); };
+  const n = Math.max(1, Math.round(during ? ((during[1] - during[0]) / takes) * (all / gap) : all / gap)), mat = M.white, more = { over, tag: `${part} bead`, bead: true, noShadow: true };
+  m.part(part, () => { for (let i = 0; i < n; i++) {
+    if (loop) { m.ball({ at: on(((i + ((t * loop) % 1)) / n) * all), r, mat, loop, ...more }); continue; }
+    const a = during[0] + ((during[1] - during[0] - takes) * i) / Math.max(1, n - 1);
+    m.ball({ at: on(Math.max(0, Math.min(1, (t - a) / takes)) * all), r, mat, when: [+a.toFixed(4), +(a + takes).toFixed(4)], ...more });
+  } });
+};
+/** How far round, in degrees, a wheel with `n` equal marks has turned when it steps on by one mark `loop` times. */
+export const stepOf = (t, loop, n) => (loop ? ((t * loop) % 1) * (360 / n) : 0);
 
-/** A piston engine lying along x: block, head, `n` cylinder caps, oil pan, filters, and a fan at its front unless `fan: false`. */
-export function engine(m, { x: [a, b], y: [lo, hi], z = 0, w, n = 6, fan = true, part = 'engine' }) {
+/** `loop`: its cylinders go up and down that many times in a movement whose time is `t`. A piston engine lying along x: block, head, `n` cylinder caps, oil pan, filters, and a fan at its front unless `fan: false`. */
+export function engine(m, { x: [a, b], y: [lo, hi], z = 0, w, n = 6, fan = true, part = 'engine', t = 0, loop }) {
   const h = hi - lo, l = b - a, hw = w / 2, u = Math.min(l, h, w);
   m.part(part, () => {
     m.box({ x: [a + l * 0.06, b - l * 0.06], y: [lo, lo + h * 0.13], z: [z - hw * 0.62, z + hw * 0.62], bevel: u * 0.03, mat: M.dark });
     m.box({ x: [a, b], y: [lo + h * 0.13, lo + h * 0.62], z: [z - hw, z + hw], bevel: u * 0.05, r: u * 0.07, mat: M.steel });
     m.box({ x: [a + l * 0.04, b - l * 0.04], y: [lo + h * 0.62, lo + h * 0.88], z: [z - hw * 0.8, z + hw * 0.8], bevel: u * 0.05, r: u * 0.05, mat: M.dark });
     const p = l * 0.92 / n;
-    for (let i = 0; i < n; i++) { const x = a + l * 0.04 + p * (i + 0.5); m.move(at(x, lo + h * 0.88, z), () => m.ext({ pts: circle(Math.min(p * 0.38, hw * 0.55), 22), axis: 'y', from: 0, to: h * 0.12, bevel: u * 0.03, mat: M.worn })); m.rod([x, lo + h * 0.72, z + hw * 0.8], [x, lo + h * 0.72, z + hw * 1.08], p * 0.17, M.worn, { n: 10 }); }
+    for (let i = 0; i < n; i++) { const x = a + l * 0.04 + p * (i + 0.5); m.move(at(x, lo + h * 0.88, z), () => m.ext({ pts: circle(Math.min(p * 0.38, hw * 0.55), 22), axis: 'y', from: 0, to: h * (0.12 + (loop ? 0.06 * (1 + Math.sin(2 * Math.PI * (((t * loop) % 1) + (i % 4) / 4))) : 0)), bevel: u * 0.03, mat: M.worn, loop })); m.rod([x, lo + h * 0.72, z + hw * 0.8], [x, lo + h * 0.72, z + hw * 1.08], p * 0.17, M.worn, { n: 10 }); }
     m.rod([a + l * 0.08, lo + h * 0.72, z + hw * 1.14], [b - l * 0.08, lo + h * 0.72, z + hw * 1.14], h * 0.075, M.steel, { n: 14, bevel: u * 0.02 });
     for (const k of [0.3, 0.52]) m.rod([a + l * k, lo + h * 0.2, z + hw * 1.13], [a + l * k, lo + h * 0.48, z + hw * 1.13], hw * 0.13, M.worn, { n: 16, bevel: u * 0.02 });
     if (fan) { const x = a - u * 0.14, c = lo + h * 0.5, r = Math.min(h, w) * 0.52; m.rod([x, c, z], [a, c, z], u * 0.07, M.worn, { n: 14 }); for (let i = 0; i < 6; i++) { const q = (i / 6) * 2 * Math.PI, e = [Math.cos(q), Math.sin(q)], f = [-e[1], e[0]], s = u * 0.07; m.ext({ pts: [[0.12, -0.6], [1, -1.3], [1, 1.3], [0.12, 0.6]].map(([k, v]) => [-z + e[0] * r * k + f[0] * s * v, c + e[1] * r * k + f[1] * s * v]), axis: 'x', from: x - u * 0.03, to: x, mat: M.worn }); } }

@@ -1,7 +1,8 @@
 /** A front-loading washing machine, 60 cm wide and 85 cm tall. Centimetres; it stands on y = 0 and faces the child. */
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
-import { hoses, motor, pump, without } from '../../kit/workings.mjs';
+import { through } from '../../kit/parts.mjs';
+import { flow, hoses, motor, pump, stepOf, without } from '../../kit/workings.mjs';
 
 export const view = { from: [-82, 112, 190], to: [0, 41.5, 0], fov: 28, size: 900 };
 const white = paint('#e3e9f0', 0.65), pale = paint('#c4cfdb', 0.55), dark = paint('#26303f', 0.6), glass = { color: '#6fb7df', gloss: 1, clear: true };
@@ -36,20 +37,36 @@ export function build() {
 }
 
 // ── Views ────────────────────────────────────────────────────────────────────
+/** Where a thing in the drum is: it rides up the side that goes up, then falls back to the bottom. `u` goes up by 1 each time round. */
+function tumble(u, far) {
+  const k = u - Math.floor(u), up = 0.62, at0 = -1.9, top = 0.75, on = (a) => [far * Math.cos(a), far * Math.sin(a)];
+  if (k < up) return on(at0 + ((top - at0) * k) / up);
+  const f = (k - up) / (1 - up), a = on(top), b = on(at0);
+  return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f * f + 4 * f * (1 - f)];
+}
 /** The motor turns the drum with a belt round a big wheel. That wheel is at the back in a real one, and stays there here. */
-function inside(m) {
+function inside(m, t) {
   const [x, y] = C, z = -20;
-  m.part('wheel', () => m.move(at(x, y), () => { m.ext({ pts: circle(17, 48), holes: [0, 1, 2, 3, 4].map(i => circle(4.4, 20, 10 * Math.cos(i * 1.2566 + 0.3), 10 * Math.sin(i * 1.2566 + 0.3))), from: z - 3, to: z - 1, bevel: 0.4, mat: M.steel }); }));
+  // The drum goes round `turns` times while it washes. The wheel has five holes and the drum three ribs, so each has steps of its own.
+  const turns = 4, runs = t !== undefined, wheelLoop = runs ? turns * 5 : undefined, drumLoop = runs ? turns * 3 : undefined;
+  const level = runs ? through(t, [[0.56, -10], [0.72, -18.6], [0.84, -18.6], [1, -10]]) : -10;
+  m.part('wheel', () => m.move(at(x, y, 0, stepOf(t, wheelLoop, 5)), () => { m.ext({ pts: circle(17, 48), holes: [0, 1, 2, 3, 4].map(i => circle(4.4, 20, 10 * Math.cos(i * 1.2566 + 0.3), 10 * Math.sin(i * 1.2566 + 0.3))), from: z - 3, to: z - 1, bevel: 0.4, mat: M.steel, loop: wheelLoop }); }));
   motor(m, { from: [14, 9.4, -2], to: [14, 9.4, 17], r: 5.4, ribs: 5 });
   m.part('motor', () => m.rod([14, 9.4, -20], [14, 9.4, -5], 1.1, M.chrome, { n: 14 }));
   hoses(m, 'belt', [[[x + 17, y - 1, z], [x + 19.4, 9.4, z]], [[x - 8, y - 15.6, z], [13, 4.4, z]]], 0.8);
+  for (const path of [[[x + 17, y - 1, z], [x + 19.4, 9.4, z]], [[13, 4.4, z], [x - 8, y - 15.6, z]]]) flow(m, 'belt', path, { t, loop: wheelLoop, gap: 9, r: 1.1, over: ['body', 'belt'] });
+  // The body stands round all of this, so what is inside says that it is painted over it.
   m.part('drum', () => {
-    m.move(at(x, y), () => { m.ext({ pts: circle(21, 56), holes: [circle(19.6, 56)], from: -14, to: 20, bevel: 0.4, mat: M.steel, convex: false, tag: 'drum' });  });
+    m.move(at(x, y), () => { m.ext({ pts: circle(21, 56), holes: [circle(19.6, 56)], from: -14, to: 20, bevel: 0.4, mat: M.steel, convex: false, over: ['body', 'belt bead'], tag: 'drum' });  });
+    // The front ends of the ribs that carry the clothes up. A real rib runs to the back; a long one cannot be turned as a flat drawing.
+    for (let i = 0; i < 3; i++) m.move(at(x, y, 0, 30 + i * 120 + stepOf(t, drumLoop, 3)), () => m.ext({ pts: [[-2.6, -19.6], [2.6, -19.6], [0.8, -15.4], [-0.8, -15.4]], from: 16, to: 19, bevel: 0.4, mat: M.steel, over: ['body', 'drum'], tag: 'rib', loop: drumLoop }));
   });
-  m.part('water', () => m.move(at(x, y), () => { const p = []; for (let i = 0; i <= 24; i++) { const a = Math.PI * (1.17 + 0.66 * i / 24); p.push([19.4 * Math.cos(a), 19.4 * Math.sin(a)]); } m.ext({ pts: p, from: -12, to: 19, bevel: 0.4, mat: M.steel, over: 'drum', tag: 'water' }); }));
-  m.part('clothes', () => { for (const [cx, cy, r, cz] of [[-7, -3, 6.5, 10], [6, -3, 7, 9], [-1, 1, 6, 13], [3, 5, 5.5, 4]]) m.ball({ at: [x + cx, y + cy, cz], r, mat: M.white, over: ['drum', 'water'] }); });
+  m.part('water', () => m.move(at(x, y), () => { const p = [], end = Math.asin(level / 19.4); for (let i = 0; i <= 24; i++) { const a = Math.PI - end + ((Math.PI + 2 * end) * i) / 24; p.push([19.4 * Math.cos(a), 19.4 * Math.sin(a)]); } m.ext({ pts: p, from: -12, to: 19, bevel: 0.4, mat: M.steel, over: ['body', 'drum', 'rib', 'belt bead'], tag: 'water' }); }));
+  if (runs) { flow(m, 'water', [[-14, 72, 14], [-9, 54, 14], [-7, 26, 14]], { t, during: [0.8, 0.99], takes: 0.05, gap: 9, r: 1.2, over: ['body', 'drum', 'rib', 'water'] }); }
+  m.part('clothes', () => { [[0.05, 6.5, 10], [0.3, 7, 9], [0.55, 6, 13], [0.8, 5.5, 4]].forEach(([k, r, cz]) => { const [cx, cy] = tumble(k + (t ?? 0) * turns * 2, 19 - r); m.ball({ at: [x + cx, y + cy, cz], r, mat: M.white, over: ['body', 'drum', 'rib', 'water'] }); }); });
   pump(m, { x: [-22, -8], y: 9, z: 10, r: 4.4 });
   hoses(m, 'pump', [[[-2, 16.5, 8], [-3, 12, 9], [-7.5, 9.2, 10]], [[-22, 9, 10], [-26.5, 11, 6], [-27, 30, -10], [-27, 60, -24]]], 1.5);
+  if (runs) flow(m, 'pump', [[-22, 9, 10], [-26.5, 11, 6], [-27, 30, -10], [-27, 60, -24]], { t, during: [0.56, 0.76], takes: 0.09, gap: 9, r: 1.9, over: ['body', 'pump', 'drum', 'rib', 'water'] });
 }
 export const views = {
   topics: ['washing machine'],
@@ -67,6 +84,7 @@ export const views = {
   inside: {
     says: 'Water fills the drum. A motor spins it so the clothes tumble. Then a pump takes the dirty water away.',
     build: () => { const m = without(build(), 'clothes'); inside(m); return m; },
+    motion: { seconds: 9, frames: 72, slip: 3, build: (t) => { const m = without(build(), 'clothes'); inside(m, t); return m; } },
     shows: [
       { name: 'Drum', hue: 'purple', of: ['drum'], at: [-14, 52.7, 20], tells: 'It spins the clothes round.' },
       { name: 'Clothes', hue: 'pink', of: ['clothes'], at: [2, 42, 22], put: [66, 18], tells: 'They tumble in the soapy water.' },

@@ -1,6 +1,7 @@
 /** A 22-ton crawler excavator, facing left, lifting a full bucket. Metres; the front is -x and its left side faces the child. */
 import { Model, at, circle, rect, round, turnY } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
+import { flow, stepOf } from '../../kit/workings.mjs';
 import { EARTH, dice, heap, lump, pin, ram, through, trackShoes } from '../../kit/parts.mjs';
 
 export const view = { from: [-10.6, 5.0, 16.5], to: [-2.2, 2.75, 0], fov: 26, size: 1000 };
@@ -18,7 +19,7 @@ export const motion = { seconds: 11, frames: 66, turn: 14, build: (t) => { const
 
 /** What makes it move: the engine turns the pump, and the pump pushes oil through hoses into the rams.
  * The pump is at the near end of the engine so that a child sees it; on many machines this size it is at the far end. */
-function inside(m) {
+function inside(m, { on = HERE_ON, t, loop } = {}) {
   m.part('engine', () => {
     m.box({ x: [0.72, 1.5], y: [1.3, 1.72], z: [-1.05, 0.28], bevel: 0.03, r: 0.05, mat: M.steel });
     m.box({ x: [0.8, 1.42], y: [1.72, 1.98], z: [-1.0, 0.23], bevel: 0.03, r: 0.04, mat: M.dark });
@@ -30,28 +31,34 @@ function inside(m) {
     for (const z of [-0.1, -0.34]) m.rod([0.62, 1.34, z], [0.62, 1.62, z], 0.075, M.worn, { n: 20, bevel: 0.02 });
     // The exhaust goes up to the pipe on the cover, and the fan turns at the far end.
     m.rod([0.62, 1.86, -0.62], [0.72, 2.12, -0.62], 0.055, M.dark); m.rod([0.72, 2.12, -0.62], [1.3, 2.2, -0.62], 0.055, M.dark); m.rod([1.3, 2.18, -0.62], [1.3, 2.86, -0.62], 0.055, M.dark);
-    for (let i = 0; i < 8; i++) { const a = (i / 8) * 2 * Math.PI; m.rod([1.1, 1.72, -1.14], [1.1 + 0.42 * Math.cos(a), 1.72 + 0.42 * Math.sin(a), -1.14], 0.05, M.worn, { n: 8 }); }
+    for (let i = 0; i < 8; i++) { const a = ((i * 45 + stepOf(t, loop, 8)) * Math.PI) / 180; m.rod([1.1, 1.72, -1.14], [1.1 + 0.42 * Math.cos(a), 1.72 + 0.42 * Math.sin(a), -1.14], 0.05, M.worn, { n: 8, loop }); }
   });
   m.part('pump', () => {
     m.rod([1.1, 1.5, 0.28], [1.1, 1.5, 0.42], 0.17, M.steel, { n: 32, bevel: 0.02 });
     m.rod([1.1, 1.5, 0.42], [1.1, 1.5, 0.86], 0.27, M.steel, { n: 40, bevel: 0.05 });
     m.rod([1.1, 1.5, 0.86], [1.1, 1.5, 1.04], 0.19, M.dark, { n: 32, bevel: 0.04 });
-    for (let i = 0; i < 6; i++) { const a = (i / 6) * 2 * Math.PI; m.rod([1.1 + 0.2 * Math.cos(a), 1.5 + 0.2 * Math.sin(a), 0.86], [1.1 + 0.2 * Math.cos(a), 1.5 + 0.2 * Math.sin(a), 0.9], 0.03, M.worn, { n: 8 }); }
+    for (let i = 0; i < 6; i++) { const a = ((i * 60 + stepOf(t, loop, 6)) * Math.PI) / 180; m.rod([1.1 + 0.2 * Math.cos(a), 1.5 + 0.2 * Math.sin(a), 0.86], [1.1 + 0.2 * Math.cos(a), 1.5 + 0.2 * Math.sin(a), 0.9], 0.03, M.worn, { n: 8, loop }); }
   });
   m.part('hoses', () => {
-    const h = (pts, r = 0.035) => m.hose({ pts, r, mat: M.steel });
+    const h = (pts, r = 0.035) => m.hose({ pts, r, mat: M.steel, tag: 'oil' }), oil = (pts) => { h(pts); flow(m, 'hoses', pts, { t, loop, gap: 0.3, r: 0.05, over: ['oil'] }); };
     // From the pump to the valve under the driver, and on to the foot of the boom and its two rams.
-    for (const d of [0, 0.11]) h([[0.95, 1.62 + d, 0.66], [0.6, 1.72 + d, 0.6], [0.2, 1.62 + d, 0.3], [0.02, 1.5 + d, 0.1]]);
+    for (const d of [0, 0.11]) oil([[0.95, 1.62 + d, 0.66], [0.6, 1.72 + d, 0.6], [0.2, 1.62 + d, 0.3], [0.02, 1.5 + d, 0.1]]);
     m.box({ x: [-0.3, 0.04], y: [1.3, 1.62], z: [-0.16, 0.26], bevel: 0.03, r: 0.03, mat: M.steel });
     for (const z of [-0.14, -0.06]) h([[-0.2, 1.62, z], [-0.24, 1.86, z], on.boom(0.02, 0.36, z), on.boom(0.25, 0.42, z)], 0.03);
     h([on.boom(3.3, 1.22, -0.2), on.boom(3.2, 1.45, -0.14), on.boom(2.95, 1.5, -0.08)], 0.03);
     h([on.boom(5.2, 0.45, -0.2), on.boom(5.5, 0.36, -0.2), on.boom(5.95, 0.42, -0.2), on.stick(0.1, 0.62, -0.16), on.stick(0.5, 0.62, -0.08)], 0.03);
-    for (const z of [-0.4, 0.4]) h([[-0.3, 1.4, z * 0.4], [-0.5, 1.28, z * 0.8], [-0.72, 1.3, z], [-0.86, 1.42, z]]);
+    for (const z of [-0.4, 0.4]) oil([[-0.3, 1.4, z * 0.4], [-0.5, 1.28, z * 0.8], [-0.72, 1.3, z], [-0.86, 1.42, z]]);
   });
 }
 
 const facing = ({ boom, stick }) => { const a = turn(boom, 5.7, 0); return { boom: (x, y, z) => { const p = turn(boom, x, y); return [-0.16 - p[0], 1.78 + p[1], z]; }, stick: (x, y, z) => { const p = turn(stick, x, y); return [-0.16 - a[0] - p[0], 1.78 + a[1] + p[1], z]; } }; };
-const HERE = { boom: 33, stick: -72, bucket: -158 }, on = facing(HERE);
+const HERE = { boom: 33, stick: -72, bucket: -158 }, HERE_ON = facing(HERE), on = HERE_ON;
+/** With the covers off it digs in the air: down, curl, up, tip and back to where the still stands. */
+const work = (t) => ({
+  boom: through(t, [[0, 33], [0.2, 25], [0.42, 25], [0.66, 44], [0.8, 44], [1, 33]]),
+  stick: through(t, [[0, -72], [0.2, -48], [0.42, -76], [0.66, -48], [0.8, -48], [1, -72]]),
+  bucket: through(t, [[0, -158], [0.2, -80], [0.42, -160], [0.64, -160], [0.74, -50], [0.82, -50], [1, -158]]),
+});
 export const views = {
   whole: { says: 'An excavator digs with one long, strong arm.' },
   parts: {
@@ -70,6 +77,7 @@ export const views = {
   inside: {
     says: 'The engine turns the pump. The pump pushes oil through the hoses, and the oil moves the rams.',
     build: () => { const m = build({ load: false }); inside(m); return m; },
+    motion: { seconds: 9, frames: 54, turn: 14, travels: true, build: (t) => { const pose = work(t), m = build({ ...pose, load: false }); inside(m, { on: facing(pose), t, loop: 18 }); return m; } },
     shows: [
       { name: 'Engine', hue: 'amber', of: ['engine'], at: [1.11, 2.05, -0.3], tells: 'It makes the digger strong.' },
       { name: 'Pump', hue: 'purple', of: ['pump'], at: [1.1, 1.5, 0.9], tells: 'It pushes the oil along.' },
