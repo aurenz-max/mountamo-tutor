@@ -13,7 +13,8 @@
     "The bucket is drawn with one cell per unit it holds and shows the last scoop, so a part-empty bucket is seen, and a used fuel can goes dim.",
     "Problems: two spots hold a full bucket; one deep spot holds two full buckets (dig it twice); a bigger bucket where the deepest spot twice fails; three digs across two spots.",
     "After the first probe run: problem 3 has a fifth dig spot, so two random digs fill the truck less often.",
-    "12-24: a real digger, dump truck, bucket with teeth and fuel cans stand at night on earth over rock; the pump emoji is a drawn can. Only the drawing changed."
+    "12-24: a real digger, dump truck, bucket with teeth and fuel cans stand at night on earth over rock; the pump emoji is a drawn can. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

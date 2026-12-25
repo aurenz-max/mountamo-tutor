@@ -14,13 +14,13 @@
     "The bed is cut low so the empty space shows. No slot, number or mark says how many fit; the bed's length does.",
     "A lump too many sits on top, rolls off the back and goes home. It costs nothing, so the idea the canvas can judge is the stop: a truck with space left is not full.",
     "A drop anywhere over a truck, cab included, goes in the bed.",
-    "The machine art comes from digger-scoops/machine-art.tsx through inline-art.mjs; edit body.tsx, not program.tsx.",
     "No title, caption or word is drawn: a preschool child does not read, and the tutor says the ask.",
     "The last problem has two lumps in each truck and one full, so the number of lumps does not give the answer: full is about the space left.",
     "The truck with space is the blue left one in problem 4 and the red right one in problem 5.",
-    "12-17: restyled onto the art kit (Art.Scene meadow by day with a dug-earth patch, written in body.tsx; dust puffs at every drop); goals and plays unchanged.",
+    "12-17: restyled onto the art kit (Art.Scene meadow by day with a dug-earth patch, dust puffs at every drop); goals and plays unchanged.",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

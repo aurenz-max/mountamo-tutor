@@ -12,34 +12,17 @@ function Display({ params, lumina }) {
   // ---------- drawn parts (the night look) ----------
   // One plain shape in its own colour, lit from above, with a bright line of its own hue.
   const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;
-  const tyre = (cx, cy, r, key) => (
-    <g key={key} transform={`translate(${cx} ${cy})`} style={{ pointerEvents: 'none' }}>
-      <circle r={r} fill="#141b2b" stroke="#8ea3c7" strokeWidth={Math.max(1.2, r * 0.07)} />
-      <circle r={r * 0.86} fill="none" stroke="#33415c" strokeWidth={r * 0.16} strokeDasharray={`${r * 0.2} ${r * 0.14}`} />
-      <circle r={r * 0.6} fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="1" />
-      <circle r={r * 0.42} fill="#475569" />
-      {r > 8 ? [0, 72, 144, 216, 288].map(a => <circle key={a} cy={-r * 0.3} r={r * 0.07} fill="#e2e8f0" transform={`rotate(${a})`} />) : null}
-      <circle r={r * 0.15} fill="#e2e8f0" />
-    </g>
-  );
-  // A lorry's cab facing right: raked windscreen, door, lamp and bumper. (x, y) is its top left corner.
-  const cab = (x, y, w, h, color = '#2563eb') => (
-    <g transform={`translate(${x} ${y})`}>
-      {paint(color, <path d={`M 0 ${h} V 6 Q 0 0 6 0 H ${w * 0.62} Q ${w * 0.7} 0 ${w * 0.74} 5 L ${w * 0.88} ${h * 0.46} L ${w * 0.96} ${h * 0.52} Q ${w} ${h * 0.55} ${w} ${h * 0.62} V ${h} Z`} />)}
-      <path d={`M ${w * 0.2} ${h * 0.46} V ${h * 0.14} H ${w * 0.6} Q ${w * 0.65} ${h * 0.14} ${w * 0.67} ${h * 0.18} L ${w * 0.78} ${h * 0.46} Z`} fill="#17466b" stroke="#a5dcff" strokeWidth="1.6" strokeLinejoin="round" />
-      <path d={`M ${w * 0.27} ${h * 0.42} L ${w * 0.4} ${h * 0.18} H ${w * 0.5} L ${w * 0.37} ${h * 0.42} Z`} fill="#e0f2fe" opacity="0.45" />
-      <path d={`M ${w * 0.16} ${h * 0.1} V ${h * 0.92} M ${w * 0.56} ${h * 0.46} V ${h * 0.92}`} stroke="#0b1224" strokeOpacity="0.45" strokeWidth="1.4" fill="none" />
-      <rect x={w * 0.4} y={h * 0.55} width={w * 0.11} height={Math.max(1.6, h * 0.045)} rx="1" fill="#e2e8f0" />
-      <circle cx={w * 0.92} cy={h * 0.7} r={h * 0.075} fill="#fff3b0" stroke="#fde68a" strokeWidth="1" />
-      <rect x={w * 0.8} y={h * 0.88} width={w * 0.26} height={h * 0.12} rx="2" fill={Art.fill.metal} stroke="#e2e8f0" strokeWidth="0.8" />
-    </g>
-  );
-  // A lorry's tipping bed, cut open so the load can be seen and counted: a painted steel frame round a dark inside.
-  const bed = (x, y, w, h, color = '#d98a10') => (
+  // The kit's truck wheel, its middle at (cx, cy).
+  const tyre = (cx, cy, r, key) => <Machine key={key} part="truck/wheel" pin="hub" x={cx} y={cy} s={r * 2} />;
+  // The kit's flat-fronted cab, facing right, filling this box.
+  const cab = (x, y, w, h) => <Machine part="truck/flat-cab-blue" x={x} y={y} w={w} h={h} />;
+  // An open steel box seen with its near side off, so what it holds can be counted; (x, y, w, h) is that side.
+  const bed = (x, y, w, h) => (
     <g>
-      {paint(color, <path d={`M ${x - 3} ${y} H ${x + w} V ${y + h} H ${x + 5} Q ${x} ${y + h} ${x - 1} ${y + h - 6} Z`} />)}
-      <rect x={x + 3} y={y + 3.5} width={w - 6} height={h - 8} rx="3" fill="#0d1526" stroke="#0b1224" strokeOpacity="0.6" />
-      <path d={`M ${x} ${y + h + 3} H ${x + w + 4}`} stroke="#64748b" strokeWidth="5" strokeLinecap="round" />
+      <Machine part="truck/rail" x={x + 2} y={y + h} w={w + 14} h={8} />
+      <path d={`M ${x} ${y} l 9 -6 h ${w} v ${h} l -9 6 h ${-w} Z`} fill="#64748b" stroke="#c9d6ea" strokeWidth="1.2" strokeLinejoin="round" />
+      <path d={`M ${x + 9} ${y - 3.5} h ${w - 3} V ${y + h - 5} H ${x + 9} Z`} fill="#1b2538" />
+      <rect x={x} y={y} width={w} height={h} fill="#0d1526" fillOpacity="0.72" stroke="#aebdd4" strokeWidth="2.6" />
     </g>
   );
   // One scoop of a loose material: a rough lump with its lit and its shaded side. r is about half its width.
@@ -173,7 +156,7 @@ function Display({ params, lumina }) {
     scoop(574 + (i % dumpCols) * 23, GROUND - 12 - Math.floor(i / dumpCols) * 23, 'd' + i));
 
   const slots = holds != null ? holds : 0;
-  const bedW = slots * 24 + 10, cabW = 42, truckW = bedW + cabW;
+  const bedW = slots * 24 + 10, cabW = 50, truckW = bedW + cabW;
   const tx = 214 + along * (548 - truckW - 214);
   const truck = (
     <g id="truck" onClick={driveOne} style={{ cursor: !book ? 'pointer' : 'default' }}>
@@ -184,8 +167,8 @@ function Display({ params, lumina }) {
           ? scoop(tx + 17 + i * 24, GROUND - 32, 't' + i)
           : <circle key={'t' + i} cx={tx + 17 + i * 24} cy={GROUND - 32} r="10" fill="none" stroke="#c08a48" strokeWidth="1.5" strokeDasharray="3 3" />
       ))}
-      {cab(tx + bedW + 1, GROUND - 66, cabW, 53)}
-      {tyre(tx + 18, GROUND - 11, 11)}{tyre(tx + bedW + 22, GROUND - 11, 11)}
+      {cab(tx + bedW + 2, GROUND - 62, cabW - 2, 56)}
+      {tyre(tx + 18, GROUND - 10, 10.5)}{tyre(tx + bedW + 22, GROUND - 10, 10.5)}
     </g>
   );
 
@@ -195,7 +178,7 @@ function Display({ params, lumina }) {
     const x = 26 + i * 58, y = 14, done = i < driven;
     return (
       <g key={'trip' + i} opacity={done ? 1 : 0.9}>
-        <rect x={x} y={y + 6} width="28" height="16" rx="3" fill={done ? '#d98a10' : 'none'} stroke="#ffd766" strokeWidth="2" strokeDasharray={done ? undefined : '4 3'} />
+        <rect x={x} y={y + 6} width="28" height="16" rx="3" fill={done ? '#7f8ca1' : 'none'} stroke="#d5e0f0" strokeWidth="2" strokeDasharray={done ? undefined : '4 3'} />
         <rect x={x + 28} y={y} width="14" height="22" rx="3" fill={done ? '#2563eb' : 'none'} stroke="#60a5fa" strokeWidth="2" strokeDasharray={done ? undefined : '4 3'} />
         <circle cx={x + 8} cy={y + 26} r="4.5" fill={done ? '#cbd5e1' : 'none'} stroke="#cbd5e1" strokeWidth="1.5" />
         <circle cx={x + 34} cy={y + 26} r="4.5" fill={done ? '#cbd5e1' : 'none'} stroke="#cbd5e1" strokeWidth="1.5" />
@@ -216,12 +199,12 @@ function Display({ params, lumina }) {
     return (
       <button key={s} id={'truck-' + s} type="button" onClick={() => pickTruck(s)}
         style={{ height: 56, borderRadius: 12, border: '2px solid ' + (on ? '#fbbf24' : '#475569'), background: on ? 'rgba(251,191,36,0.14)' : '#1e293b', padding: '0 8px', cursor: canChange ? 'pointer' : 'default', opacity: canChange ? 1 : 0.5 }}>
-        <svg width={s * 15 + 26} height="36" viewBox={'0 0 ' + (s * 15 + 26) + ' 36'}>
+        <svg width={s * 15 + 30} height="36" viewBox={'0 0 ' + (s * 15 + 30) + ' 36'}>
           <Art.Defs />
-          {paint('#d98a10', <rect x="1" y="6" width={s * 15 + 4} height="18" rx="3" />)}
+          <Machine part="truck/rail" x={2} y={21} w={s * 15 + 6} h={7} /><rect x="1" y="5" width={s * 15 + 4} height="18" rx="2" fill="#7f8ca1" stroke="#d5e0f0" strokeWidth="1.2" />
           {Array.from({ length: s }, (_, i) => <circle key={i} cx={10 + i * 15} cy="15" r="5.5" fill="#0d1526" />)}
-          {cab(s * 15 + 5, 1, 18, 24)}
-          {tyre(10, 29, 6)}{tyre(s * 15 + 14, 29, 6)}
+          {cab(s * 15 + 5, 2, 22, 27)}
+          {tyre(10, 29, 5.5)}{tyre(s * 15 + 14, 29, 5.5)}
         </svg>
       </button>
     );

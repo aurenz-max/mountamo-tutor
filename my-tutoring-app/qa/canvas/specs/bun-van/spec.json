@@ -14,7 +14,8 @@
     "At rest the slip and the crate show only the two facts (8 x 7 and 8 x 5). No trays, no totals and no picture of the groups, because a picture of the trays would tell the child that each one is short.",
     "Misrules are computed: the bare difference of the changed factors (2), and one bun for each tray or one tray only (8). Neither equals the answer in any problem.",
     "In problems 2 and 3 the baker can open the van: one tray per group, and the cart is dealt tray by tray. Three more buns finish one tray of four; two buns taken off fix one tray of seven and the others still hang over. Problems 1, 4 and 5 have no baker. Check judges the cart only.",
-    "What changes: more in each group, then fewer in each group (from a ten fact), then more groups, then a new fact with no support."
+    "What changes: more in each group, then fewer in each group (from a ten fact), then more groups, then a new fact with no support.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

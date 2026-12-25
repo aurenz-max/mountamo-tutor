@@ -5,13 +5,12 @@ function Display({ params, lumina }) {
   // 'flatten' (a bumpy road). params.machines: three of 'excavator', 'truck', 'crane', 'roller', in parking order.
   // It stands in the kit's Art.Scene (a meadow by day, the site dug to dirt, a paved lot for the parked machines); a tap
   // on a parking place puffs dust.
-  // ---- machine art: written in qa/canvas/specs/digger-scoops/machine-art.tsx and copied into each PK program; edit it there ----
+  // ---- machine art ----
   // Every machine faces right and is drawn in its own units: x from 0 at its back, y = 0 is the ground, up is negative.
   const MA = (() => {
     const dark = '#1c1917', np = { pointerEvents: 'none' };
     const defs = () => <defs>
       <linearGradient id="maShade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.35" /><stop offset="0.35" stopColor="#fff" stopOpacity="0.04" /><stop offset="0.7" stopColor="#000" stopOpacity="0.08" /><stop offset="1" stopColor="#000" stopOpacity="0.38" /></linearGradient>
-      <linearGradient id="maGlass" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#f0f9ff" /><stop offset="0.5" stopColor="#7dd3fc" /><stop offset="1" stopColor="#0369a1" /></linearGradient>
       <linearGradient id="maSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
       <linearGradient id="maDirt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#48301b" /><stop offset="1" stopColor="#2d1d0f" /></linearGradient>
       <radialGradient id="maLump" cx="0.36" cy="0.28" r="0.8"><stop offset="0" stopColor="#b98351" /><stop offset="0.55" stopColor="#8a5a30" /><stop offset="1" stopColor="#55341a" /></radialGradient>
@@ -40,18 +39,6 @@ function Display({ params, lumina }) {
       {d > 0 && <path d={`M ${x + w} ${y} l ${ex} ${ey} v ${h - rx / 2} l ${-ex} ${-ey} Z`} fill="#000" opacity="0.35" />}
       <rect x={x} y={y} width={w} height={h} rx={rx} fill={fill} /><rect x={x} y={y} width={w} height={h} rx={rx} fill="url(#maShade)" stroke={dark} strokeOpacity="0.55" strokeWidth="1.2" />
     </g>; };
-    const tyre = (cx, r, rot = 0) => <g transform={`translate(${cx} ${-r})`}>
-      <circle r={r} fill="#1f2937" stroke="#0b0f19" strokeWidth="2" />
-      <g transform={`rotate(${rot})`}>{Array.from({ length: 16 }, (_, i) => <rect key={i} x="-2" y={-r - 1} width="4" height="5" fill="#0b0f19" transform={`rotate(${i * 22.5})`} />)}
-        <circle r={r * 0.58} fill="#d4d4d8" /><circle r={r * 0.58} fill="url(#maShade)" />
-        {[0, 60, 120, 180, 240, 300].map(a => <circle key={a} cx={Math.cos(a * Math.PI / 180) * r * 0.38} cy={Math.sin(a * Math.PI / 180) * r * 0.38} r={r * 0.08} fill="#52525b" />)}
-        <circle r={r * 0.2} fill="#52525b" /></g>
-      <path d={`M ${-r * 0.84} ${-r * 0.26} A ${r * 0.88} ${r * 0.88} 0 0 1 ${-r * 0.2} ${-r * 0.86}`} fill="none" stroke="#9ca3af" strokeWidth="2" opacity="0.6" />
-    </g>;
-    const driver = (x, y, s) => <Drawn x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">👷</Drawn>;
-    // A hydraulic ram: a dark sleeve and a bright rod.
-    const ram = (a, b) => { const m = { x: a.x + (b.x - a.x) * 0.55, y: a.y + (b.y - a.y) * 0.55 }; return <g strokeLinecap="round"><line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#e5e7eb" strokeWidth="4" /><line x1={a.x} y1={a.y} x2={m.x} y2={m.y} stroke="#3f3f46" strokeWidth="8" /><line x1={a.x} y1={a.y - 1.5} x2={m.x} y2={m.y - 1.5} stroke="#71717a" strokeWidth="2" /></g>; };
-    const pin = (p, r) => <g><circle cx={p.x} cy={p.y} r={r} fill="#3f3f46" stroke={Art.line('#3f3f46')} strokeWidth="1" /><circle cx={p.x - r * 0.2} cy={p.y - r * 0.2} r={r * 0.42} fill="#d4d4d8" /></g>;
     // One lump of dirt.
     const lump = (r, rot = 0) => <g transform={`rotate(${rot})`}>
       <path d={`M ${-r} ${r * 0.1} Q ${-r} ${-r * 0.7} ${-r * 0.42} ${-r * 0.86} Q ${r * 0.05} ${-r * 1.08} ${r * 0.5} ${-r * 0.82} Q ${r * 1.02} ${-r * 0.5} ${r} ${r * 0.12} Q ${r * 0.98} ${r * 0.74} ${r * 0.4} ${r * 0.9} Q ${-r * 0.1} ${r * 1.04} ${-r * 0.55} ${r * 0.86} Q ${-r * 0.98} ${r * 0.66} ${-r} ${r * 0.1} Z`} fill="url(#maLump)" stroke="#3f2611" strokeWidth="2" />
@@ -61,124 +48,53 @@ function Display({ params, lumina }) {
     const pile = (w, h, fill) => <g><path d={`M ${-w / 2} 4 C ${-w * 0.46} ${-h * 0.3} ${-w * 0.36} ${-h * 0.34} ${-w * 0.3} ${-h * 0.56} C ${-w * 0.24} ${-h * 0.86} ${-w * 0.12} ${-h * 0.8} ${-w * 0.04} ${-h} C ${w * 0.08} ${-h * 1.08} ${w * 0.16} ${-h * 0.72} ${w * 0.26} ${-h * 0.66} C ${w * 0.36} ${-h * 0.56} ${w * 0.38} ${-h * 0.3} ${w / 2} 4 Z`} fill={fill || "url(#maLump)"} stroke="#3f2611" strokeWidth="2" strokeLinejoin="round" />
       {[[-0.24, 0.3, 4], [0.02, 0.72, 4], [0.2, 0.4, 5], [-0.06, 0.4, 3], [0.3, 0.12, 4], [-0.12, 0.14, 4]].map(([x, y, r], i) => <circle key={i} cx={x * w} cy={-y * h} r={Math.min(r, h * 0.1)} fill={i % 2 ? '#a8a29e' : '#5b3a1c'} />)}</g>;
 
-    // The excavator. Its bucket hangs from the wrist (wx, wy); two-bone arm, elbow up. ba: bucket turn in degrees
-    // (0 mouth facing the machine, 80 curled up to carry, -50 open to drop). load: dirt in the bucket.
-    const excavator = o => {
-      const Y = '#fbbf24', B = { x: 122, y: -68 }, L1 = 140, L2 = 112;
-      const wx = o.wx ?? 246, wy = o.wy ?? -84, ba = o.ba ?? 30, rot = o.rot || 0;
-      const d = Math.min(L1 + L2 - 2, Math.max(50, Math.hypot(wx - B.x, wy - B.y))), a = Math.atan2(wy - B.y, wx - B.x);
-      const t1 = a - Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));
-      const E = { x: B.x + L1 * Math.cos(t1), y: B.y + L1 * Math.sin(t1) }, Wp = { x: B.x + d * Math.cos(a), y: B.y + d * Math.sin(a) };
-      const t2 = Math.atan2(Wp.y - E.y, Wp.x - E.x), deg = r => r * 180 / Math.PI;
-      const at = (p, t, x, y) => ({ x: p.x + x * Math.cos(t) - y * Math.sin(t), y: p.y + x * Math.sin(t) + y * Math.cos(t) });
-      return <g>
-        {shadow(76, 100)}
-        <rect x="8" y="-40" width="150" height="36" rx="18" fill="#18181b" />
-        <rect x="0" y="-36" width="150" height="36" rx="18" fill="#27272a" stroke="#0b0f19" strokeWidth="2" />
-        {Array.from({ length: 13 }, (_, i) => { const x = 10 + ((i * 10 + rot * 0.3) % 130 + 130) % 130; return <g key={i}><rect x={x} y="-38" width="6" height="5" fill="#52525b" /><rect x={x} y="-3" width="6" height="5" fill="#52525b" /></g>; })}
-        <rect x="14" y="-27" width="122" height="18" rx="9" fill="#52525b" /><rect x="14" y="-27" width="122" height="18" rx="9" fill="url(#maShade)" />
-        {[[18, 12], [132, 12], [46, 8], [75, 8], [104, 8]].map(([x, r]) => <g key={x}><circle cx={x} cy="-18" r={r} fill="#3f3f46" stroke="#cbd5e1" /><circle cx={x} cy="-18" r={r * 0.4} fill="#a1a1aa" /></g>)}
-        {slab(46, -48, 60, 12, '#3f3f46', 2, 0)}
-        {slab(-10, -90, 36, 42, '#57534e', 10)}
-        {slab(10, -90, 124, 42, Y, 7)}
-        {[0, 1, 2, 3].map(i => <rect key={i} x="20" y={-82 + i * 6} width="28" height="3" rx="1.5" fill="#78350f" opacity="0.8" />)}
-        <path d="M 10 -56 H 134 V -51 H 10 Z" fill="#1c1917" opacity="0.75" />
-        {ram({ x: 112, y: -54 }, at(B, t1, 64, -8))}
-        {slab(54, -148, 56, 60, Y, 7)}
-        <path d="M 62 -140 H 95 Q 104 -140 104 -130 V -100 H 62 Z" fill="url(#maGlass)" stroke={dark} strokeWidth="2" />
-        {driver(82, -116, 30)}
-        <path d="M 67 -138 l 10 0 l -8 18 l -2 0 Z" fill="#fff" opacity="0.5" />
-        <rect x="76" y="-160" width="14" height="7" rx="3" fill="#f97316" />
-        <path transform={`translate(${B.x} ${B.y}) rotate(${deg(t1)})`} d={`M -8 8 C 26 -8 48 -42 76 -44 C 104 -44 124 -16 ${L1} -9 L ${L1} 9 C 122 3 100 -20 78 -20 C 56 -20 38 6 6 14 Z`} fill={Y} stroke={Art.line(Y)} strokeWidth="2" strokeLinejoin="round" />
-        <path transform={`translate(${B.x} ${B.y}) rotate(${deg(t1)})`} d={`M -4 2 C 28 -14 50 -42 76 -42 C 104 -41 122 -14 ${L1} -7`} fill="none" stroke="#fef3c7" strokeWidth="3" opacity="0.75" />
-        {ram(at(B, t1, 70, -44), at(E, t2, -24, -6))}
-        <path transform={`translate(${E.x} ${E.y}) rotate(${deg(t2)})`} d={`M -30 -8 L 4 -15 L ${L2} -7 V 7 L 4 12 Z`} fill={Y} stroke={Art.line(Y)} strokeWidth="2" strokeLinejoin="round" />
-        <path transform={`translate(${E.x} ${E.y}) rotate(${deg(t2)})`} d={`M -26 -6 L 4 -13 L ${L2} -5`} fill="none" stroke="#fef3c7" strokeWidth="3" opacity="0.75" />
-        {ram(at(E, t2, 14, -16), at(E, t2, L2 - 14, -12))}
-        {pin(B, 8)}{pin(E, 8)}
-        <g transform={`translate(${Wp.x} ${Wp.y}) rotate(${ba})`}>
-          {o.load && <g transform="translate(-13 26)">{lump(o.loadR || 22, 20)}</g>}
-          <path d="M -7 -9 L 13 -10 C 46 -4 56 30 38 50 C 24 62 0 62 -22 55 L -16 44 C 4 46 18 42 22 30 C 24 18 12 6 -7 2 Z" fill="#57534e" stroke={Art.line('#57534e')} strokeWidth="2" strokeLinejoin="round" />
-          <path d="M -7 2 C 12 6 24 18 22 30 C 18 42 4 46 -16 44 L -12 30 Z" fill="#78716c" opacity={o.load ? 0.25 : 0.95} />
-          <path d="M 13 -8 C 42 -2 52 28 36 47" fill="none" stroke="#d6d3d1" strokeWidth="2.5" opacity="0.7" />
-          {[0, 1, 2].map(i => <path key={i} d={`M ${-14 + i * 8} ${52 + i} l -13 5 l 9 5 Z`} fill="#d6d3d1" stroke={Art.line('#d6d3d1')} strokeWidth="1" />)}
-        </g>
-        {pin(Wp, 6)}
-      </g>;
-    };
+    // The machines are the library's own, in the kit's pieces (qa/drawings/machines): Digger bends, Machine is one piece.
+    // The excavator. Its bucket hangs from the wrist (wx, wy). ba: bucket turn in degrees (0 mouth facing the machine,
+    // 80 curled up to carry, -50 open to drop). load: dirt in the bucket.
+    const excavator = o => <g>{shadow(116, 90)}<Digger x={118} y={-4} s={28} reach={{ x: o.wx ?? 246, y: o.wy ?? -84 }} curl={o.ba ?? 30} full={!!o.load} /></g>;
 
     // The dump truck, in layers so dirt can be drawn inside the bed. Bed: hinge at (8, -50); in bed units x runs
     // 0..bw and y = 0 is the floor. The near side is cut low, so everything in the bed shows.
-    const truckLen = bw => bw + 124;
+    const U = 34, BEDS = [3.5, 3.9, 4.8, 5.2, 6.8, 8.5];
+    const truckLen = bw => bw + 144;
+    const wheel = (x, rot, far) => <Machine part={far ? 'truck/far-wheel' : 'truck/wheel'} pin="hub" x={far ? x + 17 : x} y={far ? -27 : -17} s={U} turn={far ? 0 : rot} />;
     const truckBase = o => {
-      const bw = o.bw, c = o.color || '#2563eb', X = bw + 24, rot = o.rot || 0;
-      const axles = [34, 82, ...(bw > 230 ? [130] : [])];
-      const cab = `M ${X} -36 V -112 Q ${X} -118 ${X + 6} -118 H ${X + 48} Q ${X + 58} -118 ${X + 64} -84 L ${X + 84} -78 Q ${X + 90} -76 ${X + 90} -68 V -36 Z`;
+      const bw = o.bw, X = bw + 28, rot = o.rot || 0, axles = [34, 82, ...(bw > 230 ? [130] : [])], front = X + 64;
       return <g>
-        {shadow(truckLen(bw) / 2, truckLen(bw) * 0.56)}
-        {slab(10, -48, bw + 98, 13, '#3f3f46', 2, 0)}
-        {slab(X - 12, -100, 8, 60, '#a1a1aa', 3, 0)}
-        <path d={cab} fill={c} stroke={Art.line(c)} strokeOpacity="0.6" strokeWidth="1.5" /><path d={cab} fill="url(#maShade)" />
-        <path d={`M ${X + 10} -108 H ${X + 46} Q ${X + 51} -106 ${X + 57} -82 H ${X + 10} Z`} fill="url(#maGlass)" stroke={dark} strokeWidth="2" />
-        {driver(X + 30, -92, 26)}
-        <path d={`M ${X + 13} -106 h 9 l -7 16 h -2 Z`} fill="#fff" opacity="0.5" />
-        <path d={`M ${X + 8} -74 V -42 H ${X + 52} V -74`} fill="none" stroke={dark} strokeOpacity="0.45" strokeWidth="1.5" /><rect x={X + 40} y="-66" width="9" height="3" rx="1.5" fill="#e5e7eb" />
-        <rect x={X + 60} y="-70" width="22" height="3" fill={dark} opacity="0.4" /><rect x={X + 60} y="-63" width="22" height="3" fill={dark} opacity="0.4" />
-        <circle cx={X + 88} cy="-54" r="16" fill="url(#maGlow)" /><circle cx={X + 85} cy="-54" r="6" fill="#fef9c3" stroke="#78716c" strokeWidth="1.5" />
-        {slab(X + 70, -42, 24, 10, '#d4d4d8', 3, 0)}
-        {axles.map(x => <g key={x}>{tyre(x, 22, rot)}</g>)}{tyre(X + 46, 22, rot)}
-        <path d={`M ${X + 18} -24 A 28 28 0 0 1 ${X + 74} -24`} fill="none" stroke={c} strokeWidth="6" />
+        {shadow(truckLen(bw) / 2, truckLen(bw) * 0.54)}
+        {[...axles, front].map(x => <g key={x}>{wheel(x, 0, true)}</g>)}
+        <Machine part="truck/rail" x={12} y={-44} w={bw + 60} h={18} />
+        <Machine part={o.color === '#dc2626' ? 'truck/cab-red' : 'truck/cab-blue'} x={X} y={-5} s={28} />
+        {[...axles, front].map(x => <g key={x}>{wheel(x, rot)}</g>)}
       </g>;
     };
     const bedAt = (tilt, body) => <g transform={`translate(8 -50) rotate(${tilt || 0})`}>{body}</g>;
-    const bedBack = o => { const { bw } = o, bh = o.bh || 56, c = o.bed || '#f59e0b', d = `M 0 0 L -10 ${-bh} L -2 ${-bh - 7} H ${bw + 8} V 0 Z`; return <g>
-      <path d={d} fill={c} /><path d={d} fill="#000" opacity="0.5" />
-      <path d={`M -10 ${-bh} L -2 ${-bh - 7} H ${bw + 8} L ${bw} ${-bh} Z`} fill="#fff" opacity="0.16" />
-    </g>; };
-    const bedFront = o => { const { bw } = o, bh = o.bh || 56, lip = o.lip ?? 18, c = o.bed || '#f59e0b'; return <g style={np}>
-      {slab(bw, -bh - 12, 9, bh + 12, c, 2)}
-      {slab(bw, -bh - 22, 88, 9, c, 3)}
-      <path d={`M -14 ${-bh - 2} H -5 L 7 0 H -1 Z`} fill={c} stroke={Art.line(c)} strokeOpacity="0.6" strokeWidth="1.2" />
-      <rect x="0" y={-lip} width={bw} height={lip} fill={c} /><rect x="0" y={-lip} width={bw} height={lip} fill="url(#maShade)" stroke={dark} strokeOpacity="0.55" strokeWidth="1.2" />
-      <rect x="0" y={-lip - 4} width={bw} height="5" rx="2" fill="#fde68a" opacity="0.9" />
-      <rect x="-2" y="0" width={bw + 12} height="6" rx="2" fill="#57534e" />
-    </g>; };
-    const dumpTruck = o => <g>{truckBase(o)}{bedAt(o.tilt, <g>{bedBack(o)}{o.inside}{bedFront(o)}</g>)}</g>;
+    const bed = (bw, side) => { const m = bw / U, L = BEDS.reduce((a, b) => (Math.abs(b - m) < Math.abs(a - m) ? b : a)); return <g transform={`scale(${m / L} 1)`}><Machine part={`truck/bed-${L}-${side}`} x={9} y={0} s={U} /></g>; };
+    const bedBack = o => bed(o.bw, 'back');
+    const bedFront = o => bed(o.bw, 'front');
+    const dumpTruck = o => <g>{truckBase(o)}{o.tilt ? <g strokeLinecap="round"><path d={`M ${o.bw * 0.72} -40 L ${8 + o.bw * 0.8 * Math.cos(o.tilt * Math.PI / 180)} ${-46 + o.bw * 0.8 * Math.sin(o.tilt * Math.PI / 180)}`} stroke="#475569" strokeWidth="9" /><path d={`M ${o.bw * 0.72} -40 L ${8 + o.bw * 0.8 * Math.cos(o.tilt * Math.PI / 180)} ${-46 + o.bw * 0.8 * Math.sin(o.tilt * Math.PI / 180)}`} stroke="#e8eef8" strokeWidth="5" /></g> : null}{bedAt(o.tilt, <g>{bedBack(o)}{o.inside}{bedFront(o)}</g>)}</g>;
 
-    // The crane truck: a telescoping boom from (54, -74) to the tip, then a rope and a hook.
+    // The crane truck: a boom of four sections that slide out from (79, -57) to the tip, then a rope and a hook.
     const crane = o => {
-      const c = '#dc2626', P = { x: 54, y: -74 }, tip = { x: o.tx ?? 178, y: o.ty ?? -150 }, rope = o.rope ?? 40, rot = o.rot || 0;
-      const L = Math.hypot(tip.x - P.x, tip.y - P.y), t = Math.atan2(tip.y - P.y, tip.x - P.x) * 180 / Math.PI;
+      const s = 22, P = { x: 79, y: -57 }, tip = { x: o.tx ?? 178, y: o.ty ?? -150 }, rope = o.rope ?? 40;
+      const L = Math.hypot(tip.x - P.x, tip.y - P.y), c = (tip.x - P.x) / L, d = (P.y - tip.y) / L, angle = Math.atan2(d, c) * 180 / Math.PI, out = Math.max(0, L - 5 * s) / 3;
+      const ram = { x: P.x + c * 3 * s + d * 0.32 * s, y: P.y - d * 3 * s + c * 0.32 * s };
       return <g>
-        {shadow(92, 112)}
-        {slab(4, -50, 178, 18, '#52525b', 3)}
-        {slab(134, -100, 48, 62, c, 8)}
-        <path d="M 144 -93 H 170 Q 176 -92 177 -70 H 144 Z" fill="url(#maGlass)" stroke={dark} strokeWidth="2" />{driver(160, -80, 24)}
-        <circle cx="182" cy="-48" r="15" fill="url(#maGlow)" /><circle cx="180" cy="-48" r="5.5" fill="#fef9c3" />
-        {slab(24, -80, 62, 32, c, 5)}{slab(8, -74, 22, 26, '#57534e', 4)}
-        <path d="M 34 -56 H 84" stroke="#fef2f2" strokeWidth="4" opacity="0.7" />
-        {[30, 70, 152].map(x => <g key={x}>{tyre(x, 21, rot)}</g>)}
-        <g transform={`translate(${P.x} ${P.y}) rotate(${t})`}>
-          {[[0, 9], [L * 0.38, 7], [L * 0.7, 5]].map(([x, h], i) => <g key={i}><rect x={x - 6} y={-h} width={i === 2 ? L * 0.3 + 6 : L * 0.4} height={h * 2} rx="3" fill={i === 1 ? '#fbbf24' : '#f59e0b'} stroke="#92400e" strokeWidth="1.5" /><rect x={x - 6} y={-h} width={i === 2 ? L * 0.3 + 6 : L * 0.4} height={h * 2} rx="3" fill="url(#maShade)" /></g>)}
-        </g>
-        {ram({ x: 80, y: -70 }, { x: P.x + (tip.x - P.x) * 0.32, y: P.y + (tip.y - P.y) * 0.32 + 6 })}
-        {pin(P, 8)}{pin(tip, 6)}
-        <line x1={tip.x} y1={tip.y} x2={tip.x} y2={tip.y + rope} stroke="#1f2937" strokeWidth="2.5" />
-        <g transform={`translate(${tip.x} ${tip.y + rope})`}><rect x="-7" y="-8" width="14" height="14" rx="3" fill="#fbbf24" stroke={Art.line('#fbbf24')} strokeWidth="1.5" /><path d="M 0 6 V 12 A 8 8 0 1 1 -8 18" fill="none" stroke="#1f2937" strokeWidth="4" strokeLinecap="round" /></g>
+        {shadow(108, 116)}
+        <Machine part="crane/base" pin="heel" x={P.x} y={P.y} s={s} />
+        {[3, 2, 1, 0].map(i => <g key={i}><Machine part={`crane/boom-${i + 1}`} pin="heel" x={P.x + c * out * i} y={P.y - d * out * i} s={s} angle={angle} /></g>)}
+        <path d={`M ${P.x + 29} ${P.y + 12} L ${ram.x} ${ram.y}`} stroke="#e8eef8" strokeWidth="4" strokeLinecap="round" /><path d={`M ${P.x + 29} ${P.y + 12} L ${(P.x + 29 + ram.x) / 2} ${(P.y + 12 + ram.y) / 2}`} stroke="#475569" strokeWidth="7" strokeLinecap="round" />
+        <Machine part="crane/top" pin="heel" x={P.x} y={P.y} s={s} />
+        <path d={`M ${tip.x} ${tip.y} V ${tip.y + rope - 6}`} stroke="#cbd5e1" strokeWidth="2.5" />
+        <Machine part="crane/hook" pin="rope" x={tip.x} y={tip.y + rope - 8} s={30} />
       </g>;
     };
 
-    // The road roller: a steel drum in front, a tyre behind.
-    const roller = o => { const c = '#f97316', rot = o.rot || 0; return <g>
-      {shadow(82, 100)}
-      {slab(34, -138, 78, 9, c, 4)}<rect x="40" y="-130" width="6" height="60" fill="#d6d3d1" /><rect x="100" y="-130" width="6" height="60" fill="#d6d3d1" />
-      {driver(72, -100, 32)}<path d="M 96 -72 L 88 -94" stroke="#1f2937" strokeWidth="5" strokeLinecap="round" />
-      {slab(8, -78, 104, 40, c, 9)}{[0, 1, 2].map(i => <rect key={i} x="18" y={-68 + i * 8} width="26" height="3.5" rx="1.5" fill="#7c2d12" />)}
-      {tyre(38, 30, rot)}
-      <g transform="translate(134 -38)"><circle r="38" fill="#9ca3af" stroke="#cbd5e1" strokeWidth="2.5" /><circle r="38" fill="url(#maShade)" /><circle r="30" fill="none" stroke="#6b7280" strokeWidth="2" />
-        <g transform={`rotate(${rot})`}>{[0, 90].map(a => <path key={a} d="M -27 0 H 27" stroke="#8b93a0" strokeWidth="2.5" transform={`rotate(${a})`} />)}</g>
-        <circle r="9" fill="#374151" /><circle r="4" fill="#d1d5db" /><path d="M -33 -13 A 35 35 0 0 1 -8 -34" fill="none" stroke="#f3f4f6" strokeWidth="3" opacity="0.8" /></g>
-      <path d="M 104 -82 H 176 V -38 H 140" fill="none" stroke="#f97316" strokeWidth="9" strokeLinejoin="round" />
+    // The road roller: a steel drum in front, its middle at x = 134, and tyres behind.
+    const roller = o => { const at = { pin: 'drum', x: 134, y: -27, s: 34 }; return <g>
+      {shadow(86, 98)}
+      <Machine part="roller/drum" {...at} /><Machine part="roller/face" {...at} turn={o.rot || 0} />
+      <Machine part="roller/yoke" {...at} /><Machine part="roller/body" {...at} />
     </g>; };
 
     // Keyframes: [[time, a, b, ...], ...] read at time t with a soft start and stop.
@@ -194,7 +110,7 @@ function Display({ params, lumina }) {
     flatten: { who: 'roller', says: 'a bumpy road' },
   };
   const NAMES = { excavator: 'excavator', truck: 'dump truck', crane: 'crane', roller: 'road roller' };
-  const WIDTH = { excavator: 286, truck: 250, crane: 190, roller: 174 };
+  const WIDTH = { excavator: 286, truck: 274, crane: 224, roller: 174 };
   const job = JOBS[params.job] ? params.job : 'dig', who = JOBS[job].who;
   const park = (Array.isArray(params.machines) ? params.machines : ['truck', 'excavator', 'crane']).filter((m, i, a) => NAMES[m] && a.indexOf(m) === i).slice(0, 3);
 
@@ -345,7 +261,7 @@ function Display({ params, lumina }) {
           {front}
         </g>
         {park.map((m, i) => {
-          const s = { excavator: 0.56, truck: 0.76, crane: 0.8, roller: 0.82 }[m], away = run && run.m === m;
+          const s = { excavator: 0.6, truck: 0.7, crane: 0.8, roller: 0.92 }[m], away = run && run.m === m;
           return <g key={m} id={'park-' + m} style={{ cursor: 'pointer' }} onClick={() => tap(m)}>
             <rect x={cx(i)} y={CY} width={CW} height={CH} rx="16" fill="#334155" stroke="#94a3b8" strokeWidth="2.5" />
             <rect x={cx(i)} y={CY} width={CW} height={CH} rx="16" fill={Art.fill.shade} opacity="0.6" />

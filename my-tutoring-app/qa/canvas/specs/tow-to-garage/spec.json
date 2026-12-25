@@ -16,7 +16,8 @@
     "Problem 4 rounds up with no map, so a child who has just learned to keep the digit cannot keep it every time.",
     "Problems 1, 4 and 5 have no map and no Send: nothing on screen answers back. The goal reads the dial only, so a child who is sure can Check without sending.",
     "The program computes the misrules: the digit one less, and rounded up anyway; on a number that rounds up, never rounds up, and later digits kept.",
-    "12-24: the spanner on the garage sign is the library drawing. Only the drawing changed."
+    "12-24: the spanner on the garage sign is the library drawing. Only the drawing changed.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

@@ -17,7 +17,8 @@
     "Ladder step 4 'both reach the same line' is drawn as two parking boxes at the same plank, one above the other.",
     "Ladder step 5 kept as written: one Let go only; after it the knob locks, so the pull that was pushed is the one judged.",
     "eval 11-29: notches 22px apart (were 14px; a drag 20px off picked the next notch); truck starts further right, boxes 2-5",
-    "eval 11-29: striped wallpaper and a rail on the wall above the floor (was plain)"
+    "eval 11-29: striped wallpaper and a rail on the wall above the floor (was plain)",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {

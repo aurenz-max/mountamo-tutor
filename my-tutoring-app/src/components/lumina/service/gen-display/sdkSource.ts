@@ -799,6 +799,71 @@ function DrawnScene({ scene, w, h, box, layers, onReady, children }) {
 }
 
 // ---------------------------------------------------------------------------------------------------------------
+// Machines (12-25): the library's machines in pieces, seen from the side and facing right, for a page in which one bends,
+// tips, carries or is any length (qa/drawings/machines). A piece turns about its pin like the real one.
+// ---------------------------------------------------------------------------------------------------------------
+const lxMachines = {};
+function useMachines(group) {
+  const again = React.useState(0)[1];
+  React.useEffect(() => {
+    if (lxMachines[group]) return;
+    const name = 'machines-' + group, on = (e) => { if (e.detail.name === name && e.detail.art) { lxMachines[group] = e.detail.art.pieces; again((n) => n + 1); } };
+    window.addEventListener('lumina-drawn', on);
+    if (window.lumina && window.lumina.drawn) window.lumina.drawn(name);
+    return () => window.removeEventListener('lumina-drawn', on);
+  }, [group]);
+  return lxMachines[group] || null;
+}
+const lxDeg = 180 / Math.PI;
+// Three ways to place a piece: s (units to a metre) with its pin at x, y, turned to an angle; to, from pin to pin between two
+// points; or w and h, the box the thing itself fills (only one of them keeps its shape).
+function Machine({ part, x, y, s, pin, angle, turn, to, w, h, id, style }) {
+  const [group, name] = part.split('/'), art = useMachines(group), p = art && art[name], EDGE = 0.14; // the glow round it, in metres
+  if (!p) return null;
+  const X = x || 0, Y = y || 0;
+  let place;
+  if (to) {
+    const a = p.pins.heel, b = p.pins.tip, l0 = Math.hypot(b[0] - a[0], b[1] - a[1]), l = Math.hypot(to.x - X, to.y - Y);
+    place = 'translate(' + X + ' ' + Y + ') rotate(' + Math.atan2(to.y - Y, to.x - X) * lxDeg + ') scale(' + l / l0 + ' ' + (s || l / l0) + ') rotate(' + -Math.atan2(b[1] - a[1], b[0] - a[0]) * lxDeg + ') translate(' + -a[0] + ' ' + -a[1] + ')';
+  } else if (w || h) {
+    const iw = p.w - 2 * EDGE, ih = p.h - 2 * EDGE, kx = w ? w / iw : h / ih, ky = h ? h / ih : w / iw;
+    place = 'translate(' + X + ' ' + Y + ') scale(' + kx + ' ' + ky + ') translate(' + -EDGE + ' ' + -EDGE + ')';
+  } else {
+    const a = p.pins[pin || 'o'], deg = (turn || 0) + (angle == null ? 0 : (p.turned || 0) - angle);
+    place = 'translate(' + X + ' ' + Y + ') rotate(' + deg + ') scale(' + (s || 1) + ') translate(' + -a[0] + ' ' + -a[1] + ')';
+  }
+  return <g id={id} style={Object.assign({ pointerEvents: 'none' }, style)}><image href={p.src} width={p.w} height={p.h} preserveAspectRatio="none" transform={place} /></g>;
+}
+// A whole excavator standing at x, y. reach is where its wrist is; the arm bends to get there. curl turns the bucket: 0 hangs open
+// toward the machine, 80 holds a load. elbow fixes that joint too, and the arm is drawn from joint to joint.
+function Digger({ x, y, s, reach, curl, full, elbow, bucket }) {
+  const art = useMachines('digger');
+  if (!art) return null;
+  const pins = art.house.pins, S = s || 28, heel = { x: x + (pins.heel[0] - pins.o[0]) * S, y: y + (pins.heel[1] - pins.o[1]) * S };
+  const long = (p) => Math.hypot(p.pins.tip[0] - p.pins.heel[0], p.pins.tip[1] - p.pins.heel[1]) * S, L1 = long(art.boom), L2 = long(art.stick);
+  const want = reach || { x: heel.x + L1 * 0.95, y: heel.y - S }, far = Math.hypot(want.x - heel.x, want.y - heel.y) || 1, d = elbow ? far : Math.max(L1 - L2 + 4, Math.min(L1 + L2 - 4, far));
+  const wrist = { x: heel.x + (want.x - heel.x) * d / far, y: heel.y + (want.y - heel.y) * d / far };
+  const up = Math.atan2(heel.y - wrist.y, wrist.x - heel.x) + Math.acos(Math.max(-1, Math.min(1, (L1 * L1 + d * d - L2 * L2) / (2 * L1 * d))));
+  const bend = elbow || { x: heel.x + L1 * Math.cos(up), y: heel.y - L1 * Math.sin(up) };
+  const a1 = Math.atan2(heel.y - bend.y, bend.x - heel.x), a2 = Math.atan2(bend.y - wrist.y, wrist.x - bend.x), a3 = (-90 - (curl == null ? 40 : curl)) / lxDeg;
+  const at = (p, a, u, v) => ({ x: p.x + S * (u * Math.cos(a) - v * Math.sin(a)), y: p.y - S * (u * Math.sin(a) + v * Math.cos(a)) });
+  const bar = (a, b, w, c) => <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={c} strokeWidth={w * S} strokeLinecap="round" />;
+  const ram = (a, b, r) => { const m = { x: a.x + (b.x - a.x) * 0.58, y: a.y + (b.y - a.y) * 0.58 }; return <g>{bar(a, b, r * 1.1, '#eaf1fb')}{bar(a, m, r * 2.5, '#ffe28a')}{bar(a, m, r * 1.9, '#a87a0c')}</g>; };
+  const p0 = at(wrist, a2, -0.45, 0), p1 = at(wrist, a3, 0.02, 0.42), dx = p1.x - p0.x, dy = p1.y - p0.y, l = Math.hypot(dx, dy) || 1, q = Math.sqrt(Math.max(0.01, 0.36 - Math.pow(Math.min(1.18, l / S) / 2, 2))) * S;
+  const j = { x: p0.x + dx / 2 + dy / l * q, y: p0.y + dy / 2 - dx / l * q };
+  return <g style={{ pointerEvents: 'none' }}>
+    <Machine part="digger/tracks" x={x} y={y} s={S} />
+    {bucket === false ? null : <g><Machine part={full ? 'digger/bucket-full' : 'digger/bucket'} pin="heel" x={wrist.x} y={wrist.y} s={S} angle={a3 * lxDeg} />{bar(j, p1, 0.17, '#ffd34d')}{bar(j, p1, 0.12, '#a87a0c')}</g>}
+    <Machine part="digger/stick" x={bend.x} y={bend.y} to={wrist} s={S} />
+    {bucket === false ? null : <g>{ram(at(bend, a2, 0.46, 0.56), j, 0.078)}{bar(p0, j, 0.17, '#ffd34d')}{bar(p0, j, 0.12, '#a87a0c')}</g>}
+    {elbow ? null : ram(at(heel, a1, 2.72, 1.42), at(bend, a2, -0.72, 0.3), 0.09)}
+    <Machine part="digger/boom" x={heel.x} y={heel.y} to={bend} s={S} />
+    {ram(at(heel, 0, 0.62, -0.42), at(heel, a1, 2.35 * Math.hypot(bend.x - heel.x, bend.y - heel.y) / L1, 0.62), 0.085)}
+    <Machine part="digger/house" x={x} y={y} s={S} />
+  </g>;
+}
+
+// ---------------------------------------------------------------------------------------------------------------
 // Drawn things (12-23): <Drawn> is an svg <text> that shows Lumina's own drawing of the thing when its child is an emoji
 // we have drawn (components/lumina/things). Same props, same place, same size as the text. All or none on a page: when
 // one emoji has no drawing, or the drawings do not come, every Drawn shows its emoji, since one drawing among emoji is a
@@ -1214,7 +1279,7 @@ function useBuild(opts) {
 /** The names a display may use without declaring them, in the order the page destructures them. */
 export const SDK_NAMES = ['svgPoint', 'Handle', 'Panel', 'Row', 'Stack', 'Text', 'Slider', 'Choice', 'Button', 'Readout', 'Plane', 'NumberLine', 'Bars', 'Table', 'Formula', 'PALETTE',
   'useVoice', 'useHeard', 'useVoiceHeard', 'heardWord', 'playNote', 'playDrum', 'playSound', 'useBeat', 'steadyTaps', 'Buddy',
-  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Drawn', 'Spin', 'Views', 'Live3D', 'Art'];
+  'useDragDrop', 'useDraw', 'shapeOf', 'crossOf', 'encloses', 'settleStack', 'useHold', 'useKeys', 'settleBlocks', 'buildTop', 'useBuild', 'DrawnScene', 'Machine', 'Digger', 'Drawn', 'Spin', 'Views', 'Live3D', 'Art'];
 
 /** The kit's source: the core, the art kit, and the names published on window for the page to destructure. */
 export const SDK_SOURCE = SPIN_SOURCE + SDK_CORE + 'const ART_PIECES = ' + JSON.stringify(ART_PIECES) + ';\n' + ART_SOURCE + '\nwindow.LuminaDisplay = { ' + SDK_NAMES.join(', ') + ' };\n';
@@ -1249,6 +1314,8 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - settleBlocks(pieces, { ground, cols }): gravity for a build. Each piece drops until it rests on the ground or a standing piece; it stays when its middle is over what holds it (a plank on two banks stays, a plank with one end on a bank falls in) and falls when what holds it is a cap or round. Returns the pieces with row, fell, on (ids under it), side.
 - buildTop(pieces, { ground, cols }): what a build does, to judge it in lumina.goal: { top (solid height per column), built (height built above the ground per column), height, filled(col, row), open(col, fromRow, toRow) (nothing there: water still flows, a boat gets under), path(fromCol, toCol, step) (a car rolls across along the tops, never climbing more than step) }. Judge what the build does (the car gets across and the fish swim under), never one layout, so every build that does the job is met.
 - DrawnScene({ scene, w, h, box: { x, y, w }, layers: { name: { time, hide: [part], x, y, size, ms, use, at: [x, z], z } }, onReady, children }): a scene of real machines drawn in 3D, in place of the svg and Art.Scene. time is the moment of the layer's movement (0 to 1, and on past 1 for the next round), so the program runs the machine or lets the child's hand run it; hide names the parts not there yet; x and y (percent) and size move the whole layer over ms. When any layer has use, only those are drawn, in order, each showing the drawing it names, so one drawing can stand in several places; at puts it that many metres along the scene's own axes, dx and dy move it with a hand, and a layer with a higher z is painted over the others. Children are SVG in a w by h viewBox on top, or a function given place(x, z, y), which turns metres into a point there. Only the scenes in public/drawn-scenes exist.
+- Digger({ x, y, s, reach: { x, y }, curl, full, elbow: { x, y }, bucket }): a real excavator seen from the side, facing right, as SVG inside your svg. x, y is the ground under its middle and s how many units a metre is (28 is a digger about 140 long). Its arm bends by itself so that its wrist is at reach (up to 8.5 metres from its cab); curl turns the bucket from 0 (open, hanging) to 80 (holding a load), full puts earth in it, bucket={false} leaves it off, and elbow says where that joint is too. Use it for every excavator that moves; never draw one by hand.
+- Machine({ part, x, y, s, pin, turn, w, h }): a real vehicle or a piece of one, seen from the side, facing right. Whole ones: 'cars/dump-truck', 'cars/tow-truck', 'cars/flatbed-truck', 'cars/box-truck', 'cars/pickup-truck', 'cars/car'. For a truck of any length: 'truck/cab-red' (or blue, yellow: with a hood), 'truck/flat-cab-blue' (or red), 'truck/rail' to stretch under the bed, 'truck/wheel' with pin="hub", which turns with turn. Place it with s (units to a metre) and its ground middle at x, y, or give w or h (or both, which stretches it) and its top left corner.
 - Spin({ id, thing, yaw, pitch, low, high, idle, zoom, turnTo: 'front'|'side'|'back'|'top'|'underneath'|{ yaw, pitch }, onTurn: ({ side, yaw, pitch, held }) => void, riders: { slot: thing }, marks: [slot], onTap: (slot | 'thing' | null) => void, onRest: ([slots in view]) => void, label }): one real thing drawn in 3D that the child turns by dragging, to see its front, sides, back, top and underneath. side is what faces the child now, for lumina.scene or a goal such as "find its back". yaw is how far from its front it starts, in degrees; low and high limit how far down and up the child can look (-28 and 78); idle turns it slowly until it is touched; turnTo turns it to a side by itself. Use it once in a canvas, in a square space at least 300 wide. thing is one of excavator, dump-truck, fire-truck, robot, elephant, tiger, lion, dog, dinosaur, frog, rabbit, penguin; no others exist. The excavator also has places where a small animal (frog, rabbit, penguin) stands as a rider, hidden or in view as it turns: slot is one of top (on the cab), near (the cab side), far and far-end (the other side), back, front (under the arm). A rider in view is #<id>-<slot> once it rests; marks puts a white disc under one, to show the child's own pick.
 - Views({ id, thing, view: 'whole'|'parts'|'inside', lit: name|null, onTap: (name|null, point) => void, onReady: ({ whole, parts, inside }: [{ name, color }]) => void, children }): one thing drawn whole, with one colour for each part, or with its inside showing; changing view fades from one to the next. The child taps a part, in the whole thing too (each has the id <id>-<name>, such as part-water-tank); pass the name back as lit to light it and dim the rest, and call lumina.say({ part: name, of: thing, view }) so the tutor says its name and one short sentence about it. No name is written on it. Its things are the ones in things/views.json; no others exist. Use it once in a canvas, as its picture.
 - Live3D({ thing, w, h, options, onReady: (handle) => void, onFail: (error) => void, children }): live 3D that moves and answers the child's hand. handle's methods are the thing's own. Children lie over the picture at the same size and let the finger through, so give an element the child acts on style pointerEvents: 'auto'. The next problem gets the same handle, so onReady must set everything. Without onFail a device that cannot draw it shows an error. Each thing is made for one canvas (public/live-canvas); do not use it in a new one.

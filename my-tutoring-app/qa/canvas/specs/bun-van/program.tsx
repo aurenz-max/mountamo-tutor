@@ -79,40 +79,20 @@ function Display({ params, lumina }) {
       </g>
     );
   };
-  const wheel = x => (
-    <g key={x}>
-      <circle cx={x} cy="304" r="29" fill="#1c1917" stroke="#44403c" strokeWidth="2" />
-      <circle cx={x} cy="304" r="17" fill="#cbd5e1" /><circle cx={x} cy="304" r="17" fill="url(#shade)" />
-      {[0, 60, 120].map(a => <line key={a} x1={x} y1="291" x2={x} y2="317" stroke="#475569" strokeWidth="3" transform={`rotate(${a} ${x} 304)`} />)}
-      <circle cx={x} cy="304" r="5" fill="#475569" />
-    </g>
-  );
+  const wheel = x => <Machine part="van/wheel" pin="hub" x={x} y={304} s={64} />;
   const van = (
-    <g>
+    <g transform="translate(2 27) scale(0.92)">
       <ellipse cx="232" cy="332" rx="212" ry="9" fill="#000" opacity="0.4" />
-      <polygon points="28,70 42,54 334,54 320,70" fill="#f1f5f9" />
-      <polygon points="320,70 334,54 334,120 320,130" fill="#94a3b8" />
-      <path d="M 320 128 L 366 128 Q 382 130 392 152 L 408 196 Q 430 202 432 222 L 432 300 L 320 300 Z" fill="#0e7490" stroke="#083344" strokeWidth="2" />
-      <path d="M 332 142 H 362 Q 372 144 380 160 L 393 194 H 332 Z" fill="#bae6fd" stroke="#083344" strokeWidth="2" />
-      <path d="M 340 190 L 356 146 H 366 L 352 190 Z" fill="#fff" opacity="0.4" />
-      <rect x="28" y="70" width="292" height="230" rx="6" fill="#0891b2" stroke="#083344" strokeWidth="2" />
-      <rect x="28" y="70" width="292" height="230" rx="6" fill="url(#shade)" />
-      <path d="M 320 128 L 366 128 Q 382 130 392 152 L 408 196 Q 430 202 432 222 L 432 300 L 320 300 Z" fill="url(#shade)" />
-      {[40, 308].map(x => [84, 120, 160, 200, 240, 284].map(y => <circle key={x + '-' + y} cx={x} cy={y} r="2" fill="#083344" />))}
-      <rect x="336" y="208" width="18" height="5" rx="2" fill="#e2e8f0" />
-      <circle cx="424" cy="232" r="18" fill="#fde68a" opacity="0.18" /><circle cx="424" cy="232" r="9" fill="#fde68a" stroke="#083344" strokeWidth="2" />
-      <rect x="414" y="276" width="26" height="12" rx="4" fill="#64748b" />
-      <rect x="24" y="286" width="404" height="16" rx="3" fill="#083344" />
-      {/* the open side of the van, with the shut crate in it */}
-      <rect x="56" y="96" width="236" height="166" rx="8" fill="#0f172a" stroke="#083344" strokeWidth="3" />
+      <Machine part="van/box" pin="front" x={320} y={300} s={71} /><Machine part="van/flat-cab-teal" x={337} y={324} s={71} />
+      {/* the shut crate in its open side */}
       <polygon points="78,142 92,128 284,128 270,142" fill="#d9a066" stroke="#451a03" strokeWidth="1" />
       <polygon points="270,142 284,128 284,240 270,254" fill="#78350f" stroke="#451a03" strokeWidth="1" />
       {[0, 1, 2, 3].map(i => <rect key={i} x="78" y={142 + i * 28} width="192" height="28" fill="#a16207" stroke="#451a03" strokeWidth="1" />)}
       <rect x="78" y="142" width="192" height="112" fill="url(#shade)" />
       <rect x="102" y="160" width="144" height="74" rx="6" fill="#f8fafc" stroke="#451a03" strokeWidth="1.5" />
       <text x="174" y="198" textAnchor="middle" fontSize="32" fontWeight="700" fill="#0f172a">{`${vanTrays} × ${vanEach}`}</text>
-      <text x="174" y="222" textAnchor="middle" fontSize="16" fill="#44403c">buns</text>
-      {[104, 366].map(wheel)}
+      <text x="174" y="223" textAnchor="middle" fontSize="17.5" fill="#44403c">buns</text>
+      {wheel(104)}{wheel(388)}
     </g>
   );
   return (

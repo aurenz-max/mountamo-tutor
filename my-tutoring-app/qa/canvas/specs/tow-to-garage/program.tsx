@@ -36,49 +36,21 @@ function Display({ params, lumina }) {
   const canSend = tow === null && reads > 0; // the map stays shut until the child has set a garage
   const send = () => { setSeen(true); setTow(reads); };
 
-  // ---- shapes shared by the roadside and the map ----
-  const wheel = (x, r) => (
-    <g transform={`translate(${x} ${-r})`}>
-      <circle r={r} fill="#111827" /><circle r={r * 0.62} fill="#9ca3af" /><circle r={r * 0.62} fill="url(#tgShade)" />
-      {[0, 60, 120].map(a => <line key={a} x1={-r * 0.55} x2={r * 0.55} y1="0" y2="0" transform={`rotate(${a})`} stroke="#374151" strokeWidth={r * 0.13} />)}
-      <circle r={r * 0.18} fill="#e5e7eb" />
-      <path d={`M ${-r * 0.85} ${-r * 0.35} A ${r * 0.92} ${r * 0.92} 0 0 1 ${-r * 0.1} ${-r * 0.92}`} fill="none" stroke="#6b7280" strokeWidth={r * 0.1} />
-    </g>
-  );
   const shadow = (x, w) => <ellipse cx={x} cy="2" rx={w} ry="6" fill="#000000" opacity="0.38" />;
   // A small car, wheels on y = 0, about 112 long, facing right.
   const car = hood => (
     <g>
       {shadow(56, 62)}
-      <path d="M 6 -18 Q 4 -34 18 -36 L 30 -38 Q 42 -56 56 -56 H 70 Q 82 -55 90 -38 L 100 -35 Q 110 -32 109 -18 Z" fill="#2563eb" />
-      <path d="M 30 -38 Q 42 -56 56 -56 H 70 Q 82 -55 90 -38 l 5 -4 Q 86 -60 74 -61 H 60 Q 45 -61 35 -42 Z" fill="#93c5fd" opacity="0.55" />
-      <path d="M 6 -18 Q 4 -34 18 -36 L 30 -38 Q 42 -56 56 -56 H 70 Q 82 -55 90 -38 L 100 -35 Q 110 -32 109 -18 Z" fill="url(#tgShade)" />
-      <path d="M 37 -38 Q 45 -50 55 -51 V -38 Z M 60 -51 H 69 Q 77 -50 83 -38 H 60 Z" fill="url(#tgGlass)" stroke="#0f172a" strokeWidth="1" />
-      <path d="M 57 -37 V -19 M 34 -35 V -20" stroke="#0f172a" strokeOpacity="0.5" strokeWidth="1" /><rect x="61" y="-32" width="8" height="2.5" rx="1" fill="#dbeafe" />
-      <rect x="5" y="-19" width="105" height="4" rx="2" fill="#1e293b" />
-      <rect x="104" y="-31" width="6" height="6" rx="2" fill="#fef3c7" /><rect x="5" y="-31" width="4" height="6" rx="1.5" fill="#ef4444" />
-      {hood && <g><path d="M 88 -38 L 104 -58 L 107 -56 L 94 -37 Z" fill="#3b82f6" stroke="#0f172a" strokeWidth="1" />
-        {['', ' tgPuff2', ' tgPuff3'].map(c => <circle key={c} className={'tgPuff' + c} cx="99" cy="-46" r="7" fill="#cbd5e1" style={{ pointerEvents: 'none' }} />)}</g>}
-      {wheel(27, 10.5)}{wheel(88, 10.5)}
+      <Machine part="cars/car" x={56} y={-3} s={25} />
+      {hood && <g><path d="M 80 -27 L 106 -20" stroke="#0b1220" strokeWidth="4" strokeLinecap="round" /><path d="M 75 -28 L 93 -52 L 98 -49 L 82 -26 Z" fill="#3f8fe0" stroke="#9fd0ff" strokeWidth="1" />
+        {['', ' tgPuff2', ' tgPuff3'].map(c => <circle key={c} className={'tgPuff' + c} cx="95" cy="-36" r="7" fill="#cbd5e1" style={{ pointerEvents: 'none' }} />)}</g>}
     </g>
   );
   // The tow truck, wheels on y = 0, about 150 long, facing right, its boom over the back.
   const truck = () => (
     <g>
-      {shadow(78, 84)}
-      <rect x="4" y="-28" width="146" height="9" rx="2" fill="#1f2937" />
-      <path d="M 4 -34 l 6 -5 h 80 l -2 5 Z" fill="#fde68a" /><rect x="4" y="-34" width="84" height="12" rx="2" fill="#f59e0b" /><rect x="4" y="-34" width="84" height="12" rx="2" fill="url(#tgShade)" />
-      <path d="M 70 -36 L 14 -70 L 10 -64 L 58 -34 Z" fill="#dc2626" stroke="#7f1d1d" strokeWidth="1" /><path d="M 66 -36 L 14 -67" stroke="#fca5a5" strokeWidth="1.5" />
-      <path d="M 60 -34 L 72 -62 L 78 -62 L 80 -34 Z" fill="#b91c1c" /><circle cx="75" cy="-58" r="4" fill="#9ca3af" />
-      <path d="M 12 -67 V -42" stroke="#d1d5db" strokeWidth="1.6" /><path d="M 12 -42 q 0 7 -5 6" stroke="#e5e7eb" strokeWidth="2.6" fill="none" strokeLinecap="round" />
-      <path d="M 90 -72 l 6 -5 h 26 l 14 23 -5 4 Z" fill="#fde68a" />
-      <path d="M 90 -22 V -72 H 118 L 132 -48 L 148 -44 Q 152 -42 152 -36 V -22 Z" fill="#f59e0b" />
-      <path d="M 90 -22 V -72 H 118 L 132 -48 L 148 -44 Q 152 -42 152 -36 V -22 Z" fill="url(#tgShade)" />
-      <path d="M 101 -66 H 115 L 126 -48 H 101 Z" fill="url(#tgGlass)" stroke="#0f172a" strokeWidth="1" />
-      <path d="M 99 -46 V -23 M 130 -46 V -23" stroke="#0f172a" strokeOpacity="0.45" /><rect x="103" y="-42" width="8" height="2.5" rx="1" fill="#fef9c3" />
-      <rect x="98" y="-79" width="16" height="6" rx="3" fill="#fb923c" /><circle className="tgBlink" cx="106" cy="-76" r="11" fill="url(#tgGlow)" />
-      <rect x="147" y="-39" width="6" height="7" rx="2" fill="#fef3c7" /><rect x="136" y="-24" width="18" height="6" rx="2" fill="#4b5563" />
-      {wheel(28, 13)}{wheel(54, 13)}{wheel(126, 13)}
+      {shadow(86, 92)}
+      <Machine part="cars/tow-truck" x={92} y={-4} s={21} /><circle className="tgBlink" cx="117" cy="-68" r="11" fill="url(#tgGlow)" />
     </g>
   );
 
@@ -100,7 +72,7 @@ function Display({ params, lumina }) {
         <path d="M 236 32 l 5 -4 h 144 l -5 4 Z" fill="#93c5fd" /><rect x="236" y="32" width="144" height="58" rx="6" fill="#1d4ed8" stroke="#e2e8f0" strokeWidth="2" />
         <Drawn x="258" y="50" textAnchor="middle" dominantBaseline="middle" fontSize="24">🔧</Drawn><text x="319" y="56" textAnchor="middle" fontSize="18" fontWeight="700" fill="#ffffff">Garages</text>
         <text x="308" y="79" textAnchor="middle" fontSize="17" fill="#ffffff">every {every} km</text>
-        <g transform={`translate(28 ${ROAD})`}>{truck()}</g>
+        <g transform={`translate(18 ${ROAD})`}>{truck()}</g>
         <g transform={`translate(430 ${ROAD})`}>{car(true)}</g>
         {/* the post beside the car */}
         <rect x="590" y="92" width="6" height="58" fill="#cbd5e1" /><rect x="590" y="92" width="6" height="58" fill="url(#tgShade)" />

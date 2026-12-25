@@ -15,7 +15,8 @@
     "Problem 2 acts out the same numbers. The truck has 1 crate place and 8 jar places; with the 2 loose jars on board 6 jar places are still empty, so the 6 is what the truck is short of, not what is left.",
     "Problem 3 takes the marked places away; problem 4 moves the short place to the tens, where a pallet of 100 is opened into 10 crates.",
     "The program computes the misrules from the digits: smaller from larger in each place, traded but still counted, and added.",
-    "The goal reads amounts, not arrangements: any way of loading the order is right."
+    "The goal reads amounts, not arrangements: any way of loading the order is right.",
+    "2026-12-25: only the drawing changed. The hand-drawn machine is now the library's own (kit Machine and Digger, pieces from qa/drawings/machines); the task, counts, touch areas and moves are the same."
   ],
   "problems": [
     {
