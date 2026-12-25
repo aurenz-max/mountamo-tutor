@@ -1,0 +1,175 @@
+{
+ "butterfly": {
+  "file": "butterfly-be01dc35.svg",
+  "still": "butterfly-612af1b3.webp",
+  "ratio": 1.2863,
+  "seconds": 12,
+  "says": "A caterpillar turns into a butterfly.",
+  "steps": [
+   [
+    0,
+    "A caterpillar eats and grows."
+   ],
+   [
+    0.16,
+    "It hangs upside down from a twig."
+   ],
+   [
+    0.34,
+    "Its skin splits. Under it is a chrysalis."
+   ],
+   [
+    0.5,
+    "Inside, its body is changing."
+   ],
+   [
+    0.66,
+    "A butterfly climbs out with small, soft wings."
+   ],
+   [
+    0.8,
+    "The wings fill out and dry."
+   ],
+   [
+    0.92,
+    "Now it is a butterfly."
+   ]
+  ]
+ },
+ "chick": {
+  "file": "chick-8aca076c.svg",
+  "still": "chick-0eff4d59.webp",
+  "ratio": 0.9174,
+  "seconds": 8,
+  "says": "A chick hatches from its egg.",
+  "steps": [
+   [
+    0,
+    "A chick is growing inside the egg."
+   ],
+   [
+    0.14,
+    "It taps on the shell, and the shell cracks."
+   ],
+   [
+    0.46,
+    "The chick pushes the top off."
+   ],
+   [
+    0.7,
+    "It comes out wet and tired."
+   ],
+   [
+    0.88,
+    "Soon it is dry and fluffy."
+   ]
+  ]
+ },
+ "ice-cube": {
+  "file": "ice-cube-1b6014c6.svg",
+  "still": "ice-cube-d16bc027.webp",
+  "ratio": 1.273,
+  "seconds": 7,
+  "says": "An ice cube melts into water.",
+  "steps": [
+   [
+    0,
+    "Ice is hard and cold."
+   ],
+   [
+    0.14,
+    "It warms up and starts to melt."
+   ],
+   [
+    0.55,
+    "The ice gets smaller, and there is more water."
+   ],
+   [
+    0.93,
+    "All the ice has turned into water."
+   ]
+  ]
+ },
+ "moon": {
+  "file": "moon-77131cbf.svg",
+  "still": "moon-9ac560a5.webp",
+  "ratio": 1,
+  "seconds": 12,
+  "says": "The Moon seems to change its shape, and it takes about a month.",
+  "steps": [
+   [
+    0,
+    "New moon: the side we see is dark."
+   ],
+   [
+    0.04,
+    "Crescent: a thin curve of light."
+   ],
+   [
+    0.2,
+    "First quarter: half of it is lit."
+   ],
+   [
+    0.255,
+    "Gibbous: more than half is lit."
+   ],
+   [
+    0.425,
+    "Full moon: all of the side we see is lit."
+   ],
+   [
+    0.485,
+    "Gibbous again: the light gets smaller."
+   ],
+   [
+    0.655,
+    "Last quarter: the other half is lit."
+   ],
+   [
+    0.71,
+    "Crescent: only a thin curve is left."
+   ],
+   [
+    0.87,
+    "New moon again, about a month later."
+   ],
+   [
+    0.95,
+    "And it starts over."
+   ]
+  ]
+ },
+ "sunflower": {
+  "file": "sunflower-2c57d5f2.svg",
+  "still": "sunflower-d2871c2d.webp",
+  "ratio": 0.5879,
+  "seconds": 9,
+  "says": "A sunflower seed grows into a flower.",
+  "steps": [
+   [
+    0,
+    "A seed lies in the soil."
+   ],
+   [
+    0.12,
+    "A root comes out and grows down."
+   ],
+   [
+    0.27,
+    "A green shoot pushes up into the light."
+   ],
+   [
+    0.45,
+    "The stem grows tall and makes leaves."
+   ],
+   [
+    0.64,
+    "A bud grows at the top."
+   ],
+   [
+    0.8,
+    "The bud opens. It is a sunflower."
+   ]
+  ]
+ }
+}
