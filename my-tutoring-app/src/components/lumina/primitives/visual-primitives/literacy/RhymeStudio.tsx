@@ -484,7 +484,7 @@ function RhymeStudioSurface({ data, className, runtimePlanItemId }: RhymeStudioP
         >
           {isPreReader && choice.emoji && (
             <span className="text-5xl leading-none" role="img" aria-label={choice.word}>
-              <LuminaPicture set={pictures} word={choice.word} emoji={choice.emoji} emojiSize="text-5xl" className="h-24 w-36" />
+              <LuminaPicture set={pictures} word={choice.word} emoji={choice.emoji} emojiSize="text-5xl" className="h-24 w-36" moves={revealed && choice.isCorrect} />
             </span>
           )}
           <span className={isPreReader ? 'text-sm font-semibold text-slate-300' : 'text-2xl font-bold'}>

@@ -17,6 +17,7 @@
   "letter T"
  ],
  "moves": "it sways in the wind",
+ "calm": true,
  "lesson": {
   "category": "plants",
   "clue": "it blooms in spring and looks like a cup",

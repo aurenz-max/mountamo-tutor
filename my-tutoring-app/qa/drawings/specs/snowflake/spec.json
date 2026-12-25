@@ -18,6 +18,7 @@
   "letter S"
  ],
  "moves": "it turns slowly",
+ "calm": true,
  "lesson": {
   "category": "weather",
   "clue": "it is tiny and icy and falls in winter",

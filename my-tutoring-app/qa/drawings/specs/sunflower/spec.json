@@ -16,6 +16,7 @@
   "letter S"
  ],
  "moves": "it nods in the wind",
+ "calm": true,
  "lesson": {
   "category": "plants",
   "clue": "it is tall and yellow and full of seeds",

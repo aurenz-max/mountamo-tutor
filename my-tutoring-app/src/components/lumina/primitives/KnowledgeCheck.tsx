@@ -414,7 +414,7 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
           : 'border-white/10 bg-slate-800/40'}`;
     const inner = (
       <>
-        {option.emoji && <span className="text-4xl leading-none" aria-hidden><LuminaDrawn set={menuArt(item)} emoji={option.emoji} grow={1.4} /></span>}
+        {option.emoji && <span className="text-4xl leading-none" aria-hidden><LuminaDrawn set={menuArt(item)} emoji={option.emoji} grow={1.4} moves={showAsAnswer} /></span>}
         <span className={`${preReader ? 'text-lg' : 'text-sm'} text-slate-100`}>{option.text}</span>
       </>
     );

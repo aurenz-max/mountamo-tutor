@@ -28,6 +28,7 @@ export { LuminaPanel, type LuminaPanelProps } from './LuminaPanel';
 export { LuminaDrawn, LuminaDrawnSvg, LuminaDrawnText, drawnSetAs, emojiIn, type LuminaDrawnProps } from './LuminaDrawn';
 export { loadDrawn, paintCar, paintDrawn, standDrawn } from './drawnCanvas';
 export { LuminaBackdrop, LuminaPlace, LuminaSky, LuminaStage, placeFor, storyPlaceFor, type PartOfDay, type PlaceName } from './LuminaPlace';
+export { fitted, LuminaMoves, type LuminaMovesProps } from './LuminaMoves';
 export { LuminaPicture, type LuminaPictureProps } from './LuminaPicture';
 
 // Tier 2 — richer chrome extracted from MachineProfile + ComparisonPanel.

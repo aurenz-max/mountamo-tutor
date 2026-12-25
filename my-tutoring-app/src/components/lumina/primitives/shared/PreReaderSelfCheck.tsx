@@ -227,7 +227,7 @@ export const PreReaderSelfCheck: React.FC<PreReaderSelfCheckProps> = ({
               className="flex min-h-[7rem] flex-col items-center justify-center gap-2 p-5 text-center"
             >
               <span className="text-5xl leading-none" aria-hidden>
-                <LuminaDrawn set={drawnSet(options.map((_, i) => optionEmojis?.[i] || '⭐'))} emoji={optionEmojis?.[originalIndex] || '⭐'} grow={1.3} />
+                <LuminaDrawn set={drawnSet(options.map((_, i) => optionEmojis?.[i] || '⭐'))} emoji={optionEmojis?.[originalIndex] || '⭐'} grow={1.3} moves={state === 'correct'} />
               </span>
               <span className="text-base text-slate-100">{options[originalIndex]}</span>
             </LuminaAnswerChoice>

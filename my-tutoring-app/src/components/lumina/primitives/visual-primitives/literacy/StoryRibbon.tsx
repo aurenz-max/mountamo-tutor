@@ -431,7 +431,7 @@ function StoryRibbonSession({ data, className, runtimePlanItemId }: StoryRibbonP
               {!ownMode && (
               <div className="mb-4 flex items-center justify-center gap-3 text-center">
                 <span className="text-4xl" role="img" aria-label={currentItem.challenge.characterName}>
-                  <LuminaDrawn set={ribbonArt} emoji={currentItem.challenge.characterEmoji} grow={1.25} />
+                  <LuminaDrawn set={ribbonArt} emoji={currentItem.challenge.characterEmoji} grow={1.25} moves={runner.tutorSpeaking && 'by-itself'} />
                 </span>
                 <div>
                   <p className="font-semibold text-slate-100">{currentItem.challenge.title}</p>

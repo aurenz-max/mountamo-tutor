@@ -233,7 +233,7 @@ const ObjectStage: React.FC<{
   return (
     <div className="flex flex-col items-center gap-3 rounded-3xl border-2 border-white/10 bg-slate-900/40 px-8 py-6 backdrop-blur-xl">
       <div className="text-7xl leading-none" aria-hidden>
-        <LuminaDrawn set={drawnSet([hidden ? '📦' : getObjectEmoji(item.objectName)])} emoji={hidden ? '📦' : getObjectEmoji(item.objectName)} grow={1.3} />
+        <LuminaDrawn set={drawnSet([hidden ? '📦' : getObjectEmoji(item.objectName)])} emoji={hidden ? '📦' : getObjectEmoji(item.objectName)} grow={1.3} moves={revealed} />
       </div>
       <div className="text-slate-200 text-lg font-medium">
         {hidden ? 'a secret thing' : item.objectName}

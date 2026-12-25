@@ -525,7 +525,7 @@ function CvcSpellerSurface({ data, className, runtimePlanItemId }: CvcSpellerPro
             role="img"
             aria-label={currentChallenge.imageDescription || currentChallenge.targetWord}
           >
-            <LuminaPicture set={pictures} word={currentChallenge.targetWord} emoji={currentChallenge.emoji} emojiSize="text-4xl" />
+            <LuminaPicture set={pictures} word={currentChallenge.targetWord} emoji={currentChallenge.emoji} emojiSize="text-4xl" moves={credited} />
           </span>
         </LuminaPanel>
       )}
@@ -632,7 +632,7 @@ function CvcSpellerSurface({ data, className, runtimePlanItemId }: CvcSpellerPro
           <div className="flex justify-center">
             <span data-pip-object="picture"
               className="text-5xl" role="img" aria-label={currentChallenge.imageDescription || currentChallenge.targetWord}>
-              <LuminaPicture set={pictures} word={currentChallenge.targetWord} emoji={currentChallenge.emoji} emojiSize="text-5xl" />
+              <LuminaPicture set={pictures} word={currentChallenge.targetWord} emoji={currentChallenge.emoji} emojiSize="text-5xl" moves={credited} />
             </span>
           </div>
         )}

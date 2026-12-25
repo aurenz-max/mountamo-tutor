@@ -642,7 +642,7 @@ const FactFileSurface = ({ data, className, runtimePlanItemId }: FactFileProps) 
                         data-lever={dropped ? 'drop-far-choice' : undefined}
                       >
                         <span className="text-4xl" aria-hidden><LuminaDrawn set={drawnSet(currentCheck.options.map((_, k) => currentCheck.optionEmojis?.[k] ?? '⭐'))}
-                          emoji={currentCheck.optionEmojis?.[i] ?? '⭐'} grow={1.3} lift /></span>
+                          emoji={currentCheck.optionEmojis?.[i] ?? '⭐'} grow={1.3} lift moves={choiceState(i) === 'correct'} /></span>
                         <span className="text-xs text-slate-300">{opt}</span>
                       </LuminaAnswerChoice>
                     );
