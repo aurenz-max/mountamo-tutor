@@ -136,14 +136,14 @@ function Display({ params, lumina }) {
     <Panel title="Shade Shelter" caption="Drag posts and boards onto the grass. Tap a piece to turn it. Tap the sun to see its light.">
       <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} {...b.svg} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <defs>
-          <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
+          <linearGradient id="ss-sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#0f4c9e" /><stop offset="0.6" stopColor="#2474c6" /><stop offset="1" stopColor="#69b1e6" /></linearGradient>
           <linearGradient id="ss-shade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity="0.18" /><stop offset="1" stopColor="#000" stopOpacity="0.22" /></linearGradient>
           <clipPath id="ss-clip"><rect x={BX - 14} y={12} width={COLS * CELL + 28} height={bottom + GROUND - 12} rx="14" /></clipPath>
         </defs>
         <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         <rect x={BX - 14} y={12} width={COLS * CELL + 28} height={bottom + GROUND - 12} rx="14" fill="url(#ss-sky)" />
         {/* far hills and trees in haze */}
-        <path d={`M ${BX - 14} ${bottom - 40} q 110 -50 220 -14 t 210 -8 t 186 4 V ${bottom} H ${BX - 14} Z`} fill="#1f5a45" style={{ pointerEvents: 'none' }} />
+        <path d={`M ${BX - 14} ${bottom - 40} q 110 -50 220 -14 t 210 -8 t 186 4 V ${bottom} H ${BX - 14} Z`} fill="#2f8a5c" style={{ pointerEvents: 'none' }} />
         {[70, 600].map((x) => <Drawn key={x} x={x} y={bottom - 6} fontSize="84" opacity="0.6" textAnchor="middle" style={{ pointerEvents: 'none' }}>🌳</Drawn>)}
         {/* the sun's times of day for this problem, then the sun now */}
         {sunTimes.length > 1 && sunTimes.map((t, i) => { const p = sunAt(t); return <g key={t} style={{ pointerEvents: 'none' }}>

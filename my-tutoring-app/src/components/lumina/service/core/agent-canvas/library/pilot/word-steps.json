@@ -142,11 +142,11 @@
   },
   {
    "params": {
-    "sentence": "Caterpillars wiggle",
-    "picture": "🐛",
+    "sentence": "Helicopters hover",
+    "picture": "🚁",
     "friend": "frog"
    },
-   "ask": "Long words now! A stone for each word: Caterpillars wiggle.",
+   "ask": "Long words now! A stone for each word: Helicopters hover.",
    "goal": "Two stones are in the water.",
    "proof": [
     {
@@ -194,17 +194,17 @@
    ],
    "scene": {
     "friend": "frog",
-    "sentence": "Caterpillars wiggle",
+    "sentence": "Helicopters hover",
     "stonesInTheWater": 0
    },
    "proofScene": {
     "friend": "frog",
-    "sentence": "Caterpillars wiggle",
+    "sentence": "Helicopters hover",
     "stonesInTheWater": 2
    },
    "missScene": {
     "friend": "frog",
-    "sentence": "Caterpillars wiggle",
+    "sentence": "Helicopters hover",
     "stonesInTheWater": 6
    }
   },
@@ -283,7 +283,7 @@
   {
    "params": {
     "sentence": "Elephants eat watermelon",
-    "picture": "🐘",
+    "picture": "🍉",
     "friend": "lion",
     "start": 6
    },

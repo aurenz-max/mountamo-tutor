@@ -145,7 +145,16 @@ function Display({ params, lumina }) {
           </g>
           {/* the mama bird on the branch */}
           <g transform="translate(214 236)"><g className="hcMama">
-            <g transform="scale(-1 1)"><Drawn thing="bird" x="0" y="-29.7" textAnchor="middle" dominantBaseline="central" fontSize="94.0" lift /></g>
+            <path d="M -26 -30 L -62 -14 L -56 2 L -20 -10 Z" fill="#1d4ed8" stroke="#93c5fd" strokeWidth="2" strokeLinejoin="round" />
+            <path d="M -8 0 V 12 M 10 0 V 12" stroke="#f59e0b" strokeWidth="4" strokeLinecap="round" />
+            <ellipse cx="0" cy="-26" rx="34" ry="30" fill="#3b82f6" stroke="#bfdbfe" strokeWidth="2.5" />
+            <ellipse cx="9" cy="-20" rx="21" ry="21" fill="#fdba74" />
+            <circle cx="12" cy="-64" r="26" fill="#3b82f6" stroke="#bfdbfe" strokeWidth="2.5" />
+            <path d="M 4 -89 q 3 -13 8 -2 q 5 -11 8 1" fill="#60a5fa" stroke="#bfdbfe" strokeWidth="2" />
+            {[4, 24].map(x => <g key={x}><circle cx={x} cy="-68" r="5" fill="#0f172a" /><circle cx={x + 1.6} cy="-69.6" r="1.7" fill="#fff" /></g>)}
+            <path d="M 10 -60 L 38 -55 L 11 -48 Z" fill="#f59e0b" stroke="#fde68a" strokeWidth="2" strokeLinejoin="round" />
+            <circle cx="-3" cy="-55" r="4.5" fill="#fb923c" opacity="0.5" />
+            <ellipse cx="-20" cy="-25" rx="11" ry="20" fill="#2563eb" stroke="#93c5fd" strokeWidth="2" transform="rotate(24 -20 -25)" />
           </g></g>
           {/* the nest, back half */}
           {nest}

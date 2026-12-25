@@ -50,10 +50,10 @@ const lxaNone = { pointerEvents: 'none' };
 /** A seeded random number, so a scene looks the same on every render and every play. */
 function lxaRand(seed) { let s = (seed * 9301 + 49297) % 233280; return () => { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
 
-/** The night every place stands in, and the look of a place on it: a deep fill, and a bright line of the same hue. The hour is in the sky's glow. */
+/** The night every place stands in, and the look of a place on it: a deep fill, and a bright line of the same hue. By day the sky is a real, deep blue. */
 const ART_NIGHT = '#0b1224';
 const ART_TIME = {
-  day: { sky: ['#0c1830', '#123a68', '#2373a0'], far: ['#1f5a72', '#164257', '#0f2c40'], farLine: '#67c5d8', mid: ['#1f6b52', '#15493d', '#0e2f2d'], midLine: '#5fd6a4', ground: ['#1c5c3c', '#0c2a22'], line: '#7be38f' },
+  day: { sky: ['#0f4c9e', '#2474c6', '#69b1e6'], far: ['#3f86a6', '#2f6f92', '#245a7c'], farLine: '#a5dcef', mid: ['#2f8a5c', '#226e4c', '#18543d'], midLine: '#86e3b0', ground: ['#308a50', '#164a33'], line: '#9df0ab' },
   dusk: { sky: ['#130f30', '#47235f', '#a8506a'], far: ['#55336f', '#3d2658', '#251b3e'], farLine: '#d79be8', mid: ['#4a3a63', '#33294d', '#1e1c36'], midLine: '#b79be8', ground: ['#3f4c26', '#171f18'], line: '#d9cf6e' },
   night: { sky: ['#060a18', '#0a1430', '#162a56'], far: ['#1e2f5e', '#152247', '#0e1834'], farLine: '#6f8ad8', mid: ['#173a4e', '#102a3c', '#0b1c2c'], midLine: '#4fa3b8', ground: ['#12392f', '#08191b'], line: '#46a886' },
 };
@@ -96,9 +96,10 @@ function ArtDefs() {
       <defs>
         {sky('lxaSkyDay', ART_TIME.day.sky)}{sky('lxaSkyDusk', ART_TIME.dusk.sky)}{sky('lxaSkyNight', ART_TIME.night.sky)}
         {two('lxaGroundDay', ART_TIME.day.ground[0], ART_TIME.day.ground[1])}{two('lxaGroundDusk', ART_TIME.dusk.ground[0], ART_TIME.dusk.ground[1])}{two('lxaGroundNight', ART_TIME.night.ground[0], ART_TIME.night.ground[1])}
-        {two('lxaSnowGround', '#5f7aa6', '#24365c')}{two('lxaSand', '#8a6532', '#38291c')}{two('lxaSea', '#136a96', '#0a3358')}
+        {two('lxaSnowGround', '#5f7aa6', '#24365c')}{two('lxaSnowGroundDay', '#a9c4e6', '#6388ba')}{two('lxaSand', '#8a6532', '#38291c')}{two('lxaSea', '#136a96', '#0a3358')}
         {['day', 'dusk', 'night'].map(t => ['far', 'mid'].map(k => <radialGradient key={t + k} id={'lxaHill' + t + k} cx="0.36" cy="0" r="0.85"><stop offset="0" stopColor={ART_TIME[t][k][0]} /><stop offset="0.45" stopColor={ART_TIME[t][k][1]} /><stop offset="1" stopColor={ART_TIME[t][k][2]} /></radialGradient>))}
         <radialGradient id="lxaHillSnow" cx="0.36" cy="0" r="0.85"><stop offset="0" stopColor="#4a6594" /><stop offset="0.45" stopColor="#32496f" /><stop offset="1" stopColor="#1d2d4e" /></radialGradient>
+        <radialGradient id="lxaHillSnowDay" cx="0.36" cy="0" r="0.85"><stop offset="0" stopColor="#93b3da" /><stop offset="0.45" stopColor="#779cca" /><stop offset="1" stopColor="#587db0" /></radialGradient>
         <radialGradient id="lxaPool" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#dbeafe" stopOpacity="0.1" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></radialGradient>
         <radialGradient id="lxaDip" cx="0.5" cy="0.5" r="0.5"><stop offset="0" stopColor="#020617" stopOpacity="0.4" /><stop offset="1" stopColor="#020617" stopOpacity="0" /></radialGradient>
         <linearGradient id="lxaEdge" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#dbeafe" stopOpacity="0.14" /><stop offset="1" stopColor="#fff" stopOpacity="0" /></linearGradient>
@@ -178,7 +179,7 @@ function ArtStars({ w, h, n, seed, dots }) {
 
 function ArtCloud({ x, y, s, drift, opacity, tint }) {
   const k = s || 1;
-  const body = <g opacity={opacity == null ? 0.96 : opacity} style={tint && tint !== '#e2e8f0' ? { filter: 'sepia(0.35) saturate(1.6) hue-rotate(-50deg)' } : undefined}><ArtPiece id="cloud" x={x} y={y + 32 * k} w={126 * k} /></g>;
+  const body = <g opacity={opacity == null ? 0.96 : opacity} style={tint && tint !== '#e2e8f0' ? { filter: 'sepia(0.35) saturate(1.6) hue-rotate(-50deg)' } : opacity == null || opacity > 0.5 ? { filter: 'brightness(1.2)' } : undefined}><ArtPiece id="cloud" x={x} y={y + 32 * k} w={126 * k} /></g>;
   return <g style={lxaNone}>{drift === false ? body : <g className="lxaDrift" style={{ animationDuration: (30 + ((x * 7) % 20)) + 's' }}>{body}</g>}</g>;
 }
 
@@ -441,7 +442,7 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
       </g>
     );
   } else {
-    const groundFill = P === 'snow' ? 'url(#lxaSnowGround)' : P === 'beach' ? 'url(#lxaSand)' : 'url(#lxaGround' + tn + ')';
+    const groundFill = P === 'snow' ? 'url(#lxaSnowGround' + (T === 'day' ? 'Day' : '') + ')' : P === 'beach' ? 'url(#lxaSand)' : 'url(#lxaGround' + tn + ')';
     const lit = { filter: ART_LIGHT[T] };
     back = (
       <g style={lxaNone}>
@@ -460,8 +461,8 @@ function ArtScene({ w, h, place, time, ground, sun, moon, clouds, life, decor, w
               <path d={'M 0 ' + (G + 4) + ' Q ' + (W * 0.3) + ' ' + (G - 10) + ' ' + (W * 0.6) + ' ' + (G + 2) + ' T ' + W + ' ' + (G - 2) + ' V ' + (G + 8) + ' H 0 Z'} fill="#a5e8f7" opacity="0.55" />
             </g>
           : <g>
-              <g filter="url(#lxaHaze)" opacity="0.9">{lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.62, 92), n: 3, fill: P === 'snow' ? 'url(#lxaHillSnow)' : 'url(#lxaHill' + T + 'far)', line: P === 'snow' ? '#c7dcff' : pal.farLine, seed: 3 })}</g>
-              {lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.36, 52), n: 4, fill: P === 'snow' ? 'url(#lxaHillSnow)' : 'url(#lxaHill' + T + 'mid)', line: P === 'snow' ? '#c7dcff' : pal.midLine, seed: 8 })}
+              <g filter="url(#lxaHaze)" opacity="0.9">{lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.62, 92), n: 3, fill: P === 'snow' ? 'url(#lxaHillSnow' + (T === 'day' ? 'Day' : '') + ')' : 'url(#lxaHill' + T + 'far)', line: P === 'snow' ? '#c7dcff' : pal.farLine, seed: 3 })}</g>
+              {lxaMounds({ w: W, y: G + 6, tall: Math.min(G * 0.36, 52), n: 4, fill: P === 'snow' ? 'url(#lxaHillSnow' + (T === 'day' ? 'Day' : '') + ')' : 'url(#lxaHill' + T + 'mid)', line: P === 'snow' ? '#c7dcff' : pal.midLine, seed: 8 })}
             </g>}
         <g style={lit}>
         {P === 'forest' && [0.06, 0.2, 0.33, 0.68, 0.8, 0.94].map((f, i) => <ArtTree key={f} x={W * f} y={G - 14 + (i % 2) * 8} s={0.55 + (i % 3) * 0.08} kind={i % 2 ? 'round' : 'pine'} />)}
