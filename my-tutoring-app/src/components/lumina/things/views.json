@@ -5809,41 +5809,61 @@
       "color": "#60a5fa",
       "x": 21.3,
       "y": 47.5,
-      "tells": "It is water held back by the wall."
+      "tells": "It is water held back by the wall.",
+      "put": {
+       "x": 14.6,
+       "y": 8.6
+      }
      },
      {
       "name": "Dam",
       "color": "#c084fc",
       "x": 49.9,
       "y": 48.4,
-      "tells": "It is thickest at the bottom."
+      "tells": "It is thickest at the bottom.",
+      "put": {
+       "x": 53.9,
+       "y": 36
+      }
      },
      {
       "name": "Power house",
       "color": "#fb923c",
       "x": 68.4,
       "y": 45.6,
-      "tells": "It makes electricity from moving water."
+      "tells": "It makes electricity from moving water.",
+      "put": {
+       "x": 83,
+       "y": 90.9
+      }
      },
      {
       "name": "Wires",
       "color": "#fbbf24",
       "x": 84.3,
       "y": 28.5,
-      "tells": "They take electricity to our homes."
+      "tells": "They take electricity to our homes.",
+      "put": {
+       "x": 72.6,
+       "y": 20.8
+      }
      },
      {
       "name": "River",
       "color": "#22d3ee",
       "x": 89.6,
       "y": 56.4,
-      "tells": "It flows on from the dam."
+      "tells": "It flows on from the dam.",
+      "put": {
+       "x": 99.7,
+       "y": 45.2
+      }
      }
     ]
    },
    "inside": {
-    "file": "dam-inside-4d414012.webp",
-    "from": "6486e70725951631",
+    "file": "dam-inside-d00ed2a0.webp",
+    "from": "717c6daae4bc66bf",
     "says": "Water rushes down the pipe and spins the turbine. That turns the generator, and the generator makes electricity.",
     "labels": [
      {
@@ -5851,28 +5871,44 @@
       "color": "#22d3ee",
       "x": 53.7,
       "y": 49.9,
-      "tells": "It carries fast water down."
+      "tells": "It carries fast water down.",
+      "put": {
+       "x": 41.6,
+       "y": 51.3
+      }
      },
      {
       "name": "Turbine",
       "color": "#f472b6",
       "x": 66.9,
       "y": 55.1,
-      "tells": "It is a wheel the water spins."
+      "tells": "It is a wheel the water spins.",
+      "put": {
+       "x": 53.6,
+       "y": 66.5
+      }
      },
      {
       "name": "Generator",
       "color": "#fb923c",
       "x": 67.9,
       "y": 43.5,
-      "tells": "It makes electricity when it spins."
+      "tells": "It makes electricity when it spins.",
+      "put": {
+       "x": 48,
+       "y": 33
+      }
      },
      {
       "name": "Wires",
       "color": "#fbbf24",
       "x": 84.3,
       "y": 28.5,
-      "tells": "They take electricity to our homes."
+      "tells": "They take electricity to our homes.",
+      "put": {
+       "x": 72.6,
+       "y": 29.9
+      }
      }
     ]
    }
@@ -7786,8 +7822,8 @@
     ]
    },
    "inside": {
-    "file": "elevator-inside-90c70332.webp",
-    "from": "ebf1ee3811e48887",
+    "file": "elevator-inside-3073b661.webp",
+    "from": "99268e575dc1a9e3",
     "says": "A motor turns a wheel, and the wheel pulls the rope. The heavy weight goes down as the car goes up.",
     "labels": [
      {
@@ -7873,50 +7909,66 @@
       "color": "#22d3ee",
       "x": 77.8,
       "y": 87.4,
-      "tells": "They roll it along the ground."
+      "tells": "They roll it along the ground.",
+      "put": {
+       "x": 79.3,
+       "y": 101.8
+      }
      },
      {
       "name": "Cab",
       "color": "#60a5fa",
       "x": 77.3,
       "y": 60.6,
+      "tells": "The driver sits in here.",
       "put": {
        "x": 82,
        "y": 33
-      },
-      "tells": "The driver sits in here."
+      }
      },
      {
       "name": "Engine cover",
       "color": "#fbbf24",
       "x": 91,
       "y": 65.6,
+      "tells": "It keeps the engine safe and dry.",
       "put": {
        "x": 101,
        "y": 46
-      },
-      "tells": "It keeps the engine safe and dry."
+      }
      },
      {
       "name": "Boom",
       "color": "#fb923c",
       "x": 53.3,
       "y": 32.7,
-      "tells": "It lifts the arm up high."
+      "tells": "It lifts the arm up high.",
+      "put": {
+       "x": 63.2,
+       "y": 22.6
+      }
      },
      {
       "name": "Arm",
       "color": "#f472b6",
       "x": 13.8,
       "y": 37.4,
-      "tells": "It reaches out to the dirt."
+      "tells": "It reaches out to the dirt.",
+      "put": {
+       "x": 21.4,
+       "y": 47
+      }
      },
      {
       "name": "Bucket",
       "color": "#c084fc",
       "x": 6.8,
       "y": 75.7,
-      "tells": "It scoops up the dirt."
+      "tells": "It scoops up the dirt.",
+      "put": {
+       "x": -1.8,
+       "y": 86.6
+      }
      }
     ]
    },
@@ -7930,28 +7982,44 @@
       "color": "#fbbf24",
       "x": 77.4,
       "y": 58.2,
-      "tells": "It makes the digger strong."
+      "tells": "It makes the digger strong.",
+      "put": {
+       "x": 90.1,
+       "y": 47
+      }
      },
      {
       "name": "Pump",
       "color": "#c084fc",
       "x": 84.7,
       "y": 68.7,
-      "tells": "It pushes the oil along."
+      "tells": "It pushes the oil along.",
+      "put": {
+       "x": 95.7,
+       "y": 65.2
+      }
      },
      {
       "name": "Hoses",
       "color": "#22d3ee",
       "x": 58,
       "y": 33,
-      "tells": "They carry oil to the arm."
+      "tells": "They carry oil to the arm.",
+      "put": {
+       "x": 67.2,
+       "y": 22.6
+      }
      },
      {
       "name": "Ram",
       "color": "#60a5fa",
       "x": 61,
       "y": 59.1,
-      "tells": "It pushes the big arm up."
+      "tells": "It pushes the big arm up.",
+      "put": {
+       "x": 51.1,
+       "y": 68.3
+      }
      }
     ]
    }
@@ -13492,21 +13560,33 @@
       "color": "#60a5fa",
       "x": 22.6,
       "y": 37,
-      "tells": "It is the bar that holds on."
+      "tells": "It is the bar that holds on.",
+      "put": {
+       "x": 42.8,
+       "y": 34.8
+      }
      },
      {
       "name": "Keyhole",
       "color": "#f472b6",
       "x": 53.4,
       "y": 71.4,
-      "tells": "It is where the key goes."
+      "tells": "It is where the key goes.",
+      "put": {
+       "x": 42.8,
+       "y": 101.8
+      }
      },
      {
       "name": "Case",
       "color": "#fbbf24",
       "x": 21,
       "y": 57.2,
-      "tells": "It keeps the moving parts safe."
+      "tells": "It keeps the moving parts safe.",
+      "put": {
+       "x": 3.8,
+       "y": 37.8
+      }
      }
     ]
    },
@@ -13520,32 +13600,44 @@
       "color": "#60a5fa",
       "x": 22.5,
       "y": 37.1,
-      "tells": "It has a notch for the latch."
+      "tells": "It has a notch for the latch.",
+      "put": {
+       "x": 2.2,
+       "y": 34.8
+      }
      },
      {
       "name": "Latch",
       "color": "#fb923c",
       "x": 61.1,
       "y": 59.3,
+      "tells": "It holds the shackle shut.",
       "put": {
        "x": 92,
        "y": 40
-      },
-      "tells": "It holds the shackle shut."
+      }
      },
      {
       "name": "Spring",
       "color": "#c084fc",
       "x": 31.7,
       "y": 58.6,
-      "tells": "It pushes the latch."
+      "tells": "It pushes the latch.",
+      "put": {
+       "x": 44.2,
+       "y": 50
+      }
      },
      {
       "name": "Barrel",
       "color": "#22d3ee",
       "x": 52.2,
       "y": 73.1,
-      "tells": "It turns when the right key turns."
+      "tells": "It turns when the right key turns.",
+      "put": {
+       "x": 68.5,
+       "y": 80.5
+      }
      }
     ]
    }
@@ -13577,45 +13669,61 @@
       "color": "#f472b6",
       "x": 27.2,
       "y": 49.3,
-      "tells": "It is the front of the train."
+      "tells": "It is the front of the train.",
+      "put": {
+       "x": 14.6,
+       "y": 27.3
+      }
      },
      {
       "name": "Cab",
       "color": "#60a5fa",
       "x": 39.2,
       "y": 47.8,
+      "tells": "It is where the driver sits.",
       "put": {
        "x": 30,
        "y": 0
-      },
-      "tells": "It is where the driver sits."
+      }
      },
      {
       "name": "Engine cover",
       "color": "#fbbf24",
       "x": 68.8,
       "y": 23.4,
-      "tells": "It hides the huge engine."
+      "tells": "It hides the huge engine.",
+      "put": {
+       "x": 87,
+       "y": 2.9
+      }
      },
      {
       "name": "Fuel tank",
       "color": "#c084fc",
       "x": 68.5,
       "y": 54.8,
-      "tells": "It holds fuel for the engine."
+      "tells": "It holds fuel for the engine.",
+      "put": {
+       "x": 80.5,
+       "y": 70
+      }
      },
      {
       "name": "Wheels",
       "color": "#22d3ee",
       "x": 35.7,
       "y": 71.2,
-      "tells": "They roll along the rails."
+      "tells": "They roll along the rails.",
+      "put": {
+       "x": 46.9,
+       "y": 85.2
+      }
      }
     ]
    },
    "inside": {
-    "file": "locomotive-inside-9249f072.webp",
-    "from": "dcdf4a33bc797248",
+    "file": "locomotive-inside-0fe822d2.webp",
+    "from": "3e4d6193b9e74cf4",
     "says": "The engine turns a generator, and that makes electricity. The electricity runs to motors that turn the wheels.",
     "labels": [
      {
@@ -13623,46 +13731,66 @@
       "color": "#c084fc",
       "x": 58.3,
       "y": 29.4,
-      "tells": "It makes electricity."
+      "tells": "It makes electricity.",
+      "put": {
+       "x": 39.9,
+       "y": 27.3
+      }
      },
      {
       "name": "Engine",
       "color": "#fbbf24",
       "x": 72.1,
       "y": 22.3,
-      "tells": "It burns fuel and turns the generator."
+      "tells": "It burns fuel and turns the generator.",
+      "put": {
+       "x": 63.1,
+       "y": 2.9
+      }
      },
      {
       "name": "Fans",
       "color": "#60a5fa",
       "x": 83.4,
       "y": 5.1,
-      "tells": "They blow to keep it cool."
+      "tells": "They blow to keep it cool.",
+      "put": {
+       "x": 93,
+       "y": -0.2
+      }
      },
      {
       "name": "Wires",
       "color": "#22d3ee",
       "x": 50.1,
       "y": 51.6,
+      "tells": "They carry the electricity.",
       "put": {
        "x": 38,
        "y": 102
-      },
-      "tells": "They carry the electricity."
+      }
      },
      {
       "name": "Motors",
       "color": "#fb923c",
       "x": 36,
       "y": 65.7,
-      "tells": "They turn the wheels."
+      "tells": "They turn the wheels.",
+      "put": {
+       "x": 22.6,
+       "y": 51.7
+      }
      },
      {
       "name": "Fuel tank",
       "color": "#f472b6",
       "x": 70.2,
       "y": 54.1,
-      "tells": "It holds fuel for the engine."
+      "tells": "It holds fuel for the engine.",
+      "put": {
+       "x": 80.5,
+       "y": 70
+      }
      }
     ]
    }
@@ -25791,35 +25919,55 @@
       "color": "#c084fc",
       "x": 48.3,
       "y": 13.6,
-      "tells": "It is tiny bits of rock and gas."
+      "tells": "It is tiny bits of rock and gas.",
+      "put": {
+       "x": 26.4,
+       "y": 22.6
+      }
      },
      {
       "name": "Lava",
       "color": "#fb923c",
       "x": 50,
       "y": 75.1,
-      "tells": "It is rock so hot that it runs."
+      "tells": "It is rock so hot that it runs.",
+      "put": {
+       "x": 79.5,
+       "y": 53
+      }
      },
      {
       "name": "Crater",
       "color": "#f472b6",
       "x": 54.7,
       "y": 41.3,
-      "tells": "It is the hole at the top."
+      "tells": "It is the hole at the top.",
+      "put": {
+       "x": 71.2,
+       "y": 37.8
+      }
      },
      {
       "name": "Cone",
       "color": "#60a5fa",
       "x": 29.6,
       "y": 67.7,
-      "tells": "It is made of old, cold lava."
+      "tells": "It is made of old, cold lava.",
+      "put": {
+       "x": 17.3,
+       "y": 56.1
+      }
      },
      {
       "name": "Ground",
       "color": "#22d3ee",
       "x": 29.6,
       "y": 86.9,
-      "tells": "It is hard rock and soil."
+      "tells": "It is hard rock and soil.",
+      "put": {
+       "x": 19.9,
+       "y": 101.8
+      }
      }
     ]
    },
@@ -25833,28 +25981,44 @@
       "color": "#fbbf24",
       "x": 50.2,
       "y": 42,
-      "tells": "It is what magma is called outside."
+      "tells": "It is what magma is called outside.",
+      "put": {
+       "x": 38.9,
+       "y": 34.8
+      }
      },
      {
       "name": "Pipe",
       "color": "#f472b6",
       "x": 50.9,
       "y": 62.6,
-      "tells": "It is the way up to the top."
+      "tells": "It is the way up to the top.",
+      "put": {
+       "x": 65.9,
+       "y": 53
+      }
      },
      {
       "name": "Magma",
       "color": "#fb923c",
       "x": 40.5,
       "y": 77.4,
-      "tells": "It is hot, melted rock under the ground."
+      "tells": "It is hot, melted rock under the ground.",
+      "put": {
+       "x": 32.1,
+       "y": 89.6
+      }
      },
      {
       "name": "Old layers",
       "color": "#22d3ee",
       "x": 27.5,
       "y": 69.4,
-      "tells": "They are lava from long ago."
+      "tells": "They are lava from long ago.",
+      "put": {
+       "x": 8.8,
+       "y": 62.2
+      }
      }
     ]
    }
@@ -26005,8 +26169,8 @@
     ]
    },
    "inside": {
-    "file": "washing-machine-inside-1d6e4e7b.webp",
-    "from": "aa74173de84a66fa",
+    "file": "washing-machine-inside-fd17c64a.webp",
+    "from": "aa31441649e4c07b",
     "says": "Water fills the drum. A motor spins it so the clothes tumble. Then a pump takes the dirty water away.",
     "labels": [
      {
@@ -26682,34 +26846,50 @@
       "color": "#fbbf24",
       "x": 14.5,
       "y": 51.8,
-      "tells": "They go round when wind pushes them."
+      "tells": "They go round when wind pushes them.",
+      "put": {
+       "x": 2.4,
+       "y": 40.9
+      }
      },
      {
       "name": "Cap",
       "color": "#c084fc",
       "x": 44.4,
       "y": 40.8,
-      "tells": "It turns to face the wind."
+      "tells": "It turns to face the wind.",
+      "put": {
+       "x": 32.2,
+       "y": 31.7
+      }
      },
      {
       "name": "Tower",
       "color": "#60a5fa",
       "x": 41.6,
       "y": 74.7,
-      "tells": "It is high, where the wind is strong."
+      "tells": "It is high, where the wind is strong.",
+      "put": {
+       "x": 21.3,
+       "y": 65.2
+      }
      },
      {
       "name": "Door",
       "color": "#f472b6",
       "x": 49.5,
       "y": 94.5,
-      "tells": "It is the way in."
+      "tells": "It is the way in.",
+      "put": {
+       "x": 44.3,
+       "y": 104.9
+      }
      }
     ]
    },
    "inside": {
-    "file": "windmill-inside-bbeca854.webp",
-    "from": "5220c198d707a12d",
+    "file": "windmill-inside-8b748024.webp",
+    "from": "eb7b95c1976b6c3a",
     "says": "The sails turn the gears. The gears turn a heavy stone, and the stone grinds grain into flour.",
     "labels": [
      {
@@ -26717,35 +26897,55 @@
       "color": "#f472b6",
       "x": 47.7,
       "y": 47.9,
-      "tells": "They pass the turning on."
+      "tells": "They pass the turning on.",
+      "put": {
+       "x": 34.8,
+       "y": 56.1
+      }
      },
      {
       "name": "Shafts",
       "color": "#22d3ee",
       "x": 45.7,
       "y": 76.4,
-      "tells": "They are poles that turn."
+      "tells": "They are poles that turn.",
+      "put": {
+       "x": 30.7,
+       "y": 71.3
+      }
      },
      {
       "name": "Turning stone",
       "color": "#fb923c",
       "x": 50.7,
       "y": 79.3,
-      "tells": "It rolls round and crushes the grain."
+      "tells": "It rolls round and crushes the grain.",
+      "put": {
+       "x": 77.5,
+       "y": 68.3
+      }
      },
      {
       "name": "Still stone",
       "color": "#c084fc",
       "x": 45.6,
       "y": 85,
-      "tells": "It stays still at the bottom."
+      "tells": "It stays still at the bottom.",
+      "put": {
+       "x": 23.6,
+       "y": 92.7
+      }
      },
      {
       "name": "Flour",
       "color": "#fbbf24",
       "x": 58.4,
       "y": 92.2,
-      "tells": "It is crushed grain for making bread."
+      "tells": "It is crushed grain for making bread.",
+      "put": {
+       "x": 69.9,
+       "y": 83.5
+      }
      }
     ]
    }

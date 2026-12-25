@@ -1,7 +1,7 @@
 /** A six-axle North American freight locomotive, 22 m long, nose to the left. Metres; the rail top is y = 0. */
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
-import { engine, hoses, motor, without } from '../../kit/workings.mjs';
+import { engine, flow, hoses, motor, stepOf, without } from '../../kit/workings.mjs';
 
 export const view = { from: [-24, 6.6, 25], to: [-1.2, 2.0, 0], fov: 36, size: 1500 };
 const blue = paint('#12419c', 0.62, 0.35), deep = paint('#0c2c70', 0.55, 0.35), band = paint('#f4b314', 0.55, 0.3), under = paint('#20262f', 0.35, 0.6), rail = paint('#e8b21c', 0.5);
@@ -146,13 +146,16 @@ function rails(m) {
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** A diesel-electric: the engine only turns a generator. Electricity goes down wires to a motor on every axle. */
-export function inside(m) {
-  engine(m, { x: [-0.2, 5.7], y: [1.6, 3.95], w: 1.35, n: 8, fan: false });
+export function inside(m, { t, loop } = {}) {
+  engine(m, { x: [-0.2, 5.7], y: [1.6, 3.95], w: 1.35, n: 8, fan: false, t, loop });
   motor(m, { from: [-0.42, 2.55, 0], to: [-1.95, 2.55, 0], r: 0.78, part: 'generator', ribs: 4 });
+  // The bolts on the ends of the generator and the motors, which show that they turn.
+  m.part('generator', () => { for (let i = 0; i < 6; i++) { const a = ((i * 60 + stepOf(t, loop, 6)) * Math.PI) / 180, y = 2.55 + 0.4 * Math.sin(a), z = 0.4 * Math.cos(a); m.rod([-1.95, y, z], [-2.03, y, z], 0.09, M.dark, { n: 12, loop }); } });
+  m.part('motors', () => { for (const cx of [-6.9, 6.9]) for (const d of [-1.85, 0, 1.85]) for (let i = 0; i < 4; i++) { const a = ((i * 90 + stepOf(t, loop, 4)) * Math.PI) / 180, x = cx + d + 0.45 + 0.19 * Math.cos(a), y = 0.72 + 0.19 * Math.sin(a); m.rod([x, y, 0.62], [x, y, 0.65], 0.055, M.dark, { n: 12, loop }); } });
   for (const cx of [-6.9, 6.9]) for (const d of [-1.85, 0, 1.85]) motor(m, { from: [cx + d + 0.45, 0.72, 0.62], to: [cx + d + 0.45, 0.72, -0.5], r: 0.36, ribs: 3, part: 'motors' });
   const run = (cx) => [[-1.2, 1.85, 0.5], [-1.2, 1.38, 0.55], [cx + (cx < 0 ? 2.6 : -1.7), 1.38, 0.55]];
-  for (const cx of [-6.9, 6.9]) { hoses(m, 'wires', [run(cx)], 0.06); hoses(m, 'wires', [[[-1.2, 1.38, 0.55], [cx * 0.5, 1.38, 0.55], [cx + (cx < 0 ? -1.4 : 2.3), 1.38, 0.55]]], 0.06); for (const d of [-1.4, 0.45, 2.3]) hoses(m, 'wires', [[[cx + d, 1.38, 0.55], [cx + d, 1.25, 0.55], [cx + d, 1.06, 0.4]]], 0.05); }
-  m.part('fans', () => { for (const x of [7.2, 8.8]) { for (let i = 0; i < 6; i++) { const q = (i / 6) * 2 * Math.PI, c = Math.cos(q), s = Math.sin(q); m.ext({ pts: [[0.1, -0.05], [0.58, -0.17], [0.58, 0.17], [0.1, 0.05]].map(([r, w]) => [x + c * r - s * w, s * r + c * w]), axis: 'y', from: 4.3, to: 4.36, bevel: 0.01, mat: M.steel }); } m.ext({ pts: circle(0.12, 20, x, 0), axis: 'y', from: 4.36, to: 4.46, bevel: 0.02, mat: M.worn }); } });
+  for (const cx of [-6.9, 6.9]) { hoses(m, 'wires', [run(cx)], 0.06); hoses(m, 'wires', [[[-1.2, 1.38, 0.55], [cx * 0.5, 1.38, 0.55], [cx + (cx < 0 ? -1.4 : 2.3), 1.38, 0.55]]], 0.06); for (const d of [-1.4, 0.45, 2.3]) hoses(m, 'wires', [[[cx + d, 1.38, 0.55], [cx + d, 1.25, 0.55], [cx + d, 1.06, 0.4]]], 0.05); flow(m, 'wires', [[-1.2, 1.85, 0.5], [-1.2, 1.38, 0.55], [cx + (cx < 0 ? -1.4 : 2.3), 1.38, 0.55]], { t, loop, gap: 0.75, r: 0.1 }); }
+  m.part('fans', () => { for (const x of [7.2, 8.8]) { for (let i = 0; i < 10; i++) { const q = ((i * 36 + stepOf(t, loop, 10)) * Math.PI) / 180, c = Math.cos(q), s = Math.sin(q); m.ext({ pts: [[0.1, -0.03], [0.58, -0.11], [0.58, 0.11], [0.1, 0.03]].map(([r, w]) => [x + c * r - s * w, s * r + c * w]), axis: 'y', from: 4.3, to: 4.36, bevel: 0.01, mat: M.steel, loop }); } m.ext({ pts: circle(0.12, 20, x, 0), axis: 'y', from: 4.36, to: 4.46, bevel: 0.02, mat: M.worn }); } });
 }
 export const views = {
   topics: ['locomotive', 'train', 'train engine', 'diesel train'],
@@ -171,6 +174,7 @@ export const views = {
   inside: {
     says: 'The engine turns a generator, and that makes electricity. The electricity runs to motors that turn the wheels.',
     build: () => { const m = build(); inside(m); return without(m, 'track'); },
+    motion: { seconds: 6, frames: 24, build: (t) => { const m = build({ t, seconds: 6, speed: 1.67 }); inside(m, { t, loop: 12 }); return without(m, 'track'); } },
     shows: [
       { name: 'Generator', hue: 'purple', of: ['generator'], at: [-1.2, 2.9, 0.68], tells: 'It makes electricity.' },
       { name: 'Engine', hue: 'amber', of: ['engine'], at: [2.7, 3.2, 0.7], tells: 'It burns fuel and turns the generator.' },
