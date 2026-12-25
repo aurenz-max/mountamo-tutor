@@ -100,7 +100,7 @@ function Display({ params, lumina }) {
   const W = 680;
   const shelf = scene === 'tank' && (tools.includes('jug') || tools.includes('blocks'));
   const H = scene === 'phone' ? 232 : shelf ? 420 : 316;
-  const TOP = scene === 'phone' ? 88 : !tools.includes('pump') ? 46 : 0; // no pump handle above the tank: crop the empty band
+  const TOP = scene === 'phone' ? 60 : !tools.includes('pump') ? 46 : 0; // no pump handle above the tank: crop the empty band
   const T = { x1: 150, x2: 530, y1: 74, y2: 290 };
   const BY = 182; // bell and ear height
   const BELL_X = 196;
@@ -271,7 +271,7 @@ function Display({ params, lumina }) {
   };
 
   const phone = () => {
-    const GROUND = 170, CUP_Y = 136;
+    const GROUND = 170, FOOT = GROUND + 16, CUP_Y = FOOT - 87;
     const youX = (drag && drag.what === 'you') ? Math.max(70, Math.min(350, 330 - step * 45 + (drag.x - drag.x0))) : 330 - step * 45;
     const myCup = youX + 40, theirCup = 584;
     const slack = Math.max(0, (theirCup - 145) - (theirCup - myCup));
@@ -285,16 +285,14 @@ function Display({ params, lumina }) {
         <rect x="0" y={GROUND} width={W} height={H - GROUND} fill="#1c5c3c" /><line x1="0" x2={W} y1={GROUND} y2={GROUND} stroke="#7be38f" strokeWidth="2" pointerEvents="none" />
         <path d={`M ${myCup} ${CUP_Y} Q ${mid} ${CUP_Y + 2 * sag} ${theirCup} ${CUP_Y}`} stroke="#f8fafc" strokeWidth="2.5" fill="none" pointerEvents="none" />
         {/* your friend */}
-        <Drawn thing="girl" x={634} y={GROUND - 26} textAnchor="middle" dominantBaseline="middle" fontSize="66" pointerEvents="none" />
-        <path d={`M ${theirCup - 6} ${CUP_Y - 14} L ${theirCup + 18} ${CUP_Y - 18} L ${theirCup + 18} ${CUP_Y + 18} L ${theirCup - 6} ${CUP_Y + 14} Z`} fill="#e9c46a" stroke="#fff3cf" strokeWidth="1.8" strokeLinejoin="round" pointerEvents="none" />
-        <text x={628} y={GROUND + 26} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">friend</text>
+        <g transform={`translate(${theirCup + 17} 0) scale(-1 1)`} pointerEvents="none"><Drawn thing="girl-listening" x="0" y={FOOT - 17} textAnchor="middle" fontSize="85" /></g>
+        <text x={628} y={GROUND + 44} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">friend</text>
         {/* you */}
         <g id="you" onPointerDown={e => grab('you', null, e)} onPointerUp={drop} onPointerCancel={() => setDrag(null)}
           style={{ cursor: 'grab', touchAction: 'none' }}>
           <rect x={youX - 44} y={GROUND - 120} width="96" height="124" fill="transparent" />
-          <Drawn x={youX - 6} y={GROUND - 26} textAnchor="middle" dominantBaseline="middle" fontSize="66">🧒</Drawn>
-          <path d={`M ${myCup + 6} ${CUP_Y - 14} L ${myCup - 18} ${CUP_Y - 18} L ${myCup - 18} ${CUP_Y + 18} L ${myCup + 6} ${CUP_Y + 14} Z`} fill="#e9c46a" stroke="#fff3cf" strokeWidth="1.8" strokeLinejoin="round" />
-          <path d={`M ${youX - 30} ${GROUND + 14} l -8 6 l 8 6 M ${youX + 30} ${GROUND + 14} l 8 6 l -8 6`} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
+          <Drawn thing="child-cup" x={myCup - 23} y={FOOT - 17} textAnchor="middle" fontSize="85" />
+          <path d={`M ${youX - 30} ${GROUND + 24} l -8 6 l 8 6 M ${youX + 30} ${GROUND + 24} l 8 6 l -8 6`} fill="none" stroke="#94a3b8" strokeWidth="2.5" strokeLinecap="round" />
         </g>
         <text x={youX} y={GROUND + 44} textAnchor="middle" fontSize="15" fill="#cbd5e1" pointerEvents="none">you</text>
       </g>
