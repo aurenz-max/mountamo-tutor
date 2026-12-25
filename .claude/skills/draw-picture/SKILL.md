@@ -93,6 +93,16 @@ file: nothing may jump there. (A tractor shipped with holes that jumped back; st
 reward (`things/moving.ts` has the rules). Put `"calm": true` in `spec.json` when the movement says nothing about the thing (a turning star), so it moves
 only as a reward. After `--keep`, run `node scripts/drawing-moving.mjs`, or `moves.test.tsx` fails. It holds still when the device asks for less motion, and for `file.svg#still`.
 
+## Changes that play once
+
+A seed grows into a flower, an egg hatches, ice melts. These are not in the picture library: each is one file, `qa/drawings/changes/<id>.mjs`,
+which exports `motion` with `once: true` (or a `creature` whose `motion` has it, or `draw()` for an SVG of its own), `says` (one sentence)
+and `steps` (`[share of the time, what is happening]`). The last frame stays and is also the still. `when: [a, 1]` means "from a to the
+end". In a solid model, pieces that are not there yet need `when`, because every piece must exist at every `t`; a living body may gain and
+lose pieces. `node scripts/drawing-changes.mjs <id>` makes the files (`public/changes`) and the list (`things/changes.json`). Then say in
+`things/changes.ts` which topics it belongs to. `LuminaChange` shows it. It gives away the order of the steps, so it goes with an
+explanation or after the child has the order right, never beside the question.
+
 ## Parts and inside
 
 Lumina shows a thing in up to three views (`service/pictures/look.ts`): `whole`, `parts` (one colour for each part) and `inside`

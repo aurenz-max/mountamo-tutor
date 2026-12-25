@@ -122,6 +122,18 @@ it('K-2: one tap places a picture in the next slot; the live host has no evaluat
   h.close();
 });
 
+it('plays the whole change only once the order is right', () => {
+  const data = { ...payload('K-2', 'circular', ['Egg', 'Caterpillar', 'Chrysalis', 'Butterfly']), title: 'Life Cycle of a Butterfly' };
+  const h = mount('sequence', data), change = () => h.view.container.querySelector('[data-change="butterfly"]');
+  expect(change()).toBeNull();
+  place(h, data, ['Chrysalis', 'Butterfly', 'Egg', 'Caterpillar']);
+  expect(change()).toBeNull();
+  h.dispatch('retry');
+  place(h, data, ['Egg', 'Caterpillar', 'Chrysalis', 'Butterfly']);
+  expect(change()).not.toBeNull();
+  h.close();
+});
+
 it('cycleMiss names each order error; the bank is stable and never in order', () => {
   const lin = lifeCycleItem(payload('3-5', 'linear', ['A', 'B', 'C', 'D', 'E']));
   const circ = lifeCycleItem(payload('3-5', 'circular', ['A', 'B', 'C', 'D', 'E']));

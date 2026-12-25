@@ -2,7 +2,8 @@ import React, { useState, useRef, useEffect, useLayoutEffect, useMemo, useCallba
 import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../evaluation';
 import type { LifeCycleSequencerMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
-import { LuminaDropZone, type DropZoneState } from '../../../ui';
+import { LuminaChange, LuminaDropZone, type DropZoneState } from '../../../ui';
+import { changeIn } from '../../../things/changes';
 import { Clock, ArrowRight, CheckCircle2, XCircle, Sparkles, GripVertical, ChevronDown, ChevronUp } from 'lucide-react';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -635,6 +636,8 @@ const LifeCycleSequencerSurface = ({ data, className = '', runtimePlanItemId }: 
   const allPlaced = timelineStages.every(s => s !== null);
   const correctCount = Array.from(stageResults.values()).filter(v => v).length;
   const progressPct = (timelineStages.filter(s => s !== null).length / currentItem.stages.length) * 100;
+  /** Plays once every stage is in its place, because it gives the order away. */
+  const change = useMemo(() => changeIn(/\bcycle\b/i.test(data.title) ? data.title : `life cycle ${data.title}`), [data.title]);
   const solved = isChecked && allPlaced && correctCount === currentItem.stages.length;
   const checkDisabled = hasSubmitted || !allPlaced || isChecked || progress.canAttempt === false;
 
@@ -842,6 +845,8 @@ const LifeCycleSequencerSurface = ({ data, className = '', runtimePlanItemId }: 
           </div>
         </div>
       )}
+
+      {solved && !practice && change && <LuminaChange change={change} className="mt-6" />}
 
       {/* CSS for animations */}
       <style jsx>{`
