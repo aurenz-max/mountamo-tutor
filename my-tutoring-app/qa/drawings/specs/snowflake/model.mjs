@@ -16,7 +16,8 @@ export function build(t = 0) {
   });
   return m;
 }
-export const motion = { seconds: 5, frames: 20, build };
+// One whole turn of one drawing: it is flat, so its sides never change, and after a whole turn its light is where it began.
+export const motion = { seconds: 30, frames: 72, turn: 360, slip: 500, build: (t) => build(6 * t) };
 
 export const views = {
   topics: ['snowflake', 'snowflakes'],
