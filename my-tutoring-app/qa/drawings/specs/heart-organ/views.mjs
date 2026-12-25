@@ -2,6 +2,24 @@
 import { lump, pipe } from '../../kit/bodies.mjs';
 import { Body } from '../../kit/flesh.mjs';
 
+/** Up and down once between times a and b, and nothing outside them. */
+const squeeze = (t, a, b) => (t <= a || t >= b ? 0 : Math.sin(Math.PI * (t - a) / (b - a)) ** 2);
+const ease = (x) => { const k = Math.max(0, Math.min(1, x)); return k * k * (3 - 2 * k); };
+const top = (t) => squeeze(t, 0, 0.3), low = (t) => squeeze(t, 0.22, 0.62), shut = (t) => ease((t - 0.2) / 0.08) * (1 - ease((t - 0.62) / 0.08));
+const swell = (body, name, k) => { for (const t of body.tubes) if (name.test(t.name)) t.pts = t.pts.map(([x, y, z, h, w]) => [x, y, z, h * k, w * k]); };
+/** One beat. The top rooms squeeze first, then the little doors shut and the two pumps squeeze, and the ways out swell with the blood. */
+const motion = {
+  seconds: 1.6, frames: 16,
+  shell: (t, body) => { swell(body, /room/, 1 - 0.07 * low(t)); swell(body, / top/, 1 - 0.09 * top(t)); return body; },
+  build: (t, inside) => {
+    const b = inside();
+    swell(b, /top rooms/, 1 - 0.24 * top(t)); swell(b, /left room|right room/, 1 - 0.26 * low(t)); swell(b, /ways out/, 1 + 0.2 * squeeze(t, 0.3, 0.75));
+    // Shut, the two flaps of a door meet in the middle.
+    b.tubes.filter(d => d.name === 'doors').forEach((d, i) => { const x = i < 2 ? -2.1 : 2.2; d.pts = d.pts.map((p, j) => { const k = j / (d.pts.length - 1) * shut(t); return [p[0] + (x - p[0]) * k * 0.9, p[1] + k * 0.45, ...p.slice(2)]; }); });
+    return b;
+  },
+};
+
 export const views = {
   topics: ['heart pumps', 'heart pump', 'heart beats', 'heart beat', 'heartbeat', 'heart works', 'heart work', 'your heart', 'human heart', 'heart and blood', 'inside a heart', 'the heart', 'our heart'],
   whole: { says: 'This is a real heart. It is as big as your fist.' },
@@ -16,6 +34,7 @@ export const views = {
     ],
   },
   inside: {
+    motion,
     says: 'A heart has four rooms. Little doors keep blood going one way.',
     build: () => {
       const b = new Body();

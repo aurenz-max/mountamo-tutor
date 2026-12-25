@@ -48,13 +48,13 @@ it('uses one form for the whole set when one covers it', async () => {
 });
 
 it('shows drawings still, and knows which of them can move', async () => {
-  LIBRARY.crane = { id: 'crane-drawing', drawing: file('c1'), moving: file('c2') };
+  LIBRARY.tiger = { id: 'tiger-drawing', drawing: file('c1'), moving: file('c2') };
   LIBRARY.hammer = { id: 'hammer-drawing', drawing: file('h1') };
-  const set = (await shown('crane', 'hammer')).hook.result.current;
+  const set = (await shown('tiger', 'hammer')).hook.result.current;
   if (set.state !== 'pictures') throw new Error(set.state);
-  expect(set.srcOf('crane')).toMatch(/c1\.webp$/);
-  expect(set.movingOf?.('crane')).toMatch(/c2\.webp$/);
-  expect(set.movingOf?.('hammer')).toBeUndefined();
+  expect(set.srcOf('tiger')).toMatch(/c1\.webp$/);
+  expect(set.movingOf?.('tiger', true)?.src).toMatch(/c2\.webp$/);
+  expect(set.movingOf?.('hammer', true)).toBeUndefined();
 });
 
 it.each([

@@ -1,7 +1,9 @@
 'use client';
 
 import React, { useState } from 'react';
+import { movingFile, type Moves } from '../things/moving';
 import { drawnSet, drawnThing, type DrawnThing } from '../things/things';
+import { LuminaMoves } from './LuminaMoves';
 
 export interface LuminaDrawnProps {
   /** From `drawnSet`, for everything on screen together. Null shows the emoji. */
@@ -13,6 +15,8 @@ export interface LuminaDrawnProps {
   grow?: number;
   /** A pale rim, for a counted thing or a dark one. */
   lift?: boolean;
+  /** Lets it move, if its drawing can: the main picture `'by-itself'`, or an answer the child has found. Never one to choose or count. Not inside an <svg>. */
+  moves?: Moves;
 }
 
 /** A pale rim close round a drawing, so a dark or thin thing (a fish, a butterfly) is easy to find and count on a deep background. */
@@ -31,11 +35,13 @@ const thingFor = (set: LuminaDrawnProps['set'], emoji: string, word = '') => {
  * A thing in an activity: Lumina's drawing of it, or its emoji. It is as large as the text around it, so it goes exactly
  * where the emoji was. Inside an <svg>, use `LuminaDrawnSvg`.
  */
-export const LuminaDrawn: React.FC<LuminaDrawnProps> = ({ set, emoji, word, grow = 1, lift = false }) => {
+export const LuminaDrawn: React.FC<LuminaDrawnProps> = ({ set, emoji, word, grow = 1, lift = false, moves = false }) => {
   const [failed, setFailed] = useState(false), thing = failed ? undefined : thingFor(set, emoji, word);
   if (!thing) return <>{emoji}</>;
-  return <img src={thing.src} alt={emoji} draggable={false} data-thing={thing.id} onError={() => setFailed(true)}
-    className="pointer-events-none inline-block max-w-none select-none align-middle" style={{ width: `${thing.w * grow}em`, height: `${thing.h * grow}em`, ...(lift ? { filter: LIFT } : {}) }} />;
+  const moving = movingFile(thing.id, 'thing', moves), size = { width: `${thing.w * grow}em`, height: `${thing.h * grow}em` };
+  const still = <img src={thing.src} alt={emoji} draggable={false} data-thing={thing.id} onError={() => setFailed(true)}
+    className="pointer-events-none inline-block max-w-none select-none align-middle" style={{ ...(moving ? { width: '100%', height: '100%' } : size), ...(lift ? { filter: LIFT } : {}) }} />;
+  return moving ? <LuminaMoves moving={moving} wants className="align-middle" style={size}>{still}</LuminaMoves> : still;
 };
 
 /**

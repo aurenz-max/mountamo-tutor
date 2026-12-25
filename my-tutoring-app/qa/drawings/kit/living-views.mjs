@@ -3,6 +3,7 @@
  * A creature's model.mjs exports the same `views` as a solid model, with two differences:
  *   of: names of tubes and sheets, a RegExp that names match, or a test (name, p, u) => boolean. The first show that fits wins.
  *   inside.build(body): a second Body (bones, a heart, a tummy) that is lit inside a faint shell of the first.
+ *   inside.motion: { seconds, frames, build(t, inside), shell(t, body) }: the second Body and the first at every moment, t from 0 to 1.
  * `gain(name, p, u)` may make a spot of a view lighter or darker, for bands and grooves.
  */
 import { stand } from './light.mjs';
@@ -70,20 +71,30 @@ function shell(body, spec, cam, box) {
   return `<g data-part="shell" stroke-linejoin="round"><g fill="none">${[8, 16, 26].map(w => `<path d="${whole}" stroke="${SHELL.line}" stroke-opacity=".07" stroke-width="${w}"/>`).join('')}</g>${out.join('')}<path d="${whole}" fill="none" stroke="${SHELL.line}" stroke-opacity=".8" stroke-width="2.4"/></g>`;
 }
 
-function insideView(spec, body, cam, box, view) {
+function insideView(spec, body, cam, box, view, quick) {
   const find = finder(view.shows), hues = [...new Set([...view.shows.map(s => s.hue), 'slate'])], spots = spotter(cam, box, view.shows.length);
   const mats = Object.fromEntries(hues.map(h => [h, { color: HUES[h], gloss: 0.42 }]));
   const inner = view.build(body), paint = (name, u, up, side, p) => { const i = find(name, p, u); if (i >= 0) spots.mark(i, p); return [view.shows[i]?.hue ?? 'slate', (view.gain?.(name, p, u) ?? 1) * (inner.gain?.(name, p, u) ?? 1)]; };
-  const shot = light(inner, cam, { mats, paint, cell: view.cell ?? spec.cell * 0.72, box, ground: false, fill: 0.34 });
+  const lamp = { mats, paint, cell: view.cell ?? spec.cell * 0.72, box, ground: false, fill: 0.34 }, shot = light(inner, cam, lamp);
   const lit = toSvg(trace([shot], { step: 0.045, tol: 0.25, least: 4, base: 0, box, mats }), box);
-  return { svg: lit.replace(/(<svg[^>]*>)/, `$1${shell(body, spec, cam, box)}`), shows: pointed(view.shows, spots), areas: areas(view.shows, spots) };
+  const made = { svg: lit.replace(/(<svg[^>]*>)/, `$1${shell(body, spec, cam, box)}`), shows: pointed(view.shows, spots), areas: areas(view.shows, spots) };
+  return view.motion && !quick ? { ...made, moving: insideMoves(spec, cam, box, view, mats, lamp) } : made;
+}
+
+/** The inside at work. Both the shell and what is in it are drawn again at every moment, in half as fine a grid as the still. */
+function insideMoves(spec, cam, box, { motion, build, step = 0.06 }, mats, lamp) {
+  const times = Array.from({ length: motion.frames }, (_, i) => i / motion.frames);
+  const shots = times.map(t => light(motion.build(t, build), cam, lamp));
+  const svg = toSvg(trace(shots, { step, tol: 0.45, least: 12, base: 0, box, q: 1, mats, skip: 0.012 }), box, { ...motion, q: 1 });
+  const shells = times.map((t, i) => shell(motion.shell(t, spec.build(spec.still ?? 0)), spec, cam, box).replaceAll('id="sh"', `id="sh${i}"`));
+  return { svg: svg.replace(/<g id="f(\d+)">/g, (g, i) => `${g}<g transform="scale(.5)">${shells[+i]}</g>`), width: box[2], height: box[3] };
 }
 
 /** Draws the views a creature asks for, in the frame of its still drawing. */
-export function livingViews(spec, views, { width, height, box }) {
+export function livingViews(spec, views, { width, height, box }, quick = false) {
   const cam = camera(spec.view), first = spec.build(0), body = spec.build(spec.still ?? 0), out = {};
   stand([...first.tubes.flatMap(t => t.pts.map(p => p.slice(0, 3))), ...first.meshes.flatMap(m => [m.pos.slice(0, 3), m.pos.slice(-3)])]);
-  for (const [way, draw] of [['parts', partsView], ['inside', insideView]]) if (views[way]?.shows) { const made = draw(spec, body, cam, box, views[way]); out[way] = { ...made, width, height }; }
+  for (const [way, draw] of [['parts', partsView], ['inside', insideView]]) if (views[way]?.shows) { const made = draw(spec, body, cam, box, views[way], quick); out[way] = { ...made, width, height }; }
   return out;
 }
 

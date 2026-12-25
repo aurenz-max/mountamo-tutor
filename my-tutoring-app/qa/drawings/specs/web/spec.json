@@ -17,6 +17,7 @@
   "short e"
  ],
  "moves": "it sways in the breeze",
+ "calm": true,
  "lesson": {
   "category": "nature",
   "clue": "a spider makes it from sticky thread",

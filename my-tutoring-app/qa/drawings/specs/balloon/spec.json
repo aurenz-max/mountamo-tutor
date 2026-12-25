@@ -16,6 +16,7 @@
   "red"
  ],
  "moves": "it floats up and down",
+ "calm": true,
  "lesson": {
   "category": "toys",
   "clue": "it is full of air and can pop",

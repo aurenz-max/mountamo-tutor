@@ -258,7 +258,7 @@ it('pre-reader: picture choices with the tutor, a tap is checked, no section not
   const d = data([c], { gradeLevel: 'K' });
   const h = mount('explore', d);
   expect(html(h)).not.toMatch(/Fact File:|Quick Facts/);
-  expect(html(h)).toMatch(/🌋/);
+  expect(h.view.container.querySelector('img[data-thing="volcano"]')).not.toBeNull();
   expect((h.state().task!.workspace!.levers ?? []).map(l => l.id)).toEqual(['drop_far_choice']);
   h.press(/A tree/);
   expect(h.state().task!.evidence.correctness).toBe('incorrect');

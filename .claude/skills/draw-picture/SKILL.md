@@ -84,8 +84,9 @@ wheels, track shoes, hydraulic rams, cabs, earth and rock, are in `kit/parts.mjs
 Look at it at five or six moments, not only at the start: a piece in the wrong order often shows in the middle of a movement
 (`model.time` is the moment the still shows). Then look just before and just after every loop starts again, for each loop in the
 file: nothing may jump there. (A tractor shipped with holes that jumped back; stills at four moments had not shown it.)
-`node scripts/drawing-moments.mjs <ids>` shows several drawings at four moments each. An activity shows the still until the question is answered, then the moving form
-(`moves` on `LuminaPicture`). It holds still when the device asks for less motion, and for `file.svg#still`.
+`node scripts/drawing-moments.mjs <ids>` shows several drawings at four moments each. An activity shows the still while the child has a question to answer. A lesson's main picture moves by itself and a found answer moves as the
+reward (`things/moving.ts` has the rules). Put `"calm": true` in `spec.json` when the movement says nothing about the thing (a turning star), so it moves
+only as a reward. After `--keep`, run `node scripts/drawing-moving.mjs`, or `moves.test.tsx` fails. It holds still when the device asks for less motion, and for `file.svg#still`.
 
 ## Parts and inside
 
@@ -101,6 +102,9 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
   adds bones and soft parts from `kit/bodies.mjs` (spine, ribs, skull, legs, bird, fish and insect insides). `specs/bear` is the example.
   Keep an inside gentle, like a diagram: bones, a heart, a tummy, never blood or a wound.
   Where a shoulder only just breaks the skin, the leg colour shows as a stray patch: cut it with `legsUpTo(height)`, as `specs/pig` does.
+- The inside can work too: give `inside` a `motion` (`specs/toaster` for a machine, `specs/heart-organ` for a body). It starts as the still inside stands. When named
+  parts leave their place, add `travels: true`, so their names wait until the child stops it. Look at `qa/drawings/previews/<id>-inside-moving.svg`. `drawing-make.mjs <id>
+  --views --keep`, `drawing-views.mjs` and `drawing-moving.mjs` put it in the app.
 - `kit/plants.mjs` has seeds, stones, cores, tubes and roots for fruit and plants; `specs/apple` is the example.
 - Hues: blue, amber, purple, cyan, orange, pink, a different one for neighbours. Green and red mean right and wrong.
 - Leave `at` and `put` out: `kit/names.mjs` looks at the drawn view and puts each dot inside its colour and each name where it

@@ -16,6 +16,7 @@
   "letter G"
  ],
  "moves": "its lid lifts and drops back",
+ "calm": true,
  "lesson": {
   "category": "things",
   "clue": "it is wrapped with a bow and you open it",

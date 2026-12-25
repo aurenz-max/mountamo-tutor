@@ -365,7 +365,7 @@ function LinkWorkspace({ data, items, className, runtimePlanItemId }: LetterSoun
                   solved && isTarget ? 'scale-105 border-emerald-400/50 bg-emerald-500/20 ring-2 ring-emerald-400/40'
                     : 'border-white/15 bg-white/5'} ${
                   marked ? 'outline outline-2 outline-dashed outline-offset-4 outline-purple-400' : ''}`}>
-                <LuminaPicture set={pictures} word={option.value} emoji={option.emoji ?? ''} emojiSize="text-4xl" className="h-20 w-24 sm:h-24 sm:w-28" />
+                <LuminaPicture set={pictures} word={option.value} emoji={option.emoji ?? ''} emojiSize="text-4xl" className="h-20 w-24 sm:h-24 sm:w-28" moves={solved && isTarget} />
                 {/* The word prints only once the answer is credited: saying it IS the assignment. */}
                 {solved && isTarget && <span data-letter-revealed={option.value}
                   className="text-sm font-bold text-emerald-200">{option.value}</span>}
@@ -375,7 +375,7 @@ function LinkWorkspace({ data, items, className, runtimePlanItemId }: LetterSoun
 
           {item.mode === 'see-hear' && solved && <div data-letter-revealed={item.keyword}
             className="flex items-center justify-center gap-2 text-lg font-bold text-emerald-200">
-            <LuminaPicture set={pictures} word={item.keyword ?? ''} emoji={item.keywordEmoji ?? ''} emojiSize="text-4xl" className="h-24 w-36" />
+            <LuminaPicture set={pictures} word={item.keyword ?? ''} emoji={item.keywordEmoji ?? ''} emojiSize="text-4xl" className="h-24 w-36" moves />
             <span>{item.keyword}</span>
           </div>}
         </PipWorkspace>

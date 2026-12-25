@@ -15,6 +15,7 @@
   "letter F"
  ],
  "moves": "it floats down and up",
+ "calm": true,
  "lesson": {
   "category": "nature",
   "clue": "it is light and soft and comes from a bird",

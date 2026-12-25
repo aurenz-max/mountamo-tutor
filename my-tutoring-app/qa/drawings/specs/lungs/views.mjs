@@ -10,6 +10,20 @@ function branch(b, [x, y, z], a, long, r, left) {
   for (const d of [-0.46, 0.42]) branch(b, q, a + d, long * 0.76, r * 0.7, left - 1);
 }
 
+/** One slow breath: 0 is out, 1 is in. */
+const air = (t) => 0.5 - 0.5 * Math.cos(2 * Math.PI * t);
+const swell = (body, name, k) => { for (const t of body.tubes) if (name.test(t.name)) t.pts = t.pts.map(([x, y, z, h, w]) => [x, y, z, h * k, w * k]); };
+/** The muscle under the lungs pulls flat, so they grow and the tiny bags fill. */
+const motion = {
+  seconds: 4.5, frames: 20,
+  shell: (t, body) => {
+    swell(body, /lung/, 0.95 + 0.07 * air(t));
+    for (const d of body.tubes) if (d.name === 'dome') d.pts = d.pts.map(([x, y, ...r]) => [x, -8.6 + (y + 8.6) * (1.25 - air(t)), ...r]);
+    return body;
+  },
+  build: (t, inside) => { const b = inside(); swell(b, /air bags/, 0.72 + 0.5 * air(t)); return b; },
+};
+
 export const views = {
   topics: ['lung', 'lungs', 'breathe air', 'you breathe', 'we breathe', 'people breathe', 'breathing'],
   whole: { says: 'You have two lungs. They fill with air when you breathe in.' },
@@ -23,6 +37,7 @@ export const views = {
     ],
   },
   inside: {
+    motion,
     says: 'The tubes split like a tree. Tiny bags at the ends take in the air.',
     build: () => {
       const b = new Body();

@@ -8,6 +8,9 @@
  *     parts:  { shows: [{ name: 'Boom', hue: 'orange', of: ['boom'], at: [x, y, z] }] },
  *     inside: { build: () => model, shows: [{ name: 'Engine', hue: 'amber', of: ['engine'], at: [x, y, z] }] },
  *   };
+ * `inside.motion`: { seconds, frames, build: (t) => model }, when the working parts can be shown at work (specs/toaster). The rules of
+ * `motion` in a spec hold, and it starts from the inside as it is drawn still. `travels: true` when named parts
+ * leave the place their name points to: the names then wait until it stops.
  * `says`: one or two short sentences a child reads under that view (`whole: { says }` for the first one).
  * `topics`: the words that make a lesson's topic about this thing, when the library's own words are too wide ("plant").
  * `tells`: what the tutor says when a child who cannot read taps the part: one plain sentence of 3 to 9 words, starting with "It" or "They".

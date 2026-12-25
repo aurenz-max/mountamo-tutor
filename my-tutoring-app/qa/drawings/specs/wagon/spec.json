@@ -15,6 +15,7 @@
   "carrying things"
  ],
  "moves": "it rolls along while its handle dips and lifts",
+ "calm": true,
  "lesson": {
   "category": "vehicle",
   "clue": "you pull it by its long handle",

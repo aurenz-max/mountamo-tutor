@@ -278,7 +278,7 @@ const FlashcardDeck: React.FC<FlashcardDeckProps> = ({ data, className, instance
 
                 {preReader ? (
                   <div className="flex flex-col items-center justify-center gap-4 text-center">
-                    <LuminaPicture set={pictures} word={currentCard.term.toLowerCase()} emoji={cardEmoji} emojiSize="text-[6rem] leading-none" className="h-40 w-60" />
+                    <LuminaPicture set={pictures} word={currentCard.term.toLowerCase()} emoji={cardEmoji} emojiSize="text-[6rem] leading-none" className="h-40 w-60" moves={!isFlipped && 'by-itself'} />
                     <h2 className="text-3xl font-bold select-none">{currentCard.term}</h2>
                     <span className="text-2xl animate-bounce" aria-hidden title="Tap the card">👆</span>
                   </div>
