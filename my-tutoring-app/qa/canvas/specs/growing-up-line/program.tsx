@@ -46,29 +46,16 @@ function Display({ params, lumina }) {
     if (d.kind === 'photo') setPhotoAt(m => move(m, fixed)); else setEventAt(m => move(m));
   };
 
+  // Sam as a baby, a toddler, at five and at nine. Two photos with the same thing in them show Sam at one age, so only the stick tells them apart.
+  const look = (p, h) => (p.helmet ? 'sam-helmet' : h < 60 ? 'sam-baby' : p.prop && photos.some(q => q !== p && q.prop === p.prop) ? 'sam-school' : h < 82 ? 'sam-toddler' : h < 104 ? 'sam-school' : 'sam-big');
   const sam = p => {
-    const h = Math.max(40, Math.min(120, Number(p.h) || 60)), floor = PH / 2 - 14, top = floor - h, bw = 22 + h * 0.1, leg = Math.max(0, (h - 40) * 0.5); // a baby sits; a taller child has longer legs
+    const h = Math.max(40, Math.min(120, Number(p.h) || 60)), floor = PH / 2 - 14;
     return <g style={{ pointerEvents: 'none' }}>
       <path d={`M -67 ${floor} H 67 V ${floor + 10} H -67 Z`} fill="#6b4425" /><path d={`M -67 ${floor} H 67`} stroke="#ffcf96" strokeWidth="1.5" />
       <rect x="-56" y={floor - 126} width="12" height="126" rx="2" fill={Art.fill.wood} stroke="#ffcf96" strokeWidth="1.2" />
       {Array.from({ length: 9 }, (_, k) => <line key={k} x1="-56" y1={floor - k * 15.5} x2="-48" y2={floor - k * 15.5} stroke="#fff1d0" strokeWidth="2" />)}
-      <ellipse cx="4" cy={floor + 1} rx={bw * 0.8} ry="3" fill="#000" opacity="0.45" />
-      {leg < 12
-        ? <g><path d={`M ${4 - bw / 2} ${floor - 3} Q ${4 - bw / 2 - 1} ${top + 26} 4 ${top + 25} Q ${4 + bw / 2 + 1} ${top + 26} ${4 + bw / 2} ${floor - 3} Q 4 ${floor + 2} ${4 - bw / 2} ${floor - 3} Z`} fill="#38a3e0" /><path d={`M ${4 - bw / 2} ${floor - 3} Q ${4 - bw / 2 - 1} ${top + 26} 4 ${top + 25} Q ${4 + bw / 2 + 1} ${top + 26} ${4 + bw / 2} ${floor - 3} Q 4 ${floor + 2} ${4 - bw / 2} ${floor - 3} Z`} fill={Art.fill.shade} stroke="#a5dcff" strokeWidth="1.2" />
-          {[-1, 1].map(s => <g key={s}><ellipse cx={4 + s * 8} cy={floor - 4} rx="7" ry="4.5" fill="#f0b98d" stroke="#ffdcbc" strokeWidth="1" /><circle cx={4 + s * (bw / 2 + 1)} cy={top + 33} r="4" fill="#f0b98d" /></g>)}</g>
-        : <g>
-          {[-1, 1].map(s => <g key={s}><path d={`M ${4 + s * bw * 0.22} ${floor - leg - 2} V ${floor - 5}`} stroke="#33538f" strokeWidth={bw * 0.36} /><path d={`M ${4 + s * bw * 0.22 - bw * 0.1} ${floor - leg} V ${floor - 6}`} stroke="#86a8ea" strokeWidth="1.5" /><path d={`M ${4 + s * bw * 0.22 - bw * 0.2 - (s < 0 ? 4 : 0)} ${floor} v -3 q 0 -5 6 -5 h ${bw * 0.4 - 6} q 4 1 4 5 v 3 z`} fill="#e8edf6" stroke="#fff" strokeWidth="0.8" /></g>)}
-          {[-1, 1].map(s => <g key={'a' + s}><path d={`M ${4 + s * bw * 0.4} ${top + 32} L ${4 + s * (bw * 0.62)} ${top + 26 + (h - 26 - leg) * 0.85}`} stroke="#2f8fc9" strokeWidth={bw * 0.24} strokeLinecap="round" /><circle cx={4 + s * (bw * 0.64)} cy={top + 29 + (h - 26 - leg) * 0.9} r={bw * 0.13} fill="#f0b98d" /></g>)}
-          <rect x={4 - bw * 0.42} y={top + 26} width={bw * 0.84} height={h - 26 - leg + 3} rx="6" fill="#38a3e0" /><rect x={4 - bw * 0.42} y={top + 26} width={bw * 0.84} height={h - 26 - leg + 3} rx="6" fill={Art.fill.shade} stroke="#a5dcff" strokeWidth="1.2" /></g>}
-      <circle cx="-10.5" cy={top + 16} r="3" fill="#e0a477" /><circle cx="18.5" cy={top + 16} r="3" fill="#e0a477" />
-      <circle cx="4" cy={top + 15} r="14.5" fill="#f0b98d" /><circle cx="4" cy={top + 15} r="14.5" fill={Art.fill.shade} stroke="#ffdcbc" strokeWidth="1" />
-      {p.helmet
-        ? <g><path d={`M -13 ${top + 11} Q -12 ${top - 3} 4 ${top - 3} Q 20 ${top - 3} 21 ${top + 11} Q 4 ${top + 5} -13 ${top + 11} Z`} fill="#dc2626" /><path d={`M -13 ${top + 11} Q -12 ${top - 3} 4 ${top - 3} Q 20 ${top - 3} 21 ${top + 11} Q 4 ${top + 5} -13 ${top + 11} Z`} fill={Art.fill.sheen} stroke="#ffb0a8" strokeWidth="1.2" /><path d={`M 0 ${top - 1} v 6 M 8 ${top - 1} v 6`} stroke="#7f1212" strokeWidth="2.5" strokeLinecap="round" /><path d={`M -10 ${top + 11} L 1 ${top + 29} M 18 ${top + 11} L 7 ${top + 29}`} stroke="#334155" strokeWidth="1.3" /></g>
-        : leg < 12
-          ? <path d={`M 2 ${top + 4} q -3 -5 2 -5 q 5 1 2 5`} fill="none" stroke="#7a4522" strokeWidth="2.2" strokeLinecap="round" />
-          : <path d={`M -11 ${top + 13} Q -12 ${top - 1} 4 ${top - 1} Q 20 ${top - 1} 19 ${top + 13} Q 15 ${top + 6} 8 ${top + 7} Q -4 ${top + 9} -11 ${top + 13} Z`} fill="#7a4522" stroke="#c98a55" strokeWidth="1.2" />}
-      <circle cx="-1" cy={top + 15} r="2" fill="#23150c" /><circle cx="9" cy={top + 15} r="2" fill="#23150c" /><circle cx="-0.4" cy={top + 14.3} r="0.7" fill="#fff" /><circle cx="9.6" cy={top + 14.3} r="0.7" fill="#fff" />
-      <path d={`M -1 ${top + 21} q 5 4 10 0`} fill="none" stroke="#8a3b2a" strokeWidth="1.8" strokeLinecap="round" />
+      <ellipse cx="4" cy={floor + 1} rx={16 + h * 0.1} ry="3" fill="#000" opacity="0.45" />
+      <Drawn thing={look(p, h)} x="4" y={floor + 2 - h * 0.154} textAnchor="middle" fontSize={h / 1.3} />
       {p.prop && <Drawn lift x="43" y={floor - 18} textAnchor="middle" dominantBaseline="middle" fontSize="36">{p.prop}</Drawn>}
     </g>;
   };

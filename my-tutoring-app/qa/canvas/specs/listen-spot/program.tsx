@@ -138,24 +138,20 @@ function Display({ params, lumina }) {
   const friend = () => {
     if (source === 'water') return (
       <g>
-        <Drawn x={SRC_X} y={srcY + 2} textAnchor="middle" dominantBaseline="middle" fontSize="62">🧒</Drawn>
-        <Drawn x={SRC_X + 3} y={srcY - 9} textAnchor="middle" dominantBaseline="middle" fontSize="27">🤿</Drawn>
-        <Drawn x={SRC_X + 38} y={srcY + 22} textAnchor="middle" dominantBaseline="middle" fontSize="20">🪨</Drawn><Drawn x={SRC_X + 50} y={srcY + 12} textAnchor="middle" dominantBaseline="middle" fontSize="17">🪨</Drawn>
+        <Drawn thing="child-underwater" x={SRC_X} y={srcY + 36} textAnchor="middle" fontSize="80" />
         {[0, 1, 2].map(j => <circle key={j} cx={SRC_X + 8 + j * 6} cy={srcY - 30 - j * 14} r={3 + j} fill="none" stroke="#bfdbfe" strokeWidth="1.5" />)}
       </g>
     );
     if (source === 'air') return (
       <g>
-        <Drawn x={SRC_X} y={srcY - 34} textAnchor="middle" dominantBaseline="middle" fontSize="64">🧒</Drawn><rect x={SRC_X - 40} y={GROUND - 26} width="80" height="26" rx="4" fill="#5d6b84" /><rect x={SRC_X - 40} y={GROUND - 26} width="80" height="26" rx="4" fill={Art.fill.shade} stroke="#b8c6de" strokeWidth="1.6" /><path d={`M ${SRC_X - 40} ${GROUND - 13} h 80 M ${SRC_X - 14} ${GROUND - 26} v 13 M ${SRC_X + 14} ${GROUND - 26} v 13 M ${SRC_X} ${GROUND - 13} v 13`} stroke="#33415c" strokeWidth="1.8" />
-        <path d={`M ${SRC_X + 40} ${srcY - 42} q 9 8 0 17 M ${SRC_X + 51} ${srcY - 49} q 16 15 0 31`} stroke="#fde68a" strokeWidth="2.5" fill="none" strokeLinecap="round" />
+        <Drawn thing="child-calling" x={SRC_X} y={GROUND - 16} textAnchor="middle" fontSize="100" />
+        <path d={`M ${SRC_X + 46} ${srcY - 82} q 9 8 0 17 M ${SRC_X + 57} ${srcY - 89} q 16 15 0 31`} stroke="#fde68a" strokeWidth="2.5" fill="none" strokeLinecap="round" />
       </g>
     );
     return (
       <g>
         <rect x={SRC_X - 8} y={GROUND - 110} width="16" height="110" rx="3" fill="#78716c" /><rect x={SRC_X - 8} y={GROUND - 110} width="16" height="110" rx="3" fill={Art.fill.cylinder} stroke="#e7e5e4" strokeWidth="1.8" />
-        <Drawn x={SRC_X - 42} y={GROUND - 62} textAnchor="middle" dominantBaseline="middle" fontSize="60">🧒</Drawn>
-        <rect x={SRC_X - 76} y={GROUND - 30} width="66" height="30" rx="4" fill="#5d6b84" /><rect x={SRC_X - 76} y={GROUND - 30} width="66" height="30" rx="4" fill={Art.fill.shade} stroke="#b8c6de" strokeWidth="1.6" /><path d={`M ${SRC_X - 76} ${GROUND - 15} h 66 M ${SRC_X - 54} ${GROUND - 30} v 15 M ${SRC_X - 30} ${GROUND - 30} v 15 M ${SRC_X - 42} ${GROUND - 15} v 15`} stroke="#33415c" strokeWidth="1.8" />
-        <Drawn x={SRC_X - 13} y={GROUND - 92} textAnchor="middle" dominantBaseline="middle" fontSize="20">🪨</Drawn>
+        <Drawn thing="child-tapping" x={SRC_X - 41} y={GROUND - 16} textAnchor="middle" fontSize="92" />
       </g>
     );
   };

@@ -128,7 +128,7 @@ function Display({ params, lumina }) {
         ))}
         <text x="656" y={FLOOR + 25} fill="#fde68a" fontSize="13" textAnchor="end">m</text>
         {box && <rect x={mx(box[0] - 0.5)} y={FLOOR - 26} width={mx(box[1] + 0.5) - mx(box[0] - 0.5)} height="26" fill="none" stroke="#f472b6" strokeWidth="2.5" strokeDasharray="6 5" />}
-        <Drawn x="38" y={FLOOR - 4} fontSize="42" textAnchor="middle">🧒</Drawn>
+        <Drawn thing="child-throwing" x="38" y={FLOOR - 12} fontSize="74" textAnchor="middle" />
         {A && flagFor(dist(A.span, A.clips, A.flaps), 'A', '#818cf8')}
         {shot && t >= 1 && flagFor(shot.d, A ? 'B' : '', '#fbbf24')}
         {shot && (() => { const p = flightPoint(shot, t); return <path d={'M ' + (p.x + 12) + ' ' + p.y + ' l -24 -8 l 6 8 l -6 8 Z'} fill="#cfd8e6" stroke="#fff" strokeWidth="1.2" />; })()}

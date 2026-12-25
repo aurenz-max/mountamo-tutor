@@ -220,7 +220,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "81966bc59a4f33c7.webp",
+     "file": "7f2958c5f248fc74.webp",
      "width": 216,
      "height": 496
     }
@@ -230,7 +230,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Cheering girl"
+   "named": "A girl cheering"
   },
   {
    "id": "angry-boy-light-drawing",
@@ -3067,7 +3067,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "8c09566f34fde7d7.webp",
+     "file": "2bf522e3e7a3a794.webp",
      "width": 168,
      "height": 490
     }
@@ -3077,7 +3077,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "sad boy"
+   "named": "Sad boy"
   },
   {
    "id": "bib-drawing",
@@ -3640,7 +3640,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "b6abada08b2d0f4e.webp",
+     "file": "26f199797860dfc0.webp",
      "width": 150,
      "height": 484
     }
@@ -3650,7 +3650,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "A young girl"
+   "named": "Girl"
   },
   {
    "id": "blank-dark-blue-drawing",
@@ -3677,7 +3677,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "eabca42a5b0347f4.webp",
+     "file": "c306dad0320d6b74.webp",
      "width": 216,
      "height": 479
     }
@@ -3687,7 +3687,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Boy"
+   "named": "A standing boy"
   },
   {
    "id": "blank-green-back-drawing",
@@ -3716,7 +3716,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "b70bed20d42f853f.webp",
+     "file": "a7400fb24eebe7f2.webp",
      "width": 259,
      "height": 469
     }
@@ -3726,7 +3726,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Dancing boy"
+   "named": "Signaling stop"
   },
   {
    "id": "blank-purple-drawing",
@@ -3753,7 +3753,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "d8c6a99c1dd6a42b.webp",
+     "file": "537a6dd830bb2f67.webp",
      "width": 176,
      "height": 493
     }
@@ -3790,7 +3790,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "55a30e947a44c529.webp",
+     "file": "be6d086cb8054490.webp",
      "width": 224,
      "height": 484
     }
@@ -3827,7 +3827,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "50ef8e13488e3336.webp",
+     "file": "4e3f07fa01cba008.webp",
      "width": 211,
      "height": 476
     }
@@ -3865,7 +3865,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "840782b3b4f5c236.webp",
+     "file": "f15ce76ebb80eb04.webp",
      "width": 289,
      "height": 484
     }
@@ -3875,7 +3875,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Balancing with arms out"
+   "named": "Reaching out"
   },
   {
    "id": "block-drawing",
@@ -4899,7 +4899,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "af6989946018c77e.webp",
+     "file": "804bf9c8f65eac55.webp",
      "width": 329,
      "height": 494
     }
@@ -4909,7 +4909,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Boy celebrating"
+   "named": "Excited boy"
   },
   {
    "id": "boy-dark-drawing",
@@ -5107,6 +5107,42 @@
    "named": "Boy"
   },
   {
+   "id": "boy-on-chair-drawing",
+   "words": [
+    "sitting",
+    "boy",
+    "child"
+   ],
+   "emoji": [],
+   "subject": "a boy in a blue shirt on a wooden chair",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "cadfa8d600989119.webp",
+     "width": 206,
+     "height": 479
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy sitting on a chair"
+  },
+  {
    "id": "boy-sitting-drawing",
    "words": [
     "sitting",
@@ -5131,7 +5167,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "a7ca3f1d50d17337.webp",
+     "file": "5ac471b631e3f28c.webp",
      "width": 324,
      "height": 486
     }
@@ -5141,7 +5177,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "A boy sitting cross-legged"
+   "named": "Boy sitting cross-legged"
   },
   {
    "id": "boy-stamping-off-drawing",
@@ -5169,7 +5205,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "c0f870617e2031a1.webp",
+     "file": "e6e917eb574a5f69.webp",
      "width": 191,
      "height": 469
     }
@@ -5180,6 +5216,42 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Boy walking away"
+  },
+  {
+   "id": "boy-standing-drawing",
+   "words": [
+    "boy",
+    "child",
+    "standing"
+   ],
+   "emoji": [],
+   "subject": "a boy in a blue shirt standing",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "1fd13b4884e91e55.webp",
+     "width": 149,
+     "height": 494
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "standing boy"
   },
   {
    "id": "boy-with-book-drawing",
@@ -5206,7 +5278,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "ab367751a67ad7bd.webp",
+     "file": "f6b3da2139423aed.webp",
      "width": 274,
      "height": 466
     }
@@ -5216,7 +5288,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Boy reading"
+   "named": "Boy reading a book"
   },
   {
    "id": "boy-with-trophy-drawing",
@@ -5243,7 +5315,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "0057ffa958ebcc20.webp",
+     "file": "3053c4b23c369a72.webp",
      "width": 184,
      "height": 510
     }
@@ -5253,7 +5325,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Lifting a trophy"
+   "named": "Athlete celebrating victory"
   },
   {
    "id": "brain-drawing",
@@ -6140,7 +6212,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "1aa1a3ccb8648f8a.webp",
+     "file": "374040c545158c6a.webp",
      "width": 209,
      "height": 488
     }
@@ -6150,7 +6222,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Construction worker"
+   "named": "Surprised construction worker"
   },
   {
    "id": "builder-bare-2-drawing",
@@ -6178,7 +6250,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "81deca6b2661a8e3.webp",
+     "file": "3c83aadfbe5e3bd5.webp",
      "width": 203,
      "height": 482
     }
@@ -6188,7 +6260,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Surprised construction worker"
+   "named": "Young construction worker"
   },
   {
    "id": "builder-bare-3-drawing",
@@ -6216,7 +6288,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "e9d1e792808f427c.webp",
+     "file": "3d40f04fd24b8998.webp",
      "width": 207,
      "height": 489
     }
@@ -6291,7 +6363,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "fc700ddef63eb164.webp",
+     "file": "1be7a8433e7aa976.webp",
      "width": 186,
      "height": 491
     }
@@ -6328,7 +6400,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "04651414f26a2d74.webp",
+     "file": "4efe8d95306afcfc.webp",
      "width": 191,
      "height": 484
     }
@@ -6365,7 +6437,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "8708e9c9bdf3d753.webp",
+     "file": "5a990806195ba84c.webp",
      "width": 186,
      "height": 494
     }
@@ -6375,7 +6447,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Young construction worker"
+   "named": "Construction worker"
   },
   {
    "id": "bulldozer-drawing",
@@ -9672,7 +9744,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "3b450d8ea89500ac.webp",
+     "file": "cb5d9d2ad53b3e23.webp",
      "width": 262,
      "height": 479
     }
@@ -9682,7 +9754,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Calling out"
+   "named": "Boy shouting"
   },
   {
    "id": "child-cheering-drawing",
@@ -9710,7 +9782,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "f7e4dc82cf4665f5.webp",
+     "file": "cb8c5ff02e8c1195.webp",
      "width": 329,
      "height": 504
     }
@@ -9720,7 +9792,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Cheering boy"
+   "named": "Happy boy"
   },
   {
    "id": "child-cup-drawing",
@@ -9748,7 +9820,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "5b566e29d46f2afd.webp",
+     "file": "848042e68baa5feb.webp",
      "width": 209,
      "height": 474
     }
@@ -9862,7 +9934,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "935905b5544527e3.webp",
+     "file": "1ecac23c99e69b4b.webp",
      "width": 248,
      "height": 475
     }
@@ -9872,7 +9944,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Boy cheering"
+   "named": "Boy celebrating"
   },
   {
    "id": "child-light-drawing",
@@ -9989,6 +10061,42 @@
    "named": "Smiling boy"
   },
   {
+   "id": "child-on-chair-drawing",
+   "words": [
+    "sitting",
+    "child",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt on a wooden chair",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "04dcf3276e18efe0.webp",
+     "width": 199,
+     "height": 477
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy sitting on a chair"
+  },
+  {
    "id": "child-on-track-drawing",
    "words": [
     "sad",
@@ -10013,7 +10121,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "5e7690ab6347f4b6.webp",
+     "file": "61f9677c1e2a7598.webp",
      "width": 324,
      "height": 339
     }
@@ -10050,7 +10158,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "2dce2d1256fe4eb1.webp",
+     "file": "a44c982d4d07e74a.webp",
      "width": 395,
      "height": 446
     }
@@ -10060,7 +10168,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Pushing a wall"
+   "named": "Pushing"
   },
   {
    "id": "child-reaching-drawing",
@@ -10088,7 +10196,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "7fb364f425d0271f.webp",
+     "file": "eaf1caacb9295c4c.webp",
      "width": 278,
      "height": 534
     }
@@ -10098,7 +10206,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Young boy"
+   "named": "Boy extending his arm"
   },
   {
    "id": "child-sitting-drawing",
@@ -10124,7 +10232,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "aaa0fdf9abb00274.webp",
+     "file": "38f9644485d60631.webp",
      "width": 230,
      "height": 439
     }
@@ -10134,7 +10242,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Sitting boy"
+   "named": "Boy sitting"
   },
   {
    "id": "child-standing-drawing",
@@ -10160,9 +10268,9 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "60b43009286f5244.webp",
+     "file": "baaec827db805942.webp",
      "width": 163,
-     "height": 476
+     "height": 475
     }
    },
    "source": {
@@ -10170,7 +10278,45 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Boy"
+   "named": "Smiling boy"
+  },
+  {
+   "id": "child-swinging-drawing",
+   "words": [
+    "sitting",
+    "swinging",
+    "child",
+    "boy",
+    "happy"
+   ],
+   "emoji": [],
+   "subject": "a child in a yellow shirt sitting on a swing, with no ropes",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "46e105cf9a5ababf.webp",
+     "width": 253,
+     "height": 464
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy celebrating"
   },
   {
    "id": "child-tapping-drawing",
@@ -10198,7 +10344,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "4680cd471f514bf9.webp",
+     "file": "94258de5ec0ee2fa.webp",
      "width": 264,
      "height": 480
     }
@@ -10208,7 +10354,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Boy throwing a rock"
+   "named": "Boy holding a rock"
   },
   {
    "id": "child-throwing-drawing",
@@ -10235,7 +10381,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "e4b850f30781bafd.webp",
+     "file": "895cde39f59f711b.webp",
      "width": 312,
      "height": 474
     }
@@ -10245,7 +10391,46 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Boy walking"
+   "named": "Walking"
+  },
+  {
+   "id": "child-underwater-drawing",
+   "words": [
+    "diving",
+    "swimming",
+    "snorkeling",
+    "diver",
+    "child",
+    "boy"
+   ],
+   "emoji": [],
+   "subject": "a child in a diving mask knocking two stones together",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "7b2a2327b61f3936.webp",
+     "width": 338,
+     "height": 487
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Boy swimming"
   },
   {
    "id": "child-with-hands-drawing",
@@ -10273,7 +10458,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "9c218349439792e1.webp",
+     "file": "10981d35cac2ad51.webp",
      "width": 1045,
      "height": 822
     }
@@ -10283,7 +10468,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Waving child"
+   "named": "Boy waving"
   },
   {
    "id": "chocolate-drawing",
@@ -12877,6 +13062,156 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/cupcake"
    }
+  },
+  {
+   "id": "curly-ice-cream-drawing",
+   "words": [
+    "happy",
+    "child",
+    "girl"
+   ],
+   "emoji": [],
+   "subject": "a happy child with wavy hair and an orange shirt, one hand held out",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "b05c4470e942caa1.webp",
+     "width": 254,
+     "height": 486
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "A smiling girl"
+  },
+  {
+   "id": "curly-kite-drawing",
+   "words": [
+    "happy",
+    "cheering",
+    "child",
+    "girl",
+    "pointing"
+   ],
+   "emoji": [],
+   "subject": "a happy child with wavy hair and an orange shirt looking up with one arm raised",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "5021fed8a9132806.webp",
+     "width": 266,
+     "height": 481
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Cheering child"
+  },
+  {
+   "id": "curly-sad-drawing",
+   "words": [
+    "sad",
+    "crying",
+    "child",
+    "girl"
+   ],
+   "emoji": [],
+   "subject": "a sad child with wavy hair and an orange shirt",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "8a2c71de67613fb7.webp",
+     "width": 188,
+     "height": 485
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Sad child"
+  },
+  {
+   "id": "curly-worried-drawing",
+   "words": [
+    "worried",
+    "scared",
+    "surprised",
+    "child",
+    "girl",
+    "shocked"
+   ],
+   "emoji": [],
+   "subject": "a worried child with wavy hair and an orange shirt, hands on the cheeks",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "88b916acedb76135.webp",
+     "width": 191,
+     "height": 480
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Worried girl"
   },
   {
    "id": "cylinder-drawing",
@@ -20602,7 +20937,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "aa90c2bb08b3a3f9.webp",
+     "file": "1d695e8358c59117.webp",
      "width": 318,
      "height": 487
     }
@@ -20612,7 +20947,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Joyful girl"
+   "named": "Excited girl"
   },
   {
    "id": "girl-dark-drawing",
@@ -20756,7 +21091,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "f3dfa94a6f736088.webp",
+     "file": "efe66cf618542a93.webp",
      "width": 217,
      "height": 477
     }
@@ -20886,6 +21221,42 @@
    "named": "Smiling girl"
   },
   {
+   "id": "girl-on-chair-drawing",
+   "words": [
+    "sitting",
+    "girl",
+    "child"
+   ],
+   "emoji": [],
+   "subject": "a girl in a purple shirt on a wooden chair",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "ffe7f3b31dc19ed2.webp",
+     "width": 219,
+     "height": 476
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Girl sitting on a chair"
+  },
+  {
    "id": "girl-peeking-drawing",
    "words": [
     "hiding",
@@ -20909,7 +21280,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "1399fe5119ea2175.webp",
+     "file": "c37d4f99981983b7.webp",
      "width": 391,
      "height": 197
     }
@@ -20919,7 +21290,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Woman peeking over an edge"
+   "named": "Peeking over a ledge"
   },
   {
    "id": "girl-sitting-drawing",
@@ -20946,7 +21317,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "6e6e97c82e7e1330.webp",
+     "file": "8d265028fa36a848.webp",
      "width": 323,
      "height": 481
     }
@@ -20956,7 +21327,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Sitting cross-legged"
+   "named": "Girl sitting cross-legged"
   },
   {
    "id": "girl-standing-drawing",
@@ -20982,7 +21353,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "0dae8a937f8505cb.webp",
+     "file": "e9abcf8ec994bd4f.webp",
      "width": 227,
      "height": 499
     }
@@ -20993,6 +21364,43 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Young girl"
+  },
+  {
+   "id": "girl-walking-drawing",
+   "words": [
+    "walking",
+    "girl",
+    "student",
+    "going to school"
+   ],
+   "emoji": [],
+   "subject": "a girl in a purple shirt walking with a school bag",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "0b7661929f297958.webp",
+     "width": 245,
+     "height": 472
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Girl walking to school"
   },
   {
    "id": "glasses-drawing",
@@ -29763,7 +30171,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "ac0eb7c095bd1291.webp",
+     "file": "aadd5570aee79e44.webp",
      "width": 170,
      "height": 477
     }
@@ -29773,7 +30181,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Sad little girl"
+   "named": "Sad girl"
   },
   {
    "id": "mia-sitting-drawing",
@@ -29800,7 +30208,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "f772a5440e9ecd78.webp",
+     "file": "4ec922dc8c294e41.webp",
      "width": 328,
      "height": 492
     }
@@ -29837,7 +30245,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "ceb6d9309f87a7a5.webp",
+     "file": "a9d2b3d3be769119.webp",
      "width": 159,
      "height": 472
     }
@@ -29847,7 +30255,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Girl standing with a braid"
+   "named": "Girl with a braid"
   },
   {
    "id": "microscope-drawing",
@@ -40674,7 +41082,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "78b80fd487c76516.webp",
+     "file": "995d383f3ff8224b.webp",
      "width": 264,
      "height": 363
     }
@@ -40709,8 +41117,8 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "e55156dcbb9d1439.webp",
-     "width": 159,
+     "file": "694934ec918d5792.webp",
+     "width": 158,
      "height": 533
     }
    },
@@ -40719,7 +41127,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Standing boy"
+   "named": "Smiling boy"
   },
   {
    "id": "sam-helmet-drawing",
@@ -40746,7 +41154,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "1f161f4c1d15b8b0.webp",
+     "file": "40b7a32d689c2594.webp",
      "width": 165,
      "height": 539
     }
@@ -40756,7 +41164,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Boy wearing a bike helmet"
+   "named": "Boy wearing a helmet"
   },
   {
    "id": "sam-playing-drawing",
@@ -40782,7 +41190,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "5898cab8a97dad47.webp",
+     "file": "cb0f52a6dd1a1e79.webp",
      "width": 293,
      "height": 441
     }
@@ -40817,7 +41225,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "3274c82970f8b243.webp",
+     "file": "80e978cc4b544179.webp",
      "width": 169,
      "height": 527
     }
@@ -40827,7 +41235,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Young boy"
+   "named": "Boy standing"
   },
   {
    "id": "sam-sitting-drawing",
@@ -40854,7 +41262,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "0ddbad61dd13f355.webp",
+     "file": "9d4b2b11f2108c8f.webp",
      "width": 330,
      "height": 517
     }
@@ -40864,7 +41272,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Smiling child sitting cross-legged"
+   "named": "Sitting cross-legged"
   },
   {
    "id": "sam-toddler-drawing",
@@ -40890,7 +41298,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "70b5c42ee38c8670.webp",
+     "file": "59d61d398a996ae4.webp",
      "width": 164,
      "height": 423
     }
@@ -40900,7 +41308,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Young boy"
+   "named": "A standing boy"
   },
   {
    "id": "sandwich-drawing",
@@ -54589,6 +54997,43 @@
    "named": "Smiling woman"
   },
   {
+   "id": "woman-giving-drawing",
+   "words": [
+    "woman",
+    "mother",
+    "giving",
+    "offering"
+   ],
+   "emoji": [],
+   "subject": "a woman in a purple blouse holding one hand out",
+   "about": "",
+   "kind": "person",
+   "shows": [
+    "people",
+    "children"
+   ],
+   "parts": [
+    "head",
+    "arms",
+    "body",
+    "legs"
+   ],
+   "scene": true,
+   "forms": {
+    "drawing": {
+     "file": "6cb26b1688771c4a.webp",
+     "width": 273,
+     "height": 513
+    }
+   },
+   "source": {
+    "kind": "made",
+    "model": "gpt-image-2.6-flare",
+    "spec": "my-tutoring-app/qa/drawings/people"
+   },
+   "named": "Woman with outstretched fist"
+  },
+  {
    "id": "worker-pulling-drawing",
    "words": [
     "pulling",
@@ -54613,7 +55058,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "bed2cf615a461f38.webp",
+     "file": "1f77c3b6711ce667.webp",
      "width": 306,
      "height": 489
     }
@@ -54623,7 +55068,7 @@
     "model": "gpt-image-2.6-flare",
     "spec": "my-tutoring-app/qa/drawings/people"
    },
-   "named": "Man pulling"
+   "named": "Man pulling a rope"
   },
   {
    "id": "worm-drawing",
@@ -55100,7 +55545,7 @@
    "scene": true,
    "forms": {
     "drawing": {
-     "file": "ed25cf748e9aef9c.webp",
+     "file": "ada66ac5b40a8857.webp",
      "width": 427,
      "height": 289
     }
