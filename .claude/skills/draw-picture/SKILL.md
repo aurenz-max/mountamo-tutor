@@ -232,6 +232,11 @@ image model in the same look, cut out and kept as transparent WebP beside the SV
 | Draw a sheet (about 6 cents, under the daily cap) | `node qa/drawings/people/make.mjs <folder> <sheet>` |
 | Cut out and keep | `node qa/drawings/people/keep.mjs <folder> <ids> --keep`, then `node scripts/drawing-things.mjs` and `check_drawings.py <ids>` |
 
+- **Make one move.** `python scripts/move_people.py <id>` from `backend/` lifts an arm or a hand off the still, bends it at its joint and films it
+  (free, no model call). Add the figure to `FIGURES`: the outline of the limb, its joints, how far it swings. Look at
+  `qa/drawings/previews/<id>-moving.jpg` close up, then `--keep` and `node scripts/drawing-moving.mjs`. It suits a limb that is clear of the body and only swings.
+  Leave it still when the movement would show something the picture hides: clapping hands need the whole far palm, and a filled-in one looked like a smudge.
+  Running and swimming change the whole body, so they stay still too.
 - The sheets are in the project's files under `look-all/people`. `test-child` and `test-builder` set the style: start every new sheet from them.
 - One cast: the same person is always the same drawing. Every feeling is on one child's face, so only the feeling differs.
 - Say each adult's age, or they come out as teenagers. Say which arm goes with which leg.
