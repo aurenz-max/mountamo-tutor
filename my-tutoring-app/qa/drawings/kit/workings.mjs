@@ -15,13 +15,22 @@ export const hoses = (m, part, runs, r, mat = M.steel) => m.part(part, () => { f
 /**
  * What runs through a pipe or wire, as pale beads along `path`, for an inside that moves: oil, water, electricity. Without a break with `loop: n`
  * (each bead goes on to the next one's place n times), or only from time a to time b with `during: [a, b]`, each taking `takes` of the movement.
+ * `full: true` with `during`: the way is full of beads from a to b, as electricity goes everywhere at once, and `takes` is the time once along it.
  * `t` is the time; nothing is drawn without it. They lie over the part they run in, or over the tags in `over`; a piece that hides them says `over: '<part> bead'`.
  */
-export const flow = (m, part, path, { t, loop, during, takes = 0.12, gap, r, over = [part] }) => {
+export const flow = (m, part, path, { t, loop, during, takes = 0.12, full, gap, r, over = [part], tag = `${part} bead` }) => {
   if (t === undefined) return;
   const far = path.reduce((s, p, i) => [...s, i ? s[i - 1] + Math.hypot(...p.map((v, k) => v - path[i - 1][k])) : 0], []), all = far.at(-1);
   const on = (d) => { const i = Math.max(1, far.findIndex(f => f >= d - 1e-9)), k = (d - far[i - 1]) / (far[i] - far[i - 1] || 1); return path[i].map((v, a) => path[i - 1][a] + (v - path[i - 1][a]) * k); };
-  const n = Math.max(1, Math.round(during ? ((during[1] - during[0]) / takes) * (all / gap) : all / gap)), mat = M.white, more = { over, tag: `${part} bead`, bead: true, noShadow: true };
+  const n = Math.max(1, Math.round(during ? ((during[1] - during[0]) / takes) * (all / gap) : all / gap)), mat = M.white, more = { over, tag, bead: true, noShadow: true };
+  if (full) {
+    const count = Math.max(1, Math.round(all / gap)), [a, b] = during;
+    m.part(part, () => { for (let i = 0; i < count; i++) for (let k = 0; k <= Math.ceil((b - a) / takes); k++) {
+      const start = a + (k - i / count) * takes, from = Math.max(a, start), to = Math.min(b, start + takes);
+      if (to - from > 0.004) m.ball({ at: on(Math.max(0, Math.min(1, (Math.max(from, Math.min(to, t)) - start) / takes)) * all), r, mat, when: [+from.toFixed(4), +to.toFixed(4)], ...more });
+    } });
+    return;
+  }
   m.part(part, () => { for (let i = 0; i < n; i++) {
     if (loop) { m.ball({ at: on(((i + ((t * loop) % 1)) / n) * all), r, mat, loop, ...more }); continue; }
     const a = during[0] + ((during[1] - during[0] - takes) * i) / Math.max(1, n - 1);
@@ -82,8 +91,8 @@ export const battery = (m, { x, y, z, part = 'battery', cells = 6, posts = true 
 });
 /** The outline of a toothed wheel. */
 export const cog = (r, teeth, deep = 0.14, turn = 0) => Array.from({ length: teeth * 4 }, (_, i) => { const a = ((i + turn) / (teeth * 4)) * 2 * Math.PI, q = i % 4 < 2 ? r : r * (1 - deep); return [q * Math.cos(a), q * Math.sin(a)]; });
-/** A toothed wheel that faces the child, with holes in it. */
-export const gear = (m, { x, y, r, teeth, z: [a, b], part = 'gears', mat = M.steel, turn = 0, arms = 4, more = {} }) => m.part(part, () => m.move(at(x, y), () => {
+/** A toothed wheel that faces the child, with holes in it. `deg`: how far round it has turned. */
+export const gear = (m, { x, y, r, teeth, z: [a, b], part = 'gears', mat = M.steel, turn = 0, deg = 0, arms = 4, more = {} }) => m.part(part, () => m.move(at(x, y, 0, deg), () => {
   const hole = Array.from({ length: arms }, (_, i) => circle(r * 0.2, 16, r * 0.47 * Math.cos((i + 0.5) / arms * 2 * Math.PI), r * 0.47 * Math.sin((i + 0.5) / arms * 2 * Math.PI)));
   m.ext({ pts: cog(r, teeth, Math.min(0.2, 3.2 / teeth), turn), holes: hole, from: a, to: b, bevel: r * 0.02, mat, crease: 10, ...more }); m.ext({ pts: circle(r * 0.16, 20), from: b, to: b + (b - a) * 0.6, bevel: r * 0.02, mat: M.worn, ...more });
 }));

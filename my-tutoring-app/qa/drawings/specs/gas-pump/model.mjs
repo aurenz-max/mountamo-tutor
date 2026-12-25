@@ -3,7 +3,7 @@ import { at, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { smooth, tube } from '../../kit/shapes.mjs';
 import { Laid, facing, written } from '../../kit/laid.mjs';
-import { hoses, motor, pipe, tank } from '../../kit/workings.mjs';
+import { flow, motor, pipe, stepOf, tank } from '../../kit/workings.mjs';
 import { circle } from '../../kit/solids.mjs';
 
 export const view = facing(1.8, { up: 0.9, side: 1.6 });
@@ -20,12 +20,20 @@ export function build() {
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** The fuel is kept in a tank under the ground. A real tank is much bigger and lies farther away. Laid far to near. */
-function inside(m) {
+function inside(m, { t, loop } = {}) {
+  const bolts = (part, n, r, big, put, more) => m.part(part, () => { for (let i = 0; i < n; i++) { const a = ((i * (360 / n) + stepOf(t, loop, n)) * Math.PI) / 180; m.rod(...put(r * Math.cos(a), r * Math.sin(a)), big, M.dark, { n: 12, loop, ...more }); } });
   tank(m, { x: [-1.5, 1.5], y: [-1.75, -0.55], z: [-0.5, 0.5], part: 'under' });
   pipe(m, 'pipe', [[-0.45, -0.55, 0], [-0.45, 0.62, 0]], 0.08); pipe(m, 'pipe', [[0.1, 0.95, 0], [0.1, 1.45, 0]], 0.08); pipe(m, 'pipe', [[0.1, 1.95, 0], [0.1, 2.2, 0], [0.72, 2.2, 0], [0.72, 0.75, 0.1], [0.95, 0.72, 0.22]], 0.08);
   motor(m, { from: [0.78, 0.52, -0.1], to: [0.2, 0.52, -0.1], r: 0.2, part: 'motor' });
+  // The bolts on the motor and the pump show that they turn.
+  bolts('motor', 5, 0.11, 0.025, (u, v) => [[0.2, 0.52 + u, -0.1 + v], [0.17, 0.52 + u, -0.1 + v]]);
   m.part('pumper', () => { m.rod([-0.18, 0.72, -0.3], [-0.18, 0.72, 0.2], 0.32, M.steel, { n: 40, bevel: 0.05 }); m.rod([-0.18, 0.72, 0.2], [-0.18, 0.72, 0.27], 0.14, M.worn, { n: 28, bevel: 0.02 }); });
+  bolts('pumper', 6, 0.23, 0.035, (u, v) => [[-0.18 + u, 0.72 + v, 0.2], [-0.18 + u, 0.72 + v, 0.23]]);
   m.part('meter', () => { m.box({ x: [-0.2, 0.4], y: [1.45, 1.95], z: [-0.2, 0.2], bevel: 0.04, r: 0.06, mat: M.steel }); m.ext({ pts: circle(0.17, 32, 0.1, 1.7), from: 0.2, to: 0.25, bevel: 0.02, mat: M.worn }); });
+  if (t === undefined) return;
+  // The meter's hand goes round, and the fuel goes up from the tank, through the pump and the meter, and out by the hose.
+  m.part('meter', () => m.move(at(0.1, 1.7, 0.26, -360 * t), () => m.box({ x: [-0.018, 0.018], y: [-0.03, 0.14], z: [0, 0.02], mat: M.dark })));
+  for (const path of [[[-0.45, -0.5, 0.09], [-0.45, 0.6, 0.09]], [[0.1, 0.97, 0.09], [0.1, 1.43, 0.09]], [[0.1, 1.97, 0.09], [0.1, 2.2, 0.09], [0.72, 2.2, 0.09], [0.72, 0.75, 0.19], [0.95, 0.72, 0.31]], smooth([[0.95, 0.75, 0.35], [1.35, 0.55, 0.45], [1.75, 0.9, 0.5], [1.72, 1.7, 0.5], [1.48, 2.35, 0.5]], 24)]) flow(m, 'pipe', path, { t, loop, gap: 0.26, r: 0.05 });
 }
 export const views = {
   topics: ['gas pump', 'gas station', 'fuel pump', 'petrol station'],
@@ -42,6 +50,7 @@ export const views = {
   inside: {
     says: 'The fuel is in a tank under the ground. A motor turns a pump, and the pump lifts the fuel up.',
     build: () => { const m = build(); inside(m); return m; },
+    motion: { seconds: 7, frames: 42, build: (t) => { const m = build(); inside(m, { t, loop: 14 }); return m; } },
     shows: [
       { name: 'Meter', hue: 'purple', of: ['meter'], at: [0.1, 1.7, 0.25], tells: 'It counts how much goes by.' },
       { name: 'Pump', hue: 'amber', of: ['pumper'], at: [-0.32, 0.8, 0.2], tells: 'It lifts the fuel up.' },

@@ -1,12 +1,15 @@
 /** A yellow flashlight, switched on. Decimetres times two. */
 import { Model, at, circle, turnY } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
+import { through } from '../../kit/parts.mjs';
+import { flow } from '../../kit/workings.mjs';
 import { smooth, tube, turned } from '../../kit/shapes.mjs';
 
 export const view = { from: [-3.6, 2.6, 7.4], to: [0.05, 0.42, 0], fov: 23, size: 950 };
 const yellow = paint('#dda006', 0.6), black = paint('#262c36', 0.45), steel = { color: '#a8b2bf', metal: 1, gloss: 0.75 };
 
-export function build() {
+/** `slide`: how far the switch is pushed towards the lens. */
+export function build({ slide = 0 } = {}) {
   const m = new Model();
   // It lies on its side with the lens to the left. Heights along the turned line run from the tail to the lens.
   m.move(at(0, 0.5, 0).multiply(turnY(16)).multiply(at(0, 0, 0, 90)), () => {
@@ -14,7 +17,7 @@ export function build() {
     m.part('grip', () => turned(m, [[0.33, -1.14], [0.33, -0.28]], { n: 56, mat: black, over: ['body', 'tail'], noShadow: true, tag: 'grip' }));
     m.part('head', () => { turned(m, smooth([[0.3, 0.4], [0.32, 0.5], [0.46, 0.86], [0.5, 0.98], [0.5, 1.2]], 24), { n: 64, mat: yellow, over: ['body', 'tail', 'grip'], tag: 'head' }); turned(m, [[0.5, 1.16], [0.535, 1.18], [0.535, 1.36], [0.5, 1.39], [0.45, 1.39]], { n: 64, mat: black, over: ['head', 'body'], tag: 'rim' }); });
     m.part('lens', () => { const disc = (r, mat, y, tag, over) => m.keep({ faces: [{ kind: 'cap', holes: [], p: circle(r, 56).map(([x, z]) => m.point([x, y, z])), n: m.dir([0, 1, 0]) }], mat, over, tag }); disc(0.455, steel, 1.385, 'cup', ['rim', 'head']); disc(0.42, { color: '#ffe9a0', glow: 1, gloss: 0 }, 1.386, 'lit', ['cup', 'rim', 'head']); disc(0.24, { color: '#fff6d8', glow: 1, gloss: 0 }, 1.387, 'hot', ['lit', 'cup', 'rim', 'head']); disc(0.1, { color: '#ffffff', glow: 1, gloss: 0 }, 1.388, 'bulb', ['hot', 'lit', 'cup', 'rim', 'head']); });
-    m.part('switch', () => { m.move(at(0.3, 0.1, 0.06), () => { m.box({ x: [-0.02, 0.035], y: [-0.2, 0.2], z: [-0.1, 0.1], r: 0.04, bevel: 0.012, mat: black, over: ['body', 'grip'], tag: 'plate' }); m.box({ x: [0.03, 0.085], y: [0, 0.14], z: [-0.06, 0.06], r: 0.03, bevel: 0.012, mat: paint('#c8161f', 0.5), over: ['plate', 'body'] }); }); });
+    m.part('switch', () => { m.move(at(0.3, 0.1, 0.06), () => { m.box({ x: [-0.02, 0.035], y: [-0.2, 0.2], z: [-0.1, 0.1], r: 0.04, bevel: 0.012, mat: black, over: ['body', 'grip'], tag: 'plate' }); m.box({ x: [0.03, 0.085], y: [slide, slide + 0.14], z: [-0.06, 0.06], r: 0.03, bevel: 0.012, mat: paint('#c8161f', 0.5), over: ['plate', 'body'] }); }); });
   });
   return m;
 }
@@ -43,6 +46,21 @@ function inside(m) {
   });
 }
 
+/** The switch goes on, electricity runs all the way round, and the bulb shines. Then the switch goes off again. */
+function lit(t) {
+  const shine = { color: '#fff6d8', glow: 1, gloss: 0 }, on = [0.12, 0.8], slide = through(t, [[0.06, -0.1], [0.12, 0.05], [0.8, 0.05], [0.86, -0.1]]), m = build({ slide });
+  inside(m);
+  m.move(at(0, 0.5, 0).multiply(turnY(16)).multiply(at(0, 0, 0, 90)), () => {
+    flow(m, 'strip', [[0.02, -1.54, 0.06], [0.29, -1.54, 0.06], [0.29, 0.5, 0.06], [0.1, 0.5, 0.1], [0.03, 0.85, 0.17], [0, 0.3, 0.12], [0, 0.2, 0.24], [0, -1.33, 0.24], [0, -1.5, 0.2]], { t, during: on, full: true, takes: 0.4, gap: 0.3, r: 0.032, over: [] });
+    const light = { bead: true, when: on, noShadow: true };
+    m.part('bulb', () => {
+      m.ball({ at: [0, 0.86, 0.02], r: 0.17, mat: shine, ...light });
+      for (const a of [-24, -12, 0, 12, 24]) { const c = Math.cos((a * Math.PI) / 180), s = Math.sin((a * Math.PI) / 180); m.rod([0.85 * s, 0.6 + 1.05 * c, 0], [1.45 * s, 0.6 + 1.7 * c, 0], 0.016, shine, { n: 10, ...light }); }
+    });
+  });
+  return m;
+}
+
 export const views = {
   topics: ['flashlight'],
   whole: { says: 'A flashlight makes light you can carry in your hand.' },
@@ -61,6 +79,7 @@ export const views = {
   inside: {
     says: 'The batteries push electricity round a loop. The switch joins the loop, and the bulb shines.',
     build: () => { const m = build(); inside(m); return m; },
+    motion: { seconds: 6, frames: 60, travels: true, build: lit },
     shows: [
       { name: 'Batteries', hue: 'blue', of: ['batteries'], at: on(0, -0.2, 0.22), put: [62, 88], tells: 'They give the light its power.' },
       { name: 'Bulb', hue: 'amber', of: ['bulb'], at: on(0, 0.88, 0.16), tells: 'It glows and makes the light.' },

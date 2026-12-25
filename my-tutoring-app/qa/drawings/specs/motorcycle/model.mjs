@@ -2,22 +2,23 @@
 import { Model, at, circle, rect, round } from '../../kit/solids.mjs';
 import { M, paint } from '../../kit/materials.mjs';
 import { cushion, tube } from '../../kit/shapes.mjs';
-import { battery, cog, hoses, without } from '../../kit/workings.mjs';
+import { battery, cog, flow, hoses, stepOf } from '../../kit/workings.mjs';
 
 export const view = { from: [-2.6, 1.55, 4.3], to: [0.02, 0.52, 0], fov: 27, size: 1000 };
 const red = paint('#c8262b', 0.85), dark = paint('#252c39', 0.5), seatMat = paint('#2a2f3b', 0.3), R = 0.32, FX = -0.74, BX = 0.72;
 
-function wheel(m, x) {
+function wheel(m, x, t, loop) {
   m.move(at(x, R), () => {
     m.ext({ pts: circle(R, 56), holes: [circle(R - 0.085, 48)], from: -0.065, to: 0.065, bevel: 0.03, mat: M.rubber, convex: false });
     m.ext({ pts: circle(R - 0.087, 48), holes: [circle(R - 0.112, 48)], from: -0.05, to: 0.05, bevel: 0.008, mat: M.chrome, convex: false });
-    for (let i = 0; i < 10; i++) { const a = i / 10 * 2 * Math.PI; m.rod([0.045 * Math.cos(a), 0.045 * Math.sin(a), 0], [(R - 0.112) * Math.cos(a), (R - 0.112) * Math.sin(a), 0], 0.008, M.chrome, { n: 8 }); }
+    for (let i = 0; i < 10; i++) { const a = ((i * 36 + stepOf(t, loop, 10)) * Math.PI) / 180; m.rod([0.045 * Math.cos(a), 0.045 * Math.sin(a), 0], [(R - 0.112) * Math.cos(a), (R - 0.112) * Math.sin(a), 0], 0.008, M.chrome, { n: 8, loop }); }
     m.ext({ pts: circle(0.05, 24), from: -0.06, to: 0.06, bevel: 0.01, mat: M.steel });
   });
 }
-export function build() {
+/** `loop`: the wheels turn, one spoke at a time. */
+export function build({ t = 0, loop } = {}) {
   const m = new Model();
-  m.part('wheels', () => { wheel(m, FX); wheel(m, BX); });
+  m.part('wheels', () => { wheel(m, FX, t, loop); wheel(m, BX, t, loop); });
   m.part('fork', () => { for (const z of [-0.1, 0.1]) { m.rod([FX, R, z], [-0.62, 0.62, z], 0.027, M.dark, { n: 18, bevel: 0.004 }); m.rod([-0.62, 0.62, z], [-0.47, 0.98, z], 0.02, M.chrome, { n: 16 }); } m.box({ x: [-0.53, -0.45], y: [0.9, 0.95], z: [-0.12, 0.12], bevel: 0.01, mat: M.steel }); });
   const guard = (x, a0, a1, z = 0.07) => m.move(at(x, R), () => { const p = [], q = []; for (let i = 0; i <= 16; i++) { const a = (a0 + (a1 - a0) * i / 16) * Math.PI / 180; p.push([(R + 0.045) * Math.cos(a), (R + 0.045) * Math.sin(a)]); q.unshift([(R + 0.025) * Math.cos(a), (R + 0.025) * Math.sin(a)]); } m.ext({ pts: [...p, ...q], from: -z, to: z, bevel: 0.006, mat: red, convex: false }); });
   m.part('guards', () => { guard(FX, 40, 145); guard(BX, 25, 120, 0.08); });
@@ -40,15 +41,19 @@ export function build() {
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** Petrol burns above the piston and pushes it down, that turns the gears, and a chain takes the turning to the back wheel. */
-function inside(m) {
+function inside(m, { t, turns } = {}) {
+  // The engine goes round `turns` times. The first gear has 16 teeth, so all the wheels go on by 16 teeth in that time.
+  const teeth = turns && turns * 16, a = (51 + ((((t ?? 0) * (turns ?? 0)) % 1) * 360)) * (Math.PI / 180), pin = [-0.09 + 0.05 * Math.cos(a), 0.38 + 0.05 * Math.sin(a)], top = pin[1] + Math.sqrt(0.1525 ** 2 - (pin[0] + 0.08) ** 2);
   m.part('fuel', () => cushion(m, { x: [-0.36, 0.1], y: [0.775, 0.9], z: [-0.105, 0.105], sq: 2.6, edge: 2.6, mat: M.steel, shape: ([x, y, z]) => [x, y - (x + 0.13) * 0.12, z] }));
   hoses(m, 'fuel', [[[0.04, 0.775, 0.05], [0.07, 0.72, 0.06], [0.04, 0.66, 0.05]]], 0.012);
-  m.part('piston', () => { m.rod([-0.08, 0.57, 0], [-0.08, 0.66, 0], 0.07, M.steel, { n: 32, bevel: 0.008 }); m.rod([-0.08, 0.57, 0], [-0.05, 0.43, 0], 0.018, M.steel, { n: 14 }); });
-  const wheelOf = (x, y, r, n, z, part) => m.part(part, () => m.move(at(x, y), () => m.ext({ pts: cog(r, n), holes: [circle(r * 0.3, 16)], from: z, to: z + 0.03, bevel: 0.004, crease: 10, mat: M.steel })));
-  wheelOf(-0.09, 0.38, 0.075, 16, 0.02, 'gears'); wheelOf(0.055, 0.38, 0.072, 15, 0.02, 'gears'); wheelOf(0.18, 0.38, 0.055, 12, 0.02, 'gears');
+  m.part('piston', () => { m.rod([-0.08, top, 0], [-0.08, top + 0.09, 0], 0.07, M.steel, { n: 32, bevel: 0.008, loop: turns }); m.rod([-0.08, top, 0], [...pin, 0], 0.018, M.steel, { n: 14, loop: turns }); });
+  const wheelOf = (x, y, r, n, z, part, way = 1) => m.part(part, () => m.move(at(x, y, 0, way * stepOf(t, teeth, n)), () => m.ext({ pts: cog(r, n), holes: [circle(r * 0.3, 16)], from: z, to: z + 0.03, bevel: 0.004, crease: 10, mat: M.steel, loop: teeth })));
+  wheelOf(-0.09, 0.38, 0.075, 16, 0.02, 'gears'); wheelOf(0.055, 0.38, 0.072, 15, 0.02, 'gears', -1); wheelOf(0.18, 0.38, 0.055, 12, 0.02, 'gears');
   // The chain is drawn on the near side, so that it shows.
   const z = 0.09, r0 = 0.05, r1 = 0.12;
   hoses(m, 'chain', [[[0.18, 0.38 + r0, z], [BX, R + r1, z]], [[0.18, 0.38 - r0, z], [BX, R - r1, z]]], 0.012);
+  for (const run of [[[BX, R + r1, z], [0.18, 0.38 + r0, z]], [[0.18, 0.38 - r0, z], [BX, R - r1, z]]]) flow(m, 'chain', run, { t, loop: turns && turns * 8, gap: 0.052, r: 0.013 });
+  flow(m, 'fuel', [[0.04, 0.775, 0.06], [0.07, 0.72, 0.07], [0.04, 0.66, 0.06]], { t, loop: turns && turns * 2, gap: 0.05, r: 0.016 });
   wheelOf(0.18, 0.38, r0, 12, 0.075, 'chain'); wheelOf(BX, R, r1, 30, 0.075, 'chain');
   battery(m, { x: [0.2, 0.4], y: [0.52, 0.67], z: [-0.07, 0.07], cells: 4 });
   hoses(m, 'battery', [[[0.24, 0.7, 0.02], [0.18, 0.745, 0.02], [-0.1, 0.752, 0.02], [-0.42, 0.8, 0.02], [-0.55, 0.87, 0]]], 0.008);
@@ -69,6 +74,7 @@ export const views = {
   inside: {
     says: 'Burning fuel pushes a piston up and down. That turns the gears, and a chain turns the back wheel.',
     build: () => { const m = build(); inside(m); return m; },
+    motion: { seconds: 5, frames: 24, build: (t) => { const m = build({ t, loop: 16 }); inside(m, { t, turns: 3 }); return m; } },
     shows: [
       { name: 'Fuel', hue: 'blue', of: ['fuel'], at: [-0.2, 0.86, 0.1], tells: 'It burns to make the engine go.' },
       { name: 'Piston', hue: 'pink', of: ['piston'], at: [-0.1, 0.62, 0.07], tells: 'It goes up and down very fast.' },

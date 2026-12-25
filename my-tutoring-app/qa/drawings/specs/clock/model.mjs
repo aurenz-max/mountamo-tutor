@@ -2,6 +2,7 @@
 import { Model, at, circle, turnX, turnY } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
 import { smooth, turned } from '../../kit/shapes.mjs';
+import { through } from '../../kit/parts.mjs';
 import { gear } from '../../kit/workings.mjs';
 
 export const view = { from: [-1.8, 1.9, 8.6], to: [0, 1.32, 0], fov: 23, size: 850 };
@@ -26,11 +27,15 @@ export const motion = { seconds: 12, frames: 36, build };
 
 // ── Views ────────────────────────────────────────────────────────────────────
 /** A wound spring turns the gears, the balance wheel lets them go one tooth at a time, and that is the tick. */
-function inside(m) {
+function inside(m, t) {
+  // Every gear goes on by one tooth at each tick, twelve in all, so each ends with a hole where another one was.
+  const beat = (t ?? 0) * 12 + 1e-6, teeth = t === undefined ? 0 : Math.floor(beat) + Math.min(1, (beat % 1) * 3) - 1, by = (n, way) => way * teeth * (360 / n);
   const z = [-0.12, -0.04];
-  gear(m, { x: -0.42, y: 0.92, r: 0.34, teeth: 36, z, arms: 5 }); gear(m, { x: 0, y: 1.2, r: 0.19, teeth: 18, z, arms: 3, turn: 1.6 }); gear(m, { x: 0.36, y: 0.98, r: 0.25, teeth: 26, z, arms: 4 }); gear(m, { x: 0.55, y: 1.36, r: 0.185, teeth: 18, z, arms: 3, turn: 2 });
-  m.part('spring', () => m.hose({ pts: Array.from({ length: 70 }, (_, i) => { const a = (i / 69) * 2 * Math.PI * 4, r = 0.05 + 0.2 * (i / 69); return [-0.42 + r * Math.cos(a), 0.92 + r * Math.sin(a), 0.03]; }), r: 0.011, mat: steel }));
-  m.part('balance', () => { m.move(at(0.16, 1.72, 0), () => { m.ext({ pts: circle(0.25, 48), holes: [circle(0.205, 44)], from: 0.0, to: 0.05, bevel: 0.01, mat: steel, convex: false }); for (const a of [20, 110]) m.move(at(0, 0, 0, a), () => m.box({ x: [-0.21, 0.21], y: [-0.018, 0.018], z: [0.01, 0.035], mat: steel })); m.ext({ pts: circle(0.045, 20), from: 0.035, to: 0.08, bevel: 0.01, mat: steel }); }); });
+  gear(m, { x: -0.42, y: 0.92, r: 0.34, teeth: 36, z, arms: 6, deg: by(36, 1) }); gear(m, { x: 0, y: 1.2, r: 0.19, teeth: 18, z, arms: 3, turn: 1.6, deg: by(18, -1) }); gear(m, { x: 0.36, y: 0.98, r: 0.25, teeth: 24, z, arms: 4, deg: by(24, 1) }); gear(m, { x: 0.55, y: 1.36, r: 0.185, teeth: 18, z, arms: 3, turn: 2, deg: by(18, -1) });
+  // The spring lets go a little all the time, and is wound up again at the end.
+  const loose = through(t ?? 0, [[0, 0], [0.9, 0.9], [1, 0]]);
+  m.part('spring', () => m.hose({ pts: Array.from({ length: 70 }, (_, i) => { const a = (i / 69) * 2 * Math.PI * 4, r = 0.05 + 0.2 * (i / 69), b = a + loose * (1 - i / 69); return [-0.42 + r * Math.cos(b), 0.92 + r * Math.sin(b), 0.03]; }), r: 0.011, mat: steel }));
+  m.part('balance', () => { const rock = t === undefined ? undefined : 12, deg = rock ? 18 * Math.sin(2 * Math.PI * ((t * rock) % 1)) : 0; m.move(at(0.16, 1.72, 0, deg), () => { m.ext({ pts: circle(0.25, 48), holes: [circle(0.205, 44)], from: 0.0, to: 0.05, bevel: 0.01, mat: steel, convex: false }); for (const a of [20, 110]) m.move(at(0, 0, 0, a), () => m.box({ x: [-0.21, 0.21], y: [-0.018, 0.018], z: [0.01, 0.035], mat: steel, loop: rock })); m.ext({ pts: circle(0.045, 20), from: 0.035, to: 0.08, bevel: 0.01, mat: steel }); }); });
 }
 const hand = (deg, r, z) => [r * Math.sin(deg * Math.PI / 180), 1.2 + r * Math.cos(deg * Math.PI / 180), z], one = (t) => (s) => s.tag === t;
 export const views = {
@@ -50,6 +55,7 @@ export const views = {
   inside: {
     says: 'You wind up the spring. As it unwinds, it turns the gears, and the gears move the hands.',
     build: () => { const m = build(); inside(m); return m; },
+    motion: { seconds: 12, frames: 36, turn: 20, build: (t) => { const m = build(t); inside(m, t); return m; } },
     shows: [
       { name: 'Spring', hue: 'cyan', of: ['spring'], at: [-0.42, 0.72, 0.03], put: [8, 88], tells: 'It pushes the gears round.' },
       { name: 'Gears', hue: 'amber', of: ['gears'], at: [0.44, 0.86, -0.03], put: [90, 84], tells: 'They turn each other.' },
