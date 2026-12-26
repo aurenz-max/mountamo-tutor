@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useRef } from 'react';
+import { useCheckWhenDone } from '../hooks/useCheckWhenDone';
 import { EquationData } from '../types';
 import { SoundManager } from '../utils/SoundManager';
 import { LuminaBadge, LuminaCallout, type LuminaAccent } from '../ui';
@@ -205,6 +206,8 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({ data }) => {
       }, 1500);
     }
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedAnswer, finished: selectedAnswer !== null, judgeWrong: true, closed: !currentGate || gateSubmitted, check: handleGateSubmit });
 
   const handleRetryGate = () => {
     setSelectedAnswer(null);
@@ -555,15 +558,7 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({ data }) => {
 
             {/* Actions */}
             <div className="flex gap-3">
-              {!gateSubmitted ? (
-                <button
-                  onClick={handleGateSubmit}
-                  disabled={selectedAnswer === null}
-                  className="flex-1 px-6 py-3 bg-indigo-500 hover:bg-indigo-600 disabled:bg-slate-700 disabled:text-slate-500 text-white rounded-xl font-bold transition-colors disabled:cursor-not-allowed"
-                >
-                  Submit Answer
-                </button>
-              ) : selectedAnswer !== currentGate.correctAnswer ? (
+              {gateSubmitted && selectedAnswer !== currentGate.correctAnswer ? (
                 <button
                   onClick={handleRetryGate}
                   className="flex-1 px-6 py-3 bg-amber-500 hover:bg-amber-600 text-white rounded-xl font-bold transition-colors"

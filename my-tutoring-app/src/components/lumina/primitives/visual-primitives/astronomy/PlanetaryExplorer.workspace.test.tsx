@@ -46,7 +46,7 @@ const mount = (mode: string, planets: PlanetStop[], quizQuestions: PlanetQuestio
   return h;
 };
 const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string, unknown>;
-const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.press('Check Answer'); h.settle(); };
+const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const ready = (h: WorkspaceHarness) => { h.press('Ready for Questions →'); h.settle(); };
 const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.pulled]);
