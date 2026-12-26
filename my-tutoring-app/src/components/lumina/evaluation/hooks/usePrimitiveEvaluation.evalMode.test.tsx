@@ -57,7 +57,7 @@ describe('usePrimitiveEvaluation submits a catalog eval mode', () => {
     manifest.items = [{ componentId: 'ten-frame', instanceId: 'tf-1', config: { ownSkill: { title: 'Scoops', skill: 'Count to 3', subject: 'MATHEMATICS' } } }];
     const own = await send();
     expect([own.skillId, own.subskillId, own.objectiveId]).toEqual([undefined, undefined, undefined]);
-    expect(own.lessonContext).toMatchObject({ idSource: 'free-form', topic: 'Scoops', objectiveText: 'Count to 3', componentIntent: 'Count to 3', curriculumSubject: 'MATHEMATICS' });
+    expect(own.lessonContext).toMatchObject({ ownSkill: true, idSource: 'free-form', topic: 'Scoops', objectiveText: 'Count to 3', componentIntent: 'Count to 3', curriculumSubject: 'MATHEMATICS' });
     cleanup();
     manifest.items = [{ componentId: 'ten-frame', instanceId: 'tf-1', config: {} }];
     expect(await send()).toMatchObject({ skillId: 'K1', subskillId: 'S1', objectiveId: 'obj1', lessonContext: { topic: 'Diggers', objectiveText: 'Name a digger' } });

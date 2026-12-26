@@ -451,7 +451,14 @@ class SubmissionService:
             or _subject_skill_mismatch
         )
 
-        if _is_free_form:
+        own_skill = bool(ctx and ctx.own_skill)
+        if own_skill:
+            # A play game belongs to its own skill; the frontend links it to subskills by its parts (tries/curriculumLinks.ts).
+            skill_id = subskill_id = 'free-form'
+            subject = 'auto'
+            needs_mapping = False
+
+        if _is_free_form and needs_mapping:
             logger.info(f"[LUMINA_PRIMITIVE] Free-form submission — routing to CurriculumMappingService")
         elif needs_mapping:
             logger.info(f"[LUMINA_PRIMITIVE] Legacy fallback IDs detected — routing to CurriculumMappingService")
@@ -673,6 +680,7 @@ class SubmissionService:
             component_evidence=clean_component_evidence(primitive_response.get('component_evidence')),
             part_tries=clean_part_tries((primitive_response.get('metrics') or {}).get('partTries')),
             activity=activity,
+            evidence_only=own_skill,
         )
 
         # Misconception Loop S6: resolution happens only AFTER the canonical
@@ -901,6 +909,7 @@ class SubmissionService:
         component_evidence: Optional[list] = None,
         part_tries: Optional[list] = None,
         activity: Optional[Dict[str, str]] = None,
+        evidence_only: bool = False,
     ) -> dict:
         """Update student competency and return result"""
         try:
@@ -927,6 +936,7 @@ class SubmissionService:
                 component_evidence=component_evidence,
                 part_tries=part_tries,
                 activity=activity,
+                evidence_only=evidence_only,
             )
         except Exception as e:
             logger.error(f"Error updating competency: {str(e)}")

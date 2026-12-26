@@ -10,13 +10,17 @@
  */
 import type { PartTriesAttempt } from '@/lib/studentAnalyticsAPI';
 import { aboutGame, aboutProblem, type Params } from './about';
+import { isPlayGame, subskillsOf } from './curriculumLinks';
 
 export interface SavedTry {
   /** When the activity ended, as saved. */
   at: string;
   /** The attempt it came from, so a claim can point at it. */
   attempt: string;
-  /** Ids from `about.ts`, then `skill:<subskill id>`. */
+  /**
+   * Ids from `about.ts`, then `skill:<subskill id>`: the lesson's own for a lesson, the linked one (`curriculumLinks.ts`)
+   * for a play game. The subskill saved on an older play game was guessed from its wording, so it is not used.
+   */
   about: string[];
   game: string;
   asked?: string;
@@ -66,13 +70,14 @@ function fromResponses(a: PartTriesAttempt, canvas: CanvasProblems): Array<Omit<
 export function savedTries(attempts: readonly PartTriesAttempt[], canvas: CanvasProblems = () => undefined): SavedTry[] {
   return attempts.flatMap((a): SavedTry[] => {
     const base = { at: a.at, attempt: a.id, game: a.game || a.primitive_type || 'An activity' };
-    const skill = a.subskill_id ? [`skill:${a.subskill_id}`] : [];
+    const play = isPlayGame(a);
+    const skills = (about: readonly string[]) => (play ? Array.from(new Set(about.flatMap(subskillsOf))) : a.subskill_id ? [a.subskill_id] : []).map(id => `skill:${id}`);
     const rows = a.tries.length ? a.tries.map((t): Omit<SavedTry, 'at' | 'attempt' | 'game'> => {
       const gave = t.picked ?? t.gave;
       return { about: t.about ?? [...letterLabel(t), ...(a.game_id ? [`game:${a.game_id}`] : [])], ...(t.asked ? { asked: t.asked } : {}), ...(gave ? { gave } : {}),
         right: !t.right ? 'no' : firstPickKnown(t) ? 'yes' : 'in the end', how: t.by === 'said' ? 'said' : 'picked', helped: !!t.helped,
         ...(t.outOf ? { outOf: t.outOf } : {}), ...(t.seconds !== undefined ? { seconds: t.seconds } : {}) };
     }) : fromResponses(a, canvas);
-    return rows.map(r => ({ ...base, ...r, about: [...r.about, ...skill] }));
+    return rows.map(r => ({ ...base, ...r, about: [...r.about, ...skills(r.about)] }));
   });
 }

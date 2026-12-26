@@ -262,6 +262,7 @@ function convertToProblemSubmission(result: PrimitiveEvaluationResult): {
       primitive_domain: primitiveDomain,
       primitive_description: primitiveDescription,
       id_source: idSource || (hasRealIds ? 'curriculum' : 'free-form'),
+      ...(result.lessonContext?.ownSkill ? { own_skill: true } : {}),
       remediation_for_primitive_type: result.lessonContext?.remediationForPrimitiveType,
       remediation_for_skill_id: result.lessonContext?.remediationForSkillId,
     },

@@ -18,7 +18,8 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ChevronDown, X } from 'lucide-react';
 import { subjectVisual } from '@/components/landing/LandingPrimitiveDemos';
 import { accentText } from '@/components/lumina/ui';
-import { analyticsApi, type ProgressReportSubskillStats } from '@/lib/studentAnalyticsAPI';
+import { analyticsApi, type PartTriesAttempt, type ProgressReportSubskillStats } from '@/lib/studentAnalyticsAPI';
+import { lettersOf, playEvidence } from '../service/tries/curriculumLinks';
 import { GateProgressDots } from './PlannerDashboard/MasteryComponents';
 import type { MasteryStatus, UnitDetail, UnitSubskillDetail } from '../hooks/useStudentCurriculumMap';
 
@@ -98,7 +99,19 @@ function rollup(subs: UnitSubskillDetail[], stats: Stats) {
   return { answers, accuracy: answers ? Math.round(right / answers) : null, lessons, mastered, learning, ready, total: subs.length };
 }
 
-const SubskillRow: React.FC<{ sub: UnitSubskillDetail; stats?: ProgressReportSubskillStats }> = ({ sub, stats }) => {
+/** What play games show about a subskill, in the child's own letters. Beside the mastery numbers, and not part of them. */
+const PlayLine: React.FC<{ subskillId: string; play: readonly PartTriesAttempt[] }> = ({ subskillId, play }) => {
+  const found = playEvidence(subskillId, play);
+  if (!found) return null;
+  return (
+    <div className="space-y-0.5 border-t border-white/5 pt-1.5 text-[11px] leading-snug text-slate-300" data-play-evidence="">
+      <p className="text-slate-400">Seen in play games, not counted toward mastery</p>
+      {[...found.knows, ...found.mixesUp, ...found.learning].map(c => <p key={c.text}>{c.text}</p>)}
+    </div>
+  );
+};
+
+const SubskillRow: React.FC<{ sub: UnitSubskillDetail; stats?: ProgressReportSubskillStats; play: readonly PartTriesAttempt[] }> = ({ sub, stats, play }) => {
   const status = rowStatus(sub, stats);
   const pill = PILL[status];
   const gate = stats?.gate ?? sub.gate;
@@ -133,6 +146,7 @@ const SubskillRow: React.FC<{ sub: UnitSubskillDetail; stats?: ProgressReportSub
           </span>
         )}
       </div>
+      <PlayLine subskillId={sub.id} play={play} />
     </li>
   );
 };
@@ -176,6 +190,19 @@ export const UnitSkillsPanel: React.FC<UnitSkillsPanelProps> = ({ detail, studen
       .catch(() => live && setStats({})); // no evidence: cards fall back to graph statuses
     return () => { live = false; };
   }, [detail, grade, studentId]);
+
+  // Play games, read only for a unit that has a subskill play is linked to.
+  const [play, setPlay] = useState<PartTriesAttempt[]>([]);
+  const linked = !!detail?.skills.some((sk) => sk.subskills.some((sub) => lettersOf(sub.id)));
+  useEffect(() => {
+    setPlay([]);
+    if (!linked) return;
+    let live = true;
+    analyticsApi.getPartTries(studentId)
+      .then((r) => live && setPlay(r.attempts))
+      .catch(() => { /* quiet: the rest of the panel works without it */ });
+    return () => { live = false; };
+  }, [linked, studentId]);
 
   const accent = useMemo(() => (detail?.subject ? subjectVisual(detail.subject).accent : 'cyan'), [detail?.subject]);
   const unit = useMemo(() => (detail ? rollup(detail.skills.flatMap((sk) => sk.subskills), stats) : null), [detail, stats]);
@@ -267,7 +294,7 @@ export const UnitSkillsPanel: React.FC<UnitSkillsPanelProps> = ({ detail, studen
                     {isOpen && (
                       <ul className="flex flex-col gap-1.5">
                         {skill.subskills.map((sub) => (
-                          <SubskillRow key={sub.id} sub={sub} stats={stats[sub.id]} />
+                          <SubskillRow key={sub.id} sub={sub} stats={stats[sub.id]} play={play} />
                         ))}
                       </ul>
                     )}
