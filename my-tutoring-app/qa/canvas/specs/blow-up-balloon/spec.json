@@ -15,7 +15,8 @@
   "12-23 (USER: 'the balloon popped, this should just work'): on the first problem any balloon will do, so blowing it up until it pops finishes it, with the finger still down. Stopping in time starts with Bear.",
   "Nothing marks the size wanted: no ring or line to fill to. Bear is big and Bunny is little, the way a child sizes a present.",
   "12-23 (a real session on 12-22): the child popped five balloons on Bunny's problem and never made a little one. A little balloon needed a release between 0.8 and 1.5 seconds. The balloon now grows a third slower and more sizes count as little, so 1 to 2.6 seconds works. The scene tells the tutor what the last hold did, so a hint can start from it.",
-  "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+  "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+  "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
  ],
  "serves": {
   "grades": [
@@ -173,7 +174,7 @@
      "#facc15"
     ]
    },
-   "ask": "A big one for Bear, a little one for Bunny.",
+   "ask": "Big for Bear, little for Bunny!",
    "goal": "Bear's balloon is big and Bunny's is little.",
    "proof": [
     {

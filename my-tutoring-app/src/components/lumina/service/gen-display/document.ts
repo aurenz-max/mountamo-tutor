@@ -59,7 +59,13 @@ body { margin: 0; padding: 4px; background: transparent; color: #e2e8f0; font: 1
 /** Closes the inline script safely: a display's source never ends the tag early. */
 const safe = (js: string) => js.replace(/<\/script/gi, '<\\/script');
 
-export function displayDocument(js: string, params: Record<string, unknown>): string {
+/**
+ * `bare`: a child who cannot read yet (preschool) sees no printed title or caption: the ask is spoken and the scene is
+ * drawn (PRINCIPLES.md 5, Bedtime Bear's "nothing to read"). The words stay in the program for older children.
+ */
+export const BARE_CSS = '.lx-title, .lx-caption { display: none; } .lx-body { margin-top: 0; }';
+
+export function displayDocument(js: string, params: Record<string, unknown>, opts: { bare?: boolean } = {}): string {
   const bootstrap = `
 window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], drawn: [], pics: [], controls: {}, listening: false, voice: 0, heard: [], voiceHeard: [] };
 function __post(kind, data) {
@@ -159,7 +165,7 @@ window.addEventListener('message', function (e) {
 })();`;
   return `<!doctype html><html><head><meta charset="utf-8">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; font-src data:">
-<meta name="viewport" content="width=device-width, initial-scale=1"><style>${CSS}</style></head>
+<meta name="viewport" content="width=device-width, initial-scale=1"><style>${CSS}${opts.bare ? BARE_CSS : ''}</style></head>
 <body><div id="root"></div>
 <script>${safe(reactRuntime())}</script>
 ${/\bFormula\b/.test(js) ? `<script>${safe(katexRuntime())}</script>` : ''}

@@ -226,7 +226,7 @@
      "fish"
     ]
    },
-   "ask": "Bear and Cat are hungry. Give out all the food.",
+   "ask": "Bear and Cat are hungry. Give out the food.",
    "goal": "The honey to the bear and both fish to the cat.",
    "proof": [
     {

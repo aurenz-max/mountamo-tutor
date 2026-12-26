@@ -15,7 +15,8 @@
     "Each miss is the common idea: give food whatever is wrong, feed a cold puppy instead of sheltering it, fix only the first need of two (feed it, then give water it did not need, and leave it in the snow).",
     "Eval heal: no title or caption words for a reader of four; the kennel's name plate is a bone picture; problem 4 uses one kind of move (two drags) instead of a drag and a hold.",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: flat-art round. Only the drawing changed: the kit's yard for a mild day, a hot day and snow, a boarded house with a window, a picket fence, a plank kennel with a tiled roof, and a lit sack, bowls and tap. The puppy, what it needs, the weather and every place are the same."
+    "2026-12-24: flat-art round. Only the drawing changed: the kit's yard for a mild day, a hot day and snow, a boarded house with a window, a picket fence, a plank kennel with a tiled roof, and a lit sack, bowls and tap. The puppy, what it needs, the weather and every place are the same.",
+    "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
   ],
   "serves": {
     "grades": [
@@ -67,7 +68,7 @@
         "thirsty": true,
         "say": true
       },
-      "ask": "It is a hot day. What does Puppy need: food, water or a home? Give it to Puppy.",
+      "ask": "It is so hot! Food, water or a home?",
       "goal": "The water bowl is filled from the tap and the puppy has drunk.",
       "proof": [
         {

@@ -15,7 +15,8 @@
     "Make it rain is a test the child may skip: drops fall to the first thing under them and a wet puppy shakes. Before the test the puppy only sleeps, so nothing on screen says whether the house works. Check judges the build, not the test.",
     "Problem 1 is a small puppy; problem 2 a big dog, so the posts must be taller and the roof wider; problem 3 two puppies with a gap between them, so one roof has to cover both or each needs its own.",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
+    "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
   ],
   "serves": {
     "grades": [
@@ -156,7 +157,7 @@
           }
         ]
       },
-      "ask": "A big dog sleeps here now. Build a house to keep the big dog dry.",
+      "ask": "A big dog sleeps here now. Keep him dry!",
       "goal": "Something stands over both squares of the big dog, held up at both ends, higher than the dog.",
       "proof": [
         {

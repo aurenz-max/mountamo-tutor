@@ -29,7 +29,7 @@
      "h": 2
     }
    },
-   "ask": "Turtle wants the strawberry on the rock. Build steps so Turtle can climb up.",
+   "ask": "Turtle wants the strawberry. Build steps up the rock.",
    "goal": "A way from Turtle to the strawberry with no step taller than one block.",
    "proof": [
     {
@@ -259,7 +259,7 @@
      "h": 4
     }
    },
-   "ask": "Now the strawberry is on a very high rock. Help Turtle get to it.",
+   "ask": "The rock is very high now. Help Turtle up!",
    "goal": "Steps one block apart up to a rock four blocks high.",
    "proof": [
     {
@@ -393,7 +393,7 @@
     },
     "down": true
    },
-   "ask": "Turtle is on top of the rock and wants to swim in the pond. Build a way down.",
+   "ask": "Turtle wants to swim in the pond. Build a way down.",
    "goal": "Steps going down one block at a time from the rock to the grass.",
    "proof": [
     {

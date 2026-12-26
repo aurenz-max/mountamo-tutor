@@ -15,7 +15,8 @@
     "On the last problem the plates hold lemons and the lid hides strawberries: how many is the same when the things are not.",
     "Nothing on screen is a numeral.",
     "12-17: restyled onto the art kit (Art.Scene kitchen with its tiled wall behind the wooden table, the lid wobbles at each look, a dust puff where any picked plate lands); goals and plays unchanged.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-26 (PRINCIPLES.md 4 and 5): problems 3 and 4 asked 'how many' and 'find that many' on day 5, and those come on days 7 and 8 (How Many Bugs?, Feed the Hippo). They now ask for the plate with the same, which is this canvas's own idea."
   ],
   "problems": [
     {
@@ -117,9 +118,9 @@
           2,
           3
         ],
-        "said": true
+        "said": false
       },
-      "ask": "How many strawberries did you see?",
+      "ask": "Strawberries! Which plate has the same?",
       "goal": "The plate with two strawberries is beside the lid.",
       "proof": [
         {
@@ -161,9 +162,9 @@
           3,
           2
         ],
-        "said": true
+        "said": false
       },
-      "ask": "How many strawberries? Find that many lemons.",
+      "ask": "Now lemons! Which plate has the same?",
       "goal": "The plate with three lemons is beside the lid.",
       "proof": [
         {
@@ -204,6 +205,6 @@
       "choose"
     ],
     "mechanism": "see how many without counting",
-    "summary": "Look under a lid for a moment and find the plate with the same number, or say how many: one, two or three. First number sense for a three-year-old."
+    "summary": "Look under a lid for a moment and find the plate with the same number: one, two or three. First number sense for a three-year-old."
   }
 }

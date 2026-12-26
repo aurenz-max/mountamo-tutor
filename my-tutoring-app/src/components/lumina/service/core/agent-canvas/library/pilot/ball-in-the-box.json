@@ -83,7 +83,7 @@
     ],
     "box": "left"
    },
-   "ask": "Teddy is far away! Put teddy in the toy box.",
+   "ask": "Teddy is far away! Put him in the box.",
    "goal": "The teddy bear is in the box.",
    "proof": [
     {

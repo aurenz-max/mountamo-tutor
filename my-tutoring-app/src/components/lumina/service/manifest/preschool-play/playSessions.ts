@@ -102,7 +102,7 @@ export const SESSION_NEW: Record<string, string> = {
   'drive-a-sound-away': 'play-short-a-words',
   'letter-post': 'play-say-the-sounds-wvyzn',
   'trace-curves': 'play-say-the-sounds-wvyzn',
-  'case-jars': 'play-read-short-e',
+  'case-jars': 'play-read-two-words',
   'all-letter-post': 'play-say-the-names-wvyzx',
   // Two canvases from the Opus specs (12-22): one more and one fewer out of sight, and who does what by word order.
   'in-the-tent': 'play-lunch-for-friends',

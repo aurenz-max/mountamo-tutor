@@ -4,7 +4,7 @@
  "request": {
   "topic": "Dots on purpose: pre-writing marks",
   "grade": "preschool (age 3)",
-  "objective": "Make dots with one finger where they are wanted: on a ladybug, not the leaf, one on each wing, and on each ladybug."
+  "objective": "Make dots with one finger where they are wanted: on a ladybug, not the leaf, lots of them, and on both of two ladybugs."
  },
  "from": "written by Claude Code (no model call) for the preschool variety push (finger drawing at age 3), USER 2026-12-13",
  "program": "program.tsx",
@@ -14,7 +14,8 @@
   "Spots stay exactly as dabbed and nothing changes colour when there are enough.",
   "The misses are the usual ones: a scribble instead of dots, spots on the leaf, all the spots on one wing, all the spots on one ladybug.",
   "12-17: restyled onto the art kit (Art.Scene forest lawn seen from above with no flowers or butterfly, sheen and shadow on the bugs, a small pop where every mark lands); goals and plays unchanged.",
-  "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+  "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+  "2026-12-26 (PRINCIPLES.md 4 and 5): a hands canvas on day 5 asked for 'a spot on each wing' (one for each, taught on day 10) and 'two spots' on each ladybug (giving a number, taught on day 8). Problems 3 and 4 now ask only for dabbing: lots of spots, and spots on both ladybugs."
  ],
  "serves": {
   "grades": [
@@ -25,7 +26,7 @@
    "build"
   ],
   "mechanism": "a dot is a mark made on purpose",
-  "summary": "Dab spots on a ladybug with one finger: three spots, spots on the bug and not the leaf, a spot on each wing, then spots on each of two ladybugs. Making dots on purpose, early pre-writing, for a three-year-old."
+  "summary": "Dab spots on a ladybug with one finger: spots on the bug, spots on the bug and not the leaf, lots of spots, then spots on both of two ladybugs. Making dots on purpose, early pre-writing, for a three-year-old."
  },
  "problems": [
   {
@@ -225,13 +226,13 @@
   {
    "params": {
     "bugs": 1,
-    "need": 2,
-    "eachWing": true,
+    "need": 4,
+    "eachWing": false,
     "leafSpots": true,
     "color": "yellow"
    },
-   "ask": "Give her a spot on each wing.",
-   "goal": "At least one dot on the left wing and one on the right wing.",
+   "ask": "Lots of spots! Fill her up.",
+   "goal": "Four or more dots on the ladybug.",
    "proof": [
     {
      "do": "draw",
@@ -259,8 +260,36 @@
        -38,
        31
       ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -100,
+       -30
+      ],
+      [
+       -98,
+       -29
+      ]
+     ]
+    },
+    {
+     "do": "draw",
+     "target": "#board",
+     "path": [
+      [
+       -60,
+       50
+      ],
+      [
+       -58,
+       51
+      ]
      ],
-     "shot": "wings"
+     "shot": "lots"
     }
    ],
    "miss": [
@@ -273,22 +302,16 @@
        0
       ],
       [
-       -148,
-       1
-      ]
-     ]
-    },
-    {
-     "do": "draw",
-     "target": "#board",
-     "path": [
+       -20,
+       30
+      ],
       [
-       -130,
+       -140,
        50
       ],
       [
-       -128,
-       51
+       -30,
+       -30
       ]
      ]
     }
@@ -302,7 +325,7 @@
     "leafSpots": true,
     "color": "orange"
    },
-   "ask": "Give each ladybug two spots.",
+   "ask": "Two ladybugs! Give them both spots.",
    "goal": "Two or more dots on each ladybug.",
    "proof": [
     {

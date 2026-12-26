@@ -15,70 +15,200 @@
     "Strong look in the house style of Grow a Flower: a frosted freezer with drifting cold mist and falling flakes, an open door, a turning sun with light beams, heat shimmer over a checked picnic cloth, the kit's Bear and Puppy waiting.",
     "Every miss is what a four-year-old does: takes the pop out before it has had time to freeze, looks at the ice for a moment and expects water, waits too long to save the snowman, and puts only one of two things where it belongs.",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
+    "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
   ],
   "serves": {
-    "grades": ["PK"],
+    "grades": [
+      "PK"
+    ],
     "subject": "SCIENCE",
-    "action": ["experiment", "place"],
+    "action": [
+      "experiment",
+      "place"
+    ],
     "mechanism": "cold freezes water and warmth melts it",
     "summary": "Drag things between a cold freezer and a sunny picnic table and watch them change: freeze juice into an ice pop for Bear, melt Puppy's frozen water bowl, rescue a melting snowman into the freezer before it becomes a puddle, then do both at once. Melting and freezing, for a four-year-old."
   },
   "problems": [
     {
-      "params": { "things": [{ "kind": "pop", "at": "sun", "frozen": false }], "want": ["frozen"], "say": true },
-      "ask": "Bear wants a cold ice pop. Freezer or sun: where should the juice go?",
+      "params": {
+        "things": [
+          {
+            "kind": "pop",
+            "at": "sun",
+            "frozen": false
+          }
+        ],
+        "want": [
+          "frozen"
+        ],
+        "say": true
+      },
+      "ask": "Bear wants an ice pop. Freezer or sun?",
       "goal": "The juice has been in the freezer long enough to freeze hard into an ice pop.",
       "proof": [
-        { "do": "drag", "target": "#thing-0", "to": "#place-cold", "shot": "in-the-freezer" },
-        { "do": "wait", "ms": 3400 }
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-cold",
+          "shot": "in-the-freezer"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
       ],
       "miss": [
-        { "do": "drag", "target": "#thing-0", "to": "#place-cold" },
-        { "do": "wait", "ms": 700 },
-        { "do": "drag", "target": "#thing-0", "to": "#place-sun" },
-        { "do": "wait", "ms": 1200 }
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-cold"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        },
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-sun"
+        },
+        {
+          "do": "wait",
+          "ms": 1200
+        }
       ]
     },
     {
-      "params": { "things": [{ "kind": "bowl", "at": "cold", "frozen": true }], "want": ["runny"] },
+      "params": {
+        "things": [
+          {
+            "kind": "bowl",
+            "at": "cold",
+            "frozen": true
+          }
+        ],
+        "want": [
+          "runny"
+        ]
+      },
       "ask": "Puppy's water froze hard! Help Puppy get a drink.",
       "goal": "The bowl has been in the sun long enough for the ice to melt into runny water.",
       "proof": [
-        { "do": "drag", "target": "#thing-0", "to": "#place-sun", "shot": "in-the-sun" },
-        { "do": "wait", "ms": 3400 }
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-sun",
+          "shot": "in-the-sun"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
       ],
       "miss": [
-        { "do": "drag", "target": "#thing-0", "to": "#place-sun" },
-        { "do": "wait", "ms": 700 }
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-sun"
+        },
+        {
+          "do": "wait",
+          "ms": 700
+        }
       ]
     },
     {
-      "params": { "things": [{ "kind": "snowman", "at": "sun" }], "want": ["snowman"] },
+      "params": {
+        "things": [
+          {
+            "kind": "snowman",
+            "at": "sun"
+          }
+        ],
+        "want": [
+          "snowman"
+        ]
+      },
       "ask": "Oh no, the snowman is melting in the sun! Save him.",
       "goal": "The snowman is in the freezer and is still a snowman: he was moved before he melted into a puddle.",
       "proof": [
-        { "do": "drag", "target": "#thing-0", "to": "#place-cold", "shot": "saved" },
-        { "do": "wait", "ms": 1500 }
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-cold",
+          "shot": "saved"
+        },
+        {
+          "do": "wait",
+          "ms": 1500
+        }
       ],
       "miss": [
-        { "do": "wait", "ms": 6500 },
-        { "do": "drag", "target": "#thing-0", "to": "#place-cold" },
-        { "do": "wait", "ms": 3400 }
+        {
+          "do": "wait",
+          "ms": 6500
+        },
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-cold"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
       ]
     },
     {
-      "params": { "things": [{ "kind": "pop", "at": "sun", "frozen": false }, { "kind": "bowl", "at": "cold", "frozen": true }], "want": ["frozen", "runny"] },
-      "ask": "Make an ice pop for Bear and a drink of water for Puppy.",
+      "params": {
+        "things": [
+          {
+            "kind": "pop",
+            "at": "sun",
+            "frozen": false
+          },
+          {
+            "kind": "bowl",
+            "at": "cold",
+            "frozen": true
+          }
+        ],
+        "want": [
+          "frozen",
+          "runny"
+        ]
+      },
+      "ask": "An ice pop for Bear, water for Puppy!",
       "goal": "The juice froze into an ice pop in the freezer and Puppy's ice melted into water in the sun.",
       "proof": [
-        { "do": "drag", "target": "#thing-0", "to": "#place-cold" },
-        { "do": "drag", "target": "#thing-1", "to": "#place-sun", "shot": "swapped" },
-        { "do": "wait", "ms": 3400 }
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#place-sun",
+          "shot": "swapped"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
       ],
       "miss": [
-        { "do": "drag", "target": "#thing-0", "to": "#place-cold" },
-        { "do": "wait", "ms": 3400 }
+        {
+          "do": "drag",
+          "target": "#thing-0",
+          "to": "#place-cold"
+        },
+        {
+          "do": "wait",
+          "ms": 3400
+        }
       ]
     }
   ]

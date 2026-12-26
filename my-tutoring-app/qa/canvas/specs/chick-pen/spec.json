@@ -15,7 +15,8 @@
     "Tapping the fox is a test the child may skip: it runs in along the gap, or prowls round the outside. Nothing before it shows whether the pen is closed.",
     "Problem 1: one chick (the miss leaves one side open); problem 2: three chicks not in a line (the miss pens two and leaves one out); problem 3: a chick beside the pond with only a few pieces, so the pond has to be one side (the miss leaves the far side open).",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed."
+    "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
+    "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
   ],
   "serves": {
     "grades": [
@@ -40,7 +41,7 @@
           ]
         ]
       },
-      "ask": "A fox is coming! Build a fence all the way round the chick.",
+      "ask": "A fox is coming! Build a fence round the chick.",
       "goal": "Fence on every side of the chick, with no gap.",
       "proof": [
         {
@@ -172,7 +173,7 @@
           ]
         ]
       },
-      "ask": "Now there are three chicks. Build a pen with all three chicks inside.",
+      "ask": "Three chicks now. Build a pen round them all.",
       "goal": "A closed fence with every chick inside it.",
       "proof": [
         {
@@ -290,7 +291,7 @@
           "up": 0
         }
       },
-      "ask": "This chick is by the pond, and there are only a few fence pieces. Keep the fox out.",
+      "ask": "Only a few fence pieces! Keep the fox out.",
       "goal": "A closed pen round the chick that uses the pond as one side.",
       "proof": [
         {

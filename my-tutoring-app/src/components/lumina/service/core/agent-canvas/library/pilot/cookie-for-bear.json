@@ -159,7 +159,7 @@
      }
     ]
    },
-   "ask": "Kitty is up on the shelf. Give Kitty the cookie!",
+   "ask": "Kitty is up high. Give her the cookie!",
    "goal": "A drag up and across to a friend up high.",
    "proof": [
     {
