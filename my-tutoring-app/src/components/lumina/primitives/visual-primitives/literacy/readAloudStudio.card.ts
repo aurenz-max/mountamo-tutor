@@ -2,7 +2,7 @@
  * read-aloud-studio's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `readAloudStudio.boss.ts`.
  * Every scored item is one printed line read aloud and judged word for word against the print (never how it sounded).
- * accuracy is a cold read; dialogue hears the line in the character's voice first. expression runs three steps per line
+ * accuracy is a cold read; repair is a cold read the learner checks and fixes with no word named; dialogue hears the line in the character's voice first. expression runs three steps per line
  * (the scene's `kind`): a phrase plan the learner marks on the page (the activity commits it; any plan passes and it is
  * never scored), a first read, then a reread after the tutor models the groups; only the reread is scored.
  */
@@ -15,6 +15,7 @@ export const READ_ALOUD_MISSES = {
   accuracy: ['word_swap', 'word_drop'],
   expression: ['word_swap', 'word_drop'],
   dialogue: ['word_swap', 'word_drop', 'paraphrase'],
+  repair: ['word_swap', 'word_drop'],
 } as const satisfies Record<string, readonly ReadAloudMiss[]>;
 
 export const readAloudStudioCard = defineCard<ReadAloudMiss>({
@@ -33,6 +34,9 @@ export const readAloudStudioCard = defineCard<ReadAloudMiss>({
       misses: READ_ALOUD_MISSES.expression,
     },
     dialogue: { ...SPOKEN, misses: READ_ALOUD_MISSES.dialogue, unanswered: READ_ALOUD_MISSES.dialogue },
+    // A cold read the learner checks and repairs (from reading-repair-studio, 2026-12-26): the tutor judges each read;
+    // a wrong read is retried with no word named, so a right retry is the learner's own repair.
+    repair: { ...SPOKEN, misses: READ_ALOUD_MISSES.repair, unanswered: READ_ALOUD_MISSES.repair },
   },
   words: {
     job: 'read one printed line aloud at a time, every word in order',

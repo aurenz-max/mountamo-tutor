@@ -106,13 +106,13 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Enforced by:** `lumina.answer` and the literacy answer forms (`canvasLiteracy.ts`); boss framework
   (`/review-live-wiring`); the canvas gate refuses a play where heard words met the goal (`wordsIssues` in
   `agent-kit/canvas/stage.ts`, both authors). Heard words may move a canvas's world; they never meet `lumina.goal`.
-- **Sweep:** Soft Voice, Big Voice moved to the decisions model (PR 26), and it only draws the mic level (checked
-  12-26). Tell Puppy, Copy Kitty and Count Out Loud no longer credit words they matched themselves; the tutor judges
-  the said answer (12-26). Open: Reading Repair Studio (grade 2, unscored practice) still compares two model
-  transcripts with the print on the page; move it onto a boss spoken mode (`/add-live-tutor-tools`). Tell Puppy and
-  Copy Kitty's said answers are judged by the tutor only: add three misrules each so the decisions model also hears
-  them blind (`/canvas-primitive`). The Azure word judge (`useSpokenWordCapture`, `useVoiceAnswer`) is used only by
-  the voice benches, by no primitive.
+- **Sweep:** done 12-26. Soft Voice, Big Voice moved to the decisions model (PR 26) and only draws the mic level.
+  Tell Puppy, Copy Kitty and Count Out Loud no longer credit words they matched themselves; the tutor judges the said
+  answer, and Tell Puppy and Copy Kitty list three wrong answers per problem so the decisions model hears them blind
+  too. Reading Repair Studio, which compared two model transcripts with the print on the page, is retired: its
+  read-check-fix practice is read-aloud-studio's `repair` mode (Read and Check), where the tutor judges every read and
+  never names the wrong word. The Azure word judge (`useSpokenWordCapture`, `useVoiceAnswer`) is used only by the voice
+  benches, by no primitive. Open: nothing known; `principles-scan.mjs --list=6` and the canvas gate catch new cases.
 
 ### 7. One Lumina look, chosen by what is being taught
 

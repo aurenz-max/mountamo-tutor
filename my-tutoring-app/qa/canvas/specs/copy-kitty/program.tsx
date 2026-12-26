@@ -42,7 +42,17 @@ function Display({ params, lumina }) {
     lumina.scene({ puppyDid: puppy.length ? puppy : 'nothing yet', timesKittyShowedItsMoves: shows, kittyIs: kitty.act ? 'moving' : 'standing still',
       picturesOnTheCards: cards.length });
   }, [puppy, shows, kitty.act]);
-  useEffect(() => { lumina.answer(show.join(' then ')); }, []);
+  // The wrong answers children give (principle 6: with three, the decisions model hears the said answer blind among
+  // them, beside the tutor): a move from another card, or another move Puppy knows; for two moves, the wrong order,
+  // or only one of them.
+  useEffect(() => {
+    const misrules = show.length > 1
+      ? [{ says: [...show].reverse().join(' then '), because: 'said the moves in the wrong order' },
+         { says: show[0], because: 'said only the first move' }, { says: show[show.length - 1], because: 'said only the last move' }]
+      : [...cards, ...Object.keys(MOVES)].filter((m, i, all) => m !== show[0] && all.indexOf(m) === i).slice(0, 3)
+          .map((m, i) => ({ says: m, because: i < cards.length - 1 ? 'named the move on another card' : 'named another move' }));
+    lumina.answer(show.join(' then '), misrules);
+  }, []);
 
   const p = puppy[puppy.length - 1] || null;
   return (
