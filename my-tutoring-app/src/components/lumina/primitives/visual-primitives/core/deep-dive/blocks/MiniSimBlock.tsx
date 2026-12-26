@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
+import { useCheckWhenDone } from '../../../../../hooks/useCheckWhenDone';
 import { Switch } from '@/components/ui/switch';
 import type { MiniSimBlockData } from '../types';
 import BlockWrapper from './BlockWrapper';
 import {
   LuminaSlider,
   LuminaAnswerChoice,
-  LuminaActionButton,
   LuminaFeedbackCard,
   LuminaBadge,
   LuminaReadAloud,
@@ -175,6 +175,8 @@ const MiniSimBlock: React.FC<MiniSimBlockProps> = ({
       setPredictionAnswer(null);
     }
   }, [predictionAnswer, prediction, predictionSubmitted, predictionAttempts, data.id, onAnswer, onAttempt]);
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: predictionAnswer, finished: !preReader && predictionAnswer !== null, judgeWrong: true, closed: predictionSubmitted, check: handlePredictionSubmit });
 
   // Pre-reader flow: single tap = choose (the selection is atomic, so no Check
   // button — reader-fit rule 2). Same two-attempt policy as the deliberate flow.
@@ -318,13 +320,6 @@ const MiniSimBlock: React.FC<MiniSimBlockProps> = ({
 
         {!predictionSubmitted && (
           <div className="flex flex-wrap items-center gap-3">
-            <LuminaActionButton
-              action="check"
-              onClick={handlePredictionSubmit}
-              disabled={predictionAnswer === null}
-            >
-              Lock In Prediction
-            </LuminaActionButton>
             <BlockTutorHelp
               onAskTutor={onAskTutor}
               message={`[STUDENT_HELP_REQUEST] The student is predicting the outcome of a simulation. Scenario: "${scenario}". Question: "${prediction.question}". Options: ${prediction.options.map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`).join('; ')}. The correct prediction is "${prediction.options[prediction.correctIndex]}". Guide them to reason about cause and effect — do NOT reveal or name the correct prediction.`}

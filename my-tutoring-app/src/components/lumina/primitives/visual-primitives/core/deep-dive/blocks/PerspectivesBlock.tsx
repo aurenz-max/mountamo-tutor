@@ -1,11 +1,11 @@
 'use client';
 
 import React, { useState, useCallback, useMemo } from 'react';
+import { useCheckWhenDone } from '../../../../../hooks/useCheckWhenDone';
 import type { PerspectivesBlockData } from '../types';
 import BlockWrapper from './BlockWrapper';
 import {
   LuminaAnswerChoice,
-  LuminaActionButton,
   LuminaFeedbackCard,
   type AnswerChoiceState, LuminaMathText } from '../../../../../ui';
 import { SoundManager } from '../../../../../utils/SoundManager';
@@ -94,6 +94,8 @@ const PerspectivesBlock: React.FC<PerspectivesBlockProps> = ({
       setSelectedIndex(null);
     }
   }, [comprehension, selectedIndex, answered, attempts, onAnswer, onAttempt, data.id]);
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedIndex, finished: selectedIndex !== null, judgeWrong: true, closed: answered || !enoughViewed, check: handleSubmit });
 
   if (perspectives.length === 0 || !activePerspective) {
     return (
@@ -225,11 +227,6 @@ const PerspectivesBlock: React.FC<PerspectivesBlockProps> = ({
 
               {!answered && (
                 <div className="flex flex-wrap items-center gap-3">
-                  <LuminaActionButton
-                    action="check"
-                    onClick={handleSubmit}
-                    disabled={selectedIndex === null || !enoughViewed}
-                  />
                   {enoughViewed && (
                     <BlockTutorHelp
                       onAskTutor={onAskTutor}

@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useCallback, useState } from 'react';
+import { useCheckWhenDone } from '../../../../../hooks/useCheckWhenDone';
 import {
   LuminaAnswerChoice,
-  LuminaActionButton,
   LuminaBadge,
   LuminaFeedbackCard,
   type AnswerChoiceState,
@@ -58,6 +58,8 @@ const ComprehensionMcqBlock: React.FC<ComprehensionMcqBlockProps> = ({
       setSelectedIndex(null);
     }
   }, [selectedIndex, answered, attempts, data, onAnswer]);
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedIndex, finished: selectedIndex !== null, judgeWrong: true, closed: answered, check: handleSubmit });
 
   return (
     <BlockShell innerRef={innerRef} blockId={data.id} label={data.label} accent="amber">
@@ -99,13 +101,6 @@ const ComprehensionMcqBlock: React.FC<ComprehensionMcqBlockProps> = ({
           })}
         </div>
 
-        {!answered && (
-          <LuminaActionButton
-            action="check"
-            onClick={handleSubmit}
-            disabled={selectedIndex === null}
-          />
-        )}
 
         {answered && (
           <div className="flex items-center gap-2">
