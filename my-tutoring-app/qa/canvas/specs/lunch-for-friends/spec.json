@@ -14,7 +14,8 @@
     "Problem 1 has two friends, problem 2 three, problem 3 has two foods for one friend and is played by taps.",
     "The proof of problem 2 drops one food short of its plate, the way a three-year-old lets go.",
     "12-17: restyled onto the art kit (Art.Scene kitchen with a wooden table, Art.Burst hearts on every munch, whatever the food); goals and plays unchanged.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
   ],
   "problems": [
     {
@@ -119,7 +120,7 @@
           "fish"
         ]
       },
-      "ask": "Bear and Cat are hungry. Give out all the food.",
+      "ask": "Bear and Cat are hungry. Give out the food.",
       "goal": "The honey to the bear and both fish to the cat.",
       "proof": [
         {

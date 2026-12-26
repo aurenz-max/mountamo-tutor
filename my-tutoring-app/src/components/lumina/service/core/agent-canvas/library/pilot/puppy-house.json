@@ -133,7 +133,7 @@
      }
     ]
    },
-   "ask": "A big dog sleeps here now. Build a house to keep the big dog dry.",
+   "ask": "A big dog sleeps here now. Keep him dry!",
    "goal": "Something stands over both squares of the big dog, held up at both ends, higher than the dog.",
    "proof": [
     {

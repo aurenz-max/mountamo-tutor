@@ -29,7 +29,7 @@
     ],
     "helps": "bandage"
    },
-   "ask": "Bunny fell down and hurt a knee. What can Bear do to help?",
+   "ask": "Bunny hurt a knee. What can Bear do?",
    "goal": "Bear brings a bandage.",
    "proof": [
     {

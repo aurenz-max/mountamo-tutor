@@ -89,7 +89,7 @@
     ],
     "say": true
    },
-   "ask": "This tulip lives in the dark shed. Does it need water or sun? Help it grow.",
+   "ask": "A tulip in the dark. Water or sun?",
    "goal": "The tulip is moved out of the shed into the sunny garden, its soil still damp.",
    "proof": [
     {

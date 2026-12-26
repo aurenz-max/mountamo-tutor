@@ -34,7 +34,7 @@
     ],
     "say": true
    },
-   "ask": "Bear wants a cold ice pop. Freezer or sun: where should the juice go?",
+   "ask": "Bear wants an ice pop. Freezer or sun?",
    "goal": "The juice has been in the freezer long enough to freeze hard into an ice pop.",
    "proof": [
     {
@@ -236,7 +236,7 @@
      "runny"
     ]
    },
-   "ask": "Make an ice pop for Bear and a drink of water for Puppy.",
+   "ask": "An ice pop for Bear, water for Puppy!",
    "goal": "The juice froze into an ice pop in the freezer and Puppy's ice melted into water in the sun.",
    "proof": [
     {

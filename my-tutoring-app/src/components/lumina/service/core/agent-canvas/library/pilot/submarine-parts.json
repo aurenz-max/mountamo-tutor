@@ -25,7 +25,7 @@
     "view": "parts",
     "want": 3
    },
-   "ask": "Look at this submarine! Tap three parts to hear their names.",
+   "ask": "Look at this submarine! Tap three parts.",
    "goal": "3 different parts are lit, one after another.",
    "proof": [
     {

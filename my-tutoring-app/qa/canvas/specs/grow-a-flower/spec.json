@@ -15,7 +15,8 @@
   "Every miss is the common idea a young child holds: a few drops are enough, a plant in the dark only needs more water, and more water is always better.",
   "12-23: the first can holds one good drink (canHolds 0.9), so a child who keeps pouring for the thirsty flower is right; before, holding on for 4 seconds drowned it and nothing could dry the soil. Too much water starts with the later problems.",
   "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-   "2026-12-24, new look, second round: the garden, fence, sun and clouds are the painted ones, the watering cans are the drawn can, the shed has shingles and wooden posts, and petals, leaves and pots have light on them. Only the drawing changed."
+  "2026-12-24, new look, second round: the garden, fence, sun and clouds are the painted ones, the watering cans are the drawn can, the shed has shingles and wooden posts, and petals, leaves and pots have light on them. Only the drawing changed.",
+  "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
  ],
  "serves": {
   "grades": [
@@ -78,7 +79,7 @@
     ],
     "say": true
    },
-   "ask": "This tulip lives in the dark shed. Does it need water or sun? Help it grow.",
+   "ask": "A tulip in the dark. Water or sun?",
    "goal": "The tulip is moved out of the shed into the sunny garden, its soil still damp.",
    "proof": [
     {

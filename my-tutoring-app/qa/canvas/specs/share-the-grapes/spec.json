@@ -14,7 +14,8 @@
     "Problem 3 starts unfair, so the child gives from one friend to the other.",
     "12-17: restyled onto the art kit (Art.Scene kitchen, wood table, Art.Burst dust and Art.Bounce squash on each grape put down); goals and plays unchanged.",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: flat-art round. Only the drawing changed: the kit's own bear, bunny and cat, china plates and a glazed dish with depth, a wooden table and rounder grapes. How many grapes there are, their size and where they go are the same."
+    "2026-12-24: flat-art round. Only the drawing changed: the kit's own bear, bunny and cat, china plates and a glazed dish with depth, a wooden table and rounder grapes. How many grapes there are, their size and where they go are the same.",
+    "2026-12-26 (PRINCIPLES.md 4 and 5): on day 34 it asked for equal shares of four and six and for evening up three against one, and making the same comes on day 55 (Give the Same), more and fewer on day 39 (Who Has More?). It now asks for one grape for each friend (taught on day 10, A Bone for Each Dog), and for helping the friend who has none."
   ],
   "problems": [
     {
@@ -23,10 +24,10 @@
           "bear",
           "bunny"
         ],
-        "bowl": 4
+        "bowl": 2
       },
-      "ask": "Share the grapes. Each friend gets the same.",
-      "goal": "Bear has two and Bunny has two.",
+      "ask": "Share the grapes. One for each friend.",
+      "goal": "Bear has one and Bunny has one.",
       "proof": [
         {
           "do": "drag",
@@ -40,24 +41,6 @@
         {
           "do": "drag",
           "target": "#grape-1",
-          "to": "#plate-bunny"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-2",
-          "to": "#plate-bear"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-3",
           "to": "#plate-bunny"
         },
         {
@@ -79,24 +62,6 @@
           "do": "drag",
           "target": "#grape-1",
           "to": "#plate-bear"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-2",
-          "to": "#plate-bear"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-3",
-          "to": "#plate-bunny"
         },
         {
           "do": "wait",
@@ -111,10 +76,10 @@
           "bear",
           "bunny"
         ],
-        "bowl": 6
+        "bowl": 3
       },
-      "ask": "Three friends now! Give each the same.",
-      "goal": "Each friend has two.",
+      "ask": "Three friends now! One grape for each.",
+      "goal": "Each friend has one.",
       "proof": [
         {
           "do": "drag",
@@ -142,33 +107,6 @@
         {
           "do": "wait",
           "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-3",
-          "to": "#plate-cat"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-4",
-          "to": "#plate-bear"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-5",
-          "to": "#plate-bunny"
-        },
-        {
-          "do": "wait",
-          "ms": 350
         }
       ],
       "miss": [
@@ -184,7 +122,7 @@
         {
           "do": "drag",
           "target": "#grape-1",
-          "to": "#plate-bear"
+          "to": "#plate-cat"
         },
         {
           "do": "wait",
@@ -193,33 +131,6 @@
         {
           "do": "drag",
           "target": "#grape-2",
-          "to": "#plate-bunny"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-3",
-          "to": "#plate-cat"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-4",
-          "to": "#plate-cat"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-5",
           "to": "#plate-bunny"
         },
         {
@@ -235,13 +146,13 @@
           "cat"
         ],
         "start": [
-          1,
-          3
+          0,
+          1
         ],
-        "bowl": 0
+        "bowl": 1
       },
-      "ask": "Bunny is sad. Cat has more! Make it fair.",
-      "goal": "Bunny has two and Cat has two.",
+      "ask": "Cat has a grape. Bunny has none! Help Bunny.",
+      "goal": "Bunny has one and Cat has one.",
       "proof": [
         {
           "do": "drag",
@@ -256,7 +167,7 @@
       "miss": [
         {
           "do": "drag",
-          "target": "#grape-0",
+          "target": "#grape-1",
           "to": "#plate-cat"
         },
         {
@@ -272,45 +183,18 @@
           "cat"
         ],
         "start": [
-          2,
+          1,
           0
         ],
-        "bowl": 4
+        "bowl": 1
       },
-      "ask": "Bear took some already. Make it the same for both.",
-      "goal": "Bear has three and Cat has three.",
+      "ask": "Bear has a grape. Give Cat one too!",
+      "goal": "Bear has one and Cat has one.",
       "proof": [
         {
           "do": "drag",
-          "target": "#grape-2",
+          "target": "#grape-1",
           "to": "#plate-cat"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-3",
-          "to": "#plate-cat"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-4",
-          "to": "#plate-cat"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-5",
-          "to": "#plate-bear"
         },
         {
           "do": "wait",
@@ -320,34 +204,7 @@
       "miss": [
         {
           "do": "drag",
-          "target": "#grape-2",
-          "to": "#plate-cat"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-3",
-          "to": "#plate-cat"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-4",
-          "to": "#plate-bear"
-        },
-        {
-          "do": "wait",
-          "ms": 350
-        },
-        {
-          "do": "drag",
-          "target": "#grape-5",
+          "target": "#grape-1",
           "to": "#plate-bear"
         },
         {
@@ -366,6 +223,6 @@
       "place"
     ],
     "mechanism": "fair means the same for each",
-    "summary": "Share grapes between two or three friends so that each has the same, also when one took some already. Fair sharing for a four-year-old."
+    "summary": "Share grapes between two or three friends one for each, and help the friend who has none. Fair sharing for a four-year-old."
   }
 }

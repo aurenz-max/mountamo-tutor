@@ -14,7 +14,8 @@
     "It climbs from two puddles, to three, to the big one only, then the little one.",
     "Let go on the grass and Piglet just stands there.",
     "12-17: restyled onto the art kit (Art.Scene park under a grey rainy sky, life off; every landing squashes Piglet (Art.Bounce) with an Art.Burst splash in a puddle or dust on the grass); goals and plays unchanged.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-26 (PRINCIPLES.md 4 and 5): problems 3 and 4 asked for the biggest and the smallest of three puddles on day 9, and the biggest of three comes on day 15 (Big Bell, Little Bell). They now ask for the big or the small one of two, which Blow Up the Balloon taught on day 2."
   ],
   "problems": [
     {
@@ -142,24 +143,19 @@
       "params": {
         "puddles": [
           {
-            "x": 82,
-            "y": 330,
+            "x": 170,
+            "y": 340,
             "size": "small"
           },
           {
-            "x": 312,
+            "x": 470,
             "y": 352,
             "size": "big"
-          },
-          {
-            "x": 556,
-            "y": 330,
-            "size": "middle"
           }
         ],
         "into": 1
       },
-      "ask": "Jump in the biggest puddle!",
+      "ask": "Jump in the big puddle!",
       "goal": "Piglet is in the big puddle.",
       "proof": [
         {
@@ -176,7 +172,7 @@
         {
           "do": "drag",
           "target": "#piglet",
-          "to": "#puddle-2"
+          "to": "#puddle-0"
         },
         {
           "do": "wait",
@@ -188,25 +184,20 @@
       "params": {
         "puddles": [
           {
-            "x": 124,
+            "x": 180,
             "y": 342,
             "size": "big"
           },
           {
-            "x": 382,
+            "x": 500,
             "y": 338,
             "size": "small"
-          },
-          {
-            "x": 566,
-            "y": 360,
-            "size": "middle"
           }
         ],
         "into": 1
       },
-      "ask": "Now jump in the smallest puddle!",
-      "goal": "Piglet is in the smallest puddle.",
+      "ask": "Now jump in the small puddle!",
+      "goal": "Piglet is in the small puddle.",
       "proof": [
         {
           "do": "drag",
@@ -240,6 +231,6 @@
       "place"
     ],
     "mechanism": "drag, aim and let go",
-    "summary": "Jump a piglet into every puddle, then the biggest and the smallest one. Dragging and letting go, for age 3."
+    "summary": "Jump a piglet into every puddle, then the big or the small one. Dragging and letting go, for age 3."
   }
 }

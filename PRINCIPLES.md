@@ -77,10 +77,14 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Applies to:** every preschool and kindergarten canvas, every literacy and maths ladder, native primitives' support
   tiers, and the order of play days.
 - **Enforced by:** "A ladder of small canvases" in `/canvas-primitive`; `LITERACY_NEEDS` and `playSessions.test.ts`;
-  the "Hands and lines" row of `qa/canvas/ladder/PRESCHOOL_LADDER.md`.
-- **Sweep:** preschool hands ladder and literacy ladder built. Open: check that every play-day canvas asks only for hand
-  skills an earlier day taught (the same rule `LITERACY_NEEDS` applies to letters), and that maths and science ladders
-  follow the one-idea rule.
+  `playDays.test.ts` (hand moves and number steps in order); `playIdeas.test.ts` (no idea before the day that teaches it:
+  colour names, biggest of three, top and bottom, how many, giving a number, one for each, more or fewer, a fair share;
+  and every canvas's declared move is at least what its proof does); the "Hands and lines" row of
+  `qa/canvas/ladder/PRESCHOOL_LADDER.md`.
+- **Sweep:** play days done (12-26): all 161 days and 379 canvases checked; 7 ideas asked too early fixed on 6 canvases (Ladybug Spots, Wake the
+  Puppy, Tell Puppy, Quick Look, Puddle Jump, Share the Grapes) and 3 move labels corrected. Open: the ideas list covers
+  what an ask's words show; a canvas whose picture alone needs an idea is named by hand in `CANVAS_IDEAS`. Maths and
+  science ladders above kindergarten still need the one-idea check (`/canvas-eval`).
 
 ### 5. Fit the real child
 
@@ -90,9 +94,13 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Rule:** design for a 3, 4 or 5 year old who cannot read yet and is still learning the mouse or the tablet. Print
   only words an earlier day taught; every word that matters is heard or drawn. Bedtime Bear is the bar for day 1.
 - **Applies to:** every canvas and primitive served below grade 1, every tutor line, every spec handed to a model.
-- **Enforced by:** `playSessions.test.ts` (taught letters and words), `/eval-test reader-fit`.
-- **Sweep:** open: hand Bedtime Bear to every canvas author as the day-1 reference, and when a model writes a spec or
-  canvas, state the child's reading and hand skills in the prompt.
+- **Enforced by:** `playSessions.test.ts` (taught letters and words), `playIdeas.test.ts` (asks of nine words at age 3,
+  twelve at age 4; a play day's page has no printed title or caption: `displayDocument` `bare`), `/eval-test reader-fit`.
+  `qa/canvas/ladder/fit-screens.mjs` measures the screens (printed words, things to touch, smallest target).
+- **Sweep:** play days done (12-26): printed titles and captions hidden for every preschool canvas, 36 long asks cut,
+  every age 3 target measured at 70 px or more; Bedtime Bear's bar is written into `/canvas-primitive` for Claude Code
+  authors. Open: the live author (`canvasAuthor.ts`, model-written canvases) does not yet get the child's reading and
+  hand skills in its prompt.
 
 ### 6. Judge through the established pathway
 
