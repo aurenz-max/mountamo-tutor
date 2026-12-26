@@ -19,7 +19,6 @@ import type { PhExplorerMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaButton,
   LuminaCard,
@@ -256,10 +255,12 @@ const PhExplorerSurface = ({ data, className, runtimePlanItemId }: PhExplorerPro
   };
 
   // ── Handlers ──
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
   const pick = (c: string) => {
     if (!item || revealed || wrongPick !== null || learnerBlocked()) return;
     SoundManager.select();
     setChoice(c);
+    check(c);
   };
 
   const dip = () => {
@@ -268,8 +269,8 @@ const PhExplorerSurface = ({ data, className, runtimePlanItemId }: PhExplorerPro
     setDipped(true);
   };
 
-  const check = () => {
-    if (!item || choice === null || revealed || wrongPick !== null || learnerBlocked()) return;
+  const check = (choice: string) => {
+    if (!item || revealed || wrongPick !== null || learnerBlocked()) return;
     const correct = phCorrect(item, choice);
     if (item.mode === 'neutralize') {
       const cups = AMOUNTS.find(a => a.label === choice)!.cups;
@@ -471,13 +472,6 @@ const PhExplorerSurface = ({ data, className, runtimePlanItemId }: PhExplorerPro
               </div>
             </PipWorkspace>
 
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={choice === null || closed} onClick={check}>
-                  {item.mode === 'neutralize' ? 'Mix and check' : 'Check Answer'}
-                </LuminaActionButton>
-              </div>
-            )}
 
             {revealed && (
               <LuminaFeedbackCard status="correct">

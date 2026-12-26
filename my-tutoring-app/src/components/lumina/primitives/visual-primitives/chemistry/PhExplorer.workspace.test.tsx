@@ -46,7 +46,7 @@ const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string,
 const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1);
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.kind, l.pulled]);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
-const answer = (h: WorkspaceHarness, label: string, check = /Check Answer|Mix and check/) => { h.press(label); h.press(check); h.settle(); };
+const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const current = (h: WorkspaceHarness, mode: PhMode, substances = SUBS) => phItems(data(mode, substances)).find(i => i.id === h.state().task!.itemId)!;
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 
@@ -172,7 +172,7 @@ it('neutralize: the meter is refused before a mix, a wrong mix shows only its co
   h.dispatch('retry'); h.confirmVisible();
   // The meter keeps the last mix across Try again.
   expect(h.view.container.querySelector('[data-lever="ph-meter"]')).not.toBeNull();
-  answer(h, keyChoice(item), /Mix and check/);
+  answer(h, keyChoice(item));
   expect(last(h)).toMatchObject({ correct: true, levers: [METER_LEVER, STEPS_LEVER] });
   expect(text(h)).toMatch(/pH 7\.0/);
   h.close();

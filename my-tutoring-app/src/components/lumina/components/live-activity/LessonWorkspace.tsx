@@ -96,7 +96,7 @@ export function WorkspaceSection({ instanceId, children }: { instanceId: string;
     <LiveRuntimeActiveContext.Provider value={bound && active}>
       <LiveRuntimeConnectionContext.Provider value={ai.sessionResumeCount ?? 0}>
         {bound ? <LiveRuntimeSurface runtime={host.runtime} active={active}
-          learnerProgress={{ act: host.learnerProgress, disabled: ai.isAudioPlaying }}>{children}</LiveRuntimeSurface> : children}
+          learnerProgress={{ act: host.learnerProgress }}>{children}</LiveRuntimeSurface> : children}
       </LiveRuntimeConnectionContext.Provider>
     </LiveRuntimeActiveContext.Provider>
   </LiveRuntimeContext.Provider>;

@@ -63,7 +63,7 @@ const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1)
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.kind, l.pulled]);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
 const buttons = (h: WorkspaceHarness) => Array.from(h.view.container.querySelectorAll('button')).map(b => b.getAttribute('aria-label') ?? b.textContent ?? '');
-const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.press(/Check Answer/); h.settle(); };
+const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const current = (h: WorkspaceHarness, mode: SoundMode, items = BY_MODE[mode]) => soundItems(data(mode, items)).find(i => i.id === h.state().task!.itemId)!;
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 
