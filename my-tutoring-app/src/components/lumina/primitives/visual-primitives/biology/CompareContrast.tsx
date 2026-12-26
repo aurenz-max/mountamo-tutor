@@ -1,11 +1,12 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { drawnThingsNamed } from '../../../things/things';
 import { drawPicture } from '../../../service/lessonApi';
 import { CheckCircle, XCircle, Info, ArrowLeftRight, Image as ImageIcon } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../evaluation';
 import type { CompareContrastMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
-import { LuminaDropZone, LuminaReadAloud, type DropZoneState } from '../../../ui';
+import { LuminaDropZone, LuminaReadAloud, type DropZoneState, LuminaNamedDrawing, LuminaSubjectPicture, useNamedDrawings } from '../../../ui';
 import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
 
@@ -174,7 +175,9 @@ const EntityImage: React.FC<{
   onGenerate: () => void;
   loadingAny: boolean;
   isPreReader: boolean;
-}> = ({ entity, colorScheme, generatedUrl, isLoading, hasError, onGenerate, loadingAny, isPreReader }) => {
+  /** Both things are in the drawing library, so this shows our drawing and makes no picture (PRINCIPLES.md 8). */
+  drawn?: boolean;
+}> = ({ entity, colorScheme, generatedUrl, isLoading, hasError, onGenerate, loadingAny, isPreReader, drawn = false }) => {
   const borderColor = colorScheme === 'blue' ? 'border-blue-400/30' : 'border-purple-400/30';
   const textColor = colorScheme === 'blue' ? 'text-blue-300' : 'text-purple-300';
   const accentColor = colorScheme === 'blue' ? '#60a5fa' : '#c084fc';
@@ -182,6 +185,14 @@ const EntityImage: React.FC<{
   const borderDashed = colorScheme === 'blue' ? 'border-blue-400/20' : 'border-purple-400/20';
 
   const displayUrl = entity.imageUrl || generatedUrl;
+
+  if (drawn) {
+    return (
+      <div className={`mt-4 rounded-xl overflow-hidden border ${borderColor} bg-black/30`}>
+        <LuminaSubjectPicture name={entity.name} className={isPreReader ? 'h-56' : 'h-48'} />
+      </div>
+    );
+  }
 
   // Loading state
   if (isLoading) {
@@ -269,6 +280,7 @@ const SideBySideView: React.FC<{
   readAloud: (text: string) => void;
 }> = ({ data, isPreReader, readAloud }) => {
   const { entityA, entityB, sharedAttributes } = data;
+  const bothDrawn = !!drawnThingsNamed([entityA.name, entityB.name]);
 
   // Image generation state
   const [generatedImages, setGeneratedImages] = useState<Record<string, string>>({});
@@ -329,6 +341,7 @@ const SideBySideView: React.FC<{
             isLoading={loadingEntity === 'entityA'}
             hasError={imageErrors['entityA'] || false}
             onGenerate={() => handleGenerateImage(entityA, 'entityA')}
+            drawn={bothDrawn}
             loadingAny={!!loadingEntity}
             isPreReader={isPreReader}
           />
@@ -354,6 +367,7 @@ const SideBySideView: React.FC<{
             isLoading={loadingEntity === 'entityB'}
             hasError={imageErrors['entityB'] || false}
             onGenerate={() => handleGenerateImage(entityB, 'entityB')}
+            drawn={bothDrawn}
             loadingAny={!!loadingEntity}
             isPreReader={isPreReader}
           />
@@ -471,6 +485,8 @@ const PreReaderCompareView: React.FC<{
   onEvaluate: (placements: Array<{ attributeValue: string; placedRegion: string; correctRegion: string; isCorrect: boolean }>) => void;
 }> = ({ data, items, readAloud, onAttributeShown, onAnswered, onFinished, onEvaluate }) => {
   const { entityA, entityB } = data;
+  // Our drawings of both, when the library has them (PRINCIPLES.md 8).
+  const drawings = useNamedDrawings([entityA.name, entityB.name]);
 
   const [index, setIndex] = useState(0);
   const [answers, setAnswers] = useState<Array<{ item: ComparisonItem; chosen: ComparisonRegion; isCorrect: boolean }>>([]);
@@ -570,7 +586,9 @@ const PreReaderCompareView: React.FC<{
       aria-label={`${entity.name} only`}
       className={`flex flex-col items-center gap-3 p-4 rounded-2xl border-2 transition-all min-h-[180px] justify-center ${targetClass(region, accent)}`}
     >
-      {entity.imageUrl ? (
+      {drawings ? (
+        <LuminaNamedDrawing drawings={drawings} name={entity.name} className="h-28" />
+      ) : entity.imageUrl ? (
         <img src={entity.imageUrl} alt={entity.name} className="w-28 h-28 object-cover rounded-xl" />
       ) : (
         <ImageIcon className="w-20 h-20 text-slate-500" />
@@ -606,12 +624,16 @@ const PreReaderCompareView: React.FC<{
           className={`flex flex-col items-center gap-3 p-4 rounded-2xl border-2 transition-all min-h-[180px] justify-center ${targetClass('shared', 'border-emerald-400/40 bg-emerald-500/10 hover:bg-emerald-500/20')}`}
         >
           <div className="flex items-center -space-x-4">
-            {entityA.imageUrl ? (
+            {drawings ? (
+              <LuminaNamedDrawing drawings={drawings} name={entityA.name} className="h-14" />
+            ) : entityA.imageUrl ? (
               <img src={entityA.imageUrl} alt="" className="w-16 h-16 object-cover rounded-full border-2 border-slate-800" />
             ) : (
               <ImageIcon className="w-12 h-12 text-slate-500" />
             )}
-            {entityB.imageUrl ? (
+            {drawings ? (
+              <LuminaNamedDrawing drawings={drawings} name={entityB.name} className="h-14" />
+            ) : entityB.imageUrl ? (
               <img src={entityB.imageUrl} alt="" className="w-16 h-16 object-cover rounded-full border-2 border-slate-800" />
             ) : (
               <ImageIcon className="w-12 h-12 text-slate-500" />

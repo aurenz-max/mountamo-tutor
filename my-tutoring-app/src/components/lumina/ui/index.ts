@@ -32,6 +32,7 @@ export { LuminaChange } from './LuminaChange';
 export { LuminaFilm, loadFilm } from './LuminaFilm';
 export { fitted, LuminaMoves, type LuminaMovesProps } from './LuminaMoves';
 export { LuminaPicture, type LuminaPictureProps } from './LuminaPicture';
+export { LuminaSubjectPicture, LuminaNamedDrawing, useNamedDrawings, useSubjectDrawing, type LuminaSubjectPictureProps } from './LuminaSubjectPicture';
 
 // Tier 2 — richer chrome extracted from MachineProfile + ComparisonPanel.
 export { LuminaCallout, type LuminaCalloutProps } from './LuminaCallout';

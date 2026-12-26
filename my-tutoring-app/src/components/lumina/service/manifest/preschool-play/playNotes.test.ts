@@ -76,3 +76,20 @@ it('keeps the tap: loved it, too easy or too hard, and a second tap takes it bac
   reactToPlay('7', note, null);
   expect((await loadPlayNotes('7'))[0].reaction).toBeNull();
 });
+
+it('keeps the child agent\'s card for each game, marks a line Pip had ready after a miss, and drops it when the session closes', async () => {
+  const { attachCard } = await import('./playNotes');
+  const { cardLine } = await import('../../childAgent/cardLines');
+  startPlayNote('7', DAY, GAMES);
+  attachCard('not-this-session', { games: [] });
+  attachCard(currentPlayNote()!.id, { ahead: 'Counting comes next.', games: [{ game: 'bedtime-bear', watch: 'Watch the order.', from: 'plan',
+    lines: [{ problem: 'canvas-1', say: 'Look at every picture first.' }, { problem: 'canvas-2', say: 'What happens before bed?' }] }] });
+  expect(cardLine('bedtime-bear', 'canvas-1')).toBe('Look at every picture first.');
+  move('bedtime-bear'); wrong('bedtime-bear', 'canvas-1', 'the bath');
+  const note = currentPlayNote()!;
+  expect(note.ahead).toBe('Counting comes next.');
+  expect(note.games[1].card!.lines.map(l => !!l.ready)).toEqual([true, false]);
+  expect(note.games[0].card).toBeUndefined();
+  closePlayNote();
+  expect(cardLine('bedtime-bear', 'canvas-1')).toBeUndefined();
+});

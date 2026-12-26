@@ -5,7 +5,7 @@ import type { BloomsTier } from './generate-knowledge-check';
 import type { KcTier } from './knowledgeCheckTier';
 
 /** An objective the parts are evidence for. "Count the excavators" and "compare two excavators" are not. */
-const ABOUT_PARTS = /\b(parts?|works?|working|digs?|digging|lifts?|scoops?|moves?|inside|engine|hydraulics?|bucket|boom|cab|tracks|jobs?)\b/i;
+const ABOUT_PARTS = /\b(parts?|works?|working|digs?|digging|lifts?|scoops?|moves?|inside|engine|hydraulics?|bucket|boom|cab|tracks|jobs?|body|bodies|fly|flies|flying|swims?|swimming|eats?|eating|grows?|growing)\b/i;
 const NOT_PARTS = /\b(counts?|counting|how many|add|subtract|compare|order|sequence|steps?|spell|rhymes?|letters?|sounds?|stor(y|ies)|history|safe(ty|ly)?)\b/i;
 
 /** A topic that is only the thing's name: "Excavators". */

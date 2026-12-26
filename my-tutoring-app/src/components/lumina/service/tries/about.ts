@@ -28,6 +28,7 @@ export const ABOUT_GROUPS = {
   'number:steps': 'Moves as many steps as the dice shows',
   'number:fingers': 'Shows a number on fingers',
   'number:full': 'Fills until it is full',
+  'number:trace': 'Traces a number the way it is written',
   'letter:name': 'Names a letter; a capital and its small letter are two',
   'letter:sound': 'Knows the sound a letter makes',
   'letter:starts': 'Matches a picture to the letter it starts with',
@@ -35,6 +36,7 @@ export const ABOUT_GROUPS = {
   'letter:order': 'Puts a letter in its place in the alphabet',
   'letter:same': 'Finds the same letter again',
   'letter:shape': 'Builds or mends the shape of a letter',
+  'letter:trace': 'Traces a letter the way it is written',
   'letter:what': 'Tells letters from numbers and pictures',
   'word:read': 'Reads a printed word',
   'word:build': 'Builds a word from letters',
@@ -85,6 +87,7 @@ const NUMBER_GAMES: Record<string, (p: Params) => Label[]> = {
   'fill-five-seats': () => ['number:parts:5'],
   'bear-board': p => [`number:steps:${sum(p.dice)}`],
   'number-train': p => list(p.gaps).map((at): Label => `number:order:${n(list(p.order)[n(at)])}`),
+  'number-roads': p => [`number:trace:${n(p.digit)}`],
   'leave-some': p => [`number:take:${n(p.leave)}`],
   'show-fingers': p => [`number:fingers:${n(p.n)}`],
   'birthday-candles': p => [`number:numeral:${n(p.age)}`, `number:give:${n(p.age)}`],
@@ -96,6 +99,7 @@ const NUMBER_GAMES: Record<string, (p: Params) => Label[]> = {
 const eachLetter = (group: 'letter:starts' | 'letter:pair', letters: unknown): Label[] =>
   list(letters).map((l): Label => `${group}:${text(l).toLowerCase()}`);
 const missing = (p: Params): Label[] => list(p.gaps).map((at): Label => `letter:order:${text(list(p.letters)[n(at)])}`);
+const trace = (p: Params): Label[] => (p.letters ? list(p.letters) : [p.letter]).map((l): Label => `letter:trace:${text(l).toLowerCase()}`);
 const build = (p: Params): Label[] => {
   const pictures = list((p.want as { pictures?: unknown } | undefined)?.pictures);
   return pictures.length === 1 ? [`word:build:${text(pictures[0]).toLowerCase()}`] : ['word:build'];
@@ -109,6 +113,7 @@ const LETTER_GAMES: Record<string, (p: Params) => Label[]> = {
   'abc-a-to-g': missing, 'abc-h-to-n': missing, 'abc-o-to-u': missing, 'abc-v-to-z': missing, 'alphabet-bug': missing,
   'letter-cookies': p => [`letter:same:${text(p.cookie)}`], 'letter-twins': p => [`letter:same:${text(p.letter)}`],
   'letter-maker': p => [`letter:shape:${text(p.letter)}`], 'mend-the-letter': p => [`letter:shape:${text(p.letter)}`],
+  'letter-trails': trace, 'trace-round': trace, 'trace-straight': trace, 'trace-curves': trace, 'trace-humps': trace, 'trace-slants': trace, 'trace-tails': trace,
   'is-it-writing': () => ['letter:what'],
   'name-tag': () => ['word:name'],
   'change-a-letter': build, 'make-a-word': build,

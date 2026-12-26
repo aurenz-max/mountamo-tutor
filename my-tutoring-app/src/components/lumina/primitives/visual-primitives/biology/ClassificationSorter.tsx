@@ -4,7 +4,7 @@ import type { ClassificationSorterMetrics } from '../../../evaluation/types';
 import { Lightbulb, CheckCircle2, Sparkles } from 'lucide-react';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
-import { LuminaDropZone, type DropZoneState } from '../../../ui';
+import { LuminaDropZone, LuminaNamedDrawing, useNamedDrawings, type DropZoneState } from '../../../ui';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
@@ -138,6 +138,8 @@ const ClassificationSorterSurface = ({ data, className = '', runtimePlanItemId }
   const isPreReader = data.gradeBand === 'K-2';
 
   const workspaceItem = data.items[progress.currentIndex] ?? null;
+  // Our drawing of each thing on its card, when the library has every one (PRINCIPLES.md 8).
+  const drawings = useNamedDrawings(data.items.map(item => item.label));
   const stagedItem = workspaceItem && !placements.get(workspaceItem.id)?.isCorrect ? workspaceItem : null;
 
   const pulledLevers = workspaceItem && leverState.item === workspaceItem.id ? leverState.pulled : [];
@@ -233,6 +235,7 @@ const ClassificationSorterSurface = ({ data, className = '', runtimePlanItemId }
       className={`p-4 rounded-lg border-2 bg-emerald-900/30 border-emerald-500/50 ${marksOn ? 'ring-2 ring-cyan-300/80' : ''}`}>
       <div className="flex items-center gap-3">
         <CheckCircle2 className="w-5 h-5 text-emerald-400 flex-shrink-0" />
+        <LuminaNamedDrawing drawings={drawings} name={item.label} className="h-10" />
         <div className="flex-1 text-sm font-medium text-slate-200">{item.label}</div>
       </div>
     </div>
@@ -330,6 +333,7 @@ const ClassificationSorterSurface = ({ data, className = '', runtimePlanItemId }
           <CardContent className="py-6 flex flex-col items-center gap-3">
             <div data-pip-object="card"
               className="px-8 py-6 rounded-2xl bg-slate-800/60 border-2 border-white/15 text-3xl font-semibold text-slate-100">
+              <LuminaNamedDrawing drawings={drawings} name={stagedItem.label} className="h-32 mb-2" />
               {stagedItem.label}
             </div>
             {/* The card_clue lever: the card's own clue, every group name blanked. */}

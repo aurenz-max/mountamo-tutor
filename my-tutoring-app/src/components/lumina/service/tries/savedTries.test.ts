@@ -24,7 +24,7 @@ it('a letter or word saved before labels gets the label it stands for', () => {
 it('an older record is labelled only as far as it is known', () => {
   const r = (over: object) => ({ item: '1', asked: 'Four fuel balls, please.', wanted: '', gave: 'the picture', by: 'picked' as const, right: true, ...over });
   const play = savedTries([attempt({ primitive_type: 'agent-canvas', game_id: 'fuel-the-rocket', responses: [r({}), r({ asked: 'A changed ask.', right: false })] })], canvas);
-  expect(play.map(t => [t.about, t.right, t.gave])).toEqual([[['number:give:4', 'game:fuel-the-rocket'], 'in the end', undefined], [['number:give', 'game:fuel-the-rocket'], 'no', undefined]]);
+  expect(play.map(t => [t.about, t.right, t.gave])).toEqual([[['number:give:4', 'game:fuel-the-rocket', 'skill:COUNT001-02-D'], 'in the end', undefined], [['number:give', 'game:fuel-the-rocket'], 'no', undefined]]);
   const other = savedTries([attempt({ primitive_type: 'ten-frame', subskill_id: 'K-2', responses: [r({ asked: 'Show 7.', wanted: '7', gave: '6', right: false, helped: true })] })]);
   expect(other[0]).toMatchObject({ about: ['activity:ten-frame', 'skill:K-2'], asked: 'Show 7.', wanted: '7', gave: '6', right: 'no', helped: true });
   // A canvas that is gone keeps its name.

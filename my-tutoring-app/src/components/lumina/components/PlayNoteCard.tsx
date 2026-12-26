@@ -27,6 +27,14 @@ const WENT: Record<GameWent, { label: string; accent: LuminaAccent } | null> = {
 
 const dayWords = (on: string) => new Date(`${on}T12:00:00`).toLocaleDateString(undefined, { weekday: 'short', month: 'short', day: 'numeric' });
 
+/** What Pip was told about a game: what to watch for, where that comes from, and the lines he had ready after a miss. */
+const CardLines: React.FC<{ card: NonNullable<PlayNote['games'][number]['card']> }> = ({ card }) => (
+  <div className="basis-full space-y-1 border-l border-white/10 pl-3 text-slate-300" data-play-card="">
+    {card.watch && <p>{card.watch} <span className="text-slate-400">{card.from === 'results' ? 'From the saved results.' : 'From the lesson plan; no results yet.'}</span></p>}
+    {card.lines.filter(l => l.ready).map(l => <p key={l.problem} className="text-slate-400">After a miss, Pip had this to say: “{l.say}”</p>)}
+  </div>
+);
+
 export const PlayNoteCard: React.FC<{ note: PlayNote; studentId: string; heading?: string }> = ({ note: given, studentId, heading }) => {
   const [note, setNote] = useState(given);
   useEffect(() => setNote(given), [given]);
@@ -46,10 +54,12 @@ export const PlayNoteCard: React.FC<{ note: PlayNote; studentId: string; heading
                 <span className="font-medium text-slate-100">{PLAY_CANVASES[g.id]?.title ?? g.id}</span>
                 {went && <LuminaBadge accent={went.accent}>{went.label}</LuminaBadge>}
                 <span className="text-slate-400">{gameLine(g)}</span>
+                {g.card && <CardLines card={g.card} />}
               </li>
             );
           })}
         </ul>
+        {note.ahead && <p className="text-sm text-slate-300">{note.ahead}</p>}
         <div className="flex flex-wrap items-center gap-2" role="group" aria-label="How did they find it?">
           {REACTIONS.map(r => {
             const on = note.reaction === r.reaction;

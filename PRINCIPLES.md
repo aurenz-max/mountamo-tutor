@@ -131,9 +131,11 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Enforced by:** `CANVAS_STYLE` and `styleNotes` (advisory); `/draw-picture` blind naming.
 - **Sweep:** library restyled, 277 activities moved, toy machines replaced (PR 206), whole-body children (PR 205), day
   sky (PR 203). Open: a new canvas can still reach Chris off-look (Tadpole to Frog, 12-26), so every new or changed
-  canvas is compared with an approved one (Digger Scoops, Biscuits for the Dog) before it is shown. 194
-  native primitive files contain emoji (`principles-scan.mjs --list=7`); audit which are pictures of things and swap
-  those for library drawings.
+  canvas is compared with an approved one (Digger Scoops, Biscuits for the Dog) before it is shown.
+  Native primitives: most emoji already go through `LuminaDrawn` (the 194 raw hits were mostly badge icons and data
+  that is drawn downstream). Open: 72 files with an emoji picture of a thing the library draws and no drawing step
+  (`principles-scan.mjs --list=7`, 12-26), each to be read and swapped (`/primitive`); badge icons there move to the
+  kit's icons, not to drawings.
 
 ### 8. Use the picture library wherever a picture appears
 
@@ -143,9 +145,16 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Rule:** any activity that shows a thing shows the library's drawing of it, moving where movement helps and still
   where the child is counting or choosing. A generated image is made only when no drawing fits, and is kept.
 - **Applies to:** every native primitive with pictures, knowledge check, media player, profiles, sorters, food webs.
-- **Enforced by:** `things.test.ts` for canvases. Nothing for native primitives.
-- **Sweep:** canvases, media player (PR 221) and knowledge check for excavators (PR 220) done. Open, in order: knowledge
-  check for every topic the library covers, Machine/Organism/Species profiles, Classification Sorter, Food Web Builder.
+- **Enforced by:** `things.test.ts` for canvases; `things/pictures.guard.test.ts` (in `npm run gates`): an activity
+  that asks the image model must look in the library first, or be listed there with its reason. Measured by
+  `principles-scan.mjs` (principle 8). The library step for a named thing is `LuminaSubjectPicture` (one thing) or
+  `useNamedDrawings` (things shown together, all or none), matched by the drawing's whole name (`drawnThingNamed`).
+- **Sweep:** done: canvases, media player (PR 221), knowledge check part questions for 29 things (machines, animals,
+  plants, volcano, house, lighthouse; PR 220 and 12-26), Machine, Organism and Species profiles, Compare and
+  Contrast, Comparison Panel, Classification Sorter and Food Web Builder (12-26). Open: Image Panel places labels on a
+  made picture; the library views carry part positions, so a thing with views can use them (`/primitive`). Food webs
+  and sorters show drawings only when every living thing has one: grass, hawk, berries and bacteria are the common
+  gaps (`/draw-picture`). The other 9 activities in the guard's list make scenes, not one thing.
 
 ### 9. Records say what really happened
 

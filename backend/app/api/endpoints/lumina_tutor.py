@@ -17,7 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LIVE_SIGN_IN_CODE, LearnerDataNotAllowed, live_allowed
-from ...services.tutor_instructions import OPEN_ACTIVITY, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, tutor_rules
+from ...services.tutor_instructions import OPEN_ACTIVITY, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -372,6 +372,7 @@ class PrimitiveState:
     def __init__(self, preschool: bool = False) -> None:
         self.preschool = preschool
         self.pauses = 0  # cheers given, so the next one opens differently
+        self.said_for: Optional[str] = None  # the task whose child-agent line has been said at a pause
         self._state: Dict[str, Any] = {}
         # Signature of the state the model has already been shown. Seeded on
         # connect/switch because the scaffold in those announcements already
@@ -428,8 +429,11 @@ class PrimitiveState:
         live = self._state.get("liveRuntime")
         # The words useTeachingWorkspace.ts sends when changed work sits still.
         paused = self.preschool and "changed their work and has stopped" in text
-        cheer = for_a_pause(live, self.pauses) if paused else ""
+        item = str(((live or {}).get("task") or {}).get("itemId"))
+        cheer = for_a_pause(live, self.pauses, said=self.said_for == item) if paused else ""
         self.pauses += bool(cheer)
+        if cheer and missed_line(live):
+            self.said_for = item
         said = cheer or for_your_next_reply(live)
         if said:
             lines += f"\n  For your next reply: {said}"
