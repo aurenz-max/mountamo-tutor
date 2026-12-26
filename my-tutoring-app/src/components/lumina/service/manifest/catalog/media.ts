@@ -135,50 +135,59 @@ export const MEDIA_CATALOG: ComponentDefinition[] = [
   },
   {
     id: 'flashcard-deck',
-    description: 'Interactive flashcard deck for rapid-fire memorization and active recall practice. Students flip cards to reveal answers, mark whether they know each concept, and track their progress. Perfect for vocabulary, key terms, formulas, definitions, facts, language learning, or any content requiring rote memorization. Features 3D flip animations, keyboard shortcuts, audio feedback, shuffle mode, and performance statistics.',
-    constraints: 'Best for content with discrete facts or term-definition pairs. Generates about 12-20 cards for open study, fewer for young learners; when a lesson asks for a specific number of cards, or for a review of material it already taught, the deck honors that exactly and introduces no new vocabulary. Ideal for review, test prep, or building fluency. Works for all grade levels - vocabulary and definitions adapt to audience. Use when students need active recall practice rather than passive reading.',
-    // reader: 'none' — READY @ PRE, qa/reader-fit/flashcard-deck-PRE-2026-07-16.md
-    // (auto-start emoji face + full read-aloud at K; jsdom 5/5; tutor-test probe 0 findings).
+    description: 'Flashcards the child answers. Each card asks before it turns over: a reader sees the term and taps its meaning from three, a pre-reader hears the meaning (the word itself left out) and taps its picture from three. The other choices are other cards of the same deck. A right answer moves on by itself; a missed card shows its meaning and comes back once at the end. Records which cards were right the first time. Perfect for vocabulary, key terms, definitions, facts, language learning, or any term-meaning pairs.',
+    constraints: 'Best for content with discrete facts or term-definition pairs; needs at least 3 cards whose meanings differ, since the other cards are the choices. Generates about 12-20 cards for open study, fewer for young learners; when a lesson asks for a specific number of cards, or for a review of material it already taught, the deck honors that exactly and introduces no new vocabulary. Ideal for review, test prep, or building fluency. Works for all grade levels - vocabulary and definitions adapt to audience.',
+    // reader: 'none' — READY @ PRE, qa/reader-fit/flashcard-deck-PRE-2026-07-16.md; the act (answer before the
+    // card turns, PRINCIPLES.md principle 1) was added 2026-12-26 and keeps the pre-reader path wordless.
     affordances: { representation: ['pictorial', 'symbolic'], reader: 'none', answers: ['tap'], role: 'apply', minutes: 6 },
+    supportsEvaluation: true,
     tutoring: {
       taskDescription:
-        'Guide the student through a flashcard deck about "{{title}}". Each card shows a term on the '
-        + 'front; the student flips it to reveal the definition, then marks whether they knew it. '
+        'Guide the student through a flashcard deck about "{{title}}". Each card asks before it turns over: '
+        + 'a reader taps the meaning of the term on the card, a pre-reader hears the meaning and taps the picture. '
         + 'Current card {{cardIndex}} of {{totalCards}}: term "{{term}}" (category: {{category}}). '
-        + 'Flipped: {{isFlipped}}.',
+        + 'Answered: {{answered}}. Right: {{answeredRight}}.',
       contextKeys: [
         'title', 'term', 'definition', 'category',
-        'cardIndex', 'totalCards', 'isFlipped',
+        'cardIndex', 'totalCards', 'isFlipped', 'answered', 'answeredRight',
       ],
       scaffoldingLevels: {
         level1:
-          '"Look at the picture on the card. What do you think this one is? Flip it when you are ready."',
+          '"Think about where you have heard this before. Which choice sounds like it?"',
         level2:
-          '"Say the term "{{term}}" out loud, then flip the card and see if the meaning matches what you thought."',
+          '"Read each choice and ask: could that be what this one means? Rule out the ones that cannot be."',
         level3:
-          '"Let me help. This card is "{{term}}". Picture it in your head, flip to check the meaning, '
-          + 'and then tell me if you knew it or want to see it again."',
+          '"Let us look at one choice together. Does it fit? If not, try the next one. A wrong tap is fine: '
+          + 'the card shows you the meaning and comes back later."',
       },
       commonStruggles: [
-        { pattern: 'Student flips through cards without thinking about each term', response: 'Slow down — look at each card and try to recall or guess before flipping. That is how it sticks.' },
-        { pattern: 'Student marks every card as known without checking', response: 'Be honest with yourself — if you were not sure, tap "study again" so it comes back around.' },
-        { pattern: 'A pre-reader cannot read the term or definition', response: 'Never ask them to read. Say the term aloud from the picture, and read the meaning to them on flip.' },
+        { pattern: 'Student taps quickly without reading the choices', response: 'Slow down and read all three before tapping. The card comes back later if you miss it.' },
+        { pattern: 'Student misses the same card twice', response: 'Name the meaning together once, then move on; do not drill it now.' },
+        { pattern: 'A pre-reader cannot read the term or definition', response: 'Never ask them to read. Read the clue aloud and let them pick the picture.' },
       ],
       aiDirectives: [
         {
-          title: 'PRE-READER READ-ALOUD (kindergarten)',
+          title: 'NEVER GIVE THE ANSWER BEFORE THE TAP',
           instruction:
-            'For a pre-reader (kindergarten) the child CANNOT read the card — the face is just a picture (emoji) and the back is text they cannot decode. '
-            + 'When you receive [FLASHCARD_SHOWN], warmly SAY the term the message gives you (name the picture) and invite them to tap the card to learn about it — keep this to one short sentence. '
-            + 'When you receive [FLASHCARD_READ_ALOUD], READ ALOUD, word for word, exactly what the message gives you: the term, then its meaning — warmly and simply. '
-            + 'Reading this aloud IS your turn — this OVERRIDES any instruction to keep it to one sentence or to be brief; read all of it. '
-            + 'Then invite them to tap the next card. Do not ask them to read anything themselves.',
+            'Before the child has tapped a choice for this card ({{answered}} is false), never say the meaning of the term, '
+            + 'never name which picture or choice is right, and never say the word a pre-reader is choosing. Hints may only '
+            + 'help them think (where they have heard it, what kind of thing it is).',
+        },
+        {
+          title: 'PRE-READER CLUE AND READ-ALOUD (kindergarten)',
+          instruction:
+            'For a pre-reader (kindergarten) the child CANNOT read. '
+            + 'When you receive [FLASHCARD_ASK], READ ALOUD the clue the message gives you, word for word, then ask "Which one?" — '
+            + 'never name a picture or say the word. '
+            + 'When you receive [FLASHCARD_READ_ALOUD] (the card has turned over after their tap), READ ALOUD, word for word, '
+            + 'exactly what the message gives you: the term, then its meaning — warmly and simply. Reading this aloud IS your turn — '
+            + 'this OVERRIDES any instruction to keep it to one sentence or to be brief. Do not ask them to read anything themselves.',
         },
         {
           title: 'DECK COMPLETE',
           instruction:
             'When you receive [DECK_COMPLETE], celebrate their effort in 1-2 warm sentences and, '
-            + 'if they missed some, encourage a shuffle-and-review.',
+            + 'if they missed some, encourage a shuffle-and-go-again.',
         },
       ],
     },

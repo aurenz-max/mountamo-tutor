@@ -1548,6 +1548,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
 
   'flashcard-deck': {
     component: FlashcardDeck,
+    supportsEvaluation: true,
     sectionTitle: 'Study Flashcards',
     showDivider: true,
     dividerStyle: 'left',

@@ -594,6 +594,20 @@ export interface ComparisonPanelMetrics extends BasePrimitiveMetrics {
   sectionsRevealed: number;         // How many sections unlocked (max = totalGates + 1)
 }
 
+/** Flashcard deck: the child answers each card before it turns over (PRINCIPLES.md principle 1). */
+export interface FlashcardDeckMetrics extends BasePrimitiveMetrics {
+  type: 'flashcard-deck';
+  totalCards: number;
+  /** Cards answered right the first time they were shown. */
+  firstTryCorrect: number;
+  /** Cards missed the first time; each comes back once at the end of the deck. */
+  missedCards: number;
+  /** Of the missed cards, how many were right when they came back. */
+  rightOnReturn: number;
+  /** Every answer, in the order given. */
+  answers: Array<{ cardId: string; term: string; chosenId: string; correct: boolean; attempt: number }>;
+}
+
 export interface FeatureExhibitMetrics extends BasePrimitiveMetrics {
   type: 'feature-exhibit';
 
@@ -4124,6 +4138,7 @@ export type PrimitiveMetrics =
   | ShortAnswerMetrics
   | ComparisonPanelMetrics
   | FeatureExhibitMetrics
+  | FlashcardDeckMetrics
 
   // Math
   | BalanceScaleMetrics

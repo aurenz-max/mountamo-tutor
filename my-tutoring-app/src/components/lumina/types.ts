@@ -1420,6 +1420,13 @@ export interface FlashcardDeckData {
    * read-aloud-on-flip, chrome hidden, auto-start. See reader-fit BACKLOG item 9d.
    */
   gradeLevel?: string;
+  // Evaluation props, injected by the renderer (`supportsEvaluation`).
+  instanceId?: string;
+  skillId?: string;
+  subskillId?: string;
+  objectiveId?: string;
+  exhibitId?: string;
+  onEvaluationSubmit?: (result: unknown) => void;
 }
 
 // Image Comparison Types (Before/After Slider)
