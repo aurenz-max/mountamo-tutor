@@ -1,5 +1,8 @@
 """Finding stored pictures, and making the ones a lesson needs and the library lacks.
 Pictures are catalog data, so a file needs no account; asking for words does, because a missing one costs money to make."""
+import asyncio
+import base64
+import binascii
 from typing import List, Optional
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -7,6 +10,7 @@ from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
 from ...core.config import settings
+from ...core.generation_auth import require_generation_server
 from ...core.middleware import require_auth
 from ...services.picture_choice import picture_choice
 from ...services.picture_cloud import HOSTED, picture_cloud
@@ -30,6 +34,14 @@ class LessonAsk(BaseModel):
     topic: str = Field(max_length=400)
     count: int = Field(default=4, ge=1, le=6)
     wait_seconds: float = Field(default=0, ge=0, le=90)
+
+
+class SceneAsk(BaseModel):
+    key: str = Field(pattern=r"^[0-9a-f]{64}$")
+
+
+class SceneKeep(SceneAsk):
+    jpeg: str = Field(max_length=6_000_000)
 
 
 def _shown(p: dict) -> dict:
@@ -102,6 +114,27 @@ async def pictures_for_lesson(ask: LessonAsk, user: dict = Depends(require_auth)
     shown = list({p["id"]: p for t in things if (p := pictures.get(t["word"])) and p.get("lesson")}.values())
     picture_library.showed(shown)
     return {"words": [_for_item(p) for p in shown], "others": [_for_item(p) for p in picture_library.for_wrong_cards(shown, 12, drawn)]}
+
+
+# Only the generation server may ask or keep: a page that could write here could put any picture in front of every child.
+@router.post("/scene/find", dependencies=[Depends(require_generation_server)])
+async def find_scene(ask: SceneAsk):
+    data = await asyncio.to_thread(picture_cloud.scene, ask.key)
+    return {"jpeg": data and base64.b64encode(data).decode()}
+
+
+@router.post("/scene/keep", dependencies=[Depends(require_generation_server)])
+async def keep_scene(scene: SceneKeep):
+    try:
+        data = base64.b64decode(scene.jpeg, validate=True)
+    except binascii.Error:
+        data = b""
+    if not data.startswith(b"\xff\xd8\xff"):
+        raise HTTPException(status_code=422, detail="Not a JPEG")
+    kept = await asyncio.to_thread(picture_cloud.keep_scene, scene.key, data)
+    if not HOSTED:
+        await picture_cloud.refresh()
+    return {"kept": kept}
 
 
 @router.get("/file/{name}")
