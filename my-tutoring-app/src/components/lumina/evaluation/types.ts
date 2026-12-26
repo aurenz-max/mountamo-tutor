@@ -2207,7 +2207,7 @@ export interface StoryPlannerMetrics extends BasePrimitiveMetrics {
 export interface ReadAloudStudioMetrics extends BasePrimitiveMetrics {
   type: 'read-aloud-studio';
   /** Which fluency identity the passage practised (the eval mode). */
-  fluencyFocus: 'accuracy' | 'expression' | 'dialogue';
+  fluencyFocus: 'accuracy' | 'expression' | 'dialogue' | 'repair';
   /** Judged lines the run actually contained (post drop-gates). */
   linesTotal: number;
   /** Lines the tutor affirmed. */
@@ -2537,29 +2537,6 @@ export interface OralSentenceStudioMetrics extends BasePrimitiveMetrics {
   hintsViewed: number;
   overallAccuracy: number;
   averageAttemptsPerChallenge: number;
-}
-
-/** Aggregate provenance matters here: assisted reading is not independent repair. */
-export interface ReadingRepairStudioMetrics extends BasePrimitiveMetrics {
-  type: 'reading-repair-studio';
-  challengeType: 'notice_and_repair';
-  totalChallenges: number;
-  correctCount: number;
-  attemptsCount: number;
-  firstTryCount: number;
-  hintsViewed: number;
-  overallAccuracy: number;
-  averageAttemptsPerChallenge: number;
-  accurateFirstReadCount: number;
-  independentRepairCount: number;
-  supportedRepairCount: number;
-  unresolvedErrorCount: number;
-  unassessableCount: number;
-  assessableCount: number;
-  repairOpportunities: number;
-  independentRepairRate: number | null;
-  assessmentStatus: 'provisional';
-  masteryEligible: false;
 }
 
 export interface StoryTalkMetrics extends BasePrimitiveMetrics {
@@ -4275,7 +4252,6 @@ export type PrimitiveMetrics =
   | CvcSpellerMetrics
   | PictureVocabularyMetrics
   | OralSentenceStudioMetrics
-  | ReadingRepairStudioMetrics
   | StoryTalkMetrics
   | WordFlipMetrics
   | YouAndMeMetrics

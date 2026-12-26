@@ -1823,24 +1823,6 @@
    }
   ]
  },
- "reading-repair-studio": {
-  "title": "Reading Repair Studio",
-  "description": "Read, listen back, and check the print.",
-  "gradeLevel": "kindergarten",
-  "challengeType": "notice_and_repair",
-  "challenges": [
-   {
-    "text": "We brush our teeth before bed.",
-    "id": "reading-repair-1",
-    "challengeType": "notice_and_repair"
-   },
-   {
-    "text": "A green frog rests on the log.",
-    "id": "reading-repair-2",
-    "challengeType": "notice_and_repair"
-   }
-  ]
- },
  "revision-workshop": {
   "title": "The Big Park",
   "gradeLevel": "Grade 2",

@@ -26,7 +26,7 @@ it('cancels legacy tutor context updates when a spoken runner takes over', () =>
 
 it('lets explicit silent help claim focus without enabling background activation or an automatic greeting', () => {
   const { result } = renderHook(() => useLuminaAI({
-    primitiveType: 'reading-repair-studio', instanceId: 'repair-test', ownsOpening: true,
+    primitiveType: 'read-aloud-studio', instanceId: 'repair-test', ownsOpening: true,
     primitiveData: { supportRecorded: true },
   }));
   act(() => result.current.sendText('[ALL_COMPLETE]', { silent: true }));

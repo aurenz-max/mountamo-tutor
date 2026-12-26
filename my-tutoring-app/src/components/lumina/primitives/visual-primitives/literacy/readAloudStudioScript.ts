@@ -71,7 +71,9 @@ import {
   MIN_SENTENCE_WORDS,
 } from '../direct-instruction/diSentenceReadingDomain';
 
-export type ReadAloudMode = 'accuracy' | 'expression' | 'dialogue';
+/** `repair` (2026-12-26, from reading-repair-studio): a cold read the learner checks against the print and repairs
+ *  themselves. The tutor's verdict, never the page's, says the read matched (principle 6, PRINCIPLES.md). */
+export type ReadAloudMode = 'accuracy' | 'expression' | 'dialogue' | 'repair';
 
 /** The benched judged-utterance window, re-exported so the generator and the
  *  tests read the SAME numbers the bench sitting set. */
@@ -194,6 +196,7 @@ export const itemsFromLines = (
 export const askFor = (item: ReadAloudItem): string => {
   switch (item.kind) {
     case 'accuracy':
+    case 'repair':
       return 'Your turn. Read it.';
     case 'expression':
       return `Listen: ${item.text} Your turn. Say it just like that.`;

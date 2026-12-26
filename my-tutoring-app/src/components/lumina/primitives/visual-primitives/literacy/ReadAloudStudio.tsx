@@ -73,7 +73,7 @@ import {
   type ReadAloudLineLike,
   type ReadAloudMode,
 } from './readAloudStudioScript';
-import { describePhrasePlan, readAloudScene } from './readAloudStudioWorkspace';
+import { describePhrasePlan, readAloudScene, repairOutcomes } from './readAloudStudioWorkspace';
 import { DOTS_LEVER, READ_ALOUD_LEVERS, TRACK_LEVER } from './readAloudStudioLevers';
 import { readAloudStudioBoss } from './readAloudStudio.boss';
 import { readingRecord, wordReadTally } from './readingRecord';
@@ -123,6 +123,7 @@ const MODE_META: Record<ReadAloudMode, { badge: string; icon: string; accent: Lu
   accuracy: { badge: 'Read It', icon: '📖', accent: 'blue', ready: 'Read the line out loud — every word.' },
   expression: { badge: 'Phrase and Read', icon: '🎵', accent: 'purple', ready: 'Mark phrases, read, listen, and read again.' },
   dialogue: { badge: 'Character Voice', icon: '🎭', accent: 'amber', ready: 'Listen, then say it their way.' },
+  repair: { badge: 'Read and Check', icon: '🔍', accent: 'emerald', ready: 'Read the line, check every word, fix any slip.' },
 };
 
 /** Print size for a reader: as large as the line allows without wrapping into
@@ -196,7 +197,7 @@ const ReadAloudStudioSurface: React.FC<ReadAloudStudioProps> = ({ data, classNam
     // Which printed words were misread, and word accuracy over cold first reads (`readingRecord.ts`). A dialogue
     // line and the expression reread are heard before they are read, so their words are not counted.
     const readLines = items.filter(it => it.step !== 'mark').map(it => ({ id: it.id, text: it.text,
-      cold: it.step ? it.step === 'first_read' : it.kind === 'accuracy' }));
+      cold: it.step ? it.step === 'first_read' : it.kind === 'accuracy' || it.kind === 'repair' }));
     const reading = readingRecord(readLines, summary.teachingAttempts);
     const metrics: ReadAloudStudioMetrics = {
       type: 'read-aloud-studio',
@@ -218,6 +219,9 @@ const ReadAloudStudioSurface: React.FC<ReadAloudStudioProps> = ({ data, classNam
       metrics,
       { lineResults: scored.outcomes, learningResponses: summary.learningResponses,
         teachingAttempts: summary.teachingAttempts, assistanceProvenance: summary.assistanceProvenance,
+        // Repair: whether each line was read right first, repaired by the learner, repaired after a lever, or not
+        // (from reading-repair-studio, 2026-12-26). Every verdict is the tutor's.
+        ...(mode === 'repair' ? { repairOutcomes: repairOutcomes(scored.outcomes, summary.teachingAttempts) } : {}),
         ...(mode === 'expression' ? {
           practiceVersion: 'phrase-read-reread-v1',
           scoringBasis: 'modeled-reread-word-accuracy',
@@ -422,7 +426,7 @@ const ReadAloudStudioSurface: React.FC<ReadAloudStudioProps> = ({ data, classNam
                     ? 'yes!'
                     : currentItem.step === 'mark' ? 'plan your phrases'
                       : currentItem.step === 'first_read' ? 'your first reading'
-                        : currentItem.kind === 'accuracy' ? 'read it' : 'listen, then say it back'}
+                        : currentItem.kind === 'accuracy' ? 'read it' : currentItem.kind === 'repair' ? 'read it, then check it' : 'listen, then say it back'}
                 </div>
               </div>
               </PipWorkspace>
