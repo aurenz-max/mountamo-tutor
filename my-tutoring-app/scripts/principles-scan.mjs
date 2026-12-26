@@ -44,7 +44,7 @@ const rules = {
     test: /getUserMedia|AnalyserNode|createAnalyser|getByteFrequencyData|getFloatTimeDomainData|useVoice\(/,
   },
   7: {
-    what: 'native primitive files with an emoji picture of a thing the library draws (badge icons left out), shown with no drawing step (neither the file nor any file that imports it uses LuminaDrawn or LuminaPicture)',
+    what: 'native primitive files with an emoji picture of a thing the library draws (badge icons left out), shown with no drawing step (neither the file nor any file that imports it uses LuminaDrawn, LuminaPicture or drawnSet)',
     hits: () => {
       const rows = JSON.parse(readFileSync(join(lumina, 'things', 'things-night.json'), 'utf8'));
       // Badges and hints (a light bulb by "Hint", a magnifier by "Explore") are the kit's icons' work, not pictures of things.
@@ -54,7 +54,7 @@ const rules = {
       const text = new Map(all.map((f) => [f, readFileSync(f, 'utf8')]));
       const base = (f) => f.replace(/\.tsx?$/, '').split(/[\\/]/).pop();
       const importers = (f) => all.filter((g) => g !== f && new RegExp(`from ['"][^'"]*/${base(f)}['"]`).test(text.get(g)));
-      const drawn = (f, seen = new Set()) => !seen.has(f) && (seen.add(f), /LuminaDrawn|LuminaPicture|usePictureSet/.test(text.get(f)) || importers(f).some((g) => drawn(g, seen)));
+      const drawn = (f, seen = new Set()) => !seen.has(f) && (seen.add(f), /LuminaDrawn|LuminaPicture|usePictureSet|drawnSet\(|drawnThing\(/.test(text.get(f)) || importers(f).some((g) => drawn(g, seen)));
       const PICTURE = /\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*(?:\u200D\p{Extended_Pictographic}(?:\uFE0F|\p{Emoji_Modifier})*)*/gu;
       return all.filter((f) => (text.get(f).match(PICTURE) ?? []).some((e) => drawable.has(e.replace(/\uFE0F/g, ''))) && !drawn(f));
     },

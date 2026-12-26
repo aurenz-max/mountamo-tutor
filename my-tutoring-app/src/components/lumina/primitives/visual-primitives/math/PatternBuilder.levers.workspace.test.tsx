@@ -87,7 +87,10 @@ it('a wrong row, then the model: drawn beside the build in the same commit, off 
   const receipt = h.dispatch('pull_lever', { lever: MODEL_LEVER });
   expect(receipt.status).toBe('committed');
   expect(q(h, '[data-lever="shape-model"]')).toHaveLength(1);
-  expect(q(h, '[data-lever="shape-model"]')[0].textContent).toBe('Like this:🍎🐟🐟🍎🐟🐟');
+  // Drawn as our apple and fish (PRINCIPLES.md 7), in the order of the shape.
+  const model = q(h, '[data-lever="shape-model"]')[0];
+  expect(model.textContent).toBe('Like this:');
+  expect(Array.from(model.querySelectorAll('img[data-thing]'), i => i.getAttribute('data-thing'))).toEqual(['apple', 'fish', 'fish', 'apple', 'fish', 'fish']);
   expect(String(receipt.state.task!.demand.onScreen)).toMatch(/apple, fish, fish, apple, fish, fish/);
   expect(JSON.stringify(receipt.state.task!.demand.onScreen)).not.toMatch(/red|blue|yellow/);
   expect(h.dispatch('pull_lever', { lever: MODEL_LEVER }).status).toBe('blocked');
