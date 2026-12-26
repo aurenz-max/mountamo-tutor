@@ -120,9 +120,9 @@ export const OrderedSection: React.FC<OrderedSectionProps> = ({
   const HeaderComponent =
     config.dividerStyle === 'center' ? CenteredSectionHeader : SectionHeader;
 
-  // Special handling for concept-card-grid: data.cards is an array, render in grid
+  // Special handling for concept-card-grid: no section header; the grid lays out its own cards and runs its
+  // "which card?" round, so it gets the whole block (cards plus evaluation props) as one data prop.
   if (componentId === 'concept-card-grid') {
-    // Data structure: { cards: ConceptCardData[], __instanceId?: string }
     const cards = Array.isArray(data?.cards) ? data.cards : [];
     if (cards.length === 0) {
       console.warn(`[ManifestOrderRenderer] concept-card-grid has no cards:`, data);
@@ -139,17 +139,7 @@ export const OrderedSection: React.FC<OrderedSectionProps> = ({
             <ObjectiveBadge objectives={objectives} compact={true} />
           </div>
         )}
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 justify-items-center max-w-7xl mx-auto">
-          {cards.map((card: any, cardIndex: number) => (
-            <div
-              key={`${instanceId}-card-${cardIndex}`}
-              className="w-full flex justify-center"
-              style={{ animationDelay: `${cardIndex * 150}ms` }}
-            >
-              <Component data={card} index={cardIndex} instanceId={`${instanceId}-card-${cardIndex}`} totalCards={cards.length} />
-            </div>
-          ))}
-        </div>
+        <Component data={{ ...data, cards, ...additionalProps }} index={index} instanceId={instanceId} />
       </div>
     );
   }

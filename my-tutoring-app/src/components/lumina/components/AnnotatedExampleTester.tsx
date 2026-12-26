@@ -4,6 +4,7 @@ import React, { useState } from 'react';
 import { AnnotatedExample } from '../primitives/AnnotatedExample';
 import { EvaluationProvider, useEvaluationContext } from '../evaluation';
 import { ExhibitProvider } from '../contexts/ExhibitContext';
+import { LuminaAIProvider } from '@/contexts/LuminaAIContext';
 import type {
   RichAnnotatedExampleData,
   StepType,
@@ -413,7 +414,8 @@ const AnnotatedExampleTesterContent: React.FC<AnnotatedExampleTesterProps> = ({ 
               </div>
             )}
 
-            {data && <AnnotatedExample data={data} showDebug />}
+            {/* The example reports its state to the tutor (useLuminaAI), which needs the provider. */}
+            {data && <LuminaAIProvider><AnnotatedExample data={data} showDebug /></LuminaAIProvider>}
           </div>
         </div>
       </div>

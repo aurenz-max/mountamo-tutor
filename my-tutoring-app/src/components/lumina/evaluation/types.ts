@@ -608,6 +608,31 @@ export interface FlashcardDeckMetrics extends BasePrimitiveMetrics {
   answers: Array<{ cardId: string; term: string; chosenId: string; correct: boolean; attempt: number }>;
 }
 
+/** Concept card grid: after opening the cards, the child taps which card each clue belongs to (principle 1). */
+export interface ConceptCardGridMetrics extends BasePrimitiveMetrics {
+  type: 'concept-card-grid';
+  totalCards: number;
+  /** Cards the child opened before the round. */
+  cardsOpened: number;
+  /** Clues asked in the round (one per card that has a usable clue). */
+  cluesAsked: number;
+  /** Clues answered with the right card. */
+  correct: number;
+  /** Every tap, in order; `clueFrom` names the part of the card the clue came from. */
+  answers: Array<{ cardIndex: number; title: string; chosenIndex: number; correct: boolean; clueFrom: 'definition' | 'curiosity' | 'component' }>;
+}
+
+/** Annotated example as a faded worked example: the child picks each hidden last step from the example's own steps. */
+export interface AnnotatedExampleMetrics extends BasePrimitiveMetrics {
+  type: 'annotated-example';
+  totalSteps: number;
+  /** Steps hidden until the child picked them (the last one, or the last two from five steps). */
+  fadedSteps: number;
+  /** Faded steps picked right. */
+  correct: number;
+  picks: Array<{ stepIndex: number; stepTitle: string; chosenStepIndex: number; correct: boolean }>;
+}
+
 export interface FeatureExhibitMetrics extends BasePrimitiveMetrics {
   type: 'feature-exhibit';
 
@@ -4139,6 +4164,8 @@ export type PrimitiveMetrics =
   | ComparisonPanelMetrics
   | FeatureExhibitMetrics
   | FlashcardDeckMetrics
+  | ConceptCardGridMetrics
+  | AnnotatedExampleMetrics
 
   // Math
   | BalanceScaleMetrics

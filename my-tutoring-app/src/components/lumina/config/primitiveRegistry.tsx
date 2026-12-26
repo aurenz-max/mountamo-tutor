@@ -1,6 +1,6 @@
 import React from 'react';
 import { CuratorBrief } from '../primitives/CuratorBrief';
-import { ConceptCard } from '../primitives/ConceptCard';
+import ConceptCardGrid from '../primitives/ConceptCardGrid';
 import { GenerativeTable } from '../primitives/GenerativeTable';
 import { KnowledgeCheck } from '../primitives/KnowledgeCheck';
 import { FeatureExhibit } from '../primitives/FeatureExhibit';
@@ -317,7 +317,9 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
   },
 
   'concept-card-grid': {
-    component: ConceptCard,
+    component: ConceptCardGrid,
+    // The grid records its "which card?" round (PRINCIPLES.md principle 1).
+    supportsEvaluation: true,
     allowMultiple: true,
     containerClassName: 'grid grid-cols-1 lg:grid-cols-3 gap-8 justify-items-center max-w-7xl mx-auto mb-20',
   },
@@ -458,6 +460,8 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
 
   'annotated-example': {
     component: AnnotatedExample,
+    // The faded last step is picked by the child and recorded (PRINCIPLES.md principle 1).
+    supportsEvaluation: true,
     sectionTitle: 'Worked Example',
     showDivider: true,
     dividerStyle: 'left',

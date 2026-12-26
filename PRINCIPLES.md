@@ -36,7 +36,9 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   (principle 1: catalog entries that record no act).
 - **Sweep:** every read-or-pick native decided in `my-tutoring-app/qa/principles/the-child-acts.md` (12-26). Done:
   media player (PR 221), life cycle moved to canvases, flashcard deck (the child answers before the card turns; the
-  pilot). Open, after Chris looks at the pilot: give concept cards, annotated example, species and machine profiles,
+  pilot). Built, waiting on a browser check: concept cards (a "which card?" round after the cards; lab
+  `/lumina/lab/concept-cards`, `?pre`) and annotated example (faded last step; lab `/lumina/lab/annotated-example`,
+  `?five`). Open: give species and machine profiles,
   organism card and scale spectrum the same kind of act (`/primitive`); build the new seeds `leaf-kitchen`,
   `letter-across-time`, `two-babies-grow` (`/canvas-primitive`); add the lesson rule that a show-only block is followed
   by an act (`/lesson-evidence`).
