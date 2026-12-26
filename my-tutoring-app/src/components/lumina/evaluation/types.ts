@@ -34,6 +34,8 @@ export interface LessonContext {
    *  "curriculum" / "planner" / "diagnostic" = authoritative IDs from the curriculum graph.
    *  "free-form" = no curriculum IDs available — backend should use CurriculumMappingService. */
   idSource?: IdSource;
+  /** The activity practises a skill of its own (a play game): the backend credits no curriculum subskill for it. */
+  ownSkill?: true;
   /** Scope-matched remediation identity. Diagnosis text never enters submissions. */
   remediationForPrimitiveType?: string;
   remediationForSkillId?: string;
