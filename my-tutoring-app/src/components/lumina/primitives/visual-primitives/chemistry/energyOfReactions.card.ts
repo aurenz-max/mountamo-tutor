@@ -3,7 +3,7 @@
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `energyOfReactions.boss.ts`.
  * Every item is one closed choice keyed by code (releases or absorbs energy from a thermometer; a value read off an
  * energy diagram; ΔH from a bond table): the learner says it (the tutor judges the words against the key) or taps it
- * and presses Check Answer (the activity judges the tap), so every mode is SAY_OR_SHOW. A classify item's reaction is
+ * (the activity judges the tap at once), so every mode is SAY_OR_SHOW. A classify item's reaction is
  * run on screen first.
  */
 import type { EnergyMiss, EnergyMode } from './energyOfReactionsWorkspace';
@@ -17,7 +17,7 @@ export const ENERGY_MISSES: Record<EnergyMode, readonly EnergyMiss[]> = {
   bond_energy: ['subtracted_backwards', 'ignored_counts', 'added_totals'],
 };
 
-const TAP = 'may instead tap a choice and press Check Answer';
+const TAP = 'may instead tap a choice (the tap is the answer)';
 
 export const energyOfReactionsCard = defineCard<EnergyMiss>({
   id: 'energy-of-reactions',

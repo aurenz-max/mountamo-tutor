@@ -8,6 +8,7 @@
  * answer is judged by the tutor, and the in-item levers are one lever set in `planetaryExplorerLevers.ts`.
  */
 import React, { useState, useLayoutEffect, useMemo, useRef } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -313,6 +314,8 @@ const PlanetaryExplorerSurface = ({ data, className, runtimePlanItemId }: Planet
     setWrongPick(picked);
     editLevers((s) => ({ picked: [...s.picked, picked] }));
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedOption, finished: selectedOption !== null, judgeWrong: true, closed: !currentItem || showFeedback || wrongPick !== null || learnerBlocked(), check: handleCheckAnswer });
 
   const handleStatTap = (planetId: string, statLabel: string) => {
     SoundManager.pop();
@@ -618,15 +621,6 @@ const PlanetaryExplorerSurface = ({ data, className, runtimePlanItemId }: Planet
     );
   };
 
-  /** Check Answer; Try again and Next are on the shell. */
-  const renderActions = (quiz: boolean) => (
-    !showFeedback && wrongPick === null && (
-      <Button onClick={handleCheckAnswer} disabled={selectedOption === null}
-        className={`w-full text-white disabled:opacity-40 ${quiz ? 'bg-amber-600/80 hover:bg-amber-500/80 border border-amber-400/30' : 'bg-indigo-600/80 hover:bg-indigo-500/80 border border-indigo-400/30'}`}>
-        Check Answer
-      </Button>
-    )
-  );
 
   const renderFeedback = (item: PlanetItem) => showFeedback && (
     <div className={`p-3 rounded-lg border ${solvedNow ? 'bg-emerald-500/10 border-emerald-400/20' : 'bg-amber-500/10 border-amber-400/20'}`}>
@@ -658,7 +652,6 @@ const PlanetaryExplorerSurface = ({ data, className, runtimePlanItemId }: Planet
           {renderLevers(currentItem)}
           {renderChoices(currentItem, false)}
           {renderFeedback(currentItem)}
-          {renderActions(false)}
         </CardContent>
       </Card>
     );
@@ -685,7 +678,6 @@ const PlanetaryExplorerSurface = ({ data, className, runtimePlanItemId }: Planet
           {renderLevers(currentItem)}
           {renderChoices(currentItem, true)}
           {renderFeedback(currentItem)}
-          {renderActions(true)}
         </CardContent>
       </Card>
     );

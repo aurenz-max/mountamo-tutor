@@ -98,6 +98,7 @@ import {
   type MatterModel,
 } from './matterExplorerLevers';
 import { matterExplorerBoss, matterItems } from './matterExplorer.boss';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -260,7 +261,7 @@ const ObjectStage: React.FC<{
       {revealed && (
         <div className="flex flex-wrap justify-center gap-1.5">
           <LuminaBadge accent="emerald" className="text-xs">
-            {STATE_CONFIG[item.answerState].emoji} {STATE_CONFIG[item.answerState].label}
+            <LuminaIcon text={STATE_CONFIG[item.answerState].emoji} /> {STATE_CONFIG[item.answerState].label}
           </LuminaBadge>
           <LuminaBadge accent="purple" className="text-xs">
             {PROPERTY_OPTIONS[item.answerShape].phrase}

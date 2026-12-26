@@ -88,7 +88,7 @@ const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string,
 const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1);
 const leverIds = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => l.id);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
-const tap = (h: WorkspaceHarness, ...labels: string[]) => { for (const l of labels) h.press(l); h.press(/^Check$/); h.settle(); };
+const tap = (h: WorkspaceHarness, ...labels: string[]) => { for (const l of labels) h.press(l); h.finishWork(/^Check$/); };
 const current = (h: WorkspaceHarness, mode: VehicleMode) => vehicleItems(data(mode)).find(i => i.id === h.state().task!.itemId)!;
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 
@@ -175,7 +175,7 @@ it('evidence_choice: both parts are needed; the right vehicle with another colum
   const h = mount('evidence_choice');
   h.press('Fast Train');
   expect((Array.from(h.view.container.querySelectorAll('button')).find(b => /^Check$/.test(b.textContent ?? '')) as HTMLButtonElement).disabled).toBe(true);
-  h.press(METRIC_LABEL.range); h.press(/^Check$/); h.settle();
+  h.press(METRIC_LABEL.range); h.finishWork(/^Check$/);
   expect(last(h)).toMatchObject({ correct: false, miss: 'wrong_evidence' });
   expect(demand(h).learnerWork).toBe('Chose "Fast Train", with the Range column as evidence');
   expect(leverIds(h)).toEqual([COLUMN_MEANINGS_LEVER, COUNT_DIGITS_LEVER, FEWER_COLUMNS_LEVER]);

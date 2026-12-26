@@ -15,12 +15,12 @@
  * The levers are one lever set in `orbitLevers.ts`.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { OrbitMechanicsLabMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaCard,
   LuminaCardContent,
@@ -50,6 +50,7 @@ import {
   type OrbitLeverState,
 } from './orbitLevers';
 import { orbitMechanicsLabBoss } from './orbitMechanicsLab.boss';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (single source of truth; the generator imports them)
@@ -383,6 +384,8 @@ const OrbitMechanicsLabSurface = ({ data, className, runtimePlanItemId }: OrbitM
     editLevers(s => ({ picked: [...s.picked, workOption(item, work)] }));
     setWrongShown(true);
   };
+  // The tap that finishes the work is the answer: it checks itself (PRINCIPLES.md 2).
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), judgeWrong: true, closed, check });
 
   const metrics = (): OrbitMechanicsLabMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -590,7 +593,7 @@ const OrbitMechanicsLabSurface = ({ data, className, runtimePlanItemId }: OrbitM
   return (
     <LuminaCard className={className}>
       <LuminaCardHeader>
-        <LuminaCardTitle>{`🚀 ${title || 'Orbit Mechanics Lab'}`}</LuminaCardTitle>
+        <LuminaCardTitle><LuminaIcon text="🚀" /> {title || 'Orbit Mechanics Lab'}</LuminaCardTitle>
         {!done && item && !isPre && (
           <LuminaSectionLabel accent="cyan" size="sm">
             {`${MODE_LABEL[item.mode]} · item ${Math.min(currentIndex, items.length - 1) + 1} of ${items.length}`}
@@ -654,13 +657,6 @@ const OrbitMechanicsLabSurface = ({ data, className, runtimePlanItemId }: OrbitM
               )}
             </PipWorkspace>
 
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>
-                  {item.mode === 'pick_speed' ? 'Launch and check' : 'Check Answer'}
-                </LuminaActionButton>
-              </div>
-            )}
             {revealed && (
               <LuminaFeedbackCard status={solvedNow ? 'correct' : 'insight'} label={solvedNow ? undefined : 'The answer'}>
                 {revealText(item)}

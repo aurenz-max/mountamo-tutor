@@ -2,6 +2,7 @@
 
 import { drawnThingsNamed } from '../things/things';
 import React, { useEffect, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../hooks/useCheckWhenDone';
 import { ComparisonData } from '../types';
 import { drawPicture } from '../service/lessonApi';
 import {
@@ -327,6 +328,8 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
       }, 2000);
     }
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: gateAnswer, finished: gateAnswer !== null, judgeWrong: true, closed: !currentGate || gateSubmitted, check: handleGateSubmit });
 
   // PRE gate pass: PreReaderSelfCheck is eliminate-until-correct and owns the
   // wrong-tap RECOVER beat, so onResult fires once (correct) per gate. Record the
@@ -741,15 +744,6 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
                 </button>
               ))}
             </div>
-
-            <LuminaButton
-              tone="primary"
-              onClick={handleGateSubmit}
-              disabled={gateAnswer === null}
-              className="w-full rounded-full font-bold tracking-wide"
-            >
-              Submit Answer
-            </LuminaButton>
           </div>
         </div>
       )}

@@ -20,6 +20,7 @@ import { bankOrder, describeTimelineWork, timelineCorrect, timelineMiss, workspa
   type TimelineView } from './timelineBuilderWorkspace';
 import { ARROW_LEVER, PRACTICE_NOTE, RULER_LEVER, TIMELINE_LEVERS, timeRuler } from './timelineBuilderLevers';
 import { timelineBuilderBoss } from './timelineBuilder.boss';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -422,7 +423,7 @@ const TimelineBuilderSurface = ({ data, runtimePlanItemId }: TimelineBuilderProp
             <div>
               <div className="flex items-center gap-2 mb-1">
                 <span className="text-lg">
-                  {PHASE_TYPE_CONFIG[currentChallenge.type]?.icon}
+                  <LuminaIcon text={PHASE_TYPE_CONFIG[currentChallenge.type]?.icon} />
                 </span>
                 <h3 className="text-lg text-slate-100 font-medium">
                   {currentChallenge.title}
@@ -535,7 +536,7 @@ const TimelineBuilderSurface = ({ data, runtimePlanItemId }: TimelineBuilderProp
                   {ruler.map((m, i) => (
                     <div key={`${m.label}-${i}`} data-lever="ruler-mark" className="flex flex-col items-center text-center">
                       <span aria-hidden className="h-1.5 w-px bg-cyan-300/60" />
-                      {m.icon && <span className="text-lg leading-none" aria-hidden>{m.icon}</span>}
+                      {m.icon && <span className="text-lg leading-none" aria-hidden><LuminaIcon text={m.icon} /></span>}
                       <span className="text-[10px] leading-tight">{ruler.length > 8 ? m.label.slice(0, 3) : m.label}</span>
                     </div>
                   ))}

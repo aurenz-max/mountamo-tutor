@@ -27,6 +27,7 @@ import type { Animal, WinterPlace } from './ecosystemLife';
 import { describeRead, ecosystemScene, readMatches, readMiss, sunTestFills } from './ecosystemWorkspace';
 import { ecosystemDioramaBoss } from './ecosystemDiorama.boss';
 import { CoverTray, DayBadge, PlantTray, SeasonCards, WeatherLog, WinterTray } from './EcosystemPanels';
+import { LuminaIcon } from '../../../ui';
 
 export type { EcosystemChallenge } from './ecosystemModel';
 
@@ -460,7 +461,7 @@ const EcosystemDioramaSurface: React.FC<EcosystemDioramaProps> = ({ data, classN
             )}
             {!allChallengesComplete && current?.type === 'season_behavior' && step === 'summer' && (
               <LuminaButton tone="primary" onClick={() => { setWinter(true); setStep('move'); SoundManager.select(); }} disabled={blocked}>
-                Bring winter ❄️
+                Bring winter <LuminaIcon text="❄️" />
               </LuminaButton>
             )}
             {!allChallengesComplete && current?.type === 'season_behavior' && step === 'move' && (

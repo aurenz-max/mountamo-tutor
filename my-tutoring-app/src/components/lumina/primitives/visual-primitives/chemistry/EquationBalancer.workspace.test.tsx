@@ -50,7 +50,7 @@ const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1)
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.kind, l.pulled]);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
 const current = (h: WorkspaceHarness, mode: BalancerMode) => balancerItems(data(mode)).find(i => i.id === h.state().task!.itemId)!;
-const press = (h: WorkspaceHarness, labels: string[], check: RegExp) => { for (const l of labels) h.press(l); h.press(check); h.settle(); };
+const press = (h: WorkspaceHarness, labels: string[], check: RegExp) => { for (const l of labels) h.press(l); h.finishWork(check); };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 const leversOn = (item: BalancerItem, items: readonly BalancerItem[]) =>
   BALANCER_LEVERS.declare(item, { items, coefficients: compounds(item.equation).map(() => 1) }, []);

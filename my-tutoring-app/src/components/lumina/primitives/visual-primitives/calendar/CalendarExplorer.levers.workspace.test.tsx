@@ -11,7 +11,7 @@ vi.mock('@/components/lumina/evaluation', async () => (await import('@/component
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { observerLever } from '../../../components/live-activity/runtime/observerLever';
@@ -29,7 +29,8 @@ const ch = (over: Partial<CalendarExplorerChallenge>): CalendarExplorerChallenge
 const mount = (challenges: CalendarExplorerChallenge[], mode: string, over: Record<string, unknown> = {}) =>
   mountWorkspace({ primitiveId: 'calendar-explorer', evalMode: mode, instanceId: 'calendar',
     data: { title: 'Calendar', gradeBand: '1', challenges, ...over } });
-const check = () => fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+/** A tapped answer checks itself (`useCheckWhenDone`): let its timer run. */
+const check = () => act(() => { vi.advanceTimersByTime(0); });
 const q = (h: WorkspaceHarness, sel: string) => h.view.container.querySelectorAll(sel);
 const levers = (h: WorkspaceHarness) => h.state().task!.workspace!.levers ?? [];
 const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;

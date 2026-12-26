@@ -22,6 +22,7 @@ import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { ReadMeButton } from '../../shared/ReadMeButton';
 import { SoundManager } from '../../../utils/SoundManager';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
+import { LuminaIcon } from '../../../ui';
 
 /**
  * Paper Airplane Designer — Design-Build-Test-Iterate
@@ -785,7 +786,7 @@ const PaperAirplaneDesigner: React.FC<PaperAirplaneDesignerProps> = ({ data, cla
       {/* Header */}
       <div className="flex items-center gap-4 mb-8 justify-center">
         <div className="w-12 h-12 rounded-xl bg-sky-500/20 flex items-center justify-center border border-sky-500/30 shadow-[0_0_20px_rgba(14,165,233,0.2)]">
-          <span className="text-2xl">✈️</span>
+          <span className="text-2xl"><LuminaIcon text="✈️" /></span>
         </div>
         <div className="text-left">
           <h2 className="text-2xl font-bold text-white tracking-tight">{title}</h2>
@@ -831,7 +832,7 @@ const PaperAirplaneDesigner: React.FC<PaperAirplaneDesignerProps> = ({ data, cla
                   isPast ? 'bg-slate-700/40 border border-slate-600/30 text-slate-400' :
                   'bg-slate-800/30 border border-slate-700/20 text-slate-600'
                 }`}>
-                  <span>{icons[i]}</span>
+                  <span><LuminaIcon text={icons[i]} /></span>
                   <span>{labels[i]}</span>
                 </div>
               );
@@ -861,7 +862,7 @@ const PaperAirplaneDesigner: React.FC<PaperAirplaneDesignerProps> = ({ data, cla
                             : 'bg-white/5 border-white/20 hover:bg-white/10 text-slate-300'
                         }`}
                       >
-                        <span className="text-2xl block mb-1">{info.icon}</span>
+                        <span className="text-2xl block mb-1"><LuminaIcon text={info.icon} /></span>
                         <span className="font-semibold text-sm block">{info.label}</span>
                         <span className="text-[10px] text-slate-400 block mt-0.5">{info.desc}</span>
                       </button>
@@ -1031,7 +1032,7 @@ const PaperAirplaneDesigner: React.FC<PaperAirplaneDesignerProps> = ({ data, cla
                   </div>
                   {(initialLaunch?.windSpeed ?? 0) > 0 && (
                     <div className="mt-3 flex items-center gap-2 text-sm text-slate-400">
-                      <span>💨</span>
+                      <span><LuminaIcon text="💨" /></span>
                       <span>Wind: {initialLaunch.windSpeed} m/s from {initialLaunch.windDirection}°</span>
                     </div>
                   )}
@@ -1108,7 +1109,7 @@ const PaperAirplaneDesigner: React.FC<PaperAirplaneDesignerProps> = ({ data, cla
                 ].map(metric => (
                   <LuminaCard key={metric.label}>
                     <LuminaCardContent className="p-4 text-center">
-                      <span className="text-2xl block">{metric.icon}</span>
+                      <span className="text-2xl block"><LuminaIcon text={metric.icon} /></span>
                       <div className={`text-2xl font-bold mt-1 ${
                         metric.color === 'sky' ? 'text-sky-300' :
                         metric.color === 'emerald' ? 'text-emerald-300' :
@@ -1209,7 +1210,7 @@ const PaperAirplaneDesigner: React.FC<PaperAirplaneDesignerProps> = ({ data, cla
                             return (
                               <tr key={i} className={`border-b border-white/5 ${isBest ? 'bg-emerald-500/5' : ''}`}>
                                 <td className="py-1.5 px-2 text-slate-300 font-mono">{entry.designVersion}</td>
-                                <td className="py-1.5 px-2 text-slate-300">{TEMPLATE_INFO[entry.templateName]?.icon} {entry.templateName}</td>
+                                <td className="py-1.5 px-2 text-slate-300"><LuminaIcon text={TEMPLATE_INFO[entry.templateName]?.icon} /> {entry.templateName}</td>
                                 <td className="py-1.5 px-2 text-right text-sky-300 font-mono">{entry.results.distance}m</td>
                                 <td className="py-1.5 px-2 text-right text-emerald-300 font-mono">{entry.results.hangTime}s</td>
                                 <td className="py-1.5 px-2 text-right text-amber-300 font-mono">{entry.results.stability}%</td>

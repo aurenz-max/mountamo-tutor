@@ -185,7 +185,9 @@ export class RuntimeTransport {
     const tellsTutor = status === 'visible' && !this.closed && next.status === 'active' && next.task?.phase === 'working';
     log(status ?? 'dropped', receipt?.reason, { itemId: next.task?.itemId ?? null, phase: next.task?.phase ?? null,
       runtimeStatus: next.status, revision: next.revision, tutorToldNextTask: tellsTutor });
-    if (tellsTutor) this.send({ type: 'text', scripted: false, ...(type === 'advance' ? taskLine(next.task) : {}),
+    // The learner pressed the button and is waiting on the new task: the tutor's unfinished sentence is about the old
+    // one, so this cuts in (PRINCIPLES.md 3: the button works while the tutor talks).
+    if (tellsTutor) this.send({ type: 'text', scripted: false, interrupt: true, ...(type === 'advance' ? taskLine(next.task) : {}),
       content: type === 'advance' ? `The learner opened the next task. It is on screen. ${poseTask(next.task)}`
         : 'The learner chose to try this task again.' });
   }

@@ -62,7 +62,7 @@ const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1)
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => l.id);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
 const flight = (h: WorkspaceHarness) => h.view.container.querySelector('[data-flight]')?.getAttribute('data-flight') ?? null;
-const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.press(/check/i); h.settle(); };
+const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 
 it.each(MODES)('%s binds with its key out of the scene and nothing flown', mode => {

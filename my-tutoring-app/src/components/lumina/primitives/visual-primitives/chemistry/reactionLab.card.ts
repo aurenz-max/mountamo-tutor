@@ -2,7 +2,7 @@
  * reaction-lab's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `reactionLab.boss.ts`.
  * Every item is one challenge with a code-held key (a choice, true or false, or chemical or physical): the learner says
- * it (the tutor judges the words against the key) or taps it and presses Check Answer (the activity judges the tap), so
+ * it (the tutor judges the words against the key) or taps it (the activity judges the tap at once), so
  * every mode is SAY_OR_SHOW. A predict challenge is asked beside the unmixed substances; every other challenge opens
  * once the learner presses Mix Substances!.
  */
@@ -16,7 +16,7 @@ export const REACTION_MISSES: Record<'predict' | 'observe' | 'explain', readonly
   explain: ['unbalanced_equation', 'chemical_physical_swap', 'true_false_flipped', 'no_change', 'other_choice'],
 };
 
-const TAP = 'may instead tap a choice and press Check Answer';
+const TAP = 'may instead tap a choice (the tap is the answer)';
 const MIX_FIRST = `presses Mix Substances! to run the reaction before the first question after the predictions opens, and ${TAP}`;
 
 export const reactionLabCard = defineCard<ReactionMiss>({

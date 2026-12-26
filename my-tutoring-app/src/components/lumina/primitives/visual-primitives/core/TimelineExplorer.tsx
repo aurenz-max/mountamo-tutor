@@ -13,6 +13,7 @@
  * moves on. The levers are one lever set in `timelineExplorerLevers.ts`.
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import {
   LuminaActionButton,
   LuminaAnswerChoice,
@@ -240,6 +241,10 @@ const TimelineExplorerSurface = ({ data, className, runtimePlanItemId }: Timelin
     SoundManager.playIncorrect();
     setWrongShown(true);
   };
+  // PRINCIPLES.md 2: a one-tap answer checks itself; a finished build that is right checks itself, and a wrong one
+  // waits for the child's Check (a wrong try is never judged automatically).
+  const oneTap = !!item && (item.kind !== 'order' && item.kind !== 'cause_effect');
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), right: !!item && (timelineCorrect(deck, item, work)), judgeWrong: oneTap, closed, check });
 
   const accuracy = (kinds: TimelineKind[]) => {
     const asked = items.filter(i => kinds.includes(i.kind));
@@ -547,7 +552,7 @@ const TimelineExplorerSurface = ({ data, className, runtimePlanItemId }: Timelin
             <PipDock />
             <PipWorkspace>{renderItem(item)}</PipWorkspace>
 
-            {!revealed && (
+            {!revealed && !oneTap && (
               <div className="flex justify-center pt-1">
                 <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>
                   {CHECK_LABEL[item.kind]}

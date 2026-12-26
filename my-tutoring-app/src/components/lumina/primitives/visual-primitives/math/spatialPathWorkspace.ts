@@ -1,6 +1,6 @@
 /**
  * spatial-path on the shared tutor/JEV teaching workspace. Its wiring is `spatialPath.card.ts` + `spatialPath.boss.ts`
- * (tap preset: one route tapped, then Animate this route).
+ * (tap preset: one route tapped, which animates and checks itself).
  *
  * Pure: the component and any probe read the same scene. `choose_route` is answered on the map and checked by the map
  * itself (`routeMatches`: the chosen route's id against `correctRouteId`). The tutor is never handed the correct route,
@@ -12,7 +12,7 @@ import type { SpatialPathChallenge, SpatialPathRelation } from './SpatialPath';
 
 export interface RouteView {
   selectedRouteId: string | null;
-  /** The selected route was checked (Animate this route) and is being replayed. */
+  /** The selected route was checked (its tap) and is being replayed. */
   checked: boolean;
 }
 

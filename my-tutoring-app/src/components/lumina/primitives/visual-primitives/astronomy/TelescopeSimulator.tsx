@@ -15,12 +15,12 @@
  * levers are one lever set in `telescopeLevers.ts`.
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { TelescopeSimulatorMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaCard,
   LuminaCardContent,
@@ -50,6 +50,7 @@ import {
   type TelescopeLeverState,
 } from './telescopeLevers';
 import { telescopeSimulatorBoss } from './telescopeSimulator.boss';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (single source of truth; the generator imports them)
@@ -405,6 +406,8 @@ const TelescopeSimulatorSurface = ({ data, className, runtimePlanItemId }: Teles
     editLevers(s => ({ picked: [...s.picked, at], lastPick: item.mode === 'pick_instrument' ? (work.choice as Scope) : s.lastPick }));
     setWrongShown(true);
   };
+  // The tap that finishes the work is the answer: it checks itself (PRINCIPLES.md 2).
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), judgeWrong: true, closed, check });
 
   const metrics = (): TelescopeSimulatorMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -540,7 +543,7 @@ const TelescopeSimulatorSurface = ({ data, className, runtimePlanItemId }: Teles
   return (
     <LuminaCard className={className}>
       <LuminaCardHeader>
-        <LuminaCardTitle>{`🔭 ${title || 'Telescope Simulator'}`}</LuminaCardTitle>
+        <LuminaCardTitle><LuminaIcon text="🔭" /> {title || 'Telescope Simulator'}</LuminaCardTitle>
         {!done && item && (
           <LuminaSectionLabel accent="cyan" size="sm">
             {`${MODE_LABEL[item.mode]} · item ${Math.min(currentIndex, items.length - 1) + 1} of ${items.length}`}
@@ -619,11 +622,6 @@ const TelescopeSimulatorSurface = ({ data, className, runtimePlanItemId }: Teles
               )}
             </PipWorkspace>
 
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>Check Answer</LuminaActionButton>
-              </div>
-            )}
             {revealed && <LuminaFeedbackCard status="correct">{revealText(item)}</LuminaFeedbackCard>}
             {!revealed && wrongShown && <LuminaFeedbackCard status="incorrect">That is not it.</LuminaFeedbackCard>}
           </>

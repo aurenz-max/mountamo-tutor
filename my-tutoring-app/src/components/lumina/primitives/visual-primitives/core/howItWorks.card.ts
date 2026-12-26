@@ -24,7 +24,7 @@ export const CHOICE_MISSES = ['neighbour_step', 'far_step'] as const satisfies r
 export const NEXT_MISSES = ['skipped_ahead', 'went_back'] as const satisfies readonly NextMiss[];
 export const ORDER_MISSES = ['adjacent_swap', 'reversed', 'one_moved', 'two_swapped', 'mixed_order'] as const satisfies readonly OrderMiss[];
 
-const PICK = 'may instead tap a choice, then press Check Answer (a picture choice checks itself)';
+const PICK = 'may instead tap a choice (the tap is the answer)';
 
 export const howItWorksCard = defineCard<HowMiss>({
   id: 'how-it-works',
@@ -32,8 +32,8 @@ export const howItWorksCard = defineCard<HowMiss>({
   modes: {
     guided: { ...SAY_OR_SHOW, moves: PICK, misses: CHOICE_MISSES },
     sequence: { ...SAY_OR_SHOW, moves: `${PICK}; on a card-order item, taps the cards into the numbered slots, first to last, `
-      + 'then presses Check Answer (picture cards check themselves when every slot is full)', misses: [...ORDER_MISSES, ...CHOICE_MISSES] },
-    predict: { ...SAY_OR_SHOW, moves: `${PICK}; on a why-it-matters item, only taps a choice and presses Check Answer`,
+      + 'and a right order checks itself; a wrong word order waits until they press Check Answer (picture cards check themselves when every slot is full)', misses: [...ORDER_MISSES, ...CHOICE_MISSES] },
+    predict: { ...SAY_OR_SHOW, moves: `${PICK}; on a why-it-matters item, only taps a choice (the tap is the answer)`,
       misses: [...NEXT_MISSES, ...CHOICE_MISSES] },
   },
   words: {

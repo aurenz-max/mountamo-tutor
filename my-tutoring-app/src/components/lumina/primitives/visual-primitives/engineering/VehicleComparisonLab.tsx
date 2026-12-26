@@ -14,6 +14,7 @@
  * and the runtime moves on. The levers are one lever set in `vehicleComparisonLevers.ts`.
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { Check, X } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import {
@@ -254,6 +255,10 @@ const VehicleComparisonLabSurface = ({ data, className, runtimePlanItemId }: Veh
     SoundManager.playIncorrect();
     setWrongShown(true);
   };
+  // PRINCIPLES.md 2: a one-tap answer checks itself; a finished build that is right checks itself, and a wrong one
+  // waits for the child's Check (a wrong try is never judged automatically).
+  const oneTap = !!item && (item.mode !== 'evidence_choice');
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), right: !!item && (vehicleCorrect(item, work)), judgeWrong: oneTap, closed, check });
 
   const metrics = (): VehicleComparisonLabMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -423,7 +428,7 @@ const VehicleComparisonLabSurface = ({ data, className, runtimePlanItemId }: Veh
               )}
             </PipWorkspace>
 
-            {!revealed && (
+            {!revealed && !oneTap && (
               <div className="flex justify-center">
                 <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>Check</LuminaActionButton>
               </div>

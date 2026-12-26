@@ -50,6 +50,7 @@ import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSu
 import JudgedMicPanel from '../../../components/JudgedMicPanel';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import { SoundManager } from '../../../utils/SoundManager';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -528,7 +529,7 @@ const PlaceValueChartSurface = ({ data, className, runtimePlanItemId }: PlaceVal
                   🔢 {challengeType}
                 </LuminaBadge>
                 <LuminaBadge accent="emerald" className="text-xs">
-                  {PHASE_TYPE_CONFIG[currentItem.kind]?.icon} {PHASE_TYPE_CONFIG[currentItem.kind]?.label}
+                  <LuminaIcon text={PHASE_TYPE_CONFIG[currentItem.kind]?.icon} /> {PHASE_TYPE_CONFIG[currentItem.kind]?.label}
                 </LuminaBadge>
                 {practice && <LuminaBadge accent="amber" className="text-[10px] uppercase tracking-wider">Practice</LuminaBadge>}
               </div>

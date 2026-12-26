@@ -2,7 +2,7 @@
  * transport-challenge's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `transportChallenge.boss.ts`.
  * Every item is one vehicle, keyed by code from the job's load, the vehicles' per-trip figures and the limits: the
- * learner says it (the tutor judges the words against the key) or taps its card and presses Check my pick (the
+ * learner says it (the tutor judges the words against the key) or taps its card (the
  * activity judges the tap), so every mode is SAY_OR_SHOW.
  */
 import type { TransportMiss, TransportMode } from './transportWorkspace';
@@ -15,7 +15,7 @@ export const TRANSPORT_MISSES: Record<TransportMode, readonly TransportMiss[]> =
   full_optimization: ['forgot_round_up', 'cheapest_per_trip', 'fewest_trips', 'breaks_more'],
 };
 
-const TAP = 'may instead tap a vehicle card and press Check my pick';
+const TAP = 'may instead tap a vehicle card (the tap is the answer)';
 
 export const transportChallengeCard = defineCard<TransportMiss>({
   id: 'transport-challenge',

@@ -95,6 +95,7 @@ import {
 } from './statesOfMatterDomain';
 import { statesItems, statesOfMatterBoss } from './statesOfMatter.boss';
 import { GlassShine } from './GlassShine';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -865,7 +866,7 @@ const StatesOfMatterSurface: React.FC<SurfaceProps> = ({ data, items, className,
           <LuminaCardTitle className="text-lg">{safeTitle}</LuminaCardTitle>
           {!showSummary && staged && (
             <LuminaBadge accent={modeMeta.accent} className="text-xs">
-              {modeMeta.icon} {modeMeta.badge}
+              <LuminaIcon text={modeMeta.icon} /> {modeMeta.badge}
             </LuminaBadge>
           )}
         </div>
@@ -928,7 +929,7 @@ const StatesOfMatterSurface: React.FC<SurfaceProps> = ({ data, items, className,
                       accent="emerald"
                       className={`text-sm ${STATE_CONFIG[stateAt(reveal.item.substance!, stagedTemp)].textClass}`}
                     >
-                      {STATE_CONFIG[stateAt(reveal.item.substance!, stagedTemp)].emoji}{' '}
+                      <LuminaIcon text={STATE_CONFIG[stateAt(reveal.item.substance!, stagedTemp)].emoji} />{' '}
                       {STATE_CONFIG[stateAt(reveal.item.substance!, stagedTemp)].label}
                     </LuminaBadge>
                   )}
@@ -1062,7 +1063,7 @@ const StatesOfMatterExplorer: React.FC<StatesOfMatterProps> = ({ data, className
               {gradeBand === 'K-2' ? 'Kindergarten' : 'Grades 3-5'}
             </LuminaBadge>
             <LuminaBadge accent="emerald" className={`text-xs ${stateConf.textClass}`}>
-              {stateConf.emoji} {stateConf.label}
+              <LuminaIcon text={stateConf.emoji} /> {stateConf.label}
             </LuminaBadge>
           </div>
         </div>
@@ -1072,7 +1073,7 @@ const StatesOfMatterExplorer: React.FC<StatesOfMatterProps> = ({ data, className
       <LuminaCardContent className="space-y-4">
         {lastCrossedTransition && (
           <div className="text-center animate-bounce">
-            <span className="text-2xl">{lastCrossedTransition === 'melting' ? '🫠' : '☁️'}</span>
+            <span className="text-2xl"><LuminaIcon text={lastCrossedTransition === 'melting' ? '🫠' : '☁️'} /></span>
             <p className="text-emerald-400 text-sm font-medium">
               {lastCrossedTransition === 'melting' ? 'Melting! Solid → Liquid' : 'Boiling! Liquid → Gas'}
             </p>

@@ -21,8 +21,8 @@ export type VocabMiss = MatchMiss | ChoiceMiss;
 export const MATCH_MISSES = ['extra_meaning', 'swapped_pair', 'several_wrong'] as const satisfies readonly MatchMiss[];
 export const CHOICE_MISSES = ['related_word', 'wrong_kind_of_word', 'other_word'] as const satisfies readonly ChoiceMiss[];
 
-const MATCH = 'taps a word, then the meaning that goes with it, for every word, then presses Check Matches';
-const PICK = 'may instead tap a word, then press Check Answer';
+const MATCH = 'taps a word, then the meaning that goes with it, for every word; right pairs check themselves, and wrong ones wait until they press Check Matches';
+const PICK = 'may instead tap a word (the tap is the answer)';
 
 export const vocabularyExplorerCard = defineCard<VocabMiss>({
   id: 'vocabulary-explorer',

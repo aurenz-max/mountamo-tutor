@@ -1,6 +1,6 @@
 /**
- * spatial-path's boss, on the tap preset (`components/live-activity/boss.ts`): every item is one tapped route and an
- * Animate this route press, judged by the map. The card is `spatialPath.card.ts`; this file holds the content check,
+ * spatial-path's boss, on the tap preset (`components/live-activity/boss.ts`): every item is one tapped route, the
+ * tap alone (it animates and checks itself), judged by the map. The card is `spatialPath.card.ts`; this file holds the content check,
  * the items, the ask, the levers and the harness's taps. The live adapter and the journey row are built from it.
  */
 import type { SpatialPathChallenge, SpatialPathData } from './SpatialPath';
@@ -33,7 +33,7 @@ export const spatialPathBoss = tapBoss<SpatialPathData, SpatialPathChallenge, Ro
   validate: validateSpatialPathData,
   items: data => data.challenges,
   levers: ROUTE_LEVERS,
-  choice: { ask: c => c.instruction, targets: routeTargets, commit: 'Animate this route' },
+  choice: { ask: c => c.instruction, targets: routeTargets },
   drive: {
     component: 'primitives/visual-primitives/math/SpatialPath.tsx',
     instanceId: 'routes',

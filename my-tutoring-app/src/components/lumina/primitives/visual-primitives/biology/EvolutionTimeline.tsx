@@ -8,6 +8,7 @@ import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../eval
 import type { EvolutionTimelineMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
+import { LuminaIcon } from '../../../ui';
 
 // =============================================================================
 // Data Interface (single source of truth)
@@ -425,7 +426,7 @@ const EvolutionTimeline: React.FC<EvolutionTimelineProps> = ({ data, className }
                     style={{ left: `${pos}%` }}
                     title={`${event.name} (${formatMya(event.mya)})`}
                   >
-                    <span className="text-lg drop-shadow-lg">{config.icon}</span>
+                    <span className="text-lg drop-shadow-lg"><LuminaIcon text={config.icon} /></span>
                     <span className={`text-[9px] font-medium leading-tight max-w-[60px] text-center ${
                       isSelected ? 'text-white' : 'text-slate-400 group-hover:text-slate-200'
                     }`}>
@@ -459,7 +460,7 @@ const EvolutionTimeline: React.FC<EvolutionTimelineProps> = ({ data, className }
               <Card className="bg-slate-800/50 border-white/10">
                 <CardContent className="p-4">
                   <div className="flex items-start gap-3">
-                    <span className="text-2xl">{eventTypeConfig[selectedEvent.type].icon}</span>
+                    <span className="text-2xl"><LuminaIcon text={eventTypeConfig[selectedEvent.type].icon} /></span>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-center gap-2 mb-1">
                         <h4 className="text-slate-100 font-semibold">{selectedEvent.name}</h4>

@@ -2,8 +2,8 @@
  * propulsion-lab's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `propulsionLab.boss.ts`.
  * predict and observe ask what a craft does (moves left, moves right or stays still), a closed choice keyed by code
- * from its engines and place: the learner says it (the tutor judges the words against the key) or taps it and presses
- * Check Answer (the activity judges the tap), so both are SAY_OR_SHOW. experiment sets Test A and Test B and runs them;
+ * from its engines and place: the learner says it (the tutor judges the words against the key) or taps it
+ * (the activity judges the tap at once), so both are SAY_OR_SHOW. experiment sets Test A and Test B and runs them;
  * the activity checks whether the two tests can answer the question.
  */
 import type { PropulsionMiss, PropulsionMode } from './propulsionWorkspace';
@@ -20,8 +20,8 @@ export const propulsionLabCard = defineCard<PropulsionMiss>({
   id: 'propulsion-lab',
   grades: ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
-    predict: { ...SAY_OR_SHOW, moves: 'may instead tap a choice and press Check Answer', misses: PROPULSION_MISSES.predict },
-    observe: { ...SAY_OR_SHOW, moves: 'may instead tap a choice and press Check Answer', misses: PROPULSION_MISSES.observe },
+    predict: { ...SAY_OR_SHOW, moves: 'may instead tap a choice (the tap is the answer)', misses: PROPULSION_MISSES.predict },
+    observe: { ...SAY_OR_SHOW, moves: 'may instead tap a choice (the tap is the answer)', misses: PROPULSION_MISSES.observe },
     experiment: { answer: 'manipulate', judge: 'activity', flow: 'one-at-a-time',
       moves: 'sets Test A and Test B with their engine, place and throttle buttons, then presses Run and check',
       misses: PROPULSION_MISSES.experiment },
