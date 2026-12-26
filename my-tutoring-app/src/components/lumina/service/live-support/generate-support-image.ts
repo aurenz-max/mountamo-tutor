@@ -60,6 +60,7 @@ export const drawSupportImage = (request: SupportImageRequest, fix = ''): Promis
     + 'Draw every stated number of objects EXACTLY. No extra objects, no decoration, no characters, no hands. '
     + 'The one exception to "no letters or numbers" is a specific letter or numeral that the subject names to be shown.'
     + (fix ? ` An earlier drawing was wrong: ${fix} Correct exactly that.` : ''),
+  keep: false,
 });
 
 const checkSchema: Schema = {

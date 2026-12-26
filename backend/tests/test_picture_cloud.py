@@ -34,6 +34,13 @@ class Bucket:
         blob.download_as_bytes = lambda **_: self._up() or self.stored[name][0]
         return blob
 
+    def get_blob(self, name, **_):
+        self._up()
+        if name not in self.stored:
+            return None
+        data, about = self.stored[name]
+        return SimpleNamespace(metadata=about, download_as_bytes=lambda **_: data)
+
 
 def computer(tmp_path, name, bucket):
     library = PictureLibrary((tmp_path / name,), tmp_path / name)
@@ -124,3 +131,63 @@ def test_without_the_bucket_the_folder_still_works(pcs):
     assert home.cloud.sync() is False and home.library.find("goat")
     bucket.down = False
     assert home.cloud.sync() and f"files/{A}" in bucket.stored
+
+
+# ── Pictures drawn for a lesson ──
+
+KEY, JPEG = "a" * 64, b"\xff\xd8\xff scene"
+
+
+def test_a_scene_is_kept_and_another_computer_gets_it(pcs):
+    bucket, home, online = pcs
+    assert home.cloud.scene(KEY) is None
+    assert home.cloud.keep_scene(KEY, JPEG)
+    assert f"scenes/{KEY}.jpg" in bucket.stored
+    assert online.cloud.scene(KEY) == JPEG
+    bucket.down = True
+    assert online.cloud.scene(KEY) == JPEG
+    assert home.cloud.scene("../index") is None and not home.cloud.keep_scene("../index", JPEG)
+
+
+def test_a_scene_kept_while_the_bucket_was_away_is_sent_later(pcs):
+    bucket, home, online = pcs
+    bucket.down = True
+    assert home.cloud.keep_scene(KEY, JPEG) and home.cloud.scene(KEY) == JPEG
+    assert online.cloud.scene(KEY) is None
+    bucket.down = False
+    assert home.cloud.sync() and online.cloud.scene(KEY) == JPEG
+
+
+def test_a_removed_scene_is_drawn_again(pcs):
+    bucket, home, online = pcs
+    home.cloud.keep_scene(KEY, JPEG)
+    bucket.stored[f"scenes/{KEY}.jpg"] = (JPEG, {"removed": "yes"})
+    assert home.cloud.sync() and home.cloud.scene(KEY) is None and online.cloud.scene(KEY) is None
+    home.cloud.keep_scene(KEY, JPEG + b"2")
+    assert online.cloud.scene(KEY) == JPEG + b"2"
+
+
+def test_only_the_generation_server_may_ask_and_only_for_a_jpeg(pcs, monkeypatch):
+    import base64, hashlib, hmac, time
+    from fastapi import FastAPI
+    from fastapi.testclient import TestClient
+    from app.api.endpoints import pictures
+
+    _, home, _ = pcs
+    monkeypatch.setenv("LUMINA_GENERATION_SIGNING_KEY", "k" * 32)
+    monkeypatch.setattr(pictures, "picture_cloud", home.cloud)
+    app = FastAPI()
+    app.include_router(pictures.router, prefix="/api/pictures")
+    client = TestClient(app)
+
+    def ask(path, value, key="k" * 32):
+        path, body, now = f"/api/pictures/scene/{path}", json.dumps(value), str(int(time.time()))
+        sign = hmac.new(key.encode(), f"{path}\n{now}\nBearer t\n{body}".encode(), hashlib.sha256).hexdigest()
+        return client.post(path, content=body, headers={"Content-Type": "application/json", "Authorization": "Bearer t", "x-lumina-time": now, "x-lumina-signature": sign})
+
+    jpeg = base64.b64encode(JPEG).decode()
+    assert ask("find", {"key": KEY}).json() == {"jpeg": None}
+    assert ask("keep", {"key": KEY, "jpeg": jpeg}, key="x" * 32).status_code == 403
+    assert ask("keep", {"key": KEY, "jpeg": base64.b64encode(b"<svg>").decode()}).status_code == 422
+    assert ask("keep", {"key": KEY, "jpeg": jpeg}).json() == {"kept": True}
+    assert ask("find", {"key": KEY}).json() == {"jpeg": jpeg}
