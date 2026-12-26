@@ -40,8 +40,8 @@ act" means for the rows below.
 | `flashcard-deck` | flip, self-mark | **Gains an act: DONE** | Answer before the card turns (pilot above) |
 | `concept-card-grid` | flip 3-4 cards | **Gains an act: BUILT 12-26, needs a browser check** | After the cards: code shows each card's curiosity note or a component with the title blanked; the child taps the card it belongs to. Same helper as the pilot |
 | `annotated-example` | step through a worked example | **Gains an act: BUILT 12-26, needs a browser check** | Faded example: the last step (then the last two) stays hidden until the child picks it from the example's own steps |
-| `species-profile`, `machine-profile` | read a profile | **Gains an act** | Size it up: drag the animal or machine to its real size beside a child, from the profile's own height or length; record the guess before the true size shows |
-| `organism-card` | read a card | **Gains an act** | Put it home: drag the organism to its habitat or its food from three, keyed by the card's own habitat and diet fields |
+| `species-profile`, `machine-profile` | read a profile | **Gains an act: BUILT** (needs Chris's look) | Size it up: drag the animal or machine to its real size beside a child, from the profile's own height or length (`primitives/profile-acts/sizeItUp.ts`); record the guess before the true size shows. Labs `/lumina/lab/species-profile`, `/lumina/lab/machine-profile` (`?pre`) |
+| `organism-card` | read a card | **Gains an act: BUILT** (needs Chris's look) | Put it home: drag the organism to its habitat, then its food, from three, keyed by the card's own habitat and diet fields (`primitives/profile-acts/putItHome.ts`). Lab `/lumina/lab/organism-card` (`?pre`) |
 | `body-system-explorer` | toggle layers, read organ cards | **Becomes canvases** | `food-tube`, `two-loops`, `nerve-path`, `breath-jar` (hopper, human-body). Native stays for systems no canvas has |
 | `bio-process-animator` | play stages, answer checkpoint questions on the text | **Becomes canvases** | New seed `leaf-kitchen` (photosynthesis, 12-26); other processes keep the native until a canvas exists |
 | `life-cycle-sequencer` | order stage cards | **Becomes canvases** (ruled 12-26) | `butterfly-life`, `frog-life` built; new seed `two-babies-grow` (compare two cycles, CS-30's next canvas) |
@@ -52,7 +52,7 @@ act" means for the rows below.
 | `day-night-seasons` | spin a hand-written model | **Becomes canvases** (CS-15) | `spin-earth`, `tilt-seasons` (built) |
 | `image-comparison` | drag a before/after slider | **Stays as an opener** | Lesson rule below |
 | `generative-table`, `formula-card`, `image-panel` | read | **Stays as an opener** | Lesson rule below |
-| `scale-spectrum` | place items on a continuum, nothing kept | **Gains an act** | Record where each item was placed against the generator's own position; small change, no schema change |
+| `scale-spectrum` | read items already placed on a continuum | **Gains an act: BUILT** | The child drags (or taps then taps the bar) each item onto the spectrum before its spot shows; the true spot and the explanation open on drop, and the placements are recorded. Lab `/lumina/lab/scale-spectrum` |
 | `take-home-activity` | screen-free, for a grown-up | **Stays** | The act happens off screen; audience is the grown-up |
 | `graph-board` | plot points | **Stays** (grades 9-12) | Plotting is the act; add an evaluation when a lesson needs a record |
 | `reading-repair-studio` | correct reading errors | **Stays** | Has an act; missing only its evaluation record (filed under principle 9) |

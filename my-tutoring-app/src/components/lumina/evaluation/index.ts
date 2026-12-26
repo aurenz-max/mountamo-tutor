@@ -89,6 +89,10 @@ export type {
   ScaleSpectrumMetrics,
   ConceptCardGridMetrics,
   AnnotatedExampleMetrics,
+  SpeciesProfileMetrics,
+  MachineProfileMetrics,
+  OrganismCardMetrics,
+  SizeGuessRecord,
   // Math metrics
   BalanceScaleMetrics,
   BaseTenBlocksMetrics,

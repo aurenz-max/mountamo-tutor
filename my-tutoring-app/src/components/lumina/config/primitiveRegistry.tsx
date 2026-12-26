@@ -1360,7 +1360,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
     dividerStyle: 'left',
     allowMultiple: true,
     containerClassName: 'max-w-5xl mx-auto mb-20',
-    supportsEvaluation: false, // Display-only reference card
+    supportsEvaluation: true, // Put it home: the child drags it to its home and food before the card says
   },
 
   'species-profile': {
@@ -1370,6 +1370,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
     dividerStyle: 'left',
     allowMultiple: true,
     containerClassName: 'max-w-6xl mx-auto mb-20',
+    supportsEvaluation: true, // Size it up: the child sizes the animal before the profile shows its size
   },
 
   'classification-sorter': {
@@ -1709,7 +1710,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
     dividerStyle: 'left',
     allowMultiple: true,
     containerClassName: 'max-w-6xl mx-auto mb-20',
-    supportsEvaluation: false,
+    supportsEvaluation: true, // Size it up: the child sizes the machine before the profile shows its size
   },
 
   'paper-airplane-designer': {
