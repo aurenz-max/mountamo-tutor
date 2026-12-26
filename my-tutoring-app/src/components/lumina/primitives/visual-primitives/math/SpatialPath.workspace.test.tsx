@@ -32,7 +32,7 @@ const MODES = (getComponentById('spatial-path')?.evalModes ?? []).map(m => m.eva
 const mount = (mode: string) => mountWorkspace({ primitiveId: 'spatial-path', evalMode: mode, instanceId: 'routes',
   data: DATA as unknown as Record<string, unknown> });
 const numberOf = (c: typeof THROUGH, routeId: string) => c.routes.findIndex(r => r.id === routeId) + 1;
-const choose = (h: WorkspaceHarness, n: number) => { h.touch(`route-${n}`); h.press('Animate this route'); };
+const choose = (h: WorkspaceHarness, n: number) => { h.touch(`route-${n}`); h.settle(0); };
 const advance = (h: WorkspaceHarness) => { h.dispatch('advance'); h.confirmVisible(); };
 const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1);
 const green = (h: WorkspaceHarness) => h.view.container.querySelectorAll('path[stroke="#34d399"]').length;
