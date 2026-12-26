@@ -57,6 +57,8 @@ ACTIVE; catalog projection = APPLIED); strike reader-fit #9a; `/ship` slice.
 
 ## Done
 
+- **Films, 2026-12-26.** Segments play as short films of the library's moving drawings, one shot a sentence, following the tutor's voice. See the contract's changelog. Open: a live K and G1 session to check that the shots change with the voice (`useNarration.ts` holds the pace: 0.4 s a word).
+
 - **Tester refactor + USER BROWSER-CONFIRMED 2026-07-16.** `MediaPlayerTester.tsx` rebuilt:
   controls = compact collapsible top bar (auto-hides on generate), primitive renders
   FULL-WIDTH (the old side-by-side layout clipped the two-pane card); canonical-grade

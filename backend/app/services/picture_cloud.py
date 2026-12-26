@@ -4,10 +4,13 @@ the bucket cannot be reached, lessons go on with what the folder has and the nex
 
   files/<hash>.webp    a picture. Its entry for `index.json` is in the file's own metadata, so one listing is the whole catalog
                        and two computers never write the same list.
+  scenes/<key>.jpg     a picture drawn for a lesson (my-tutoring-app service/pictures/drawPicture.ts). The key is a hash of what was
+                       asked for, so the same request gets the same picture. What was asked is not written down.
   orders/<day>/<id>    one per order: what it cost and which words were refused, so the daily limit holds for all computers together.
 
 To take a picture away everywhere, mark it and do not delete it, because a computer that still has it would put it back:
   gcloud storage objects update gs://BUCKET/files/HASH.webp --update-custom-metadata=removed=yes
+The same works for scenes/KEY.jpg. The next lesson that asks for a removed scene has a new one drawn.
 """
 import asyncio
 import json
@@ -27,7 +30,10 @@ from .picture_library import PictureLibrary, index_lock, picture_library, read_i
 logger = logging.getLogger(__name__)
 
 FILE_NAME = re.compile(r"[0-9a-f]{16}\.(?:webp|svg)")
+SCENE_KEY = re.compile(r"[0-9a-f]{64}")
 SYNC_EVERY, SECONDS = 600, 15
+# A child waits for a scene, so a slow bucket is given up on sooner.
+SCENE_SECONDS = 5
 REMEMBER_DAYS = 7
 # On Cloud Run: the disk starts empty and is really memory, and the CPU is taken away once a request has been answered.
 HOSTED = bool(os.environ.get("K_SERVICE"))
@@ -80,6 +86,8 @@ class PictureCloud:
                 there = {b.name.split("/", 1)[1]: b.metadata or {} for b in bucket.list_blobs(prefix="files/", timeout=SECONDS, retry=None)}
                 self._bring_in(there)
                 self._send(bucket, there)
+                if not HOSTED:
+                    self._sync_scenes(bucket)
                 self._read_orders(bucket)
                 return True
             except Exception as e:  # sign-in, network and permission errors come from four libraries; none may stop a lesson
@@ -143,6 +151,75 @@ class PictureCloud:
         except Exception as e:
             logger.warning("[pictures] could not fetch %s: %s", name, type(e).__name__)
             return None
+
+    # ── Pictures drawn for a lesson ──
+
+    @property
+    def _scenes(self) -> Path:
+        return self.library.made / "scenes"
+
+    def scene(self, key: str) -> Optional[bytes]:
+        """The picture drawn for this request before, on this computer or another."""
+        if not SCENE_KEY.fullmatch(key):
+            return None
+        path = self._scenes / f"{key}.jpg"
+        if path.exists():
+            return path.read_bytes()
+        try:
+            bucket = self.bucket()
+            blob = bucket and bucket.get_blob(f"scenes/{key}.jpg", timeout=SCENE_SECONDS, retry=None)
+            if not blob or (blob.metadata or {}).get("removed"):
+                return None
+            data = blob.download_as_bytes(timeout=SCENE_SECONDS, retry=None)
+        except Exception as e:
+            logger.warning("[pictures] could not look for a scene: %s", type(e).__name__)
+            return None
+        self._scene_to_disk(key, data)
+        return data
+
+    def keep_scene(self, key: str, data: bytes) -> bool:
+        """Kept on this computer, and in the bucket when there is one. What the bucket misses now, the next sync sends."""
+        if not SCENE_KEY.fullmatch(key):
+            return False
+        kept = self._scene_to_disk(key, data)
+        try:
+            bucket = self.bucket()
+            if bucket is not None:
+                self._send_scene(bucket, key, data)
+                kept = True
+        except Exception as e:
+            logger.warning("[pictures] a scene did not reach the bucket: %s", type(e).__name__)
+        return kept
+
+    def _scene_to_disk(self, key: str, data: bytes) -> bool:
+        if HOSTED:  # its disk is its memory
+            return False
+        try:
+            self._scenes.mkdir(parents=True, exist_ok=True)
+            beside = self._scenes / f"{key}.{uuid.uuid4().hex}.tmp"
+            beside.write_bytes(data)
+            beside.replace(self._scenes / f"{key}.jpg")
+            return True
+        except OSError as e:
+            logger.warning("[pictures] could not keep a scene on disk: %s", type(e).__name__)
+            return False
+
+    def _send_scene(self, bucket: Any, key: str, data: bytes) -> None:
+        blob = bucket.blob(f"scenes/{key}.jpg")
+        blob.cache_control = "private, max-age=31536000, immutable"
+        blob.upload_from_string(data, content_type="image/jpeg", timeout=SCENE_SECONDS)
+
+    def _sync_scenes(self, bucket: Any) -> None:
+        """Sends the scenes the bucket missed and drops the removed ones. Others' scenes come one at a time, when asked for."""
+        here = {p.stem: p for p in self._scenes.glob("*.jpg")}
+        if not here:
+            return
+        there = {b.name.split("/", 1)[1][:-4]: b.metadata or {} for b in bucket.list_blobs(prefix="scenes/", timeout=SECONDS, retry=None)}
+        for key, path in here.items():
+            if there.get(key, {}).get("removed"):
+                path.unlink(missing_ok=True)
+            elif key not in there:
+                self._send_scene(bucket, key, path.read_bytes())
 
     # ── The daily limit and the refused words, shared ──
 

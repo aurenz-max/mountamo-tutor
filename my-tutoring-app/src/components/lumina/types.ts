@@ -7,6 +7,7 @@ import type { PrimitiveEvaluationResult, WordBuilderMetrics } from './evaluation
 import type { AffixBuildItem } from './primitives/visual-primitives/literacy/affixBuild';
 import type { EvidenceSpec } from './service/agent-kit/evidence';
 import type { PictureView } from './service/pictures/look';
+import type { FilmShot } from './things/film';
 
 export enum GameState {
   IDLE = 'IDLE',
@@ -1361,6 +1362,10 @@ export interface LessonSegment {
   script: string;
   imagePrompt: string;
   pictureView?: PictureView;
+  /** The film that plays while the script is read, one line of it to a shot. Absent on lessons saved before films. */
+  shots?: FilmShot[];
+  /** Things in the film that are the answer to this segment's check: not shown until it is answered. */
+  secrets?: string[];
   knowledgeCheck?: SegmentKnowledgeCheck;  // Optional knowledge check per segment
 }
 

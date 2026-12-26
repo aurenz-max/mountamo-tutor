@@ -91,6 +91,14 @@ Set `LUMINA_PICTURES_BUCKET` in the backend settings to a Google Cloud Storage b
 - The backend signs in with the Firebase admin key if it is there, or else as the account it runs under. That account needs `roles/storage.objectUser` on the bucket. The bucket stays private: pages get files from the backend.
 - To take a picture away everywhere, mark it and do not delete it: `gcloud storage objects update gs://BUCKET/files/HASH.webp --update-custom-metadata=removed=yes`
 
+## Pictures drawn for a lesson
+
+A scene such as "leaders sign a paper in 1776" is asked for by a description, not a word, so it is not in the library above. `drawPicture` (`my-tutoring-app/src/components/lumina/service/pictures/drawPicture.ts`) draws all of these, and each is kept under a hash of its full request: `scenes/<key>.jpg` in the bucket, and in `scenes/` of the folder on disk. The same request, such as a saved lesson opened again, gets the kept picture. A lesson written anew words its requests differently and pays for new ones.
+
+- `POST /api/pictures/scene/find` and `/scene/keep` answer only the generation server, by `LUMINA_GENERATION_SIGNING_KEY`. Without that key, a sign-in or the backend, pictures are drawn and not kept.
+- What was asked is not stored, only its hash. Pictures the live tutor asks for are never kept: they are checked after drawing and may be wrong.
+- To have one drawn again, mark it `removed=yes` as above.
+
 ## Drawings
 
 `assets/pictures-drawn/` holds SVG drawings made here, not by a model at run time. People, faces and gestures are the exception: they are WebP pictures from the image model (`my-tutoring-app/qa/drawings/people`). Each is a small 3D model in `my-tutoring-app/qa/drawings/specs/<id>/`, turned into SVG by `scripts/drawing-make.mjs`. Animals are built from bones and muscles instead of solid pieces, and a moving one is redrawn at every moment. They share the photo record's shape, have ids ending in `-drawing`, and add two forms: `drawing` (still, the default) and `moving`. A set of cards is all drawings or all photographs, and takes turns when both cover it. How to draw one: `.claude/skills/draw-picture/SKILL.md`.
