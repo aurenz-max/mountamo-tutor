@@ -10,6 +10,9 @@ description: >-
 
 # Draw a picture
 
+> Chris's principles 7 and 8 (`PRINCIPLES.md`) are this skill's bar: the kind of picture is chosen by what is taught,
+> one scene never mixes flat and modelled, and every activity that shows the thing should use the drawing.
+
 Free, apart from the last check (under 0.1 cents a drawing). The look (Chris, 2026-12-23) is the one the image model is asked for in
 `service/pictures/look.ts`: a precise drawing of the real thing in its real colours that glows on a night background. The kit does the
 look (`kit/night.mjs`): each piece gets a bright line of its own hue, light gathers where a surface turns away, and a halo runs round

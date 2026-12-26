@@ -12,6 +12,11 @@ description: >-
 
 # Canvas eval
 
+> **Chris's principles** (`PRINCIPLES.md`) are part of the bar. Read the screenshots for principle 7 (one Lumina look:
+> no flat shapes beside modelled drawings, no toy machines, no emoji where a drawing exists) beside an approved canvas
+> (`digger-scoops`, `biscuits-for-the-dog`), and for principles 2 to 5 (no needless Check, no blocked tap, one new idea
+> and hand skill, fits a pre-reader). A miss is a heal, not an advisory.
+
 **Arguments:** `/canvas-eval` (every spec changed since its last sweep) · `/canvas-eval <id>[,<id>]` · `/canvas-eval pilot` · `/canvas-eval all`
 
 The user's play is the promotion gate, and it is the scarce step. This skill's job is to make sure every canvas that

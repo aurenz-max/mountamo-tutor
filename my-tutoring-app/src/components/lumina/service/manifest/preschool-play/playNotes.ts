@@ -11,6 +11,8 @@
  */
 import { authApi } from '@/lib/authApiClient';
 import { onHands, type HandsEvent } from '../../../primitives/visual-primitives/core/agent-canvas/canvasHands';
+import { setCardLines } from '../../childAgent/cardLines';
+import type { PlayCard } from '../../childAgent/playCard';
 import { PLAY_CANVASES } from './playCanvases';
 import { localDate } from './playDayProgress';
 
@@ -34,6 +36,8 @@ export interface PlayNoteGame {
   /** Time spent on it. A pause counts for at most a minute. */
   seconds: number;
   finished: boolean;
+  /** What the child agent wrote for this game (`childAgent/playCard.ts`). `ready`: the child missed that problem, so Pip had the line to say. */
+  card?: { watch: string; from: 'results' | 'plan'; lines: Array<{ problem: string; say: string; ready?: boolean }> };
 }
 
 export interface PlayNote {
@@ -47,6 +51,8 @@ export interface PlayNote {
   games: PlayNoteGame[];
   finished: boolean;
   reaction?: PlayReaction | null;
+  /** The child agent's line on how the session leads to the next ones. */
+  ahead?: string;
 }
 
 const MAX_PAUSE_MS = 60_000;
@@ -130,6 +136,7 @@ export const currentPlayNote = (): PlayNote | null => playing?.note ?? null;
 /** A play session opens: its games in order, none played. */
 export function startPlayNote(studentId: string, day: { id: string; title: string }, canvases: readonly string[]): void {
   const at = new Date();
+  setCardLines([]);
   playing = {
     studentId, last: at.getTime(), ms: {}, wrongHere: new Set(),
     note: {
@@ -138,6 +145,19 @@ export function startPlayNote(studentId: string, day: { id: string; title: strin
     },
   };
   onHands(heard);
+}
+
+/** The child agent's card arrives while the child plays. A card for a session that is over is left out. */
+export function attachCard(noteId: string, card: PlayCard): void {
+  if (playing?.note.id !== noteId) return;
+  const games = playing.note.games.map(g => {
+    const c = card.games.find(x => x.game === g.id);
+    return c ? { ...g, card: { watch: c.watch, from: c.from, lines: c.lines } } : g;
+  });
+  playing.note = { ...playing.note, games, ...(card.ahead ? { ahead: card.ahead } : {}) };
+  setCardLines(card.games);
+  // Opened and not touched yet, it is saved with the first problem.
+  writeLocal(playing.studentId, { ...playing.note, unsaved: true });
 }
 
 function heard(e: HandsEvent): void {
@@ -155,6 +175,7 @@ function heard(e: HandsEvent): void {
     game.tells = true;
     if (game.picks.length < MAX_PICKS && !game.picks.includes(e.what)) game.picks = [...game.picks, e.what];
     playing.wrongHere.add(`${e.canvasId}:${e.problem}`);
+    if (game.card) game.card = { ...game.card, lines: game.card.lines.map(l => (l.problem === e.problem ? { ...l, ready: true } : l)) };
   }
   if (e.kind === 'solved') {
     game.tells = game.tells || e.tells;
@@ -182,6 +203,7 @@ export function closePlayNote(): void {
   const { studentId, note } = playing;
   playing = null;
   onHands(undefined);
+  setCardLines([]);
   if (!note.finished && note.games.some(g => g.moves || g.solved)) void save(studentId, note);
 }
 

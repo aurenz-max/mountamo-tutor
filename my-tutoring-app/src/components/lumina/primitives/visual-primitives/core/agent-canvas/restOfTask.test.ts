@@ -49,3 +49,13 @@ it('reaches the tutor for a preschooler only, and not once the task is solved', 
   expect(canvasScene(curtains, view).facts).not.toHaveProperty('restOfTask');
   expect(canvasScene(curtains, { ...view, preschool: true, solved: true }).facts).not.toHaveProperty('restOfTask');
 });
+
+it('passes the child agent\'s line to the tutor on an open problem, says when the child has missed it, and drops it once solved', () => {
+  const item: CanvasChallenge = { id: 'p1', title: 'Fish', ask: 'Feed the tank that has more fish.', goal: 'the orange tank', proof: [], miss: [], scene: {} };
+  const facts = (view: Partial<Parameters<typeof canvasScene>[1]>) => canvasScene(item, { scene: {}, tries: [], solved: false, ...view }).facts!;
+  expect(facts({}).afterAMiss).toBeUndefined();
+  expect(facts({ afterAMiss: 'Count each tank.' })).toMatchObject({ afterAMiss: 'Count each tank.' });
+  expect(facts({ afterAMiss: 'Count each tank.' }).missed).toBeUndefined();
+  expect(facts({ afterAMiss: 'Count each tank.', missed: true }).missed).toBe('yes');
+  expect(facts({ afterAMiss: 'Count each tank.', missed: true, solved: true }).afterAMiss).toBeUndefined();
+});

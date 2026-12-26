@@ -279,6 +279,19 @@ async def record_play_canvas(
         raise HTTPException(status_code=500, detail=str(e))
 
 
+class PlayCardLine(BaseModel):
+    problem: str = Field(..., max_length=60)
+    say: str = Field(..., max_length=200)
+    ready: Optional[bool] = None  # the child missed that problem, so the tutor had the line to say
+
+
+class PlayNoteGameCard(BaseModel):
+    """What the child agent wrote for one game (lumina/service/childAgent/playCard.ts)."""
+    watch: str = Field("", max_length=240)
+    from_: Literal["results", "plan"] = Field(..., alias="from")
+    lines: List[PlayCardLine] = Field(default_factory=list, max_length=10)
+
+
 class PlayNoteGame(BaseModel):
     """One game of a play session (`PlayNoteGame` in lumina/service/manifest/preschool-play/playNotes.ts)."""
     id: str = Field(..., pattern=r"^[a-z0-9-]{1,60}$")
@@ -292,6 +305,7 @@ class PlayNoteGame(BaseModel):
     tells: bool
     seconds: int = Field(..., ge=0, le=86_400)
     finished: bool
+    card: Optional[PlayNoteGameCard] = None
 
 
 class PlayNote(BaseModel):
@@ -302,6 +316,7 @@ class PlayNote(BaseModel):
     games: List[PlayNoteGame] = Field(..., max_length=12)
     finished: bool
     reaction: Optional[Literal["loved", "too-easy", "too-hard"]] = None
+    ahead: Optional[str] = Field(None, max_length=240)
 
 
 @router.get("/play-notes/{student_id}")
@@ -331,7 +346,11 @@ async def save_play_note(
     """Save one play session's note. The newest version replaces the last."""
     _check_play_access(user_context, student_id)
     try:
-        note = body.model_dump(mode="json")
+        note = body.model_dump(mode="json", by_alias=True)
+        # A note written before the child agent has no card: it is kept as it was sent.
+        note["games"] = [{k: v for k, v in g.items() if not (k == "card" and v is None)} for g in note["games"]]
+        if note.get("ahead") is None:
+            note.pop("ahead", None)
         # Sorted as text, so it is kept in one form whatever clock wrote it.
         note["startedAt"] = body.startedAt.isoformat().replace("+00:00", "Z")
         await service.firestore.save_play_note(student_id, note_id, {**note, "id": note_id})

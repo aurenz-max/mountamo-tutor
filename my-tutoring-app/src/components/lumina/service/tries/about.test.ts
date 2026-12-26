@@ -11,7 +11,7 @@ it('labels every problem of every number, letter and sound game, in a known grou
   const seen = new Set<string>(), bare: string[] = [];
   for (const c of [...CANVAS_LIBRARY, ...CANVAS_PILOT]) {
     const strand = PLAY_CANVASES[c.id]?.strand;
-    if (!strand || !['Number', 'Letters', 'Sounds'].includes(strand)) continue;
+    if (!strand || !['Number', 'Letters', 'Sounds'].includes(strand) && !/^(trace-(?!the)|letter-trails|number-roads)/.test(c.id)) continue;
     const { problems } = await c.load() as { problems: Array<{ params?: Params; teach?: unknown }> };
     for (const [i, p] of Array.from(problems.entries())) {
       const about = aboutProblem(c.id, p.params);
