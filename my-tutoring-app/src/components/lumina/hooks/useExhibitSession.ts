@@ -15,6 +15,8 @@ import { buildPlayDayManifest, buildPlayDayBrief } from '../service/manifest/pre
 import { getPlayDay, playableCanvases } from '../service/manifest/preschool-play/playDays';
 import { loadPlayProgress, localDate, recordPlayDay } from '../service/manifest/preschool-play/playDayProgress';
 import { closePlayNote, startPlayNote } from '../service/manifest/preschool-play/playNotes';
+import { askForCard } from '../service/childAgent/askForCard';
+import { builtGames } from '../service/childAgent/cardPacket';
 import { planPlayDay } from '../service/manifest/preschool-play/playSets';
 import { exhibitFromPackage, type LessonPackage } from '../service/qa/lessonBench/lessonPackage';
 import { setActiveLessonPackage } from '../service/qa/lessonBench/lessonBenchSession';
@@ -238,6 +240,8 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
         if (studentId) {
           void recordPlayDay(studentId, playDay.id, 'started');
           startPlayNote(studentId, playDay, playableCanvases(today, held));
+          // The child starts at once; Pip gets the agent's card for these games when it is written.
+          void askForCard(studentId, builtGames(data.orderedComponents ?? []));
         }
         setExhibit(data);
         setPhase(GameState.PLAYING);

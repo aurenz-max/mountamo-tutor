@@ -12,6 +12,9 @@ description: >-
 
 # Canvas backlog
 
+> Seeds follow Chris's principles (`PRINCIPLES.md`): the child acts, one new idea and one new hand skill per canvas,
+> fit a pre-reader, the picture library for every thing shown.
+
 Free: no model call, no browser, no dev server. One file in, one page out.
 
 | Piece | Path (under `my-tutoring-app/qa/canvas/hopper/`) |
