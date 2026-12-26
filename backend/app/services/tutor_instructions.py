@@ -171,6 +171,8 @@ def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) ->
     which case it is, so it says so. The first run over the boss modes (openai_boss_modes.py) added the rest: she announced help before
     it came, described help that never came, and invited the child to a next task of her own. "" when a script owns the words.
     `alone` leaves out what to do when the child is stuck, for a reply that has no tools (`just_the_facts`).
+    `afterAMiss` is the child agent's line for this problem (lumina/service/childAgent): the one thing to try, checked by code to give
+    nothing away. Left to find one herself, she makes a step up.
     """
     state = state or {}
     task = state.get("task") or {}
@@ -195,8 +197,14 @@ def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) ->
     stuck = (" If they are stuck or ask for help, call pull_lever first and say nothing before it. When its result is visible, say where to "
              "look and one thing to do." if lever else
              " If they are stuck, give a smaller first step. Do not say the screen changed: only a tool result can tell you that.") + short
+    line = "" if lever else str((task.get("demand") or {}).get("afterAMiss") or "")
+    if line:
+        stuck = f" If they are stuck or ask for help, say this in your happy voice: \"{line}\"" + short
     if alone:
         stuck = ""
+    if key and line:
+        return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. If their words match it: {credit} If not, never say yes and "
+                f"never say the right answer. Say only: \"Hmm, not quite! {line}\"" + stuck)
     if key:
         return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. If their words match it: {credit} If not, open with \"Hmm, not quite!\", never say yes, "
                 "give one small thing to try, and never say the right answer, not even to rule it out." + stuck)
@@ -219,11 +227,18 @@ def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) ->
 PAUSE_OPENERS = ("Keep going!", "You can do it!", "Let's go!", "You've got this!")
 
 
-def for_a_pause(state: Optional[Dict[str, Any]], pauses: int = 0) -> str:
+def missed_line(state: Optional[Dict[str, Any]]) -> str:
+    """The child agent's line for the task on screen, once the child has missed it. "" before that, or with no line."""
+    demand = ((state or {}).get("task") or {}).get("demand") or {}
+    return str(demand.get("afterAMiss") or "") if demand.get("missed") else ""
+
+
+def for_a_pause(state: Optional[Dict[str, Any]], pauses: int = 0, said: bool = False) -> str:
     """The note for a preschooler who changed their work and then stopped, in place of `for_your_next_reply`. Asked for a small step from
     what they did, mini made steps up for 6 to 13 seconds: "look for the cookie-looking item", "try sliding it more to the left", for a
     curtain that opens the other way (Shimmer recordings, 2026-12-23). A three year old who paused needs the task again, said with joy.
     Her opener changes with each pause (`pauses` so far), because she copies the one she is given word for word.
+    After a miss she says the child agent's line for this task, once (`said`: she has said it).
     "" when the child answers out loud or the screen has no such task."""
     task = (state or {}).get("task") or {}
     workspace = task.get("workspace") or {}
@@ -236,6 +251,9 @@ def for_a_pause(state: Optional[Dict[str, Any]], pauses: int = 0) -> str:
     if demand.get("restOfTask"):
         return ("The child has stopped for a moment, with part of the task done. Say only this, with joy, and not the task: "
                 f"\"{opener} {demand['restOfTask']}\"")
+    if missed_line(state) and not said:
+        return ("The child tried something that is not it, and has stopped for a moment. Say only this, with joy, and nothing before or after it: "
+                f"\"{opener} {missed_line(state)}\"")
     held = str(demand.get("lastHold") or "none")
     return ("The child has stopped for a moment. Cheer them on with ONE short, happy line, then stop: "
             f"\"{opener}\", then the task in its own words: \"{task['task']}\" "
@@ -290,9 +308,12 @@ def just_the_facts(state: Optional[Dict[str, Any]], grade_level: str, helped: An
         if not right and last.get("correct") is False:
             work = any(demand.get(k) for k in ("shownWork", "lastHold", "restOfTask"))
             young = age_rules(grade_level) in (PRESCHOOL, EARLY)
+            tries = int((task.get("evidence") or {}).get("attemptNumber") or 1)
+            # The child agent's line for this problem, at the first miss. After that the help on the screen and the task say more than it again.
+            if young and tries <= 1 and demand.get("afterAMiss"):
+                return just_the_line(f"{NOT_YET[0]} {demand['afterAMiss']}", grade_level)
             if young and not work and len(task["task"].split()) <= TASK_AGAIN_WORDS:
                 # Nothing to add that the app knows is true: asked for one thing to do, she said "tap the letter S when it pops up".
-                tries = int((task.get("evidence") or {}).get("attemptNumber") or 1)
                 return just_the_line(f"{NOT_YET[(tries - 1) % len(NOT_YET)]} {task['task']}", grade_level)
             counts = " It asks how many, so touching and counting each one is a good step." if _HOW_MANY.search(task["task"]) else ""
             reply = "Their try is not right yet. Say so once, cheerfully, then give one thing to do. " + (
