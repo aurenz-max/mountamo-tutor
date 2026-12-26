@@ -11,6 +11,10 @@ description: >-
   (/canvas-primitive) or a studio plan (/practice-studio), not a native primitive.
 ---
 
+> **Chris's principles** (`PRINCIPLES.md`) bind native primitives too, not only canvases: the child acts, no needless
+> Check, never block a tap, small steps, speech through the boss modes, one Lumina look, the picture library, real
+> records. Any capability run on a primitive also fixes what it finds against them, or files it in that file's Sweep.
+
 ## Route first
 
 | Request | Read |
