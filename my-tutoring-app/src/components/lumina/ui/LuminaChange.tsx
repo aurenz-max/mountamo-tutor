@@ -12,9 +12,10 @@ const TALL = 26;
 /**
  * A change that plays once, stays at its end, and plays again at a tap: a seed grows into a flower. The line under it says what is
  * happening. On a device that asks for less motion the end is shown, with all the steps in words. `change` is an id from
- * `changeIn`; anything else shows nothing. Never show it beside a question about the order of the steps.
+ * `changeIn`; anything else shows nothing. Never show it beside a question about the order of the steps. `bare`: only the picture,
+ * filling the height of its box, for a film that has its own words.
  */
-export const LuminaChange: React.FC<{ change: string; className?: string }> = ({ change, className = '' }) => {
+export const LuminaChange: React.FC<{ change: string; className?: string; bare?: boolean }> = ({ change, className = '', bare = false }) => {
   const it = useMemo(() => changeOf(change), [change]), less = useLessMotion();
   const [film, setFilm] = useState<Blob | null>(null), [src, setSrc] = useState(''), [run, setRun] = useState(1), [live, setLive] = useState(false), [over, setOver] = useState(false), [step, setStep] = useState(0);
   const file = it?.file;
@@ -43,11 +44,13 @@ export const LuminaChange: React.FC<{ change: string; className?: string }> = ({
   if (!it) return null;
   const again = () => { SoundManager.select(); if (over) setOver(false); else setLive(false); };
   const still = <img src={`/changes/${it.still}`} alt={it.says} draggable={false} className="h-full w-full" />;
+  const picture = src && !less ? <LuminaMoves key={src} moving={{ src, over: [0, 0, 1, 1] }} wants={!over} onTap={again} onMoving={setLive} className="h-full w-full">{still}</LuminaMoves> : still;
+  if (bare) return <div data-change={it.id} className={`h-full max-w-full ${className}`} style={{ aspectRatio: it.ratio }}>{picture}</div>;
   return (
     <figure data-change={it.id} className={`mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-white/10 ${className}`} style={{ background: '#0b1224' }}>
       <div className="mx-auto w-full p-4" style={{ maxWidth: `${Math.round(it.ratio * TALL) + 2}rem` }}>
         <div className={`relative w-full ${src ? 'cursor-pointer' : ''}`} style={{ aspectRatio: it.ratio }}>
-          {src && !less ? <LuminaMoves key={src} moving={{ src, over: [0, 0, 1, 1] }} wants={!over} onTap={again} onMoving={setLive} className="h-full w-full">{still}</LuminaMoves> : still}
+          {picture}
         </div>
       </div>
       <figcaption className="flex min-h-[4.5rem] flex-wrap items-center gap-3 border-t border-white/10 px-4 py-3">

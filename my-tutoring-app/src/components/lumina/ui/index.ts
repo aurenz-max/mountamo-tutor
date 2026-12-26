@@ -29,6 +29,7 @@ export { LuminaDrawn, LuminaDrawnSvg, LuminaDrawnText, drawnSetAs, emojiIn, type
 export { loadDrawn, paintCar, paintDrawn, standDrawn } from './drawnCanvas';
 export { LuminaBackdrop, LuminaPlace, LuminaSky, LuminaStage, placeFor, storyPlaceFor, type PartOfDay, type PlaceName } from './LuminaPlace';
 export { LuminaChange } from './LuminaChange';
+export { LuminaFilm, loadFilm } from './LuminaFilm';
 export { fitted, LuminaMoves, type LuminaMovesProps } from './LuminaMoves';
 export { LuminaPicture, type LuminaPictureProps } from './LuminaPicture';
 
