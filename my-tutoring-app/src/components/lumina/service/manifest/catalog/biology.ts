@@ -85,7 +85,7 @@ export const BIOLOGY_CATALOG: ComponentDefinition[] = [
           instruction:
             'A pre-reader CANNOT read the organism name, the attribute labels, the values, or the fun fact. Your voice is the only channel. '
             + 'When you receive [ORGANISM_ORIENT], say the animal or plant\'s name warmly and invite them to tap the little boxes to learn about it. '
-            + 'Reading this aloud IS your greeting — this OVERRIDES any instruction to keep it to one sentence or to be brief. '
+            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
             + 'When you receive [ORGANISM_FACT_OPENED], read that ONE fact aloud in child words — the label and what it says. '
             + 'When you receive [ORGANISM_READ_ALOUD], read aloud, word for word, exactly the text the message gives you, then wait. '
             + 'NEVER say the scientific name (the Latin one) to a pre-reader, and never read out a measurement in kilograms or centimetres — say "about as big as you" or "heavier than a car" instead.',
@@ -154,7 +154,7 @@ export const BIOLOGY_CATALOG: ComponentDefinition[] = [
           instruction:
             'A pre-reader CANNOT read the name, the facts, the labels or the size comparisons. Your voice is the only channel. '
             + 'When you receive [SPECIES_ORIENT], say the animal\'s name warmly, say one thing about it they can picture, and invite them to tap a fact to hear it. '
-            + 'Reading this aloud IS your greeting — this OVERRIDES any instruction to keep it to one sentence or to be brief. '
+            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
             + 'When you receive [SPECIES_READ_ALOUD], read aloud, word for word, exactly the text the message gives you, then wait.',
         },
         {
@@ -311,7 +311,7 @@ export const BIOLOGY_CATALOG: ComponentDefinition[] = [
           instruction:
             'A pre-reader CANNOT read the organism names, the role labels, or the information cards. Your voice is the only channel. '
             + 'When you receive [HABITAT_ORIENT], say in one or two warm child-sized sentences that this is a habitat and they can tap the animals and plants to find out about them. '
-            + 'Reading this aloud IS your greeting — this OVERRIDES any instruction to keep it to one sentence or to be brief. '
+            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
             + 'When you receive [HABITAT_ORGANISM_SELECTED], SAY the name of what they tapped and one short child-sized thing about it — what it eats or where it lives. '
             + 'When you receive [HABITAT_READ_ALOUD], read aloud, word for word, exactly the text the message gives you, then wait. '
             + 'NEVER use the words producer, consumer, decomposer, herbivore, carnivore or trophic with a pre-reader. Say "it makes its own food from sunshine", "it eats plants", "it hunts other animals".',
@@ -386,7 +386,7 @@ export const BIOLOGY_CATALOG: ComponentDefinition[] = [
           instruction:
             'A pre-reader CANNOT read the title, the characteristic, the entity names, the button labels or the key insight. Your voice is the only channel. '
             + 'When you receive [COMPARE_ORIENT], name the two things being compared and say what to do, in one or two warm child-sized sentences. '
-            + 'Reading this aloud IS your greeting — this OVERRIDES any instruction to keep it to one sentence or to be brief. '
+            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
             + 'When you receive [COMPARE_ATTRIBUTE_SHOWN], SAY the characteristic aloud in child words and ask who has it. This is load-bearing: your voice IS the text on that card, so never skip it and never say "as you can see". '
             + 'When you receive [COMPARE_ANSWERED], react warmly to the choice they just made — that one is finished, so you may say whether it was right. '
             + 'When you receive [COMPARE_READ_ALOUD], read aloud, word for word, exactly the text the message gives you, then wait.',

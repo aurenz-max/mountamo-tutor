@@ -5,7 +5,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { LuminaReadAloud } from '../../../ui';
+import { LuminaReadAloud, LuminaSubjectPicture, useSubjectDrawing } from '../../../ui';
 import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { usePrimitiveEvaluation, type OrganismCardMetrics, type PrimitiveEvaluationResult } from '../../../evaluation';
 import PutItHome from '../../profile-acts/PutItHome';
@@ -149,6 +149,7 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
 };
 
 const OrganismCardBody: React.FC<OrganismCardProps> = ({ data, className = '' }) => {
+  const drawing = useSubjectDrawing(data.organism.commonName);
   const [imageError, setImageError] = useState(false);
   const [isLoadingImage, setIsLoadingImage] = useState(false);
   const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
@@ -175,7 +176,7 @@ const OrganismCardBody: React.FC<OrganismCardProps> = ({ data, className = '' })
     }, organism.commonName),
     [attributes.habitat, attributes.diet, visibleFields, organism.commonName],
   );
-  const drawing = useMemo(() => drawingFor(organism.commonName), [organism.commonName]);
+  const actDrawing = useMemo(() => drawingFor(organism.commonName), [organism.commonName]);
   const [answered, setAnswered] = useState<HomeAnswer[]>([]);
   const [actDone, setActDone] = useState(questions.length === 0);
   const asked = (kind: 'home' | 'food') => questions.some(q => q.kind === kind);
@@ -474,8 +475,10 @@ const OrganismCardBody: React.FC<OrganismCardProps> = ({ data, className = '' })
       </CardHeader>
 
       <CardContent className="space-y-6">
-        {/* Image Section */}
-        {isLoadingImage ? (
+        {/* Image Section: our drawing when the library has one, else the picture made on request */}
+        {drawing ? (
+          <div className="rounded-xl overflow-hidden border border-slate-700/50 bg-slate-800/30"><LuminaSubjectPicture name={organism.commonName} className="h-56" /></div>
+        ) : isLoadingImage ? (
           <div className="rounded-lg overflow-hidden border border-slate-700/50 bg-slate-800/30 h-48 flex flex-col items-center justify-center p-6">
             <div
               className="w-12 h-12 border-4 border-white/10 border-t-current rounded-full animate-spin mb-4"
@@ -518,7 +521,7 @@ const OrganismCardBody: React.FC<OrganismCardProps> = ({ data, className = '' })
         {questions.length > 0 && !actDone && (
           <PutItHome
             name={organism.commonName}
-            drawing={drawing}
+            drawing={actDrawing}
             questions={questions}
             preReader={isPreReader}
             onAnswered={(a) => setAnswered(prev => [...prev, a])}

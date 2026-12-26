@@ -550,7 +550,7 @@ export const ENGINEERING_CATALOG: ComponentDefinition[] = [
       aiDirectives: [
         {
           title: 'ACTIVITY START',
-          instruction: 'When [ACTIVITY_START], welcome the student and point out the two pistons and the fluid particles connecting them. Don\'t explain Pascal\'s Law yet — let them discover it.',
+          instruction: 'When [ACTIVITY_START], start at once with what to do, in one short upbeat line, with no welcome: "Push the small piston and watch the big one!" Don\'t explain Pascal\'s Law yet — let them discover it.',
         },
         {
           title: 'ZONE EXPLORED',

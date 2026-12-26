@@ -27,6 +27,7 @@ from app.api.endpoints.lumina_tutor import (
     switch_tail,
 )
 from app.services.session_ledger import classify_cue
+from app.services.tutor_instructions import OPEN_ACTIVITY
 
 
 def test_input_transcription_preserves_empty_final_boundary():
@@ -643,7 +644,7 @@ def test_lesson_prompt_still_announces_the_primitive_switch_channel():
     will hear about activity changes, the wrong channel was deleted."""
     p = _lesson_prompt()
     assert "[PRIMITIVE SWITCH]" in p
-    assert "briefly acknowledge the new activity" in p
+    assert "start the new one at once" in p
 
 
 # ---------------------------------------------------------------------------
@@ -677,11 +678,10 @@ def test_a_warm_reconnect_still_skips_the_greeting():
     assert should_queue_greeting(owns_opening=False, resumption_handle="h-1") is False
 
 
-def test_an_ordinary_surface_on_a_fresh_connect_STILL_GREETS():
-    """SCOPE FENCE, and the one that matters most. curator-brief and every
-    ordinary tutoring surface open with a warm greeting BY DESIGN and it reads
-    well live ("Hey there! I'm ready to help you explore these big machines.").
-    DI-GREET-1 removes that turn only where a script replaces it."""
+def test_an_ordinary_surface_on_a_fresh_connect_still_gets_an_opening_turn():
+    """SCOPE FENCE. Every ordinary tutoring surface still gets a first turn at connect; DI-GREET-1 removes that turn only
+    where a script replaces it. What the turn asks for is OPEN_ACTIVITY (principle 10): the activity starts at once,
+    no "I'm ready to help you explore"."""
     assert should_queue_greeting(owns_opening=False, resumption_handle=None) is True
 
 
@@ -703,12 +703,15 @@ def test_a_pack_that_owns_its_opening_is_not_asked_to_greet():
     assert "quoted line" in tail
 
 
-def test_an_improvising_primitive_still_gets_the_one_sentence_greeting():
-    """REGRESSION GATE (qa/di/BACKLOG.md CTX item, verification (b)): the
-    switch into a non-pack must still acknowledge the new activity."""
+def test_an_improvising_primitive_opens_like_cookie_for_bear():
+    """Principle 10 (PRINCIPLES.md, 2026-12-26): the switch into a non-pack still gets a turn, and that turn starts the
+    activity at once: what to do first, in one short line. No greeting, nothing about Pip, no "tell me about" opener,
+    and no talk of the activity the child just left."""
     tail = switch_tail(owns_opening=False, from_type="ten-frame")
-    assert tail.startswith("Greet the student briefly")
-    assert "ten-frame" in tail
+    assert tail == OPEN_ACTIVITY
+    assert "Give Bear the cookie" in tail
+    assert "No greeting" in tail and "tell me about" in tail
+    assert "ten-frame" not in tail
 
 
 def _held_switch(label="ten-frame"):
@@ -995,3 +998,38 @@ def test_help_on_the_screen_a_solved_example_is_the_tutors_own_turn():
     packet = json.loads(json.dumps(_moment("time-sequencer.sequence-3", "lever")))
     packet["task"]["workspace"]["levers"][0]["say"] = "Look at the little sun on every card!"
     assert 'Say exactly this to the child, every word of it, and nothing else:\n"Look at the little sun' in reply_alone([pulled], packet, "K")["text"]
+
+
+# ── The child agent's line for a problem (lumina/service/childAgent, 2026-12-26) ──────────
+
+LINE = "Touch each fish and count out loud."
+
+
+def test_after_a_miss_a_pause_says_the_agents_line_once_and_then_the_task():
+    s = _paused_state(afterAMiss=LINE, missed="yes")
+    s._state["liveRuntime"]["task"]["itemId"] = "canvas-2"
+    first = s.attach(PAUSED)
+    assert f'"Keep going! {LINE}"' in first and "Give Bear the cookie" not in first[first.index("For your next reply:"):]
+    s.merge({"pause": 1})
+    assert 'in its own words: "Give Bear the cookie."' in s.attach(PAUSED)
+
+
+def test_before_a_miss_the_line_waits():
+    said = _paused_state(afterAMiss=LINE).attach(PAUSED)
+    said = said[said.index("For your next reply:"):]
+    assert LINE not in said and 'in its own words: "Give Bear the cookie."' in said
+
+
+def test_a_checked_miss_gets_the_line_once_and_a_stuck_child_gets_it_when_there_is_no_help_lever():
+    from app.services.tutor_instructions import for_your_next_reply, just_the_facts
+    task = {"task": "Feed the tank that has more fish.", "phase": "checked", "demand": {"afterAMiss": LINE}, "evidence": {"attemptNumber": 1},
+            "workspace": {"progression": "observer", "lastResponse": {"correct": False, "response": "x"}}}
+    assert just_the_facts({"task": task}, "preschool")["text"].endswith(f'"Uh-oh, not yet! Try again! {LINE}"')
+    again = {**task, "evidence": {"attemptNumber": 2}}
+    assert LINE not in json.dumps(just_the_facts({"task": again}, "preschool"))
+    working = {**task, "phase": "working"}
+    assert f'say this in your happy voice: "{LINE}"' in for_your_next_reply({"task": working})
+    lever = {"task": {**working, "workspace": {**working["workspace"], "levers": [{"id": "h1"}]}}, "choices": [{"action": {"operation": "pull_lever"}}]}
+    assert LINE not in for_your_next_reply(lever)
+    spoken = {**working, "workspace": {**working["workspace"], "expectedAnswer": "3"}}
+    assert f'Say only: "Hmm, not quite! {LINE}"' in for_your_next_reply({"task": spoken})

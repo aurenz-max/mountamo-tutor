@@ -421,8 +421,8 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   const trackWork = () => {
     const s = session.getSnapshot(), w = work.current, scene = latest.current.workspace.current;
     // Objects and facts both: Ten Frame, Number Bond and Place Value publish no objects and carry the work in facts.
-    // A lever's note and the practice flag are the host's, not the learner's.
-    const { onScreen: _onScreen, practice: _practice, ...facts } = scene?.facts ?? {};
+    // A lever's note, the practice flag and the child agent's line are the host's, not the learner's.
+    const { onScreen: _onScreen, practice: _practice, afterAMiss: _afterAMiss, ...facts } = scene?.facts ?? {};
     const sig = JSON.stringify([(scene?.objects ?? []).map(o => [o.id, o.label, o.selected, o.group ?? '']), facts]);
     // The task too: a new task on the same item (a taught section, then its check) is the host's change, not work.
     const key = `${currentItem().id}:${s.practice ?? ''}:${currentItem().task}`;

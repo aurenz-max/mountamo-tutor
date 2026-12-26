@@ -1,5 +1,6 @@
 'use client';
 
+import { drawnSet } from '../../../things/things';
 import React, { useState, useMemo, useCallback } from 'react';
 import {
   Accordion,
@@ -16,6 +17,7 @@ import {
   LuminaBadge,
   LuminaPanel,
   LuminaReadAloud,
+  LuminaDrawn, LuminaDrawnSvg,
 } from '../../../ui';
 import {
   usePrimitiveEvaluation,
@@ -130,12 +132,15 @@ export interface VehicleDesignStudioData {
 
 // ─── Constants ───────────────────────────────────────────────────
 
+/** Our drawings of the four kinds (PRINCIPLES.md 7): all of them or none. */
+const DOMAIN_DRAWN_OF = (icons: Record<string, string>) => drawnSet(Object.values(icons));
 const DOMAIN_ICONS: Record<string, string> = {
   land: '🚗',
   sea: '🚢',
   air: '✈️',
   amphibious: '🦆',
 };
+const DOMAIN_DRAWN = DOMAIN_DRAWN_OF(DOMAIN_ICONS);
 
 const DOMAIN_ACCENTS: Record<string, 'amber' | 'blue' | 'cyan' | 'emerald'> = {
   land: 'amber',
@@ -311,9 +316,7 @@ function SimulationAnimation({ domain, onComplete }: { domain: string; onComplet
       {/* Progress bar */}
       <rect x={0} y={50} width={progress * 320} height={4} rx={2} fill="#38BDF8" opacity={0.6} />
       {/* Vehicle */}
-      <text x={vehicleX} y={45 + bounce} fontSize="28" textAnchor="middle">
-        {icon}
-      </text>
+      <LuminaDrawnSvg set={DOMAIN_DRAWN} emoji={icon} x={vehicleX} y={33 + bounce} size={28} />
       {/* Speed lines */}
       {progress > 0.1 && (
         <>
@@ -660,7 +663,7 @@ const VehicleDesignStudio: React.FC<VehicleDesignStudioProps> = ({ data, classNa
       {/* Header */}
       <div className="flex items-center gap-4 mb-8 justify-center">
         <div className="w-12 h-12 rounded-xl bg-indigo-500/20 flex items-center justify-center border border-indigo-500/30 shadow-[0_0_20px_rgba(99,102,241,0.2)]">
-          <span className="text-2xl">{DOMAIN_ICONS[domain]}</span>
+          <span className="text-2xl"><LuminaDrawn set={DOMAIN_DRAWN} emoji={DOMAIN_ICONS[domain]} /></span>
         </div>
         <div className="text-left">
           <h2 className="text-2xl font-bold text-white tracking-tight">{title}</h2>

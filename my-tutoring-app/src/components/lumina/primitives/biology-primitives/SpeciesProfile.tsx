@@ -7,7 +7,8 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { SoundManager } from '../../utils/SoundManager';
-import { LuminaReadAloud } from '../../ui';
+import { LuminaDrawn, LuminaReadAloud, LuminaSubjectPicture, useSubjectDrawing } from '../../ui';
+import { drawnSet } from '../../things/things';
 import { useLuminaAI } from '../../hooks/useLuminaAI';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult, type SpeciesProfileMetrics } from '../../evaluation';
 import SizeItUp, { type SizeResult } from '../profile-acts/SizeItUp';
@@ -117,6 +118,7 @@ const DIET_ICONS = {
 };
 
 const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' }) => {
+  const drawing = useSubjectDrawing(data.commonName);
   const [imageError, setImageError] = useState(false);
   const [isLoadingImage, setIsLoadingImage] = useState(false);
   const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
@@ -135,7 +137,7 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
     () => firstSize([[stats?.height, 'height'], [stats?.length, 'length'], [stats?.heightComparison, 'height']]),
     [stats?.height, stats?.length, stats?.heightComparison],
   );
-  const drawing = React.useMemo(() => drawingFor(data.commonName), [data.commonName]);
+  const actDrawing = React.useMemo(() => drawingFor(data.commonName), [data.commonName]);
   const [sizeResult, setSizeResult] = useState<SizeResult | null>(null);
   const sizeShown = !trueSize || sizeResult !== null;
   const resolvedInstanceId = data.instanceId || `species-profile-${data.commonName}`;
@@ -301,7 +303,7 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
             <SizeItUp
               name={data.commonName}
               size={trueSize}
-              drawing={drawing}
+              drawing={actDrawing}
               preReader={isPreReader}
               onDone={onSized}
               say={(m) => sendText(m, { silent: true })}
@@ -315,8 +317,10 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
 
           {/* Left Column: Image & Ecological Role */}
           <div className="space-y-4">
-            {/* Image Section */}
-            {isLoadingImage ? (
+            {/* Image Section: our drawing when the library has one, else the picture made on request */}
+            {drawing ? (
+              <SpotlightCard color={colors.rgb}><div className="rounded-xl overflow-hidden bg-black/40 border border-white/10"><LuminaSubjectPicture name={data.commonName} className="h-72" /></div></SpotlightCard>
+            ) : isLoadingImage ? (
               <SpotlightCard color={colors.rgb}>
                 <div className="glass-panel rounded-xl flex flex-col items-center justify-center min-h-[300px] p-8">
                   <div
@@ -460,7 +464,7 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
                         <div className="flex items-center gap-2">
                           <Utensils className={`w-5 h-5 ${colors.text}`} />
                           <span className={`font-bold ${colors.text}`}>Diet & Behavior</span>
-                          <span className="text-2xl ml-2">{DIET_ICONS[data.diet.type]}</span>
+                          <span className="text-2xl ml-2"><LuminaDrawn set={drawnSet([DIET_ICONS[data.diet.type]])} emoji={DIET_ICONS[data.diet.type]} /></span>
                         </div>
                       </AccordionTrigger>
                       <AccordionContent className="px-4 pb-4">

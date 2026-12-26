@@ -132,3 +132,17 @@ def test_another_childs_notes_and_bad_notes_are_refused(client):
     for bad in ({"reaction": "meh"}, {"games": [{**GAME, "picks": ["x" * 121]}]}, {"startedAt": "last night"}):
         assert client.put("/play-notes/7/n1", json={**NOTE, **bad}).status_code == 422
     assert client.get("/play-notes/7").json()["notes"] == []
+
+
+def test_a_note_keeps_the_child_agents_card(client):
+    card = {"watch": "Watch whether she counts each fish once.", "from": "results",
+            "lines": [{"problem": "canvas-1", "say": "Touch each fish and count out loud.", "ready": True}]}
+    note = {**NOTE, "games": [{**GAME, "card": card}], "ahead": "Counting to five comes next."}
+    assert client.put("/play-notes/7/n1", json=note).status_code == 200
+    saved = client.get("/play-notes/7").json()["notes"][0]
+    assert saved["games"][0]["card"] == card and saved["ahead"] == "Counting to five comes next."
+    assert client.put("/play-notes/7/n2", json=NOTE).status_code == 200
+    plain = next(n for n in client.get("/play-notes/7").json()["notes"] if n["id"] == "n2")
+    assert "card" not in plain["games"][0] and "ahead" not in plain
+    bad = {**card, "lines": [{"problem": "canvas-1", "say": "x" * 201}]}
+    assert client.put("/play-notes/7/n3", json={**NOTE, "games": [{**GAME, "card": bad}]}).status_code == 422

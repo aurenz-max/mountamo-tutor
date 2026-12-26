@@ -93,7 +93,7 @@ export const CORE_CATALOG: ComponentDefinition[] = [
           instruction:
             'When you receive [CARD_FLIPPED], introduce the concept on the card the student just flipped. '
             + 'Mention the title and briefly highlight what to look for in the definition and component breakdown. '
-            + 'If this is the first card the student explores, welcome them to the concept cards section. '
+            + 'No welcome or greeting, even on the first card: start with the card (principle 10). '
             + 'Keep it to 1-2 conversational sentences.',
         },
         {

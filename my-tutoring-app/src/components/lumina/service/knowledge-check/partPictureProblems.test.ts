@@ -3,7 +3,7 @@ import { describe, expect, it, vi, beforeEach } from 'vitest';
 const { generateContent } = vi.hoisted(() => ({ generateContent: vi.fn() }));
 vi.mock('../aiClient', () => ({ ai: { models: { generateContent } } }));
 
-import { partSpots, partQuestions } from '../../things/partQuestions';
+import { askableThings, partSpots, partQuestions } from '../../things/partQuestions';
 import { knowledgeCheckOracle } from '../qa/oracles/knowledge-check';
 import { knowledgeCheckItems, knowledgeCheckKey, knowledgeCheckScene, knowledgeCheckAsk } from '../../primitives/knowledgeCheckWorkspace';
 import type { MultipleChoiceProblemData } from '../../types';
@@ -12,6 +12,7 @@ import { viewedThing } from '../../things/views';
 import { partPictureProblem, partPicturesFor } from './partPictureProblems';
 
 const all = partQuestions('excavator');
+const everyThing = askableThings().flatMap(partQuestions);
 const opts = { topic: 'How excavators work', gradeLevel: 'elementary' };
 
 beforeEach(() => { generateContent.mockReset(); });
@@ -54,6 +55,32 @@ it("reads a part from its colour on the drawing: a shaded boom may be the engine
   expect(names([133, 60, 169, 255])).toEqual(['Bucket']);
   expect(names([200, 205, 212, 255])).toEqual([]);
   expect(names([133, 60, 169, 20])).toEqual([]);
+});
+
+describe('every thing with part questions', () => {
+  it('has them for machines, animals, plants and places, and every one of its things has some', () => {
+    expect(askableThings().length).toBeGreaterThanOrEqual(25);
+    for (const thing of askableThings()) expect(partQuestions(thing).length, thing).toBeGreaterThanOrEqual(2);
+  });
+  it.each(everyThing.map(q => [`${q.thing} ${q.view} ${q.answer}`, q] as const))('%s: on the drawing, two to rule out, and the ask never says it', (_, q) => {
+    expect(partSpots(q.thing, q.view, q.parts)).toHaveLength(q.parts.length);
+    expect(q.parts).toContain(q.answer);
+    expect(q.far).toHaveLength(2);
+    expect(q.parts).toEqual(expect.arrayContaining([...q.far]));
+    expect(q.far).not.toContain(q.answer);
+    expect(q.parts.length).toBeLessThanOrEqual(5);
+    expect(q.ask.toLowerCase()).not.toMatch(new RegExp(`\\b${q.answer.toLowerCase()}\\b`));
+    const p = partPictureProblem(q, 'elementary', 'x');
+    expect(knowledgeCheckOracle.verify({ problems: [p] }, { gradeLevel: 'Grade 2' } as never).violations).toEqual([]);
+  });
+  it('no two questions of one view ask the same thing', () => {
+    const keys = everyThing.map(q => `${q.thing}|${q.view}|${q.ask}`);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+  it.each([['The parts of a bulldozer', 'bulldozer'], ['How a frog swims and jumps', 'frog'], ['Fire trucks', 'fire-truck'], ['Parts of a tree', 'tree']])('%s gets a %s picture', (topic, thing) => {
+    const [p] = partPicturesFor([topic], { ...opts, topic });
+    expect((p?.visual as { data: { thing: string } } | undefined)?.data.thing).toBe(thing);
+  });
 });
 
 describe('which lessons get one', () => {

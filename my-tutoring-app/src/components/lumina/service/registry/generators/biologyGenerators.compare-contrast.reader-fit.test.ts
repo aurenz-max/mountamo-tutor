@@ -176,11 +176,12 @@ describe('bio-compare-contrast — catalog scaffold reaches a non-reader', () =>
     expect(entry?.tutoring).toBeTruthy();
   });
 
-  it('carries a PRE-READER READ-ALOUD directive that overrides the lesson one-sentence cap', () => {
+  it('carries a PRE-READER READ-ALOUD directive whose orient line is the whole opening (principle 10)', () => {
     const directives = entry?.tutoring?.aiDirectives ?? [];
     const preReader = directives.find((d) => /PRE-READER READ-ALOUD/i.test(d.title));
     expect(preReader).toBeTruthy();
-    expect(preReader?.instruction).toMatch(/OVERRIDES any instruction to keep it to one sentence/i);
+    expect(preReader?.instruction).toMatch(/This line IS the opening/);
+    expect(preReader?.instruction).toMatch(/say it whole, with no greeting before it/);
   });
 
   it('forbids giving away which side a characteristic belongs on, including by elimination', () => {

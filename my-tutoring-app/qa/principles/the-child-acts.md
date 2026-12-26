@@ -55,7 +55,7 @@ act" means for the rows below.
 | `scale-spectrum` | read items already placed on a continuum | **Gains an act: BUILT** | The child drags (or taps then taps the bar) each item onto the spectrum before its spot shows; the true spot and the explanation open on drop, and the placements are recorded. Lab `/lumina/lab/scale-spectrum` |
 | `take-home-activity` | screen-free, for a grown-up | **Stays** | The act happens off screen; audience is the grown-up |
 | `graph-board` | plot points | **Stays** (grades 9-12) | Plotting is the act; add an evaluation when a lesson needs a record |
-| `reading-repair-studio` | correct reading errors | **Stays** | Has an act; missing only its evaluation record (filed under principle 9) |
+| `reading-repair-studio` | correct reading errors | **Stays** | Has an act; judged by the tutor since PR 235 |
 | `drawer-*` (18) | change one thing and watch the world answer | **Stays** | Ungraded by design: the tap changes the world (cause chain, chance run, cycle wheel). They open from a block that has its own act |
 | `fact-file`, `vocabulary-explorer`, `how-it-works`, `timeline-explorer`, `foundation-explorer`, `comparison-panel`, `feature-exhibit`, `bio-compare-contrast` | read, then a check | **Stays** | The content closes and a check built by code from it follows, and it is recorded. These are the fallback for topics with no canvas |
 | `fast-fact`, `knowledge-check` | answer | **Stays** | Recall and assessment are the act |

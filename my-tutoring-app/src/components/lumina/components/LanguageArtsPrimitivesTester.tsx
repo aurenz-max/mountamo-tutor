@@ -23,7 +23,6 @@ import OpinionBuilder from '../primitives/visual-primitives/literacy/OpinionBuil
 import RevisionWorkshop from '../primitives/visual-primitives/literacy/RevisionWorkshop';
 // SL: Speaking & Listening
 import ReadAloudStudio from '../primitives/visual-primitives/literacy/ReadAloudStudio';
-import ReadingRepairStudio from '../primitives/visual-primitives/literacy/ReadingRepairStudio';
 // L: Language
 import SentenceBuilder from '../primitives/visual-primitives/literacy/SentenceBuilder';
 import ContextCluesDetective from '../primitives/visual-primitives/literacy/ContextCluesDetective';
@@ -73,7 +72,6 @@ type PrimitiveType =
   | 'text-structure-analyzer' | 'evidence-finder'
   | 'paragraph-architect' | 'story-planner' | 'opinion-builder' | 'revision-workshop'
   | 'read-aloud-studio'
-  | 'reading-repair-studio'
   | 'sentence-builder' | 'context-clues-detective' | 'figurative-language-finder' | 'spelling-pattern-explorer'
   | 'rhyme-studio'
   | 'sound-swap' | 'phoneme-explorer' | 'syllable-clapper'
@@ -132,7 +130,6 @@ const PRIMITIVE_OPTIONS: PrimitiveOption[] = [
   { value: 'revision-workshop', label: 'Revision Workshop', icon: '🔧', topic: 'Strengthening word choice in a draft', strand: 'W', wave: 4 },
   // ===== SL: Speaking & Listening =====
   { value: 'read-aloud-studio', label: 'Read Aloud Studio', icon: '🎙️', topic: 'Fluency practice with model reading', strand: 'SL', wave: 4 },
-  { value: 'reading-repair-studio', label: 'Reading Repair Studio', icon: '📖', topic: 'Checking my reading using letters and sentence meaning', strand: 'RF', wave: 4 },
   { value: 'story-talk', label: 'Story Talk', icon: '👂', topic: 'A squirrel hides an acorn', strand: 'SL', wave: 5 },
   { value: 'story-ribbon', label: 'Story Ribbon', icon: '🎗️', topic: 'Tell a connected story from three picture moments', strand: 'SL', wave: 6 },
   // ===== L: Language =====
@@ -258,9 +255,6 @@ const PrimitiveRenderer: React.FC<{
       return <OpinionBuilder data={{ ...(data as Parameters<typeof OpinionBuilder>[0]['data']), instanceId }} />;
     case 'revision-workshop':
       return <RevisionWorkshop data={{ ...(data as Parameters<typeof RevisionWorkshop>[0]['data']), instanceId }} />;
-    case 'reading-repair-studio':
-      return <ReadingRepairStudio data={{ ...(data as Parameters<typeof ReadingRepairStudio>[0]['data']),
-        instanceId: 'reading-repair-studio-tester' }} onEvaluationSubmit={onEvaluationSubmit} />;
     case 'read-aloud-studio':
       return <ReadAloudStudio data={{ ...(data as Parameters<typeof ReadAloudStudio>[0]['data']), instanceId }} />;
     case 'sentence-builder':
@@ -842,14 +836,12 @@ const LanguageArtsPrimitivesTesterContent: React.FC<LanguageArtsPrimitivesTester
   const [generationKey, setGenerationKey] = useState(0);
   const [error, setError] = useState<string | null>(null);
   const [tutorPanelOpen, setTutorPanelOpen] = useState(true);
-  const [repairEvidence, setRepairEvidence] = useState<PrimitiveEvaluationResult | null>(null);
 
   const selectedOption = PRIMITIVE_OPTIONS.find((p) => p.value === selectedPrimitive);
   const previewInstanceId = `la-helper-${selectedPrimitive}-${generationKey}`;
 
   const handleEvaluationSubmit = (result: PrimitiveEvaluationResult) => {
     console.log('Evaluation submitted:', result);
-    if (result.metrics.type === 'reading-repair-studio') setRepairEvidence(result);
   };
 
   // Look up eval modes from the catalog for the selected primitive
@@ -857,7 +849,6 @@ const LanguageArtsPrimitivesTesterContent: React.FC<LanguageArtsPrimitivesTester
   const evalModes: EvalModeDefinition[] = catalogEntry?.evalModes ?? [];
 
   const handleGenerate = async () => {
-    setRepairEvidence(null);
     setIsGenerating(true);
     setError(null);
     setGeneratedData(null);
@@ -1034,8 +1025,8 @@ const LanguageArtsPrimitivesTesterContent: React.FC<LanguageArtsPrimitivesTester
             {evalModes.length > 0 && (
               <div>
                 <label className="block text-xs font-medium text-slate-400 mb-2 uppercase tracking-wider">
-                  {selectedPrimitive === 'reading-repair-studio' ? 'Practice task' : 'Difficulty Mode'}
-                  {selectedPrimitive !== 'reading-repair-studio' && <span className="text-slate-600 font-normal ml-1">(IRT)</span>}
+                  Difficulty Mode
+                  <span className="text-slate-600 font-normal ml-1">(IRT)</span>
                 </label>
                 <div className="space-y-1">
                   {/* Auto option */}
@@ -1115,17 +1106,6 @@ const LanguageArtsPrimitivesTesterContent: React.FC<LanguageArtsPrimitivesTester
             {/* Evaluation Results */}
             <div className="pt-4 border-t border-slate-700">
               <EvaluationResultsPanel />
-              {selectedPrimitive === 'reading-repair-studio' && repairEvidence?.metrics.type === 'reading-repair-studio' && (
-                <div className="mt-3 space-y-1 text-xs text-slate-300">
-                  <p>Provisional evidence — no mastery update</p>
-                  <p>First read accurate: {repairEvidence.metrics.accurateFirstReadCount}</p>
-                  <p>Independent repairs: {repairEvidence.metrics.independentRepairCount}</p>
-                  <p>Supported repairs: {repairEvidence.metrics.supportedRepairCount}</p>
-                  <p>Unresolved: {repairEvidence.metrics.unresolvedErrorCount}</p>
-                  <p>Unscored: {repairEvidence.metrics.unassessableCount}</p>
-                  <details><summary>Evidence ledger</summary><pre className="whitespace-pre-wrap">{JSON.stringify(repairEvidence.studentWork, null, 2)}</pre></details>
-                </div>
-              )}
             </div>
           </div>
         </div>
@@ -1198,7 +1178,7 @@ const LanguageArtsPrimitivesTesterContent: React.FC<LanguageArtsPrimitivesTester
 
         {/* Right Panel - AI Tutor */}
         {/* A bound family's preview opens its own workspace session; a second tutor would talk over it. */}
-        {tutorPanelOpen && selectedPrimitive !== 'reading-repair-studio'
+        {tutorPanelOpen
           && !(generatedData != null && testerBinds(selectedPrimitive, previewInstanceId, selectedEvalMode, generatedData)) && (
           <div className="w-full lg:w-80 border-l border-slate-800 bg-slate-900/30 backdrop-blur flex-shrink-0 flex flex-col">
             <AITutorPanel

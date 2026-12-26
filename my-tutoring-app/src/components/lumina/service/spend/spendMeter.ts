@@ -76,13 +76,14 @@ let day = '';
 let offset = 0;
 let partial = '';
 const totals: Record<SpendSource, number> = { agent: 0, harness: 0, app: 0 };
+let labels: Record<string, number> = {};
 
 function refresh(): void {
   const today = pstDate();
   const file = join(LEDGER_DIR, `${today}.jsonl`);
   const size = existsSync(file) ? statSync(file).size : 0;
   // A new day, or a ledger someone trimmed by hand: start the count over from the file.
-  if (today !== day || size < offset) { day = today; offset = 0; partial = ''; totals.agent = totals.harness = totals.app = 0; }
+  if (today !== day || size < offset) { day = today; offset = 0; partial = ''; totals.agent = totals.harness = totals.app = 0; labels = {}; }
   if (size <= offset) return;
   const fd = openSync(file, 'r');
   try {
@@ -94,8 +95,9 @@ function refresh(): void {
     for (const line of lines) {
       if (!line) continue;
       try {
-        const row = JSON.parse(line) as { source: SpendSource; usd: number };
+        const row = JSON.parse(line) as { source: SpendSource; usd: number; label?: string };
         if (row.source in totals) totals[row.source] += row.usd;
+        if (row.label) labels[row.label] = (labels[row.label] ?? 0) + row.usd;
       } catch { /* a torn line from a concurrent writer */ }
     }
   } finally { closeSync(fd); }
@@ -104,6 +106,12 @@ function refresh(): void {
 export function spentToday(): Record<SpendSource, number> {
   try { refresh(); } catch { /* fail open */ }
   return { ...totals };
+}
+
+/** What the calls under one label spent today, whoever made them: a feature with its own small daily limit reads it. */
+export function spentOnToday(label: string): number {
+  try { refresh(); } catch { /* fail open */ }
+  return labels[label] ?? 0;
 }
 
 function cap(name: string, fallback: number | null): number | null {
