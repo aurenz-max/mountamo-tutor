@@ -15,6 +15,10 @@ const nextConfig = {
     cpus: 2,
     // A native binary, one per platform: webpack must leave it alone so the server loads the right one.
     serverComponentsExternalPackages: ['@resvg/resvg-js'],
+    // The canvas author's test stage reads pictures from public/, so tracing copies the whole folder (over 150 MB)
+    // into every function that imports it. Vercel then splits the routes to stay under its size limit and passes the
+    // Hobby plan's 12 functions. The CDN serves public/, and the stage needs Chromium, which Vercel does not have.
+    outputFileTracingExcludes: desktop.output ? {} : { '/api/**': ['./public/**'] },
   },
   eslint: {
     ignoreDuringBuilds: true,
