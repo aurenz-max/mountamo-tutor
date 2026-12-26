@@ -15,6 +15,15 @@ it('lets a short step through, and stops one that praises, judges, points or giv
   expect(lineFault('Touch each fish and count out loud.', ask, secret)).toBeNull();
   expect(lineFault("Let's look at every tank before you pick.", ask, secret)).toBeNull();
   expect(lineFault('Say the first sound slowly.', 'What sound does sun start with?', [])).toBeNull();
+  expect(lineFault('Move one ball at a time, counting each as it goes in.', ask, [])).toBeNull();
+  expect(lineFault('Look at every signpost and find the one that looks just like this.', ask, [])).toBeNull();
+  expect(lineFault("Look at what's inside first, then count each ball you add.", ask, [])).toBeNull();
+  expect(lineFault('Put one ball in.', ask, [])).toBe('says "one"');
+  expect(lineFault('Look at the first tank.', ask, [])).toBe('says "first"');
+  // A word of the answer side that is also on the screen before it is solved, or in the game's name, is the tutor's to say.
+  expect(lineFault('Touch each ball as you count.', 'Fill the rocket.', [{ goal: 'exactly 3 balls' }])).toBe('says "ball", which the ask does not');
+  expect(lineFault('Touch each ball as you count.', 'Fill the rocket.', [{ goal: 'exactly 3 balls' }], [{ ballsIn: 0 }])).toBeNull();
+  expect(lineFault('Think of a hat.', 'Which picture rhymes with cat?', ['hat'], ['Rhyme Pairs', { cards: 'hidden' }])).toMatch(/hat/);
   expect(lineFault('Good try! Count again.', ask, secret)).toBe('praises');
   expect(lineFault('That answer is wrong.', ask, secret)).toMatch(/answer/);
   expect(lineFault('Look at the left tank.', ask, secret)).toBe('says "left"');
