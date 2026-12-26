@@ -86,6 +86,10 @@ export type {
   ComparisonPanelMetrics,
   FeatureExhibitMetrics,
   FlashcardDeckMetrics,
+  SpeciesProfileMetrics,
+  MachineProfileMetrics,
+  OrganismCardMetrics,
+  SizeGuessRecord,
   // Math metrics
   BalanceScaleMetrics,
   BaseTenBlocksMetrics,

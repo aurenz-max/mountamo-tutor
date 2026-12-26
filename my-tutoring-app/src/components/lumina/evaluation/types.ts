@@ -608,6 +608,44 @@ export interface FlashcardDeckMetrics extends BasePrimitiveMetrics {
   answers: Array<{ cardId: string; term: string; chosenId: string; correct: boolean; attempt: number }>;
 }
 
+// --- Profile acts (PRINCIPLES.md principle 1): species profile, machine profile, organism card ---
+
+/** Size it up: the child dragged the thing to the size they thought, before the profile showed its real size. */
+export interface SizeGuessRecord {
+  /** Which size the profile gives and the child judged. */
+  dimension: 'height' | 'length';
+  guessMetres: number;
+  trueMetres: number;
+  /** guess / true: 2 means the child made it twice as big. */
+  ratio: number;
+  /** Within a factor of `tolerance` either way. */
+  withinTolerance: boolean;
+  tolerance: number;
+  /** `measure`: the profile gave a number and unit; `comparison`: "as tall as a door", read by code. */
+  sizeSource: 'measure' | 'comparison';
+  /** The profile's own words for the size. */
+  sizeText: string;
+}
+
+export interface SpeciesProfileMetrics extends BasePrimitiveMetrics, SizeGuessRecord {
+  type: 'species-profile';
+  commonName: string;
+}
+
+export interface MachineProfileMetrics extends BasePrimitiveMetrics, SizeGuessRecord {
+  type: 'machine-profile';
+  machineName: string;
+}
+
+/** Put it home: the child dragged the organism to its home, then its food, each from three, before the card said. */
+export interface OrganismCardMetrics extends BasePrimitiveMetrics {
+  type: 'organism-card';
+  organismName: string;
+  questions: number;
+  correct: number;
+  answers: Array<{ kind: 'home' | 'food'; answerId: string; chosenId: string; correct: boolean; how: 'drag' | 'tap'; fieldText: string }>;
+}
+
 export interface FeatureExhibitMetrics extends BasePrimitiveMetrics {
   type: 'feature-exhibit';
 
@@ -4139,6 +4177,9 @@ export type PrimitiveMetrics =
   | ComparisonPanelMetrics
   | FeatureExhibitMetrics
   | FlashcardDeckMetrics
+  | SpeciesProfileMetrics
+  | MachineProfileMetrics
+  | OrganismCardMetrics
 
   // Math
   | BalanceScaleMetrics

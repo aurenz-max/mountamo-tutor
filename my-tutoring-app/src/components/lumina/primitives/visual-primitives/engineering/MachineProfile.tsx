@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { drawPicture } from '../../../service/lessonApi';
 import { Wrench, Gauge, Zap, Clock, Globe, Ruler, Sparkles, Cog, History as HistoryIcon, Image as ImageIcon, ArrowRight } from 'lucide-react';
 import { SpotlightCard } from '../../../components/SpotlightCard';
@@ -14,6 +14,10 @@ import {
   surface,
 } from '../../../ui';
 import { SoundManager } from '../../../utils/SoundManager';
+import { useLuminaAI } from '../../../hooks/useLuminaAI';
+import { usePrimitiveEvaluation, type MachineProfileMetrics, type PrimitiveEvaluationResult } from '../../../evaluation';
+import SizeItUp, { type SizeResult } from '../../profile-acts/SizeItUp';
+import { SIZE_TOLERANCE, drawingFor, firstSize } from '../../profile-acts/sizeItUp';
 
 // ============================================================================
 // Data Interfaces (Single Source of Truth)
@@ -68,6 +72,13 @@ export interface MachineProfileData {
   realWorldConnections?: string[];
   relatedMachines?: string[];
   gradeBand?: 'K-2' | '3-5';
+  // Evaluation props, injected by the renderer (`supportsEvaluation`).
+  instanceId?: string;
+  skillId?: string;
+  subskillId?: string;
+  objectiveId?: string;
+  exhibitId?: string;
+  onEvaluationSubmit?: (result: unknown) => void;
 }
 
 // ============================================================================
@@ -89,6 +100,12 @@ const CATEGORY_COLORS = {
   bicycle: { text: 'text-green-300', accent: '#86efac', rgb: '134, 239, 172' },
   construction: { text: 'text-yellow-300', accent: '#fde047', rgb: '253, 224, 71' },
   spacecraft: { text: 'text-violet-300', accent: '#c084fc', rgb: '192, 132, 252' },
+};
+
+/** A machine's drawing when its own name finds none ("Boeing 747" is a jet). */
+const CATEGORY_DRAWING: Record<string, string> = {
+  airplane: 'airplane', helicopter: 'helicopter', car: 'car', train: 'locomotive', ship: 'ship', truck: 'truck',
+  submarine: 'submarine', bicycle: 'bike', construction: 'excavator', spacecraft: 'rocket',
 };
 
 const FACT_ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
@@ -116,6 +133,78 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
 
   const category = data.category || 'airplane';
   const colors = CATEGORY_COLORS[category];
+  const isPreReader = data.gradeBand === 'K-2';
+
+  // Size it up (PRINCIPLES.md principle 1): before the size shows, the child drags the machine to the size they think.
+  // The key is the profile's own size; with none code can read, there is no act and nothing is recorded.
+  const qs = data.quickStats;
+  const trueSize = useMemo(
+    () => firstSize([[qs?.size, 'length'], [qs?.sizeComparison, 'length']]),
+    [qs?.size, qs?.sizeComparison],
+  );
+  const drawing = useMemo(
+    () => drawingFor(data.machineName, [data.designation ?? '', CATEGORY_DRAWING[category] ?? '']),
+    [data.machineName, data.designation, category],
+  );
+  const [sizeResult, setSizeResult] = useState<SizeResult | null>(null);
+  const sizeShown = !trueSize || sizeResult !== null;
+  const resolvedInstanceId = data.instanceId || `machine-profile-${data.machineName}`;
+
+  const { submitResult, hasSubmitted } = usePrimitiveEvaluation<MachineProfileMetrics>({
+    primitiveType: 'machine-profile',
+    instanceId: resolvedInstanceId,
+    skillId: data.skillId,
+    subskillId: data.subskillId,
+    objectiveId: data.objectiveId,
+    exhibitId: data.exhibitId,
+    onSubmit: data.onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
+  });
+
+  const { sendText } = useLuminaAI({
+    primitiveType: 'machine-profile',
+    instanceId: resolvedInstanceId,
+    primitiveData: {
+      machineName: data.machineName,
+      category,
+      era: data.era ?? '',
+      gradeBand: data.gradeBand ?? 'unset',
+      sizeActive: trueSize !== null,
+      sizeAnswered: sizeResult !== null,
+      sizeGuessClose: sizeResult ? sizeResult.withinTolerance : null,
+      realSize: sizeShown ? (qs?.size ?? '') : 'hidden until the child answers',
+    },
+    gradeLevel: isPreReader ? 'kindergarten' : 'elementary',
+  });
+
+  // A pre-reader hears the question once; a reader reads it on the card.
+  const askedRef = useRef(false);
+  useEffect(() => {
+    if (askedRef.current || !trueSize || !isPreReader) return;
+    askedRef.current = true;
+    sendText(
+      `[SIZE_ASK] A pre-reader who cannot read just opened a card about the ${data.machineName}. Say its name warmly, then ask: `
+      + `"How big is the ${data.machineName}? Drag to make it as big as you think, next to the child." `
+      + 'Never say how big it really is, and never give a size or a comparison, until they have let go.',
+      { silent: true },
+    );
+  }, [sendText, trueSize, isPreReader, data.machineName]);
+
+  const onSized = useCallback((r: SizeResult) => {
+    setSizeResult(r);
+    if (hasSubmitted || !trueSize) return;
+    submitResult(r.withinTolerance, r.score, {
+      type: 'machine-profile',
+      machineName: data.machineName,
+      dimension: trueSize.dimension,
+      guessMetres: r.guessMetres,
+      trueMetres: r.trueMetres,
+      ratio: r.ratio,
+      withinTolerance: r.withinTolerance,
+      tolerance: SIZE_TOLERANCE,
+      sizeSource: trueSize.source,
+      sizeText: trueSize.text,
+    }, { guessMetres: r.guessMetres });
+  }, [hasSubmitted, trueSize, submitResult, data.machineName]);
 
   // Handle on-demand image generation
   const handleGenerateImage = async () => {
@@ -194,6 +283,21 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
             </LuminaBadge>
           </div>
         </LuminaCardHeader>
+
+        {/* Size it up: the act comes before the profile's size. */}
+        {trueSize && (
+          <div className="p-6 pb-0 bg-slate-900/40">
+            <SizeItUp
+              name={data.machineName}
+              size={trueSize}
+              drawing={drawing}
+              preReader={isPreReader}
+              onDone={onSized}
+              say={(m) => sendText(m, { silent: true })}
+              comparison={qs?.sizeComparison ?? null}
+            />
+          </div>
+        )}
 
         {/* Main Content Grid */}
         <LuminaCardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6 bg-slate-900/40 backdrop-blur-xl">
@@ -291,10 +395,10 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
                           {renderStatRow('Capacity', data.quickStats.capacity, <Ruler className={`w-4 h-4 ${colors.text}`} />)}
                           {renderStatRow('Year Introduced', data.quickStats.yearIntroduced, <Clock className={`w-4 h-4 ${colors.text}`} />)}
                           {renderStatRow('Power Source', data.quickStats.powerSource, <Cog className={`w-4 h-4 ${colors.text}`} />)}
-                          {renderStatRow('Size', data.quickStats.size, <Ruler className={`w-4 h-4 ${colors.text}`} />)}
+                          {sizeShown && renderStatRow('Size', data.quickStats.size, <Ruler className={`w-4 h-4 ${colors.text}`} />)}
 
                           {/* Comparisons */}
-                          {(data.quickStats.speedComparison || data.quickStats.weightComparison || data.quickStats.sizeComparison) && (
+                          {(data.quickStats.speedComparison || data.quickStats.weightComparison || (sizeShown && data.quickStats.sizeComparison)) && (
                             <div className="mt-3 pt-3 border-t border-white/10">
                               <p className="text-slate-200 font-semibold text-sm mb-2">Kid-Friendly Comparisons</p>
                               <div className="flex flex-wrap gap-2">
@@ -308,7 +412,7 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
                                     {data.quickStats.weightComparison}
                                   </LuminaBadge>
                                 )}
-                                {data.quickStats.sizeComparison && (
+                                {sizeShown && data.quickStats.sizeComparison && (
                                   <LuminaBadge className="text-xs">
                                     {data.quickStats.sizeComparison}
                                   </LuminaBadge>
