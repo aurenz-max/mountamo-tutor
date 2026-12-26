@@ -52,11 +52,11 @@ function currentItem(ctx: JourneyContext): FractionBarItem | undefined {
 
 /**
  * The harness's moves, through the bar's own controls. The three-step item goes from the step the scene names: the
- * numerator button and Check Answer, the denominator button and Check Answer, then the bar part that shades up to the
- * numerator and Submit Fraction. A wrong answer is the wrong number at the current step (the denominator for the
+ * numerator button and the denominator button (each tap checks itself), then the bar part that shades up to the
+ * numerator (a right shading checks itself; a wrong one presses Submit Fraction). A wrong answer is the wrong number at the current step (the denominator for the
  * numerator, and back), or one part over on the bar. build_equal: the first other way the bar can make, split directly
  * or by halving every part of the target's split, shaded and "I'm done!" (wrong: one part too many, `one_off`).
- * compare: the item's relation sign and Check Answer (wrong: another sign).
+ * compare: the item's relation sign, which checks itself (wrong: another sign).
  */
 function play(right: boolean, c: FractionBarItem, ctx: JourneyContext): DriverInput[] {
   const band = (ctx.data as FractionBarData).gradeBand;
@@ -73,22 +73,22 @@ function play(right: boolean, c: FractionBarItem, ctx: JourneyContext): DriverIn
     const shaded = wrong ? off(way.shaded, way.pieces) : way.shaded;
     return [...split, ...Array.from({ length: shaded }, (_, i) => part(i)), { type: 'choose', label: "I'm done!" }];
   }
-  const check: DriverInput = { type: 'choose', label: 'Check Answer' };
   if (c.type === 'compare') {
     if (!c.relation) throw new Error(`fraction-bar compare ${c.id}: no relation`);
     const sign = wrong ? (['<', '=', '>'] as const).find(r => r !== c.relation)! : c.relation;
-    return [{ type: 'choose', label: sign }, check];
+    return [{ type: 'choose', label: sign }];
   }
   const pick = (value: number, choices: number[], other: number) => {
     if (!wrong) return String(value);
     return String(choices.includes(other) && other !== value ? other : choices.find(x => x !== value));
   };
-  const shade = (n: number): DriverInput[] => [...(n > 0 ? [part(n - 1)] : []), { type: 'choose', label: 'Submit Fraction' }];
+  const shade = (n: number): DriverInput[] => n > 0 && !wrong ? [part(n - 1)]
+    : [...(n > 0 ? [part(n - 1)] : []), { type: 'choose', label: 'Submit Fraction' }];
   const step = ctx.demand?.step;
   if (step === 'shade') return shade(wrong ? off(c.numerator, c.denominator) : c.numerator);
-  const denominator: DriverInput[] = [{ type: 'choose', label: pick(c.denominator, c.denominatorChoices, c.numerator) }, check];
+  const denominator: DriverInput[] = [{ type: 'choose', label: pick(c.denominator, c.denominatorChoices, c.numerator) }];
   if (step === 'denominator') return wrong ? denominator : [...denominator, ...shade(c.numerator)];
-  const numerator: DriverInput[] = [{ type: 'choose', label: pick(c.numerator, c.numeratorChoices, c.denominator) }, check];
+  const numerator: DriverInput[] = [{ type: 'choose', label: pick(c.numerator, c.numeratorChoices, c.denominator) }];
   return wrong ? numerator : [...numerator, ...denominator, ...shade(c.numerator)];
 }
 
