@@ -62,7 +62,7 @@ const mount = (mode: string, challenges: ReactionChallenge[], extra: Record<stri
 };
 const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string, unknown>;
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
-const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.press('Check Answer'); h.settle(); };
+const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const mix = (h: WorkspaceHarness) => { h.press('Mix Substances!'); h.settle(100); };
 const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.pulled]);

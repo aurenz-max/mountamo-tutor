@@ -10,6 +10,7 @@
  * moves the item.
  */
 import React, { useState, useCallback, useLayoutEffect, useMemo, useRef, useEffect } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -484,6 +485,8 @@ const ReactionLabSurface = ({ data, className, runtimePlanItemId }: ReactionLabP
     setWrongPick(choice);
     editLevers((s) => ({ picked: [...s.picked, choice] }));
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: choice, finished: choice !== null, judgeWrong: true, closed: !currentItem || solvedNow || wrongPick !== null || learnerBlocked() || hasSubmittedEvaluation, check: handleCheckChallenge });
 
   // ── The scored session (under a lesson's evaluation provider only) ──
   const buildMetrics = (): ReactionLabMetrics => {
@@ -682,11 +685,6 @@ const ReactionLabSurface = ({ data, className, runtimePlanItemId }: ReactionLabP
             ) : (
               <div className="flex gap-2 max-w-sm mx-auto">{choices.map(c => choiceButton(c, false))}</div>
             )}
-            <Button variant="ghost" className="bg-white/5 border border-white/20 hover:bg-white/10 text-slate-200"
-              onClick={handleCheckChallenge}
-              disabled={choice === null || wrongPick !== null || hasSubmittedEvaluation || progress.canAttempt === false}>
-              Check Answer
-            </Button>
           </>
         )}
         {solvedNow && (
