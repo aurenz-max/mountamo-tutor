@@ -5,7 +5,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Layers, BookOpen, AlertTriangle, Lightbulb, GitMerge } from 'lucide-react';
 import { Card } from '../../../ui/card';
 import { Badge } from '../../../ui/badge';
-import { StepContentRenderer, StepTypeIcon, MixedContent } from './StepContentRenderer';
+import { StepContentRenderer, StepTypeIcon, MixedContent, type StepAttempt } from './StepContentRenderer';
 import type { LayerId, RichExampleStep } from './types';
 import { ANNOTATION_LAYERS } from './types';
 
@@ -31,6 +31,7 @@ interface RichStepCardProps {
   optionalAnnotations?: boolean;
   interactive?: boolean;
   onCompletionChange?: (complete: boolean) => void;
+  onAttempt?: (attempt: StepAttempt) => void;
 }
 
 /**
@@ -47,6 +48,7 @@ export const RichStepCard: React.FC<RichStepCardProps> = ({
   optionalAnnotations = false,
   interactive = true,
   onCompletionChange,
+  onAttempt,
 }) => {
   const hasChallenge = step.content.type === 'algebra' ? step.content.transitions.some((t) => Boolean(t.challenge)) : Boolean(step.challenge);
   const [complete, setComplete] = useState(!hasChallenge);
@@ -87,6 +89,7 @@ export const RichStepCard: React.FC<RichStepCardProps> = ({
             challenge={step.challenge}
             interactive={interactive}
             onCompletionChange={(value) => { setComplete(value); onCompletionChange?.(value); }}
+            onAttempt={onAttempt}
           />
         </div>
 

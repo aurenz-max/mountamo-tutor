@@ -46,3 +46,40 @@ export interface StepPick {
   chosenStepIndex: number;
   correct: boolean;
 }
+
+/** True when any step already asks the child something (a step question or a transition's prediction). */
+export function hasQuestion(steps: RichExampleStep[]): boolean {
+  return steps.some((s) => (s.content.type === 'algebra' ? s.content.transitions.some((t) => !!t.challenge) : !!s.challenge));
+}
+
+const squash = (s: string) => s.replace(/\s+/g, '').replace(/[{}\\$]/g, '').toLowerCase();
+
+/**
+ * An example with nothing faded and no question (a two-step example whose questions the generator did not write) is
+ * watched, not done. Code gives it one act from the work it already shows: the last move of the last algebra step
+ * hides its result, and the child works it out before it shows. Nothing is added when the result is already on the
+ * screen before that move (in the problem or an earlier step), since the child could copy it.
+ */
+export function withLastMoveQuestion(steps: RichExampleStep[], problemText = ''): RichExampleStep[] {
+  if (fadedSteps(steps).size > 0 || hasQuestion(steps)) return steps;
+  for (let k = steps.length - 1; k >= 0; k--) {
+    const content = steps[k].content;
+    if (content.type !== 'algebra' || content.transitions.length === 0) continue;
+    const last = content.transitions.length - 1;
+    const move = content.transitions[last];
+    const answer = squash(move.to.latex);
+    if (!answer || squash(move.from.latex) === answer) return steps;
+    const seen = [
+      problemText,
+      ...steps.slice(0, k).flatMap((s) => (s.content.type === 'algebra' ? [s.content.result, ...s.content.transitions.flatMap((t) => [t.from.latex, t.to.latex])] : [])),
+      ...content.transitions.slice(0, last).flatMap((t) => [t.from.latex, t.to.latex]),
+    ].map(squash);
+    if (seen.some((text) => text === answer || (text.length > 0 && new RegExp(`(^|[^0-9.])${answer.replace(/[.*+?^()|[\]]/g, '\\$&')}(?![0-9]|\\.[0-9])`).test(text)))) return steps;
+    const transitions = content.transitions.map((t, i) => (i === last ? {
+      ...t,
+      challenge: { hide: 'to' as const, prompt: 'Work it out: what does it come to?', acceptableAnswers: [move.to.latex], rationale: move.operation },
+    } : t));
+    return steps.map((s, i) => (i === k ? { ...s, content: { ...content, transitions } } : s));
+  }
+  return steps;
+}
