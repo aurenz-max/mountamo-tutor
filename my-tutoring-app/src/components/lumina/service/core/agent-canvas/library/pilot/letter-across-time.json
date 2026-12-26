@@ -1,0 +1,283 @@
+{
+ "id": "letter-across-time",
+ "title": "Get the Letter There",
+ "serves": {
+  "grades": [
+   "1",
+   "2",
+   "3"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "transport changed over time, trips got shorter",
+  "summary": "Send a letter between two towns in four times in history, choosing from the ways people had then (walking, a horse, a sailing ship, a train, a plane) to get it there by a deadline, so the learner sees that new ways of travelling and sending messages made the same trip shorter over time."
+ },
+ "request": {
+  "topic": "How people sent letters long ago and today: walking, horses, ships, trains and planes",
+  "grade": "grade 1",
+  "objective": "Choose how to send a letter in each time from the ways people had then, and see that new ways of travelling made the same trip much shorter."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Get the Letter There (grades 1-3): a letter has to get from one town to another by a day on the calendar. The child\n  // picks a way to carry it from the ways people had at that time (walking, a horse, a sailing ship, a train, a car, a\n  // plane) and taps Go to send it; a day counter runs while it travels. Ways not invented yet are there but greyed:\n  // \"not yet\". A sea between the towns stops anything that cannot cross water. New ways made the same trip shorter.\n  // params.era: 'long-ago' | 'ships' | 'trains' | 'today'. params.sea: true puts a sea between the towns.\n  // params.days: the letter must arrive by this day.\n  const W = 680, H = 460;\n  const ERAS = ['long-ago', 'ships', 'trains', 'today'];\n  const era = ERAS.includes(params.era) ? params.era : 'long-ago';\n  const sea = !!params.sea;\n  const limit = Math.max(1, Number(params.days) || 5);\n  // Each way: when people first had it, whether it crosses land and sea, and days for the trip.\n  const WAYS = [\n    { id: 'walk', emoji: '🚶', word: 'walk', from: 0, land: true, water: false, days: 10 },\n    { id: 'horse', emoji: '🐎', word: 'horse', from: 0, land: true, water: false, days: 4 },\n    { id: 'ship', emoji: '⛵', word: 'ship', from: 1, land: false, water: true, days: 6 },\n    { id: 'train', emoji: '🚂', word: 'train', from: 2, land: true, water: false, days: 1 },\n    { id: 'plane', emoji: '✈️', word: 'plane', from: 3, land: true, water: true, days: 0.25 },\n  ];\n  const now = ERAS.indexOf(era);\n  const [pick, setPick] = useState(null);\n  const [trip, setTrip] = useState(null); // { way, t0 }\n  const [clock, setClock] = useState(0);\n\n  const fits = (w) => w.from <= now && (sea ? w.water : w.land);\n  const chosen = WAYS.find(w => w.id === pick);\n  // Check judges the choice: a way people had then that can make this trip by the day it must arrive.\n  const goal = !!chosen && fits(chosen) && chosen.days <= limit;\n\n  const choose = (w) => {\n    if (w.from > now) { playSound('bonk', { loud: 0.3 }); return; }\n    setPick(w.id); setTrip(null); playSound('click', { loud: 0.3 });\n  };\n  const go = () => {\n    if (!chosen) return;\n    setTrip({ way: chosen.id, t0: Date.now() }); playSound('whoosh', { loud: 0.4 });\n  };\n  // The trip plays out over at most three seconds; the counter counts the days it takes.\n  const RUN = (w) => Math.min(3000, 600 + w.days * 240);\n  useEffect(() => {\n    if (!trip) return undefined;\n    const t = setInterval(() => setClock(Date.now()), 60);\n    return () => clearInterval(t);\n  }, [trip]);\n  const tw = trip && WAYS.find(w => w.id === trip.way);\n  const f = tw ? Math.min(1, (clock - trip.t0) / RUN(tw)) : 0;\n  // A way that cannot cross the sea (or a ship on dry land) stops at the shore.\n  const blocked = tw && !(sea ? tw.water : tw.land);\n  const reach = blocked ? (tw.water ? 0.04 : 0.2) : 1;\n  const along = Math.min(f, reach);\n  const daysGone = tw ? (blocked ? Math.ceil(tw.days * along) : tw.days * f) : 0;\n  const arrived = tw && !blocked && f >= 1;\n\n  useEffect(() => {\n    lumina.goal(goal);\n    lumina.scene({\n      time: { 'long-ago': 'long ago, before ships crossed the sea', ships: 'long ago, when there were sailing ships', trains: 'when trains came', today: 'today' }[era],\n      between: sea ? 'a sea between the two towns' : 'land between the two towns',\n      waysPeopleHadThen: WAYS.filter(w => w.from <= now).map(w => w.word).join(', '),\n      notInventedYet: WAYS.filter(w => w.from > now).map(w => w.word).join(', ') || 'none',\n      mustArriveBy: `day ${limit}`,\n      picked: chosen ? chosen.word : 'nothing yet',\n      letter: !tw ? 'not sent yet' : blocked && f >= reach ? `the ${tw.word} stopped at the ${tw.water ? 'land' : 'sea'}` : arrived ? `arrived after ${tw.days < 1 ? 'less than a day' : tw.days + ' days'}` : 'on its way',\n    });\n  }, [goal, pick, arrived, blocked && f >= reach]);\n\n  // The map: a town on each side, a road (or the sea) between.\n  const A = { x: 96, y: 222 }, B = { x: 584, y: 222 };\n  const at = (k) => ({ x: A.x + (B.x - A.x) * k, y: A.y - Math.sin(k * Math.PI) * 30 });\n  const p = at(along);\n  const card = (w, i) => {\n    const later = w.from > now, sel = pick === w.id;\n    const x = 34 + i * 126, y = 336;\n    return <g key={w.id} id={w.id} onClick={() => choose(w)} style={{ cursor: later ? 'default' : 'pointer' }} aria-label={w.word} opacity={later ? 0.4 : 1}>\n      <rect x={x} y={y} width=\"110\" height=\"104\" rx=\"16\" fill={sel ? '#1e3a8a' : '#0f2547'} stroke={sel ? '#fde68a' : '#7dd3fc'} strokeWidth={sel ? 4 : 2} strokeDasharray={later ? '6 5' : 'none'} />\n      <Drawn x={x + 55} y={y + 46} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={52}>{w.emoji}</Drawn>\n      <text x={x + 55} y={y + 90} textAnchor=\"middle\" fontSize=\"17\" fill=\"#e2e8f0\" fontWeight=\"600\">{later ? 'not yet' : w.word}</text>\n    </g>;\n  };\n  const dayShown = Math.min(Math.round(daysGone * 10) / 10, 99);\n\n  return (\n    <Panel title=\"Get the Letter There\" caption=\"Tap a way to send the letter, then tap Go.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <style>{`.ltBob{animation:ltBob .5s ease-in-out infinite alternate}@keyframes ltBob{to{transform:translateY(-4px)}}\n.ltWave{animation:ltWave 3s ease-in-out infinite alternate}@keyframes ltWave{to{transform:translateX(10px)}}`}</style>\n        <Art.Scene w={W} h={300} place=\"meadow\" ground={190} sun clouds={2} decor={false} life={false}>\n          <g style={{ pointerEvents: 'none' }}>\n            {sea && <g>\n              <path d=\"M 200 186 C 230 220 220 270 250 300 H 430 C 460 270 450 220 480 186 Z\" fill=\"#1d4ed8\" stroke=\"#7dd3fc\" strokeWidth=\"2\" />\n              {[214, 240, 266].map((y, k) => <path key={y} className=\"ltWave\" d={`M ${250 + k * 6} ${y} q 12 -6 24 0 t 24 0 M ${340 - k * 4} ${y + 10} q 12 -6 24 0 t 24 0`} stroke=\"#bfdbfe\" strokeWidth=\"2\" fill=\"none\" />)}\n            </g>}\n            {!sea && <path d={`M ${A.x} 250 C 250 230 430 270 ${B.x} 250`} stroke=\"#d6b98c\" strokeWidth=\"16\" fill=\"none\" strokeLinecap=\"round\" opacity=\"0.8\" />}\n            <Drawn x={A.x} y={A.y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={86}>🏠</Drawn>\n            <Drawn thing=\"post-office\" x={B.x} y={B.y - 6} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={96} />\n          </g>\n        </Art.Scene>\n        {/* the calendar: the day the letter must arrive by, and the days gone */}\n        <g style={{ pointerEvents: 'none' }}>\n          <rect x=\"225\" y=\"14\" width=\"230\" height=\"62\" rx=\"12\" fill=\"#0b1730\" stroke=\"#fde68a\" strokeWidth=\"2\" />\n          <text x=\"340\" y=\"38\" textAnchor=\"middle\" fontSize=\"16\" fill=\"#fde68a\" fontWeight=\"700\">{`Must get there by day ${limit}`}</text>\n          <text x=\"340\" y=\"64\" textAnchor=\"middle\" fontSize=\"18\" fill=\"#f8fafc\" fontWeight=\"700\">{tw && dayShown > 0 && dayShown < 1 ? 'Less than a day' : `Day ${tw ? Math.ceil(dayShown) : 0}`}</text>\n        </g>\n        {/* the letter on its way */}\n        {tw && <g transform={`translate(${p.x} ${tw.id === 'plane' ? 120 - Math.sin(along * Math.PI) * 30 : 236})`} style={{ pointerEvents: 'none' }}>\n          <g className=\"ltBob\"><g transform={tw.id === 'walk' ? '' : 'scale(-1 1)'}><Drawn x={0} y={0} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={56}>{tw.emoji}</Drawn></g>\n          <Drawn x={22} y={-30} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={30}>✉️</Drawn></g>\n        </g>}\n        {!tw && <g style={{ pointerEvents: 'none' }}><Drawn x={A.x + 52} y={A.y - 40} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={34}>✉️</Drawn></g>}\n        <rect x=\"0\" y=\"300\" width={W} height={H - 300} fill=\"#0a1428\" />\n        {WAYS.map(card)}\n        <g id=\"go\" onClick={go} style={{ cursor: chosen ? 'pointer' : 'default' }} opacity={chosen ? 1 : 0.4} aria-label=\"Go\">\n          <rect x=\"592\" y=\"18\" width=\"72\" height=\"56\" rx=\"14\" fill=\"#0369a1\" stroke=\"#7dd3fc\" strokeWidth=\"2\" />\n          <text x=\"628\" y=\"53\" textAnchor=\"middle\" fontSize=\"20\" fill=\"#f8fafc\" fontWeight=\"700\">Go</text>\n        </g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "era": "long-ago",
+    "sea": false,
+    "days": 5
+   },
+   "ask": "Long ago, a letter had to get to the post office by day 5. Pick how to send it and tap Go.",
+   "goal": "The child picked the horse (4 days); walking takes 10.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#horse"
+    },
+    {
+     "do": "click",
+     "target": "#go",
+     "shot": "riding"
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#walk"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 3200
+    }
+   ],
+   "scene": {
+    "time": "long ago, before ships crossed the sea",
+    "between": "land between the two towns",
+    "waysPeopleHadThen": "walk, horse",
+    "notInventedYet": "ship, train, plane",
+    "mustArriveBy": "day 5",
+    "picked": "nothing yet",
+    "letter": "not sent yet"
+   },
+   "proofScene": {
+    "time": "long ago, before ships crossed the sea",
+    "between": "land between the two towns",
+    "waysPeopleHadThen": "walk, horse",
+    "notInventedYet": "ship, train, plane",
+    "mustArriveBy": "day 5",
+    "picked": "horse",
+    "letter": "arrived after 4 days"
+   },
+   "missScene": {
+    "time": "long ago, before ships crossed the sea",
+    "between": "land between the two towns",
+    "waysPeopleHadThen": "walk, horse",
+    "notInventedYet": "ship, train, plane",
+    "mustArriveBy": "day 5",
+    "picked": "walk",
+    "letter": "arrived after 10 days"
+   }
+  },
+  {
+   "params": {
+    "era": "ships",
+    "sea": true,
+    "days": 8
+   },
+   "ask": "Now there is a sea between the towns. Get the letter there by day 8.",
+   "goal": "The child picked the sailing ship; a horse or walking cannot cross the sea.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#ship"
+    },
+    {
+     "do": "click",
+     "target": "#go",
+     "shot": "sailing"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#horse"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ],
+   "scene": {
+    "time": "long ago, when there were sailing ships",
+    "between": "a sea between the two towns",
+    "waysPeopleHadThen": "walk, horse, ship",
+    "notInventedYet": "train, plane",
+    "mustArriveBy": "day 8",
+    "picked": "nothing yet",
+    "letter": "not sent yet"
+   },
+   "proofScene": {
+    "time": "long ago, when there were sailing ships",
+    "between": "a sea between the two towns",
+    "waysPeopleHadThen": "walk, horse, ship",
+    "notInventedYet": "train, plane",
+    "mustArriveBy": "day 8",
+    "picked": "ship",
+    "letter": "arrived after 6 days"
+   },
+   "missScene": {
+    "time": "long ago, when there were sailing ships",
+    "between": "a sea between the two towns",
+    "waysPeopleHadThen": "walk, horse, ship",
+    "notInventedYet": "train, plane",
+    "mustArriveBy": "day 8",
+    "picked": "horse",
+    "letter": "the horse stopped at the sea"
+   }
+  },
+  {
+   "params": {
+    "era": "trains",
+    "sea": false,
+    "days": 2
+   },
+   "ask": "Trains have come. This letter must get there by day 2.",
+   "goal": "The child picked the train (1 day); the horse takes 4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#train"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#horse"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 2000
+    }
+   ],
+   "scene": {
+    "time": "when trains came",
+    "between": "land between the two towns",
+    "waysPeopleHadThen": "walk, horse, ship, train",
+    "notInventedYet": "plane",
+    "mustArriveBy": "day 2",
+    "picked": "nothing yet",
+    "letter": "not sent yet"
+   },
+   "proofScene": {
+    "time": "when trains came",
+    "between": "land between the two towns",
+    "waysPeopleHadThen": "walk, horse, ship, train",
+    "notInventedYet": "plane",
+    "mustArriveBy": "day 2",
+    "picked": "train",
+    "letter": "arrived after 1 days"
+   },
+   "missScene": {
+    "time": "when trains came",
+    "between": "land between the two towns",
+    "waysPeopleHadThen": "walk, horse, ship, train",
+    "notInventedYet": "plane",
+    "mustArriveBy": "day 2",
+    "picked": "horse",
+    "letter": "arrived after 4 days"
+   }
+  },
+  {
+   "params": {
+    "era": "today",
+    "sea": true,
+    "days": 1
+   },
+   "ask": "Today the letter must cross the sea by day 1.",
+   "goal": "The child picked the plane (less than a day); the ship takes 6.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#plane"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1000
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#ship"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 2400
+    }
+   ],
+   "scene": {
+    "time": "today",
+    "between": "a sea between the two towns",
+    "waysPeopleHadThen": "walk, horse, ship, train, plane",
+    "notInventedYet": "none",
+    "mustArriveBy": "day 1",
+    "picked": "nothing yet",
+    "letter": "not sent yet"
+   },
+   "proofScene": {
+    "time": "today",
+    "between": "a sea between the two towns",
+    "waysPeopleHadThen": "walk, horse, ship, train, plane",
+    "notInventedYet": "none",
+    "mustArriveBy": "day 1",
+    "picked": "plane",
+    "letter": "arrived after less than a day"
+   },
+   "missScene": {
+    "time": "today",
+    "between": "a sea between the two towns",
+    "waysPeopleHadThen": "walk, horse, ship, train, plane",
+    "notInventedYet": "none",
+    "mustArriveBy": "day 1",
+    "picked": "ship",
+    "letter": "arrived after 6 days"
+   }
+  }
+ ]
+}

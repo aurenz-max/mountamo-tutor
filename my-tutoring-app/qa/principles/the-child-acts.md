@@ -45,7 +45,7 @@ act" means for the rows below.
 | `body-system-explorer` | toggle layers, read organ cards | **Becomes canvases** | `food-tube`, `two-loops`, `nerve-path`, `breath-jar` (hopper, human-body). Native stays for systems no canvas has |
 | `bio-process-animator` | play stages, answer checkpoint questions on the text | **Becomes canvases** | `leaf-kitchen` built (photosynthesis, 12-26, pilot tier); other processes keep the native until a canvas exists |
 | `life-cycle-sequencer` | order stage cards | **Becomes canvases** (ruled 12-26) | `butterfly-life`, `frog-life` built; `babies-grow-up` built (compares two kinds of cycle, CS-30; waits on Chris); seed `two-babies-grow` dropped as a near copy of it |
-| `propulsion-timeline` | scrub eras, read milestones, order them | **Becomes a canvas** | New seed `letter-across-time` (pick the fastest way that exists in each era) |
+| `propulsion-timeline` | scrub eras, read milestones, order them | **Becomes a canvas** | `letter-across-time` built (pick the fastest way that exists in each era; 12-26, pilot tier) |
 | `evolution-timeline` | scroll and read deep time | **Becomes a canvas** | `deep-time-rope` (hopper, dinosaurs) |
 | `scale-comparator` | compare sizes on a zoom | **Becomes a canvas** | `planet-lineup` (built) |
 | `time-sequencer` (daily events modes) | order event cards | **Becomes canvases** | `my-day-strip`, `bedtime-bear` (built); the clock-face schedule modes stay native |
