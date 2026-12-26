@@ -1,0 +1,86 @@
+{
+  "id": "letter-across-time",
+  "title": "Get the Letter There",
+  "request": {
+    "topic": "How people sent letters long ago and today: walking, horses, ships, trains and planes",
+    "grade": "grade 1",
+    "objective": "Choose how to send a letter in each time from the ways people had then, and see that new ways of travelling made the same trip much shorter."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed letter-across-time, the passive-activities sweep (qa/principles/the-child-acts.md), 2026-12-26",
+  "program": "program.tsx",
+  "polish": [
+    "One new idea: each time in history had only some ways to travel, and each new way made the same trip shorter. Then and now is otherwise taught by reading (propulsion-timeline, timeline-explorer); here the child sends the letter and feels the days on the counter.",
+    "Ways not invented yet stay on screen, greyed, with 'not yet', so the child sees what came later without being able to use it.",
+    "Check judges the choice, not the trip: a way people had then that can make this trip by the day it must arrive. Go plays the trip so the child sees the days pass and a horse stop at the sea.",
+    "Each miss is a real idea: walking is fine because it gets there in the end, a horse can go anywhere, the biggest thing (the ship) is the fastest."
+  ],
+  "serves": {
+    "grades": ["1", "2", "3"],
+    "subject": "SOCIAL_STUDIES",
+    "action": ["choose"],
+    "mechanism": "transport changed over time, trips got shorter",
+    "summary": "Send a letter between two towns in four times in history, choosing from the ways people had then (walking, a horse, a sailing ship, a train, a plane) to get it there by a deadline, so the learner sees that new ways of travelling and sending messages made the same trip shorter over time."
+  },
+  "problems": [
+    {
+      "params": { "era": "long-ago", "sea": false, "days": 5 },
+      "ask": "Long ago, a letter had to get to the post office by day 5. Pick how to send it and tap Go.",
+      "goal": "The child picked the horse (4 days); walking takes 10.",
+      "proof": [
+        { "do": "click", "target": "#horse" },
+        { "do": "click", "target": "#go", "shot": "riding" },
+        { "do": "wait", "ms": 2000 }
+      ],
+      "miss": [
+        { "do": "click", "target": "#walk" },
+        { "do": "click", "target": "#go" },
+        { "do": "wait", "ms": 3200 }
+      ]
+    },
+    {
+      "params": { "era": "ships", "sea": true, "days": 8 },
+      "ask": "Now there is a sea between the towns. Get the letter there by day 8.",
+      "goal": "The child picked the sailing ship; a horse or walking cannot cross the sea.",
+      "proof": [
+        { "do": "click", "target": "#ship" },
+        { "do": "click", "target": "#go", "shot": "sailing" },
+        { "do": "wait", "ms": 2400 }
+      ],
+      "miss": [
+        { "do": "click", "target": "#horse" },
+        { "do": "click", "target": "#go" },
+        { "do": "wait", "ms": 2000 }
+      ]
+    },
+    {
+      "params": { "era": "trains", "sea": false, "days": 2 },
+      "ask": "Trains have come. This letter must get there by day 2.",
+      "goal": "The child picked the train (1 day); the horse takes 4.",
+      "proof": [
+        { "do": "click", "target": "#train" },
+        { "do": "click", "target": "#go" },
+        { "do": "wait", "ms": 1200 }
+      ],
+      "miss": [
+        { "do": "click", "target": "#horse" },
+        { "do": "click", "target": "#go" },
+        { "do": "wait", "ms": 2000 }
+      ]
+    },
+    {
+      "params": { "era": "today", "sea": true, "days": 1 },
+      "ask": "Today the letter must cross the sea by day 1.",
+      "goal": "The child picked the plane (less than a day); the ship takes 6.",
+      "proof": [
+        { "do": "click", "target": "#plane" },
+        { "do": "click", "target": "#go" },
+        { "do": "wait", "ms": 1000 }
+      ],
+      "miss": [
+        { "do": "click", "target": "#ship" },
+        { "do": "click", "target": "#go" },
+        { "do": "wait", "ms": 2400 }
+      ]
+    }
+  ]
+}
