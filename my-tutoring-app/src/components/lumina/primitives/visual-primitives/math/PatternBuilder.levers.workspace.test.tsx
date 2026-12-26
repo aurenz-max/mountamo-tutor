@@ -323,6 +323,8 @@ function perform(h: WorkspaceHarness, data: PatternBuilderData, wrong: boolean) 
   for (const input of patternBuilderHarnessInputs(data, c, wrong)) {
     if (input.type === 'choose') h.press(input.label); else h.touch(input.target);
   }
+  // A right row checks itself after a short hold.
+  h.settle(600);
 }
 const frozen = (h: WorkspaceHarness) => {
   const t = h.state().task!;
