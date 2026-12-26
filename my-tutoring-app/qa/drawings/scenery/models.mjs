@@ -178,6 +178,31 @@ function nest() {
   return m;
 }
 
+/** One leaf from `c` toward `d`, `L` long, creased along its middle. */
+const blade = (m, c, d, L, w, mat, more) => { const s = unit(cross(d, [0.1, 0.2, 1])); mesh(m, Array.from({ length: 6 }, (_, i) => { const u = i / 5, k = w * Math.sin(Math.PI * (0.12 + 0.88 * u)) + 0.001, q = add(add(c, d, L * u), [0, -1, 0], 0.18 * L * u * u); return [add(q, s, -k), add(q, [0, 0, 1], k * 0.5), add(q, s, k)]; }), { mat, ring: false, noShadow: true, ...more }); };
+/** Pond weed under water: soft stems with rings of small leaves. `bitten`: eaten down to short stalks. */
+function weed(bitten) {
+  const m = new Model(), rnd = dice(21), mats = ['#3f9a3a', '#57b445', '#2f7d38'].map((c) => paint(c, 0.25)), stalk = paint('#5f8f3a', 0.2);
+  const STEMS = [[-0.34, 1.5, -0.2, 0], [0.36, 1.35, 0.2, 1.7], [0.02, 1.95, 0.06, 3], [-0.16, 1.05, -0.3, 4.4], [0.2, 0.9, 0.3, 5.2]];
+  m.part('weed', () => STEMS.forEach(([x, tall, lean, turn], k) => {
+    const H = bitten ? 0.26 + 0.07 * k : tall, z = k * 0.05, spot = (y) => [x + lean * (y / tall) + 0.07 * Math.sin(y * 3.4 + turn) * Math.min(1, y * 2), y, z];
+    tube(m, Array.from({ length: 22 }, (_, i) => spot((H * i) / 21)), 0.022, stalk, { n: 8, tag: 'stem' });
+    const rings = Math.round(H / 0.085);
+    for (let r = 1; r <= rings; r++) {
+      const u = r / rings, L = bitten ? 0.1 + 0.05 * rnd() : 0.25 * (0.55 + 0.6 * Math.sin(Math.PI * Math.min(1, 0.2 + u * 0.72)));
+      for (let q = 0; q < (bitten ? 3 : 6); q++) { const a = q * 1.047 + r * 0.6 + rnd() * 0.3, d = unit([Math.cos(a), 0.45 + 0.75 * u, Math.abs(Math.sin(a)) * 0.7]); blade(m, spot((H * r) / rings), d, L * (0.85 + 0.3 * rnd()), 0.034, mats[(r + q) % 3], { over: 'stem' }); }
+    }
+  }));
+  return m;
+}
+/** Bulrushes at the edge of a pond. */
+function reeds() {
+  const m = new Model(), rnd = dice(4), mats = ['#4c8c34', '#639f3c', '#39742d'].map((c) => paint(c, 0.2)), head = paint('#7a4a24', 0.08), stalk = paint('#7f9a48', 0.2);
+  m.part('blades', () => Array.from({ length: 11 }, (_, i) => { const a = (i / 10) * 2 - 1, h = 1.5 + 0.75 * rnd() - 0.4 * a * a, x = a * 0.3; mesh(m, Array.from({ length: 16 }, (_, q) => { const u = q / 15, w = 0.045 * (1 - u ** 2.2) + 0.002, bend = a * 0.62 * u * u + 0.05 * Math.sin(i * 2) * u; return [[x - w + bend, h * u, -0.05], [x + bend, h * u, 0], [x + w + bend, h * u, -0.03]]; }), { mat: mats[i % 3], ring: false, noShadow: true, tag: 'blade' }); }));
+  m.part('heads', () => [[-0.2, 2.15, -0.16], [0.08, 2.5, 0.05], [0.3, 1.95, 0.22]].forEach(([x, h, lean]) => { const spot = (u) => [x + lean * u * u, h * u, 0.08]; tube(m, Array.from({ length: 12 }, (_, i) => spot(i / 11)), 0.016, stalk, { n: 8, over: 'blade', tag: 'stalk' }); tube(m, [0.74, 0.755, 0.77, 0.8, 0.85, 0.89, 0.905, 0.915].map(spot), 0.062, head, { n: 20, over: ['blade', 'stalk'] }); }));
+  return m;
+}
+
 export const scenery = {
   tree: { view: front(5, 2.4), build: () => tree(false), side: 300 },
   'apple-tree': { view: front(5, 2.4), build: () => tree(true), side: 300 },
@@ -201,4 +226,7 @@ export const scenery = {
   cloth: { view: { from: [0, 11, 18], to: [0, 0, 0], fov: 18, size: 900 }, build: cloth, side: 560 },
   nest: { view: front(3.2, 0.3), build: nest, side: 260 },
   tuft: { view: front(1.2, 0.35), build: tuft, side: 100 },
+  'pond-weed': { view: front(2.4, 1), build: () => weed(false), side: 320 },
+  'pond-weed-bitten': { view: front(1.6, 0.4), build: () => weed(true), side: 150 },
+  reeds: { view: front(3, 1.2), build: reeds, side: 260 },
 };
