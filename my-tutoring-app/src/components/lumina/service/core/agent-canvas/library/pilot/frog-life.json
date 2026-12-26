@@ -1,0 +1,453 @@
+{
+ "id": "frog-life",
+ "title": "Tadpole to Frog",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "order"
+  ],
+  "mechanism": "a frog's life cycle and what each stage needs",
+  "summary": "Let time go by in a pond and move a frog to what it needs at each stage: a tadpole to the water weed it eats until its legs grow, a froglet out onto a log where its tail goes, and the frog back to the water to lay eggs, then the whole cycle from the eggs. The frog life cycle, metamorphosis, and how one animal needs water and then land."
+ },
+ "request": {
+  "topic": "The life cycle of a frog: eggs, tadpole, froglet, frog",
+  "grade": "kindergarten",
+  "objective": "Raise a frog through its life cycle: bring the tadpole to the weed it eats so its legs grow, let the froglet climb out of the water so its tail goes, and bring the frog back to the water to lay its eggs."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Tadpole to Frog (kindergarten, grade 1): a pond seen from the side, with green weed that grows on the stones, open\n  // water, and a mossy log on the bank. The child taps the sun to let time go by and drags the animal to a place. Each time\n  // the world follows a frog's life: eggs hatch into a tadpole; a tadpole at the weed eats and grows, first bigger, then its\n  // back legs, then its front legs (in open water it finds no food and stays as it is; on the bank it wriggles back into the\n  // water); a froglet with four legs climbs out on the log and its tail goes (under water it keeps its tail and comes up for\n  // air); a frog lays its eggs in water (on the log it only catches flies). A life cycle in two homes, water and land.\n  // params.start: 'eggs' | 'tadpole' | 'frog'. params.grown: 0-2 for a tadpole (tiny, big, back legs).\n  // params.at: 'weed' | 'open' | 'log'. params.want: 'legs' (back legs) | 'frog' | 'eggs' (eggs laid in water).\n  // params.say: true asks what goes away as it becomes a frog.\n  const W = 680, H = 460, TOP = 186;\n  const PLACES = ['weed', 'open', 'log'];\n  const start = ['eggs', 'tadpole', 'frog'].includes(params.start) ? params.start : 'tadpole';\n  const want = ['legs', 'frog', 'eggs'].includes(params.want) ? params.want : 'legs';\n  const [life, setLife] = useState(() => ({\n    stage: start, grown: Math.max(0, Math.min(2, Number(params.grown) || 0)), times: 0, eaten: 0, laid: null, flies: 0, air: 0, back: 0,\n  }));\n  const svgRef = useRef(null);\n  const ZONES = { weed: { x: 14, y: 250, w: 216, h: 200 }, open: { x: 240, y: 200, w: 190, h: 236 }, log: { x: 468, y: 84, w: 206, h: 160 } };\n  const startAt = PLACES.includes(params.at) ? params.at : 'weed';\n  const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 40, start: { it: startAt } });\n  const at = dnd.at.it || startAt;\n  const [nightKey, setNightKey] = useState(0);\n\n  // A tadpole breathes under water, so it does not stay on the bank: it wriggles back in by itself.\n  useEffect(() => {\n    if (life.stage !== 'tadpole' || at !== 'log') return undefined;\n    const t = setTimeout(() => { dnd.move('it', 'open'); playSound('splash', { loud: 0.4 }); setLife(l => Object.assign({}, l, { back: l.back + 1 })); }, 900);\n    return () => clearTimeout(t);\n  }, [at, life.stage]);\n\n  const later = () => {\n    setNightKey(k => k + 1);\n    playSound('chime', { loud: 0.4 });\n    setLife(l => {\n      const n = Object.assign({}, l, { times: l.times + 1 });\n      if (l.stage === 'eggs') { n.stage = 'tadpole'; n.grown = 0; }\n      else if (l.stage === 'tadpole') {\n        if (at === 'weed') { n.eaten = l.eaten + 1; if (l.grown < 2) n.grown = l.grown + 1; else n.stage = 'froglet'; }\n      } else if (l.stage === 'froglet') {\n        if (at === 'log') n.stage = 'frog'; else n.air = l.air + 1;\n      } else if (at === 'log') n.flies = l.flies + 1;\n      else n.laid = at;\n      return n;\n    });\n  };\n  const canMove = life.stage !== 'eggs';\n\n  useEffect(() => {\n    if (params.say) lumina.answer('tail', [{ says: 'legs', because: 'thinks the new legs go away again' }, { says: 'eyes', because: 'thinks every part of the tadpole is swapped for a new one' }], ['legs', 'tail', 'eyes']);\n  }, []);\n\n  const goal = want === 'legs' ? life.stage === 'froglet' || life.stage === 'frog' || (life.stage === 'tadpole' && life.grown >= 2)\n    : want === 'frog' ? life.stage === 'frog'\n    : !!life.laid;\n  const WHERE = { weed: 'under water at the green weed', open: 'in the open water', log: 'on the log, out of the water' };\n  useEffect(() => {\n    lumina.goal(goal);\n    lumina.scene({\n      timesTheSunWasTapped: life.times,\n      it: life.stage === 'eggs' ? 'frog eggs in clear jelly, under water at the green weed'\n        : life.stage === 'tadpole' ? `a ${['tiny tadpole with a tail and no legs', 'bigger tadpole with a tail and no legs', 'tadpole with a tail and two back legs'][life.grown]}, ${WHERE[at]}`\n        : life.stage === 'froglet' ? `a froglet with four legs and a tail, ${WHERE[at]}`\n        : `a frog with four legs and no tail, ${WHERE[at]}`,\n      weedMealsEaten: life.eaten,\n      timesTheTadpoleWriggledBackIntoTheWater: life.back,\n      timesTheFrogletCameUpForAir: life.air,\n      fliesTheFrogCaught: life.flies,\n      newEggs: life.laid ? 'in the water' : 'none',\n    });\n  }, [life, at]);\n\n  const REST = { weed: { x: 128, y: 330 }, open: { x: 334, y: 300 }, log: { x: 562, y: 168 } };\n  const LOOK = {\n    eggs: ['frog-eggs', 92], tadpole: [life.grown === 2 ? 'tadpole-legs' : 'tadpole', [62, 98, 118][life.grown]],\n    froglet: ['froglet', 116], frog: ['frog', 118],\n  };\n  const animal = () => {\n    const swims = life.stage === 'froglet' && at !== 'log' && life.air > 0;\n    const home = swims ? { x: REST[at].x, y: TOP + 34 } : REST[at];\n    const p = canMove ? dnd.pos('it', home) : home, held = dnd.held === 'it', [thing, size] = LOOK[life.stage];\n    const props = canMove ? dnd.item('it') : { id: 'it' };\n    return <g {...props} transform={`translate(${p.x} ${p.y}) scale(${held ? 1.1 : 1})`} aria-label={life.stage}>\n      <rect x=\"-72\" y=\"-52\" width=\"144\" height=\"104\" fill=\"transparent\" />\n      <g style={{ pointerEvents: 'none' }}>\n        {at === 'log' && !held && canMove && <Art.Shadow x={0} y={40} w={52} />}\n        <Art.Bounce play={life.times} kind=\"squash\"><Art.Float amp={at === 'log' ? 0 : 6} s={2.6}><Drawn key={thing} thing={thing} x={0} y={0} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size}> </Drawn></Art.Float></Art.Bounce>\n      </g>\n    </g>;\n  };\n\n  // The weed on the stones. Each meal leaves one tuft bitten short, so what made the tadpole grow stays on screen.\n  const TUFTS = [[40, 432, 96], [72, 440, 124], [186, 440, 118], [214, 434, 88], [104, 444, 74], [156, 446, 78]];\n  const tuft = ([x, y, tall], k) => {\n    const h = life.eaten > k ? tall * 0.3 : tall;\n    return <Art.Sway key={k} deg={3} s={3 + k * 0.3}><g fill=\"none\" strokeLinecap=\"round\">\n      {[-10, 0, 10].map((dx, i) => { const d = `M ${x + dx * 0.4} ${y} q ${-10 + i * 6} ${-h * 0.3} ${dx * 0.5} ${-h * 0.55} t ${dx * 0.6} ${-h * (0.45 - i % 2 * 0.1)}`; return <g key={i}><path d={d} stroke=\"#7ee787\" strokeWidth=\"10\" opacity=\"0.45\" /><path d={d} stroke={i === 1 ? '#3fa34d' : '#2c7d3b'} strokeWidth=\"7\" /></g>; })}\n    </g></Art.Sway>;\n  };\n  const pond = `M 0 ${TOP} H 452 C 452 250 470 300 452 340 C 436 390 462 430 470 ${H} H 0 Z`;\n\n  return (\n    <Panel title=\"Frog Pond\" caption=\"Tap the sun to let time go by. Drag the animal to a place.\">\n      <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <defs>\n          <linearGradient id=\"flWater\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#1b86a8\" /><stop offset=\"0.35\" stopColor=\"#10567f\" /><stop offset=\"1\" stopColor=\"#0a2a4e\" /></linearGradient>\n          <linearGradient id=\"flEarth\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#5b3d22\" /><stop offset=\"1\" stopColor=\"#2a1a10\" /></linearGradient>\n          <radialGradient id=\"flSun\"><stop offset=\"0\" stopColor=\"#fefce8\" stopOpacity=\"0.95\" /><stop offset=\"1\" stopColor=\"#fde047\" stopOpacity=\"0\" /></radialGradient>\n          <clipPath id=\"flPond\"><path d={pond} /></clipPath>\n        </defs>\n        <style>{`.flNight{animation:flNight 1s ease-in-out forwards;opacity:0}@keyframes flNight{0%{opacity:0}45%{opacity:.75}100%{opacity:0}}\n.flFly{animation:flFly 3.2s ease-in-out infinite alternate}@keyframes flFly{0%{transform:translate(0,0)}35%{transform:translate(-26px,12px)}70%{transform:translate(12px,-8px)}100%{transform:translate(-12px,16px)}}\n.flWave{animation:flWave 4s ease-in-out infinite alternate}@keyframes flWave{to{transform:translateX(-26px)}}`}</style>\n        <Art.Scene w={W} h={H} place=\"meadow\" ground={TOP - 8} sun={false} clouds={1} decor={false} life={false}>\n        <g style={{ pointerEvents: 'none' }}>\n          {/* the bank, cut open so the pond shows from the side */}\n          <path d={`M 440 ${TOP + 4} Q 540 ${TOP + 4} ${W} ${TOP + 16} V ${H} H 440 Z`} fill=\"url(#flEarth)\" />\n          {[[540, 300, 0.7], [620, 350, 0.9], [510, 410, 0.6], [640, 430, 0.6]].map(([x, y, s]) => <Art.Rock key={x} x={x} y={y} s={s} color=\"#8b7a68\" />)}\n          <path d={`M 440 ${TOP + 4} Q 540 ${TOP + 2} ${W} ${TOP + 14} V ${TOP + 40} Q 560 ${TOP + 26} 452 ${TOP + 34} Z`} fill=\"#2f7d3a\" stroke=\"#7ee787\" strokeWidth=\"1.6\" />\n          <Art.Grass x={468} y={TOP + 22} w={210} seed={6} />\n          {/* the pond */}\n          <path d={pond} fill=\"url(#flWater)\" />\n          <g clipPath=\"url(#flPond)\">\n            {[[70, 40], [210, 60], [340, 44]].map(([x, w]) => <path key={x} d={`M ${x} ${TOP} h ${w} l 70 280 h ${-w - 50} Z`} fill=\"#a5e8f7\" opacity=\"0.07\" />)}\n            <path d={`M 0 436 Q 120 420 240 440 T 480 432 V ${H} H 0 Z`} fill=\"#4b3b27\" stroke=\"#c9a56b\" strokeOpacity=\"0.6\" strokeWidth=\"1.6\" />\n            {[[58, 446, 0.8], [130, 452, 1], [200, 448, 0.8], [330, 456, 0.5]].map(([x, y, s]) => <Art.Rock key={x} x={x} y={y} s={s} color=\"#7d8a94\" />)}\n            {TUFTS.map(tuft)}\n            <g className=\"flWave\">{Array.from({ length: 9 }, (_, i) => <path key={i} d={`M ${i * 60 - 10} ${TOP + 10 + (i % 3) * 7} q 14 -7 28 0`} stroke=\"#bff3ff\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.5\" />)}</g>\n          </g>\n          <path d={`M 0 ${TOP} H 452`} stroke=\"#8be9fd\" strokeWidth=\"3\" opacity=\"0.85\" />\n          {/* the log on the bank */}\n          <Art.Shadow x={566} y={226} w={92} />\n          <rect x=\"486\" y=\"196\" width=\"160\" height=\"32\" rx=\"15\" fill=\"#6b4423\" /><rect x=\"486\" y=\"196\" width=\"160\" height=\"32\" rx=\"15\" fill={Art.fill.shade} stroke=\"#c98d56\" strokeWidth=\"1.8\" />\n          <ellipse cx=\"640\" cy=\"212\" rx=\"10\" ry=\"15\" fill=\"#c99a62\" stroke=\"#f0c48a\" strokeWidth=\"1.5\" /><ellipse cx=\"640\" cy=\"212\" rx=\"5\" ry=\"8\" fill=\"none\" stroke=\"#8a5c36\" strokeWidth=\"1.5\" />\n          <path d=\"M 500 198 Q 530 188 566 196 T 620 197 Q 600 206 560 203 T 500 198 Z\" fill=\"#3f8f46\" stroke=\"#86efac\" strokeWidth=\"1.2\" />\n          {[[628, 96], [496, 112]].map(([x, y], k) => <g key={k} transform={`translate(${x} ${y})`}><g className=\"flFly\" style={{ animationDelay: `${-k * 1.3}s` }}><ellipse cx=\"-3\" cy=\"-5\" rx=\"6\" ry=\"3.4\" fill=\"#e0f2fe\" opacity=\"0.85\" transform=\"rotate(-24)\" /><ellipse cx=\"5\" cy=\"-5\" rx=\"6\" ry=\"3.4\" fill=\"#e0f2fe\" opacity=\"0.85\" transform=\"rotate(24)\" /><ellipse rx=\"6\" ry=\"4\" fill=\"#334155\" stroke=\"#cbd5e1\" strokeWidth=\"1.2\" /></g></g>)}\n          {life.laid && <Drawn thing=\"frog-eggs\" x={REST[life.laid].x + (life.laid === 'open' ? 40 : -44)} y={REST[life.laid].y + 72} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"70\"> </Drawn>}\n        </g>\n        {PLACES.map(z => <rect key={z} {...dnd.zone(z)} x={ZONES[z].x} y={ZONES[z].y} width={ZONES[z].w} height={ZONES[z].h} fill=\"transparent\" />)}\n        {/* the sun: tap it and time goes by */}\n        <g style={{ pointerEvents: 'none' }}><circle cx=\"76\" cy=\"72\" r=\"62\" fill=\"url(#flSun)\" /><Art.Sun x={76} y={72} r={36} /></g>\n        <circle id=\"sun\" onClick={later} cx=\"76\" cy=\"72\" r=\"56\" fill=\"transparent\" style={{ cursor: 'pointer' }} aria-label=\"sun\" />\n        {animal()}\n        <Art.Burst x={REST.open.x} y={TOP + 6} kind=\"splash\" play={life.back} />\n        <Art.Burst x={REST[at].x} y={TOP + 6} kind=\"splash\" play={life.air} size={0.7} />\n        {nightKey > 0 && <g key={nightKey} className=\"flNight\" style={{ pointerEvents: 'none' }}>\n          <rect width={W} height={H} rx=\"14\" fill=\"#1e1b4b\" />\n          <circle cx=\"560\" cy=\"70\" r=\"28\" fill=\"#f8fafc\" /><circle cx=\"572\" cy=\"62\" r=\"26\" fill=\"#1e1b4b\" />\n          {[[200, 50], [320, 90], [430, 40], [480, 120], [120, 140]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r=\"2.5\" fill=\"#fff\" />)}\n        </g>}\n        </Art.Scene>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "start": "tadpole",
+    "grown": 0,
+    "at": "open",
+    "want": "legs"
+   },
+   "ask": "This tiny tadpole is hungry. Help it grow legs.",
+   "goal": "The tadpole has its back legs: it was moved to the green weed and ate there twice.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#weed",
+     "shot": "at-the-weed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "back-legs"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "scene": {
+    "timesTheSunWasTapped": 0,
+    "it": "a tiny tadpole with a tail and no legs, in the open water",
+    "weedMealsEaten": 0,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "none"
+   },
+   "proofScene": {
+    "timesTheSunWasTapped": 2,
+    "it": "a tadpole with a tail and two back legs, under water at the green weed",
+    "weedMealsEaten": 2,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "none"
+   },
+   "missScene": {
+    "timesTheSunWasTapped": 2,
+    "it": "a tiny tadpole with a tail and no legs, in the open water",
+    "weedMealsEaten": 0,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "none"
+   }
+  },
+  {
+   "params": {
+    "start": "tadpole",
+    "grown": 2,
+    "at": "weed",
+    "want": "frog",
+    "say": true
+   },
+   "ask": "This tadpole will be a frog. What goes away: legs, tail or eyes? Help it change.",
+   "goal": "It is a frog with no tail: its front legs grew under water, then it climbed out onto the log.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "froglet"
+    },
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#log",
+     "shot": "climbed-out"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "frog"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "scene": {
+    "timesTheSunWasTapped": 0,
+    "it": "a tadpole with a tail and two back legs, under water at the green weed",
+    "weedMealsEaten": 0,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "none"
+   },
+   "proofScene": {
+    "timesTheSunWasTapped": 2,
+    "it": "a frog with four legs and no tail, on the log, out of the water",
+    "weedMealsEaten": 1,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "none"
+   },
+   "missScene": {
+    "timesTheSunWasTapped": 3,
+    "it": "a froglet with four legs and a tail, under water at the green weed",
+    "weedMealsEaten": 1,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 2,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "none"
+   },
+   "spoken": {
+    "answer": "tail",
+    "misrules": [
+     {
+      "says": "legs",
+      "because": "thinks the new legs go away again"
+     },
+     {
+      "says": "eyes",
+      "because": "thinks every part of the tadpole is swapped for a new one"
+     }
+    ],
+    "choices": [
+     "legs",
+     "tail",
+     "eyes"
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "frog",
+    "at": "log",
+    "want": "eggs"
+   },
+   "ask": "This frog is ready to lay eggs. Help it find a place where its tadpoles can live.",
+   "goal": "The frog is in the water and has laid eggs there.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#weed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "eggs"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "scene": {
+    "timesTheSunWasTapped": 0,
+    "it": "a frog with four legs and no tail, on the log, out of the water",
+    "weedMealsEaten": 0,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "none"
+   },
+   "proofScene": {
+    "timesTheSunWasTapped": 1,
+    "it": "a frog with four legs and no tail, under water at the green weed",
+    "weedMealsEaten": 0,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "in the water"
+   },
+   "missScene": {
+    "timesTheSunWasTapped": 2,
+    "it": "a frog with four legs and no tail, on the log, out of the water",
+    "weedMealsEaten": 0,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 2,
+    "newEggs": "none"
+   }
+  },
+  {
+   "params": {
+    "start": "eggs",
+    "at": "weed",
+    "want": "eggs"
+   },
+   "ask": "Start with these eggs. Help one grow all the way into a frog that lays eggs of its own.",
+   "goal": "The whole cycle ran: eggs, tadpole fed on weed, froglet, frog on land, and new eggs in the water.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "hatched"
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "froglet"
+    },
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#log"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "frog"
+    },
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#open"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "new-eggs"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ],
+   "scene": {
+    "timesTheSunWasTapped": 0,
+    "it": "frog eggs in clear jelly, under water at the green weed",
+    "weedMealsEaten": 0,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "none"
+   },
+   "proofScene": {
+    "timesTheSunWasTapped": 6,
+    "it": "a frog with four legs and no tail, in the open water",
+    "weedMealsEaten": 3,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 0,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "in the water"
+   },
+   "missScene": {
+    "timesTheSunWasTapped": 6,
+    "it": "a froglet with four legs and a tail, under water at the green weed",
+    "weedMealsEaten": 3,
+    "timesTheTadpoleWriggledBackIntoTheWater": 0,
+    "timesTheFrogletCameUpForAir": 2,
+    "fliesTheFrogCaught": 0,
+    "newEggs": "none"
+   }
+  }
+ ]
+}

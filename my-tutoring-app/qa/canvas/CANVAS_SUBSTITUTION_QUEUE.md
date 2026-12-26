@@ -67,7 +67,7 @@ problems cover them. Canvas names in the note are matches by name, not read.
 | CS-27 | `solar-system-explorer` (1099, 5, 02-01), `orbit-mechanics-lab` (679, 4, 02-04) | Canvases by name: `planet-lineup`, `year-trip`, `night-sky-orbit` |
 | CS-28 | `rocket-builder`, `mission-planner`, `telescope-simulator`, `constellation-builder`, `planetary-explorer` (523-875, 4 each, 02 to 04) | No simulation loop in any |
 | CS-29 | `ramp-lab` (882, 5), `tower-stacker` (436, 3), `flight-forces-explorer` (563, 3), `propulsion-lab` (580, 3), `race-track-lab` (569, 5) | Born 01 to 04. `ramp-lab` and `tower-stacker` gained scenes on 10-09: read before deciding |
-| CS-30 | `cell-builder` (772, 4), `food-web-builder` (654, 2), `life-cycle-sequencer` (869, 1), `inheritance-lab` (704, 0), `safety-lab` (1045, 3) | Builders with a code-checkable result. Canvases by name: `picture-web`, `frog-pond`, `growing-bean` |
+| CS-30 | `cell-builder` (772, 4), `food-web-builder` (654, 2), `life-cycle-sequencer` (869, 1), `inheritance-lab` (704, 0), `safety-lab` (1045, 3) | Builders with a code-checkable result. Canvases by name: `picture-web`, `frog-pond`, `growing-bean`. `life-cycle-sequencer` (direction liked by Chris 12-26): its organism life cycles move to raise-it canvases, `butterfly-life` and `frog-life` (12-26, user play owed), then one that compares two life cycles; it stays as the fallback for cell division, the rock cycle and other topics with no canvas |
 
 Stays native under R3: content primitives a model fills per topic (`organism-card`, `species-profile`,
 `bio-process-animator`, `bio-compare-contrast`, `adaptation-investigator`, `classification-sorter`, `machine-profile`,
