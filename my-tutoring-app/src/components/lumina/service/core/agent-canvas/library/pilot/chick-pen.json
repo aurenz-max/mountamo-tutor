@@ -30,7 +30,7 @@
      ]
     ]
    },
-   "ask": "A fox is coming! Build a fence all the way round the chick.",
+   "ask": "A fox is coming! Build a fence round the chick.",
    "goal": "Fence on every side of the chick, with no gap.",
    "proof": [
     {
@@ -131,7 +131,7 @@
      ]
     ]
    },
-   "ask": "Now there are three chicks. Build a pen with all three chicks inside.",
+   "ask": "Three chicks now. Build a pen round them all.",
    "goal": "A closed fence with every chick inside it.",
    "proof": [
     {
@@ -241,7 +241,7 @@
      "up": 0
     }
    },
-   "ask": "This chick is by the pond, and there are only a few fence pieces. Keep the fox out.",
+   "ask": "Only a few fence pieces! Keep the fox out.",
    "goal": "A closed pen round the chick that uses the pond as one side.",
    "proof": [
     {

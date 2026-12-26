@@ -8,8 +8,8 @@ import { LuminaAnswerChoice, LuminaButton } from '../ui';
 import { useLuminaAI } from '../hooks/useLuminaAI';
 import { SoundManager } from '../utils/SoundManager';
 import { usePrimitiveEvaluation, type AnnotatedExampleMetrics, type PrimitiveEvaluationResult } from '../evaluation';
-import { fadedSteps, type StepPick } from './annotated-example/fadedSteps';
-import { KaTeX, MixedContent } from './annotated-example/StepContentRenderer';
+import { fadedSteps, withLastMoveQuestion, type StepPick } from './annotated-example/fadedSteps';
+import { KaTeX, MixedContent, type StepAttempt } from './annotated-example/StepContentRenderer';
 import { RichStepCard } from './annotated-example/RichStepCard';
 import { InsetRenderer, isGateableInset } from './problem-primitives/insets/InsetRenderer';
 import type {
@@ -50,9 +50,15 @@ const AnnotatedExampleSession: React.FC<AnnotatedExampleProps> = ({ data, classN
   const reportCompletion = useCallback((idx: number, complete: boolean) => {
     setCompletions((prev) => prev[idx] === complete ? prev : { ...prev, [idx]: complete });
   }, []);
-  // Faded steps: hidden until the child picks them. Display-only examples fade nothing.
-  const faded = useMemo(() => (data.interactive === false ? new Map<number, number[]>() : fadedSteps(data.steps)), [data.interactive, data.steps]);
+  // Faded steps: hidden until the child picks them. Display-only examples fade nothing. An example with nothing faded
+  // and no question gets one from its own last move (`withLastMoveQuestion`), so every interactive example has an act.
+  const steps = useMemo(() => (data.interactive === false ? data.steps
+    : withLastMoveQuestion(data.steps, [data.problem.statement, ...(data.problem.equations ?? [])].join(' '))), [data.interactive, data.steps, data.problem]);
+  const faded = useMemo(() => (data.interactive === false ? new Map<number, number[]>() : fadedSteps(steps)), [data.interactive, steps]);
+  const questionCount = useMemo(() => (data.interactive === false ? 0 : steps.reduce((n, s) => n + (s.content.type === 'algebra'
+    ? s.content.transitions.filter((t) => !!t.challenge).length : s.challenge ? 1 : 0), 0)), [data.interactive, steps]);
   const [picks, setPicks] = useState<Record<number, number>>({});
+  const [answers, setAnswers] = useState<Array<StepAttempt & { stepIndex: number }>>([]);
   const awaitingPick = faded.has(currentStep) && picks[currentStep] === undefined;
 
   const { submitResult, hasSubmitted } = usePrimitiveEvaluation<AnnotatedExampleMetrics>({
@@ -82,30 +88,47 @@ const AnnotatedExampleSession: React.FC<AnnotatedExampleProps> = ({ data, classN
     },
   });
 
+  // The record goes once every act is done: each faded step picked and each step question answered.
+  const submitIfDone = (nextPicks: Record<number, number>, nextAnswers: typeof answers) => {
+    const all = Array.from(faded.keys());
+    if (hasSubmitted || !all.every(k => nextPicks[k] !== undefined) || nextAnswers.length < questionCount) return;
+    if (all.length + nextAnswers.length === 0) return;
+    const records: StepPick[] = all.map(k => ({ stepIndex: k, stepTitle: steps[k].title, chosenStepIndex: nextPicks[k], correct: nextPicks[k] === k }));
+    const right = records.filter(r => r.correct).length;
+    const answeredRight = nextAnswers.filter(a => a.correct).length;
+    const acts = records.length + nextAnswers.length;
+    const score = Math.round(((right + answeredRight) / acts) * 100);
+    submitResult(right + answeredRight === acts, score, {
+      type: 'annotated-example',
+      totalSteps: steps.length,
+      fadedSteps: records.length,
+      correct: right,
+      picks: records,
+      questions: nextAnswers.length,
+      questionsCorrect: answeredRight,
+      answers: nextAnswers,
+    }, { picks: records, answers: nextAnswers });
+  };
+
   const pick = (stepIndex: number, chosen: number) => {
     if (picks[stepIndex] !== undefined) return;
     const correct = chosen === stepIndex;
     if (correct) SoundManager.playCorrect(); else SoundManager.playIncorrect();
     const next = { ...picks, [stepIndex]: chosen };
     setPicks(next);
-    const all = Array.from(faded.keys());
-    if (hasSubmitted || !all.every(k => next[k] !== undefined)) return;
-    const records: StepPick[] = all.map(k => ({ stepIndex: k, stepTitle: data.steps[k].title, chosenStepIndex: next[k], correct: next[k] === k }));
-    const right = records.filter(r => r.correct).length;
-    const score = Math.round((right / records.length) * 100);
-    submitResult(right === records.length, score, {
-      type: 'annotated-example',
-      totalSteps: data.steps.length,
-      fadedSteps: records.length,
-      correct: right,
-      picks: records,
-    }, { picks: records });
+    submitIfDone(next, answers);
+  };
+
+  const answer = (stepIndex: number, attempt: StepAttempt) => {
+    const next = [...answers, { stepIndex, ...attempt }];
+    setAnswers(next);
+    submitIfDone(picks, next);
   };
 
   const isComplete = (idx: number) => {
     if (faded.has(idx) && picks[idx] === undefined) return false;
     if (completions[idx] !== undefined) return completions[idx];
-    const step = data.steps[idx];
+    const step = steps[idx];
     return step.content.type === 'algebra'
       ? step.content.transitions.length <= 1 && !step.content.transitions.some((transition) => transition.challenge)
       : !step.challenge;
@@ -128,7 +151,7 @@ const AnnotatedExampleSession: React.FC<AnnotatedExampleProps> = ({ data, classN
             <p className="mt-2 leading-relaxed"><MixedContent text={data.problem.context} /></p>
           </details>}
         </Card>
-        {data.solutionStrategy && insetComplete && data.steps.every((_, idx) => isComplete(idx)) && <details className="rounded-xl border border-white/10 px-4 py-3">
+        {data.solutionStrategy && insetComplete && steps.every((_, idx) => isComplete(idx)) && <details className="rounded-xl border border-white/10 px-4 py-3">
           <summary className="cursor-pointer text-sm text-slate-300">Our plan</summary>
           <p className="mt-2 leading-relaxed"><MixedContent text={data.solutionStrategy} /></p>
         </details>}
@@ -136,17 +159,18 @@ const AnnotatedExampleSession: React.FC<AnnotatedExampleProps> = ({ data, classN
       </div>
       <section aria-label="Worked solution" className="space-y-4">
         <p className="text-sm text-slate-400" aria-live="polite">Step {currentStep + 1} of {data.steps.length}</p>
-        {data.steps.slice(0, visitedStep + 1).map((step, idx) => (
+        {steps.slice(0, visitedStep + 1).map((step, idx) => (
           <div key={step.id} hidden={idx !== currentStep}>
             {!insetComplete ? <LockedStepPlaceholder index={idx} total={data.steps.length} /> : <>
               {faded.has(idx) && <FadedStepPick
-                steps={data.steps} index={idx} choices={faded.get(idx)!} chosen={picks[idx]}
+                steps={steps} index={idx} choices={faded.get(idx)!} chosen={picks[idx]}
                 onPick={(chosen) => pick(idx, chosen)}
               />}
               {(!faded.has(idx) || picks[idx] !== undefined) && <RichStepCard
                 step={step} index={idx} activeLayers={[]} optionalAnnotations isCompact
                 interactive={data.interactive !== false}
                 onCompletionChange={(complete) => reportCompletion(idx, complete)}
+                onAttempt={(attempt) => answer(idx, attempt)}
               />}
             </>}
           </div>

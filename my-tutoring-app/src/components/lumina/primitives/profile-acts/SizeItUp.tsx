@@ -8,7 +8,7 @@ import { SoundManager } from '../../utils/SoundManager';
 import {
   CHILD_METRES, childDrawing, formatMetres, judgeSize, sizeAt, trackOf,
   type SizeJudgement, type TrueSize,
-} from './sizeItUp';
+} from './sizeItUpModel';
 
 export interface SizeResult extends SizeJudgement {
   guessMetres: number;

@@ -12,7 +12,7 @@ import { drawnSet } from '../../things/things';
 import { useLuminaAI } from '../../hooks/useLuminaAI';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult, type SpeciesProfileMetrics } from '../../evaluation';
 import SizeItUp, { type SizeResult } from '../profile-acts/SizeItUp';
-import { SIZE_TOLERANCE, drawingFor, firstSize } from '../profile-acts/sizeItUp';
+import { SIZE_TOLERANCE, drawingFor, firstSize } from '../profile-acts/sizeItUpModel';
 
 // Species characteristic data structure
 export interface PhysicalStats {

@@ -238,6 +238,14 @@ const isStepAnswerCorrect = (typed: string, challenge: StepChallenge): boolean =
   return false;
 };
 
+/** One answer the child committed to a step's question, for the primitive's record. */
+export interface StepAttempt {
+  prompt: string;
+  answer: string;
+  expected: string;
+  correct: boolean;
+}
+
 interface ChallengeAttempt {
   answer: string;
   correct: boolean;
@@ -371,12 +379,15 @@ interface StepChallengeGateProps {
   challenge: StepChallenge;
   children: React.ReactNode;
   onCompletionChange?: (complete: boolean) => void;
+  /** Called once when the child commits an answer, so the primitive can record it. */
+  onAttempt?: (attempt: StepAttempt) => void;
 }
 
 const StepChallengeGate: React.FC<StepChallengeGateProps> = ({
   challenge,
   children,
   onCompletionChange,
+  onAttempt,
 }) => {
   const [attempt, setAttempt] = useState<ChallengeAttempt | null>(null);
   const [typed, setTyped] = useState('');
@@ -404,8 +415,9 @@ const StepChallengeGate: React.FC<StepChallengeGateProps> = ({
       if (correct) SoundManager.playCorrect();
       else SoundManager.playIncorrect();
       setAttempt({ answer: trimmed, correct });
+      onAttempt?.({ prompt: challenge.prompt, answer: trimmed, expected: canonical, correct });
     },
-    [challenge],
+    [challenge, canonical, onAttempt],
   );
 
   // Step counts as complete once an attempt has been committed (correct or
@@ -508,7 +520,8 @@ const AlgebraStepView: React.FC<{
    *  none). The parent uses this to gate access to subsequent steps so
    *  the answer to a current prompt isn't visible in the next card. */
   onCompletionChange?: (complete: boolean) => void;
-}> = ({ content, onCompletionChange }) => {
+  onAttempt?: (attempt: StepAttempt) => void;
+}> = ({ content, onCompletionChange, onAttempt }) => {
   useAlgebraHoverStyles();
 
   const [activeTransition, setActiveTransition] = useState(0);
@@ -545,10 +558,12 @@ const AlgebraStepView: React.FC<{
   const commitAttempt = useCallback(
     (i: number, answer: string, correct: boolean) => {
       setAttempts((prev) => ({ ...prev, [i]: { answer, correct } }));
+      const t = content.transitions[i];
+      if (t?.challenge) onAttempt?.({ prompt: t.challenge.prompt, answer, expected: t.challenge.hide === 'operation' ? t.operation : t.to.latex, correct });
       // Auto-advance reveal so the canonical step shows beneath the result.
       setActiveTransition((cur) => Math.max(cur, i));
     },
-    [],
+    [content.transitions, onAttempt],
   );
 
   const advance = useCallback(() => {
@@ -1120,10 +1135,11 @@ const STEP_TYPE_ICONS: Record<string, React.ReactNode> = {
 function renderContentBody(
   content: StepContent,
   onCompletionChange?: (complete: boolean) => void,
+  onAttempt?: (attempt: StepAttempt) => void,
 ): React.ReactNode {
   switch (content.type) {
     case 'algebra':
-      return <AlgebraStepView content={content} onCompletionChange={onCompletionChange} />;
+      return <AlgebraStepView content={content} onCompletionChange={onCompletionChange} onAttempt={onAttempt} />;
     case 'table':
       return <TableStepView content={content} />;
     case 'diagram':
@@ -1158,15 +1174,17 @@ export const StepContentRenderer: React.FC<{
    * unreported steps to "complete" so navigation isn't blocked.
    */
   onCompletionChange?: (complete: boolean) => void;
-}> = ({ content, challenge, onCompletionChange }) => {
+  /** Called when the child commits an answer to this step's question (step-level or a transition's). */
+  onAttempt?: (attempt: StepAttempt) => void;
+}> = ({ content, challenge, onCompletionChange, onAttempt }) => {
   if (challenge && content.type !== 'algebra') {
     return (
-      <StepChallengeGate challenge={challenge} onCompletionChange={onCompletionChange}>
+      <StepChallengeGate challenge={challenge} onCompletionChange={onCompletionChange} onAttempt={onAttempt}>
         {renderContentBody(content)}
       </StepChallengeGate>
     );
   }
-  return <>{renderContentBody(content, onCompletionChange)}</>;
+  return <>{renderContentBody(content, onCompletionChange, onAttempt)}</>;
 };
 
 export const StepTypeIcon: React.FC<{ type: string }> = ({ type }) => {

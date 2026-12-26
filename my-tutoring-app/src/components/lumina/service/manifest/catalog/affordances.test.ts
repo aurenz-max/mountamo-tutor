@@ -53,8 +53,14 @@ describe('affordances — resolver and renderer', () => {
       affordances: { audience: 'caregiver', representation: 'concrete', answers: ['manipulate'], role: 'apply', minutes: 10, maxPerLesson: 1 },
     };
     expect(renderAffordanceTag(def)).toBe('{for: caregiver · shows: concrete · answers: manipulate · role: apply · ~10 min · max 1/lesson}');
-    const minimal: ComponentDefinition = { id: 'y' as ComponentDefinition['id'], description: 'd', affordances: { reader: 'none' } };
+    const minimal: ComponentDefinition = { id: 'y' as ComponentDefinition['id'], description: 'd', affordances: { reader: 'none' }, supportsEvaluation: true };
     expect(renderAffordanceTag(minimal)).toBe('{reads: none}');
+  });
+
+  it('tags a student block that records no act as "shows only" (principle 1)', () => {
+    const show: ComponentDefinition = { id: 'z' as ComponentDefinition['id'], description: 'd', affordances: { representation: 'pictorial', role: 'introduce' } };
+    expect(renderAffordanceTag(show)).toBe('{shows: pictorial · role: introduce · shows only}');
+    expect(renderAffordanceTag({ ...show, supportsEvaluation: true })).toBe('{shows: pictorial · role: introduce}');
   });
 });
 

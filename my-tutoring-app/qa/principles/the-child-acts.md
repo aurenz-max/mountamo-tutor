@@ -39,7 +39,7 @@ act" means for the rows below.
 |---|---|---|---|
 | `flashcard-deck` | flip, self-mark | **Gains an act: DONE** | Answer before the card turns (pilot above) |
 | `concept-card-grid` | flip 3-4 cards | **Gains an act: BUILT 12-26, needs a browser check** | After the cards: code shows each card's curiosity note or a component with the title blanked; the child taps the card it belongs to. Same helper as the pilot |
-| `annotated-example` | step through a worked example | **Gains an act: BUILT 12-26, needs a browser check** | Faded example: the last step (then the last two) stays hidden until the child picks it from the example's own steps |
+| `annotated-example` | step through a worked example | **Gains an act: BUILT 12-26, needs a browser check** | Faded example: the last step (then the last two) stays hidden until the child picks it from the example's own steps. A two-step example (nothing to fade) keeps its step questions, now recorded; with none, code asks for the result of its last move (`withLastMoveQuestion`, lab `?two`) |
 | `species-profile`, `machine-profile` | read a profile | **Gains an act: BUILT** (needs Chris's look) | Size it up: drag the animal or machine to its real size beside a child, from the profile's own height or length (`primitives/profile-acts/sizeItUp.ts`); record the guess before the true size shows. Labs `/lumina/lab/species-profile`, `/lumina/lab/machine-profile` (`?pre`) |
 | `organism-card` | read a card | **Gains an act: BUILT** (needs Chris's look) | Put it home: drag the organism to its habitat, then its food, from three, keyed by the card's own habitat and diet fields (`primitives/profile-acts/putItHome.ts`). Lab `/lumina/lab/organism-card` (`?pre`) |
 | `body-system-explorer` | toggle layers, read organ cards | **Becomes canvases** | `food-tube`, `two-loops`, `nerve-path`, `breath-jar` (hopper, human-body). Native stays for systems no canvas has |
@@ -65,9 +65,9 @@ act" means for the rows below.
 ## Lesson rule (openers)
 
 A block that only shows (`image-panel`, `image-comparison`, `generative-table`, `formula-card`, profiles until their act
-lands) is followed in the same lesson by a block where the child acts on the same idea. Open: put this in the curator
-prompt and add a Lesson Bench check that fails a lesson with a show-only block and no act after it
-(`/lesson-evidence`).
+lands) is followed in the same lesson by a block where the child acts on the same idea. Done 12-26: `recordsAct` in
+`service/manifest/catalog/affordances.ts` tags such blocks "shows only" for the curator, the curator prompt's block
+order rule states the rule, and Lesson Bench check Q10 cites a show-only block with no act after it in its objective.
 
 ## Next
 
