@@ -41,7 +41,8 @@ const steps = [
     'src/components/lumina/service/agent-kit',
     'src/components/lumina/components/live-activity/boss.test.ts',
     'src/components/lumina/service/componentMastery/registry.guard.test.ts',
-    'src/components/lumina/things/pictures.guard.test.ts']],
+    'src/components/lumina/things/pictures.guard.test.ts',
+    'src/components/lumina/service/manifest/catalog/openings.guard.test.ts']],
   ['canvas gate', process.execPath, ['scripts/canvas-ci.mjs', ...(all ? ['--all'] : [`--changed=${base}${committed ? '..HEAD' : ''}`, '--smoke=12'])]],
 ];
 

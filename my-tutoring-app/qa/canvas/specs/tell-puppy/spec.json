@@ -16,7 +16,8 @@
   "12-17: restyled onto the art kit (Art.Scene meadow, no life; Puppy hops in dust, tapped cards squash); goals and plays unchanged.",
   "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
   "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
-  "2026-12-25: no real animal stands beside a cartoon one. A toy robot is in the window in place of a real duck."
+  "2026-12-25: no real animal stands beside a cartoon one. A toy robot is in the window in place of a real duck.",
+  "2026-12-26: principle 6 (judge speech through the boss modes). A said word still sends Puppy, so the child sees they were heard, but only a tapped card finishes the task on the screen; whether the word was right is the tutor's call against the spoken answer. The proofs say the word, then tap its card."
  ],
  "serves": {
   "grades": [
@@ -46,6 +47,14 @@
      "do": "hear",
      "text": "a ball!",
      "shot": "told"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "click",
+     "target": "#card-ball"
     },
     {
      "do": "wait",
@@ -82,6 +91,14 @@
     {
      "do": "wait",
      "ms": 500
+    },
+    {
+     "do": "click",
+     "target": "#card-banana"
+    },
+    {
+     "do": "wait",
+     "ms": 500
     }
    ],
    "miss": [
@@ -111,6 +128,14 @@
      "do": "hear",
      "text": "the red ball",
      "shot": "red ball"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "click",
+     "target": "#card-red-ball"
     },
     {
      "do": "wait",

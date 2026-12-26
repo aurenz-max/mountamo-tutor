@@ -121,7 +121,7 @@ try {
   const runner = vite.createServerModuleRunner(server.environments.ssr, { hmr: false });
   const { compileDisplay, MAX_SPEC_SOURCE } = await runner.import('/src/components/lumina/service/gen-display/compile.ts');
   const { displayDocument } = await runner.import('/src/components/lumina/service/gen-display/document.ts');
-  const { CanvasStage, callsGoal, restIssues } = await runner.import('/src/components/lumina/service/agent-kit/canvas/stage.ts');
+  const { CanvasStage, callsGoal, restIssues, wordsIssues } = await runner.import('/src/components/lumina/service/agent-kit/canvas/stage.ts');
   const { drawnIssues } = await runner.import('/src/components/lumina/things/things.ts');
   const { styleNotes } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasStyle.ts');
   const { readSpoken, spokenIssues, ruleIssues, canvasSpokenKey, canvasSpokenMisses } = await runner.import('/src/components/lumina/service/agent-kit/canvas/canvasSpoken.ts');
@@ -173,6 +173,7 @@ try {
       if (!(p.proof ?? []).length) { if (!teach) issues.push('no proof steps'); }
       else if (proof.stepErrors.length || proof.after.errors.length) issues.push(`the proof did not run: ${[...proof.stepErrors, ...proof.after.errors].slice(0, 2).join('; ')}`);
       else if (proof.after.goal !== true) issues.push(`the proof ends with the goal unmet (scene ${JSON.stringify(proof.after.scene).slice(0, 200)})`);
+      issues.push(...wordsIssues(proof), ...wordsIssues(miss).map(s => `the miss: ${s}`));
       if (!(p.miss ?? []).length) { if (!teach) issues.push('no miss steps'); }
       else if (miss.stepErrors.length || miss.after.errors.length) issues.push(`the miss did not run: ${[...miss.stepErrors, ...miss.after.errors].slice(0, 2).join('; ')}`);
       else if (miss.after.goal !== false) issues.push('the wrong attempt meets the goal');
@@ -221,6 +222,7 @@ try {
         if (!lProof.length) playIssues.push('no proof steps');
         else if (a.stepErrors.length || a.after.errors.length) playIssues.push(`its proof did not run: ${[...a.stepErrors, ...a.after.errors].slice(0, 2).join('; ')}`);
         else if (a.after.goal !== true) playIssues.push(`its proof ends with the goal unmet (scene ${JSON.stringify(a.after.scene).slice(0, 200)})`);
+        playIssues.push(...wordsIssues(a));
         if (!lMiss.length) playIssues.push('no miss steps');
         else if (b.stepErrors.length || b.after.errors.length) playIssues.push(`its miss did not run: ${[...b.stepErrors, ...b.after.errors].slice(0, 2).join('; ')}`);
         else if (b.after.goal !== false) playIssues.push('its wrong attempt meets the goal');
