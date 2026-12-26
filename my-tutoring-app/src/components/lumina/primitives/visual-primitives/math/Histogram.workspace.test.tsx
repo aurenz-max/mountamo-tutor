@@ -62,8 +62,9 @@ const CASES: Case[] = [
 const perform = (h: WorkspaceHarness, s: Step) => {
   if ('choose' in s) h.press(s.choose);
   else if ('bar' in s) h.touch(`bar-${s.bar}`);
-  else type(h, s.type);
-  check(h);
+  else { type(h, s.type); check(h); }
+  // A tapped shape or bar checks itself.
+  h.settle(0);
 };
 
 it('every catalog mode binds, with its miss list', () => {

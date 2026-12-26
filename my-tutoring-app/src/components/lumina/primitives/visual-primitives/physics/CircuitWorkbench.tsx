@@ -12,6 +12,7 @@ import type { TeachingWorkspace } from '../../../components/live-activity/runtim
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
 import { useWorkspaceProgressFor } from '../../../components/live-activity/runtime/useWorkspaceProgress';
 import { usePhaseResults, type PhaseConfig, practiceScore } from '../../../hooks/usePhaseResults';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
@@ -100,20 +101,20 @@ const PHASE_TYPE_CONFIG: Record<string, PhaseConfig> = {
 
 const PROMPT = {
   guess: 'Look at the wires. If the battery goes in like this, will the bulb light? Guess, and the battery goes in.',
-  wire: 'Tap a clip, then another clip, to add a wire. Tap Remove to take one off. Then press I\'m done!',
+  wire: 'Tap a clip, then another clip, to add a wire. Tap Remove to take one off. When it is ready, press I\'m done!',
   breakGuess: 'Which part do you think is broken? Guess first.',
-  breakTest: 'Try one fix at a time and watch the light. Then tap what was broken and press Check.',
+  breakTest: 'Try one fix at a time and watch the light. Then tap what was broken.',
   condTest: 'Pick a thing: guess Light or Off, and it goes across the gap. Watch the bulb.',
-  condSort: 'Without testing: will each thing on the right light the bulb? Then press Check.',
+  condSort: 'Without testing: will each thing on the right light the bulb?',
   magTest: 'Pick a thing: guess Pulls or Stays, and it goes under the magnet. Watch it.',
-  magSort: 'Without testing: will the magnet pull each thing on the right? Then press Check.',
+  magSort: 'Without testing: will the magnet pull each thing on the right?',
   poleFirst: 'Will they pull together or push apart? Tell your tutor. Then tap the left magnet to slide them together.',
   poleTurn: 'Now tap the right magnet to turn it round, and test again.',
-  poleCall: 'You tested both ways. Now answer the question below, then press Check.',
+  poleCall: 'You tested both ways. Now answer the question below.',
   distFirst: 'Will the magnet pull the ball from there? Tell your tutor. Then tap the magnet to try it.',
   distTest: 'Tap a mark to move the ball, then tap the magnet again. Try near and far.',
   distTestTwo: 'Tap a mark to move a ball, then tap its magnet. Try near and far with both magnets.',
-  distDecide: 'You tried near and far. Now answer the question below, then press Check.',
+  distDecide: 'You tried near and far. Now answer the question below.',
   emFirst: 'Will it pick up any clips? Tell your tutor. Then tap the clips to dip it in.',
   emTest: 'Tap the core to wrap more wire, tap the switch, then tap the clips to test. Press "I\'m done!" when it picks up the right number.',
 };
@@ -383,6 +384,13 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
     if (correct) { SoundManager.playCorrect(); recordPass(); } else SoundManager.playIncorrect();
   };
 
+  // A right "make it light" circuit checks itself after a short hold; a wrong one waits for I'm done! (the child may
+  // still be changing it). The switch, two-bulb and device builds keep I'm done!: the child tests them and decides.
+  useCheckWhenDone({
+    work: wires, finished: !!lightItem && powered, right: !!lightItem && goalMet(lightItem, wires),
+    closed: !lightItem || locked || !powered, check: checkLight,
+  });
+
   // ── Find the break: guess, try fixes one at a time, name the broken part ──
   const breakParts: BrokenPart[] = breakItem ? ['battery', ...breakItem.bulbs.map(b => `bulb:${b}` as BrokenPart), 'wire'] : [];
   const breakFixes: BreakFix[] = breakItem ? ['battery', ...breakItem.bulbs.map(b => `bulb:${b}` as BreakFix), 'clip'] : [];
@@ -393,9 +401,10 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
     setFixLog(l => [...l, { fix: f, lit: allLit(breakItem, next) }]);
     SoundManager.select();
   };
-  const checkBreak = () => {
-    if (!breakItem || locked || !claim) return;
-    const answer = { fixes, claim };
+  /** The tapped part is the answer: it checks at once (PRINCIPLES.md 2). */
+  const checkBreak = (named: BrokenPart | null = claim) => {
+    if (!breakItem || locked || !named) return;
+    const answer = { fixes, claim: named };
     const correct = breakMatches(breakItem, answer);
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: breakFeedback(breakItem, answer), status: correct ? 'correct' : 'incorrect' });
@@ -413,13 +422,13 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
     if ((g === 'lights') === conducts(t)) setGuessesMatched(n => n + 1);
     SoundManager.select();
   };
-  const ctReady = !!condItem && !condTesting && condItem.toSort.every((_, i) => ctCalls[i]);
-  const checkCond = () => {
-    if (!condItem || locked || !ctReady) return;
-    const correct = conductorMatches(condItem, ctCalls);
+  /** The last call tapped finishes the answer, and it checks at once (PRINCIPLES.md 2). */
+  const checkCond = (calls: Array<LightCall | null> = ctCalls) => {
+    if (!condItem || locked || condTesting || !condItem.toSort.every((_, i) => calls[i])) return;
+    const correct = conductorMatches(condItem, calls);
     setVerdict(correct ? 'correct' : 'incorrect');
-    setFeedback({ text: conductorFeedback(condItem, ctCalls), status: correct ? 'correct' : 'incorrect' });
-    progress.commitCheck(describeConductor(condItem, ctCalls), correct, conductorMiss(condItem, ctCalls));
+    setFeedback({ text: conductorFeedback(condItem, calls), status: correct ? 'correct' : 'incorrect' });
+    progress.commitCheck(describeConductor(condItem, calls), correct, conductorMiss(condItem, calls));
     if (correct) { SoundManager.playCorrect(); setCtRevealed(true); setInGap(condItem.toSort[condItem.toSort.length - 1]); recordPass(); }
     else SoundManager.playIncorrect();
   };
@@ -434,13 +443,13 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
     if ((g === 'pulls') === pulled(t)) setGuessesMatched(n => n + 1);
     SoundManager.select();
   };
-  const mtReady = !!magnetItem && !mtTesting && magnetItem.toSort.every((_, i) => mtCalls[i]);
-  const checkMagnet = () => {
-    if (!magnetItem || locked || !mtReady) return;
-    const correct = magnetMatches(magnetItem, mtCalls);
+  /** The last call tapped finishes the answer, and it checks at once (PRINCIPLES.md 2). */
+  const checkMagnet = (calls: Array<PullCall | null> = mtCalls) => {
+    if (!magnetItem || locked || mtTesting || !magnetItem.toSort.every((_, i) => calls[i])) return;
+    const correct = magnetMatches(magnetItem, calls);
     setVerdict(correct ? 'correct' : 'incorrect');
-    setFeedback({ text: magnetFeedback(magnetItem, mtCalls), status: correct ? 'correct' : 'incorrect' });
-    progress.commitCheck(describeMagnet(magnetItem, mtCalls), correct, magnetMiss(magnetItem, mtCalls));
+    setFeedback({ text: magnetFeedback(magnetItem, calls), status: correct ? 'correct' : 'incorrect' });
+    progress.commitCheck(describeMagnet(magnetItem, calls), correct, magnetMiss(magnetItem, calls));
     if (correct) { SoundManager.playCorrect(); setMtRevealed(true); setHeld(magnetItem.toSort[magnetItem.toSort.length - 1]); recordPass(); }
     else SoundManager.playIncorrect();
   };
@@ -457,10 +466,10 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
     setPShown(v => ({ n: (v?.n ?? 0) + 1, result }));
     setFeedback(null); SoundManager.select();
   };
-  const pReady = !!poleItem && !poleTesting && (poleItem.mystery ? !!pStriped : poleItem.toCall.every((_, i) => pCalls[i]));
-  const checkPoles = () => {
-    if (!poleItem || locked || !pReady) return;
-    const answer = { calls: pCalls, striped: pStriped };
+  /** The pole named, or the last pair called, finishes the answer, and it checks at once (PRINCIPLES.md 2). */
+  const checkPoles = (calls: Array<PoleResult | null> = pCalls, striped: Pole | null = pStriped) => {
+    if (!poleItem || locked || poleTesting || !(poleItem.mystery ? !!striped : poleItem.toCall.every((_, i) => calls[i]))) return;
+    const answer = { calls, striped };
     const correct = polesMatch(poleItem, answer);
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: polesFeedback(poleItem, answer), status: correct ? 'correct' : 'incorrect' });
@@ -485,11 +494,13 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
     setDShown(v => ({ n: (v?.n ?? 0) + 1, ruler: r }));
     setFeedback(null); SoundManager.select();
   };
-  const dReady = !!distItem && !distTesting && (distItem.ask === 'reach' ? dReach !== null
-    : distItem.ask === 'calls' ? distItem.toCall.every((_, i) => dCalls[i] !== null && dCalls[i] !== undefined) : dStronger !== null);
-  const checkDistance = () => {
-    if (!distItem || locked || !dReady) return;
-    const answer = { reach: dReach, calls: dCalls, stronger: dStronger };
+  /** The mark named, the magnet picked, or the last call tapped finishes the answer, and it checks at once (PRINCIPLES.md 2). */
+  const checkDistance = (answer: { reach: number | null; calls: Array<boolean | null>; stronger: number | null }
+    = { reach: dReach, calls: dCalls, stronger: dStronger }) => {
+    if (!distItem || locked || distTesting) return;
+    const ready = distItem.ask === 'reach' ? answer.reach !== null
+      : distItem.ask === 'calls' ? distItem.toCall.every((_, i) => answer.calls[i] !== null && answer.calls[i] !== undefined) : answer.stronger !== null;
+    if (!ready) return;
     const correct = distanceMatch(distItem, answer);
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: distanceFeedback(distItem, answer), status: correct ? 'correct' : 'incorrect' });
@@ -780,7 +791,7 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
                       <span className="text-sm text-slate-100">The farthest mark the magnet pulls the ball from:</span>
                       {Array.from({ length: MARKS }, (_, k) => k + 1).map(k => (
                         <LuminaChoiceChip key={k} accent="amber" label={String(k)} aria-label={`The farthest mark is ${k}`} selected={dReach === k}
-                          onClick={() => { if (!locked) { setDReach(k); setFeedback(null); SoundManager.select(); } }} disabled={locked || dRevealed} />
+                          onClick={() => { if (!locked) { setDReach(k); setFeedback(null); SoundManager.select(); checkDistance({ reach: k, calls: dCalls, stronger: dStronger }); } }} disabled={locked || dRevealed} />
                       ))}
                     </div>
                   ) : distItem.ask === 'calls' ? (
@@ -792,7 +803,7 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
                           {([true, false] as const).map(v => (
                             <LuminaChoiceChip key={String(v)} accent="amber" label={v ? 'Yes' : 'No'} aria-label={`${callWords(k)} ${v ? 'Yes' : 'No'}`}
                               selected={dCalls[i] === v} disabled={locked || dRevealed}
-                              onClick={() => { if (!locked) { setDCalls(cs => cs.map((x, n) => (n === i ? v : x))); setFeedback(null); SoundManager.select(); } }} />
+                              onClick={() => { if (!locked) { const next = dCalls.map((x, n) => (n === i ? v : x)); setDCalls(next); setFeedback(null); SoundManager.select(); checkDistance({ reach: dReach, calls: next, stronger: dStronger }); } }} />
                           ))}
                           {dRevealed && <span className="text-sm text-slate-400">{callAnswer(k) ? 'Yes, it would.' : 'No, it would not.'}</span>}
                         </div>
@@ -804,7 +815,7 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
                       {distItem.magnets.map((_, r) => (
                         <LuminaChoiceChip key={r} accent="amber" label={cap(magnetName(distItem, r))} aria-label={`${cap(magnetName(distItem, r))} is stronger`}
                           selected={dStronger === r} disabled={locked || dRevealed}
-                          onClick={() => { if (!locked) { setDStronger(r); setFeedback(null); SoundManager.select(); } }} />
+                          onClick={() => { if (!locked) { setDStronger(r); setFeedback(null); SoundManager.select(); checkDistance({ reach: dReach, calls: dCalls, stronger: r }); } }} />
                       ))}
                     </div>
                   )}
@@ -832,7 +843,7 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
                       <span className="text-sm text-slate-100">Is the striped end N or S?</span>
                       {(['N', 'S'] as const).map(k => (
                         <LuminaChoiceChip key={k} accent="amber" label={k} aria-label={`The striped end is ${k}`} selected={pStriped === k}
-                          onClick={() => { if (!locked) { setPStriped(k); setFeedback(null); SoundManager.select(); } }} disabled={locked || pRevealed} />
+                          onClick={() => { if (!locked) { setPStriped(k); setFeedback(null); SoundManager.select(); checkPoles(pCalls, k); } }} disabled={locked || pRevealed} />
                       ))}
                     </div>
                   ) : poleItem.toCall.map((p, i) => (
@@ -841,7 +852,7 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
                       {(['pull', 'push'] as const).map(k => (
                         <LuminaChoiceChip key={k} accent="amber" label={k === 'pull' ? 'pull together' : 'push apart'}
                           aria-label={`${cap(pairWords(p))}: ${k === 'pull' ? 'pull together' : 'push apart'}`} selected={pCalls[i] === k}
-                          onClick={() => { if (!locked) { setPCalls(cs => cs.map((x, n) => (n === i ? k : x))); setFeedback(null); SoundManager.select(); } }}
+                          onClick={() => { if (!locked) { const next = pCalls.map((x, n) => (n === i ? k : x)); setPCalls(next); setFeedback(null); SoundManager.select(); checkPoles(next); } }}
                           disabled={locked || pRevealed} />
                       ))}
                       {pRevealed && <span className="text-sm text-slate-400">{pairResult(p) === 'pull' ? 'They pull together.' : 'They push apart.'}</span>}
@@ -877,7 +888,7 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
                     {(['pulls', 'stays'] as const).map(k => (
                       <LuminaChoiceChip key={k} accent="amber" label={k === 'pulls' ? 'pulls it' : 'stays put'}
                         aria-label={`The magnet ${k === 'pulls' ? 'pulls' : 'does not pull'} the ${t.name}`} selected={mtCalls[i] === k}
-                        onClick={() => { if (!locked && !mtTesting) { setMtCalls(cs => cs.map((x, n) => (n === i ? k : x))); setFeedback(null); SoundManager.select(); } }}
+                        onClick={() => { if (!locked && !mtTesting) { const next = mtCalls.map((x, n) => (n === i ? k : x)); setMtCalls(next); setFeedback(null); SoundManager.select(); checkMagnet(next); } }}
                         disabled={locked || mtTesting || mtRevealed} />
                     ))}
                   </div>
@@ -911,7 +922,7 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
                     {(['lights', 'stays_off'] as const).map(k => (
                       <LuminaChoiceChip key={k} accent="amber" label={k === 'lights' ? 'lights it' : 'leaves it off'}
                         aria-label={`The ${t.name} ${k === 'lights' ? 'lights the bulb' : 'leaves it off'}`} selected={ctCalls[i] === k}
-                        onClick={() => { if (!locked && !condTesting) { setCtCalls(cs => cs.map((x, n) => (n === i ? k : x))); setFeedback(null); SoundManager.select(); } }}
+                        onClick={() => { if (!locked && !condTesting) { const next = ctCalls.map((x, n) => (n === i ? k : x)); setCtCalls(next); setFeedback(null); SoundManager.select(); checkCond(next); } }}
                         disabled={locked || condTesting || ctRevealed} />
                     ))}
                   </div>
@@ -946,7 +957,7 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
                   <span className="text-sm text-slate-200">What was broken?</span>
                   {breakParts.map(p => (
                     <LuminaChoiceChip key={p} accent="amber" label={partWords(breakItem, p)} aria-label={`Broken: ${partWords(breakItem, p)}`}
-                      selected={claim === p} onClick={() => { if (!locked) { setClaim(p); setFeedback(null); SoundManager.select(); } }} disabled={locked} />
+                      selected={claim === p} onClick={() => { if (!locked) { setClaim(p); setFeedback(null); SoundManager.select(); checkBreak(p); } }} disabled={locked} />
                   ))}
                 </div>
               )}
@@ -957,23 +968,8 @@ const CircuitWorkbenchSurface: React.FC<CircuitWorkbenchProps> = ({ data, classN
             {!allChallengesComplete && wiringItem && powered && (
               <LuminaActionButton action="check" onClick={checkLight} disabled={locked}>I&apos;m done!</LuminaActionButton>
             )}
-            {!allChallengesComplete && breakItem && breakGuess && (
-              <LuminaActionButton action="check" onClick={checkBreak} disabled={locked || !claim}>Check</LuminaActionButton>
-            )}
             {!allChallengesComplete && emItem && emTests.length > 0 && (
               <LuminaActionButton action="check" onClick={checkElectro} disabled={locked}>I&apos;m done!</LuminaActionButton>
-            )}
-            {!allChallengesComplete && distItem && !distTesting && (
-              <LuminaActionButton action="check" onClick={checkDistance} disabled={locked || !dReady}>Check</LuminaActionButton>
-            )}
-            {!allChallengesComplete && poleItem && !poleTesting && (
-              <LuminaActionButton action="check" onClick={checkPoles} disabled={locked || !pReady}>Check</LuminaActionButton>
-            )}
-            {!allChallengesComplete && magnetItem && !mtTesting && (
-              <LuminaActionButton action="check" onClick={checkMagnet} disabled={locked || !mtReady}>Check</LuminaActionButton>
-            )}
-            {!allChallengesComplete && condItem && !condTesting && (
-              <LuminaActionButton action="check" onClick={checkCond} disabled={locked || !ctReady}>Check</LuminaActionButton>
             )}
           </div>
 
@@ -1025,8 +1021,8 @@ const CircuitWorkbench = withWorkspaceOnly<CircuitWorkbenchProps>('circuit-workb
   CircuitWorkbenchSurface, props => props.data.title);
 
 /**
- * The workbench runs only on the teaching workspace: the tutor is present, each mode's own check commits (light it's
- * I'm done!, find the break's Check), and the runtime moves to the next item. Outside a bound session the "needs the
- * tutor" card shows.
+ * The workbench runs only on the teaching workspace: the tutor is present, each mode's own check commits (a right
+ * light-it circuit after a short hold or I'm done!, a tapped part, call, mark or magnet at once), and the runtime moves
+ * to the next item. Outside a bound session the "needs the tutor" card shows.
  */
 export default CircuitWorkbench;

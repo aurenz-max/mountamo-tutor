@@ -56,13 +56,13 @@ export const histogramBoss = defineBoss<HistogramData, HistogramData['challenges
       const parent = all.find(c => c.id === parentId);
       return parent && parentId !== ctx.itemId ? simplerHistogram(parent) ?? undefined : parent;
     },
-    // Every mode through its real controls (`histogramHarnessInput`): a shape chip tapped, a bar tapped (`bar-<i>`), or
-    // a number typed into "Your answer", then Check. A wrong answer is the item's signature miss: the other skew or one
+    // Every mode through its real controls (`histogramHarnessInput`): a shape chip tapped or a bar tapped (`bar-<i>`),
+    // which checks itself, or a number typed into "Your answer", then Check. A wrong answer is the item's signature miss: the other skew or one
     // peak for two, the bar next to the tallest, an edge of the asked bin, two bar widths off the center.
     play: (right, c): DriverInput[] => {
       const input = histogramHarnessInput(c, right ? 'correct' : 'wrong');
-      if (input.kind === 'choose') return [{ type: 'choose', label: input.label }, { type: 'check' }];
-      if (input.kind === 'bar') return [{ type: 'touch', target: `bar-${input.index}` }, { type: 'check' }];
+      if (input.kind === 'choose') return [{ type: 'choose', label: input.label }];
+      if (input.kind === 'bar') return [{ type: 'touch', target: `bar-${input.index}` }];
       return [{ type: 'write', label: 'Your answer', text: input.text }, { type: 'check' }];
     },
   },

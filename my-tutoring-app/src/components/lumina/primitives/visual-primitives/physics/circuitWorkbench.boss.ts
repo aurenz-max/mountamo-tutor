@@ -1,6 +1,7 @@
 /**
  * circuit-workbench's boss (`components/live-activity/boss.ts`), bespoke because light_it is a build: the learner wires
- * the battery and bulb on the 3D workbench and presses I'm done!, and the activity's own check judges. The card is
+ * the battery and bulb on the 3D workbench (a right circuit checks itself, a wrong one waits for I'm done!), and the
+ * activity's own check judges. The card is
  * `circuitWorkbench.card.ts`; this file validates a lesson, lists its items, asks one and names the harness.
  */
 import type { CircuitWorkbenchData } from './CircuitWorkbench';

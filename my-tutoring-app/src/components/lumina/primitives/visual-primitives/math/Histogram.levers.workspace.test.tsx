@@ -53,7 +53,7 @@ const mount = (t: HistogramChallengeType, c: HistogramChallenge) => {
 it('identify_shape: the outline draws in the same commit; the next attempt records it; a repeat pull changes nothing', () => {
   const h = mount('identify_shape', shape);
   expect(levers(h)).toEqual([['outline_tops', false], ['tail_model', false], ['peak_model', false], ['simpler_graph', false]]);
-  h.press('Left-Skewed'); check(h);
+  h.press('Left-Skewed');
   expect(attempts(h).at(-1)).toMatchObject({ correct: false, miss: 'skew_reversed' });
   expect(nextLever(h.state().task!.workspace!.levers!, 'skew_reversed')).toBe('outline_tops');
   const receipt = h.dispatch('pull_lever', { lever: 'outline_tops' });
@@ -68,7 +68,7 @@ it('identify_shape: the outline draws in the same commit; the next attempt recor
   expect(q(h, '[data-lever="tail-model"]')[0].textContent).toMatch(/^Left-Skewed/);
   expect(String(h.state().task!.demand.onScreen)).not.toMatch(/Right-Skewed/i);
   h.dispatch('retry');
-  h.press('Right-Skewed'); check(h);
+  h.press('Right-Skewed');
   expect(attempts(h).at(-1)).toMatchObject({ itemId: 's1', correct: true, levers: ['outline_tops', 'tail_model'] });
 });
 
@@ -84,7 +84,6 @@ it('find_modal_bin: the level line sits at the tapped bar, never at the tallest;
   expect(line.getAttribute('y1')).toBe(top3.getAttribute('y'));
   expect(Number(top2.getAttribute('y'))).toBeLessThan(Number(line.getAttribute('y1')));
   expect(String(h.state().task!.demand.onScreen)).toMatch(/top of the bar the learner tapped/);
-  check(h);
   expect(attempts(h).at(-1)).toMatchObject({ miss: 'neighbor_bar', levers: ['level_line'] });
 });
 

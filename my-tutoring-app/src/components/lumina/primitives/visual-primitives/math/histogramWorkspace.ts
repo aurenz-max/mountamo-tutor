@@ -3,8 +3,8 @@
  * harness input. The live wiring is the boss (`histogram.card.ts`, `histogram.boss.ts`).
  *
  * Pure: the component, the boss and any probe read the same check and scene. Every mode is a gesture item checked by
- * the activity's own Check: a shape chip (identify shape), a tapped bar (find modal bin), or a typed number (read
- * frequency exactly; estimate center within the item's tolerance). The tutor is never handed the answer: not the
+ * the activity: a shape chip (identify shape) or a tapped bar (find modal bin), each checked as it is tapped, or a
+ * typed number and Check (read frequency exactly; estimate center within the item's tolerance). The tutor is never handed the answer: not the
  * shape, not which bar is tallest, not the asked bin's count, not the mean or median.
  */
 import type { SceneOf } from '../../../components/live-activity/bossLevers';

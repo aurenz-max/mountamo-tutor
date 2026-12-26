@@ -45,11 +45,11 @@ const mount = () => mountWorkspace({ primitiveId: 'story-map', evalMode: 'plot_d
 const identify = (h: WorkspaceHarness, d: StoryMapData, names = d.elements.characters.map(c => c.name)) => {
   names.forEach(n => h.press(n));
   h.press(settingChoices(d).find(s => s.isCorrect)!.text);
-  h.press('Check Answers');
+  h.settle(600); h.pressIfShown('Check Answers');
 };
 const sequence = (h: WorkspaceHarness, d: StoryMapData, at: (e: StoryMapData['events'][number]) => string = e => e.arcPosition) => {
   eventBank(d).forEach(e => { h.press(e.text); h.touch(`zone-${at(e)}`); });
-  h.press('Check Sequence');
+  h.settle(600); h.pressIfShown('Check Sequence');
 };
 const advance = (h: WorkspaceHarness) => { h.dispatch('advance'); h.confirmVisible(); };
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.pulled]);
@@ -143,7 +143,7 @@ it('analyze: the conflict pictures go on every choice, the labels still answer; 
   identify(h, STORY); advance(h);
   sequence(h, STORY); advance(h);
   expect(h.state().task!.itemId).toBe('analyze');
-  h.press('Character vs. Self'); h.press('Check Answer');
+  h.press('Character vs. Self'); h.settle(0);
   expect(nextLever(h.state().task!.workspace!.levers!, 'inside_outside')).toBe('conflict_pictures');
   expect(h.dispatch('pull_lever', { lever: 'conflict_pictures' }).status).toBe('committed');
   expect(q(h, '[data-lever="conflict-picture"]')).toHaveLength(4);
@@ -153,9 +153,9 @@ it('analyze: the conflict pictures go on every choice, the labels still answer; 
   const p = practiceConflict(STORY)!;
   expect(h.state().task!.itemId).toBe('analyze~simpler');
   expect(q(h, 'button').map(b => b.getAttribute('aria-label') ?? b.textContent).filter(t => /^Character vs\./.test(t ?? ''))).toHaveLength(3);
-  h.press(CONFLICT_LABELS[p.elements.conflict!.type]); h.press('Check Answer');
+  h.press(CONFLICT_LABELS[p.elements.conflict!.type]); h.settle(0);
   h.dispatch('advance');
   expect(h.state().task!.itemId).toBe('analyze');
-  h.press('Character vs. Nature'); h.press('Check Answer');
+  h.press('Character vs. Nature'); h.settle(0);
   expect(attempts(h).at(-1)).toMatchObject({ itemId: 'analyze', correct: true, levers: ['conflict_pictures', 'easier_conflict'] });
 });

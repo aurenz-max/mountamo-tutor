@@ -807,27 +807,27 @@ const AngleWorkshopSurface = ({ data, className, runtimePlanItemId }: AngleWorks
    * The checked gesture (counts the attempt, records the verdict), then this primitive's own score on a correct result.
    * An easier practice item records nothing.
    */
-  const commit = (ch: AngleWorkshopChallenge, correct: boolean, miss?: string) => {
+  const commit = (ch: AngleWorkshopChallenge, correct: boolean, miss?: string, work: AngleView = view) => {
     const attempts = currentAttempts + 1;
-    progress.commitCheck(describeAngleWork(ch, view), correct, miss);
+    progress.commitCheck(describeAngleWork(ch, work), correct, miss);
     if (!correct || practice || recordedRef.current) return;
     recordedRef.current = true;
     mergeResult({ challengeId: ch.id, correct: true, attempts, score: Math.max(20, 100 - (attempts - 1) * 20) });
   };
 
-  const handleCheck = () => {
+  const handleCheck = (picked: AnglePairRelationship | null = selectedRelationship) => {
     if (!currentChallenge || hasSubmittedEvaluation || learnerBlocked()) return;
     const ch = currentChallenge;
 
-    // --- relationship (classify) ---
+    // --- relationship (classify): the tapped relationship is the answer and checks at once ---
     if (ch.answerKind === 'relationship') {
-      if (!selectedRelationship) {
+      if (!picked) {
         setFeedback('Pick the relationship that matches the figure.');
         setFeedbackType('error');
         return;
       }
-      const correct = selectedRelationship === ch.expectedRelationship;
-      commit(ch, correct, classicMiss(ch, { relationship: selectedRelationship }));
+      const correct = picked === ch.expectedRelationship;
+      commit(ch, correct, classicMiss(ch, { relationship: picked }), { ...view, relationship: picked });
       if (correct) {
         SoundManager.playCorrect();
         setFeedback(`Correct — these are ${ch.expectedRelationship} angles.`);
@@ -1129,6 +1129,7 @@ const AngleWorkshopSurface = ({ data, className, runtimePlanItemId }: AngleWorks
                         if (learnerBlocked()) return;
                         SoundManager.select();
                         setSelectedRelationship(opt.value);
+                        handleCheck(opt.value);
                       }}
                     >
                       <span className="block text-sm font-semibold text-slate-100">{opt.label}</span>
@@ -1156,11 +1157,14 @@ const AngleWorkshopSurface = ({ data, className, runtimePlanItemId }: AngleWorks
               </LuminaPanel>
             )}
 
-            <div className="flex justify-center">
-              <LuminaButton tone="primary" onClick={handleCheck} disabled={needsProtractorFirst || learnerBlocked()}>
-                Check
-              </LuminaButton>
-            </div>
+            {/* Check, for a typed number only: a tapped relationship checks itself. */}
+            {!isRelationshipMode && (
+              <div className="flex justify-center">
+                <LuminaButton tone="primary" onClick={() => handleCheck()} disabled={needsProtractorFirst || learnerBlocked()}>
+                  Check
+                </LuminaButton>
+              </div>
+            )}
           </>
         )}
 

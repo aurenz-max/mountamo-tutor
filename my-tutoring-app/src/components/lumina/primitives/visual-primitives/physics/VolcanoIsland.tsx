@@ -12,6 +12,7 @@ import type { TeachingWorkspace } from '../../../components/live-activity/runtim
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
 import { useWorkspaceProgressFor } from '../../../components/live-activity/runtime/useWorkspaceProgress';
 import { usePhaseResults, type PhaseConfig, practiceScore } from '../../../hooks/usePhaseResults';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
@@ -85,14 +86,14 @@ const PHASE_TYPE_CONFIG: Record<string, PhaseConfig> = {
 const PROMPT = {
   mix: 'Set volcano B. Then guess: which will erupt higher?',
   erupt: 'Erupt both volcanoes and watch the foam.',
-  claim: 'Look at the measuring sticks. Which erupted higher? Then press Check.',
+  claim: 'Look at the measuring sticks. Which erupted higher? Tap it.',
   test: 'For each test magma, guess what it will do, and it erupts on the island. Watch closely.',
-  call: 'What will the new volcano do? Choose, then press Check.',
+  call: 'What will the new volcano do? Tap it.',
   place: 'Where will the new layer go? Guess, then erupt the volcano.',
   order: 'Tap the layers in order, oldest first. Tap one again to take it back. Then press Check.',
   build: 'Tap squares on the map to place rock walls. Erupt to test, then press I\'m done!',
   cool: 'For each lava sample, guess the rock it will make, and it cools. Look closely at the crystals.',
-  where: 'Where did the found rock cool? Choose, then press Check.',
+  where: 'Where did the found rock cool? Tap it.',
 };
 
 /** A picture tag for a magma (the magma_tags lever): runny or thick, and its gas. */
@@ -330,9 +331,10 @@ const VolcanoIslandSurface: React.FC<VolcanoIslandProps> = ({ data, className, r
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [bothErupted]);
-  const checkKitchen = () => {
-    if (!kitchen || locked || !bothErupted || !claim) return;
-    const answer = { b, prediction, claim };
+  // The claim, tapped once both have erupted, is the answer and checks itself.
+  const checkKitchen = (picked: Which | null = claim) => {
+    if (!kitchen || locked || !bothErupted || !picked) return;
+    const answer = { b, prediction, claim: picked };
     const correct = kitchenMatches(kitchen, answer);
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: kitchenFeedback(kitchen, answer), status: correct ? 'correct' : 'incorrect' });
@@ -350,12 +352,13 @@ const VolcanoIslandSurface: React.FC<VolcanoIslandProps> = ({ data, className, r
     if (g === outcomeOf(m)) setGuessesMatched(n => n + 1);
     SoundManager.select();
   };
-  const checkMagma = () => {
-    if (!magma || locked || mgTesting || !mgCall) return;
-    const correct = magmaMatches(magma, mgCall);
+  // The call on the new volcano, tapped after the tests, is the answer and checks itself.
+  const checkMagma = (picked: Outcome | null = mgCall) => {
+    if (!magma || locked || mgTesting || !picked) return;
+    const correct = magmaMatches(magma, picked);
     setVerdict(correct ? 'correct' : 'incorrect');
-    setFeedback({ text: magmaFeedback(magma, mgCall), status: correct ? 'correct' : 'incorrect' });
-    progress.commitCheck(describeMagma(magma, mgCall), correct, magmaMiss(magma, mgCall));
+    setFeedback({ text: magmaFeedback(magma, picked), status: correct ? 'correct' : 'incorrect' });
+    progress.commitCheck(describeMagma(magma, picked), correct, magmaMiss(magma, picked));
     if (correct) {
       SoundManager.playCorrect(); recordPass(); setMgRevealed(true);
       setEruption({ outcome: outcomeOf(magma.mystery), key: `${magma.mystery.key}-${Date.now()}` });
@@ -383,6 +386,11 @@ const VolcanoIslandSurface: React.FC<VolcanoIslandProps> = ({ data, className, r
     progress.commitCheck(describeLayers(layers, lyOrder), correct, layersMiss(layers, lyOrder));
     if (correct) { SoundManager.playCorrect(); recordPass(); } else SoundManager.playIncorrect();
   };
+  // A right order checks itself once every layer is tapped; a wrong one waits for Check (the child may still change it).
+  useCheckWhenDone({
+    work: lyOrder, finished: !!layers && lyOrder.length === lyTotal, right: !!layers && lyOrder.length === lyTotal && layersMatches(layers, lyOrder),
+    closed: locked || !lyErupted, check: checkLayers,
+  });
 
   // ── Save the village ──────────────────────────────────────────────────────
   const tapCell = (i: number) => {
@@ -422,12 +430,13 @@ const VolcanoIslandSurface: React.FC<VolcanoIslandProps> = ({ data, className, r
     if (g === rockOf(rock.tested[i])) setGuessesMatched(n => n + 1);
     SoundManager.select();
   };
-  const checkRock = () => {
-    if (!rock || locked || rkTesting || !rkCall) return;
-    const correct = rockMatches(rock, rkCall);
+  // The call on the found rock, tapped after the samples cool, is the answer and checks itself.
+  const checkRock = (picked: Cooling | null = rkCall) => {
+    if (!rock || locked || rkTesting || !picked) return;
+    const correct = rockMatches(rock, picked);
     setVerdict(correct ? 'correct' : 'incorrect');
-    setFeedback({ text: rockFeedback(rock, rkCall), status: correct ? 'correct' : 'incorrect' });
-    progress.commitCheck(describeRock(rock, rkCall), correct, rockMiss(rock, rkCall));
+    setFeedback({ text: rockFeedback(rock, picked), status: correct ? 'correct' : 'incorrect' });
+    progress.commitCheck(describeRock(rock, picked), correct, rockMiss(rock, picked));
     if (correct) { SoundManager.playCorrect(); recordPass(); } else SoundManager.playIncorrect();
   };
 
@@ -576,7 +585,7 @@ const VolcanoIslandSurface: React.FC<VolcanoIslandProps> = ({ data, className, r
                   <span className="text-sm text-slate-200">Which erupted higher?</span>
                   {(['a', 'b', 'same'] as const).map(w => (
                     <LuminaChoiceChip key={w} accent="rose" label={WHICH_WORDS[w]} aria-label={`Higher: ${WHICH_WORDS[w]}`} selected={claim === w}
-                      onClick={() => { if (!locked) { setClaim(w); setFeedback(null); SoundManager.select(); } }} disabled={locked} />
+                      onClick={() => { if (!locked) { setClaim(w); setFeedback(null); SoundManager.select(); checkKitchen(w); } }} disabled={locked} />
                   ))}
                 </div>
               )}
@@ -612,7 +621,7 @@ const VolcanoIslandSurface: React.FC<VolcanoIslandProps> = ({ data, className, r
                   <div className="flex flex-wrap items-center gap-2">
                     {rock.places.map(p => (
                       <LuminaChoiceChip key={p} accent="rose" label={COOLING_WORDS[p]} aria-label={`Cooled ${COOLING_WORDS[p]}`} selected={rkCall === p}
-                        onClick={() => { if (!locked && !rkTesting) { setRkCall(p); setFeedback(null); SoundManager.select(); } }} disabled={locked || rkTesting} />
+                        onClick={() => { if (!locked && !rkTesting) { setRkCall(p); setFeedback(null); SoundManager.select(); checkRock(p); } }} disabled={locked || rkTesting} />
                     ))}
                   </div>
                 </div>
@@ -682,7 +691,7 @@ const VolcanoIslandSurface: React.FC<VolcanoIslandProps> = ({ data, className, r
                   <span className="text-xs text-slate-400">It will…</span>
                   {magma.outcomes.map(o => (
                     <LuminaChoiceChip key={o} accent="rose" label={OUTCOME_WORDS[o]} aria-label={`New volcano: ${OUTCOME_WORDS[o]}`} selected={mgCall === o}
-                      onClick={() => { if (!locked && !mgTesting) { setMgCall(o); setFeedback(null); SoundManager.select(); } }} disabled={locked || mgTesting || mgRevealed} />
+                      onClick={() => { if (!locked && !mgTesting) { setMgCall(o); setFeedback(null); SoundManager.select(); checkMagma(o); } }} disabled={locked || mgTesting || mgRevealed} />
                   ))}
                 </div>
               </div>
@@ -690,20 +699,11 @@ const VolcanoIslandSurface: React.FC<VolcanoIslandProps> = ({ data, className, r
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            {!allChallengesComplete && kitchen && bothErupted && (
-              <LuminaActionButton action="check" onClick={checkKitchen} disabled={locked || !claim}>Check</LuminaActionButton>
-            )}
-            {!allChallengesComplete && rock && !rkTesting && (
-              <LuminaActionButton action="check" onClick={checkRock} disabled={locked || !rkCall}>Check</LuminaActionButton>
-            )}
             {!allChallengesComplete && village && (
               <LuminaActionButton action="check" onClick={checkVillage} disabled={locked}>I&apos;m done!</LuminaActionButton>
             )}
             {!allChallengesComplete && layers && lyErupted && (
               <LuminaActionButton action="check" onClick={checkLayers} disabled={locked || lyOrder.length !== lyTotal}>Check</LuminaActionButton>
-            )}
-            {!allChallengesComplete && magma && !mgTesting && (
-              <LuminaActionButton action="check" onClick={checkMagma} disabled={locked || !mgCall}>Check</LuminaActionButton>
             )}
           </div>
 
@@ -747,7 +747,8 @@ const VolcanoIslandSurface: React.FC<VolcanoIslandProps> = ({ data, className, r
 const VolcanoIsland = withWorkspaceOnly<VolcanoIslandProps>('volcano-island', VolcanoIslandSurface, props => props.data.title);
 
 /**
- * Volcano Island runs only on the teaching workspace: the tutor is present, each mode's Check commits, and the runtime
- * moves to the next item. Outside a bound session the "needs the tutor" card shows.
+ * Volcano Island runs only on the teaching workspace: the tutor is present, each mode's own check commits (a tapped
+ * claim or call checks itself, a right layer order checks itself and a wrong one waits for Check, the village's I'm
+ * done!), and the runtime moves to the next item. Outside a bound session the "needs the tutor" card shows.
  */
 export default VolcanoIsland;
