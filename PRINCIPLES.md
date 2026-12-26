@@ -32,10 +32,17 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   written cards is a candidate for a canvas where the child's choices change the world.
 - **Applies to:** media player, concept cards, flashcards, How It Works, profiles (machine, organism, species),
   sequencers, timelines, vocabulary explorers, every AI-filled primitive whose task is recall of text it shows.
-- **Enforced by:** canvas bar 1 "Hands in the world" (`/canvas-primitive`); nothing for native primitives yet.
-- **Sweep:** media player done (PR 221, film hides while the child answers). Life cycle moved to canvases (Tadpole to
-  Frog, Babies Grow Up). Open: list the native primitives whose only act is reading and card-picking, and decide for each
-  "becomes a canvas", "add an act" or "keep as fallback" (`/curriculum-lumina-audit` style table, then `/canvas-backlog`).
+- **Enforced by:** canvas bar 1 "Hands in the world" (`/canvas-primitive`). Counted by `scripts/principles-scan.mjs`
+  (principle 1: catalog entries that record no act).
+- **Sweep:** every read-or-pick native decided in `my-tutoring-app/qa/principles/the-child-acts.md` (12-26). Done:
+  media player (PR 221), life cycle moved to canvases, and seven natives where the child now acts before the answer
+  shows (driven in Chromium on their `/lumina/lab/` pages, 12-26): flashcard deck (answer before the card turns),
+  concept cards ("which card?" round), annotated example (faded last step), species and machine profiles (size it up),
+  organism card (put it home), scale spectrum (place each item). `principles-scan.mjs --list=1`: 33 before, 25 after
+  (18 are drawers, ungraded by design). Open: build the seeds `leaf-kitchen`, `letter-across-time`,
+  `two-babies-grow` (`/canvas-primitive`); the lesson rule that a show-only block is followed by an act
+  (`/lesson-evidence`); two-step annotated examples (most grade 2-5 runs) fade nothing, so the generator needs a third
+  step or the act needs another source of choices (`/primitive`).
 
 ### 2. No needless Check button
 

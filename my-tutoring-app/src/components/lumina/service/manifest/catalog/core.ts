@@ -33,43 +33,59 @@ export const CORE_CATALOG: ComponentDefinition[] = [
   },
   {
     id: 'concept-card-grid',
-    description: 'A set of 3-4 distinct key terms or concepts defined with visuals. Use for vocabulary or core principles.',
-    affordances: { representation: 'pictorial', reader: 'none', answers: ['tap'], role: 'introduce', minutes: 3 },
+    description: 'A set of 3-4 distinct key terms or concepts defined with visuals, that the child then tells apart. The child opens each card; then a "which card?" round shows a clue from each card (its definition, curiosity note or a component, with the name taken out) and the child taps the card it belongs to. A pre-reader hears the clue and taps a picture. Records which cards were matched. Use for vocabulary or core principles.',
+    constraints: 'Needs 3-4 cards whose definitions differ, since the other cards are the choices.',
+    // The act (answer which card a clue belongs to, PRINCIPLES.md principle 1) was added 2026-12-26; the pre-reader
+    // path stays wordless (the tutor reads the clue, the child taps a picture).
+    affordances: { representation: 'pictorial', reader: 'none', answers: ['tap'], role: 'introduce', minutes: 4 },
+    supportsEvaluation: true,
     tutoring: {
       taskDescription:
-        'Guide the student through a set of concept cards. Each card has a front side (visual image + title) '
-        + 'and a back side (definition, component breakdown, curiosity note). The student flips cards by clicking '
-        + 'to explore key concepts. Current card: "{{title}}". Card {{cardIndex}} of {{totalCards}}.',
+        'Guide the student through a set of concept cards, then a "which card?" round. Phase: {{phase}}. '
+        + 'While exploring, each card has a front (picture + title) and a back (definition, component breakdown, curiosity note); '
+        + 'the student flips cards by clicking. Current card: "{{title}}", card {{cardIndex}} of {{totalCards}}; opened {{cardsOpened}}. '
+        + 'In the round, the student sees (or hears) a clue with the card name taken out and taps the card it belongs to. '
+        + 'Clue {{clueIndex}} of {{totalClues}}: "{{clue}}". Answered: {{answered}}. Right: {{answeredRight}}.',
       contextKeys: [
-        'title', 'definition', 'conceptElementLabels',
+        'phase', 'title', 'definition', 'conceptElementLabels',
         'curiosityNote', 'timelineContext',
-        'cardIndex', 'totalCards', 'isFlipped',
+        'cardIndex', 'totalCards', 'isFlipped', 'cardsOpened',
+        'clue', 'clueIndex', 'totalClues', 'answered', 'answeredRight',
       ],
       scaffoldingLevels: {
         level1:
-          '"Look at the visual on the card. What do you think this concept might be about?"',
+          '"Read the clue again. Which card talked about something like that?"',
         level2:
-          '"Flip the card and read the definition of {{title}}. '
-          + 'Can you find the key elements that make up this concept?"',
+          '"Think about each card in turn: could this clue be about it? Rule out the ones that cannot be."',
         level3:
-          '"Let me walk you through this. {{title}} — read the definition at the top first. '
-          + 'Then look at each component in the breakdown section. '
-          + 'The curiosity note at the bottom has an interesting extra detail."',
+          '"Let us test one card together. Does the clue fit it? If not, try the next. A wrong tap is fine: '
+          + 'you will see the right card and move on."',
       },
       commonStruggles: [
-        { pattern: 'Student flips cards quickly without reading the back content', response: 'Slow down and read the full definition and component breakdown. Each element is important for understanding the concept.' },
-        { pattern: 'Student only explores one card and ignores the others', response: 'Make sure to explore all the concept cards. Each one covers a different key term you need to know.' },
-        { pattern: 'Student does not scroll down to the curiosity note', response: 'Don\'t miss the curiosity note at the bottom — it has a fascinating extra detail about this concept.' },
+        { pattern: 'Student flips cards quickly without reading the back content', response: 'Slow down and read the definition: the round after the cards asks which card each clue belongs to.' },
+        { pattern: 'Student only explores one card and ignores the others', response: 'Open every card. The round starts once all of them have been opened.' },
+        { pattern: 'Student taps a card in the round without reading the clue', response: 'Read the whole clue first, then look at each card name.' },
+        { pattern: 'A pre-reader cannot read the clue or the card names', response: 'Never ask them to read. Read the clue aloud and let them tap the picture.' },
       ],
       aiDirectives: [
         {
+          title: 'NEVER GIVE THE ANSWER BEFORE THE TAP',
+          instruction:
+            'In the round, before the child has tapped a card for this clue ({{answered}} is false), never say which card '
+            + 'the clue belongs to, never say the card name, and never name or point at the right picture. Hints may only '
+            + 'help them think (what the clue describes, what each card was about in general).',
+        },
+        {
           title: 'PRE-READER READ-ALOUD (kindergarten)',
           instruction:
-            'For a pre-reader (kindergarten) the child CANNOT read the card — the face is just a picture (emoji) and the back is text they cannot decode. '
+            'For a pre-reader (kindergarten) the child CANNOT read the card — the face is just a picture and the back is text they cannot decode. '
             + 'When you receive [CARD_READ_ALOUD], READ ALOUD, word for word, exactly what the message gives you: '
             + 'the concept name, then its definition, then the curiosity note — warmly and simply. '
             + 'Reading this aloud IS your turn — this OVERRIDES any instruction to keep it to one sentence or to be brief; read all of it. '
             + 'Then invite them to tap the card again to close it, or tap another picture card if there are more. '
+            + 'When you receive [CARD_ROUND_ASK], READ ALOUD the clue the message gives you, word for word, then ask "Which card is it?" '
+            + 'without saying the name or any picture. When you receive [CARD_ROUND_REVEAL] (after their tap), say the line it gives you, '
+            + 'then read the clue aloud word for word. When you receive [CARD_ROUND_COMPLETE], celebrate in 1-2 warm sentences. '
             + 'Do not ask them to read anything themselves.',
         },
         {
@@ -84,7 +100,7 @@ export const CORE_CATALOG: ComponentDefinition[] = [
           title: 'CARD RETURNED',
           instruction:
             'When you receive [CARD_RETURNED], briefly ask the student what they learned or found interesting. '
-            + 'Encourage them to explore the next card if there are more to explore. '
+            + 'Encourage them to open the next card if there are more; once every card is open, the "which card?" round begins. '
             + 'Keep it to 1 sentence.',
         },
       ],
@@ -197,9 +213,46 @@ export const CORE_CATALOG: ComponentDefinition[] = [
   },
   {
     id: 'annotated-example',
-    description: 'Step-by-step worked example with multi-layer annotations (procedural steps, strategic thinking, common errors, conceptual connections). Use for demonstrating problem-solving processes in math, science, or any domain requiring systematic reasoning.',
-    constraints: 'Best for elementary and above. Requires a well-defined problem with clear solution steps.',
-    affordances: { representation: 'symbolic', role: 'introduce', minutes: 3 },
+    description: 'Faded step-by-step worked example with multi-layer annotations (procedural steps, strategic thinking, common errors, conceptual connections). The child walks the steps, and the last step stays hidden until the child picks it from three of the example\'s own steps (an example of five or more steps hides the last two, one at a time). Records which steps were picked. Use for demonstrating problem-solving processes in math, science, or any domain requiring systematic reasoning.',
+    constraints: 'Best for elementary and above. Requires a well-defined problem with clear solution steps; three or more steps with distinct titles give the child a step to pick.',
+    // The act (pick the hidden last step before it shows, PRINCIPLES.md principle 1) was added 2026-12-26.
+    affordances: { representation: 'symbolic', answers: ['tap'], role: 'introduce', minutes: 4 },
+    supportsEvaluation: true,
+    tutoring: {
+      taskDescription:
+        'Guide the student through a worked example: "{{title}}". Problem: {{problem}}. '
+        + 'The student steps through the solution; step {{currentStep}} of {{totalSteps}} ("{{stepTitle}}"). '
+        + 'The last step (or last two) is faded: the student picks which step comes next from three of the example\'s own steps '
+        + 'before it shows. Waiting for a pick: {{awaitingPick}}. Picked right: {{pickedRight}}.',
+      contextKeys: ['title', 'problem', 'currentStep', 'totalSteps', 'stepTitle', 'awaitingPick', 'pickedRight', 'fadedSteps'],
+      scaffoldingLevels: {
+        level1:
+          '"Look at where the last step left us. What is still left to do to answer the question?"',
+        level2:
+          '"Some of these choices are steps we have already done. Which one moves us forward from here?"',
+        level3:
+          '"Let us read the question again and say what we have so far. Which choice uses what we have to reach the answer?"',
+      },
+      commonStruggles: [
+        { pattern: 'Student picks a step that was already done', response: 'Point back to the steps above: that work is finished. Ask what is still missing.' },
+        { pattern: 'Student clicks Next without reading the step', response: 'Ask them to say in their own words what the step did before moving on.' },
+      ],
+      aiDirectives: [
+        {
+          title: 'NEVER GIVE THE ANSWER BEFORE THE TAP',
+          instruction:
+            'While {{awaitingPick}} is true the student is choosing the hidden step. Never say which choice is right, never '
+            + 'name or describe the hidden step, and never say its result. Hints may only point at what has been done and what '
+            + 'the question still asks for.',
+        },
+        {
+          title: 'AFTER THE PICK',
+          instruction:
+            'Once the step shows, if {{pickedRight}} is false, say in one sentence why the shown step comes next; '
+            + 'if true, praise briefly in one sentence. Then let them carry on.',
+        },
+      ],
+    },
   },
   {
     id: 'take-home-activity',

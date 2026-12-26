@@ -59,8 +59,10 @@ export const ASSESSMENT_CATALOG: ComponentDefinition[] = [
   },
   {
     id: 'scale-spectrum',
-    description: 'Interactive spectrum for placing items along a continuum. Use for teaching nuanced judgments, degrees of intensity, moral/ethical reasoning, or comparative analysis.',
+    description: 'A spectrum the child places items on. 4-6 items wait in a tray in an order that does not give the answer away; the child drags each one onto a labelled bar with anchor examples (or taps it, then taps the bar). Each drop shows where the item really sits beside where the child put it, and opens its explanation. Judged by distance (the item\'s own tolerance, held to 10-20 points of 100); the last placement finishes it, no Check button. Records every placed and true position and how many were close. Use for nuanced judgments, degrees of intensity, moral/ethical reasoning, or comparative analysis.',
     constraints: 'Best for middle-school and above. Requires items that can be meaningfully positioned on a spectrum.',
-    affordances: { representation: ['pictorial', 'symbolic'], role: 'introduce', minutes: 3 },
+    // The act (place before the position shows, PRINCIPLES.md principle 1) was added 2026-12-26.
+    affordances: { representation: ['pictorial', 'symbolic'], answers: ['manipulate'], role: 'apply', minutes: 4 },
+    supportsEvaluation: true,
   },
 ];

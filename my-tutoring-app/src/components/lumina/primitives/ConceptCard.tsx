@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef, MouseEvent } from 'react';
 import { ConceptCardData } from '../types';
 import { drawPicture } from '../service/lessonApi';
-import { useLuminaAI } from '../hooks/useLuminaAI';
 import { SoundManager } from '../utils/SoundManager';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
 import { LuminaPanel, LuminaBadge, LuminaCallout, LuminaReadAloud, LuminaDrawn } from '../ui';
@@ -12,11 +11,15 @@ interface ConceptCardProps {
   /** Optional so the props type stays assignable to the registry's platform
    *  prop contract (`{ data, index? }`); the grid renderer always passes it. */
   index?: number;
-  instanceId?: string;
   totalCards?: number;
+  /** The grid's tutor line (`ConceptCardGrid` owns the one `useLuminaAI` of the block). Absent: the card is silent. */
+  sendText?: (message: string, options?: { silent?: boolean }) => void;
+  /** Told each time the card turns over or back, so the grid knows which cards the child has opened. */
+  onFlip?: (flipped: boolean) => void;
 }
 
-export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, instanceId, totalCards }) => {
+/** One card of the concept card grid. The grid (`ConceptCardGrid.tsx`) owns the tutor, the round and the record. */
+export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, totalCards, sendText: send, onFlip }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageLoading, setImageLoading] = useState(false);
@@ -29,8 +32,6 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, insta
   const hasTriggeredFlipRef = useRef(false);
   const hasTriggeredReturnRef = useRef(false);
 
-  const resolvedInstanceId = instanceId || `concept-card-${index}-${Date.now()}`;
-
   // Pre-reader (kindergarten / PRE band): the card FACE is a big emoji (the child
   // cannot read the title), the tutor reads the back aloud on flip, and adult chrome
   // ("Exhibit 0N", "Flip to Analyze", section-header labels, the el.type badge,
@@ -38,23 +39,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, insta
   const preReader = isPreReaderGrade(data.gradeLevel);
   const cardEmoji = data.cardEmoji || '⭐';
 
-  // --- AI Tutoring Integration ---
-  const aiPrimitiveData = {
-    title: data.title,
-    definition: data.definition,
-    conceptElementLabels: data.conceptElements?.map(el => el.label).join(', ') || '',
-    curiosityNote: data.curiosityNote,
-    timelineContext: data.timelineContext,
-    cardIndex: index + 1,
-    totalCards: totalCards || 1,
-    isFlipped,
-  };
-
-  const { sendText } = useLuminaAI({
-    primitiveType: 'concept-card-grid',
-    instanceId: resolvedInstanceId,
-    primitiveData: aiPrimitiveData,
-  });
+  const sendText = (message: string, options?: { silent?: boolean }) => send?.(message, options);
 
   // The read-aloud script for this card (name → definition → curiosity note).
   // Answer-free (a concept card has no answer); the durable carrier is the catalog
@@ -154,6 +139,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, insta
         const next = !isFlipped;
         SoundManager.toggle(next); // flip = toggle: rising to back, falling to front
         setIsFlipped(next);
+        onFlip?.(next);
       }}
     >
       <div

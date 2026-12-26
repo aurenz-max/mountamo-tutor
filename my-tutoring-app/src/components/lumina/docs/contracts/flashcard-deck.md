@@ -140,8 +140,10 @@ still binds the SCOPE at K (R5) even when it cannot bind the COUNT.
 
 ## Catalog projection
 
-- **description:** faithful as of 2026-08-05 — the flip/self-rate/recall identity is accurate and
-  is what the curator routes on.
+- **description:** rewritten 2026-12-26 — the self-rate identity is gone. Each card asks before it turns
+  over (reader: term to meaning; pre-reader: spoken meaning with the word taken out to picture), with the
+  other choices drawn from the deck itself (`primitives/flashcardRecall.ts`), and the deck submits an
+  evaluation (`FlashcardDeckMetrics`: right the first time, missed, right on return). PRINCIPLES.md principle 1.
 - **constraints:** the sentence *"Typically generates 12-20 cards per deck"* is **routing prose
   describing the open-study default, NOT a requirement** (ruling, 14l). It is nonetheless a
   padding invitation and is already false at K (6). Proposed sharpening — current:
@@ -150,8 +152,10 @@ still binds the SCOPE at K (R5) even when it cannot bind the COUNT.
   `"… Generates about 12-20 cards for open study, fewer for young learners; when a lesson asks for a specific number of cards or a review of material already taught, the deck honors that exactly. Ideal for review, test prep, or building fluency. …"`
   Rationale: keeps the routing signal (deck size class) while removing the padding invitation and
   telling the curator the review contract exists. Prose-only; no new catalog fields.
-- **evalModes:** none declared (the primitive has a single flip/self-rate identity). No deltas.
-- **tutor projection:** unchanged — R4 keys and the three directives stay as authored in #9d.
+- **evalModes:** none declared (one identity: answer before the card turns). No deltas.
+- **tutor projection:** 2026-12-26 — keys add `answered` and `answeredRight`; `definition` is empty until the
+  child answers; directives are NEVER GIVE THE ANSWER BEFORE THE TAP, PRE-READER CLUE AND READ-ALOUD
+  (`[FLASHCARD_ASK]` replaces `[FLASHCARD_SHOWN]`), DECK COMPLETE.
 
 ## Changelog
 

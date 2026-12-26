@@ -357,6 +357,13 @@ export interface RichAnnotatedExampleData {
    * with grounding edges so dropped/injected/merged steps are visible.
    */
   solverDebug?: SolverDebugPayload;
+  // Evaluation props, injected by the renderer (the faded-step pick is recorded).
+  instanceId?: string;
+  skillId?: string;
+  subskillId?: string;
+  objectiveId?: string;
+  exhibitId?: string;
+  onEvaluationSubmit?: (result: unknown) => void;
 }
 
 export interface SolverDebugPayload {
