@@ -1,0 +1,24 @@
+{
+ "id": "chrysalis",
+ "kind": "life stage",
+ "words": [
+  "chrysalis",
+  "butterfly chrysalis",
+  "pupa"
+ ],
+ "emoji": [],
+ "subject": "a green chrysalis with gold dots, hanging from a twig",
+ "lesson": {
+  "category": "animal",
+  "clue": "it hangs still from a twig while a caterpillar inside turns into a butterfly",
+  "stand_in": "🦋"
+ },
+ "about": "The chrysalis of the monarch butterfly. A caterpillar hangs up and becomes this, and about ten days later a butterfly comes out.",
+ "shows": [
+  "butterfly life cycle",
+  "metamorphosis",
+  "insects",
+  "how animals change",
+  "letter C"
+ ]
+}

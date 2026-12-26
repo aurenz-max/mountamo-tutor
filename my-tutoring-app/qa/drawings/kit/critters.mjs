@@ -50,3 +50,13 @@ export function moved(b, move) {
 }
 /** Turns p about c in the plane of the page, by so many degrees. For an animal that faces left, plus lowers its nose. */
 export const about = ([x, y, z], [cx, cy], deg) => { const a = (deg * Math.PI) / 180, C = Math.cos(a), S = Math.sin(a); return [cx + (x - cx) * C - (y - cy) * S, cy + (x - cx) * S + (y - cy) * C, z]; };
+/**
+ * A finished body in another shape, for a young animal made from its own grown-up: `to(p, name)` gives where a spot goes and how
+ * many times wider the flesh is there ([x, y, z, wider]). The coat's marks are still worked out from `body.was(p)` where that is set.
+ */
+export function reshaped(body, to) {
+  for (const t of body.tubes) { delete t.flat; t.pts = t.pts.map((p) => { const [x, y, z, k] = to(p.slice(0, 3), t.name); return [x, y, z, p[3] * k, p[4] * k]; }); }
+  for (const m of body.meshes) for (let i = 0; i < m.pos.length; i += 3) { const q = to(m.pos.slice(i, i + 3), m.name); for (let c = 0; c < 3; c++) m.pos[i + c] = q[c]; }
+  for (const e of body.eyes ?? []) { const q = to(e.at, 'eye'); e.at = q.slice(0, 3); e.r *= q[3]; }
+  return body;
+}

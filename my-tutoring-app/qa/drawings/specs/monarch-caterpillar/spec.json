@@ -1,0 +1,25 @@
+{
+ "id": "monarch-caterpillar",
+ "kind": "life stage",
+ "words": [
+  "monarch caterpillar",
+  "caterpillar",
+  "striped caterpillar"
+ ],
+ "emoji": [],
+ "subject": "a caterpillar with black, yellow and white stripes and black feelers at both ends, crawling",
+ "lesson": {
+  "category": "animal",
+  "clue": "it has stripes and eats leaves, and one day it will fly",
+  "stand_in": "🐛"
+ },
+ "about": "The caterpillar of the monarch butterfly. It hatches from an egg, eats milkweed leaves, and turns into a chrysalis, then a butterfly.",
+ "shows": [
+  "butterfly life cycle",
+  "metamorphosis",
+  "insects",
+  "stripes",
+  "how animals change"
+ ],
+ "moves": "It crawls along."
+}

@@ -1,0 +1,24 @@
+{
+ "id": "lamb",
+ "kind": "life stage",
+ "words": [
+  "lamb",
+  "baby sheep"
+ ],
+ "emoji": [],
+ "subject": "a white lamb with a black face and black legs, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a woolly baby on the farm, and it says baa",
+  "stand_in": "🐑"
+ },
+ "about": "A lamb a few weeks old. It looks like its mother already, with a black face, black legs and wool, but its wool is still short and its legs are long for its body.",
+ "shows": [
+  "farm animals",
+  "baby animals",
+  "animals that look like their parents",
+  "spring",
+  "letter L"
+ ],
+ "moves": "It walks on the spot."
+}
