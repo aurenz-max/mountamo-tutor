@@ -1,0 +1,129 @@
+{
+ "source": "POST /api/lumina generateKnowledgeCheckProblems, How excavators work, elementary, 2026-12-26; Pump tagged far by the code as shipped",
+ "primitiveId": "knowledge-check",
+ "evalMode": "recall",
+ "data": {
+  "problems": [
+   {
+    "type": "multiple_choice",
+    "id": "part_1",
+    "difficulty": "easy",
+    "gradeLevel": "elementary",
+    "question": "Look inside the excavator. Which part gets longer to push the boom up?",
+    "options": [
+     {
+      "id": "A",
+      "text": "Ram",
+      "distance": "key"
+     },
+     {
+      "id": "B",
+      "text": "Engine",
+      "distance": "far"
+     },
+     {
+      "id": "C",
+      "text": "Pump",
+      "distance": "far"
+     },
+     {
+      "id": "D",
+      "text": "Hoses",
+      "distance": "near"
+     }
+    ],
+    "correctOptionId": "A",
+    "visual": {
+     "type": "part-picture",
+     "data": {
+      "thing": "excavator",
+      "view": "inside"
+     }
+    },
+    "rationale": "The answer is the ram.",
+    "teachingNote": "",
+    "successCriteria": [
+     "Find a part of the excavator by what it does"
+    ],
+    "subject": "SCIENCE"
+   },
+   {
+    "type": "multiple_choice",
+    "id": "mc_1",
+    "difficulty": "easy",
+    "gradeLevel": "elementary",
+    "question": "What does an excavator's bucket do when it digs?",
+    "options": [
+     {
+      "id": "A",
+      "text": "It steers the machine.",
+      "distance": "near"
+     },
+     {
+      "id": "B",
+      "text": "It moves the machine across the ground.",
+      "distance": "near"
+     },
+     {
+      "id": "C",
+      "text": "It scoops up and carries dirt.",
+      "distance": "key"
+     },
+     {
+      "id": "D",
+      "text": "It keeps the driver warm.",
+      "distance": "far"
+     }
+    ],
+    "correctOptionId": "C",
+    "rationale": "The bucket is the part that digs into the ground and scoops up dirt. It can then carry the dirt to another spot; the cab helps the driver control the excavator, and the tracks help it move.",
+    "teachingNote": "Ask students to act out scooping and carrying with their hands, then point out which parts of a toy excavator help it move and help the driver control it.",
+    "successCriteria": [
+     "Identify the bucket as the part that scoops dirt.",
+     "Explain that the bucket can carry dirt to another place."
+    ],
+    "subject": "SCIENCE"
+   },
+   {
+    "type": "multiple_choice",
+    "id": "mc_1",
+    "difficulty": "easy",
+    "gradeLevel": "elementary",
+    "question": "An excavator needs to move dirt from a hole to a nearby pile. Which action should it use?",
+    "options": [
+     {
+      "id": "A",
+      "text": "The tracks scoop up the dirt and carry it to the pile.",
+      "distance": "near"
+     },
+     {
+      "id": "B",
+      "text": "The cab lifts the dirt out of the hole and drops it on the pile.",
+      "distance": "far"
+     },
+     {
+      "id": "C",
+      "text": "The arm reaches out, and the bucket scoops up the dirt and carries it to the pile.",
+      "distance": "key"
+     },
+     {
+      "id": "D",
+      "text": "The bucket stays on the ground and pushes the dirt toward the pile.",
+      "distance": "near"
+     }
+    ],
+    "correctOptionId": "C",
+    "rationale": "The arm moves the bucket to the dirt, and the bucket scoops it up. Then the arm carries the bucket to the pile, where the dirt can be dumped.",
+    "teachingNote": "Ask students to show the arm and bucket motions with their hands: reach, scoop, carry, and dump.",
+    "successCriteria": [
+     "Identify how the arm and bucket work together to move dirt.",
+     "Choose the tool action that fits a simple digging job."
+    ],
+    "subject": "SCIENCE"
+   }
+  ],
+  "problemType": "orchestrated",
+  "topic": "How excavators work",
+  "gradeContext": "elementary"
+ }
+}

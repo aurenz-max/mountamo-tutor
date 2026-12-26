@@ -24,6 +24,7 @@ import {
   evidenceDescription,
   itemsFromProblems,
   knowledgeCheckHarnessAnswers,
+  partPictureOf,
   stimulusDescription,
   type KnowledgeCheckItem,
 } from './knowledgeCheckScript';
@@ -220,13 +221,17 @@ export function knowledgeCheckScene(item: KnowledgeCheckItem, preReader: boolean
   const shown = `${stimulusDescription(item)}${evidenceDescription(item)}`.trim();
   if (shown) Object.assign(facts, textFacts('shown', shown));
   const options = item.options ?? [];
-  if (options.length) {
+  const picture = partPictureOf(item);
+  if (picture) facts.choices = `Lettered parts: ${options.map(o => `${o.id} is the ${stripEnd(o.text).toLowerCase()}`).join('; ')}.`;
+  else if (options.length) {
     facts[item.kind === 'sort' ? 'groups' : 'choices'] = `Printed ${item.kind === 'sort' ? 'groups' : 'choices'}, in order: `
       + options.map((o, i) => `${i + 1}. ${stripEnd(o.text)}`).join('; ') + '.';
   }
   if (item.focusText) facts.focus = `The card being ${item.kind === 'sort' ? 'sorted' : 'matched'}: ${item.focusText}.`;
   if (item.wordBank?.length) facts.wordBank = `Word bank: ${item.wordBank.join(', ')}.`;
-  facts.constraints = (item.kind === 'choice_tap' ? 'The learner answers by touching one choice; the activity checks the touch.'
+  facts.constraints = (picture ? 'The learner answers by touching a part on the picture, or the letter beside it; the activity checks the touch. '
+      + 'The names are not on the screen until the answer is credited, so do not say which letter or name goes with the question.'
+    : item.kind === 'choice_tap' ? 'The learner answers by touching one choice; the activity checks the touch.'
     : item.kind === 'point_to' ? 'The learner answers by touching one sign in the number sentence; the activity checks the touch.'
     : item.kind === 'on_screen' ? item.spokenKey
       ? 'The learner may answer out loud or work this problem on the screen; either one answers it. The screen checks the work; an answer said aloud is not marked until it is credited.'
@@ -254,7 +259,8 @@ export function knowledgeCheckJourneyAnswers(item: KnowledgeCheckItem): { correc
   const answers = knowledgeCheckHarnessAnswers(item);
   if (item.kind === 'choice_tap' && answers.placed) {
     const options = item.options ?? [];
-    return { ...answers, press: { correct: options[answers.placed.correct].text, wrong: options[answers.placed.wrong].text } };
+    const label = (o: { id: string; text: string }) => (partPictureOf(item) ? `Part ${o.id}` : o.text);
+    return { ...answers, press: { correct: label(options[answers.placed.correct]), wrong: label(options[answers.placed.wrong]) } };
   }
   if (item.kind === 'point_to' && answers.placed && item.stimulus?.insetType === 'number-sentence') {
     // The token buttons are labelled with the printed sign itself.

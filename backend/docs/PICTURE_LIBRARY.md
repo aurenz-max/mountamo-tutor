@@ -125,6 +125,10 @@ Rules, so a drawing never gives an answer away:
 
 A real animal needs about 44 pixels to be told apart. A face emoji that plays a character stays a character (`Buddy`), not a real animal.
 
+## Questions about a thing's parts
+
+The Knowledge Check can ask a child to touch a part on a drawing ("Which part scoops up the dirt?"). The questions are written by hand in `components/lumina/things/partQuestions.ts`, and the drawing's labels give the key. Only the excavator has them so far. To add a thing, write asks that each fit one of its shown parts and no other.
+
 ## Still to do
 
 - **More activities.** Picture Vocabulary, Rhyme Studio, Letter Sound Link, Phoneme Explorer, CVC Speller, Word Sorter and Flashcards ask. Another one calls `useActivityPictures` when showing, and `lessonPictureWords` when writing if its words can follow the pictures.

@@ -367,3 +367,10 @@ problem needs a picture.
   R8 holds (the one objective's ids are stamped on every problem); R12 holds (`distance` on every option, at least one
   `far`). Before this, the registry never passed `config.difficulty` to knowledge-check, so a lesson tier changed
   nothing. Probe `scripts/difficulty-lab/kc-tier-wiring-probe.mjs`.
+- 2026-12-26 — **picture questions about a thing's parts (COMPATIBLE; one thing so far, the excavator).** A Grade 1-5 check
+  at `recall`/`apply` on a thing listed in `things/partQuestions.ts` gets one question per matching objective (two at most)
+  answered by touching the part on our drawing, in place of one written question. Code builds the question and the key; no
+  model is called. It is a `multiple_choice` with `visual.type: 'part-picture'`, asked as `choice_tap`. R1 and R12 hold by
+  construction; R2 holds (never at K/PRE); R4 holds (never at `analyze`/`evaluate`); R8 holds (the objective's ids are
+  stamped). R10/R11: the only lever is the drop, and it greys the letter. The parts' names are on screen only after credit.
+  A medium or hard request keeps its written questions.
