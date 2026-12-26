@@ -1,0 +1,24 @@
+{
+ "id": "tadpole",
+ "kind": "life stage",
+ "words": [
+  "tadpole"
+ ],
+ "emoji": [],
+ "subject": "a brown-green tadpole with a round body, a long tail and no legs, swimming",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a baby frog with a long tail, and it swims in a pond",
+  "stand_in": "🐸"
+ },
+ "about": "A tadpole hatches from a frog egg. It breathes under water and has a tail but no legs yet.",
+ "shows": [
+  "baby animals",
+  "pond animals",
+  "frog life cycle",
+  "amphibians",
+  "things that swim",
+  "letter T"
+ ],
+ "moves": "It swims by waving its tail."
+}

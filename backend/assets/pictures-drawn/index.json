@@ -20310,6 +20310,93 @@
    }
   },
   {
+   "id": "frog-eggs-drawing",
+   "words": [
+    "frog eggs",
+    "frogspawn"
+   ],
+   "emoji": [],
+   "subject": "a clump of clear jelly frog eggs, each with a dark dot inside",
+   "lesson": {
+    "category": "animal",
+    "clue": "they are round and clear like jelly, and tiny swimmers with tails come out of them",
+    "stand_in": "🐸"
+   },
+   "about": "A frog lays many eggs together in water. Clear jelly keeps each one safe, and the dark dot grows into a tadpole.",
+   "kind": "life stage",
+   "shows": [
+    "frog life cycle",
+    "eggs",
+    "pond animals",
+    "baby animals"
+   ],
+   "parts": [
+    "body"
+   ],
+   "moves": "They bob a little in the water.",
+   "forms": {
+    "drawing": {
+     "file": "1d2a72d6532da6ae.svg",
+     "width": 790,
+     "height": 357
+    },
+    "moving": {
+     "file": "c67dc9342d8caa50.svg",
+     "width": 797,
+     "height": 363
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/frog-eggs"
+   },
+   "named": "Frog embryos"
+  },
+  {
+   "id": "froglet-drawing",
+   "words": [
+    "froglet",
+    "young frog",
+    "tadpole with four legs"
+   ],
+   "emoji": [],
+   "subject": "a small green froglet with four legs that still has a tadpole tail, sitting",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a very young pond animal with four legs, and it still has a tail",
+    "stand_in": "🐸"
+   },
+   "about": "A froglet has four legs and breathes air, but it still has some of its tail. The tail gets shorter until it is gone.",
+   "kind": "life stage",
+   "shows": [
+    "frog life cycle",
+    "metamorphosis",
+    "how animals change",
+    "amphibians"
+   ],
+   "parts": [
+    "body"
+   ],
+   "moves": "It sits, breathes and moves its tail a little.",
+   "forms": {
+    "drawing": {
+     "file": "5d60e0a99e60ae32.svg",
+     "width": 738,
+     "height": 439
+    },
+    "moving": {
+     "file": "191a44eca129777f.svg",
+     "width": 742,
+     "height": 439
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/froglet"
+   },
+   "named": "Frog — froglet"
+  },
+  {
    "id": "full-moon-drawing",
    "words": [
     "full moon",
@@ -48546,6 +48633,94 @@
     "spec": "my-tutoring-app/qa/drawings/specs/taco"
    },
    "named": "Hard-shell taco"
+  },
+  {
+   "id": "tadpole-drawing",
+   "words": [
+    "tadpole"
+   ],
+   "emoji": [],
+   "subject": "a brown-green tadpole with a round body, a long tail and no legs, swimming",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a baby frog with a long tail, and it swims in a pond",
+    "stand_in": "🐸"
+   },
+   "about": "A tadpole hatches from a frog egg. It breathes under water and has a tail but no legs yet.",
+   "kind": "life stage",
+   "shows": [
+    "baby animals",
+    "pond animals",
+    "frog life cycle",
+    "amphibians",
+    "things that swim",
+    "letter T"
+   ],
+   "parts": [
+    "body"
+   ],
+   "moves": "It swims by waving its tail.",
+   "forms": {
+    "drawing": {
+     "file": "c2d6a2e36b465ebb.svg",
+     "width": 985,
+     "height": 368
+    },
+    "moving": {
+     "file": "2ebdfa7535375f49.svg",
+     "width": 998,
+     "height": 370
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tadpole"
+   },
+   "named": "frog tadpole"
+  },
+  {
+   "id": "tadpole-legs-drawing",
+   "words": [
+    "tadpole with legs",
+    "tadpole with back legs",
+    "tadpole"
+   ],
+   "emoji": [],
+   "subject": "a brown-green tadpole with a long tail and two small back legs, swimming",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a baby frog that still has a tail, and its back legs have grown",
+    "stand_in": "🐸"
+   },
+   "about": "A tadpole grows its back legs first. It still has its tail and still breathes under water.",
+   "kind": "life stage",
+   "shows": [
+    "frog life cycle",
+    "metamorphosis",
+    "how animals change",
+    "pond animals"
+   ],
+   "parts": [
+    "body"
+   ],
+   "moves": "It swims by waving its tail.",
+   "forms": {
+    "drawing": {
+     "file": "9998455e64e5ba69.svg",
+     "width": 985,
+     "height": 393
+    },
+    "moving": {
+     "file": "ccb29ecf68030bf4.svg",
+     "width": 998,
+     "height": 397
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tadpole-legs"
+   },
+   "named": "Frog tadpole (legged stage)"
   },
   {
    "id": "tag-drawing",

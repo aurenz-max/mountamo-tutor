@@ -44,7 +44,7 @@ in `qa/drawings/scenery/models.mjs`, so a drawing and the place it stands in sha
 then `node scripts/place-art.mjs`. Never put an outlined flat shape beside a drawing: model it, or shade it with `Art.fill`.
 
 7. **Have it named blind.** `python scripts/check_drawings.py` shows the drawing to a model that is not told the word. A wrong
-   name means redraw. Main's backend tests need every drawing to have its name confirmed: run
+   name means redraw. One stage of an animal's life (`specs/froglet`) has `"kind": "life stage"`, and the model is told only that it sees a stage. Main's backend tests need every drawing to have its name confirmed: run
    `pytest tests/test_picture_choice.py` from `backend/`, because the pre-push gates leave it out. Its "look at" remarks are hints: it is often wrong about parts, so check each against the real thing.
 8. **See it small.** On a card it is about 200 px wide. It has to read at once for a 3-year-old.
 

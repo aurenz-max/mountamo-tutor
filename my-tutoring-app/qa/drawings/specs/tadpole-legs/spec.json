@@ -1,0 +1,24 @@
+{
+ "id": "tadpole-legs",
+ "kind": "life stage",
+ "words": [
+  "tadpole with legs",
+  "tadpole with back legs",
+  "tadpole"
+ ],
+ "emoji": [],
+ "subject": "a brown-green tadpole with a long tail and two small back legs, swimming",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a baby frog that still has a tail, and its back legs have grown",
+  "stand_in": "🐸"
+ },
+ "about": "A tadpole grows its back legs first. It still has its tail and still breathes under water.",
+ "shows": [
+  "frog life cycle",
+  "metamorphosis",
+  "how animals change",
+  "pond animals"
+ ],
+ "moves": "It swims by waving its tail."
+}
