@@ -69,6 +69,8 @@ export const LESSON_BENCH_CHECKS: readonly LessonBenchCheckDef[] = [
     passesWhen: 'At the pre-reader band every on-screen instruction is read aloud or absent.' },
   { id: 'Q9', kind: 'check', label: 'Length', judge: 'code',
     passesWhen: "ADVISORY ONLY (2026-09-05) — never scored pass/fail. Known block minutes in the child's stream (parent cards excluded) are compared to the band guide (LENGTH_CAP_MINUTES: pre-reader 40, K-2 45, else 55), but both sides are estimates — per-primitive typical-minutes tags summed against a cap calibrated from one labeled lesson — so an overage surfaces as a note, never a citation." },
+  { id: 'Q10', kind: 'check', label: 'Show, then act', judge: 'code',
+    passesWhen: 'Every block that only shows (nothing the child does is checked or kept) is followed in the same objective by a block where the child acts on the idea.' },
 ];
 
 export const HOLISTIC_ANCHORS: Readonly<Record<1 | 2 | 3 | 4 | 5, string>> = {
