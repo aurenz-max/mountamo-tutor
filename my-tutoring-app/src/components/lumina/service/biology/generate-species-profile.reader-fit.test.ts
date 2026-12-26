@@ -134,9 +134,10 @@ describe('species-profile — catalog scaffold reaches a non-reader', () => {
     expect(entry?.tutoring).toBeTruthy();
   });
 
-  it('carries the cap-override clause so the beat survives [PRIMITIVE SWITCH]', () => {
+  it('makes the orient line the whole opening, said whole, with no greeting (principle 10)', () => {
     const d = (entry?.tutoring?.aiDirectives ?? []).find((x) => /PRE-READER READ-ALOUD/i.test(x.title));
-    expect(d?.instruction).toMatch(/OVERRIDES any instruction to keep it to one sentence/i);
+    expect(d?.instruction).toMatch(/This line IS the opening/);
+    expect(d?.instruction).toMatch(/say it whole, with no greeting before it/);
   });
 
   it('forbids the tutor from re-saying what the card deliberately withheld at K-2', () => {
