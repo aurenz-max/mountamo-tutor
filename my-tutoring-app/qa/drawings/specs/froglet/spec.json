@@ -1,0 +1,24 @@
+{
+ "id": "froglet",
+ "kind": "life stage",
+ "words": [
+  "froglet",
+  "young frog",
+  "tadpole with four legs"
+ ],
+ "emoji": [],
+ "subject": "a small green froglet with four legs that still has a tadpole tail, sitting",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is a very young pond animal with four legs, and it still has a tail",
+  "stand_in": "🐸"
+ },
+ "about": "A froglet has four legs and breathes air, but it still has some of its tail. The tail gets shorter until it is gone.",
+ "shows": [
+  "frog life cycle",
+  "metamorphosis",
+  "how animals change",
+  "amphibians"
+ ],
+ "moves": "It sits, breathes and moves its tail a little."
+}

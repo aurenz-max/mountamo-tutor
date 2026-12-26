@@ -26,12 +26,15 @@ THING = "What is the one thing drawn here? Name it as exactly as you can in one 
 # "The one thing" of a baker is the rolling pin, so a person is asked for differently. It still says nothing of what is expected.
 PERSON = "This drawing is about a person, or a part of one. In one to four words, what does it show: who it is, their job, what they are doing, or how they feel, whichever stands out most? Then up to four other answers a person could give, of different kinds. "
 
+# A froglet is named "a frog drawn wrongly" by someone who does not know it is half way there. This says neither the animal nor the stage.
+STAGE = "This drawing shows an animal at one stage of its life, from egg to grown-up. In one to four words, which animal and which stage is it? Then up to four other names people use for that stage. "
+
 
 async def look(p) -> bool:
     picture = (PREVIEWS / f"{p['id'].removesuffix('-drawing')}-small.png").read_bytes()
     answer = await openai_generate(os.environ.get("OPENAI_API_KEY") or "sk-added-by-the-network", "standard", [{"role": "user", "parts": [
         {"inline_data": {"mime_type": "image/png", "data": picture}},
-        {"text": (PERSON if p["kind"] == "person" else THING) +
+        {"text": {"person": PERSON, "life stage": STAGE}.get(p["kind"], THING) +
                  "Then look at how it is built, as someone who knows the real thing."}]}], {"response_schema": SCHEMA})
     said = json.loads(answer.text)
     names = [f" {plain_word(n)} " for n in [said["name"], *said["other_names"]]]

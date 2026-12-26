@@ -1,0 +1,336 @@
+{
+ "id": "frog-life",
+ "title": "Tadpole to Frog",
+ "request": {
+  "topic": "The life cycle of a frog: eggs, tadpole, froglet, frog",
+  "grade": "kindergarten",
+  "objective": "Raise a frog through its life cycle: bring the tadpole to the weed it eats so its legs grow, let the froglet climb out of the water so its tail goes, and bring the frog back to the water to lay its eggs."
+ },
+ "from": "written by Claude Code (no model call) as the second animal of the raise-it idea that Caterpillar to Butterfly started, for Chris 2026-12-26",
+ "program": "program.tsx",
+ "polish": [
+  "The one new idea after Caterpillar to Butterfly: this animal changes homes. It needs water while it is a tadpole, air and land to finish changing, and water again for its eggs.",
+  "The child runs the life cycle and orders no pictures (How It Grows does that). Tapping the sun lets time go by, and the world does what a frog does in the place the child chose.",
+  "A wrong place shows its own result: a tadpole in open water finds no food and stays as it is; on the bank it wriggles back into the water; a froglet left under water keeps its tail and comes up for air; a frog on the log catches flies and lays no eggs.",
+  "Back legs come before front legs, and the tail goes last, as in a real frog. The bitten weed stays on screen, so what made the tadpole grow can be seen.",
+  "Each miss is a real idea: an animal grows just by waiting, a tadpole turns into a frog without leaving the water, frogs lay eggs where they sit.",
+  "Eggs, tadpole, tadpole with legs and froglet are new library drawings. The froglet is the library frog with the tail."
+ ],
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "order"
+  ],
+  "mechanism": "a frog's life cycle and what each stage needs",
+  "summary": "Let time go by in a pond and move a frog to what it needs at each stage: a tadpole to the water weed it eats until its legs grow, a froglet out onto a log where its tail goes, and the frog back to the water to lay eggs, then the whole cycle from the eggs. The frog life cycle, metamorphosis, and how one animal needs water and then land."
+ },
+ "problems": [
+  {
+   "params": {
+    "start": "tadpole",
+    "grown": 0,
+    "at": "open",
+    "want": "legs"
+   },
+   "ask": "This tiny tadpole is hungry. Help it grow legs.",
+   "goal": "The tadpole has its back legs: it was moved to the green weed and ate there twice.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#weed",
+     "shot": "at-the-weed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "back-legs"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "tadpole",
+    "grown": 2,
+    "at": "weed",
+    "want": "frog",
+    "say": true
+   },
+   "ask": "This tadpole will be a frog. What goes away: legs, tail or eyes? Help it change.",
+   "goal": "It is a frog with no tail: its front legs grew under water, then it climbed out onto the log.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "froglet"
+    },
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#log",
+     "shot": "climbed-out"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "frog"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "frog",
+    "at": "log",
+    "want": "eggs"
+   },
+   "ask": "This frog is ready to lay eggs. Help it find a place where its tadpoles can live.",
+   "goal": "The frog is in the water and has laid eggs there.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#weed"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "eggs"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  },
+  {
+   "params": {
+    "start": "eggs",
+    "at": "weed",
+    "want": "eggs"
+   },
+   "ask": "Start with these eggs. Help one grow all the way into a frog that lays eggs of its own.",
+   "goal": "The whole cycle ran: eggs, tadpole fed on weed, froglet, frog on land, and new eggs in the water.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "hatched"
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "froglet"
+    },
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#log"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "frog"
+    },
+    {
+     "do": "drag",
+     "target": "#it",
+     "to": "#open"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100,
+     "shot": "new-eggs"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    }
+   ]
+  }
+ ]
+}

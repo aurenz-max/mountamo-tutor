@@ -1,0 +1,23 @@
+{
+ "id": "frog-eggs",
+ "kind": "life stage",
+ "words": [
+  "frog eggs",
+  "frogspawn"
+ ],
+ "emoji": [],
+ "subject": "a clump of clear jelly frog eggs, each with a dark dot inside",
+ "lesson": {
+  "category": "animal",
+  "clue": "they are round and clear like jelly, and tiny swimmers with tails come out of them",
+  "stand_in": "🐸"
+ },
+ "about": "A frog lays many eggs together in water. Clear jelly keeps each one safe, and the dark dot grows into a tadpole.",
+ "shows": [
+  "frog life cycle",
+  "eggs",
+  "pond animals",
+  "baby animals"
+ ],
+ "moves": "They bob a little in the water."
+}
