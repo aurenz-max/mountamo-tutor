@@ -995,3 +995,38 @@ def test_help_on_the_screen_a_solved_example_is_the_tutors_own_turn():
     packet = json.loads(json.dumps(_moment("time-sequencer.sequence-3", "lever")))
     packet["task"]["workspace"]["levers"][0]["say"] = "Look at the little sun on every card!"
     assert 'Say exactly this to the child, every word of it, and nothing else:\n"Look at the little sun' in reply_alone([pulled], packet, "K")["text"]
+
+
+# ── The child agent's line for a problem (lumina/service/childAgent, 2026-12-26) ──────────
+
+LINE = "Touch each fish and count out loud."
+
+
+def test_after_a_miss_a_pause_says_the_agents_line_once_and_then_the_task():
+    s = _paused_state(afterAMiss=LINE, missed="yes")
+    s._state["liveRuntime"]["task"]["itemId"] = "canvas-2"
+    first = s.attach(PAUSED)
+    assert f'"Keep going! {LINE}"' in first and "Give Bear the cookie" not in first[first.index("For your next reply:"):]
+    s.merge({"pause": 1})
+    assert 'in its own words: "Give Bear the cookie."' in s.attach(PAUSED)
+
+
+def test_before_a_miss_the_line_waits():
+    said = _paused_state(afterAMiss=LINE).attach(PAUSED)
+    said = said[said.index("For your next reply:"):]
+    assert LINE not in said and 'in its own words: "Give Bear the cookie."' in said
+
+
+def test_a_checked_miss_gets_the_line_once_and_a_stuck_child_gets_it_when_there_is_no_help_lever():
+    from app.services.tutor_instructions import for_your_next_reply, just_the_facts
+    task = {"task": "Feed the tank that has more fish.", "phase": "checked", "demand": {"afterAMiss": LINE}, "evidence": {"attemptNumber": 1},
+            "workspace": {"progression": "observer", "lastResponse": {"correct": False, "response": "x"}}}
+    assert just_the_facts({"task": task}, "preschool")["text"].endswith(f'"Uh-oh, not yet! Try again! {LINE}"')
+    again = {**task, "evidence": {"attemptNumber": 2}}
+    assert LINE not in json.dumps(just_the_facts({"task": again}, "preschool"))
+    working = {**task, "phase": "working"}
+    assert f'say this in your happy voice: "{LINE}"' in for_your_next_reply({"task": working})
+    lever = {"task": {**working, "workspace": {**working["workspace"], "levers": [{"id": "h1"}]}}, "choices": [{"action": {"operation": "pull_lever"}}]}
+    assert LINE not in for_your_next_reply(lever)
+    spoken = {**working, "workspace": {**working["workspace"], "expectedAnswer": "3"}}
+    assert f'Say only: "Hmm, not quite! {LINE}"' in for_your_next_reply({"task": spoken})

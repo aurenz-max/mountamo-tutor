@@ -156,7 +156,7 @@ export function restOfTask(item: CanvasChallenge, scene: unknown): string | null
   return met === 1 && left === 1 && /\bboth\b/i.test(item.ask) ? 'Now the other one!' : "There's more to do!";
 }
 
-export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries: readonly CanvasTry[]; solved: boolean; preschool?: boolean }): SceneOf {
+export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries: readonly CanvasTry[]; solved: boolean; preschool?: boolean; afterAMiss?: string; missed?: boolean }): SceneOf {
   // An explain item: the tutor is the character (the kit's teach scene, `surfaceScene.ts`), and the canvas is what the
   // two of them look at. The idea travels only in the key.
   if (item.teach) {
@@ -188,6 +188,8 @@ export function canvasScene(item: CanvasChallenge, view: { scene: unknown; tries
     // `shownWork`, not `now`: the observer leaves the shown path's state out when the answer was said (observeDialogue.ts).
     shownWork: sceneWords(view.solved ? view.scene ?? item.scene : withoutAnswers(item, view.scene ?? item.scene)),
     ...(rest ? { restOfTask: rest } : {}),
+    // The child agent's line for this problem (`childAgent/playCard.ts`), and whether the child has missed it yet.
+    ...(view.afterAMiss && !view.solved ? { afterAMiss: view.afterAMiss, ...(view.missed ? { missed: 'yes' } : {}) } : {}),
     step: view.solved ? 'it worked' : view.tries.length ? 'trying again' : 'not started',
     tries: view.tries.length ? view.tries.map((t, i) => `try ${i + 1}: ${t.work}`).join('; ').slice(0, 400) : 'none yet',
     constraints: 'The screen moves on by itself when it is right: never tell the learner to press or tap Check. If they seem finished and nothing happened, it is not right yet: say what it shows now. You may name the things on the screen and say what changed when the learner acted. How many, which one or what something says is theirs to find when the question asks it: never say it, count it for them or hint at it. Never say what to set, where to put a thing, or which values meet the goal.',

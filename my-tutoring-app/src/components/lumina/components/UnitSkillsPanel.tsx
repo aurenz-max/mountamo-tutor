@@ -19,7 +19,8 @@ import { ChevronDown, X } from 'lucide-react';
 import { subjectVisual } from '@/components/landing/LandingPrimitiveDemos';
 import { accentText } from '@/components/lumina/ui';
 import { analyticsApi, type PartTriesAttempt, type ProgressReportSubskillStats } from '@/lib/studentAnalyticsAPI';
-import { isLinked, playEvidence } from '../service/tries/curriculumLinks';
+import { isLinked } from '../service/tries/curriculumLinks';
+import { playEvidence } from '../service/tries/playEvidence';
 import { GateProgressDots } from './PlannerDashboard/MasteryComponents';
 import type { MasteryStatus, UnitDetail, UnitSubskillDetail } from '../hooks/useStudentCurriculumMap';
 
@@ -99,14 +100,14 @@ function rollup(subs: UnitSubskillDetail[], stats: Stats) {
   return { answers, accuracy: answers ? Math.round(right / answers) : null, lessons, mastered, learning, ready, total: subs.length };
 }
 
-/** What play games show about a subskill, in the child's own letters. Beside the mastery numbers, and not part of them. */
+/** What play games show about a subskill, letter by letter or game by game. Beside the mastery numbers, and not part of them. */
 const PlayLine: React.FC<{ subskillId: string; play: readonly PartTriesAttempt[] }> = ({ subskillId, play }) => {
   const found = playEvidence(subskillId, play);
-  if (!found) return null;
+  if (!found.length) return null;
   return (
     <div className="space-y-0.5 border-t border-white/5 pt-1.5 text-[11px] leading-snug text-slate-300" data-play-evidence="">
       <p className="text-slate-400">Seen in play games, not counted toward mastery</p>
-      {[...found.knows, ...found.mixesUp, ...found.learning].map(c => <p key={c.text}>{c.text}</p>)}
+      {found.map(text => <p key={text}>{text}</p>)}
     </div>
   );
 };

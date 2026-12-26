@@ -36,6 +36,7 @@ import { LessonVoiceBridge } from './LessonVoiceBridge';
 import { judgedByPick, partAsk, partPicked } from '../../../../service/core/agent-canvas/letterAsk';
 import { letterTallies, type LetterHands } from './letterTries';
 import { lettersOf, problemTries } from './problemTries';
+import { cardLine } from '../../../../service/childAgent/cardLines';
 import { movesNeeded, reportHands, tellsWrongPicks, watchHands, type HandsWatch } from './canvasHands';
 
 // ============================================================================
@@ -117,6 +118,8 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   const wrongTries = useRef(new Map<string, string>());
   const finish = useRef<(result: TeachingEvaluationResult) => void>(() => {});
   /** Load the page fresh: nothing it reported before holds. */
+  /** The problem the child has missed a pick on: Pip may now say the child agent's line for it. */
+  const [missedOn, setMissedOn] = useState<string | null>(null);
   const reload = () => { setRun(n => n + 1); setGoal(null); setScene(null); setPageError(null); setActs(0); sawUnmet.current = false; };
   const autoCheck = data.autoCheck ?? true;
   /** The page reported the goal unmet on this item: a met goal after it is the child's work, not where the page began. */
@@ -201,6 +204,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
       const seen = letterHands.current.get(session.id);
       if (seen) { seen.miss ??= { what, helped: current.id !== session.id }; seen.answeredAt ??= Date.now(); }
       reportHands({ kind: 'wrong', canvasId, problem: session.id, what: picked ? pickedWords(picked) : what });
+      setMissedOn(session.id);
     });
     hands.current = watch;
     return () => { watch.stop(); if (hands.current === watch) hands.current = null; };
@@ -282,7 +286,9 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
 
   useLayoutEffect(() => {
     if (!current || allChallengesComplete) return;
-    workspace.current = levers.publish(canvasScene(current, { scene, tries, solved, preschool: isPreschoolBand(gradeBand) }));
+    workspace.current = levers.publish(canvasScene(current, { scene, tries, solved, preschool: isPreschoolBand(gradeBand),
+      // Only on the problem as it was set: a pulled help or an easier one has its own words.
+      ...(current.id === session?.id ? { afterAMiss: cardLine(canvasId, current.id), missed: missedOn === current.id } : {}) }));
   });
 
   const localScore = useMemo(() => phaseResults.length ? Math.round(phaseResults.reduce((s, p) => s + p.score, 0) / phaseResults.length) : 0, [phaseResults]);
