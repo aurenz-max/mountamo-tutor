@@ -72,7 +72,7 @@ const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string,
 const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1);
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.kind, l.pulled]);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
-const pickAndCheck = (h: WorkspaceHarness, name: string) => { h.press(name); h.press(/Check my pick/); h.settle(); };
+const pickAndCheck = (h: WorkspaceHarness, name: string) => { h.press(name); h.settle(); };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 
 it('the hand-built jobs are keyed as described', () => {

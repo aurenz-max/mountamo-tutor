@@ -16,12 +16,12 @@
  * are one lever set in `rocketLevers.ts`.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { RocketBuilderMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaCard,
   LuminaCardContent,
@@ -399,6 +399,8 @@ const RocketBuilderSurface = ({ data, className, runtimePlanItemId }: RocketBuil
     editLevers(s => ({ picked: [...s.picked, work.pick!] }));
     setWrongShown(true);
   };
+  // The tap that finishes the work is the answer: it checks itself (PRINCIPLES.md 2).
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), judgeWrong: true, closed, check });
 
   const metrics = (): RocketBuilderMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -571,13 +573,6 @@ const RocketBuilderSurface = ({ data, className, runtimePlanItemId }: RocketBuil
               {renderChoices(item)}
             </PipWorkspace>
 
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>
-                  {item.mode === 'add_to_lift' ? 'Add it and check' : 'Check Answer'}
-                </LuminaActionButton>
-              </div>
-            )}
             {revealed && (
               <LuminaFeedbackCard status={solvedNow ? 'correct' : 'insight'} label={solvedNow ? undefined : 'The answer'}>
                 {revealText(item)}
