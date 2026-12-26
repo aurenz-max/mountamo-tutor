@@ -6,7 +6,7 @@ import type { DrawnThing } from '../../things/things';
 import { drawnSet } from '../../things/things';
 import { LuminaAnswerChoice, LuminaButton, LuminaDrawn, LuminaPanel, LuminaPrompt, LuminaReadAloud } from '../../ui';
 import { SoundManager } from '../../utils/SoundManager';
-import type { HomeAnswer, HomeChoice, HomeQuestion } from './putItHome';
+import type { HomeAnswer, HomeChoice, HomeQuestion } from './putItHomeModel';
 
 export interface PutItHomeProps {
   /** The organism, as the card names it. */

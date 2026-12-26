@@ -16,7 +16,7 @@ import { SoundManager } from '../../../utils/SoundManager';
 import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { usePrimitiveEvaluation, type MachineProfileMetrics, type PrimitiveEvaluationResult } from '../../../evaluation';
 import SizeItUp, { type SizeResult } from '../../profile-acts/SizeItUp';
-import { SIZE_TOLERANCE, drawingFor, firstSize } from '../../profile-acts/sizeItUp';
+import { SIZE_TOLERANCE, drawingFor, firstSize } from '../../profile-acts/sizeItUpModel';
 
 // ============================================================================
 // Data Interfaces (Single Source of Truth)

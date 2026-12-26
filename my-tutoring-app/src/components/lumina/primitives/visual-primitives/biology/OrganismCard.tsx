@@ -9,8 +9,8 @@ import { LuminaReadAloud, LuminaSubjectPicture, useSubjectDrawing } from '../../
 import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { usePrimitiveEvaluation, type OrganismCardMetrics, type PrimitiveEvaluationResult } from '../../../evaluation';
 import PutItHome from '../../profile-acts/PutItHome';
-import { homeQuestions, type HomeAnswer } from '../../profile-acts/putItHome';
-import { drawingFor } from '../../profile-acts/sizeItUp';
+import { homeQuestions, type HomeAnswer } from '../../profile-acts/putItHomeModel';
+import { drawingFor } from '../../profile-acts/sizeItUpModel';
 
 /**
  * Organism Card - Foundational biology primitive for presenting living things

@@ -8,7 +8,7 @@ import React from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { installPointerEvent, rect } from '../../profile-acts/testPointer';
-import { trackOf } from '../../profile-acts/sizeItUp';
+import { trackOf } from '../../profile-acts/sizeItUpModel';
 
 const sendText = vi.fn();
 vi.mock('../../../hooks/useLuminaAI', () => ({
