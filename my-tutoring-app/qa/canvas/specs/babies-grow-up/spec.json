@@ -1,0 +1,351 @@
+{
+ "id": "babies-grow-up",
+ "title": "Babies Grow Up",
+ "request": {
+  "topic": "Babies that look like their parents and babies that change completely",
+  "grade": "kindergarten",
+  "objective": "Tell which young animals already look like their parents and which turn into a new shape as they grow, and match a grown animal to its real baby."
+ },
+ "from": "written by Claude Code (no model call) as the comparison that follows Caterpillar to Butterfly and Tadpole to Frog, for Chris 2026-12-26",
+ "program": "program.tsx",
+ "polish": [
+  "The one new idea after the two raise-it canvases: life cycles come in two kinds. The child sees both kinds grow, side by side, before sorting.",
+  "The child grows each baby in the sun; its baby photo stays beside it, so the baby and the grown one can be compared.",
+  "Every baby takes two steps in the same time, so the wait tells nothing. The ring takes any animal and shows nothing about right or wrong.",
+  "Only true pairs: a tabby kitten and cat, a black-faced lamb and sheep, a monarch caterpillar, chrysalis and butterfly. The kitten, lamb, monarch caterpillar, chrysalis and young ladybug are new library drawings.",
+  "The chick is the tempting one: its colour changes and its shape does not. Its wrong attempt is problem 2's miss.",
+  "The last two problems run backwards, against the idea that a baby butterfly is a tiny butterfly: small grown animals stand among the babies."
+ ],
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "place"
+  ],
+  "mechanism": "young that resemble their parents and young that change form",
+  "summary": "Grow baby animals into grown ones, put those that turn into a new shape (caterpillar, tadpole, young ladybug) apart from those that already look like their parents (kitten, lamb, chick), and match each mother to her real baby. Comparing animal life cycles, metamorphosis, and how offspring resemble their parents."
+ },
+ "problems": [
+  {
+   "params": {
+    "babies": [
+     "kitten",
+     "caterpillar",
+     "lamb"
+    ],
+    "sun": true
+   },
+   "ask": "Take each baby into the sun and watch it grow up. One turns into a new shape. Put that one in the ring.",
+   "goal": "Only the caterpillar is in the ring: it became a butterfly, while the kitten and the lamb kept their shape.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#kitten",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700,
+     "shot": "cat"
+    },
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1150,
+     "shot": "half-grown"
+    },
+    {
+     "do": "wait",
+     "ms": 1600,
+     "shot": "butterfly"
+    },
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lamb",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700
+    },
+    {
+     "do": "drag",
+     "target": "#lamb",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "babies": [
+     "chick",
+     "tadpole",
+     "lamb",
+     "young ladybug"
+    ],
+    "sun": true
+   },
+   "ask": "Which of these babies turn into a new shape when they grow up? Put them all in the ring.",
+   "goal": "The tadpole and the young ladybug are in the ring, and the chick and the lamb are not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#chick",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700,
+     "shot": "hen"
+    },
+    {
+     "do": "drag",
+     "target": "#young-ladybug",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700,
+     "shot": "ladybug"
+    },
+    {
+     "do": "drag",
+     "target": "#young-ladybug",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700,
+     "shot": "frog"
+    },
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#young-ladybug",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#chick",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "babies": [
+     "caterpillar",
+     "chick",
+     "kitten",
+     "tadpole"
+    ],
+    "sun": false
+   },
+   "ask": "The sun has gone, so you have to think. Which babies will turn into a new shape? Put them in the ring.",
+   "goal": "The caterpillar and the tadpole are in the ring, and the chick and the kitten are not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "babies": [
+     "tiny butterfly",
+     "lamb",
+     "caterpillar"
+    ],
+    "mothers": [
+     "caterpillar"
+    ],
+    "say": true
+   },
+   "ask": "This butterfly laid an egg. What will hatch from it? Put that baby beside its mother.",
+   "goal": "The caterpillar is beside the butterfly.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#with-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tiny-butterfly",
+     "to": "#with-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "babies": [
+     "tiny frog",
+     "kitten",
+     "young ladybug",
+     "tiny ladybug",
+     "tadpole"
+    ],
+    "mothers": [
+     "tadpole",
+     "young ladybug",
+     "kitten"
+    ]
+   },
+   "ask": "Find the real baby of each mother. Two of these are nobody's baby.",
+   "goal": "The tadpole is beside the frog, the young ladybug beside the ladybug, and the kitten beside the cat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#with-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#young-ladybug",
+     "to": "#with-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#kitten",
+     "to": "#with-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tiny-frog",
+     "to": "#with-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#tiny-ladybug",
+     "to": "#with-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#kitten",
+     "to": "#with-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,433 @@
+{
+ "id": "babies-grow-up",
+ "title": "Babies Grow Up",
+ "serves": {
+  "grades": [
+   "K",
+   "1"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "place"
+  ],
+  "mechanism": "young that resemble their parents and young that change form",
+  "summary": "Grow baby animals into grown ones, put those that turn into a new shape (caterpillar, tadpole, young ladybug) apart from those that already look like their parents (kitten, lamb, chick), and match each mother to her real baby. Comparing animal life cycles, metamorphosis, and how offspring resemble their parents."
+ },
+ "request": {
+  "topic": "Babies that look like their parents and babies that change completely",
+  "grade": "kindergarten",
+  "objective": "Tell which young animals already look like their parents and which turn into a new shape as they grow, and match a grown animal to its real baby."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Babies Grow Up (kindergarten, grade 1): some babies already look like their parents, and some turn into a new shape.\n  // On a quiet evening meadow, the child takes a baby into the sun, where the days go by and it grows up in front of them,\n  // with a photo of the baby kept beside it. The babies that turn into a new shape go in the ring of stones.\n  // Later the sun is gone and the child decides from what they know; then it runs backwards, from the mother to the baby\n  // that hatches, with a tiny copy of the mother among the babies.\n  // params.babies: names from KIN, and 'tiny butterfly', 'tiny frog', 'tiny ladybug' (small grown ones, nobody's baby).\n  // params.sun: true for the sunny place. params.mothers: names from KIN whose mothers wait for their own baby.\n  // params.say: true when the ask is what hatches from the butterfly's egg.\n  const W = 680, H = 470;\n  // Each one as a baby, on the way, and grown: [drawing, size]. The last field says whether its shape turns into a new one.\n  const KIN = {\n    kitten: { steps: [['kitten', 78], ['kitten', 98], ['cat', 122]], grown: 'cat', turns: false },\n    lamb: { steps: [['lamb', 80], ['lamb', 100], ['sheep', 126]], grown: 'sheep', turns: false },\n    chick: { steps: [['chick', 66], ['chick', 90], ['hen', 116]], grown: 'hen', turns: false },\n    caterpillar: { steps: [['monarch-caterpillar', 92], ['chrysalis', 112], ['butterfly', 122]], grown: 'butterfly', turns: true },\n    tadpole: { steps: [['tadpole', 78], ['froglet', 100], ['frog', 112]], grown: 'frog', turns: true },\n    'young ladybug': { steps: [['ladybug-larva', 90], ['ladybug-larva', 104], ['ladybug', 108]], grown: 'ladybug', turns: true },\n  };\n  const TINY = { 'tiny butterfly': ['butterfly', 66], 'tiny frog': ['frog', 60], 'tiny ladybug': ['ladybug', 62] };\n  const SAY = { 'young ladybug': 'long dark bumpy baby with orange spots' };\n  const babies = (Array.isArray(params.babies) ? params.babies : ['kitten', 'caterpillar', 'lamb']).filter(b => KIN[b] || TINY[b]).slice(0, 5);\n  const mothers = (Array.isArray(params.mothers) ? params.mothers : []).filter(m => KIN[m]).slice(0, 3);\n  const sunny = params.sun === true && !mothers.length;\n  const N = babies.length, pad = (i) => ({ x: W / 2 + (i - (N - 1) / 2) * Math.min(168, 640 / N), y: 384 });\n  const ringX = sunny ? 506 : W / 2, SUN = { x: 168, y: 158 }, spotX = (i) => W / 2 + (i - (mothers.length - 1) / 2) * 222;\n\n  const ZONES = { home: { x: 0, y: 292, w: W, h: H - 292 } };\n  if (sunny) ZONES.sun = { x: 22, y: 30, w: 292, h: 236 };\n  if (mothers.length) mothers.forEach((m, i) => { ZONES['with-' + i] = { x: spotX(i) - 108, y: 40, w: 216, h: 232 }; });\n  else ZONES.ring = { x: ringX - 156, y: 30, w: 312, h: 236 };\n  const svgRef = useRef(null), clock = useRef([]);\n  const [step, setStep] = useState({});       // how far each baby has grown: 0, 1, 2\n  const [days, setDays] = useState(0);        // counts the days that went by, so the sun can cross the sky\n  const [landed, setLanded] = useState(null); // { n, who }: the last one put down\n  const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 36, start: Object.fromEntries(babies.map(b => [b, 'home'])), onDrop: (who, zone) => {\n    setLanded(l => ({ n: (l ? l.n : 0) + 1, who }));\n    // One at a time in the sun, and one baby beside each mother: whoever was there goes home.\n    if (zone && zone !== 'home' && zone !== 'ring') babies.forEach(b => { if (b !== who && dnd.at[b] === zone) dnd.move(b, 'home'); });\n  } });\n  const at = (b) => dnd.at[b] || 'home', inSun = babies.find(b => at(b) === 'sun');\n  useEffect(() => () => clock.current.forEach(clearTimeout), []);\n  useEffect(() => {\n    if (!inSun || (step[inSun] || 0) >= 2) return undefined;\n    // Every baby takes the same two steps in the same time, so how long it takes tells nothing.\n    const t = setTimeout(() => { setStep(s => ({ ...s, [inSun]: (s[inSun] || 0) + 1 })); playSound('chime', { loud: 0.3 }); }, 1000);\n    setDays(d => d + 1);\n    return () => clearTimeout(t);\n  }, [inSun, inSun && step[inSun]]);\n\n  const inRing = babies.filter(b => at(b) === 'ring');\n  const goal = mothers.length ? mothers.every((m, i) => at(m) === 'with-' + i)\n    : babies.every(b => (at(b) === 'ring') === !!(KIN[b] && KIN[b].turns));\n  const name = (b) => (step[b] === 2 ? `${KIN[b].grown} that was the ${SAY[b] || b}` : SAY[b] || b);\n  useEffect(() => { if (params.say) lumina.answer('caterpillar', [{ says: 'butterfly', because: 'thinks a baby butterfly is a very small butterfly' }, { says: 'chrysalis', because: 'skips the caterpillar that comes out of the egg' }]); }, []);\n  useEffect(() => {\n    lumina.goal(goal);\n    lumina.scene({\n      babiesOnTheGrass: babies.filter(b => at(b) === 'home').map(name).join(', ') || 'none',\n      ...(sunny ? { inTheSun: inSun ? name(inSun) + (step[inSun] === 1 ? ', half grown' : '') : 'nobody', grownUpSoFar: babies.filter(b => step[b] === 2).map(b => `the ${SAY[b] || b} grew into a ${KIN[b].grown}`).join('; ') || 'nobody' } : {}),\n      ...(mothers.length ? Object.fromEntries(mothers.map((m, i) => ['besideTheMother' + KIN[m].grown[0].toUpperCase() + KIN[m].grown.slice(1), babies.filter(b => at(b) === 'with-' + i).map(name).join(', ') || 'nobody'])) : { inTheRing: inRing.map(name).join(', ') || 'nobody' }),\n    });\n  }, [dnd.at, step]);\n\n  // A picture that is still on its way would leave a gap, so every stage is asked for at the start.\n  const ahead = [...new Set(babies.filter(b => KIN[b]).flatMap(b => KIN[b].steps.map(k => k[0])))];\n  // Walkers stand with their feet on one line, whatever their size.\n  const stand = (thing, size) => (/tadpole|caterpillar|larva|chrysalis|butterfly/.test(thing) ? (thing === 'tadpole' ? 6 : 0) : 48 - 0.53 * size);\n  const pic = (thing, x, y, size) => <Drawn thing={thing} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={size}> </Drawn>;\n  const place = (b, i) => {\n    const z = at(b);\n    if (z === 'sun') return { x: SUN.x, y: SUN.y + 12, k: 1.05 };\n    if (z === 'ring') { const n = inRing.length, k = n > 3 ? 0.66 : n > 2 ? 0.76 : n > 1 ? 0.95 : 1.14, j = inRing.indexOf(b); return { x: ringX + (j - (n - 1) / 2) * (n > 2 ? 262 / n : 138), y: 168 + (n > 2 && j % 2 ? -34 : 0), k }; }\n    if (z.startsWith('with-')) return { x: spotX(Number(z.slice(5))) - 10, y: 208, k: 0.92 };\n    return { ...pad(i), k: N > 4 ? 0.88 : 1 };\n  };\n  // What a baby lives on: water for a tadpole, a leaf for the crawling ones.\n  const under = (thing) => thing === 'tadpole' ? <g>\n      <path d=\"M -58 -30 C -76 8 -58 46 -30 50 H 30 C 58 46 76 8 58 -30 Z\" fill=\"url(#buWater)\" /><ellipse cx=\"0\" cy=\"-30\" rx=\"58\" ry=\"10\" fill=\"#7dd3fc\" fillOpacity=\"0.28\" />\n    </g> : /caterpillar|larva/.test(thing) ? <g transform=\"translate(-6 24) rotate(62)\"><Drawn thing=\"leaf\" x={0} y={0} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"116\"> </Drawn></g> : null;\n  const over = (thing) => thing === 'tadpole' ? <g fill=\"none\" stroke=\"#bae6fd\" strokeLinecap=\"round\"><path d=\"M -54 -44 Q -80 6 -56 34 Q -44 50 -28 50 H 28 Q 44 50 56 34 Q 80 6 54 -44\" strokeWidth=\"2.6\" strokeOpacity=\"0.85\" fill=\"#e0f2fe\" fillOpacity=\"0.06\" /><ellipse cx=\"0\" cy=\"-44\" rx=\"54\" ry=\"9\" strokeWidth=\"2.4\" strokeOpacity=\"0.85\" /><path d=\"M -56 -14 Q -64 8 -54 26\" strokeWidth=\"4\" strokeOpacity=\"0.5\" /></g> : null;\n  const animal = (b, i) => {\n    const home = place(b, i), held = dnd.dragging && dnd.held === b, p = held ? { ...dnd.pos(b, home), k: 1.12 } : home;\n    const s = step[b] || 0, [thing, size] = TINY[b] || KIN[b].steps[s], props = dnd.item(b), low = thing === 'chrysalis' ? 0 : 1;\n    return <g key={b} {...props} id={b.replace(/ /g, '-')} aria-label={b} style={{ ...props.style, transform: `translate(${p.x}px, ${p.y}px) scale(${p.k})`, transition: held ? 'none' : 'transform .4s cubic-bezier(.3,.7,.4,1)' }}>\n      <rect x=\"-62\" y=\"-58\" width=\"124\" height=\"116\" fill=\"transparent\" />\n      {dnd.picked === b && <ellipse rx=\"74\" ry=\"62\" fill=\"none\" stroke=\"#bae6fd\" strokeWidth=\"2.5\" strokeDasharray=\"7 8\" opacity=\"0.8\" style={{ pointerEvents: 'none' }} />}\n      <g style={{ pointerEvents: 'none' }}>\n        {!held && low > 0 && <Art.Shadow x={0} y={48} w={96} h={9} />}\n        <Art.Bounce play={landed && landed.who === b ? landed.n : 0} kind=\"squash\">\n          {under(thing)}\n          <g key={thing + size} className={s ? 'buGrow' : undefined}><Art.Float amp={thing === 'butterfly' ? 7 : thing === 'tadpole' ? 5 : 0} s={2.6}>{pic(thing, 0, stand(thing, size), size)}</Art.Float></g>\n          {over(thing)}\n        </Art.Bounce>\n        {s === 2 && <g className=\"buPhoto\" transform=\"translate(-54 44)\"><circle r=\"27\" fill=\"#0b1a33\" stroke=\"#cbd5e1\" strokeWidth=\"2.4\" /><g clipPath=\"url(#buRound)\">{pic(KIN[b].steps[0][0], 0, 0, 36)}</g></g>}\n      </g>\n    </g>;\n  };\n  // The sun crosses the sky over its place once for every step a baby grows.\n  const light = (z) => dnd.hover === z;\n  const stones = Array.from({ length: 15 }, (_, i) => { const a = (i / 15) * 2 * Math.PI + 0.2; return [ringX + 146 * Math.cos(a), 226 + 34 * Math.sin(a), 0.36 + 0.12 * Math.sin(a) + 0.05 * (i % 3)]; }).sort((p, q) => p[1] - q[1]);\n  const order = [...babies].sort((p, q) => (dnd.held === p ? 1 : 0) - (dnd.held === q ? 1 : 0));\n  const caption = mothers.length ? 'Drag a baby to its mother.' : sunny ? 'Drag a baby into the sun to see it grow up. Drag it again to move it.' : 'Drag babies into the ring. Drag them again to move them.';\n\n  return (\n    <Panel title=\"Babies Grow Up\" caption={caption}>\n      <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none', borderRadius: 14 }}>\n        <Art.Defs />\n        <defs>\n          <linearGradient id=\"buSky\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#0b1730\" /><stop offset=\"0.7\" stopColor=\"#143a6b\" /><stop offset=\"1\" stopColor=\"#2a6a96\" /></linearGradient>\n          <linearGradient id=\"buGrass\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#1f5a41\" /><stop offset=\"0.4\" stopColor=\"#143c33\" /><stop offset=\"1\" stopColor=\"#0b1c2a\" /></linearGradient>\n          <linearGradient id=\"buWater\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#1f7ea3\" stopOpacity=\"0.85\" /><stop offset=\"1\" stopColor=\"#0c3558\" stopOpacity=\"0.95\" /></linearGradient>\n          <radialGradient id=\"buLit\"><stop offset=\"0\" stopColor=\"#fde68a\" stopOpacity=\"0.42\" /><stop offset=\"0.6\" stopColor=\"#a3c96a\" stopOpacity=\"0.24\" /><stop offset=\"1\" stopColor=\"#a3c96a\" stopOpacity=\"0\" /></radialGradient>\n          <linearGradient id=\"buBeam\" x1=\"0\" y1=\"0\" x2=\"0\" y2=\"1\"><stop offset=\"0\" stopColor=\"#fef3c7\" stopOpacity=\"0.2\" /><stop offset=\"1\" stopColor=\"#fef3c7\" stopOpacity=\"0.03\" /></linearGradient>\n          <radialGradient id=\"buHere\"><stop offset=\"0\" stopColor=\"#e0f7ff\" stopOpacity=\"0.26\" /><stop offset=\"1\" stopColor=\"#e0f7ff\" stopOpacity=\"0\" /></radialGradient>\n          <clipPath id=\"buRound\"><circle r=\"25.5\" /></clipPath>\n        </defs>\n        <style>{`.buGrow{transform-box:fill-box;transform-origin:50% 60%;animation:buGrow .75s ease-out}@keyframes buGrow{0%{transform:scale(.6);filter:brightness(2.8)}60%{transform:scale(1.08);filter:brightness(1.5)}100%{transform:scale(1);filter:brightness(1)}}\n.buPhoto{animation:buPhoto .5s ease-out}@keyframes buPhoto{from{opacity:0}to{opacity:1}}\n.buDay{animation:buDay .95s ease-in-out}@keyframes buDay{0%{transform:translate(0,0)}40%{transform:translate(206px,64px);opacity:1}48%{transform:translate(226px,100px);opacity:0}52%{transform:translate(-90px,90px);opacity:0}60%{opacity:1}100%{transform:translate(0,0)}}\n.buDark{opacity:0;animation:buDark .95s ease-in-out}@keyframes buDark{0%,22%{opacity:0}42%,58%{opacity:.6}85%,100%{opacity:0}}`}</style>\n        <g style={{ pointerEvents: 'none' }}>\n          <rect width={W} height=\"210\" fill=\"url(#buSky)\" />\n          <path d={`M -6 150 V 122 Q 90 88 190 114 T 390 108 T 560 112 T ${W + 6} 100 V 150 Z`} fill=\"#10304e\" stroke=\"#5fa3c9\" strokeOpacity=\"0.4\" strokeWidth=\"1.6\" />\n          <path d={`M -6 146 Q 170 128 340 140 T ${W + 6} 136 V ${H + 6} H -6 Z`} fill=\"url(#buGrass)\" stroke=\"#6ee7a0\" strokeOpacity=\"0.45\" strokeWidth=\"1.8\" />\n          <g style={{ filter: 'brightness(.62)' }}>{[[24, 300, 26], [332, 296, 24], [652, 292, 28]].map(([x, y, h]) => <Art.Prop key={x} kind=\"tuft\" x={x} y={y} h={h} />)}</g>\n          {sunny && <g>\n            <path d=\"M 84 74 L 30 226 Q 168 268 306 226 L 92 60 Z\" fill=\"url(#buBeam)\" /><ellipse cx={SUN.x} cy=\"226\" rx=\"150\" ry=\"42\" fill=\"url(#buLit)\" />\n            <g key={days} className={days ? 'buDay' : undefined}><Art.Glow x={62} y={56} r={76} /><Art.Sun x={62} y={56} r={27} /></g>\n          </g>}\n          {!mothers.length && <g>\n            <ellipse cx={ringX} cy=\"226\" rx=\"140\" ry=\"31\" fill=\"#0a2230\" fillOpacity=\"0.55\" stroke=\"#8be9fd\" strokeOpacity=\"0.35\" strokeWidth=\"1.6\" />\n            {stones.map(([x, y, s], i) => <Art.Rock key={i} x={x} y={y} s={s} />)}\n            {/* the sign: a round thing that becomes a star */}\n            <g transform={`translate(${ringX} 40)`}><rect x=\"-62\" y=\"-22\" width=\"124\" height=\"44\" rx=\"12\" fill=\"#0f2342\" stroke=\"#93c5fd\" strokeOpacity=\"0.8\" strokeWidth=\"2\" /><circle cx=\"-36\" r=\"9\" fill=\"#5b7bb8\" stroke=\"#cfe0ff\" strokeWidth=\"2\" /><path d=\"M -14 0 H 8 M 2 -6 L 9 0 L 2 6\" fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /><path d=\"M 36 -14 L 40 -4.5 L 50 -4 L 42.500 2.500 L 45 12.500 L 36 7 L 27 12.500 L 29.500 2.500 L 22 -4 L 32 -4.500 Z\" fill=\"#5b7bb8\" stroke=\"#cfe0ff\" strokeWidth=\"2\" strokeLinejoin=\"round\" /></g>\n          </g>}\n          {mothers.map((m, i) => { const [thing, size] = KIN[m].steps[2]; return <g key={m}>\n            <ellipse cx={spotX(i)} cy=\"246\" rx=\"100\" ry=\"24\" fill=\"#0a2230\" fillOpacity=\"0.55\" stroke=\"#8be9fd\" strokeOpacity=\"0.4\" strokeWidth=\"1.8\" strokeDasharray=\"8 9\" />\n            <Art.Shadow x={spotX(i) + 16} y={thing === 'butterfly' ? 190 : 174} w={130} h={10} />\n            <Art.Float amp={thing === 'butterfly' ? 7 : 0} s={2.6}>{pic(thing, spotX(i) + 16, thing === 'butterfly' ? 98 : 174 - 0.53 * size * 1.22, size * (mothers.length > 1 ? 1.22 : 1.4))}</Art.Float></g>; })}\n          {Object.keys(ZONES).map(z => light(z) && z !== 'home' && <ellipse key={z} cx={ZONES[z].x + ZONES[z].w / 2} cy=\"180\" rx={ZONES[z].w * 0.56} ry=\"104\" fill=\"url(#buHere)\" />)}\n          {babies.map((b, i) => <ellipse key={b} cx={pad(i).x} cy=\"431\" rx={Math.min(70, 300 / N)} ry=\"13\" fill=\"#0a1c28\" fillOpacity=\"0.6\" stroke=\"#6ee7a0\" strokeOpacity=\"0.28\" strokeWidth=\"1.6\" />)}\n        </g>\n        <g opacity=\"0\" style={{ pointerEvents: 'none' }}>{ahead.map(t => <g key={t}>{pic(t, 340, 200, 4)}</g>)}</g>\n        {Object.keys(ZONES).map(z => <rect key={z} {...dnd.zone(z)} x={ZONES[z].x} y={ZONES[z].y} width={ZONES[z].w} height={ZONES[z].h} fill=\"transparent\" />)}\n        {order.map(b => animal(b, babies.indexOf(b)))}\n        {days > 0 && <rect key={'d' + days} className=\"buDark\" width={W} height={H} fill=\"#050a1c\" style={{ pointerEvents: 'none' }} />}\n        {landed && !dnd.dragging && (() => { const b = landed.who, p = place(b, babies.indexOf(b)); return <Art.Burst x={p.x} y={p.y + 50} kind=\"dust\" play={landed.n} />; })()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "babies": [
+     "kitten",
+     "caterpillar",
+     "lamb"
+    ],
+    "sun": true
+   },
+   "ask": "Take each baby into the sun and watch it grow up. One turns into a new shape. Put that one in the ring.",
+   "goal": "Only the caterpillar is in the ring: it became a butterfly, while the kitten and the lamb kept their shape.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#kitten",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700,
+     "shot": "cat"
+    },
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 1150,
+     "shot": "half-grown"
+    },
+    {
+     "do": "wait",
+     "ms": 1600,
+     "shot": "butterfly"
+    },
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lamb",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700
+    },
+    {
+     "do": "drag",
+     "target": "#lamb",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "babiesOnTheGrass": "kitten, caterpillar, lamb",
+    "inTheSun": "nobody",
+    "grownUpSoFar": "nobody",
+    "inTheRing": "nobody"
+   },
+   "proofScene": {
+    "babiesOnTheGrass": "cat that was the kitten, lamb",
+    "inTheSun": "nobody",
+    "grownUpSoFar": "the kitten grew into a cat; the caterpillar grew into a butterfly",
+    "inTheRing": "butterfly that was the caterpillar"
+   },
+   "missScene": {
+    "babiesOnTheGrass": "kitten, caterpillar",
+    "inTheSun": "nobody",
+    "grownUpSoFar": "the lamb grew into a sheep",
+    "inTheRing": "sheep that was the lamb"
+   }
+  },
+  {
+   "params": {
+    "babies": [
+     "chick",
+     "tadpole",
+     "lamb",
+     "young ladybug"
+    ],
+    "sun": true
+   },
+   "ask": "Which of these babies turn into a new shape when they grow up? Put them all in the ring.",
+   "goal": "The tadpole and the young ladybug are in the ring, and the chick and the lamb are not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#chick",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700,
+     "shot": "hen"
+    },
+    {
+     "do": "drag",
+     "target": "#young-ladybug",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700,
+     "shot": "ladybug"
+    },
+    {
+     "do": "drag",
+     "target": "#young-ladybug",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#sun"
+    },
+    {
+     "do": "wait",
+     "ms": 2700,
+     "shot": "frog"
+    },
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#young-ladybug",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#chick",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "babiesOnTheGrass": "chick, tadpole, lamb, long dark bumpy baby with orange spots",
+    "inTheSun": "nobody",
+    "grownUpSoFar": "nobody",
+    "inTheRing": "nobody"
+   },
+   "proofScene": {
+    "babiesOnTheGrass": "hen that was the chick, lamb",
+    "inTheSun": "nobody",
+    "grownUpSoFar": "the chick grew into a hen; the tadpole grew into a frog; the long dark bumpy baby with orange spots grew into a ladybug",
+    "inTheRing": "frog that was the tadpole, ladybug that was the long dark bumpy baby with orange spots"
+   },
+   "missScene": {
+    "babiesOnTheGrass": "lamb",
+    "inTheSun": "nobody",
+    "grownUpSoFar": "nobody",
+    "inTheRing": "chick, tadpole, long dark bumpy baby with orange spots"
+   }
+  },
+  {
+   "params": {
+    "babies": [
+     "caterpillar",
+     "chick",
+     "kitten",
+     "tadpole"
+    ],
+    "sun": false
+   },
+   "ask": "The sun has gone, so you have to think. Which babies will turn into a new shape? Put them in the ring.",
+   "goal": "The caterpillar and the tadpole are in the ring, and the chick and the kitten are not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "babiesOnTheGrass": "caterpillar, chick, kitten, tadpole",
+    "inTheRing": "nobody"
+   },
+   "proofScene": {
+    "babiesOnTheGrass": "chick, kitten",
+    "inTheRing": "caterpillar, tadpole"
+   },
+   "missScene": {
+    "babiesOnTheGrass": "chick, kitten, tadpole",
+    "inTheRing": "caterpillar"
+   }
+  },
+  {
+   "params": {
+    "babies": [
+     "tiny butterfly",
+     "lamb",
+     "caterpillar"
+    ],
+    "mothers": [
+     "caterpillar"
+    ],
+    "say": true
+   },
+   "ask": "This butterfly laid an egg. What will hatch from it? Put that baby beside its mother.",
+   "goal": "The caterpillar is beside the butterfly.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#with-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tiny-butterfly",
+     "to": "#with-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "babiesOnTheGrass": "tiny butterfly, lamb, caterpillar",
+    "besideTheMotherButterfly": "nobody"
+   },
+   "proofScene": {
+    "babiesOnTheGrass": "tiny butterfly, lamb",
+    "besideTheMotherButterfly": "caterpillar"
+   },
+   "missScene": {
+    "babiesOnTheGrass": "lamb, caterpillar",
+    "besideTheMotherButterfly": "tiny butterfly"
+   },
+   "spoken": {
+    "answer": "caterpillar",
+    "misrules": [
+     {
+      "says": "butterfly",
+      "because": "thinks a baby butterfly is a very small butterfly"
+     },
+     {
+      "says": "chrysalis",
+      "because": "skips the caterpillar that comes out of the egg"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "babies": [
+     "tiny frog",
+     "kitten",
+     "young ladybug",
+     "tiny ladybug",
+     "tadpole"
+    ],
+    "mothers": [
+     "tadpole",
+     "young ladybug",
+     "kitten"
+    ]
+   },
+   "ask": "Find the real baby of each mother. Two of these are nobody's baby.",
+   "goal": "The tadpole is beside the frog, the young ladybug beside the ladybug, and the kitten beside the cat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tadpole",
+     "to": "#with-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#young-ladybug",
+     "to": "#with-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#kitten",
+     "to": "#with-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tiny-frog",
+     "to": "#with-0"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#tiny-ladybug",
+     "to": "#with-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#kitten",
+     "to": "#with-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "scene": {
+    "babiesOnTheGrass": "tiny frog, kitten, long dark bumpy baby with orange spots, tiny ladybug, tadpole",
+    "besideTheMotherFrog": "nobody",
+    "besideTheMotherLadybug": "nobody",
+    "besideTheMotherCat": "nobody"
+   },
+   "proofScene": {
+    "babiesOnTheGrass": "tiny frog, tiny ladybug",
+    "besideTheMotherFrog": "tadpole",
+    "besideTheMotherLadybug": "long dark bumpy baby with orange spots",
+    "besideTheMotherCat": "kitten"
+   },
+   "missScene": {
+    "babiesOnTheGrass": "long dark bumpy baby with orange spots, tadpole",
+    "besideTheMotherFrog": "tiny frog",
+    "besideTheMotherLadybug": "tiny ladybug",
+    "besideTheMotherCat": "kitten"
+   }
+  }
+ ]
+}
