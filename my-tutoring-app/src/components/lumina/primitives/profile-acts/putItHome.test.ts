@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import { drawnThing } from '../../things/things';
-import { FOODS, HOMES, homeQuestions, matchKinds, questionFor } from './putItHome';
+import { FOODS, HOMES, homeQuestions, matchKinds, questionFor } from './putItHomeModel';
 
 describe('putItHome: keyed by the card\'s own habitat and diet', () => {
   it('every home and food has a library drawing, and no two share one', () => {

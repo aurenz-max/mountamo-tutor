@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { drawingFor, firstSize, formatMetres, judgeSize, parseSize, sizeAt, trackOf, GUESS_MAX, GUESS_MIN, SIZE_TOLERANCE } from './sizeItUp';
+import { drawingFor, firstSize, formatMetres, judgeSize, parseSize, sizeAt, trackOf, GUESS_MAX, GUESS_MIN, SIZE_TOLERANCE } from './sizeItUpModel';
 
 describe('parseSize: reads the size the generator already wrote', () => {
   it.each([
