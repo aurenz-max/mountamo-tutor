@@ -5,7 +5,11 @@ import * as d3 from 'd3';
 import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../evaluation';
 import type { MoonPhasesLabMetrics } from '../../../evaluation/types';
 import { useLuminaAI } from '../../../hooks/useLuminaAI';
-import { LuminaReadAloud } from '../../../ui';
+import { LuminaDrawnText, LuminaReadAloud } from '../../../ui';
+import { drawnSet } from '../../../things/things';
+
+/** Our Earth and Moon for the slider's label, the picture a pre-reader goes by (PRINCIPLES.md 7). */
+const SKY_DRAWN = drawnSet(['🌍', '🌙']);
 import { SoundManager } from '../../../utils/SoundManager';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
 
@@ -943,7 +947,7 @@ const MoonPhasesLab: React.FC<MoonPhasesLabProps> = ({ data, className }) => {
             <div>
               <label className="text-slate-300 text-sm mb-2 block">
                 {isPreReader
-                  ? <span className="text-2xl" aria-label="Slide to move the Moon">🌍 · · 🌙</span>
+                  ? <span className="text-2xl" aria-label="Slide to move the Moon"><LuminaDrawnText text="🌍 · · 🌙" set={SKY_DRAWN} /></span>
                   : <>Moon Position: {Math.round(moonPosition)}°</>}
               </label>
               <input
