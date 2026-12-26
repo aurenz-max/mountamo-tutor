@@ -43,8 +43,8 @@ act" means for the rows below.
 | `species-profile`, `machine-profile` | read a profile | **Gains an act: BUILT** (needs Chris's look) | Size it up: drag the animal or machine to its real size beside a child, from the profile's own height or length (`primitives/profile-acts/sizeItUp.ts`); record the guess before the true size shows. Labs `/lumina/lab/species-profile`, `/lumina/lab/machine-profile` (`?pre`) |
 | `organism-card` | read a card | **Gains an act: BUILT** (needs Chris's look) | Put it home: drag the organism to its habitat, then its food, from three, keyed by the card's own habitat and diet fields (`primitives/profile-acts/putItHome.ts`). Lab `/lumina/lab/organism-card` (`?pre`) |
 | `body-system-explorer` | toggle layers, read organ cards | **Becomes canvases** | `food-tube`, `two-loops`, `nerve-path`, `breath-jar` (hopper, human-body). Native stays for systems no canvas has |
-| `bio-process-animator` | play stages, answer checkpoint questions on the text | **Becomes canvases** | New seed `leaf-kitchen` (photosynthesis, 12-26); other processes keep the native until a canvas exists |
-| `life-cycle-sequencer` | order stage cards | **Becomes canvases** (ruled 12-26) | `butterfly-life`, `frog-life` built; new seed `two-babies-grow` (compare two cycles, CS-30's next canvas) |
+| `bio-process-animator` | play stages, answer checkpoint questions on the text | **Becomes canvases** | `leaf-kitchen` built (photosynthesis, 12-26, pilot tier); other processes keep the native until a canvas exists |
+| `life-cycle-sequencer` | order stage cards | **Becomes canvases** (ruled 12-26) | `butterfly-life`, `frog-life` built; `babies-grow-up` built (compares two kinds of cycle, CS-30; waits on Chris); seed `two-babies-grow` dropped as a near copy of it |
 | `propulsion-timeline` | scrub eras, read milestones, order them | **Becomes a canvas** | New seed `letter-across-time` (pick the fastest way that exists in each era) |
 | `evolution-timeline` | scroll and read deep time | **Becomes a canvas** | `deep-time-rope` (hopper, dinosaurs) |
 | `scale-comparator` | compare sizes on a zoom | **Becomes a canvas** | `planet-lineup` (built) |

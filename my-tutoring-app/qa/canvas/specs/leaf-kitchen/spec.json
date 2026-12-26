@@ -1,0 +1,191 @@
+{
+  "id": "leaf-kitchen",
+  "title": "Leaf Kitchen",
+  "request": {
+    "topic": "How a leaf makes food: light, water and air",
+    "grade": "grade 3",
+    "objective": "Show that a leaf makes the plant's food (sugar) only while light, water and air all reach it: find which one is missing and give it back."
+  },
+  "from": "written by Claude Code (no model call) from the hopper seed leaf-kitchen, the passive-activities sweep (qa/principles/the-child-acts.md), 2026-12-26",
+  "program": "program.tsx",
+  "polish": [
+    "One new idea: a leaf makes food only while light, water and air all reach it. The child already knows plants need light and water (grow-a-flower, plant-needs-test); this adds air and that the leaf makes the food.",
+    "Replaces the passive stage player (bio-process-animator) for photosynthesis: the child turns each input on and off and sees the sugar stop, so 'needs all three' is found, not read.",
+    "Each input is shown where it acts: light as rays to the leaf, water climbing the stem from wet soil, air going into the leaf's holes. The sugar drops run into a jar, and every full jar grows a new leaf, so the food is what the plant grows with.",
+    "Each miss is a real idea: the sun alone is enough, more water fixes any plant, a plant with sun and water needs nothing else."
+  ],
+  "serves": {
+    "grades": [
+      "3",
+      "4",
+      "5"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "a leaf makes food from light, water and air",
+    "summary": "Run a leaf's kitchen: bring back the light, water or air a plant is missing (move a cloud, water the pot, peel tape off the leaf's air holes, bring a lamp at night) and watch the leaf make sugar into a jar, so the learner finds that a leaf needs all three to make the plant's food."
+  },
+  "problems": [
+    {
+      "params": {
+        "water": 0,
+        "cloud": false,
+        "taped": false,
+        "jars": 1
+      },
+      "ask": "This leaf has stopped making sugar. Get it making sugar again and fill one jar.",
+      "goal": "The child watered the dry pot; with sun, water and air the leaf filled a jar.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#can",
+          "shot": "watered"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ],
+      "miss": [
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ]
+    },
+    {
+      "params": {
+        "water": 1,
+        "cloud": true,
+        "taped": false,
+        "jars": 1
+      },
+      "ask": "This leaf is not making sugar either. Find out why and fill one jar.",
+      "goal": "The child moved the cloud off the sun; the leaf filled a jar.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#sky-away",
+          "shot": "sun-out"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#can"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ]
+    },
+    {
+      "params": {
+        "water": 1,
+        "cloud": false,
+        "taped": true,
+        "jars": 1,
+        "say": true
+      },
+      "ask": "This leaf makes no sugar. What is it missing: light, water, soil or air? Say it, then fix it and fill one jar.",
+      "goal": "The child said air and peeled the tape off the air holes; the leaf filled a jar.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tape",
+          "shot": "holes-open"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#can"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ]
+    },
+    {
+      "params": {
+        "water": 0,
+        "cloud": true,
+        "taped": false,
+        "jars": 1
+      },
+      "ask": "This leaf makes no sugar. Fill one jar.",
+      "goal": "Two inputs were missing: the child watered the pot and moved the cloud; the leaf filled a jar.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#can"
+        },
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#sky-away",
+          "shot": "both-fixed"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#can"
+        },
+        {
+          "do": "wait",
+          "ms": 3800
+        }
+      ]
+    },
+    {
+      "params": {
+        "water": 1,
+        "taped": false,
+        "night": true,
+        "jars": 2
+      },
+      "ask": "It is night, and the plant still needs to grow. Fill two jars of sugar before morning.",
+      "goal": "With no sun, the child brought the lamp to the plant; the leaf filled two jars.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lamp",
+          "to": "#by-plant",
+          "shot": "lamp-on"
+        },
+        {
+          "do": "wait",
+          "ms": 7200
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#can"
+        },
+        {
+          "do": "wait",
+          "ms": 7200
+        }
+      ]
+    }
+  ]
+}

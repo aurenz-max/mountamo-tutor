@@ -10,6 +10,8 @@
 export const TUTOR_HIDES: Readonly<Record<string, readonly string[]>> = {
   // Preschool and kindergarten: the count, the numeral or the match the child is asked to work out.
   'all-gone': ['birdsFromTheLeft', 'ducksFromTheLeft'],
+  // Grade 3: which input the leaf is missing is what the child finds (problem 3 asks it).
+  'leaf-kitchen': ['airHoles'],
   'bead-rack': ['numberCard', 'cardTopRow', 'cardBottomRow'],
   'bear-board': ['diceDots'],
   'birthday-candles': ['numberOnTheCard'],
