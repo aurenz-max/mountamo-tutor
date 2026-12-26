@@ -70,7 +70,7 @@ it('solve: the marked sides draw in the same commit from the current line; the n
 it.each(['guided-solve', 'identify-operation', 'solve'])('%s: every help lever draws without the key; the worked model is another equation', mode => {
   const h = mount(mode, item(mode as EquationWorkspaceChallenge['type'], { showNextStepHint: false }));
   h.press(ADD15.label);
-  if (mode === 'identify-operation') h.press(/^check/i);
+  if (mode === 'identify-operation') h.settle(0);
   expect(attempts(h).at(-1)).toMatchObject({ miss: 'not_inverse' });
   const screenBefore = h.view.container.textContent ?? '';
   for (const id of ['inverse_reminder', 'layer_order', 'sides_marked', 'worked_model']) expect(h.dispatch('pull_lever', { lever: id }).status).toBe('committed');
@@ -85,7 +85,7 @@ it.each(['guided-solve', 'identify-operation', 'solve'])('%s: every help lever d
   expect((h.view.container.textContent ?? '').split(SUB15.label).length).toBe(screenBefore.split(SUB15.label).length);
   h.dispatch('retry');
   h.press(SUB15.label);
-  if (mode === 'identify-operation') h.press(/^check/i); else h.press(DIV4.label);
+  if (mode === 'identify-operation') h.settle(0); else h.press(DIV4.label);
   expect(attempts(h).at(-1)).toMatchObject({ correct: true });
 });
 
@@ -103,7 +103,7 @@ it.each(['solve', 'identify-operation'])('%s: the practice equation is ungraded,
   const c = item(mode as EquationWorkspaceChallenge['type']);
   const h = mount(mode, c);
   h.press(DIV4.label);
-  if (mode === 'identify-operation') h.press(/^check/i);
+  if (mode === 'identify-operation') h.settle(0);
   expect(attempts(h).at(-1)).toMatchObject({ miss: 'later_step' });
   const r = h.dispatch('pull_lever', { lever: 'fewer_steps' });
   expect(r.status).toBe('committed');
@@ -112,14 +112,14 @@ it.each(['solve', 'identify-operation'])('%s: the practice equation is ungraded,
   const p = fewerSteps(c)!;
   expect(h.state().task!.demand.equation).not.toMatch(/15|47/);
   h.press(p.solutionSteps[0].operation);
-  if (mode === 'identify-operation') h.press(/^check/i);
+  if (mode === 'identify-operation') h.settle(0);
   expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true });
   h.dispatch('advance');
   expect(h.state().task!.itemId).toBe('eq-1');
   expect(h.state().task!.demand.equation).toBe('4 × x + 15 = 47');
   if (mode === 'solve') expect(h.state().task!.demand.stepsApplied).toBe('none yet');
   h.press(SUB15.label);
-  if (mode === 'identify-operation') h.press(/^check/i); else h.press(DIV4.label);
+  if (mode === 'identify-operation') h.settle(0); else h.press(DIV4.label);
   expect(attempts(h).map(a => [a.itemId, a.correct, !!(a as { practice?: boolean }).practice])).toEqual([
     ['eq-1', false, false], ['eq-1~simpler', true, true], ['eq-1', true, false]]);
 });

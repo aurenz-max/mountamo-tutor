@@ -224,7 +224,8 @@ function ReadingRepairRound({ challenge, onComplete, tutorAudible, tutorRespondi
         {attempts.length > 0 && supportLevel < 3 && <LuminaButton tone="ghost" disabled={busy} onClick={askForHelp}>
           {supportLevel === 0 ? 'Help me check' : supportLevel === 1 ? 'Another way to check' : 'Walk me through it'}
         </LuminaButton>}
-        <LuminaActionButton action="check" disabled={busy || tutorAudible || tutorResponding} onClick={() => { onCancelTip(); setFinishing(true); }}>
+        {/* Works while the tutor talks (PRINCIPLES.md 3). Only the mic waits for the tip to end: it would record the tutor. */}
+        <LuminaActionButton action="check" disabled={busy} onClick={() => { onCancelTip(); setFinishing(true); }}>
           {attempts.length ? 'I’m done checking' : 'Continue without a recording'}
         </LuminaActionButton>
       </div>

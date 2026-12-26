@@ -41,7 +41,7 @@ export const EQUATION_BUILDER_MISSES_BY_MODE: Record<string, readonly EquationBu
 const ACTIVITY = { judge: 'activity', flow: 'one-at-a-time' } as const;
 const TILES = { answer: 'build', ...ACTIVITY,
   moves: 'taps tiles into the row (a placed tile taps back out; Clear empties the row), then presses Check' } as const;
-const PICK = { ...TAP_ONE, moves: 'taps the number that fills the ?, then presses Check' } as const;
+const PICK = { ...TAP_ONE, moves: 'taps the number that fills the ? (the tap is the answer)' } as const;
 const by = (mode: string) => EQUATION_BUILDER_MISSES_BY_MODE[mode];
 
 export const equationBuilderCard = defineCard<EquationBuilderMiss>({
@@ -57,7 +57,7 @@ export const equationBuilderCard = defineCard<EquationBuilderMiss>({
       moves: 'taps tiles from a bank that never runs out into the row to make a number sentence for the total (a placed '
         + 'tile taps back out; Clear empties the row), then presses I\'m done!; a two-way item then asks for a different one' },
     'missing-result': { ...PICK, misses: by('missing-result') },
-    'true-false': { ...TAP_ONE, misses: by('true-false'), moves: 'taps True or False, then presses Check' },
+    'true-false': { ...TAP_ONE, misses: by('true-false'), moves: 'taps True or False (the tap is the answer)' },
     'missing-operand': { ...PICK, misses: by('missing-operand') },
     'balance-both-sides': { answer: 'type', ...ACTIVITY, misses: by('balance-both-sides'),
       moves: 'types the number that fills the ? in the box, then presses Check' },

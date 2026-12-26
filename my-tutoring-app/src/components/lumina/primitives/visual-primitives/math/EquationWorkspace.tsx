@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import katex from 'katex';
 import 'katex/dist/katex.min.css';
 import {
@@ -12,7 +13,6 @@ import {
   LuminaPrompt,
   LuminaBadge,
   LuminaButton,
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaFeedbackCard,
   LuminaChallengeCounter,
@@ -366,6 +366,8 @@ const EquationWorkspaceSurface = ({ data: props, runtimePlanItemId }: EquationWo
     setSelectedAnswer(null);
     commitCheck.current(describeEquationWork(c, 0, selectedAnswer), false, equationMiss(c, 0, selectedAnswer));
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedAnswer, finished: !!selectedAnswer, judgeWrong: true, closed: !currentChallenge || challengeSolved || blocked, check: handleCheckIdentify });
 
   // ── Compute overall score for summary ──
   const localOverallScore = useMemo(() => {
@@ -642,13 +644,6 @@ const EquationWorkspaceSurface = ({ data: props, runtimePlanItemId }: EquationWo
                       {op.label}
                     </LuminaAnswerChoice>
                   ))}
-                </div>
-                <div className="flex gap-2">
-                  <LuminaActionButton
-                    action="check"
-                    disabled={!selectedAnswer || blocked}
-                    onClick={handleCheckIdentify}
-                  />
                 </div>
               </div>
             )}

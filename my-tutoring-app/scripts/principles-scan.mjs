@@ -29,14 +29,14 @@ const canvases = walk(join(app, 'qa', 'canvas'), (n) => n.endsWith('.tsx'));
 
 const rules = {
   2: {
-    what: 'native primitives with a Check or Submit button',
+    what: 'native primitives with a Check or Submit button (left: open builds, typed or drawn work, wrong builds)',
     files: primitives,
-    test: /Check Answer|Check answer|Submit Answer|Submit answer|>\s*(Check|Submit)\s*</,
+    test: /action="check"|Check Answers?\b|Submit Answers?\b|Verify Answer|>\s*(Check|Submit)\s*</,
   },
   3: {
     what: 'controls disabled while the tutor talks or a judge is pending',
     files: [...primitives, ...canvases],
-    test: /disabled=\{[^}]*\b(isSpeaking|speaking|tutorSpeaking|isTalking|isJudging|judging|isPending|awaitingJudge)\b/,
+    test: /disabled[=:]\s*\{?[^}\n]*\b(isSpeaking|speaking|tutorSpeaking|isTalking|isAudioPlaying|tutorAudible|isJudging|judging|isPending|awaitingJudge)\b/,
   },
   6: {
     what: 'speech judged on the page (mic level or audio analysis)',

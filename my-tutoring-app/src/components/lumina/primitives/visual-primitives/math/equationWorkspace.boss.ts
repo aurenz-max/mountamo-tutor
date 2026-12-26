@@ -49,7 +49,7 @@ export const equationWorkspaceBoss = tapBoss<EquationWorkspaceData, EquationWork
   choice: {
     ask: workspaceTask,
     // Every mode through its real controls, from the line the scene reports (Try again keeps the applied steps): tap
-    // each remaining step's operation by its label, or under identify-operation choose one and press Check. A wrong
+    // each remaining step's operation by its label, or under identify-operation tap one (the tap checks itself). A wrong
     // answer is the item's signature error from `equationMiss`: the opposite operation on the same number, else a
     // later step, else another operation in the menu.
     play: (right, c, ctx) => {
@@ -57,7 +57,7 @@ export const equationWorkspaceBoss = tapBoss<EquationWorkspaceData, EquationWork
       const labels = equationHarnessChoices(c, done, right ? 'correct' : 'wrong');
       if (!labels.length) throw new Error(`equation-workspace ${c.type}: no ${right ? 'correct' : 'wrong'} operation in the menu`);
       const taps = labels.map((label): DriverInput => ({ type: 'choose', label }));
-      return c.type === 'identify-operation' ? [...taps, { type: 'check' }] : taps;
+      return taps;
     },
   },
   drive: {

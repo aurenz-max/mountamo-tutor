@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useCallback, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import {
   LuminaCard,
   LuminaCardContent,
@@ -598,6 +599,11 @@ function EquationBuilderSurface({ data, className, runtimePlanItemId }: Equation
         : `Correct! ${eq} is false — the two sides are not equal.`,
       'Think again. Check each side of the = sign. Are they the same amount?');
   };
+  // A tapped number or truth value is the answer: it checks itself, with no Check button (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedOption, finished: currentChallenge?.type === 'missing-value' && selectedOption !== null,
+    judgeWrong: true, closed: learnerBlocked(), check: handleCheckMissingValue });
+  useCheckWhenDone({ work: selectedTruthValue, finished: currentChallenge?.type === 'true-false' && selectedTruthValue !== null,
+    judgeWrong: true, closed: learnerBlocked(), check: handleCheckTrueFalse });
 
   const handleCheckBalance = () => {
     if (!currentChallenge || currentChallenge.type !== 'balance' || learnerBlocked()) return;
@@ -869,17 +875,6 @@ function EquationBuilderSurface({ data, className, runtimePlanItemId }: Equation
             </button>
           ))}
         </div>
-
-        {/* Check */}
-        <div className="flex justify-center">
-          <LuminaActionButton
-            action="check"
-            onClick={handleCheckMissingValue}
-            disabled={disabled || selectedOption === null}
-          >
-            Check
-          </LuminaActionButton>
-        </div>
       </div>
     );
   };
@@ -912,17 +907,6 @@ function EquationBuilderSurface({ data, className, runtimePlanItemId }: Equation
         <div className="flex justify-center gap-4">
           {truthButton(true)}
           {truthButton(false)}
-        </div>
-
-        {/* Check */}
-        <div className="flex justify-center">
-          <LuminaActionButton
-            action="check"
-            onClick={handleCheckTrueFalse}
-            disabled={disabled || selectedTruthValue === null}
-          >
-            Check
-          </LuminaActionButton>
         </div>
       </div>
     );
