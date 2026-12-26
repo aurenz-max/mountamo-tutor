@@ -10,9 +10,14 @@ function Display({ params, lumina }) {
   const n = Math.max(2, Math.min(10, Number(params.n) || 3));
   const howMany = params.howMany === true;
   const NUM = { one: 1, won: 1, two: 2, to: 2, too: 2, three: 3, four: 4, for: 4, five: 5, six: 6, seven: 7, eight: 8, ate: 8, nine: 9, ten: 10 };
+  const WORDS = ['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
   const toNum = t => (NUM[t] != null ? NUM[t] : /^\d+$/.test(t) ? Number(t) : null);
   const [inPond, setInPond] = useState([]); // frog indexes, in the order they hopped
   const [waited, setWaited] = useState(0);
+  // Principle 6 (PRINCIPLES.md): a counted word hops a frog in, so the child sees they were heard, but only frogs
+  // tapped in finish the task on the screen. Whether the counting said was right is the tutor's call against
+  // lumina.answer (the counting words, or how many), never this page's word matching.
+  const [voiced, setVoiced] = useState([]);
   const base = useRef(0);
   const counted = inPond.length;
   // The numbers said in this breath, in order, from where the count stood when the child began talking.
@@ -21,20 +26,28 @@ function Display({ params, lumina }) {
     let k = base.current;
     for (const v of nums) { if (v === k + 1 && k < n) k++; else if (v !== k) break; }
     const want = Math.min(n, k);
-    setInPond(p => (want > p.length ? p.concat(Array.from({ length: n }, (_, i) => i).filter(i => !p.includes(i)).slice(0, want - p.length)) : p));
+    setInPond(p => {
+      if (want <= p.length) return p;
+      const add = Array.from({ length: n }, (_, i) => i).filter(i => !p.includes(i)).slice(0, want - p.length);
+      setVoiced(v => v.concat(add));
+      return p.concat(add);
+    });
     if (done) { if (nums.length && k === base.current) setWaited(w => w + 1); base.current = want; }
   });
   useEffect(() => { base.current = inPond.length; }, [inPond.length]);
   const tap = i => {
-    if (inPond.includes(i)) { setInPond(p => p.filter(x => x !== i)); playSound('splash', { loud: 0.3 }); return; }
-    lumina.say(['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'][inPond.length]);
+    if (inPond.includes(i)) { setInPond(p => p.filter(x => x !== i)); setVoiced(v => v.filter(x => x !== i)); playSound('splash', { loud: 0.3 }); return; }
+    lumina.say(WORDS[inPond.length]);
     setInPond(p => [...p, i]); playSound('splash', { loud: 0.5 });
   };
-  useEffect(() => { if (howMany) lumina.answer(n, [{ says: n + 1, because: 'counted one frog twice' }, { says: n - 1, because: 'skipped a frog' }]); }, []);
   useEffect(() => {
-    lumina.goal(counted === n);
+    if (howMany) lumina.answer(n, [{ says: n + 1, because: 'counted one frog twice' }, { says: n - 1, because: 'skipped a frog' }]);
+    else { const words = WORDS.slice(0, n).join(' '); lumina.answer(words.length <= 40 ? words : Array.from({ length: n }, (_, i) => i + 1).join(' ')); }
+  }, []);
+  useEffect(() => {
+    lumina.goal(counted === n && !voiced.length);
     lumina.scene({ frogsOnTheLog: n - counted, frogsInThePond: counted, timesTheFrogsWaitedForTheRightNumber: waited });
-  }, [counted, waited]);
+  }, [counted, waited, voiced.length]);
 
   const LOG = { x: 40, y: 250, w: 300 };
   const logX = i => LOG.x + 30 + (i % 5) * 58, logY = i => (i < 5 ? 250 : 150);

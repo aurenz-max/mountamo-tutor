@@ -7,7 +7,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { compileDisplay } from '../../gen-display/compile';
 import { displayDocument } from '../../gen-display/document';
 import { canvasHostPage, canvasIssues } from './canvasAuthor';
-import { CanvasStage } from './stage';
+import { CanvasStage, wordsIssues } from './stage';
 
 const CHROME = process.env.LUMINA_CHROME_PATH || 'C:/Users/xbox3/AppData/Local/ms-playwright/chromium-1169/chrome-win/chrome.exe';
 
@@ -53,6 +53,28 @@ describe.skipIf(!existsSync(CHROME))('canvas stage', () => {
     expect(miss.after.scene).toEqual({ weightOnPan: false, tested: true });
     expect(miss.after.goal).toBe(false);
     expect(canvasIssues({ rest: win.rest, proof: { steps: [], after: win.after }, miss: { steps: [], after: miss.after } })).toEqual([]);
+  }, 30_000);
+
+  it('principle 6: heard words that meet the goal are refused; words that only move the world are not', async () => {
+    const page = (goalByWords: boolean) => {
+      const c = compileDisplay(`function Display({ params, lumina }) {
+        const [said, setSaid] = useState(null);
+        const [tapped, setTapped] = useState(false);
+        useHeard((text, done) => { if (done && heardWord(text, ['ball'])) setSaid('ball'); });
+        useEffect(() => { lumina.goal(${goalByWords ? "said === 'ball' || tapped" : 'tapped'}); lumina.scene({ puppyHas: said || 'nothing' }); }, [said, tapped]);
+        return <svg viewBox="0 0 200 100"><rect id="ball" width="100" height="100" onClick={() => setTapped(true)} /></svg>;
+      }`);
+      if (!c.ok) throw new Error(c.errors.join());
+      return displayDocument(c.js, {});
+    };
+    const steps = [{ do: 'hear' as const, text: 'a ball!' }, { do: 'wait' as const, ms: 200 }, { do: 'click' as const, target: '#ball' }];
+    const judged = await stage.play(page(true), steps);
+    expect(judged.wordsMetGoal).toBe('step 1, hear "a ball!"');
+    expect(wordsIssues(judged)[0]).toMatch(/hearing words met the goal/);
+    const moved = await stage.play(page(false), steps);
+    expect(moved.after.goal).toBe(true);
+    expect(moved.after.scene).toEqual({ puppyHas: 'ball' });
+    expect(wordsIssues(moved)).toEqual([]);
   }, 30_000);
 
   it('a step that cannot be done is reported in words', async () => {

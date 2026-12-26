@@ -104,9 +104,15 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   canvas that uses it.
 - **Applies to:** every voice canvas, every native primitive that hears the child, letter and sound canvases.
 - **Enforced by:** `lumina.answer` and the literacy answer forms (`canvasLiteracy.ts`); boss framework
-  (`/review-live-wiring`).
-- **Sweep:** Soft Voice, Big Voice moved to the decisions model (PR 26). Open: `principles-scan.mjs --list=6` finds only
-  Soft Voice, Big Voice still reading the mic level on the page; confirm it only shows the level and never decides.
+  (`/review-live-wiring`); the canvas gate refuses a play where heard words met the goal (`wordsIssues` in
+  `agent-kit/canvas/stage.ts`, both authors). Heard words may move a canvas's world; they never meet `lumina.goal`.
+- **Sweep:** Soft Voice, Big Voice moved to the decisions model (PR 26), and it only draws the mic level (checked
+  12-26). Tell Puppy, Copy Kitty and Count Out Loud no longer credit words they matched themselves; the tutor judges
+  the said answer (12-26). Open: Reading Repair Studio (grade 2, unscored practice) still compares two model
+  transcripts with the print on the page; move it onto a boss spoken mode (`/add-live-tutor-tools`). Tell Puppy and
+  Copy Kitty's said answers are judged by the tutor only: add three misrules each so the decisions model also hears
+  them blind (`/canvas-primitive`). The Azure word judge (`useSpokenWordCapture`, `useVoiceAnswer`) is used only by
+  the voice benches, by no primitive.
 
 ### 7. One Lumina look, chosen by what is being taught
 
@@ -159,7 +165,13 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Rule:** upbeat, short turns, the activity starts at once; no talking about itself, no open "tell me about" openers.
 - **Applies to:** every tutor instruction set (`backend/app/services/tutor_instructions.py`), every canvas and
   primitive's tutor card.
-- **Sweep:** open: compare every card's opening with Cookie for Bear's and shorten the ones that differ.
+- **Enforced by:** `OPEN_ACTIVITY` (`tutor_instructions.py`) writes the first turn of every activity that has no
+  script of its own, at session start and at every switch; `openings.guard.test.ts` (in the local gate) refuses
+  catalog text or a tutor card that asks for a greeting, a welcome or a "tell me about" opener.
+- **Sweep:** done 12-26: the session-start and switch turns asked Pip to "greet the student warmly and let them know
+  you're here to help"; nine catalog lines asked for a greeting or a welcome. Canvas asks already open the Cookie for
+  Bear way ("X wants Y. Do Z."; none asks "tell me about"). Open: a Live session to hear the new first turn (Chris
+  runs it), and the 51 preschool canvas asks over 12 words if a session shows them too long.
 
 ## How the work runs (process principles)
 

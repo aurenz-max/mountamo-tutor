@@ -14,7 +14,8 @@
     "Kitty shows the move once by itself and again on every tap; Puppy's reply is a move, never a tick or a cheer.",
     "Problem 3 shows two moves in a row and needs them in that order: the miss is the same two moves the other way round.",
     "12-17: restyled onto the art kit (Art.Scene room or garden, a tapped card hops and pops); goals and plays unchanged.",
-    "2026-12-24: redrawn in Lumina's look: the pictures on the cards are library drawings, with plain arrows for jump and spin; the scene was already in this look. Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: redrawn in Lumina's look: the pictures on the cards are library drawings, with plain arrows for jump and spin; the scene was already in this look. Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-26: principle 6 (judge speech through the boss modes). A said move still makes Puppy do it, so the child sees they were heard, but only tapped cards finish the task on the screen; whether the words were right is the tutor's call against the spoken answer. The proofs say a move, then tap the cards."
   ],
   "problems": [
     {
@@ -40,6 +41,14 @@
         {
           "do": "hear",
           "text": "Jump"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#card-jump"
         },
         {
           "do": "wait",
@@ -128,6 +137,14 @@
         {
           "do": "hear",
           "text": "spin around"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        },
+        {
+          "do": "click",
+          "target": "#card-spin"
         },
         {
           "do": "wait",
