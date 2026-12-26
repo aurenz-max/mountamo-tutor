@@ -252,9 +252,9 @@
    "skill": "LA003-01 Oral Reading Accuracy",
    "family": "R02",
    "route": "specialist",
-   "target": "reading-repair-studio notice_and_repair",
+   "target": "read-aloud-studio repair",
    "level": 1,
-   "why": "service/manifest/catalog/literacy.ts: reading-repair-studio notice_and_repair."
+   "why": "service/manifest/catalog/literacy.ts: read-aloud-studio repair."
   },
   {
    "id": "LA003-03-a",
@@ -846,10 +846,10 @@
    "evidence": "The repaired word makes the sentence right",
    "access": "spoken",
    "route": "specialist",
-   "target": "reading-repair-studio notice_and_repair",
+   "target": "read-aloud-studio repair",
    "executor": null,
    "level": 1,
-   "why": "service/manifest/catalog/literacy.ts: reading-repair-studio notice_and_repair."
+   "why": "service/manifest/catalog/literacy.ts: read-aloud-studio repair."
   },
   {
    "id": "R03",
@@ -1268,7 +1268,7 @@
     "voice",
     "levers and named misses"
    ],
-   "target": "existing specialists: read-aloud-studio, reading-repair-studio, oral-sentence-studio, story-ribbon",
+   "target": "existing specialists: read-aloud-studio, oral-sentence-studio, story-ribbon",
    "executor": "none (already native); verify with /eval-test",
    "acceptance": "Level 2 needs a generator or component read per mode; not done in this audit."
   }
