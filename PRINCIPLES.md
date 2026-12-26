@@ -127,9 +127,10 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   sky (PR 203). Open: a new canvas can still reach Chris off-look (Tadpole to Frog, 12-26), so every new or changed
   canvas is compared with an approved one (Digger Scoops, Biscuits for the Dog) before it is shown.
   Native primitives: most emoji already go through `LuminaDrawn` (the 194 raw hits were mostly badge icons and data
-  that is drawn downstream). Open: 72 files with an emoji picture of a thing the library draws and no drawing step
-  (`principles-scan.mjs --list=7`, 12-26), each to be read and swapped (`/primitive`); badge icons there move to the
-  kit's icons, not to drawings.
+  that is drawn downstream). Swapped 12-26: Pattern Builder's model, Wonder Walk's basket, Vehicle Design Studio's
+  test run, Engine Explorer, the town map's place pins, the Earth and Moon slider labels. Open: 62 files with an emoji
+  picture of a thing the library draws and no drawing step (`principles-scan.mjs --list=7`), each to be read and
+  swapped (`/primitive`); badge icons there move to the kit's icons, not to drawings.
 
 ### 8. Use the picture library wherever a picture appears
 

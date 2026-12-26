@@ -1,5 +1,6 @@
 'use client';
 
+import { drawnSet } from '../../../things/things';
 import React, { useState, useCallback, useMemo, useRef, useEffect } from 'react';
 import {
   LuminaCard,
@@ -12,6 +13,7 @@ import {
   LuminaAnswerChoice,
   LuminaReadAloud,
   type AnswerChoiceState,
+  LuminaDrawn,
 } from '../../../ui';
 import {
   usePrimitiveEvaluation,
@@ -995,7 +997,7 @@ const EngineExplorer: React.FC<EngineExplorerProps> = ({ data, className }) => {
       {/* Header */}
       <div className="flex items-center gap-4 mb-8 justify-center">
         <div className="w-12 h-12 rounded-xl bg-slate-800/60 flex items-center justify-center border border-amber-500/30 shadow-lg">
-          <span className="text-2xl">{icon}</span>
+          <span className="text-2xl"><LuminaDrawn set={drawnSet([icon])} emoji={icon} /></span>
         </div>
         <div className="text-left">
           <h2 className="text-2xl font-bold text-white tracking-tight">{title}</h2>
