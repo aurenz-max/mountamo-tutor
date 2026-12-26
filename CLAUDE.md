@@ -13,6 +13,23 @@ This is Lumina — an adaptive learning platform where students interact with vi
 
 **Lesson-entry principle:** Every Lumina lesson launches through `useExhibitSession.generate`, scoped by `preBuiltObjectives`. New lesson-selection intelligence ships as a Lesson Builder fill mode (a producer of `preBuiltObjectives`) — never as a new launch surface, page, or endpoint without a consumer. Contract + deprecation ledger: `.claude/skills/student-data-loop/SKILL.md` §7.
 
+## Chris's principles (read before building anything a child sees)
+
+Feedback on one example is a rule for everything it fits. Full list, his words, where each applies and what is still open: `PRINCIPLES.md`. When he gives new feedback, fix the example, then add or update the principle there and sweep or file every other place it applies.
+
+1. **The child acts.** Every picture, film or explanation leads into an act that is the idea; card-ordering of shown text is a canvas candidate.
+2. **No needless Check.** When the action finishes the task, the activity judges itself; a button stays only where the child decides when they are done.
+3. **Never block a tap.** Answer controls work while the tutor talks or a judge thinks.
+4. **Small steps.** One new idea and one new hand skill per canvas; a big leap is several canvases.
+5. **Fit the real child.** Pre-readers learning the mouse; print only taught words; Bedtime Bear is the day-1 bar.
+6. **Judge speech through the boss modes** (tutor + decisions model), never local thresholds or word matching; test a boss mode once, well.
+7. **One Lumina look**, kind of picture chosen by the teaching goal (real thing, cut-away, story character); never flat shapes beside modelled drawings, never toys for real machines, no emoji where a drawing exists. Compare a new canvas with an approved one before showing it.
+8. **Use the picture library** wherever a thing is shown; generate only when nothing fits, then keep it.
+9. **Records say what happened:** real activity name, real child, real curriculum link.
+10. **Pip sounds like Cookie for Bear:** upbeat, short, starts at once.
+
+Process: pilot, show Chris, then sweep everything it fits in parallel (not four at a time); decide what you can; cheapest model that does the job.
+
 ## Building content
 
 New hands-on content is a canvas or a studio plan, not a native primitive.

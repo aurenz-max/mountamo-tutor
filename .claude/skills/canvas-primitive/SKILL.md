@@ -13,6 +13,11 @@ description: >-
 
 # Canvas primitives
 
+> **Chris's principles** (`PRINCIPLES.md`) bind every canvas: the child acts, no needless Check, never block a tap,
+> small steps, fit the real child, speech through the boss modes, one Lumina look, the picture library. Before showing a
+> new or changed canvas, put its screenshots beside an approved one (`digger-scoops`, `biscuits-for-the-dog`) and fix
+> what does not match.
+
 > **Paid AI runs are the user's.** Live sessions and tutor replays are hook-blocked. `canvas-check` and
 > `canvas-payload` call no model. `canvas-author` and the tester's Author button call the model (about $0.05-0.20 a run,
 > metered against the daily cap): report the spend.
