@@ -14,6 +14,7 @@ import { useWorkspaceProgressFor } from '../../../components/live-activity/runti
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import { usePhaseResults, type PhaseConfig, practiceScore } from '../../../hooks/usePhaseResults';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../utils/SoundManager';
 import { fractionBarDiagnosisEvidence, type FractionBarResponse } from './fractionBarEvidence';
@@ -448,11 +449,11 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
   };
   const toPhase = (next: LearningPhase) => { setCurrentPhase(next); setFeedback(''); };
 
-  // ── Phase 1: Check numerator ─────────────────────────────────
-  const handleCheckNumerator = () => {
+  // ── Phase 1: Check numerator (the tapped number is the answer and checks at once; so do the denominator and the sign) ──
+  const handleCheckNumerator = (picked: number | null = selectedNumerator) => {
     if (learnerBlocked()) return;
-    if (selectedNumerator === null || challengeDone) {
-      if (selectedNumerator === null) {
+    if (picked === null || challengeDone) {
+      if (picked === null) {
         setFeedback('Please select an answer first!');
         setFeedbackType('error');
       }
@@ -461,10 +462,10 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
     const nextAttempts = numeratorAttempts + 1;
     setNumeratorAttempts(nextAttempts);
     if (currentChallenge && !practice) responsesRef.current.push({ challengeId: currentChallenge.id, numerator, denominator,
-      phase: 'numerator', expected: numerator, selected: selectedNumerator, attempt: nextAttempts,
+      phase: 'numerator', expected: numerator, selected: picked, attempt: nextAttempts,
       hintsBefore: 0, choices: numeratorChoices });
-    const correct = selectedNumerator === numerator;
-    commitStep(correct, view({ phase: 'identify-numerator', picked: selectedNumerator }));
+    const correct = picked === numerator;
+    commitStep(correct, view({ phase: 'identify-numerator', picked: picked }));
 
     if (correct) {
       SoundManager.playCorrect();
@@ -479,10 +480,10 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
   };
 
   // ── Phase 2: Check denominator ───────────────────────────────
-  const handleCheckDenominator = () => {
+  const handleCheckDenominator = (picked: number | null = selectedDenominator) => {
     if (learnerBlocked()) return;
-    if (selectedDenominator === null || challengeDone) {
-      if (selectedDenominator === null) {
+    if (picked === null || challengeDone) {
+      if (picked === null) {
         setFeedback('Please select an answer first!');
         setFeedbackType('error');
       }
@@ -491,10 +492,10 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
     const nextAttempts = denominatorAttempts + 1;
     setDenominatorAttempts(nextAttempts);
     if (currentChallenge && !practice) responsesRef.current.push({ challengeId: currentChallenge.id, numerator, denominator,
-      phase: 'denominator', expected: denominator, selected: selectedDenominator, attempt: nextAttempts,
+      phase: 'denominator', expected: denominator, selected: picked, attempt: nextAttempts,
       hintsBefore: 0, choices: denominatorChoices });
-    const correct = selectedDenominator === denominator;
-    commitStep(correct, view({ phase: 'identify-denominator', picked: selectedDenominator }));
+    const correct = picked === denominator;
+    commitStep(correct, view({ phase: 'identify-denominator', picked: picked }));
 
     if (correct) {
       SoundManager.playCorrect();
@@ -510,9 +511,9 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
 
   // ── compare: check the symbol picked between the two bars ──
   const second = currentChallenge?.compareWith;
-  const handleCheckCompare = () => {
+  const handleCheckCompare = (picked: CompareRelation | null = selectedRelation) => {
     if (learnerBlocked() || challengeDone || !currentChallenge || !second) return;
-    if (selectedRelation === null) {
+    if (picked === null) {
       setFeedback('Pick <, = or > first!');
       setFeedbackType('error');
       return;
@@ -520,11 +521,11 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
     const nextAttempts = compareAttempts + 1;
     setCompareAttempts(nextAttempts);
     if (!practice) responsesRef.current.push({ challengeId: currentChallenge.id, numerator, denominator, phase: 'compare',
-      expected: currentChallenge.relation ?? '', selected: selectedRelation, attempt: nextAttempts,
+      expected: currentChallenge.relation ?? '', selected: picked, attempt: nextAttempts,
       hintsBefore: 0, compareWith: second });
-    const correct = selectedRelation === currentChallenge.relation;
-    commitStep(correct, view({ phase: 'compare', relation: selectedRelation }));
-    const statement = `${numerator}/${denominator} ${selectedRelation} ${second.numerator}/${second.denominator}`;
+    const correct = picked === currentChallenge.relation;
+    commitStep(correct, view({ phase: 'compare', relation: picked }));
+    const statement = `${numerator}/${denominator} ${picked} ${second.numerator}/${second.denominator}`;
     if (correct) {
       SoundManager.playCorrect();
       setFeedback(`Yes! ${statement}.`);
@@ -533,7 +534,7 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
     } else {
       SoundManager.playIncorrect();
       // Never the right symbol: the learner looks at the bars again.
-      setFeedback(selectedRelation === '='
+      setFeedback(picked === '='
         ? 'Not quite. Look again: do the two bars have the same amount shaded?'
         : 'Not quite. Look again at how much of each bar is shaded.');
       setFeedbackType('error');
@@ -594,6 +595,15 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
       shadingChanges,
     });
   };
+
+  // The right shading checks itself once the last part is shaded; a wrong one waits for Submit Fraction (the child
+  // may still change it).
+  useCheckWhenDone({
+    work: shadedCount, finished: currentPhase === 'build-fraction' && shadingChanges > 0,
+    right: shadedCount === numerator,
+    closed: building || challengeDone || currentPhase !== 'build-fraction' || progress.canAttempt === false,
+    check: handleSubmitBuild,
+  });
 
   // ── Open build (build_equal): split, cut a part in half, shade; "I'm done!" commits ──
   const buildOpen = building && !challengeDone && !hasSubmittedEvaluation;
@@ -881,7 +891,7 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
                   {numeratorChoices.map((choice, idx) => (
                     <button
                       key={`${choice}-${idx}`}
-                      onClick={() => { if (learnerBlocked()) return; SoundManager.select(); setSelectedNumerator(choice); }}
+                      onClick={() => { if (learnerBlocked()) return; SoundManager.select(); setSelectedNumerator(choice); handleCheckNumerator(choice); }}
                       className={`p-4 rounded-xl border text-center transition-all duration-300 text-2xl font-bold font-mono ${
                         selectedNumerator === choice
                           ? 'glass-panel border-purple-400/50 text-purple-300 shadow-lg scale-105'
@@ -892,14 +902,6 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
                     </button>
                   ))}
                 </div>
-
-                <button
-                  onClick={handleCheckNumerator}
-                  disabled={selectedNumerator === null || !stepOpen}
-                  className="w-full bg-purple-600 hover:bg-purple-500 text-white font-medium py-3 px-6 rounded-xl disabled:bg-white/10 disabled:text-slate-500 disabled:cursor-not-allowed transition-all duration-300 hover:scale-[1.02]"
-                >
-                  Check Answer
-                </button>
               </div>
             </div>
           )}
@@ -929,7 +931,7 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
                   {denominatorChoices.map((choice, idx) => (
                     <button
                       key={`${choice}-${idx}`}
-                      onClick={() => { if (learnerBlocked()) return; SoundManager.select(); setSelectedDenominator(choice); }}
+                      onClick={() => { if (learnerBlocked()) return; SoundManager.select(); setSelectedDenominator(choice); handleCheckDenominator(choice); }}
                       className={`p-4 rounded-xl border text-center transition-all duration-300 text-2xl font-bold font-mono ${
                         selectedDenominator === choice
                           ? 'glass-panel border-blue-400/50 text-blue-300 shadow-lg scale-105'
@@ -940,14 +942,6 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
                     </button>
                   ))}
                 </div>
-
-                <button
-                  onClick={handleCheckDenominator}
-                  disabled={selectedDenominator === null || !stepOpen}
-                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-xl disabled:bg-white/10 disabled:text-slate-500 disabled:cursor-not-allowed transition-all duration-300 hover:scale-[1.02]"
-                >
-                  Check Answer
-                </button>
               </div>
             </div>
           )}
@@ -1073,7 +1067,7 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
               <div className="grid grid-cols-3 gap-3 mb-6" role="group" aria-label="Pick a sign">
                 {RELATIONS.map(r => (
                   <button key={r} aria-label={r === '<' ? 'less than' : r === '>' ? 'greater than' : 'equal to'}
-                    onClick={() => { if (learnerBlocked() || challengeDone) return; SoundManager.select(); setSelectedRelation(r); }}
+                    onClick={() => { if (learnerBlocked() || challengeDone) return; SoundManager.select(); setSelectedRelation(r); handleCheckCompare(r); }}
                     disabled={challengeDone}
                     className={`p-4 rounded-xl border text-center transition-all duration-300 text-3xl font-bold font-mono ${
                       selectedRelation === r
@@ -1083,12 +1077,6 @@ const FractionBarSurface = ({ data, className, runtimePlanItemId }: FractionBarP
                   </button>
                 ))}
               </div>
-              {!challengeDone && (
-                <button onClick={handleCheckCompare} disabled={selectedRelation === null || !stepOpen}
-                  className="w-full bg-blue-600 hover:bg-blue-500 text-white font-medium py-3 px-6 rounded-xl disabled:bg-white/10 disabled:text-slate-500 disabled:cursor-not-allowed transition-all duration-300 hover:scale-[1.02]">
-                  Check Answer
-                </button>
-              )}
             </div>
           )}
 

@@ -3,7 +3,7 @@
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `timeSequencer.boss.ts`.
  * Matching an activity to a time of day, the card before or after another, the step missing from the middle of a
  * routine, which activity takes longer and the activity at a schedule time each ask for one sayable choice: the learner says it (the tutor judges the words against the key)
- * or taps it and presses Check (the activity checks it), so they are SAY_OR_SHOW. Putting three or five cards, or the
+ * or taps it (the activity checks the tap at once), so they are SAY_OR_SHOW. Putting three or five cards, or the
  * clock cards, in the order of the day, or three activities from the shortest to the longest, is a board the activity
  * checks.
  */
@@ -43,8 +43,8 @@ export const TIME_MISSES = {
 } as const satisfies Record<string, readonly TimeSequencerMiss[]>;
 
 const ORDER = { answer: 'tap', judge: 'activity', flow: 'board',
-  moves: 'taps the cards in the order they happen in the day (tapping a placed card takes it back out), then presses Check' } as const;
-const PICK = 'may instead tap a choice, then press Check';
+  moves: 'taps the cards in the order they happen in the day (tapping a placed card takes it back out); a right order checks itself, and a wrong one waits until they press Check' } as const;
+const PICK = 'may instead tap a choice (the tap is the answer)';
 
 export const timeSequencerCard = defineCard<TimeSequencerMiss>({
   id: 'time-sequencer',
@@ -54,13 +54,13 @@ export const timeSequencerCard = defineCard<TimeSequencerMiss>({
     'time-of-day': { ...SAY_OR_SHOW, moves: PICK, misses: TIME_MISSES['time-of-day'] },
     'sequence-5': { ...ORDER, misses: TIME_MISSES['sequence-5'] },
     'before-after': { ...SAY_OR_SHOW, moves: PICK, misses: TIME_MISSES['before-after'] },
-    'missing-middle': { ...SAY_OR_SHOW, moves: 'may instead tap the card that goes in the empty middle place, then press Check',
+    'missing-middle': { ...SAY_OR_SHOW, moves: 'may instead tap the card that goes in the empty middle place (the tap is the answer)',
       misses: TIME_MISSES['missing-middle'] },
     'duration-compare': { ...SAY_OR_SHOW, moves: PICK, misses: TIME_MISSES['duration-compare'] },
     'clock-sequence': { ...ORDER, misses: TIME_MISSES['clock-sequence'] },
     'read-schedule': { ...SAY_OR_SHOW, moves: PICK, misses: TIME_MISSES['read-schedule'] },
     'duration-order': { ...ORDER, moves: 'taps the cards from the activity that takes the shortest time to the one that takes '
-      + 'the longest (tapping a placed card takes it back out), then presses Check', misses: TIME_MISSES['duration-order'] },
+      + 'the longest (tapping a placed card takes it back out); a right order checks itself, and a wrong one waits until they press Check', misses: TIME_MISSES['duration-order'] },
   },
   words: {
     job: 'put the events of a day in order, find the step missing from the middle of a routine, tell when things '

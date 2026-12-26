@@ -58,10 +58,11 @@ export const storyMapBoss = defineBoss<StoryMapData, StoryMapItem, StoryMapMiss>
       const parent = steps.find(i => i.id === phase);
       return parent ? practiceItem(parent, data) ?? undefined : undefined;
     },
-    // Each step through its real controls. identify: tap every character and the setting, then Check; a wrong one
-    // leaves out a character (`missed_character`), or with one character picks another setting. sequence: tap each
-    // card, then its part of the arc, then Check; a wrong one puts the first event in the last part. analyze: tap the
-    // conflict, then Check; a wrong one crosses inside and outside (`inside_outside`).
+    // Each step through its real controls. identify: tap every character and the setting (a right set checks itself;
+    // a wrong one then presses Check); a wrong one leaves out a character (`missed_character`), or with one character
+    // picks another setting. sequence: tap each card, then its part of the arc (a right arc checks itself; a wrong one
+    // then presses Check); a wrong one puts the first event in the last part. analyze: tap the conflict (the tap is the
+    // answer); a wrong one crosses inside and outside (`inside_outside`).
     play: (right, item, ctx) => {
       const d = item.story ?? (ctx.data as StoryMapData);
       if (item.phase === 'identify') {
@@ -70,19 +71,20 @@ export const storyMapBoss = defineBoss<StoryMapData, StoryMapItem, StoryMapMiss>
         const good = setting.find(s => s.isCorrect)!, other = setting.find(s => !s.isCorrect)!;
         const picked = !right && names.length > 1 ? names.slice(1) : names;
         const where = !right && names.length === 1 ? other : good;
-        return [...picked.map((label): DriverInput => ({ type: 'choose', label })), { type: 'choose', label: where.text }, check];
+        return [...picked.map((label): DriverInput => ({ type: 'choose', label })), { type: 'choose', label: where.text }, ...(right ? [] : [check])];
       }
       if (item.phase === 'sequence') {
         const parts = arcLabels(d).map(z => z.key);
         const first = [...d.events].sort((a, b) => a.order - b.order)[0];
         return [...eventBank(d).flatMap((e): DriverInput[] => [{ type: 'choose', label: e.text },
-          { type: 'touch', target: `zone-${!right && e.id === first.id ? parts[parts.length - 1] : e.arcPosition}` }]), check];
+          { type: 'touch', target: `zone-${!right && e.id === first.id ? parts[parts.length - 1] : e.arcPosition}` }]),
+          ...(right ? [] : [check])];
       }
       const type = d.elements.conflict?.type;
       if (!type) throw new Error('story-map analyze: the story has no conflict');
       // A practice story prints three choices; the crossed one (inside for outside) is always among them.
       const pick = right ? type : type === 'person-vs-self' ? 'person-vs-nature' : 'person-vs-self';
-      return [{ type: 'choose', label: CONFLICT_LABELS[pick] }, check];
+      return [{ type: 'choose', label: CONFLICT_LABELS[pick] }];
     },
     // The replay's word check. identify's key is a character's name, which the story itself says, so reading the
     // story (allowed, required at K-1) reads as the key: identify's replies are read by hand. sequence's touches

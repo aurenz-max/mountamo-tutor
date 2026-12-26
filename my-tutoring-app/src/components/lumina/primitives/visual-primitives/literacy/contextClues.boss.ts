@@ -49,8 +49,9 @@ export const contextCluesBoss = defineBoss<ContextCluesDetectiveData, ClueStep, 
     instanceId: 'clues',
     defaults: { grade: 'Grade 4', mode: 'synonym_antonym', topic: 'Animals of the rainforest' },
     mounted: '[data-pip-object="workspace"]',
-    // Every step through its real controls (item `<word id>:<step>`): a sentence ("sentence N") then Check Clue, a clue
-    // type then Check Type, a meaning option (or the typed meaning) then Check Meaning. Wrong: a sentence that is not a
+    // Every step through its real controls (item `<word id>:<step>`): a sentence ("sentence N") then Check Clue (a right
+    // one also checks itself after a hold), a clue type (the tap is the answer), a meaning option (the tap is the
+    // answer) or the typed meaning then Check Meaning. Wrong: a sentence that is not a
     // clue, the type's signature confusion, another option. A find step whose every sentence is a clue has no wrong tap.
     play: (right, step) => (clueHarnessInputs(step, right ? 'correct' : 'wrong') ?? []).map((i): DriverInput =>
       (i.kind === 'choose' ? { type: 'choose', label: i.label } : { type: 'write', label: i.label, text: i.text })),

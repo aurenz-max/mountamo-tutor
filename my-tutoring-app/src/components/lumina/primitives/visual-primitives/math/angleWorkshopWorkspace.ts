@@ -238,7 +238,8 @@ export const relationshipLabel = (r: AnglePairRelationship) => RELATION_LABEL[r]
 
 /**
  * Every mode through its real controls. make_angle starts over first (Try again keeps the build), turns the ray with
- * the step buttons and presses I'm done!. Measure places the protractor while the scene says it is not placed.
+ * the step buttons and presses I'm done!. classify taps a relationship, which checks itself. Measure places the
+ * protractor while the scene says it is not placed; the typed modes then press Check.
  */
 export function angleWorkshopHarnessInputs(c: AngleWorkshopChallenge, wrong: boolean,
   demand?: Record<string, unknown> | null): AngleHarnessInput[] {
@@ -251,7 +252,7 @@ export function angleWorkshopHarnessInputs(c: AngleWorkshopChallenge, wrong: boo
   if (c.type === 'classify_pairs') {
     const key = c.expectedRelationship ?? 'adjacent';
     const pick = wrong ? (c.choices ?? RELATIONS).find(r => r !== key)! : key;
-    return [{ type: 'choose', label: RELATION_LABEL[pick] }, { type: 'check' }];
+    return [{ type: 'choose', label: RELATION_LABEL[pick] }];
   }
   const off = c.answerKind === 'x_value' ? 3 : c.expectedAnswer + 20 <= 180 ? 20 : -20;
   const value = wrong ? c.expectedAnswer + off : c.expectedAnswer;

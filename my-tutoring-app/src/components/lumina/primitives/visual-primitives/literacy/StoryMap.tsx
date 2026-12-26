@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../evaluation';
 import type { StoryMapMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import {
   LuminaCard,
   LuminaCardHeader,
@@ -961,6 +962,25 @@ const StoryMapBoard = ({ data, className = '', runtimePlanItemId }: StoryMapProp
   const phase3Success = storyMapCorrect({ phase: 'analyze' }, shown, view);
   const finished = hasSubmitted || workspaceDone;
 
+  // PRINCIPLES.md 2: the tapped conflict is the answer and checks itself; a right set of names and setting, or a right
+  // arc, checks itself, and a wrong one waits for Check (the child may still be changing it).
+  const stepChecked = phase === 'identify' ? phase1Checked : phase === 'sequence' ? phase2Checked : phase3Checked;
+  useCheckWhenDone({
+    work: [phase, view.selectedCharacters, selectedSetting, placedEvents, selectedConflict],
+    finished: phase === 'identify' ? selectedCharacters.size > 0 && selectedSetting !== null
+      : phase === 'sequence' ? placedEvents.length === shown.events.length
+      : selectedConflict !== null,
+    right: phase === 'identify' ? phase1Success : phase === 'sequence' ? phase2Success : phase3Success,
+    judgeWrong: phase === 'analyze',
+    closed: finished || stepChecked || progress.canAttempt === false,
+    check: () => {
+      if (learnerBlocked()) return;
+      if (phase === 'identify') checkPhase1();
+      else if (phase === 'sequence') checkPhase2();
+      else checkPhase3();
+    },
+  });
+
   return (
     <LuminaCard className={className}>
       <LuminaCardHeader className="pb-4">
@@ -1594,16 +1614,7 @@ const StoryMapBoard = ({ data, className = '', runtimePlanItemId }: StoryMapProp
               </div>
             </div>
 
-            {/* Phase 3 Check Button */}
-            {!phase3Checked && (
-              <LuminaActionButton
-                action="check"
-                onClick={checkPhase3}
-                disabled={selectedConflict === null || progress.canAttempt === false}
-              >
-                Check Answer
-              </LuminaActionButton>
-            )}
+            {/* No Check here: the tapped conflict checks itself. */}
 
             {/* Phase 3 result feedback */}
             {phase3Checked && (

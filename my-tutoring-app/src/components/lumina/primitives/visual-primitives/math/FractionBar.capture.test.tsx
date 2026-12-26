@@ -50,7 +50,7 @@ function mount(data: FractionBarData) {
   };
   const next = () => { dispatch('advance'); act(() => { runtime.confirmVisibleResponse(last); }); };
   const click = (name: string) => act(() => { fireEvent.click(screen.getByRole('button', { name })); });
-  const answer = (value: number) => { click(String(value)); click('Check Answer'); };
+  const answer = (value: number) => { click(String(value)); };
   const shade = (count: number) => {
     act(() => { fireEvent.click(view.container.querySelector(`[data-pip-object="part-${count - 1}"]`)!); });
     click('Submit Fraction');

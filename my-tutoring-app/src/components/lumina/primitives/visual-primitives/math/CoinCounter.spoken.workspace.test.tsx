@@ -36,7 +36,8 @@ const CHANGE: CoinCounterChallenge = { id: 'g', type: 'make-change', instruction
 
 const write = (h: WorkspaceHarness, name: string, text: string) =>
   act(() => { fireEvent.change(screen.getByRole('spinbutton', { name }), { target: { value: text } }); });
-const check = (h: WorkspaceHarness) => h.press(/check/i);
+// A tapped group checks itself at once; a typed amount waits for Check.
+const check = (h: WorkspaceHarness) => { h.settle(0); h.pressIfShown(/check/i); };
 /** One spoken challenge per converted mode: a wrong and a right spoken answer, the right tap, and the scene's key. */
 const SPOKEN: Array<[string, CoinCounterChallenge, string, string, (h: WorkspaceHarness) => void, RegExp]> = [
   ['count-mixed', MIXED, 'five cents', 'thirty-two cents', h => { write(h, 'Total in cents', '32'); check(h); }, /32|thirty-two/i],

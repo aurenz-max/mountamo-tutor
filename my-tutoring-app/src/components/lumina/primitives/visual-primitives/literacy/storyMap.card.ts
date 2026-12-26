@@ -30,11 +30,12 @@ const MAP_AND_CONFLICT_MISSES = [...MAP_MISSES, ...ANALYZE_MISSES];
  *  the story has a conflict, which the plot diagram and the hero's journey are written for. */
 const STEPS = {
   identify: { answer: 'tap', judge: 'activity', flow: 'board',
-    moves: 'taps every printed name that is a character in the story and one setting, then presses Check Answers' },
+    moves: 'taps every printed name that is a character in the story and one setting; a right set checks itself, and a '
+      + 'wrong one waits until they press Check Answers' },
   sequence: { answer: 'manipulate', judge: 'activity', flow: 'board',
     moves: 'taps an event card, then a part of the story arc to place it (a placed card can be moved or taken off), and '
-      + 'with every card placed presses Check Sequence' },
-  analyze: { ...TAP_ONE, moves: 'taps one kind of conflict, then presses Check Answer' },
+      + 'with every card placed a right arc checks itself, and a wrong one waits until they press Check Sequence' },
+  analyze: { ...TAP_ONE, moves: 'taps one kind of conflict (the tap is the answer)' },
 } as const;
 const MAP_STEPS = { identify: STEPS.identify, sequence: STEPS.sequence };
 

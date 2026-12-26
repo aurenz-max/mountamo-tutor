@@ -2,8 +2,8 @@
  * angle-workshop's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `angleWorkshop.boss.ts`.
  * Every mode is one item at a time, answered on screen and checked by the activity: measure, the solving modes and
- * transversal type a number, classify_pairs taps a relationship, both then Check; make_angle turns a ray and presses
- * I'm done!. A bespoke boss: the modes mix typing, a tap and a build.
+ * transversal type a number, then Check; classify_pairs taps a relationship (the tap is the answer and checks
+ * itself); make_angle turns a ray and presses I'm done!. A bespoke boss: the modes mix typing, a tap and a build.
  */
 import type { AngleWorkshopChallengeType } from './AngleWorkshop';
 import { defineCard } from '../../../components/live-activity/boss';
@@ -60,7 +60,7 @@ export const angleWorkshopCard = defineCard<AngleMiss>({
       moves: 'turns the second ray from the fixed ray (drags its end, or presses Open wider, Close in or Start over), '
         + 'then presses I\'m done!' },
     classify_pairs: { ...CHECKED, answer: 'tap', misses: CLASSIC_MISSES.classify_pairs,
-      moves: 'taps one relationship (Complementary, Supplementary, Vertical or Adjacent), then presses Check' },
+      moves: 'taps one relationship: Complementary, Supplementary, Vertical or Adjacent (the tap is the answer)' },
     solve_unknown: { ...TYPED, misses: CLASSIC_MISSES.solve_unknown,
       moves: 'types the unknown angle x in degrees in the answer box, then presses Check' },
     solve_algebraic: { ...TYPED, misses: CLASSIC_MISSES.solve_algebraic,

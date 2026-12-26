@@ -73,8 +73,7 @@ it('binds as a gesture build; B starts as A; changing the vinegar too is a named
   h.click('Erupt volcano A');
   h.click('Erupt volcano B');
   expect(seam.scene).toMatchObject({ a: { marks: 1, erupted: true }, b: { marks: 2, erupted: true } });
-  h.click('Higher: volcano B');
-  h.click('Check');
+  h.click('Higher: volcano B'); // the claim is the answer and checks itself
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/You changed the vinegar too/)).toBeTruthy();
   h.dispatch('retry');
@@ -83,8 +82,7 @@ it('binds as a gesture build; B starts as A; changing the vinegar too is a named
   h.click('Guess: volcano B');
   h.click('Erupt volcano A');
   h.click('Erupt volcano B');
-  h.click('Higher: volcano B');
-  h.click('Check');
+  h.click('Higher: volcano B'); // the claim is the answer and checks itself
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 
@@ -96,13 +94,11 @@ it('hard: more of what is already enough leaves the foam the same; saying B went
   h.click('Erupt volcano A');
   h.click('Erupt volcano B');
   expect(seam.scene.a.marks).toBe(seam.scene.b.marks);
-  h.click('Higher: volcano B');
-  h.click('Check');
+  h.click('Higher: volcano B'); // the claim is the answer and checks itself
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/That was your guess/)).toBeTruthy();
   h.dispatch('retry');
   h.click('Higher: both the same height');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 
@@ -116,13 +112,11 @@ it('runny or sticky: guesses erupt the tests on the island; a call that misses t
   expect(seam.scene.eruption).toBe('flows');
   h.click('Guess Mount St. Helens: lava flows far in rivers');
   expect(seam.scene.eruption).toBe('explodes');
-  h.click('New volcano: lava flows far in rivers');
-  h.click('Check');
+  h.click('New volcano: lava flows far in rivers'); // the call is the answer and checks itself
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/Is this one runny or thick/)).toBeTruthy();
   h.dispatch('retry');
   h.click('New volcano: it explodes with an ash cloud');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
   expect(seam.scene.eruption).toBe('explodes');
 });
@@ -140,8 +134,13 @@ it('layers over time: the new layer appears only after the guess and eruption; t
   expect(screen.getByText(/Is the top layer old or new/)).toBeTruthy();
   h.dispatch('retry');
   h.click('Start over');
-  h.click('Layer: soil with old roots'); h.click('Layer: dark lava rock'); h.click('Layer: new grey ash');
-  h.click('Check');
+  vi.useFakeTimers();
+  try {
+    h.click('Layer: soil with old roots'); h.click('Layer: dark lava rock'); h.click('Layer: new grey ash');
+    // A right order checks itself after a short hold (the wrong one, above, waited for Check).
+    expect(h.state().task!.workspace!.attempts).toHaveLength(1);
+    act(() => { vi.advanceTimersByTime(600); });
+  } finally { vi.useRealTimers(); }
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 
@@ -168,12 +167,10 @@ it('cool the rock: samples cool after a guess; a slow-fast swap is a named miss;
   h.click('Guess sample 1: big crystals you can see');
   h.click('Guess sample 2: big crystals you can see');
   expect(screen.getByText(/It made obsidian/)).toBeTruthy();
-  h.click('Cooled in the sea (very fast)');
-  h.click('Check');
+  h.click('Cooled in the sea (very fast)'); // the call is the answer and checks itself
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/time to grow big crystals/)).toBeTruthy();
   h.dispatch('retry');
   h.click('Cooled deep underground (very slowly)');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });

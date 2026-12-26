@@ -1,7 +1,7 @@
 /**
  * circuit-workbench's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `circuitWorkbench.boss.ts`.
- * light_it is a build on a 3D workbench the activity checks: one item at a time, no key reaches the tutor.
+ * light_it is a build on a 3D workbench the activity checks (a right circuit checks itself): one item at a time, no key reaches the tutor.
  */
 import { defineCard } from '../../../components/live-activity/boss';
 
@@ -45,11 +45,11 @@ export const circuitWorkbenchCard = defineCard<CircuitMissName>({
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
     light_it: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.light_it,
-      moves: 'guesses, adds or removes wires clip to clip, and presses "I\'m done!"' },
+      moves: 'guesses, adds or removes wires clip to clip; a right circuit checks itself, and a wrong one waits until they press "I\'m done!"' },
     find_the_break: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.find_the_break,
-      moves: 'guesses, tries one fix at a time (battery, bulb, loose clip), taps what was broken, and presses Check' },
+      moves: 'guesses, tries one fix at a time (battery, bulb, loose clip), and taps what was broken (the tap is the answer)' },
     conductor_test: { answer: 'tap', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.conductor_test,
-      moves: 'tests each thing in the gap after a guess, calls the untested things, and presses Check' },
+      moves: 'tests each thing in the gap after a guess, and calls the untested things (the last call is the answer)' },
     add_a_switch: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.add_a_switch,
       moves: 'wires a switch into the loop, may flip it to test, and presses "I\'m done!"' },
     two_bulbs: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.two_bulbs,
@@ -57,13 +57,13 @@ export const circuitWorkbenchCard = defineCard<CircuitMissName>({
     build_device: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.build_device,
       moves: 'picks parts from the tray, wires them, and presses "I\'m done!"' },
     magnet_test: { answer: 'tap', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.magnet_test,
-      moves: 'holds the magnet over each thing after a guess, calls the untested things, and presses Check' },
+      moves: 'holds the magnet over each thing after a guess, and calls the untested things (the last call is the answer)' },
     magnet_poles: { answer: 'tap', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.magnet_poles,
       moves: 'says a guess, turns and slides the right magnet both ways, calls the untested pairs (or names the striped '
-        + 'end), and presses Check' },
+        + 'end); the last call is the answer' },
     magnet_distance: { answer: 'tap', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.magnet_distance,
       moves: 'says a guess, tries the ball near and far, names the farthest mark (or calls another magnet, or picks the '
-        + 'stronger), and presses Check' },
+        + 'stronger); the tap is the answer' },
     electromagnet: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', misses: CIRCUIT_MISSES_BY_MODE.electromagnet,
       moves: 'wraps wire, switches on, dips in the clips to test, may add a battery or swap the core, and presses "I\'m done!"' },
   },

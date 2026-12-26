@@ -40,7 +40,7 @@ import { makeDistance } from './distanceModel';
 import { makeElectro } from './electroModel';
 
 beforeEach(() => { vi.clearAllMocks(); seam.evaluationContext = null; });
-afterEach(() => { cleanup(); });
+afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 // One wire from + to the bulb's left clip; then two bulbs, light the red one only.
 const items = (): CircuitChallenge[] => [
@@ -71,10 +71,13 @@ function mount(challenges: CircuitChallenge[] = items()) {
   const next = () => { dispatch('advance'); act(() => { runtime.confirmVisibleResponse(lastCommand); }); };
   const demand = () => JSON.stringify(state().task!.demand);
   const connect = (a: string, b: string) => { click(`Clip: ${a}`); click(`Clip: ${b}`); };
-  return { state, dispatch, click, next, demand, connect };
+  /** A right light-it circuit checks itself after the hold (needs `vi.useFakeTimers()`). */
+  const hold = () => act(() => { vi.advanceTimersByTime(600); });
+  return { state, dispatch, click, next, demand, connect, hold };
 }
 
-it('binds as a gesture build; the guess puts the battery in; a short is a named miss; Try again keeps the wires; the loop passes', () => {
+it('binds as a gesture build; the guess puts the battery in; a short is a named miss; Try again keeps the wires; the loop checks itself', () => {
+  vi.useFakeTimers();
   seam.evaluationContext = { lesson: 'test' };
   const h = mount();
   expect(h.state().task!.demand).toMatchObject({ response: 'gesture' });
@@ -88,6 +91,9 @@ it('binds as a gesture build; the guess puts the battery in; a short is a named 
   // A short beside the bulb: nothing lights, the battery warms.
   h.connect("the battery's + end", "the battery's − end");
   expect(seam.scene.short).toBe(true);
+  // A wrong circuit waits for I'm done!.
+  h.hold();
+  expect(h.state().task!.evidence.correctness).not.toBe('incorrect');
   h.click("I'm done!");
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/battery gets warm/)).toBeTruthy();
@@ -96,7 +102,7 @@ it('binds as a gesture build; the guess puts the battery in; a short is a named 
   h.click("Remove the wire from the battery's + end to the battery's − end");
   h.connect("the bulb's right clip", "the battery's − end");
   expect(seam.scene.lit).toEqual(['red']);
-  h.click("I'm done!");
+  h.hold();
   expect(h.state().task!.evidence.correctness).toBe('correct');
   expect(screen.getByText(/closed loop/)).toBeTruthy();
   h.next();
@@ -104,7 +110,8 @@ it('binds as a gesture build; the guess puts the battery in; a short is a named 
   expect(seam.scene).toMatchObject({ powered: false, wires: [] });
 });
 
-it('two bulbs: lighting both in a row is a named miss; the red bulb alone passes', () => {
+it('two bulbs: lighting both in a row is a named miss; the red bulb alone checks itself', () => {
+  vi.useFakeTimers();
   const h = mount([items()[1]]);
   h.click('Guess it will stay off');
   h.connect("the battery's + end", "the red bulb's left clip");
@@ -119,7 +126,7 @@ it('two bulbs: lighting both in a row is a named miss; the red bulb alone passes
   h.click("Remove the wire from the battery's − end to the blue bulb's right clip");
   h.connect("the red bulb's right clip", "the battery's − end");
   expect(seam.scene.lit).toEqual(['red']);
-  h.click("I'm done!");
+  h.hold();
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 
@@ -128,6 +135,7 @@ it('find the break: a guess opens the fixes; naming a part that did not fix it i
   const h = mount([makeBreak('break-1', ['red'], { kind: 'burnt_bulb', bulb: 'red' })]);
   expect(h.demand()).toContain('everything is dark');
   expect(screen.queryByRole('button', { name: 'Try a new battery' })).toBeNull();
+  // The tapped part is the answer: no Check button.
   h.click('Guess: the battery');
   h.click('Try a new battery');
   expect(seam.scene.lit).toEqual([]);
@@ -135,13 +143,11 @@ it('find the break: a guess opens the fixes; naming a part that did not fix it i
   h.click('Try a new bulb');
   expect(seam.scene.lit).toEqual(['red']);
   h.click('Broken: the battery');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/which change made it light/)).toBeTruthy();
   h.dispatch('retry');
   expect(screen.getByText('Still dark')).toBeTruthy();
   h.click('Broken: the bulb');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 
@@ -156,13 +162,11 @@ it('conductor test: guesses put things in the gap; a call fooled by shine is a n
   h.click('Guess the plastic straw will light the bulb');
   expect(seam.scene.lit).toEqual([]);
   h.click('The rusty nail leaves it off');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/Shiny or dull does not decide it/)).toBeTruthy();
   h.dispatch('retry');
   expect(screen.getByText('It lit the bulb.')).toBeTruthy();
   h.click('The rusty nail lights the bulb');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
   expect(seam.scene.lit).toEqual(['red']);
 });
@@ -254,13 +258,14 @@ it('magnet test: calling a copper coin pulled is "all metal sticks"; the right c
   for (const t of ['steel paper clip', 'piece of aluminium foil', 'eraser']) h.click(`Guess the magnet pulls the ${t}`);
   expect(screen.getByText('It jumped up to the magnet.')).toBeTruthy();
   h.click('The magnet pulls the iron nail');
+  // One call of two: nothing is judged yet; the last call is the answer.
+  expect(h.state().task!.evidence.correctness).not.toBe('incorrect');
+  expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
   h.click('The magnet pulls the copper coin');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/Not every metal/)).toBeTruthy();
   h.dispatch('retry');
   h.click('The magnet does not pull the copper coin');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 
@@ -279,12 +284,10 @@ it('magnet poles: calls open after both ways are tested; the same ends called a 
   h.click('Slide them together');
   expect(screen.getByText('They snapped together!')).toBeTruthy();
   h.click("A bar magnet's S end facing a bar magnet's S end: pull together");
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(h.state().task!.workspace!.attempts.at(-1)!.miss).toBe('like_ends_pull');
   h.dispatch('retry');
   h.click("A bar magnet's S end facing a bar magnet's S end: push apart");
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
   h.next();
   // The striped end is N and faces the left magnet's S: they pull; turned, they push. The real pole stays out of the scene.
@@ -294,7 +297,6 @@ it('magnet poles: calls open after both ways are tested; the same ends called a 
   expect(h.demand()).toContain('striped end');
   expect(h.demand()).not.toMatch(/striped end is N/);
   h.click('The striped end is N');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 
@@ -313,12 +315,10 @@ it('magnet distance: the question opens after a pull and a miss; past the reach 
   expect(screen.getByText('The ball rolled to the magnet!')).toBeTruthy();
   expect(h.demand()).not.toContain('after the check');
   h.click('The farthest mark is 4');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(h.state().task!.workspace!.attempts.at(-1)!.miss).toBe('reach_too_far');
   h.dispatch('retry');
   h.click('The farthest mark is 3');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
   h.next();
   // Both balls on mark 4: the small magnet pulls, the big one does not.
@@ -326,11 +326,9 @@ it('magnet distance: the question opens after a pull and a miss; past the reach 
   h.click('Try the big magnet');
   expect(h.demand()).not.toMatch(/is stronger \(after/);
   h.click('The big magnet is stronger');
-  h.click('Check');
   expect(h.state().task!.workspace!.attempts.at(-1)!.miss).toBe('judged_by_size');
   h.dispatch('retry');
   h.click('The small magnet is stronger');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 

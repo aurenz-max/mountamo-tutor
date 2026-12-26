@@ -569,10 +569,11 @@ const HistogramSurface = ({ data, className, runtimePlanItemId }: HistogramProps
     return { start: currentChallenge.targetBinStart, end: currentChallenge.targetBinEnd };
   }, [currentChallenge, challengeType]);
 
-  // -- Submit handler. Every check commits (right or wrong); a missing choice or a non-number is not a check. --
-  const handleSubmit = useCallback(() => {
+  // -- Submit handler. Every check commits (right or wrong); a missing choice or a non-number is not a check. A tapped
+  // shape chip or bar is the answer and checks at once (`picked`); a typed number waits for Check. --
+  const handleSubmit = useCallback((picked?: Partial<HistogramWork>) => {
     if (!currentChallenge || recordedRef.current || hasSubmitted || learnerBlocked()) return;
-    const work: HistogramWork = { shape: selectedShape, binIndex: selectedBinIndex, typed: numericInput };
+    const work: HistogramWork = { shape: selectedShape, binIndex: selectedBinIndex, typed: numericInput, ...picked };
 
     if (!workIsCheckable(currentChallenge, work, bins)) {
       SoundManager.invalid();
@@ -589,10 +590,10 @@ const HistogramSurface = ({ data, className, runtimePlanItemId }: HistogramProps
 
     const isCorrect = histogramCorrect(currentChallenge, work, bins);
     const nextAttempts = currentAttempts + 1;
-    const chosenBin = selectedBinIndex === null ? undefined : bins[selectedBinIndex];
+    const chosenBin = work.binIndex === null ? undefined : bins[work.binIndex];
     const studentAnswer: string | number =
-      challengeType === 'identify_shape' ? (selectedShape ?? '')
-        : challengeType === 'find_modal_bin' ? (chosenBin ? binRange(chosenBin.start, chosenBin.end, selectedBinIndex === bins.length - 1) : '')
+      challengeType === 'identify_shape' ? (work.shape ?? '')
+        : challengeType === 'find_modal_bin' ? (chosenBin ? binRange(chosenBin.start, chosenBin.end, work.binIndex === bins.length - 1) : '')
           : parseFloat(numericInput);
     const targetAnswer: string | number =
       challengeType === 'identify_shape' ? (currentChallenge.expectedShape ?? '')
@@ -830,6 +831,7 @@ const HistogramSurface = ({ data, className, runtimePlanItemId }: HistogramProps
                   if (inputClosed || learnerBlocked()) return;
                   SoundManager.select();
                   setSelectedBinIndex(idx);
+                  handleSubmit({ binIndex: idx });
                 }}
                 onBinHover={setHoveredBinIndex}
                 outline={leverOn(OUTLINE_LEVER)}
@@ -884,6 +886,7 @@ const HistogramSurface = ({ data, className, runtimePlanItemId }: HistogramProps
                         if (inputClosed || learnerBlocked()) return;
                         SoundManager.select();
                         setSelectedShape(opt);
+                        handleSubmit({ shape: opt });
                       }}
                     />
                   ))}
@@ -924,10 +927,10 @@ const HistogramSurface = ({ data, className, runtimePlanItemId }: HistogramProps
             </div>
             </PipWorkspace>
 
-            {/* Check; the runtime retries and advances. */}
-            {!solved && (
+            {/* Check, for a typed number only: a tapped shape or bar checks itself. The runtime retries and advances. */}
+            {!solved && (challengeType === 'read_frequency' || challengeType === 'estimate_center') && (
               <div className="flex justify-center">
-                <LuminaActionButton action="check" onClick={handleSubmit} disabled={hasSubmitted || blocked} />
+                <LuminaActionButton action="check" onClick={() => handleSubmit()} disabled={hasSubmitted || blocked} />
               </div>
             )}
 

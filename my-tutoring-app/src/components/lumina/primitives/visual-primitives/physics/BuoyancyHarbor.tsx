@@ -12,6 +12,7 @@ import type { TeachingWorkspace } from '../../../components/live-activity/runtim
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
 import { useWorkspaceProgressFor } from '../../../components/live-activity/runtime/useWorkspaceProgress';
 import { usePhaseResults, type PhaseConfig, practiceScore } from '../../../hooks/usePhaseResults';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
@@ -80,7 +81,7 @@ const PHASE_TYPE_CONFIG: Record<string, PhaseConfig> = {
 
 const STEP_PROMPT: Record<DropStep, string> = {
   test: 'Test each thing: say your guess, then tap it and tap the water.',
-  decide: 'Will the mystery thing float or sink? Then: which test helped you know? Tap it, and press Check.',
+  decide: 'Will the mystery thing float or sink? Then: which test helped you know? Tap it.',
   done: '',
 };
 const BOAT_PROMPT = {
@@ -95,11 +96,11 @@ const CARGO_PROMPT = {
   build: 'Build the boats: tap Boat A or Boat B to choose which one you are building.',
   predict: 'Before you test: which boat do you think will carry more pennies?',
   test: 'Put each boat in the water and add pennies one at a time until it sinks.',
-  claim: 'Look at your lab notebook. Which boat carried more pennies? Then press Check.',
+  claim: 'Look at your lab notebook. Which boat carried more pennies? Tap it.',
 };
 const RULE_PROMPT = {
   test: 'Test each thing: pick Float or Sink as your guess, and it drops into the water.',
-  sort: 'Without testing: will each thing on a yellow stand float or sink? Pick what decides it, then press Check.',
+  sort: 'Without testing: will each thing on a yellow stand float or sink? Pick what decides it.',
 };
 const SALT_PROMPT = {
   test: 'Drop each food into the fresh water: pick Float or Sink as your guess, and it drops in.',
@@ -269,6 +270,8 @@ const BuoyancyHarborSurface: React.FC<BuoyancyHarborProps> = ({ data, className,
     if (step === 'test' && settled[0] && settled[1]) { setStep('decide'); setSelected(null); }
   }, [step, settled]);
 
+  /** The drop test's answer tap, read at the time of the tap (it is defined below, with the check). */
+  const pickDropRef = useRef<(c: Call | null, e: 0 | 1 | null) => void>(() => {});
   const onTap = useCallback((target: HarborTarget) => {
     if (blocked || allChallengesComplete) return;
     if (target === 'water') {
@@ -282,12 +285,13 @@ const BuoyancyHarborSurface: React.FC<BuoyancyHarborProps> = ({ data, className,
     }
     if (!drop) return;
     if (step === 'test' && slot !== 2 && !dropped[slot]) { setSelected(slot); SoundManager.tap(); return; }
-    if (step === 'decide' && (slot === 0 || slot === 1)) { setEvidence(slot); setFeedback(null); SoundManager.select(); }
-  }, [drop, ruleItem, ruleTesting, ruleDropped, blocked, allChallengesComplete, step, dropped, selected, dropTest]);
+    if (step === 'decide' && (slot === 0 || slot === 1) && verdict !== 'incorrect') pickDropRef.current(call, slot);
+  }, [drop, ruleItem, ruleTesting, ruleDropped, blocked, allChallengesComplete, step, dropped, selected, dropTest, call, verdict]);
 
-  const checkDrop = () => {
-    if (!drop || blocked || step !== 'decide' || !call || evidence == null) return;
-    const answer = { call, evidence };
+  // The call and the test that tells are one answer: the tap that completes it checks itself, right or wrong.
+  const checkDrop = (c: Call | null = call, e: 0 | 1 | null = evidence) => {
+    if (!drop || blocked || step !== 'decide' || !c || e == null) return;
+    const answer = { call: c, evidence: e };
     const correct = dropTestMatches(drop, answer);
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: dropTestFeedback(drop, answer), status: correct ? 'correct' : 'incorrect' });
@@ -295,6 +299,11 @@ const BuoyancyHarborSurface: React.FC<BuoyancyHarborProps> = ({ data, className,
     progress.commitCheck(describeDropTest(drop, answer), correct, dropTestMiss(drop, answer));
     if (correct) recordPass();
   };
+  const pickDrop = (c: Call | null, e: 0 | 1 | null) => {
+    setCall(c); setEvidence(e); setFeedback(null); SoundManager.select();
+    if (c && e != null) checkDrop(c, e);
+  };
+  pickDropRef.current = pickDrop;
 
   // ── Boat build ────────────────────────────────────────────────────────────
   const boatLocked = !boatItem || blocked || allChallengesComplete || verdict === 'incorrect';
@@ -379,10 +388,10 @@ const BuoyancyHarborSurface: React.FC<BuoyancyHarborProps> = ({ data, className,
     if (!floatsWith(tankBoat, n)) logCargo(n - 1);
   };
   const takeOutCargo = () => { if (launched) { setLaunched(false); setPennies(0); SoundManager.tap(); } };
-  const cargoReady = !!cargoItem && bothBuilt && cargoTested('a') && cargoTested('b') && !!cargoClaim;
-  const checkCargo = () => {
-    if (!cargoItem || cargoLocked || launched || !cargoReady || !isBuilt(boatA) || !isBuilt(boatB)) return;
-    const answer = { a: boatA, b: boatB, prediction: cargoPrediction, claim: cargoClaim! };
+  // The claim, tapped once both boats are tested, is the answer and checks itself.
+  const checkCargo = (claim: Which | null = cargoClaim) => {
+    if (!cargoItem || cargoLocked || launched || !claim || !bothBuilt || !cargoTested('a') || !cargoTested('b')) return;
+    const answer = { a: boatA, b: boatB, prediction: cargoPrediction, claim };
     const correct = cargoMatches(cargoItem, answer);
     setVerdict(correct ? 'correct' : 'incorrect');
     setFeedback({ text: cargoFeedback(cargoItem, answer), status: correct ? 'correct' : 'incorrect' });
@@ -444,6 +453,12 @@ const BuoyancyHarborSurface: React.FC<BuoyancyHarborProps> = ({ data, className,
     progress.commitCheck(describeRule(ruleItem, ruleAnswer), correct, ruleMiss(ruleItem, ruleAnswer));
     if (correct) { SoundManager.playCorrect(); setRuleRevealed(true); recordPass(); } else SoundManager.playIncorrect();
   };
+  // A right sort checks itself once every call and the rule are picked; a wrong one waits for Check (the child may
+  // still change it).
+  useCheckWhenDone({
+    work: ruleAnswer, finished: ruleReady && !ruleTesting, right: !!ruleItem && ruleReady && ruleMatches(ruleItem, ruleAnswer),
+    closed: ruleLocked || ruleRevealed, check: checkRule,
+  });
 
   // ── Evaluation: submit once, only under an evaluation provider ────────────
   useEffect(() => {
@@ -628,7 +643,7 @@ const BuoyancyHarborSurface: React.FC<BuoyancyHarborProps> = ({ data, className,
                 <span className="text-sm text-slate-200">The {drop.mystery.name} will…</span>
                 {(['floats', 'sinks'] as const).map(c => (
                   <LuminaChoiceChip key={c} label={verb(c)} aria-label={`The ${drop.mystery.name} will ${verb(c)}`} selected={call === c}
-                    onClick={() => { setCall(c); setFeedback(null); SoundManager.select(); }} disabled={blocked || verdict === 'incorrect'} />
+                    onClick={() => pickDrop(c, evidence)} disabled={blocked || verdict === 'incorrect'} />
                 ))}
               </div>
               {/* The second question opens once the call is made, so it reads as the next thing asked. */}
@@ -637,7 +652,7 @@ const BuoyancyHarborSurface: React.FC<BuoyancyHarborProps> = ({ data, className,
                   <span className="text-sm text-slate-200">Which test helped you know?</span>
                   {drop.tested.map((t, i) => (
                     <LuminaChoiceChip key={t.key} accent="amber" label={`the ${t.name}`} selected={evidence === i}
-                      onClick={() => { setEvidence(i as 0 | 1); setFeedback(null); SoundManager.select(); }} disabled={blocked || verdict === 'incorrect'} />
+                      onClick={() => pickDrop(call, i as 0 | 1)} disabled={blocked || verdict === 'incorrect'} />
                   ))}
                 </div>
               )}
@@ -825,7 +840,7 @@ const BuoyancyHarborSurface: React.FC<BuoyancyHarborProps> = ({ data, className,
                   <span className="text-sm text-slate-200">Which boat carried more pennies?</span>
                   {(['a', 'b', 'same'] as const).map(w => (
                     <LuminaChoiceChip key={w} accent="amber" label={WHICH_LABEL[w]} aria-label={`Carried more: ${WHICH_LABEL[w]}`} selected={cargoClaim === w}
-                      onClick={() => { setCargoClaim(w); setFeedback(null); SoundManager.select(); }} disabled={cargoLocked || launched} />
+                      onClick={() => { if (cargoLocked || launched) return; setCargoClaim(w); setFeedback(null); SoundManager.select(); checkCargo(w); }} disabled={cargoLocked || launched} />
                   ))}
                 </div>
               )}
@@ -833,12 +848,6 @@ const BuoyancyHarborSurface: React.FC<BuoyancyHarborProps> = ({ data, className,
           )}
 
           <div className="flex flex-wrap items-center gap-2">
-            {!allChallengesComplete && cargoItem && (
-              <LuminaActionButton action="check" onClick={checkCargo} disabled={cargoLocked || launched || !cargoReady}>Check</LuminaActionButton>
-            )}
-            {!allChallengesComplete && drop && step === 'decide' && (
-              <LuminaActionButton action="check" onClick={checkDrop} disabled={blocked || verdict === 'incorrect' || !call || evidence == null}>Check</LuminaActionButton>
-            )}
             {!allChallengesComplete && ruleItem && !ruleTesting && (
               <LuminaActionButton action="check" onClick={checkRule} disabled={ruleLocked || ruleRevealed || !ruleReady}>Check</LuminaActionButton>
             )}
@@ -899,7 +908,8 @@ const BuoyancyHarbor = withWorkspaceOnly<BuoyancyHarborProps>('buoyancy-harbor',
 
 /**
  * The harbor runs only on the teaching workspace: the tutor is present, each mode's own check commits (the drop test's
- * and the rule sort's Check, the boat's and the salt's I'm done!), and the runtime moves to the next item. Outside a bound session the "needs the tutor"
+ * call and test and the two boats' claim check themselves when tapped, a right rule sort checks itself and a wrong one
+ * waits for Check, the boat's and the salt's I'm done!), and the runtime moves to the next item. Outside a bound session the "needs the tutor"
  * card shows.
  */
 export default BuoyancyHarbor;
