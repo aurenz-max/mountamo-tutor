@@ -28,13 +28,17 @@ function Display({ params, lumina }) {
     }
     return best;
   };
-  const tell = k => { setTold(t => [...t.slice(-4), k]); playSound('boing', { loud: 0.4 }); };
-  useHeard((text, done) => { if (!done) return; const k = named(text); if (k) tell(k); else setPuzzled(n => n + 1); });
-  const brought = told.length ? told[told.length - 1] : null;
+  // Principle 6 (PRINCIPLES.md): a said word moves Puppy, so the child sees they were heard, but only a tapped card
+  // finishes the task on the screen. Whether the word said was right is the tutor's call against lumina.answer (the
+  // boss's spoken path), never this page's word matching.
+  const tell = (k, by) => { setTold(t => [...t.slice(-4), { k, by }]); playSound('boing', { loud: 0.4 }); };
+  useHeard((text, done) => { if (!done) return; const k = named(text); if (k) tell(k, 'voice'); else setPuzzled(n => n + 1); });
+  const last = told.length ? told[told.length - 1] : null;
+  const brought = last ? last.k : null;
   useEffect(() => { lumina.answer(THINGS[show].say); }, []);
   useEffect(() => {
-    lumina.goal(brought === show);
-    lumina.scene({ inTheWindow: THINGS[show].say, cards: cards.map(c => THINGS[c].say), puppyWasTold: told.length ? told.map(k => THINGS[k].say) : 'nothing yet', puppyIsHolding: brought ? THINGS[brought].say : 'nothing', wordsPuppyDidNotKnow: puzzled });
+    lumina.goal(!!last && last.by === 'hand' && last.k === show);
+    lumina.scene({ inTheWindow: THINGS[show].say, cards: cards.map(c => THINGS[c].say), puppyWasTold: told.length ? told.map(t => THINGS[t.k].say) : 'nothing yet', puppyIsHolding: brought ? THINGS[brought].say : 'nothing', wordsPuppyDidNotKnow: puzzled });
   }, [told, puzzled]);
 
   const thing = (k, s) => THINGS[k].ball
@@ -69,7 +73,7 @@ function Display({ params, lumina }) {
         </g>
         {cards.map((c, i) => {
           const x = 190 + i * 150;
-          return <g key={c} id={'card-' + c} onClick={() => { lumina.say(THINGS[c].say); tell(c); setTapped(t => ({ ...t, [c]: (t[c] || 0) + 1 })); }} style={{ cursor: 'pointer' }}>
+          return <g key={c} id={'card-' + c} onClick={() => { lumina.say(THINGS[c].say); tell(c, 'hand'); setTapped(t => ({ ...t, [c]: (t[c] || 0) + 1 })); }} style={{ cursor: 'pointer' }}>
             <Art.Shadow x={x} y={434} w={116} h={6} />
             <Art.Bounce play={tapped[c] || 0} kind="squash">
               <rect x={x - 60} y="320" width="120" height="112" rx="14" fill="#fff" stroke="#cbd5e1" strokeWidth="3" />

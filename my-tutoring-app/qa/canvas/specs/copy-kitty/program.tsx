@@ -25,16 +25,20 @@ function Display({ params, lumina }) {
   };
   useEffect(() => { demo(); return () => timers.current.forEach(clearTimeout); }, []);
 
-  const doMove = m => { setPuppy(p => [...p.slice(-5), m]); if (m === 'eat') playSound('munch'); else if (m === 'jump') playSound('boing'); };
-  const tapCard = m => { setTap(t => ({ m, n: t.n + 1 })); lumina.say(m); doMove(m); };
+  // Principle 6 (PRINCIPLES.md): a said move makes Puppy do it, so the child sees they were heard, but only moves from
+  // tapped cards finish the task on the screen. Whether the words said were right is the tutor's call against
+  // lumina.answer, never this page's word matching.
+  const [byHand, setByHand] = useState([]);
+  const doMove = (m, hand) => { setByHand(h => [...h.slice(-5), !!hand]); setPuppy(p => [...p.slice(-5), m]); if (m === 'eat') playSound('munch'); else if (m === 'jump') playSound('boing'); };
+  const tapCard = m => { setTap(t => ({ m, n: t.n + 1 })); lumina.say(m); doMove(m, true); };
   useHeard((text, done) => {
     if (!done) return;
     for (const m of Object.keys(MOVES)) if (heardWord(text, MOVES[m])) { doMove(m); return; }
   });
 
   useEffect(() => {
-    const last = puppy.slice(-show.length);
-    lumina.goal(last.length === show.length && last.every((m, i) => m === show[i]));
+    const last = puppy.slice(-show.length), hands = byHand.slice(-show.length);
+    lumina.goal(last.length === show.length && last.every((m, i) => m === show[i] && hands[i]));
     lumina.scene({ puppyDid: puppy.length ? puppy : 'nothing yet', timesKittyShowedItsMoves: shows, kittyIs: kitty.act ? 'moving' : 'standing still',
       picturesOnTheCards: cards.length });
   }, [puppy, shows, kitty.act]);

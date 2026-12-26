@@ -20,7 +20,7 @@ import { displayDocument } from '../../gen-display/document';
 import { SDK_REFERENCE } from '../../gen-display/sdkSource';
 import { arr, num, runAuthor, str, type AgentAuthor, type Args, type AuthorDebug } from '../authorLoop';
 import { CANVAS_EXAMPLE, CANVAS_MANIPULATIVES, CANVAS_STYLE, styleNotes } from './canvasStyle';
-import { CanvasStage, STAGE_WIDTH, callsGoal, restIssues, type PlayStep, type Snapshot } from './stage';
+import { CanvasStage, STAGE_WIDTH, callsGoal, restIssues, wordsIssues, type PlayStep, type Snapshot } from './stage';
 import { canvasSpokenKey, readSpoken, spokenIssues, type CanvasSpoken } from './canvasSpoken';
 import { spokenKeyText } from '../../../components/live-activity/spokenKey';
 
@@ -245,7 +245,8 @@ function spec(ask: CanvasAsk): AgentAuthor<CanvasState, CanvasItem, CanvasData> 
       const run = await s.stage.play(item.html, steps);
       item.plays++;
       item.rest = run.rest;
-      const clean = !run.stepErrors.length && !run.after.errors.length;
+      // A play where heard words met the goal is not kept as the proof (principle 6, `wordsIssues`).
+      const clean = !run.stepErrors.length && !run.after.errors.length && !wordsIssues(run).length;
       if (clean && steps.length && run.after.goal === true) item.proof = { steps, after: run.after };
       if (clean && steps.length && run.after.goal === false) item.miss = { steps, after: run.after };
       const kept = clean && steps.length ? (run.after.goal === true ? 'kept as the playthrough that reaches the goal' : run.after.goal === false ? 'kept as the wrong attempt' : 'not kept: the page reported no goal') : 'not kept';
@@ -258,6 +259,7 @@ function spec(ask: CanvasAsk): AgentAuthor<CanvasState, CanvasItem, CanvasData> 
           kept,
           // The key in words, as the tutor will judge it (derived from what the page reported; never written here).
           answeredBy: readSpoken(run.rest.answer) ? `said or shown; the tutor accepts: ${spokenKeyText(canvasSpokenKey(readSpoken(run.rest.answer)!))}` : 'shown only (the page reports no lumina.answer)',
+          ...(wordsIssues(run).length ? { judgedSpeechItself: wordsIssues(run)[0] } : {}),
           stillNeeded: canvasIssues(item),
         },
         images: [run.png],
