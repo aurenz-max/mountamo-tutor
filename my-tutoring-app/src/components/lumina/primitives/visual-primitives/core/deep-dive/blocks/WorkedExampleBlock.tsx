@@ -1,11 +1,12 @@
 'use client';
 
 import React, { useCallback, useState } from 'react';
+import { useCheckWhenDone } from '../../../../../hooks/useCheckWhenDone';
 import type { WorkedExampleBlockData } from '../types';
 import BlockWrapper from './BlockWrapper';
 import BlockTutorHelp from './BlockTutorHelp';
 import {
-  LuminaActionButton, LuminaAnswerChoice, LuminaButton, LuminaFeedbackCard, LuminaMathText, type AnswerChoiceState,
+  LuminaAnswerChoice, LuminaButton, LuminaFeedbackCard, LuminaMathText, type AnswerChoiceState,
 } from '../../../../../ui';
 import { SoundManager } from '../../../../../utils/SoundManager';
 
@@ -66,6 +67,8 @@ const WorkedExampleBlock: React.FC<WorkedExampleBlockProps> = ({ data, index, on
       setSelected(null);
     }
   }, [tryStep, selected, settled, attempts, onAttempt, onAnswer, data.id, steps.length]);
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selected, finished: selected !== null, judgeWrong: true, closed: !!settled, check: check });
 
   return (
     <BlockWrapper label={data.label} index={index} accent="indigo" variant="default">
@@ -102,7 +105,6 @@ const WorkedExampleBlock: React.FC<WorkedExampleBlockProps> = ({ data, index, on
               })}
             </div>
             <div className="flex flex-wrap items-center gap-3">
-              <LuminaActionButton action="check" onClick={check} disabled={selected === null} />
               <BlockTutorHelp
                 onAskTutor={onAskTutor}
                 message={`[STUDENT_HELP_REQUEST] The student is working through a worked example: "${data.problem}". Steps so far: ${steps.slice(0, tryStep.index).map((s, i) => `${i + 1}) ${s.work}`).join('; ')}. They must pick step ${tryStep.index + 1} from: ${tryStep.options.join('; ')}. Ask what the last line still needs before it is solved. Do NOT name or describe the right line.`}

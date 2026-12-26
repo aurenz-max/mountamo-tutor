@@ -1,7 +1,7 @@
 /**
  * deep-dive's boss, on the spoken preset (`components/live-activity/boss.ts`): every mode is SAY_OR_SHOW, split per
  * item. A choice whose options can all be said has a key (`deepDiveKey`): the learner says it (the tutor judges it) or
- * taps it and presses Check (the block checks it). A sort, an order, a labeling, a lab or a choice that cannot be said
+ * taps it (the tap is the answer: the block checks it at once). A sort, an order, a labeling, a lab or a choice that cannot be said
  * has no key, gets the gesture assignment, and plays through `show`. The card is `deepDive.card.ts`; this file holds the
  * content check, the items, the ask and key, and the harness play.
  */
@@ -48,7 +48,7 @@ export const deepDiveBoss = spokenBoss<DeepDiveData, DeepDiveItem, DeepDiveMiss>
     say: item => { const { correct, wrong } = deepDiveHarnessAnswers(item); return { correct, plainWrong: wrong }; },
     // Every mode is SAY_OR_SHOW and wired alike; the generator's tier sets which blocks are graded.
     modeOf: () => 'recall',
-    // A keyless choice through its real controls: tap the choice, then Check Answer. A sort, an order, a labeling or a
+    // A keyless choice through its real controls: tap the choice (the tap checks itself). A sort, an order, a labeling or a
     // lab is not driven at W1 (multi-step placements; the diagram is judged by a vision call).
     show: (right, item) => {
       // A check on a kit surface plays through the kit's own taps (a part, cards, a tray, a board), then Check Answer.
@@ -58,7 +58,7 @@ export const deepDiveBoss = spokenBoss<DeepDiveData, DeepDiveItem, DeepDiveMiss>
       const c = item.choice;
       const label = right ? c.options[c.correctIndex] : c.options.find((_, i) => i !== c.correctIndex);
       if (!label) throw new Error(`deep-dive ${item.kind}: the item has no choice to answer`);
-      return [{ type: 'choose', label }, { type: 'choose', label: 'Check Answer' }];
+      return [{ type: 'choose', label }];
     },
   },
   drive: {

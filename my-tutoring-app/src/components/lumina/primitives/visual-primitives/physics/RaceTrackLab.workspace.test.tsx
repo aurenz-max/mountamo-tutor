@@ -69,7 +69,7 @@ const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string,
 const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1);
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.kind, l.pulled]);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
-const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.press(/Check Answer/); h.settle(); };
+const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const run = (h: WorkspaceHarness) => { h.press('Run the race'); h.settle(); };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 

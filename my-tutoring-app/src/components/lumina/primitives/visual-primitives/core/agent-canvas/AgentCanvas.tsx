@@ -38,6 +38,7 @@ import { letterTallies, type LetterHands } from './letterTries';
 import { lettersOf, problemTries } from './problemTries';
 import { cardLine } from '../../../../service/childAgent/cardLines';
 import { movesNeeded, reportHands, tellsWrongPicks, watchHands, type HandsWatch } from './canvasHands';
+import { LuminaIcon } from '../../../../ui';
 
 // ============================================================================
 // Data contract
@@ -342,7 +343,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
               {/* An explain item: the character and its wrong idea sit under the canvas the child talks about. */}
               {explain && (
                 <div className="flex items-start gap-3" data-pip-object="character">
-                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-amber-300/60 bg-amber-400/20 text-2xl" aria-hidden="true">🙋</div>
+                  <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-full border-2 border-amber-300/60 bg-amber-400/20 text-2xl" aria-hidden="true"><LuminaIcon text="🙋" /></div>
                   <div className="min-w-0 flex-1">
                     <div className="text-xs font-semibold uppercase tracking-wide text-amber-200">{explain.character}</div>
                     <div className="mt-1 rounded-2xl rounded-tl-sm border border-amber-300/30 bg-amber-400/10 px-4 py-3 text-base text-slate-100">“{explain.holds}”</div>

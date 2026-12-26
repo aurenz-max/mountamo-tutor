@@ -2,7 +2,7 @@
  * mission-planner's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `missionPlanner.boss.ts`.
  * Every item is one closed choice keyed by code (a place, a launch month, a number of food packs, a route): the learner
- * says it (the tutor judges the words against the key) or taps it and presses Check Answer (the activity judges the
+ * says it (the tutor judges the words against the key) or taps it (the activity judges the
  * tap), so every mode is SAY_OR_SHOW. Grades 2-5 only: the K-1 story is ungraded and never mounts the workspace.
  */
 import type { MissionMiss, MissionMode } from './missionWorkspace';
@@ -20,13 +20,13 @@ export const missionPlannerCard = defineCard<MissionMiss>({
   id: 'mission-planner',
   grades: ['Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
-    farther_closer: { ...SAY_OR_SHOW, moves: 'may instead tap a place and press Check Answer',
+    farther_closer: { ...SAY_OR_SHOW, moves: 'may instead tap a place (the tap is the answer)',
       misses: MISSION_MISSES.farther_closer },
-    pick_window: { ...SAY_OR_SHOW, moves: 'may instead tap a launch month and press Check Answer',
+    pick_window: { ...SAY_OR_SHOW, moves: 'may instead tap a launch month (the tap is the answer)',
       misses: MISSION_MISSES.pick_window },
-    pack_days: { ...SAY_OR_SHOW, moves: 'may instead tap a number of packs and press Check Answer',
+    pack_days: { ...SAY_OR_SHOW, moves: 'may instead tap a number of packs (the tap is the answer)',
       misses: MISSION_MISSES.pack_days },
-    assist_tradeoff: { ...SAY_OR_SHOW, moves: 'may instead tap a route and press Check Answer',
+    assist_tradeoff: { ...SAY_OR_SHOW, moves: 'may instead tap a route (the tap is the answer)',
       misses: MISSION_MISSES.assist_tradeoff },
   },
   words: {

@@ -1,9 +1,9 @@
 /**
  * telescope-simulator's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `telescopeSimulator.boss.ts`.
- * Find by look and brightest are one tap on an unnamed object in the view and Check Answer, judged by the activity
+ * Find by look and brightest are one tap on an unnamed object in the view (the tap is the answer), judged by the activity
  * against the key code computes from the item (TAP_ONE). Object type and pick the instrument are closed choices with a
- * code-held key: the learner says it (the tutor judges the words against the key) or taps it and presses Check Answer
+ * code-held key: the learner says it (the tutor judges the words against the key) or taps it
  * (the activity judges the tap), so they are SAY_OR_SHOW.
  */
 import { defineCard, SAY_OR_SHOW, SPOKEN_AUDIO, TAP_ONE } from '../../../components/live-activity/boss';
@@ -28,8 +28,8 @@ export const TELESCOPE_MISSES = {
   pick_instrument: ['too_weak', 'too_strong'],
 } as const satisfies Record<string, readonly TelescopeMiss[]>;
 
-const TAP_OBJECT = 'taps one object in the telescope view, then presses Check Answer';
-const OR_TAP = 'may instead tap a choice, then press Check Answer';
+const TAP_OBJECT = 'taps one object in the telescope view (the tap is the answer)';
+const OR_TAP = 'may instead tap a choice (the tap is the answer)';
 
 export const telescopeSimulatorCard = defineCard<TelescopeMiss>({
   id: 'telescope-simulator',

@@ -283,7 +283,8 @@ function buildableForm(c: EquationBuilderChallenge): string | undefined {
 }
 
 /**
- * The journey's inputs for one challenge, through the real controls, ending with Check. `wrong` leaves
+ * The journey's inputs for one challenge, through the real controls, ending with Check (a tapped number or truth value
+ * checks itself). `wrong` leaves
  * the last tile off a build or rewrite, picks another number or the other truth value, or types one more.
  */
 export function equationBuilderHarnessInputs(c: EquationBuilderChallenge, wrong: boolean): HarnessInput[] {
@@ -305,9 +306,9 @@ export function equationBuilderHarnessInputs(c: EquationBuilderChallenge, wrong:
   }
   if (c.type === 'missing-value') {
     const pick = wrong ? c.options!.find(o => o !== c.correctValue)! : c.correctValue!;
-    return [{ type: 'touch', target: `option-${pick}` }, check];
+    return [{ type: 'touch', target: `option-${pick}` }];
   }
-  if (c.type === 'true-false') return [{ type: 'touch', target: `truth-${wrong ? !c.isTrue : !!c.isTrue}` }, check];
+  if (c.type === 'true-false') return [{ type: 'touch', target: `truth-${wrong ? !c.isTrue : !!c.isTrue}` }];
   return [{ type: 'write', label: ENTRY_LABEL, text: String(c.correctAnswer! + (wrong ? 1 : 0)) }, check];
 }
 

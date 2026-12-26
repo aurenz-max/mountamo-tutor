@@ -37,7 +37,7 @@ const mount = () => {
 };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
-const tapRight = (h: WorkspaceHarness, option: string) => { h.press(option); h.press(/Check Answer/); h.settle(); };
+const tapRight = (h: WorkspaceHarness, option: string) => { h.press(option); h.settle(); };
 /** The learner's Next challenge, through the transport the shell's button calls. */
 const next = async (h: WorkspaceHarness) => {
   let done = false;

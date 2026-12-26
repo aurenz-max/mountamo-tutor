@@ -361,6 +361,8 @@ it('keeps an explicit learner way forward when the observer is unavailable', asy
   await act(async () => { recovery = h.transport.learnerProgress('advance'); });
   await act(async () => { await vi.advanceTimersByTimeAsync(80); }); await recovery!;
   expect(h.state().task).toMatchObject({ itemId: 'two', phase: 'working' });
+  // The press cuts the tutor off: its unfinished sentence is about the old task (PRINCIPLES.md 3).
+  expect(h.sent.filter(m => m.type === 'text' && /opened the next task/.test(String(m.content))).at(-1)).toMatchObject({ interrupt: true });
   expect(h.sent.filter(m => m.type === 'runtime_result')).toHaveLength(0);
   h.transport.close();
 });

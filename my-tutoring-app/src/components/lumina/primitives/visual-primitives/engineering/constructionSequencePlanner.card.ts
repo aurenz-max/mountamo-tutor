@@ -3,7 +3,7 @@
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `constructionSequencePlanner.boss.ts`.
  * sequence, dependency_chain and parallel are plans the learner builds from the job cards and checks as a whole: the
  * activity checks the plan (a board). critical_path asks for one total: the learner says it (the tutor judges the
- * words against the key) or taps it and presses Check Answer (the activity checks it), so it is SAY_OR_SHOW.
+ * words against the key) or taps it (the activity checks the tap at once), so it is SAY_OR_SHOW.
  */
 import { defineCard, SAY_OR_SHOW, SPOKEN_AUDIO } from '../../../components/live-activity/boss';
 
@@ -28,7 +28,7 @@ export const CSP_MISSES = {
 } as const satisfies Record<string, readonly CspMiss[]>;
 
 const ORDER = { answer: 'build', judge: 'activity', flow: 'board',
-  moves: 'taps the job cards into the plan in order (tapping a placed card takes it back out), then presses Check and build' } as const;
+  moves: 'taps the job cards into the plan in order (tapping a placed card takes it back out); a right plan checks itself, and a wrong one waits until they press Check and build' } as const;
 
 export const constructionSequencePlannerCard = defineCard<CspMiss>({
   id: 'construction-sequence-planner',
@@ -37,9 +37,9 @@ export const constructionSequencePlannerCard = defineCard<CspMiss>({
     sequence: { ...ORDER, misses: CSP_MISSES.sequence },
     dependency_chain: { ...ORDER, misses: CSP_MISSES.dependency_chain },
     parallel: { answer: 'build', judge: 'activity', flow: 'board',
-      moves: 'taps a job card, then a week, for every job (tapping a placed job takes it back out), then presses Check and build',
+      moves: 'taps a job card, then a week, for every job (tapping a placed job takes it back out); a right plan checks itself, and a wrong one waits until they press Check and build',
       misses: CSP_MISSES.parallel },
-    critical_path: { ...SAY_OR_SHOW, moves: 'may instead tap a total, then press Check Answer', misses: CSP_MISSES.critical_path },
+    critical_path: { ...SAY_OR_SHOW, moves: 'may instead tap a total (the tap is the answer)', misses: CSP_MISSES.critical_path },
   },
   words: {
     job: 'plan a build: order its jobs so none comes before a job it needs, fit jobs into weeks, and find the fewest weeks a build can take',

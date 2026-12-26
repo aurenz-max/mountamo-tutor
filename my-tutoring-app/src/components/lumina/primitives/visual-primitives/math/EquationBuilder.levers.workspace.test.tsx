@@ -43,6 +43,7 @@ function perform(h: H, c: EquationBuilderChallenge, wrong: boolean) {
     else if (input.type === 'touch') h.touch(input.target);
     else act(() => { fireEvent.change(h.view.container.querySelector(`input[aria-label="${input.label}"]`)!, { target: { value: input.text } }); });
   }
+  h.settle(0); // a tap that is the answer checks itself
 }
 
 it('true-false: dots under the printed numbers in the pull\'s own commit; a second pull is refused and changes nothing', () => {

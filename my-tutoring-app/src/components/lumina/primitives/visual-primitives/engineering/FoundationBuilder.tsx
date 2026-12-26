@@ -16,6 +16,7 @@ import {
 } from '../../../ui';
 import Art from '../../../things/placeArt';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
+import { LuminaIcon } from '../../../ui';
 
 /**
  * Foundation Builder - Soil/foundation simulator for K-5 engineering education
@@ -651,7 +652,7 @@ const FoundationBuilder: React.FC<FoundationBuilderProps> = ({ data, className }
               onClick={runTest}
               disabled={isTesting}
             >
-              <span className="mr-1">🏗️</span>
+              <span className="mr-1"><LuminaIcon text="🏗️" /></span>
               {isTesting ? 'Testing...' : 'Test Foundation'}
             </LuminaActionButton>
 

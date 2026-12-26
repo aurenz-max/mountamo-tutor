@@ -563,7 +563,7 @@ function Workspace({ eventHandler, onBack, runtime, resetRuntime }: {
           {visual ? <ActivityBoundary key={visual.instanceId} onError={() => fail(visual.callId, 'The visual could not render.')}>
             <VisibleDirectVisual visual={visual} onVisible={onVisualVisible} onState={onVisualState} onControls={onVisualControls} />
           </ActivityBoundary> : activity ? <ActivityBoundary key={activity.instanceId} onError={() => fail(activity.callId, 'The activity could not render.')}>
-            {<LiveRuntimeSurface runtime={runtime} learnerProgress={ready ? { disabled: ai.isAudioPlaying,
+            {<LiveRuntimeSurface runtime={runtime} learnerProgress={ready ? {
               act: type => void transportRef.current?.learnerProgress(type) } : undefined}><VisibleActivity activity={activity} onVisible={onVisible} onControls={onControls} /></LiveRuntimeSurface>}
           </ActivityBoundary> : <div className="flex min-h-[360px] flex-col items-center justify-center rounded-2xl border border-dashed border-slate-700 p-8 text-center">
             <h2 className="text-xl">{shownPlan ? 'Your planned lesson is ready' : 'Your lesson is ready'}</h2><p className="mt-3 max-w-md text-slate-400">{shownPlan ? 'Press Start lesson and allow the microphone. Your tutor opens the first activity.' : 'Choose a lesson and press Start lesson. Allow the microphone, then your tutor will begin. No opening question needed.'}</p>

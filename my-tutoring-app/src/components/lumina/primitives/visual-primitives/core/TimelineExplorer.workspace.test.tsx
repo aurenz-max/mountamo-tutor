@@ -75,11 +75,11 @@ const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1)
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.kind, l.pulled]);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
 const read = (h: WorkspaceHarness) => { EVENTS.forEach((_, i) => h.press(`Event ${i + 1}`)); h.press('Begin the questions'); h.settle(); };
-const tap = (h: WorkspaceHarness, label: string) => { h.press(label); h.press(/Check Answer/); h.settle(); };
-const reorder = (h: WorkspaceHarness, item: OrderItem, to: string[]) => { for (const l of movesTo(deck, item.cards, to)) h.press(l); h.press(/Check Order/); h.settle(); };
+const tap = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
+const reorder = (h: WorkspaceHarness, item: OrderItem, to: string[]) => { for (const l of movesTo(deck, item.cards, to)) h.press(l); h.finishWork(/Check Order/); };
 const match = (h: WorkspaceHarness, pairs: Record<string, string>) => {
   for (const [c, e] of Object.entries(pairs)) { h.press(`Cause: ${deck.byId.get(c)!.title}`); h.press(`Effect: ${deck.byId.get(e)!.title}`); }
-  h.press(/Check Matches/); h.settle();
+  h.finishWork(/Check Matches/);
 };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 

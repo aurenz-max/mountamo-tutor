@@ -52,6 +52,7 @@ function perform(h: Mounted, c: EquationBuilderChallenge, wrong: boolean) {
     else if (input.type === 'touch') h.touch(input.target);
     else act(() => { fireEvent.change(h.view.container.querySelector(`input[aria-label="${input.label}"]`)!, { target: { value: input.text } }); });
   }
+  h.settle(0); // a tap that is the answer checks itself
 }
 const slotCount = (h: Mounted) => h.view.container.querySelectorAll('[data-pip-object^="slot-"]').length;
 
@@ -80,13 +81,15 @@ it.each(Object.entries(BY_MODE))('%s: a checked gesture that publishes no key; a
     perform(h, c, true);
     expect(h.state().task!.evidence.correctness).toBe('incorrect');
     // Input is closed until Try again: no second Check on the same miss.
-    const check = () => Array.from(h.view.container.querySelectorAll('button')).find(b => b.textContent === (open ? "I'm done!" : 'Check'))!;
-    expect(check().disabled).toBe(true);
+    // A tapped number or truth value checks itself and has no Check button (PRINCIPLES.md 2).
+    const tapped = c.type === 'missing-value' || c.type === 'true-false';
+    const check = () => Array.from(h.view.container.querySelectorAll('button')).find(b => b.textContent === (open ? "I'm done!" : 'Check'));
+    if (tapped) expect(check()).toBeUndefined(); else expect(check()!.disabled).toBe(true);
     h.dispatch('retry');
     // Try again clears the rejected work; an open build keeps it to revise.
     expect(slotCount(h)).toBe(open ? 1 : 0);
     // Check stays closed until new work: the tiles, choice or number are gone.
-    expect(check().disabled).toBe(!open);
+    if (!tapped) expect(check()!.disabled).toBe(!open);
 
     perform(h, c, false);
     expect(h.state().task!.evidence.correctness).toBe('correct');

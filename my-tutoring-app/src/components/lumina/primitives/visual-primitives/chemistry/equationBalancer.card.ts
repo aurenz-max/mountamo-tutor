@@ -2,7 +2,7 @@
  * equation-balancer's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `equationBalancer.boss.ts`.
  * Counting atoms asks for one number from a closed list: the learner says it (the tutor judges the words against the
- * key) or taps it and presses Check Answer (the activity judges the tap), so simple is SAY_OR_SHOW. Balancing sets
+ * key) or taps it (the activity judges the tap at once), so simple is SAY_OR_SHOW. Balancing sets
  * every number in front of the formulas and checks them together, a board the activity checks (guided, complex).
  */
 import type { BalancerMode, EquationBalancerMiss } from './equationBalancerWorkspace';
@@ -16,13 +16,13 @@ export const BALANCER_MISSES: Record<BalancerMode, readonly EquationBalancerMiss
 };
 
 const BALANCE = { answer: 'manipulate', judge: 'activity', flow: 'board',
-  moves: 'sets the number in front of each formula with + and −, then presses Check Balance' } as const;
+  moves: 'sets the number in front of each formula with + and −; a balanced set checks itself, and a wrong one waits until they press Check Balance' } as const;
 
 export const equationBalancerCard = defineCard<EquationBalancerMiss>({
   id: 'equation-balancer',
   grades: ['Grade 6', 'Grade 7', 'Grade 8'],
   modes: {
-    simple: { ...SAY_OR_SHOW, moves: 'may instead tap a number and press Check Answer', misses: BALANCER_MISSES.simple },
+    simple: { ...SAY_OR_SHOW, moves: 'may instead tap a number (the tap is the answer)', misses: BALANCER_MISSES.simple },
     guided: { ...BALANCE, misses: BALANCER_MISSES.guided },
     complex: { ...BALANCE, misses: BALANCER_MISSES.complex },
   },

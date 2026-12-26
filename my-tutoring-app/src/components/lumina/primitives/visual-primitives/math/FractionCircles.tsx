@@ -75,6 +75,7 @@ export interface FractionCirclesChallenge {
 }
 
 import type { LearningAdaptation } from '../../../service/generation/learningAdaptation';
+import { LuminaIcon } from '../../../ui';
 export interface FractionCirclesData {
   title: string;
   description?: string;
@@ -930,7 +931,7 @@ const FractionCirclesSurface = ({ data, className, localOnly = false, runtimePla
             )}
             {currentChallenge && !allChallengesComplete && (
               <LuminaBadge accent="purple" className="text-xs">
-                {CHALLENGE_TYPE_CONFIG[currentChallenge.type]?.icon} {CHALLENGE_TYPE_CONFIG[currentChallenge.type]?.label}
+                <LuminaIcon text={CHALLENGE_TYPE_CONFIG[currentChallenge.type]?.icon} /> {CHALLENGE_TYPE_CONFIG[currentChallenge.type]?.label}
               </LuminaBadge>
             )}
           </div>
@@ -957,7 +958,7 @@ const FractionCirclesSurface = ({ data, className, localOnly = false, runtimePla
                       : 'bg-slate-800/30 border-slate-700/30 text-slate-500'
                   }`}
                 >
-                  {config.icon} {config.label}
+                  <LuminaIcon text={config.icon} /> {config.label}
                 </Badge>
               );
             })}

@@ -70,6 +70,7 @@ import {
 } from './numberBondModes';
 import { numberBondBoss, numberBondItems } from './numberBond.boss';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
+import { LuminaIcon } from '../../../ui';
 
 
 // ============================================================================
@@ -830,7 +831,7 @@ const NumberBondSurface = ({ data, className, runtimePlanItemId }: NumberBondPro
                 <LuminaBadge accent="purple" className="text-xs">Grade 1</LuminaBadge>
                 {kind && (
                   <LuminaBadge accent="emerald" className="text-xs">
-                    {PHASE_TYPE_CONFIG[kind]?.icon} {PHASE_TYPE_CONFIG[kind]?.label}
+                    <LuminaIcon text={PHASE_TYPE_CONFIG[kind]?.icon} /> {PHASE_TYPE_CONFIG[kind]?.label}
                   </LuminaBadge>
                 )}
               </div>

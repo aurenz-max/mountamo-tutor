@@ -2,7 +2,7 @@
  * planetary-explorer's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `planetaryExplorer.boss.ts`.
  * Every item is one question with a code-held key (a choice, or true or false): the learner says it (the tutor judges
- * the words against the key) or taps it and presses Check Answer (the activity judges the tap), so every mode is
+ * the words against the key) or taps it (the activity judges the tap at once), so every mode is
  * SAY_OR_SHOW. A planet's card is on screen before its first question, until the learner presses Ready for Questions.
  */
 import type { PlanetMiss, PlanetMode } from './planetaryExplorerWorkspace';
@@ -19,7 +19,7 @@ export const PLANET_MISSES: Record<PlanetMode, readonly PlanetMiss[]> = {
   apply: ['other_planet', 'other_planet_fact', 'other_number', 'other_choice'],
 };
 
-const MOVES = 'presses Ready for Questions when a planet\'s card is on screen, and may instead tap a choice and press Check Answer';
+const MOVES = 'presses Ready for Questions when a planet\'s card is on screen, and may instead tap a choice (the tap is the answer)';
 
 export const planetaryExplorerCard = defineCard<PlanetMiss>({
   id: 'planetary-explorer',

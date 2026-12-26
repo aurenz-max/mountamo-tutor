@@ -21,6 +21,7 @@ import type { WorkspaceInput } from '../contract';
 import { seam } from './liveRuntimeSeams';
 import { PipSurfaceContext } from '../../../../pip/PipSurfaceContext';
 import type { PipSurfaceStore } from '../../../../pip/PipSurfaceStore';
+import { CHECK_WHEN_DONE_HOLD_MS } from '../../../../hooks/useCheckWhenDone';
 
 export interface WorkspaceMount {
   primitiveId: string;
@@ -112,6 +113,21 @@ export function mountWorkspace({ primitiveId, evalMode, data, instanceId = 'ws',
     expect(button, `no button ${label}`).toBeTruthy();
     fireEvent.click(button!);
   });
+  /** Press the button if it is on screen and enabled (a Check that stays only for a wrong build); true when pressed. */
+  const pressIfShown = (label: RegExp | string): boolean => {
+    const match = (el: Element) => typeof label === 'string' ? (el.textContent ?? '').trim() === label || el.getAttribute('aria-label') === label
+      : label.test(el.textContent ?? '') || label.test(el.getAttribute('aria-label') ?? '');
+    const button = Array.from(view.container.querySelectorAll('button')).find(el => match(el) && !(el as HTMLButtonElement).disabled);
+    if (button) act(() => { fireEvent.click(button); });
+    return !!button;
+  };
+  /** After the child's last act: let a finished right answer check itself (`useCheckWhenDone`), press the Check that
+   *  stays for a wrong one, then settle as `settle()` does (the same 4 s in all). */
+  const finishWork = (check: RegExp | string) => {
+    settle(CHECK_WHEN_DONE_HOLD_MS);
+    pressIfShown(check);
+    settle(4000 - CHECK_WHEN_DONE_HOLD_MS);
+  };
   const touch = (pipObject: string) => act(() => {
     const el = view.container.querySelector(`[data-pip-object="${pipObject}"]`);
     expect(el, `no object ${pipObject}`).toBeTruthy();
@@ -120,7 +136,7 @@ export function mountWorkspace({ primitiveId, evalMode, data, instanceId = 'ws',
   /** Render again with the seams as they are now (the tutor started or stopped speaking). */
   const rerender = () => act(() => { view.rerender(tree()); });
   return { runtime, transport, sent, view, state, offer, dispatch, confirmVisible, visible, settle, say, speak, feedback, tutorTools,
-    packet, press, touch, rerender, controls: () => controls, close: () => transport.close() };
+    packet, press, pressIfShown, finishWork, touch, rerender, controls: () => controls, close: () => transport.close() };
 }
 
 export type WorkspaceHarness = ReturnType<typeof mountWorkspace>;

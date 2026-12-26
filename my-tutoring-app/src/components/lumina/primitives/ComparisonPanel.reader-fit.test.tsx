@@ -167,7 +167,8 @@ describe('ComparisonPanel standard (reader grade)', () => {
     expect(screen.getByText('VS')).toBeTruthy();
     exploreBothCards();
     expect(screen.getByText(/Comprehension Check 1 of 2/i)).toBeTruthy();
-    expect(screen.getByText(/Submit Answer/i)).toBeTruthy();
+    // A tapped True or False checks itself: no Submit button at any grade (PRINCIPLES.md 2).
+    expect(screen.queryByText(/Submit Answer/i)).toBeNull();
     expect(shownText(document.body)).not.toContain('👍');
     intersectAll();
     expect(gateReadAloud()).toHaveLength(0);

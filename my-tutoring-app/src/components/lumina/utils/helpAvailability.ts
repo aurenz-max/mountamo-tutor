@@ -35,9 +35,14 @@ export const helpOff = (): HelpOff => state;
 export const mayNotFinish = (help: HelpOff): boolean => help.tutor || help.lost || help.checks;
 export const subscribeHelpOff = (l: () => void) => { listeners.add(l); return () => { listeners.delete(l); }; };
 
-/** POST an answer check to `/api/lumina`. A refusal is remembered, so the screen can say so and let the child go on. */
+/** The longest any answer check may hold the child. A caller's own signal wins when it gives one. */
+export const CHECK_TIMEOUT_MS = 20_000;
+
+/** POST an answer check to `/api/lumina`. A refusal is remembered, so the screen can say so and let the child go on.
+ *  A check that has not answered in `CHECK_TIMEOUT_MS` is aborted (it throws, as a network failure does), so a slow judge
+ *  never holds the lesson (PRINCIPLES.md 3). */
 export async function checkFetch(init: RequestInit): Promise<Response> {
-  const response = await fetch('/api/lumina', init);
+  const response = await fetch('/api/lumina', { ...init, signal: init.signal ?? AbortSignal.timeout(CHECK_TIMEOUT_MS) });
   if (response.status === 403) {
     const body = await response.clone().json().catch(() => null) as { code?: string } | null;
     if (body?.code === CHECK_NOT_ALLOWED) setHelpOff({ checks: true });

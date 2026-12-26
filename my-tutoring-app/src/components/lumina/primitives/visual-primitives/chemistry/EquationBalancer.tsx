@@ -14,6 +14,7 @@
  * set (`equationBalancerLevers.ts`) published with the scene. No Next: the runtime moves the item.
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { EquationBalancerMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
@@ -263,6 +264,11 @@ const EquationBalancerSurface = ({ data, className, runtimePlanItemId }: Equatio
     // The tutor and the runtime take it from here: the wrong answer stays marked until Try again.
     if (item.mode === 'simple') setWrongPick(choice); else setCheckedWrong(miss ?? 'several_off');
   };
+  // PRINCIPLES.md 2: a tapped count is the answer and checks itself; a balance that is right checks itself, and a wrong
+  // one waits for Check Balance (a wrong try is never judged automatically).
+  const simple = item?.mode === 'simple';
+  useCheckWhenDone({ work: simple ? choice : ks, finished: !!item && (!simple || choice !== null),
+    right: !!item && !simple && balanceCorrect(item, ks), judgeWrong: simple, closed: !item || closed, check });
 
   const metrics = (): EquationBalancerMetrics => {
     const right = (pred: (i: BalancerItem) => boolean) => items.filter(i => pred(i) && results.some(r => r.challengeId === i.id && r.correct)).length;
@@ -447,9 +453,9 @@ const EquationBalancerSurface = ({ data, className, runtimePlanItemId }: Equatio
                 {item.mode !== 'simple' && (
                   <LuminaButton tone="subtle" disabled={closed || ks.every(k => k === 1)} onClick={startOver}>Start over</LuminaButton>
                 )}
-                <LuminaActionButton action="check" disabled={closed || (item.mode === 'simple' && choice === null)} onClick={check}>
-                  {item.mode === 'simple' ? 'Check Answer' : 'Check Balance'}
-                </LuminaActionButton>
+                {item.mode !== 'simple' && (
+                  <LuminaActionButton action="check" disabled={closed} onClick={check}>Check Balance</LuminaActionButton>
+                )}
               </div>
             )}
 

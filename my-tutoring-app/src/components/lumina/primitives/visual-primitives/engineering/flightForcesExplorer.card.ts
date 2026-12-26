@@ -2,7 +2,7 @@
  * flight-forces-explorer's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `flightForcesExplorer.boss.ts`.
  * predict and observe ask what a plane's height or speed does, a closed choice keyed by code from the force sizes: the
- * learner says it (the tutor judges the words against the key) or taps it and presses Check Answer (the activity judges
+ * learner says it (the tutor judges the words against the key) or taps it (the activity judges
  * the tap), so both are SAY_OR_SHOW. adjust sets the thrust and the nose angle and flies them; the activity checks the
  * flight against the goal.
  */
@@ -20,8 +20,8 @@ export const flightForcesExplorerCard = defineCard<FlightMiss>({
   id: 'flight-forces-explorer',
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
-    predict: { ...SAY_OR_SHOW, moves: 'may instead tap a choice and press Check Answer', misses: FLIGHT_MISSES.predict },
-    observe: { ...SAY_OR_SHOW, moves: 'may instead tap one choice in each asked row and press Check Answer',
+    predict: { ...SAY_OR_SHOW, moves: 'may instead tap a choice (the tap is the answer)', misses: FLIGHT_MISSES.predict },
+    observe: { ...SAY_OR_SHOW, moves: 'may instead tap one choice in each asked row (one row: the tap is the answer; several rows: right answers check themselves, and a wrong set waits until they press Check Answer)',
       misses: FLIGHT_MISSES.observe },
     adjust: { answer: 'manipulate', judge: 'activity', flow: 'one-at-a-time',
       moves: 'sets the thrust and the nose angle with the buttons, then presses Fly and check', misses: FLIGHT_MISSES.adjust },

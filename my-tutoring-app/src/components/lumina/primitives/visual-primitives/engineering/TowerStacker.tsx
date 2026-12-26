@@ -40,6 +40,7 @@ import {
 import { BALANCE_LEVER, COUNT_LEVER, GUST_LEVER, TOWER_LEVERS } from './towerLevers';
 import { towerStackerBoss } from './towerStacker.boss';
 import { TowerScene, type FallingPart } from './TowerScene';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -420,7 +421,7 @@ const TowerStackerSurface = ({ data, className, runtimePlanItemId }: TowerStacke
           <div className="flex flex-wrap items-center gap-2 pt-1">
             <LuminaButton disabled={!buildOpen || !pieces.length} onClick={clearAll}>Clear</LuminaButton>
             {leverOn(GUST_LEVER) && (
-              <LuminaButton disabled={!buildOpen || !pieces.length} onClick={tryGust}>💨 Try a gust</LuminaButton>
+              <LuminaButton disabled={!buildOpen || !pieces.length} onClick={tryGust}><LuminaIcon text="💨" /> Try a gust</LuminaButton>
             )}
             <LuminaButton tone="primary" disabled={!buildOpen || !pieces.length} onClick={checkTower}>I&apos;m done!</LuminaButton>
           </div>

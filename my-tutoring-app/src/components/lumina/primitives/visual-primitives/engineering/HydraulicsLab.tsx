@@ -25,6 +25,7 @@ import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { ReadMeButton } from '../../shared/ReadMeButton';
 import { SoundManager } from '../../../utils/SoundManager';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -1671,7 +1672,7 @@ const HydraulicsLab: React.FC<HydraulicsLabProps> = ({ data, className }) => {
                   Finish &amp; Submit
                 </LuminaButton>
               ) : (
-                <p className="text-emerald-400 text-sm text-center font-medium">Results submitted! 🏗️</p>
+                <p className="text-emerald-400 text-sm text-center font-medium">Results submitted! <LuminaIcon text="🏗️" /></p>
               )}
             </LuminaPanel>
           )}
@@ -1869,7 +1870,7 @@ const HydraulicsLab: React.FC<HydraulicsLabProps> = ({ data, className }) => {
 
           {hasSubmittedEvaluation && !allMissionsSolved && (
             <div className="text-center py-4">
-              <p className="text-emerald-400 font-medium">Results submitted! 🏗️</p>
+              <p className="text-emerald-400 font-medium">Results submitted! <LuminaIcon text="🏗️" /></p>
               <p className="text-slate-500 text-xs mt-1">
                 Missions solved: {solvedMissionIds.size}/{missions.length} | Zones: {exploredZones.size}/4 |
                 Max multiplier reached: {maxForceRatio.toFixed(1)}x

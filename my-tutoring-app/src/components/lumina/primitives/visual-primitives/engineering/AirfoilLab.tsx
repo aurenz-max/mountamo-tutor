@@ -18,6 +18,7 @@ import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { ReadMeButton } from '../../shared/ReadMeButton';
 import { SoundManager } from '../../../utils/SoundManager';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -949,7 +950,7 @@ const AirfoilLab: React.FC<AirfoilLabProps> = ({ data, className }) => {
                   {!hasGrabbedAirfoil && (
                     <div className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-slate-900/85 px-4 py-1.5 rounded-full border border-cyan-400/30 shadow-lg shadow-cyan-500/10">
                       <p className="text-cyan-200 text-xs font-medium">
-                        <span className="mr-1">{'✋'}</span>
+                        <span className="mr-1"><LuminaIcon text="✋" /></span>
                         Grab the airfoil and drag up or down to rotate it
                       </p>
                     </div>
@@ -1035,7 +1036,7 @@ const AirfoilLab: React.FC<AirfoilLabProps> = ({ data, className }) => {
                 <LuminaCardContent className="pt-4">
                   <label className="text-xs font-mono text-slate-400 uppercase tracking-wider mb-2 flex items-center justify-between">
                     <span>Angle of Attack</span>
-                    <span className="text-[10px] text-cyan-400 normal-case tracking-normal">{'✋'} hand-driven</span>
+                    <span className="text-[10px] text-cyan-400 normal-case tracking-normal"><LuminaIcon text="✋" /> hand-driven</span>
                   </label>
                   <div className="flex items-baseline gap-2">
                     <span className={`text-2xl font-mono font-bold ${computedResults.isStalled ? 'text-red-300 animate-pulse' : 'text-purple-400'}`}>

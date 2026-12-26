@@ -1,5 +1,6 @@
 import { drawPicture } from '../service/lessonApi';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../hooks/useCheckWhenDone';
 import { Check, Play, RotateCcw } from 'lucide-react';
 import { MediaPlayerData } from '../types';
 import { usePrimitiveEvaluation, type MediaPlayerMetrics, type PrimitiveEvaluationResult } from '../evaluation';
@@ -325,6 +326,8 @@ const MediaPlayer: React.FC<MediaPlayerProps> = ({ data, className = '' }) => {
       }
     }
   };
+  // A tapped answer checks itself, for readers as for pre-readers (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedAnswers[currentIndex] ?? null, finished: !isPre && selectedAnswers[currentIndex] !== undefined, judgeWrong: true, closed: answered || phase === 'max-attempts-reached', check: () => handleAnswerSubmit(currentIndex) });
 
   // ── PRE: PreReaderSelfCheck resolution (eliminate-until-correct; onResult
   //    fires once, correct, per check — first-try is the mastery signal,
@@ -611,7 +614,6 @@ const MediaPlayer: React.FC<MediaPlayerProps> = ({ data, className = '' }) => {
             {!answered && (
               <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
                 <LuminaButton onClick={handleWatchAgain} className="min-h-12 gap-2 rounded-full px-5"><RotateCcw className="h-4 w-4" />Watch again</LuminaButton>
-                {!isPre && <LuminaActionButton action="check" className="min-h-12" disabled={selectedAnswers[currentIndex] === undefined} onClick={() => handleAnswerSubmit(currentIndex)} />}
               </div>
             )}
           </div>

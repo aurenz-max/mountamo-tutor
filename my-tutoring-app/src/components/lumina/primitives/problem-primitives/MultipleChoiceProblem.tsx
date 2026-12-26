@@ -79,10 +79,12 @@ export const MultipleChoiceProblem: React.FC<MultipleChoiceProblemProps> = ({ da
     onSubmit: onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
   });
 
+  // A tapped option is the answer: it checks itself, with no Verify button (PRINCIPLES.md 2).
   const handleSelect = (id: string) => {
     if (isSubmitted) return;
     SoundManager.select();
     setSelectedId(id);
+    submitWith(id);
   };
 
   // Grade + report a specific option. Both tap-Verify and the PRE one-tap
@@ -118,11 +120,6 @@ export const MultipleChoiceProblem: React.FC<MultipleChoiceProblemProps> = ({ da
       }
     );
   }, [hasSubmittedEvaluation, data.correctOptionId, data.question, data.options, startTime, submitEvaluation]);
-
-  const handleSubmit = () => {
-    if (!selectedId) return;
-    submitWith(selectedId);
-  };
 
   const handleReset = () => {
     setSelectedId(null);
@@ -327,15 +324,7 @@ export const MultipleChoiceProblem: React.FC<MultipleChoiceProblemProps> = ({ da
 
       {/* Action Area */}
       <div className="flex flex-col items-center">
-        {!isSubmitted ? (
-          <LuminaActionButton
-            action="check"
-            disabled={!selectedId}
-            onClick={handleSubmit}
-          >
-            Verify Answer
-          </LuminaActionButton>
-        ) : (
+        {isSubmitted && (
           <div className="w-full space-y-4">
             <LuminaFeedbackCard
               status={isCorrect ? 'correct' : 'insight'}

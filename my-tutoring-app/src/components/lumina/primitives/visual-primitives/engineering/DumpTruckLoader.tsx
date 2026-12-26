@@ -33,6 +33,7 @@ export {
   selectMixedDumpTruckJobs,
 } from './dumpTruckJobs';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
+import { LuminaIcon } from '../../../ui';
 export type { MaterialType, DumpTruckJob, DumpTruckJobMode } from './dumpTruckJobs';
 
 /**
@@ -1105,7 +1106,7 @@ const DumpTruckLoader: React.FC<DumpTruckLoaderProps> = ({ data, className }) =>
               <p className="text-slate-200 text-xs font-medium">Predict: for {MATERIAL_LABEL[materialType]}, which fills up first?</p>
               <div className="flex gap-2">
                 <LuminaButton onClick={() => { setPredictGuess('volume'); SoundManager.tap(); }} className="flex-1 text-xs">
-                  📦 The bed
+                  <LuminaIcon text="📦" /> The bed
                 </LuminaButton>
                 <LuminaButton onClick={() => { setPredictGuess('weight'); SoundManager.tap(); }} className="flex-1 text-xs">
                   ⚖️ The scale
@@ -1115,7 +1116,7 @@ const DumpTruckLoader: React.FC<DumpTruckLoaderProps> = ({ data, className }) =>
           )}
           {currentJob.predict && predictGuess && !currentSolved && (
             <p className="text-slate-500 text-[11px]">
-              Your guess: {predictGuess === 'weight' ? '⚖️ the scale' : '📦 the bed'} fills first. Now load up and find out!
+              Your guess: <LuminaIcon text={predictGuess === 'weight' ? '⚖️ the scale' : '📦 the bed'} /> fills first. Now load up and find out!
             </p>
           )}
 
@@ -1181,7 +1182,7 @@ const DumpTruckLoader: React.FC<DumpTruckLoaderProps> = ({ data, className }) =>
                 </p>
               ) : (
                 <p className="text-blue-300 text-xs font-medium text-center">
-                  📦 Bed full! You filled the space — and the scale is only at {Math.round((uiState.currentWeight / truckCapacity) * 100)}%. {MATERIAL_LABEL[materialType]} is light.
+                  <LuminaIcon text="📦" /> Bed full! You filled the space — and the scale is only at {Math.round((uiState.currentWeight / truckCapacity) * 100)}%. {MATERIAL_LABEL[materialType]} is light.
                 </p>
               )}
             </div>
@@ -1293,7 +1294,7 @@ const DumpTruckLoader: React.FC<DumpTruckLoaderProps> = ({ data, className }) =>
           {showFillLevel && (
             <LuminaPanel className={`group transition-all ${limitRevealed && bindingLimit === 'volume' ? 'border-blue-500/60 shadow-[0_0_20px_rgba(59,130,246,0.2)]' : 'hover:border-blue-500/50 hover:shadow-[0_0_20px_rgba(59,130,246,0.15)]'}`}>
               <div className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2 flex items-center justify-between">
-                <span>📦 Bed Fill</span>
+                <span><LuminaIcon text="📦" /> Bed Fill</span>
                 {limitRevealed && bindingLimit === 'volume' && <span className="text-blue-400 text-[9px] normal-case">← your limit</span>}
               </div>
               <div className="text-2xl font-bold text-white group-hover:text-blue-400 transition-colors">
@@ -1357,7 +1358,7 @@ const DumpTruckLoader: React.FC<DumpTruckLoaderProps> = ({ data, className }) =>
         )}
 
         {hasSubmitted && (
-          <LuminaFeedbackCard status="insight" label="Work Submitted 🏗️">
+          <LuminaFeedbackCard status="insight" label="Work Submitted">
             <div className="flex items-center justify-between gap-4">
               <span>Jobs solved: {solvedJobIds.size}/{jobs.length}. Nice hauling!</span>
               <LuminaActionButton

@@ -36,6 +36,7 @@ import {
 } from './coinCounterLevers';
 import { CoinBuildTray, MAX_TRAY, metalOf } from './CoinBuildTray';
 import { useBuildWatcher } from '../../build-layer/buildLayer';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -1222,7 +1223,7 @@ const CoinCounterSurface = ({ data, className, runtimePlanItemId }: CoinCounterP
                       : 'bg-slate-800/30 border-slate-700/30 text-slate-500'
                   }`}
                 >
-                  {config.icon} {config.label}
+                  <LuminaIcon text={config.icon} /> {config.label}
                 </LuminaBadge>
               );
             })}
@@ -1313,7 +1314,7 @@ const CoinCounterSurface = ({ data, className, runtimePlanItemId }: CoinCounterP
         {/* Empty state */}
         {challenges.length === 0 && (
           <div className="text-center py-8">
-            <span className="text-4xl">🪙</span>
+            <span className="text-4xl"><LuminaIcon text="🪙" /></span>
             <p className="text-slate-400 mt-2">No challenges loaded</p>
           </div>
         )}

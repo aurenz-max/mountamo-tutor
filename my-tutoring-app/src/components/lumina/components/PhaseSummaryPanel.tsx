@@ -6,6 +6,7 @@ import { Card, CardContent } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { SoundManager } from '../utils/SoundManager';
 import DemonstratedSkillDetails from './DemonstratedSkillDetails';
+import { LuminaIcon } from '../ui/LuminaDrawn';
 
 // ── Types ────────────────────────────────────────────────────────
 
@@ -369,7 +370,7 @@ const PhaseSummaryPanel: React.FC<PhaseSummaryPanelProps> = ({
                 {/* Label row */}
                 <div className="flex items-center justify-between mb-1.5">
                   <div className="flex items-center gap-2">
-                    <span className="text-lg">{phase.icon || `${i + 1}.`}</span>
+                    <span className="text-lg">{phase.icon ? <LuminaIcon text={phase.icon} /> : `${i + 1}.`}</span>
                     <span className="text-sm font-medium text-slate-200">
                       {phase.label}
                     </span>

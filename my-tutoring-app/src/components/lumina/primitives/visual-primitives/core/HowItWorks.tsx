@@ -437,14 +437,17 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
     SoundManager.select();
     const next = { choice: o, placed: [] };
     setWork(next);
-    if (pictures) checkWith(next);
+    // A tapped choice is the answer (PRINCIPLES.md 2).
+    checkWith(next);
   };
   const place = (s: number) => {
     if (!item || item.kind !== 'sequence' || closed || work.placed.includes(s)) return;
     SoundManager.tap();
     const next = { choice: null, placed: [...work.placed, s] };
     setWork(next);
-    if (pictures && workComplete(item, next)) checkWith(next);
+    // The last card placed finishes the order: a picture order checks itself either way; a word order checks itself
+    // when it is right, and a wrong one waits for Check (PRINCIPLES.md 2).
+    if (workComplete(item, next) && (pictures || howCorrect(item, next))) checkWith(next);
   };
   const unplace = (k: number) => {
     if (!item || closed) return;
@@ -799,7 +802,7 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
           {item.kind === 'sequence' ? renderSequence(item) : renderChoices(item)}
         </PipWorkspace>
 
-        {!revealed && !pictures && (
+        {!revealed && !pictures && item.kind === 'sequence' && (
           <div className="flex justify-center">
             <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={() => checkWith(work)}>
               Check Answer
