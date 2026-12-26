@@ -1,4 +1,5 @@
 import { asPictureView, PICTURE_VIEWS, SHOW_RULE, VIEW_RULE, type PictureView } from '../pictures/look';
+import { FILM_ACTS, FILM_PLACES, FILM_RULES, FILM_SIZES, FILM_TIMES, FILM_VIEWS, filmChanges, filmLibrary, readShots, secretsOf, withoutSecrets, type RawShot } from '../../things/film';
 import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
 import { MediaPlayerData, FullLessonSegment, SegmentKnowledgeCheck } from "../../types";
 import { ai } from "../aiClient";
@@ -22,6 +23,10 @@ import { shuffleIndexedChoices } from '../../utils/choiceOrder';
  * gradeContext only when no canonical grade exists — never parse grade out of
  * prose when ctx.grade is present. The result is stamped as data.gradeLevel so
  * the component can band-gate presentation (contract R8 rebuild).
+ *
+ * The narration is written as the shots of a film (`things/film.ts`): one sentence and what is seen while it is said, from
+ * Lumina's own drawings. `script` is those sentences joined. Code drops what the library cannot show, and keeps back a thing
+ * whose sight would answer the segment's check.
  */
 
 // ---------------------------------------------------------------------------
@@ -43,7 +48,7 @@ The child CANNOT read. A tutor reads every script and every question + option al
 - optionAEmoji/optionBEmoji/optionCEmoji: REQUIRED — one DISTINCT emoji per option, same order, clearly depicting it. The emoji is the answer surface; it must stand alone without the text.
 - The picture must not pick the answer by itself. All 3 options are the SAME KIND of answer to the question: for "What do bears do in winter?" all three are things a bear could do (sleep in a den, catch fish, climb a tree), never a bear picture beside a fish and an eagle. No option pictures the animal, person or thing the question names unless every option does.
 - Distractors are plausible answers to the question, not absurd ones. "What do birds build in spring?" with "cold snowmen" and "big campfires" is answered by common sense; use things an animal could build or gather (a nest, a den, a dam). A child who did not listen should not be able to pick the answer from common sense alone.
-- scripts: warm storyteller voice, very simple words, concrete images ("as big as a school bus").`,
+- lines: warm storyteller voice, very simple words, concrete images ("as big as a school bus").`,
   },
   listen_for_details: {
     defaultSegments: 3,
@@ -118,7 +123,7 @@ type MediaPlayerConfig = {
  *  fact-file pattern; a nested emoji array is the shape flash-tier models drop). */
 interface RawSegment {
   title: string;
-  script: string;
+  shots: RawShot[];
   imagePrompt: string;
   pictureView?: PictureView;
   knowledgeCheck: {
@@ -151,9 +156,35 @@ const buildSchema = (preReader: boolean): Schema => ({
         type: Type.OBJECT,
         properties: {
           title: { type: Type.STRING, description: "Short, catchy segment title (3-5 words)" },
-          script: {
-            type: Type.STRING,
-            description: "Clear, engaging narration script (2-3 sentences) intended to be spoken aloud. Age-appropriate and conversational.",
+          shots: {
+            type: Type.ARRAY,
+            description: '2-4 shots. Their lines, in order, are the whole narration of this segment.',
+            items: {
+              type: Type.OBJECT,
+              properties: {
+                line: { type: Type.STRING, description: 'ONE sentence, written to be spoken aloud. Age-appropriate and conversational.' },
+                view: { type: Type.STRING, enum: [...FILM_VIEWS] },
+                thing: { type: Type.STRING, nullable: true, description: 'closeup, parts, inside: a LIBRARY name. change: a CHANGES name. Otherwise null.' },
+                place: { type: Type.STRING, enum: [...FILM_PLACES], nullable: true, description: 'scene only' },
+                time: { type: Type.STRING, enum: [...FILM_TIMES], nullable: true, description: 'scene only' },
+                weather: { type: Type.STRING, enum: ['rain', 'snow'], nullable: true, description: 'scene only, when the sentence is about it' },
+                actors: {
+                  type: Type.ARRAY, nullable: true, description: 'scene only: 1-3, the one the sentence is about first',
+                  items: {
+                    type: Type.OBJECT,
+                    properties: {
+                      thing: { type: Type.STRING, description: 'A LIBRARY name' },
+                      act: { type: Type.STRING, enum: [...FILM_ACTS] },
+                      size: { type: Type.STRING, enum: [...FILM_SIZES] },
+                      count: { type: Type.NUMBER, description: '1, or 2-6 when the sentence says how many' },
+                      up: { type: Type.BOOLEAN, description: 'In the sky or the air' },
+                    },
+                    required: ['thing', 'act', 'size', 'count', 'up'],
+                  },
+                },
+              },
+              required: ['line', 'view', 'thing', 'place', 'time', 'weather', 'actors'],
+            },
           },
           imagePrompt: {
             type: Type.STRING,
@@ -171,7 +202,7 @@ const buildSchema = (preReader: boolean): Schema => ({
                 description: "3-4 answer choices (1 correct + plausible distractors)",
               },
               correctOptionIndex: { type: Type.NUMBER, description: "0-based index of the correct answer" },
-              explanation: { type: Type.STRING, description: "Brief explanation of why this answer is correct" },
+              explanation: { type: Type.STRING, description: "Why this is the answer, said as the story says it, in one short sentence to the child. Never mention the script, the narration or the text" },
               ...(preReader
                 ? {
                     optionAEmoji: { type: Type.STRING, nullable: true, description: "Single DISTINCT emoji depicting option 1 (the picture answer surface)" },
@@ -184,7 +215,7 @@ const buildSchema = (preReader: boolean): Schema => ({
             required: ["question", "options", "correctOptionIndex"],
           },
         },
-        required: ["title", "script", "imagePrompt", "pictureView", "knowledgeCheck"],
+        required: ["title", "shots", "imagePrompt", "pictureView", "knowledgeCheck"],
       },
     },
   },
@@ -221,9 +252,15 @@ const toSegment = (raw: RawSegment, preReader: boolean): FullLessonSegment => {
     const emojis = resolveOptionEmojis(raw.knowledgeCheck);
     if (emojis) kc.optionEmojis = shuffled.order.map((index) => emojis[index]);
   }
+  const shots = readShots(raw.shots);
+  if (!shots.length) throw new Error(`media-player: no film for segment "${raw.title}"`);
+  // A film with nothing left in it teaches nothing, so then its things stay.
+  const secrets = secretsOf(shots, kc), left = withoutSecrets(shots, secrets).some(s => s.view !== 'scene' || !!s.actors?.length);
   return {
     title: raw.title,
-    script: raw.script,
+    script: shots.map(s => s.line).join(' '),
+    shots,
+    ...(secrets.length && left ? { secrets } : {}),
     imagePrompt: raw.imagePrompt,
     pictureView: asPictureView(raw.pictureView),
     knowledgeCheck: kc,
@@ -274,15 +311,22 @@ For the LESSON provide:
 
 For EACH of the ${segmentCount} segments provide:
 1. A short, catchy segment title (3-5 words)
-2. A narration script (2-3 sentences, written to be SPOKEN aloud with natural pacing — this is the teaching channel)
-3. A detailed visual description prompt for an image generation model
+2. Its shots: the narration, one sentence to a shot, written to be SPOKEN aloud with natural pacing (this is the teaching channel), and what is seen with each sentence
+3. imagePrompt: one still picture of the segment, used only when it has a "drawn" shot
 4. A knowledge check matching the TASK IDENTITY above
+
+${FILM_RULES}
+
+LIBRARY (* moves by itself, + has an inside, = has named parts): ${filmLibrary()}
+
+CHANGES: ${filmChanges()}
 
 KNOWLEDGE CHECK RULES (all modes):
 - Answerable ONLY from that segment's script — a student who only LISTENED can answer
+- Not answerable by watching with the sound off: ask what the words say about the thing (what it is for, why, how, what it does first, how it feels), never which thing was on the screen or its colour
 - Exactly one correct option; correctOptionIndex is its 0-based position
 - Never leak the answer in the question wording or option phrasing
-- Include a brief explanation of why the correct answer is right
+- Include a one-sentence explanation in the story's own words ("The heart squeezes to push blood along."). Never "the script says" or "the narration says"
 
 The segments build on each other progressively, starting with fundamentals.`;
 
@@ -341,6 +385,7 @@ The segments build on each other progressively, starting with fundamentals.`;
       evalMode,
       gradeLevel: result.gradeLevel,
       segments: segments.length,
+      film: segments.map((s) => s.shots?.map((x) => x.view).join(' ')),
       preEmojis: preReaderRender
         ? segments.map((s) => s.knowledgeCheck?.optionEmojis?.join('') ?? '—')
         : undefined,
