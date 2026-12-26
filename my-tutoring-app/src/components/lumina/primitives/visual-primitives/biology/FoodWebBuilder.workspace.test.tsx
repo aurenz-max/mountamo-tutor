@@ -49,9 +49,9 @@ const RELATIONS = [rel('g', 'h'), rel('g', 'm'), rel('g', 'r'), rel('b', 'm'), r
 const HAWK4: FoodWebChallenge = { id: 'c1', type: 'build_chain', length: 4, endId: 'k', instruction: chainAsk(4, 'Hawk') };
 const SNAKE3: FoodWebChallenge = { id: 'c2', type: 'build_chain', length: 3, endId: 's', instruction: chainAsk(3, 'Snake') };
 
-function mount(mode: 'build_chain' | 'complete_web', challenges: FoodWebChallenge[] = []) {
+function mount(mode: 'build_chain' | 'complete_web', challenges: FoodWebChallenge[] = [], organisms: Organism[] = ORGANISMS) {
   const runtime = new LiveLessonRuntime('test', { allowSupportArtifacts: true, allowAnswerExposure: true, maxSupportLevel: 3 });
-  const data: FoodWebBuilderData = { primitiveType: 'food-web-builder', ecosystem: 'Grassland', organisms: ORGANISMS,
+  const data: FoodWebBuilderData = { primitiveType: 'food-web-builder', ecosystem: 'Grassland', organisms,
     correctConnections: mode === 'complete_web' ? RELATIONS.slice(0, 4) : RELATIONS, gradeBand: '3-5', instanceId: 'food-web',
     challengeType: mode, ...(mode === 'build_chain' ? { challenges } : {}) };
   const view = render(<LiveRuntimeContext.Provider value={runtime}><LiveRuntimeSurface runtime={runtime}>
@@ -272,4 +272,14 @@ it('the checks name every miss; targets, levers and catalog wiring', () => {
   // Every miss the check names is answered by a lever, or listed as unanswered by decision (J9).
   const misses = entry.teachingWorkspace!.misses!.build_chain, unanswered = entry.teachingWorkspace!.unanswered!.build_chain;
   for (const m of misses) expect(levers.some(l => l.answers?.includes(m)) || unanswered.includes(m), m).toBe(true);
+});
+
+it('shows our drawings of the living things when the library has every one, and names only when it lacks one (PRINCIPLES.md 8)', () => {
+  const drawn = [org('c', 'Carrot', 'producer'), org('r', 'Rabbit', 'primary-consumer'), org('o', 'Fox', 'secondary-consumer')];
+  const withDrawings = mount('complete_web', [], drawn);
+  expect(withDrawings.view.container.querySelectorAll('img[data-thing]').length).toBeGreaterThanOrEqual(3);
+  expect(withDrawings.view.container.querySelector('img[data-thing="rabbit"]')).not.toBeNull();
+  cleanup();
+  const without = mount('complete_web');
+  expect(without.view.container.querySelector('img[data-thing]')).toBeNull();
 });

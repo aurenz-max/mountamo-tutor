@@ -1,7 +1,12 @@
 import React from 'react';
+import { LuminaDrawn } from '../../../../ui';
+import { drawnSet } from '../../../../things/things';
 import { LuminaCard, LuminaCardContent } from '../../../../ui';
 import { PipDock, PipWorkspace } from '../../../../pip/WorkspacePip';
 import { isMark, trackLength, type WordThing, type WordWorld } from './wonderWalkWords';
+
+/** Our drawing of a basket (PRINCIPLES.md 7), or the emoji while the library has none. */
+const BASKET = drawnSet(['🧺']);
 
 /**
  * A language stop on screen (`wonderWalkWords.ts`): the scene shows the refs the tutor names (a cat to rhyme with, a
@@ -112,7 +117,7 @@ export const WonderWalkWordStage: React.FC<WordStageProps> = ({ words, open, rin
             ) : words.refs.length
               ? words.refs.filter(r => !(a.kind === 'sort' && a.baskets.some(b => b.label === r.id))).map(r => <Face key={r.id} t={r} big />)
               : <span aria-hidden className="text-8xl select-none">👂</span>}
-            {a.kind === 'sort' && words.refs.every(r => a.baskets.some(b => b.label === r.id)) && <span aria-hidden className="text-7xl select-none">🧺</span>}
+            {a.kind === 'sort' && words.refs.every(r => a.baskets.some(b => b.label === r.id)) && <span aria-hidden className="text-7xl select-none"><LuminaDrawn set={BASKET} emoji="🧺" /></span>}
           </div>
         </LuminaCardContent>
       </LuminaCard>
@@ -128,7 +133,7 @@ export const WonderWalkWordStage: React.FC<WordStageProps> = ({ words, open, rin
                   onClick={() => onBasket(b.id)} onKeyDown={e => { if (e.key === 'Enter') onBasket(b.id); }}
                   className={`min-h-[9rem] rounded-3xl border-4 border-dashed bg-amber-900/20 p-2 flex flex-col items-center gap-2
                     ${held ? 'border-violet-300/70 cursor-pointer' : 'border-amber-300/50'}`}>
-                  <span className="flex items-center gap-1">{lab && <Face t={lab} />}<span aria-hidden className="text-3xl">🧺</span></span>
+                  <span className="flex items-center gap-1">{lab && <Face t={lab} />}<span aria-hidden className="text-3xl"><LuminaDrawn set={BASKET} emoji="🧺" /></span></span>
                   <div className="flex flex-wrap justify-center gap-2">
                     {words.things.filter(t => basketOf[t.id] === b.id).map(t => thingButton(t, 'w-20 h-20 [&_span]:!text-4xl'))}
                   </div>

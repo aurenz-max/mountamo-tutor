@@ -449,8 +449,17 @@ describe('CompareContrast — side-by-side is listenable at K-2', () => {
     const { unmount } = render(<CompareContrast data={kData({ mode: 'side-by-side' })} />);
     expect(screen.queryByText(/Generate Visual/i)).toBeNull();
     unmount();
-    render(<CompareContrast data={g4Data({ mode: 'side-by-side' })} />);
+    // Things the library has not drawn still offer a made picture at 3-5.
+    const base = g4Data();
+    render(<CompareContrast data={g4Data({ mode: 'side-by-side', entityA: { ...base.entityA, name: 'Axolotl' }, entityB: { ...base.entityB, name: 'Tapir' } })} />);
     expect(screen.getAllByText(/Generate Visual/i).length).toBeGreaterThan(0);
+  });
+
+  it('shows our drawings of a dog and a cat and makes no picture (PRINCIPLES.md 8)', () => {
+    const { container } = render(<CompareContrast data={g4Data({ mode: 'side-by-side' })} />);
+    expect(container.querySelector('[data-subject-picture="dog"]')).not.toBeNull();
+    expect(container.querySelector('[data-subject-picture="cat"]')).not.toBeNull();
+    expect(screen.queryByText(/Generate Visual/i)).toBeNull();
   });
 });
 

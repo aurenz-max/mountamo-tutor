@@ -17,6 +17,8 @@
   "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
   "2026-12-24: the pictures are Lumina's own drawings in place of emoji, and the place around them is drawn at night. Only the drawing changed.",
   "2026-12-25: no real animal stands beside a cartoon one. A toy robot is in the window in place of a real duck.",
+  "2026-12-26: principle 6 (judge speech through the boss modes). A said word still sends Puppy, so the child sees they were heard, but only a tapped card finishes the task on the screen; whether the word was right is the tutor's call against the spoken answer. The proofs say the word, then tap its card.",
+  "2026-12-26: three wrong answers per problem (another picture, the kind of thing, or the thing without its colour), so the decisions model hears the said word blind beside the tutor (principle 6).",
   "2026-12-26 (PRINCIPLES.md 4 and 5): problem 3 asked the child to say a colour on day 5, and colour names come on day 10 (Pop the Balloon). It now asks for a hat."
  ],
  "serves": {
@@ -47,6 +49,14 @@
      "do": "hear",
      "text": "a ball!",
      "shot": "told"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "click",
+     "target": "#card-ball"
     },
     {
      "do": "wait",
@@ -83,6 +93,14 @@
     {
      "do": "wait",
      "ms": 500
+    },
+    {
+     "do": "click",
+     "target": "#card-banana"
+    },
+    {
+     "do": "wait",
+     "ms": 500
     }
    ],
    "miss": [
@@ -112,6 +130,14 @@
      "do": "hear",
      "text": "a hat",
      "shot": "hat"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "click",
+     "target": "#card-hat"
     },
     {
      "do": "wait",

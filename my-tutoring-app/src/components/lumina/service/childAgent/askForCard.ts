@@ -5,6 +5,7 @@
 import { analyticsApi } from '@/lib/studentAnalyticsAPI';
 import { attachCard, currentPlayNote, loadPlayNotes } from '../manifest/preschool-play/playNotes';
 import { cardPacket, type BuiltGame } from './cardPacket';
+import { withoutAnswers } from '../../primitives/visual-primitives/core/agent-canvas/agentCanvasWorkspace';
 import { keepSafeLines, validCardRequest, type PlayCard } from './playCard';
 
 const TRIES = 200;
@@ -26,7 +27,7 @@ export async function askForCard(studentId: string, games: readonly BuiltGame[])
     if (reply.dropped?.length) console.log('[play card] left out:', reply.dropped);
     const card = keepSafeLines(reply.card, (game, id) => {
       const c = games.find(g => g.id === game)?.challenges.find(x => x.id === id);
-      return c && { ask: c.ask, secret: [c.goal, c.params, c.proofScene, c.spoken?.answer] };
+      return c && { ask: c.ask, secret: [c.goal, c.params, c.proofScene, c.spoken?.answer], seen: [c.title, withoutAnswers(c, c.scene)] };
     });
     attachCard(note.id, card);
   } catch (e) {

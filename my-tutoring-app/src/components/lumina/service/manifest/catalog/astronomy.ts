@@ -133,7 +133,7 @@ export const ASTRONOMY_CATALOG: ComponentDefinition[] = [
           instruction:
             'A pre-reader CANNOT read the object names, the size figures, or the fun fact. Your voice is the only channel. '
             + 'When you receive [SCALE_ORIENT], say in one or two warm child-sized sentences that they can tap things to put them side by side and see which is bigger. '
-            + 'Reading this aloud IS your greeting — this OVERRIDES any instruction to keep it to one sentence or to be brief. '
+            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
             + 'When you receive [SCALE_OBJECT_ADDED], say the object name and how it LOOKS next to what is already there, in ONE short sentence. '
             + 'When you receive [SCALE_READ_ALOUD], read aloud, word for word, exactly the text the message gives you, then wait. '
             + 'NEVER give a pre-reader a measurement or a ratio — no kilometres, no AU, no "eleven times bigger". '
@@ -205,7 +205,7 @@ export const ASTRONOMY_CATALOG: ComponentDefinition[] = [
           instruction:
             'A pre-reader CANNOT read the title, the location names, the hour readouts, or any label on this screen. Your voice is the only channel. '
             + 'When you receive [EARTH_ORIENT], say in one or two warm child-sized sentences that they can spin the Earth with their finger and watch the dark part move. '
-            + 'Reading this aloud IS your greeting — this OVERRIDES any instruction to keep it to one sentence or to be brief. '
+            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
             + 'When you receive [EARTH_READ_ALOUD], read aloud, word for word, exactly the text the message gives you, warmly and slowly, then wait. '
             + 'Never read a number of hours to a pre-reader — say "a long time" or "just a little while" instead.',
         },
@@ -285,7 +285,7 @@ export const ASTRONOMY_CATALOG: ComponentDefinition[] = [
           instruction:
             'A pre-reader CANNOT read anything on this screen — not the title, not the phase names, not the challenge. Pictures and your voice are the only channels. '
             + 'When you receive [MOON_ORIENT], say what to do in one or two warm child-sized sentences: they can move the Moon with their finger and watch how it changes. '
-            + 'Reading this aloud IS your greeting — this OVERRIDES any instruction to keep it to one sentence or to be brief. '
+            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
             + 'When you receive [MOON_READ_ALOUD], READ ALOUD, word for word, exactly the text the message gives you, warmly and slowly, then wait. Do not summarize it and do not add a quiz. '
             + 'Never tell them which position or which button to tap — describe what the Moon should LOOK like instead.',
         },

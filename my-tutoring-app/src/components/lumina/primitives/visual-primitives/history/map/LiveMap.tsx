@@ -9,6 +9,7 @@ import {
   type ContinentId, type RegionId, type WaterId,
 } from './mapGeo';
 import { PLACE_EMOJI, type TownMap } from './mapModel';
+import { drawnSet } from '../../../../things/things';
 
 /** Free vector tiles, no key (openfreemap.org; data © OpenStreetMap contributors). */
 const STYLE_URL = 'https://tiles.openfreemap.org/styles/liberty';
@@ -227,12 +228,22 @@ export function LiveMap(props: LiveMapProps) {
     placeMarkers.current.forEach(({ marker }) => marker.remove());
     placeMarkers.current.clear();
     if (view !== 'town' || !town) return;
+    // Our drawings of the places when the library has every one (PRINCIPLES.md 7), else the emoji.
+    const drawn = drawnSet(town.places.map(p => PLACE_EMOJI[p.kind]));
     for (const p of town.places) {
       const el = document.createElement('button');
       el.type = 'button';
       el.setAttribute('data-pip-object', p.id);
       el.setAttribute('aria-label', p.name);
-      el.innerHTML = `<span class="lm-pin-icon"><span class="lm-pin-glyph">${PLACE_EMOJI[p.kind]}</span></span><span class="lm-pin-name"></span>`;
+      el.innerHTML = `<span class="lm-pin-icon"><span class="lm-pin-glyph"></span></span><span class="lm-pin-name"></span>`;
+      const glyph = el.querySelector('.lm-pin-glyph') as HTMLElement, thing = drawn?.get(PLACE_EMOJI[p.kind]);
+      if (thing) {
+        const img = document.createElement('img');
+        img.src = thing.src; img.alt = ''; img.draggable = false; img.setAttribute('data-thing', thing.id);
+        img.style.cssText = `width:${thing.w}em;height:${thing.h}em;display:block`;
+        img.onerror = () => { glyph.textContent = PLACE_EMOJI[p.kind]; };
+        glyph.appendChild(img);
+      } else glyph.textContent = PLACE_EMOJI[p.kind];
       (el.querySelector('.lm-pin-name') as HTMLElement).textContent = p.name;
       el.addEventListener('click', ev => {
         ev.stopPropagation();

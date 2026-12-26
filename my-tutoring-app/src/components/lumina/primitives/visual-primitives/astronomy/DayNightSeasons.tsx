@@ -5,7 +5,11 @@ import * as d3 from 'd3';
 import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../evaluation';
 import type { DayNightSeasonsMetrics } from '../../../evaluation/types';
 import { useLuminaAI } from '../../../hooks/useLuminaAI';
-import { LuminaReadAloud } from '../../../ui';
+import { LuminaDrawnText, LuminaReadAloud } from '../../../ui';
+import { drawnSet } from '../../../things/things';
+
+/** Our Earth and Moon for the slider's label, the picture a pre-reader goes by (PRINCIPLES.md 7). */
+const SKY_DRAWN = drawnSet(['🌍', '🌙']);
 import { SoundManager } from '../../../utils/SoundManager';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
 
@@ -1575,7 +1579,7 @@ const DayNightSeasons: React.FC<DayNightSeasonsProps> = ({ data, className }) =>
               <div>
                 <label className="text-slate-300 text-sm mb-2 block">
                   {isPreReader
-                    ? <span className="text-2xl" aria-label="Slide to spin the Earth">🌍 ↻</span>
+                    ? <span className="text-2xl" aria-label="Slide to spin the Earth"><LuminaDrawnText text="🌍 ↻" set={SKY_DRAWN} /></span>
                     : <>Earth Rotation: {Math.round(earthRotation)}°</>}
                 </label>
                 <input

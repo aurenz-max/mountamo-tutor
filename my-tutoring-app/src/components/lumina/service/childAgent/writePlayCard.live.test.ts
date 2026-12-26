@@ -11,6 +11,7 @@ import { CANVAS_LIBRARY } from '../core/agent-canvas/library';
 import { CANVAS_PILOT } from '../core/agent-canvas/library/pilot';
 import { spentOnToday } from '../spend/spendMeter';
 import { builtGames, cardPacket } from './cardPacket';
+import { withoutAnswers } from '../../primitives/visual-primitives/core/agent-canvas/agentCanvasWorkspace';
 import { keepSafeLines } from './playCard';
 import { PLAY_CARD_LABEL, writePlayCard } from './writePlayCard';
 
@@ -55,7 +56,7 @@ describe.skipIf(!live)('the play card, on made-up children', () => {
     if (!reply.card) throw new Error(`no card: ${reply.why}`);
     const card = keepSafeLines(reply.card, (game, id) => {
       const c = games.find(g => g.id === game)?.challenges.find(x => x.id === id);
-      return c && { ask: c.ask, secret: [c.goal, c.params, c.proofScene, c.spoken?.answer] };
+      return c && { ask: c.ask, secret: [c.goal, c.params, c.proofScene, c.spoken?.answer], seen: [c.title, withoutAnswers(c, c.scene)] };
     });
     console.log(`\n=== ${who}\n${JSON.stringify(card, null, 1)}\nleft out by the server: ${JSON.stringify(reply.dropped)}\n`
       + `spent today on cards: $${spentOnToday(PLAY_CARD_LABEL).toFixed(4)}`);

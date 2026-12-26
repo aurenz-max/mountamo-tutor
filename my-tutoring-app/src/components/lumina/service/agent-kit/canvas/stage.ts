@@ -73,10 +73,22 @@ export interface PlayResult {
   pics: string[];
   /** What `opts.inspect` returned after the last step (the canvas QA probes read layout here). */
   inspected?: unknown;
+  /** The `hear` step right after which the goal turned true, in words: the page judged speech itself (`wordsIssues`). */
+  wordsMetGoal?: string;
 }
 
 /** Whether a program reports its goal at all. Both authors (the AI loop and `canvas-check`) refuse one that never does. */
 export const callsGoal = (source: string): boolean => /lumina\.goal\s*\(/.test(source);
+
+/**
+ * Principle 6 (PRINCIPLES.md, USER 2026-12-13: "did we use the tutor + decisions api or did we use some hardcoded audio
+ * parser?"): a said answer is judged by the tutor against `lumina.answer`, through the boss's spoken path, never by the
+ * page matching the words it heard. Heard words may move the world, so the child sees they were heard; they never meet
+ * the goal. Both authors' gates refuse a play where they did.
+ */
+export function wordsIssues(run: Pick<PlayResult, 'wordsMetGoal'>): string[] {
+  return run.wordsMetGoal ? [`hearing words met the goal (${run.wordsMetGoal}): the page judged speech itself. Let words move the world, but meet the goal only by hand, and report the said answer with lumina.answer so the tutor judges it`] : [];
+}
 
 /** What the canvas at rest says is wrong with it, before anyone plays it. The one rule both authors' gates share. */
 export function restIssues(rest: Snapshot): string[] {
@@ -157,10 +169,19 @@ export class CanvasStage {
       const restPng = opts.restShot ? await page.locator('#root').screenshot({ timeout: 20_000 }) : undefined;
       const stepErrors: string[] = [];
       const shots: PlayResult['shots'] = [];
+      // The last `hear` with no hand step since (waits and voice levels are not hands); the goal turning true then is
+      // words meeting it (`wordsIssues`).
+      let wordsMetGoal: string | undefined, heard: string | null = null, goal = rest.goal;
       for (let i = 0; i < steps.length; i++) {
         const step = steps[i];
         try { await this.act(page, step); } catch (e) { stepErrors.push(`step ${i + 1} (${describe(step)}): ${(e instanceof Error ? e.message : String(e)).split('\n')[0].slice(0, 200)}`); }
         await page.waitForTimeout(80);
+        if (step.do === 'hear') heard = `step ${i + 1}, ${describe(step)}`;
+        else if (!['wait', 'voice', 'voiceHeard'].includes(step.do)) heard = null;
+        if (step.do === 'hear') await page.waitForTimeout(SETTLE_MS);
+        const now = (await snap()).goal;
+        if (heard && now === true && goal !== true && !wordsMetGoal) wordsMetGoal = heard;
+        goal = now;
         await sendPics();
         if (step.shot) {
           await page.waitForTimeout(SETTLE_MS);
@@ -176,7 +197,7 @@ export class CanvasStage {
       }));
       const png = await page.locator('#root').screenshot({ timeout: 20_000 });
       const inspected = opts.inspect ? await opts.inspect(page) : undefined;
-      return { rest, after, stepErrors, boxes, png, shots, pics: Array.from(pics), ...(restPng ? { restPng } : {}), ...(opts.inspect ? { inspected } : {}) };
+      return { rest, after, stepErrors, boxes, png, shots, pics: Array.from(pics), ...(restPng ? { restPng } : {}), ...(opts.inspect ? { inspected } : {}), ...(wordsMetGoal ? { wordsMetGoal } : {}) };
     } finally {
       await context.close();
     }
