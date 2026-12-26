@@ -19,7 +19,7 @@ import { ChevronDown, X } from 'lucide-react';
 import { subjectVisual } from '@/components/landing/LandingPrimitiveDemos';
 import { accentText } from '@/components/lumina/ui';
 import { analyticsApi, type PartTriesAttempt, type ProgressReportSubskillStats } from '@/lib/studentAnalyticsAPI';
-import { lettersOf, playEvidence } from '../service/tries/curriculumLinks';
+import { isLinked, playEvidence } from '../service/tries/curriculumLinks';
 import { GateProgressDots } from './PlannerDashboard/MasteryComponents';
 import type { MasteryStatus, UnitDetail, UnitSubskillDetail } from '../hooks/useStudentCurriculumMap';
 
@@ -193,7 +193,7 @@ export const UnitSkillsPanel: React.FC<UnitSkillsPanelProps> = ({ detail, studen
 
   // Play games, read only for a unit that has a subskill play is linked to.
   const [play, setPlay] = useState<PartTriesAttempt[]>([]);
-  const linked = !!detail?.skills.some((sk) => sk.subskills.some((sub) => lettersOf(sub.id)));
+  const linked = !!detail?.skills.some((sk) => sk.subskills.some((sub) => isLinked(sub.id)));
   useEffect(() => {
     setPlay([]);
     if (!linked) return;
