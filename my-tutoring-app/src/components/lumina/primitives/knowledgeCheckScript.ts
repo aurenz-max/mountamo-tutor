@@ -104,6 +104,7 @@ import type {
   CategorizationActivityProblemData,
   ProductionProblemData,
   Inset,
+  PartPictureData,
   VisualPrimitive,
 } from '../types';
 import { MAX_SENTENCE_WORDS } from './visual-primitives/direct-instruction/diSentenceReadingDomain';
@@ -232,6 +233,10 @@ export interface KnowledgeCheckItem extends JudgedScriptItem {
 
 // ── Small helpers (family idiom)────────────────────────────────────────────
 
+/** The drawing whose parts are this item's choices, or null. */
+export const partPictureOf = (item: Pick<KnowledgeCheckItem, 'visual'>): PartPictureData | null =>
+  (item.visual?.type === 'part-picture' ? item.visual.data as PartPictureData : null);
+
 /** Printed/spoken form. Double quotes are stripped — a stray `"` would close
  *  the `Say exactly: "…"` span the tutor reads. */
 export const sanitize = (raw: string): string =>
@@ -310,6 +315,7 @@ export const optionSayable = (option: KnowledgeCheckOption): boolean => {
  * unique ear-separable options, no KaTeX.
  */
 export const choiceSpokenReason = (p: MultipleChoiceProblemData): string | null => {
+  if (p.visual?.type === 'part-picture') return 'the answer is a place on the picture';
   if (p.optionFormat === 'katex') return 'katex options';
   const options = (p.options ?? []).map((o) => ({ id: o.id, text: sanitize(o.text) }));
   if (options.length < 2) return 'fewer than two options';
@@ -600,6 +606,8 @@ const itemsFromProblem = (p: ProblemData, problemIndex: number): KnowledgeCheckI
  * of the tutor's last sentence.
  */
 export const answerKeyOf = (item: KnowledgeCheckItem): string | undefined => {
+  // Its answer is where the part is, which hearing its name does not give.
+  if (partPictureOf(item)) return undefined;
   switch (item.kind) {
     case 'choice':
     case 'choice_tap':
@@ -740,6 +748,7 @@ export const askFor = (item: KnowledgeCheckItem): string => {
     case 'choice':
       return `Your turn. ${item.prompt} Is it ${choicesSpokenFor(item)}? Tell me which one.`;
     case 'choice_tap':
+      if (partPictureOf(item)) return `Your turn. ${item.prompt} Touch it on the picture.`;
       return `Your turn. ${item.prompt} Look at the choices on the screen, and touch the one you pick.`;
     case 'blank':
       return `Your turn. Listen: ${item.prompt} What word goes where the hmm is?`;
@@ -777,6 +786,8 @@ export const evidenceDescription = (item: KnowledgeCheckItem): string => {
     const panels = (item.visual.data as { panels?: Array<{ label: string; collection: { items: Array<{ name: string; icon: string }> } }> }).panels ?? [];
     if (panels.length) parts.push(`The screen shows two pictures side by side: ${panels.map((p) => `"${p.label}" — ${p.collection.items.map((i) => `${i.name} (${i.icon})`).join(', ')}`).join('; ')}.`);
   }
+  const picture = partPictureOf(item);
+  if (picture) parts.push(`The screen shows a drawing of the ${picture.view === 'inside' ? 'inside of the ' : ''}${picture.thing.replace(/-/g, ' ')}, with a letter beside each part the learner can touch and no names.`);
   return parts.length ? `${parts.join(' ')} ` : '';
 };
 

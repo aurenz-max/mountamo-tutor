@@ -42,6 +42,7 @@ import { getInsetSchema, buildInsetPrompt } from '../insets';
 // The code-owned plan skeleton + production items (KC redesign P2/P3).
 import { planKnowledgeCheckSlots, type KcLegacySlot, type KcPlanSkeleton } from './knowledgeCheckPlan';
 import { drawsWithEmoji, missingPictureReasons } from './missingPicture';
+import { partPicturesFor } from './partPictureProblems';
 import { buildProductionProblem } from './productionGenerator';
 // Jev judges each generated problem; a failing one is redrawn once with the reviewer's notes.
 import { reviewKnowledgeCheckSet, type ProblemReview, type ReviewLesson } from './reviewKnowledgeCheck';
@@ -1936,7 +1937,22 @@ export const generateKnowledgeCheck = async (
       });
     }
 
-    const legacyCount = skeleton ? legacySlots.length : count;
+    // A lesson on a thing we have drawn in parts gets a question answered on that picture, in place of one the model would
+    // write. Every objective, and a check with none, keeps at least one written question.
+    const pictureProblems: ProblemData[] = [];
+    if (skeleton) {
+      const spare = objectives.filter((o) => legacySlots.filter((s) => s.objectiveId === o.id).length > 1);
+      partPicturesFor(spare.map((o) => o.text), { topic, gradeLevel, bloomsTier, tier: requestedTier }).forEach((p, i) => {
+        if (!p) return;
+        const { id, subskillId, skillId } = spare[i];
+        legacySlots.splice(legacySlots.findIndex((s) => s.objectiveId === id), 1);
+        pictureProblems.push({ ...p, objectiveId: id, ...(subskillId ? { subskillId, skillId } : {}) });
+      });
+    } else if (count > 1) {
+      pictureProblems.push(...partPicturesFor([config?.objectiveText || topic], { topic, gradeLevel, bloomsTier, tier: requestedTier }).flatMap((p) => p ?? []));
+    }
+
+    const legacyCount = skeleton ? legacySlots.length : count - pictureProblems.length;
     const legacyObjectiveIds = new Set(legacySlots.map((s) => s.objectiveId));
     // The orchestrator briefs the legacy slots; it does not size them — each
     // objective carries the exact count the skeleton assigned it.
@@ -2014,7 +2030,7 @@ export const generateKnowledgeCheck = async (
     // then its orchestrated ones; untagged legacy problems trail.
     const objectiveOrder = new Map(objectives.map((o, i) => [o.id, i]));
     const rank = (p: ProblemData) => objectiveOrder.get(p.objectiveId ?? '') ?? Number.MAX_SAFE_INTEGER;
-    const problems: ProblemData[] = [...productionProblems, ...legacyProblems]
+    const problems: ProblemData[] = [...productionProblems, ...pictureProblems, ...legacyProblems]
       .map((p, i) => ({ p, i }))
       .sort((a, b) => rank(a.p) - rank(b.p) || (a.p.type === 'production' ? -1 : b.p.type === 'production' ? 1 : 0) || a.i - b.i)
       .map(({ p }) => p);
@@ -2027,7 +2043,7 @@ export const generateKnowledgeCheck = async (
       for (const p of problems) p.subject = plan.subject;
     }
 
-    console.log(`[Knowledge Check] Orchestrated: ${legacyProblems.length}/${plan.problems.length} orchestrated + ${productionProblems.length} production = ${problems.length} problems`);
+    console.log(`[Knowledge Check] Orchestrated: ${legacyProblems.length}/${plan.problems.length} orchestrated + ${productionProblems.length} production + ${pictureProblems.length} picture = ${problems.length} problems`);
     console.log(`  Arc: ${plan.assessmentArc}`);
     return problems;
   }

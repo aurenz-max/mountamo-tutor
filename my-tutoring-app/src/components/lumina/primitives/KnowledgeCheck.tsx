@@ -69,10 +69,12 @@ import { drawnSet, namesColour } from '../things/things';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
 import { ProblemRenderer } from '../config/problemTypeRegistry';
 import { InsetRenderer, NumberSentenceTokens } from './problem-primitives/insets';
+import { PartPicture } from './problem-primitives/PartPicture';
 import { ObjectCollection, ComparisonPanel } from './visual-primitives';
 import type { VisualObjectCollection, VisualComparisonData } from '../types';
 import {
   correctOptionText,
+  partPictureOf,
   type KnowledgeCheckItem,
 } from './knowledgeCheckScript';
 import { knowledgeCheckItems, knowledgeCheckMiss, knowledgeCheckScene, onScreenWorkText, tappableMenu } from './knowledgeCheckWorkspace';
@@ -444,6 +446,7 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
   };
 
   const renderStage = (item: KnowledgeCheckItem) => {
+    const partPicture = partPictureOf(item);
     // The problem's own surface, remounted fresh on each retry (the lever state counts the retries).
     if (item.kind === 'on_screen') {
       return (
@@ -542,6 +545,15 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
               <ComparisonPanel data={item.visual.data as VisualComparisonData} />
             </div>
           )}
+          {/* The picture is the menu: its parts are the choices. */}
+          {partPicture && (
+            <div className={`mt-4 ${motion.reveal}`} key={`${item.id}-parts`}>
+              <PartPicture thing={partPicture.thing} view={partPicture.view} options={item.options ?? []} open={runner.canAttempt}
+                tappedId={tappedId} droppedIds={currentLevers.dropped}
+                rightId={runner.revealHeld && reveal?.itemId === item.id ? item.correctOptionId : null}
+                onPick={(id) => handleTapChoice(item, id)} />
+            </div>
+          )}
           {/* The focus card — the thing being sorted or matched. */}
           {(item.kind === 'sort' || item.kind === 'match') && (
             <div className={`mt-4 flex justify-center ${motion.reveal}`} key={item.id}>
@@ -590,7 +602,7 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
         </div>
 
         {/* The menu — options / partners / groups. */}
-        {(item.kind === 'choice' || item.kind === 'choice_tap' || item.kind === 'match') && (
+        {!partPicture && (item.kind === 'choice' || item.kind === 'choice_tap' || item.kind === 'match') && (
           <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
             {(item.options ?? []).map((option, i) => menuCard(item, option, i))}
           </ul>

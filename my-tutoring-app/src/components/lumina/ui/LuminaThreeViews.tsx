@@ -3,7 +3,7 @@
 import React, { useState } from 'react';
 import type { PictureView } from '../service/pictures/look';
 import { movingFile, movingInside } from '../things/moving';
-import { viewedThing } from '../things/views';
+import { viewedThing, type ViewedThing } from '../things/views';
 import { SoundManager } from '../utils/SoundManager';
 import { LuminaButton } from './LuminaButton';
 import { PictureNames } from './LuminaLabeledPicture';
@@ -17,6 +17,13 @@ const TALL = 38;
 /** The room round the thing for its names, as a share of the picture. */
 const ROOM = { x: 0.13, y: 0.09 };
 
+/** Where a thing's picture and its labels go in a box that leaves that room: the box's shape, the picture in it, and a spot on the picture as percent of the box. */
+export const framed = (it: Pick<ViewedThing, 'width' | 'height'>) => ({
+  ratio: (it.width / (1 - 2 * ROOM.x)) / (it.height / (1 - 2 * ROOM.y)),
+  box: { left: `${ROOM.x * 100}%`, top: `${ROOM.y * 100}%`, width: `${(1 - 2 * ROOM.x) * 100}%`, height: `${(1 - 2 * ROOM.y) * 100}%` },
+  place: (l: { x: number; y: number }) => ({ x: (ROOM.x + (l.x / 100) * (1 - 2 * ROOM.x)) * 100, y: (ROOM.y + (l.y / 100) * (1 - 2 * ROOM.y)) * 100 }),
+});
+
 /**
  * One thing in Lumina's three views. The child goes from the whole machine to its coloured parts to its inside, and the picture
  * fades in place, because all three are the same model seen from the same spot. The whole thing and its inside move by themselves
@@ -28,12 +35,10 @@ export const LuminaThreeViews: React.FC<{ thing: string; className?: string }> =
   const it = viewedThing(thing);
   if (!it) return null;
   const tabs = TABS.filter(t => it.views[t.value]), now = it.views[view];
-  const place = (l: { x: number; y: number }) => ({ x: (ROOM.x + (l.x / 100) * (1 - 2 * ROOM.x)) * 100, y: (ROOM.y + (l.y / 100) * (1 - 2 * ROOM.y)) * 100 });
-  const ratio = (it.width / (1 - 2 * ROOM.x)) / (it.height / (1 - 2 * ROOM.y));
+  const { place, ratio, box } = framed(it);
   const inside = movingInside(it.id), films = { whole: movingFile(it.id, 'view', 'by-itself'), parts: null, inside }, moves = !!films[view] && !less;
   // A name cannot point to a part that has gone somewhere else, so these names wait until the picture holds still.
   const away = view === 'inside' && working && !!inside?.travels;
-  const box = { left: `${ROOM.x * 100}%`, top: `${ROOM.y * 100}%`, width: `${(1 - 2 * ROOM.x) * 100}%`, height: `${(1 - 2 * ROOM.y) * 100}%` };
   const hold = () => { SoundManager.select(); setHeld(!held); };
   return (
     <figure data-three-views={it.id} className={`mx-auto w-full max-w-3xl overflow-hidden rounded-2xl border border-white/10 ${className}`} style={{ background: 'radial-gradient(110% 100% at 50% 45%,#0e1830,#0b1224 70%)' }}>

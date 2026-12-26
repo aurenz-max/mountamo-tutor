@@ -136,3 +136,25 @@ it('the tutor is told a word shared by two choices picks neither', () => {
   expect(h.state().task!.demand.constraints).toMatch(/touch it on the screen/);
   expect(h.state().task!.demand.constraints).toMatch(/"wheel" is on more than one choice/);
 });
+
+const DIGGER = { ...base, gradeLevel: 'elementary', type: 'multiple_choice', id: 'pic', question: 'Which part of the excavator scoops up the dirt?', correctOptionId: 'B',
+  options: [{ id: 'A', text: 'Cab', distance: 'far' }, { id: 'B', text: 'Bucket', distance: 'key' }, { id: 'C', text: 'Tracks', distance: 'near' }],
+  visual: { type: 'part-picture', data: { thing: 'excavator', view: 'parts' } } };
+
+it('a picture question shows letters and no names; touching the part itself answers it, and the names come with the credit', () => {
+  const h = mount([DIGGER]);
+  const picture = () => document.querySelector<HTMLElement>('[data-part-picture]')!;
+  expect(picture().querySelectorAll('button')).toHaveLength(3);
+  expect(document.body.textContent).not.toMatch(/Bucket|Cab|Tracks/);
+  fireEvent.click(document.querySelector('[data-pip-object="option-A"]')!);
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false });
+  expect(document.body.textContent).not.toContain('Bucket');
+  h.dispatch('retry'); h.confirmVisible();
+  // The bucket is at 6.8%, 75.7% of the drawing, which sits 13% and 9% inside its frame.
+  picture().getBoundingClientRect = () => ({ left: 0, top: 0, width: 1000, height: 800, right: 1000, bottom: 800, x: 0, y: 0, toJSON: () => '' });
+  fireEvent.click(picture(), { clientX: 500, clientY: 700 });
+  expect(h.state().task!.phase).toBe('working');
+  fireEvent.click(picture(), { clientX: 185, clientY: 560 });
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true });
+  expect(document.querySelector('[data-part-picture]')!.textContent).toContain('Bucket');
+});
