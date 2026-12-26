@@ -7,6 +7,10 @@ import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
 import { LuminaReadAloud, LuminaSubjectPicture, useSubjectDrawing } from '../../../ui';
 import { useLuminaAI } from '../../../hooks/useLuminaAI';
+import { usePrimitiveEvaluation, type OrganismCardMetrics, type PrimitiveEvaluationResult } from '../../../evaluation';
+import PutItHome from '../../profile-acts/PutItHome';
+import { homeQuestions, type HomeAnswer } from '../../profile-acts/putItHome';
+import { drawingFor } from '../../profile-acts/sizeItUp';
 
 /**
  * Organism Card - Foundational biology primitive for presenting living things
@@ -62,8 +66,13 @@ export interface OrganismCardData {
   visibleFields: string[]; // Controls which attributes render at this grade band
   themeColor?: string; // Optional accent color
 
-  /** Auto-injected by ManifestOrderRenderer; scopes the tutor session. */
+  // Evaluation props, injected by the renderer (`supportsEvaluation`); instanceId also scopes the tutor session.
   instanceId?: string;
+  skillId?: string;
+  subskillId?: string;
+  objectiveId?: string;
+  exhibitId?: string;
+  onEvaluationSubmit?: (result: unknown) => void;
 }
 
 // ============================================================================
@@ -124,12 +133,7 @@ const isFieldVisible = (field: string, visibleFields: string[]): boolean => {
 // ============================================================================
 
 const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => {
-  const drawing = useSubjectDrawing(data?.organism?.commonName);
-  const [imageError, setImageError] = useState(false);
-  const [isLoadingImage, setIsLoadingImage] = useState(false);
-  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
-
-  // Validate data structure
+  // Validate data structure (before any hook, so the card's hooks always run in the same order)
   if (!data || !data.organism) {
     console.error('Invalid OrganismCard data:', data);
     return (
@@ -141,6 +145,14 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
       </Card>
     );
   }
+  return <OrganismCardBody data={data} className={className} />;
+};
+
+const OrganismCardBody: React.FC<OrganismCardProps> = ({ data, className = '' }) => {
+  const drawing = useSubjectDrawing(data.organism.commonName);
+  const [imageError, setImageError] = useState(false);
+  const [isLoadingImage, setIsLoadingImage] = useState(false);
+  const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
 
   const colors = getColorScheme(data.organism.kingdom, data.themeColor);
   const { organism, attributes, funFact, gradeBand, visibleFields } = data;
@@ -153,6 +165,47 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
   // still the right shape for K — a picture plus a few facts — it just has to be
   // read TO them (reader-fit PRE contract rules 1, 7).
   const isPreReader = gradeBand === 'K-2';
+
+  // Put it home (PRINCIPLES.md principle 1): before the card says where it lives and what it eats, the child drags it
+  // to its home and to its food, each from three. Keyed by code from the card's own habitat and diet fields; a field
+  // code cannot key is simply shown, and with neither there is no act and nothing is recorded.
+  const questions = useMemo(
+    () => homeQuestions({
+      habitat: isFieldVisible('habitat', visibleFields) ? attributes.habitat : undefined,
+      diet: isFieldVisible('diet', visibleFields) ? attributes.diet : undefined,
+    }, organism.commonName),
+    [attributes.habitat, attributes.diet, visibleFields, organism.commonName],
+  );
+  const actDrawing = useMemo(() => drawingFor(organism.commonName), [organism.commonName]);
+  const [answered, setAnswered] = useState<HomeAnswer[]>([]);
+  const [actDone, setActDone] = useState(questions.length === 0);
+  const asked = (kind: 'home' | 'food') => questions.some(q => q.kind === kind);
+  const shown = (kind: 'home' | 'food') => !asked(kind) || answered.some(a => a.kind === kind);
+  const resolvedInstanceId = data.instanceId || `organism-card-${organism.commonName}`;
+
+  const { submitResult, hasSubmitted } = usePrimitiveEvaluation<OrganismCardMetrics>({
+    primitiveType: 'organism-card',
+    instanceId: resolvedInstanceId,
+    skillId: data.skillId,
+    subskillId: data.subskillId,
+    objectiveId: data.objectiveId,
+    exhibitId: data.exhibitId,
+    onSubmit: data.onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
+  });
+
+  const onActDone = useCallback((all: HomeAnswer[]) => {
+    setActDone(true);
+    if (hasSubmitted || !questions.length) return;
+    const correct = all.filter(a => a.correct).length;
+    const answers = all.map(a => ({ ...a, fieldText: questions.find(q => q.kind === a.kind)?.fieldText ?? '' }));
+    submitResult(correct === questions.length, Math.round((correct / questions.length) * 100), {
+      type: 'organism-card',
+      organismName: organism.commonName,
+      questions: questions.length,
+      correct,
+      answers,
+    }, { answers });
+  }, [hasSubmitted, questions, submitResult, organism.commonName]);
 
   const attributeLabels = [
     'Habitat', 'Diet', 'Size', 'Locomotion', 'Lifespan',
@@ -167,11 +220,18 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
     openAttributeLabel: 'none',
     funFact,
     gradeBand,
-  }), [organism.commonName, attributeLabels.join(','), funFact, gradeBand]);
+    // Where it lives and what it eats stay out of the tutor's hands until the child has answered.
+    habitat: shown('home') ? attributes.habitat : 'hidden until the child answers',
+    diet: shown('food') ? attributes.diet : 'hidden until the child answers',
+    homeActive: questions.length > 0,
+    homeDone: actDone,
+    homeRight: answered.filter(a => a.correct).length,
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }), [organism.commonName, attributeLabels.join(','), funFact, gradeBand, answered, actDone, questions]);
 
   const { sendText, isAudioPlaying } = useLuminaAI({
     primitiveType: 'organism-card',
-    instanceId: data.instanceId || `organism-card-${organism.commonName}`,
+    instanceId: resolvedInstanceId,
     primitiveData: aiPrimitiveData,
     gradeLevel: isPreReader ? 'kindergarten' : 'elementary',
   });
@@ -194,13 +254,17 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
     hasOrientedRef.current = true;
     sendText(
       `[ORGANISM_ORIENT] A ${isPreReader ? 'pre-reader who cannot read any text' : 'student'} just opened `
-      + `an information card about ${organism.commonName}. They tap the little fact boxes to learn about it. `
-      + `Say its name warmly and invite them to explore.`
+      + `an information card about ${organism.commonName}. `
+      + `${questions.length
+        ? 'First they drag it to its home and then to its food, each from three pictures; the cue for each question follows. '
+          + 'Say its name warmly. Never say where it lives or what it eats until they have chosen. '
+        : 'They tap the little fact boxes to learn about it. Say its name warmly and invite them to explore.'}`
       + `${isPreReader
         ? ' NEVER say the scientific name to them, and never read out a measurement — say "about as big as you" instead.'
         : ''}`,
       { silent: true },
     );
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sendText, isPreReader, organism.commonName]);
 
   // Handle on-demand image generation
@@ -236,6 +300,7 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
     field: string
   ) => {
     if (!isFieldVisible(field, visibleFields) || !value) return null;
+    if ((field === 'habitat' && !shown('home')) || (field === 'diet' && !shown('food'))) return null;
 
     const body = (
       <>
@@ -389,7 +454,9 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
             aria-label={`Tell me about the ${organism.commonName}`}
             className="ml-3 flex-shrink-0"
             onClick={() => readAloud(
-              `${organism.commonName}. It lives in ${attributes.habitat}. It eats ${attributes.diet}. `
+              `${organism.commonName}. `
+              + `${shown('home') ? `It lives in ${attributes.habitat}. ` : ''}`
+              + `${shown('food') ? `It eats ${attributes.diet}. ` : ''}`
               + `Here is a fun fact. ${funFact}`,
             )}
           />
@@ -449,6 +516,19 @@ const OrganismCard: React.FC<OrganismCardProps> = ({ data, className = '' }) => 
             </p>
           </div>
         ) : null}
+
+        {/* Put it home: the act comes before the card says where it lives and what it eats. */}
+        {questions.length > 0 && !actDone && (
+          <PutItHome
+            name={organism.commonName}
+            drawing={actDrawing}
+            questions={questions}
+            preReader={isPreReader}
+            onAnswered={(a) => setAnswered(prev => [...prev, a])}
+            onDone={onActDone}
+            say={(m) => sendText(m, { silent: true })}
+          />
+        )}
 
         {/* Attributes Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">

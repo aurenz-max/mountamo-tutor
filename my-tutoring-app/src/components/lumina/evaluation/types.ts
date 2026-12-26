@@ -594,6 +594,98 @@ export interface ComparisonPanelMetrics extends BasePrimitiveMetrics {
   sectionsRevealed: number;         // How many sections unlocked (max = totalGates + 1)
 }
 
+/** Flashcard deck: the child answers each card before it turns over (PRINCIPLES.md principle 1). */
+export interface FlashcardDeckMetrics extends BasePrimitiveMetrics {
+  type: 'flashcard-deck';
+  totalCards: number;
+  /** Cards answered right the first time they were shown. */
+  firstTryCorrect: number;
+  /** Cards missed the first time; each comes back once at the end of the deck. */
+  missedCards: number;
+  /** Of the missed cards, how many were right when they came back. */
+  rightOnReturn: number;
+  /** Every answer, in the order given. */
+  answers: Array<{ cardId: string; term: string; chosenId: string; correct: boolean; attempt: number }>;
+}
+
+/** Scale spectrum: the child places each item on the bar before its true position shows (PRINCIPLES.md principle 1). */
+export interface ScaleSpectrumMetrics extends BasePrimitiveMetrics {
+  type: 'scale-spectrum';
+  totalItems: number;
+  /** Items placed within their tolerance (the item's own, held to 10-20 points of 100). */
+  withinTolerance: number;
+  /** Mean distance between placed and true position, in points of 100. */
+  meanDistance: number;
+  /** Every placement, in the order the child made them. */
+  placements: Array<{
+    itemId: number; title: string; placed: number; truePosition: number;
+    distance: number; tolerance: number; within: boolean;
+  }>;
+}
+
+/** Concept card grid: after opening the cards, the child taps which card each clue belongs to (principle 1). */
+export interface ConceptCardGridMetrics extends BasePrimitiveMetrics {
+  type: 'concept-card-grid';
+  totalCards: number;
+  /** Cards the child opened before the round. */
+  cardsOpened: number;
+  /** Clues asked in the round (one per card that has a usable clue). */
+  cluesAsked: number;
+  /** Clues answered with the right card. */
+  correct: number;
+  /** Every tap, in order; `clueFrom` names the part of the card the clue came from. */
+  answers: Array<{ cardIndex: number; title: string; chosenIndex: number; correct: boolean; clueFrom: 'definition' | 'curiosity' | 'component' }>;
+}
+
+/** Annotated example as a faded worked example: the child picks each hidden last step from the example's own steps. */
+export interface AnnotatedExampleMetrics extends BasePrimitiveMetrics {
+  type: 'annotated-example';
+  totalSteps: number;
+  /** Steps hidden until the child picked them (the last one, or the last two from five steps). */
+  fadedSteps: number;
+  /** Faded steps picked right. */
+  correct: number;
+  picks: Array<{ stepIndex: number; stepTitle: string; chosenStepIndex: number; correct: boolean }>;
+}
+
+// --- Profile acts (PRINCIPLES.md principle 1): species profile, machine profile, organism card ---
+
+/** Size it up: the child dragged the thing to the size they thought, before the profile showed its real size. */
+export interface SizeGuessRecord {
+  /** Which size the profile gives and the child judged. */
+  dimension: 'height' | 'length';
+  guessMetres: number;
+  trueMetres: number;
+  /** guess / true: 2 means the child made it twice as big. */
+  ratio: number;
+  /** Within a factor of `tolerance` either way. */
+  withinTolerance: boolean;
+  tolerance: number;
+  /** `measure`: the profile gave a number and unit; `comparison`: "as tall as a door", read by code. */
+  sizeSource: 'measure' | 'comparison';
+  /** The profile's own words for the size. */
+  sizeText: string;
+}
+
+export interface SpeciesProfileMetrics extends BasePrimitiveMetrics, SizeGuessRecord {
+  type: 'species-profile';
+  commonName: string;
+}
+
+export interface MachineProfileMetrics extends BasePrimitiveMetrics, SizeGuessRecord {
+  type: 'machine-profile';
+  machineName: string;
+}
+
+/** Put it home: the child dragged the organism to its home, then its food, each from three, before the card said. */
+export interface OrganismCardMetrics extends BasePrimitiveMetrics {
+  type: 'organism-card';
+  organismName: string;
+  questions: number;
+  correct: number;
+  answers: Array<{ kind: 'home' | 'food'; answerId: string; chosenId: string; correct: boolean; how: 'drag' | 'tap'; fieldText: string }>;
+}
+
 export interface FeatureExhibitMetrics extends BasePrimitiveMetrics {
   type: 'feature-exhibit';
 
@@ -4101,6 +4193,13 @@ export type PrimitiveMetrics =
   | ShortAnswerMetrics
   | ComparisonPanelMetrics
   | FeatureExhibitMetrics
+  | FlashcardDeckMetrics
+  | ScaleSpectrumMetrics
+  | ConceptCardGridMetrics
+  | AnnotatedExampleMetrics
+  | SpeciesProfileMetrics
+  | MachineProfileMetrics
+  | OrganismCardMetrics
 
   // Math
   | BalanceScaleMetrics

@@ -10,6 +10,9 @@ import { SoundManager } from '../../utils/SoundManager';
 import { LuminaDrawn, LuminaReadAloud, LuminaSubjectPicture, useSubjectDrawing } from '../../ui';
 import { drawnSet } from '../../things/things';
 import { useLuminaAI } from '../../hooks/useLuminaAI';
+import { usePrimitiveEvaluation, type PrimitiveEvaluationResult, type SpeciesProfileMetrics } from '../../evaluation';
+import SizeItUp, { type SizeResult } from '../profile-acts/SizeItUp';
+import { SIZE_TOLERANCE, drawingFor, firstSize } from '../profile-acts/sizeItUp';
 
 // Species characteristic data structure
 export interface PhysicalStats {
@@ -78,8 +81,13 @@ export interface SpeciesProfileData {
   // Without it every gate below would be dead on arrival.
   gradeBand?: 'K-2' | '3-5' | '6-8';
 
-  // Evaluation / identity passthrough
+  // Evaluation props, injected by the renderer (`supportsEvaluation`).
   instanceId?: string;
+  skillId?: string;
+  subskillId?: string;
+  objectiveId?: string;
+  exhibitId?: string;
+  onEvaluationSubmit?: (result: unknown) => void;
 
   // Styling
   themeColor?: string;        // Accent color based on category
@@ -122,6 +130,45 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
   // citation or any of the fact prose. reader-fit 15A/S6.
   const isPreReader = data.gradeBand === 'K-2';
 
+  // Size it up (PRINCIPLES.md principle 1): before the size shows, the child drags the animal to the size they think.
+  // The key is the profile's own height or length; with none code can read, there is no act and nothing is recorded.
+  const stats = data.physicalStats;
+  const trueSize = React.useMemo(
+    () => firstSize([[stats?.height, 'height'], [stats?.length, 'length'], [stats?.heightComparison, 'height']]),
+    [stats?.height, stats?.length, stats?.heightComparison],
+  );
+  const actDrawing = React.useMemo(() => drawingFor(data.commonName), [data.commonName]);
+  const [sizeResult, setSizeResult] = useState<SizeResult | null>(null);
+  const sizeShown = !trueSize || sizeResult !== null;
+  const resolvedInstanceId = data.instanceId || `species-profile-${data.commonName}`;
+
+  const { submitResult, hasSubmitted } = usePrimitiveEvaluation<SpeciesProfileMetrics>({
+    primitiveType: 'species-profile',
+    instanceId: resolvedInstanceId,
+    skillId: data.skillId,
+    subskillId: data.subskillId,
+    objectiveId: data.objectiveId,
+    exhibitId: data.exhibitId,
+    onSubmit: data.onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
+  });
+
+  const onSized = React.useCallback((r: SizeResult) => {
+    setSizeResult(r);
+    if (hasSubmitted || !trueSize) return;
+    submitResult(r.withinTolerance, r.score, {
+      type: 'species-profile',
+      commonName: data.commonName,
+      dimension: trueSize.dimension,
+      guessMetres: r.guessMetres,
+      trueMetres: r.trueMetres,
+      ratio: r.ratio,
+      withinTolerance: r.withinTolerance,
+      tolerance: SIZE_TOLERANCE,
+      sizeSource: trueSize.source,
+      sizeText: trueSize.text,
+    }, { guessMetres: r.guessMetres });
+  }, [hasSubmitted, trueSize, submitResult, data.commonName]);
+
   const aiPrimitiveData = React.useMemo(() => ({
     commonName: data.commonName,
     category,
@@ -131,12 +178,17 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
     factCount: data.interestingFacts?.length ?? 0,
     factTitles: (data.interestingFacts ?? []).map(f => f.title).join(', '),
     biologicalNiche: data.biologicalNiche ?? 'unknown',
+    // The size stays out of the tutor's hands until the child has sized it up.
+    sizeActive: trueSize !== null,
+    sizeAnswered: sizeResult !== null,
+    sizeGuessClose: sizeResult ? sizeResult.withinTolerance : null,
+    realSize: sizeShown ? (trueSize?.text ?? stats?.height ?? stats?.length ?? '') : 'hidden until the child answers',
   }), [data.commonName, category, data.gradeBand, data.diet, data.habitat,
-       data.interestingFacts, data.biologicalNiche]);
+       data.interestingFacts, data.biologicalNiche, trueSize, sizeResult, sizeShown, stats?.height, stats?.length]);
 
   const { sendText } = useLuminaAI({
     primitiveType: 'species-profile',
-    instanceId: data.instanceId || `species-profile-${data.commonName}`,
+    instanceId: resolvedInstanceId,
     primitiveData: aiPrimitiveData,
     gradeLevel: isPreReader ? 'kindergarten' : 'elementary',
   });
@@ -161,9 +213,14 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
       + `a card about the ${data.commonName}. `
       + `${isPreReader
         ? 'Say its name warmly, say one thing about it they can picture, and invite them to tap a picture or a fact to hear more.'
-        : 'Introduce it briefly and invite them to explore the sections.'}`,
+        : 'Introduce it briefly and invite them to explore the sections.'}`
+      + `${trueSize
+        ? ` First, ask them: "How big is the ${data.commonName}? Drag to make it as big as you think, next to the child." `
+          + 'Never say how big it really is, and never give a size or a comparison, until they have let go.'
+        : ''}`,
       { silent: true },
     );
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [sendText, isPreReader, data.commonName]);
 
   // Handle on-demand image generation
@@ -239,6 +296,21 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
             )}
           </div>
         </CardHeader>
+
+        {/* Size it up: the act comes before the profile's size. */}
+        {trueSize && (
+          <div className="p-6 pb-0 bg-slate-900/40">
+            <SizeItUp
+              name={data.commonName}
+              size={trueSize}
+              drawing={actDrawing}
+              preReader={isPreReader}
+              onDone={onSized}
+              say={(m) => sendText(m, { silent: true })}
+              comparison={stats?.heightComparison ?? null}
+            />
+          </div>
+        )}
 
         {/* Main Content Grid */}
         <CardContent className="grid grid-cols-1 lg:grid-cols-2 gap-6 p-6 bg-slate-900/40 backdrop-blur-xl">
@@ -333,7 +405,7 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
                       </AccordionTrigger>
                       <AccordionContent className="px-4 pb-4">
                         <div className="space-y-3">
-                          {data.physicalStats.height && (
+                          {sizeShown && data.physicalStats.height && (
                             <div className="flex items-start gap-3">
                               <div className="p-2 bg-white/5 rounded border border-white/10">
                                 <Ruler className={`w-4 h-4 ${colors.text}`} />
@@ -349,7 +421,7 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
                               </div>
                             </div>
                           )}
-                          {data.physicalStats.length && (
+                          {sizeShown && data.physicalStats.length && (
                             <div className="flex items-start gap-3">
                               <div className="p-2 bg-white/5 rounded border border-white/10">
                                 <Ruler className={`w-4 h-4 ${colors.text}`} />
