@@ -75,21 +75,26 @@ const POINTERS = /\b(left|right|top|bottom|middle|above|below|under|behind|betwe
 const PRAISE = /\b(great|good (job|try|work)|nice|well done|awesome|amazing|perfect|correct|yes|yay|bravo|almost|so close)\b/i;
 const JUDGES = /\b(wrong|mistake|incorrect|answer|screen|canvas|check button)\b/i;
 /** "one" is also a plain word ("each one", "one at a time"), and "the first sound" is what the child is asked about, not a place. */
-const PLAIN = /\b(each|every|this|that|which|another) one\b|\bone (more time|at a time|by one)\b|\b(first|middle|last) (sound|letter|word)\b/gi;
+/** "one" and "first" as plain words: "each one", "one ball at a time", "the one that", "look first, then". Never a count or a place. */
+const PLAIN = /\b(each|every|this|that|which|another|the) one\b|\bone( [a-z]+)? at a time\b|\bone (more time|by one|that)\b|\b(first|middle|last) (sound|letter|word)\b|\bfirst(?=\s*[,.;!]|\s*$|\s+then\b)/gi;
 const SHORT_FORMS = /['’](s|t|re|ll|ve|d|m)\b/gi;
 const COMMON = new Set(tokenize(`a an the and or to of in on it is are be that this these those with for from at as your you we let us lets i my me he she they them his her their
   what which who where when how do does did can will go goes put find look see say hear listen touch tap point move drag count try again now then next start slowly slow each every
   all both picture pictures word words sound sounds letter letters thing things one ones finger here there not have has make makes until stop let`));
 
 const words = (v: unknown): string[] => (typeof v === 'string' ? tokenize(v) : Array.isArray(v) ? v.flatMap(words) : v && typeof v === 'object' ? Object.values(v).flatMap(words) : []);
+/** A scene's field names, word by word: `ballsIn` is "balls" and "in". */
+const keysOf = (v: unknown): string[] => (v && typeof v === 'object' ? Object.entries(v).flatMap(([k, x]) => [...tokenize(k.replace(/([a-z])([A-Z])/g, '$1 $2')), ...keysOf(x)]) : []);
 const stem = (w: string) => w.replace(/(ies|es|s|ing|ed)$/, '');
 
 /**
  * Why a line may not be said on a problem, or null when it may. `secret`: every word the problem's goal, values and
  * solved screen hold. A word of theirs that the ask does not say may be the answer, or name one choice.
  */
-export function lineFault(say: string, ask: string, secret: readonly unknown[]): string | null {
+export function lineFault(say: string, ask: string, secret: readonly unknown[], seen: readonly unknown[] = []): string | null {
   const said = tokenize(say.replace(SHORT_FORMS, '')), asked = new Set(tokenize(ask).map(stem));
+  // What the tutor may already say: the game's name and what is on the screen before it is solved (`withoutAnswers`).
+  const named = new Set([...seen.flatMap(words), ...seen.flatMap(keysOf)].map(stem));
   if (!said.length) return 'empty';
   if (said.length > MAX_LINE_WORDS) return 'too long';
   if (/[[\]{}<>"“”]|\n/.test(say)) return 'not plain words';
@@ -101,7 +106,7 @@ export function lineFault(say: string, ask: string, secret: readonly unknown[]):
   const letter = said.find(w => w.length === 1 && w !== 'a' && w !== 'i' && !asked.has(w));
   if (letter) return `says the letter ${letter}`;
   const hidden = new Set(secret.flatMap(words).filter(w => w.length > 1 && !COMMON.has(w)).map(stem));
-  const told = said.find(w => !COMMON.has(w) && hidden.has(stem(w)) && !asked.has(stem(w)));
+  const told = said.find(w => !COMMON.has(w) && hidden.has(stem(w)) && !asked.has(stem(w)) && !named.has(stem(w)));
   return told ? `says "${told}", which the ask does not` : null;
 }
 
@@ -135,9 +140,9 @@ export function checkCard(draft: CardDraft, request: PlayCardRequest): { card: P
 }
 
 /** The browser's half: drops every line that holds a word of its problem's own answer or choices. */
-export function keepSafeLines(card: PlayCard, problem: (game: string, id: string) => { ask: string; secret: readonly unknown[] } | undefined): PlayCard {
+export function keepSafeLines(card: PlayCard, problem: (game: string, id: string) => { ask: string; secret: readonly unknown[]; seen?: readonly unknown[] } | undefined): PlayCard {
   return { ...card, games: card.games.map(g => ({ ...g, lines: g.lines.filter(l => {
-    const p = problem(g.game, l.problem), fault = p ? lineFault(l.say, p.ask, p.secret) : 'no such problem';
+    const p = problem(g.game, l.problem), fault = p ? lineFault(l.say, p.ask, p.secret, p.seen) : 'no such problem';
     if (fault) console.log(`[play card] left out a line of ${g.game}: ${fault}`);
     return !fault;
   }) })) };
