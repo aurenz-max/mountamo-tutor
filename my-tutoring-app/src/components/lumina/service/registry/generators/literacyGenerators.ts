@@ -42,7 +42,6 @@ import { generateFigurativeLanguageFinder } from '../../literacy/generate-figura
 // ============================================================================
 import { generatePoetryLab } from '../../literacy/generate-poetry-lab';
 import { generateReadAloudStudio } from '../../literacy/generate-read-aloud-studio';
-import { generateReadingRepairStudio } from '../../literacy/generate-reading-repair-studio';
 
 import { generateStoryPlanner } from '../../literacy/generate-story-planner';
 import { generateRevisionWorkshop } from '../../literacy/generate-revision-workshop';
@@ -66,12 +65,6 @@ import { generateYouAndMe } from '../../literacy/generate-you-and-me';
 import { generateStoryBridge } from '../../literacy/generate-story-bridge';
 import { generateStoryRibbon } from '../../literacy/generate-story-ribbon';
 import { generateOralSentenceStudio } from '../../literacy/generate-oral-sentence-studio';
-
-registerContextGenerator('reading-repair-studio', async (ctx) => ({
-  type: 'reading-repair-studio',
-  instanceId: ctx.instanceId,
-  data: await generateReadingRepairStudio(ctx),
-}));
 
 // ============================================================================
 // Wave 1: Writing — Paragraph Architect

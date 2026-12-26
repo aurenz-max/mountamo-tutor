@@ -1,5 +1,6 @@
 'use client';
 
+import { drawnSet } from '../../../things/things';
 import React, { useState, useCallback, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
 import {
   LuminaCard,
@@ -11,6 +12,7 @@ import {
   LuminaPanel,
   LuminaActionButton,
   dropZoneStateClass,
+  LuminaDrawn,
 } from '../../../ui';
 import {
   usePrimitiveEvaluation,
@@ -892,7 +894,7 @@ function PatternBuilderSurface({ data, className, runtimePlanItemId }: PatternBu
                 {Array.from({ length: shownCoreModel.glyphs.length / shownCoreModel.shape.length }, (_, g) => (
                   <span key={g} data-model-part className="flex gap-1 rounded-md border-2 border-amber-300/60 px-1.5 py-0.5">
                     {shownCoreModel.glyphs.slice(g * shownCoreModel.shape.length, (g + 1) * shownCoreModel.shape.length)
-                      .map((glyph, i) => <span key={i} className="text-2xl leading-none">{glyph}</span>)}
+                      .map((glyph, i) => <span key={i} className="text-2xl leading-none"><LuminaDrawn set={drawnSet(shownCoreModel.glyphs)} emoji={glyph} lift /></span>)}
                   </span>
                 ))}
               </div>
@@ -961,7 +963,7 @@ function PatternBuilderSurface({ data, className, runtimePlanItemId }: PatternBu
               <div className="flex items-center justify-center gap-2" data-lever="shape-model"
                 aria-label={`Like this: ${shownModel.names.join(', ')}`}>
                 <span className="mr-1 text-sm text-slate-400">Like this:</span>
-                {shownModel.glyphs.map((glyph, i) => <span key={i} className="text-2xl leading-none">{glyph}</span>)}
+                {shownModel.glyphs.map((glyph, i) => <span key={i} className="text-2xl leading-none"><LuminaDrawn set={drawnSet(shownModel.glyphs)} emoji={glyph} lift /></span>)}
               </div>
             )}
             {isOpenBuild ? (

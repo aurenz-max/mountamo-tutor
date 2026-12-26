@@ -1,5 +1,6 @@
 'use client';
 
+import { drawnThingsNamed } from '../things/things';
 import React, { useEffect, useRef, useState } from 'react';
 import { useCheckWhenDone } from '../hooks/useCheckWhenDone';
 import { ComparisonData } from '../types';
@@ -28,6 +29,7 @@ interface ComparisonPanelProps {
 export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
   const [image1, setImage1] = useState<string | null>(null);
   const [image2, setImage2] = useState<string | null>(null);
+  const [drawnPair, setDrawnPair] = useState(false);
   const [hoveredItem, setHoveredItem] = useState<1 | 2 | null>(null);
   const [selectedItem, setSelectedItem] = useState<1 | 2 | null>(null);
 
@@ -216,6 +218,10 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
     let mounted = true;
 
     const fetchImages = async () => {
+        // Our drawings when the library has both things, so no picture is made (PRINCIPLES.md 8).
+        const drawn = drawnThingsNamed([data.item1.name, data.item2.name]);
+        setDrawnPair(!!drawn);
+        if (drawn) { setImage1(drawn[0].src); setImage2(drawn[1].src); return; }
         if(!data.item1.visualPrompt || !data.item2.visualPrompt) return;
 
         const p1 = drawPicture({ show: data.item1.visualPrompt, aspectRatio: '1:1' });
@@ -231,7 +237,7 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
 
     fetchImages();
     return () => { mounted = false; };
-  }, [data.item1.visualPrompt, data.item2.visualPrompt]);
+  }, [data.item1.visualPrompt, data.item2.visualPrompt, data.item1.name, data.item2.name]);
 
   const handleItemClick = (itemNumber: 1 | 2) => {
     SoundManager.tap();
@@ -521,7 +527,7 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
           <div className="relative h-72 overflow-hidden bg-slate-900">
             <div className="absolute inset-0 transition-all duration-700 group-hover:scale-110">
               {image1 ? (
-                <img src={image1} alt={data.item1.name} className="w-full h-full object-cover opacity-80" />
+                <img src={image1} alt={data.item1.name} className={drawnPair ? 'w-full h-full object-contain p-6' : 'w-full h-full object-cover opacity-80'} />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-blue-900/40 to-slate-900 animate-pulse"></div>
               )}
@@ -597,7 +603,7 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
           <div className="relative h-72 overflow-hidden bg-slate-900">
             <div className="absolute inset-0 transition-all duration-700 group-hover:scale-110">
               {image2 ? (
-                <img src={image2} alt={data.item2.name} className="w-full h-full object-cover opacity-80" />
+                <img src={image2} alt={data.item2.name} className={drawnPair ? 'w-full h-full object-contain p-6' : 'w-full h-full object-cover opacity-80'} />
               ) : (
                 <div className="w-full h-full bg-gradient-to-br from-orange-900/40 to-slate-900 animate-pulse"></div>
               )}

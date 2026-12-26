@@ -17,7 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LIVE_SIGN_IN_CODE, LearnerDataNotAllowed, live_allowed
-from ...services.tutor_instructions import PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, tutor_rules
+from ...services.tutor_instructions import OPEN_ACTIVITY, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -372,6 +372,7 @@ class PrimitiveState:
     def __init__(self, preschool: bool = False) -> None:
         self.preschool = preschool
         self.pauses = 0  # cheers given, so the next one opens differently
+        self.said_for: Optional[str] = None  # the task whose child-agent line has been said at a pause
         self._state: Dict[str, Any] = {}
         # Signature of the state the model has already been shown. Seeded on
         # connect/switch because the scaffold in those announcements already
@@ -428,8 +429,11 @@ class PrimitiveState:
         live = self._state.get("liveRuntime")
         # The words useTeachingWorkspace.ts sends when changed work sits still.
         paused = self.preschool and "changed their work and has stopped" in text
-        cheer = for_a_pause(live, self.pauses) if paused else ""
+        item = str(((live or {}).get("task") or {}).get("itemId"))
+        cheer = for_a_pause(live, self.pauses, said=self.said_for == item) if paused else ""
         self.pauses += bool(cheer)
+        if cheer and missed_line(live):
+            self.said_for = item
         said = cheer or for_your_next_reply(live)
         if said:
             lines += f"\n  For your next reply: {said}"
@@ -602,10 +606,9 @@ def switch_tail(owns_opening: bool, from_type: str) -> str:
             "cue. If a cue is in this same message, say only that cue's quoted "
             "line; otherwise say nothing about this switch at all."
         )
-    return (
-        f"Greet the student briefly for this new activity. Keep it to one sentence. "
-        f"If relevant, connect to what they just finished in {from_type}."
-    )
+    # Principle 10 (PRINCIPLES.md): the new activity starts at once, like Cookie for Bear. The greeting this asked for
+    # ("Greet the student briefly... connect to what they just finished") was a turn about the lesson, not the game.
+    return OPEN_ACTIVITY
 
 
 def format_objectives(objectives: List[Dict]) -> str:
@@ -867,7 +870,7 @@ def build_lesson_system_instruction(
 **SESSION MODE: LESSON**
 You are tutoring a student through an entire lesson with multiple activities.
 As the student progresses, you will receive [PRIMITIVE SWITCH] messages when they
-move to a new activity: briefly acknowledge the new activity, then help with that one. A student working inside
+move to a new activity: start the new one at once (how each opens is in that message), then help with that one. A student working inside
 an activity is not addressing you — you will not hear about every move they make,
 and you are not meant to. Wait for them.
 
@@ -1264,14 +1267,11 @@ async def lumina_tutor_session(websocket: WebSocket):
                 greeting = (
                     f"The student is starting the lesson. Their first activity is: {primitive_type}\n\n"
                     f"{first_scaffold}\n\n"
-                    f"Greet the student warmly for this lesson and let them know you're here to help. "
-                    f"One or two short sentences."
+                    f"{OPEN_ACTIVITY}"
                 )
             else:
-                greeting = (
-                    "Greet the student warmly and let them know you're here to help them "
-                    "with this activity, in one short sentence."
-                )
+                # Principle 10: no "let them know you're here to help". The activity starts at once.
+                greeting = OPEN_ACTIVITY
             await text_queue.put(TextQueueEntry(text=greeting, end_of_turn=True))
             logger.info("Initial greeting prompt queued")
 

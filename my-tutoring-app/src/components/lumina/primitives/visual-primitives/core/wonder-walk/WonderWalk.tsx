@@ -1,4 +1,6 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { LuminaDrawn } from '../../../../ui';
+import { drawnSet } from '../../../../things/things';
 import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../../evaluation';
 import type { WonderWalkMetrics } from '../../../../evaluation/types';
 import { LuminaCard, LuminaCardContent, LuminaFeedbackCard } from '../../../../ui';
@@ -15,6 +17,9 @@ import type { WordWorld } from './wonderWalkWords';
 import { wonderWalkBoss, wonderWalkLevers } from './wonderWalk.boss';
 import type { AuthoredLever } from '../../../../service/agent-kit/levers';
 import { useAuthoredLevers } from '../../../../service/agent-kit/useAuthoredLevers';
+
+/** Our drawing of a basket (PRINCIPLES.md 7), or the emoji while the library has none. */
+const BASKET = drawnSet(['🧺']);
 
 /**
  * Wonder Walk — an agent-authored walk for a child who cannot read yet (Kindergarten).
@@ -206,7 +211,7 @@ const PlaceView: React.FC<PlaceViewProps> = ({ place, objects, size, home, rende
   const arrangement: Arrangement = place.kind === 'ten-frame' ? 'ten-frame' : place.arrangement;
   return (
     <div className={`flex flex-col p-2 ${frame}`}>
-      {place.kind === 'basket' && <span aria-hidden className="text-3xl select-none">🧺</span>}
+      {place.kind === 'basket' && <span aria-hidden className="text-3xl select-none"><LuminaDrawn set={BASKET} emoji="🧺" /></span>}
       <Arranged arrangement={arrangement} objects={objects} home={home} render={renderObject} />
     </div>
   );

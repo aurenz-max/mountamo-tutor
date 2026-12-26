@@ -10,7 +10,7 @@
  */
 import type { PartTriesAttempt } from '@/lib/studentAnalyticsAPI';
 import { aboutGame, aboutProblem, type Params } from './about';
-import { isPlayGame, subskillsOf } from './curriculumLinks';
+import { isPlayGame, subskillsFor } from './curriculumLinks';
 
 export interface SavedTry {
   /** When the activity ended, as saved. */
@@ -71,7 +71,7 @@ export function savedTries(attempts: readonly PartTriesAttempt[], canvas: Canvas
   return attempts.flatMap((a): SavedTry[] => {
     const base = { at: a.at, attempt: a.id, game: a.game || a.primitive_type || 'An activity' };
     const play = isPlayGame(a);
-    const skills = (about: readonly string[]) => (play ? Array.from(new Set(about.flatMap(subskillsOf))) : a.subskill_id ? [a.subskill_id] : []).map(id => `skill:${id}`);
+    const skills = (about: readonly string[]) => (play ? subskillsFor(about) : a.subskill_id ? [a.subskill_id] : []).map(id => `skill:${id}`);
     const rows = a.tries.length ? a.tries.map((t): Omit<SavedTry, 'at' | 'attempt' | 'game'> => {
       const gave = t.picked ?? t.gave;
       return { about: t.about ?? [...letterLabel(t), ...(a.game_id ? [`game:${a.game_id}`] : [])], ...(t.asked ? { asked: t.asked } : {}), ...(gave ? { gave } : {}),

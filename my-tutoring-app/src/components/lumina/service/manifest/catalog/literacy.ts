@@ -1926,55 +1926,18 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
 
   // ===== SPEAKING & LISTENING (SL) =====
   {
-    id: 'reading-repair-studio',
-    description: 'Grade 2 language arts reading foundations: self-correction and monitoring reading fluency. Students identify and correct their own word recognition errors using sentence context clues, checking the printed letters and rereading accurately. Read unfamiliar sentences before any model, replay their own recording, mark words to revisit, and reread. Distinguishes accurate first reading, independent repair, repair after support, and unresolved or uncertain readings.',
-    constraints: 'Core task notice_and_repair only. Generates three fresh, complete 5-8 word sentences for grade 2. The manifest must not supply sentences or intentional reading errors. Microphone required for audio evidence; partner-reading fallback is unscored. Provisional local practice feedback only: no adaptive mastery updates until child-voice calibration. No prosody or speed assessment. No error location or model is disclosed before independent checking ends.',
-    // L1 task routing is available before assessment calibration. This design
-    // prior does not enable adaptive scoring; supportsEvaluation stays false.
-    evalModes: [{
-      evalMode: 'notice_and_repair', label: 'Notice and Repair (Practice)', beta: 4.5, scaffoldingMode: 4,
-      challengeTypes: ['notice_and_repair'],
-      description: 'Read a fresh sentence, compare your own reading with the print, mark words to revisit and reread. Distinguish accurate first reading, independent repair and repair after help. Provisional local evidence only; no mastery updates.',
-    }],
-    supportsEvaluation: false,
-    tutoring: {
-      taskDescription: 'Quiet Grade 2 reading-checking practice, {{challengeType}}. Sentence {{challengeNumber}} of {{totalChallenges}}. '
-        + 'Current stage: {{stage}}; independent window open: {{independentWindowOpen}}; help recorded: {{supportRecorded}}; '
-        + 'support level: {{supportLevel}}. Recordings: {{recordingsCount}}, replays: {{replayCount}}, words marked by the child: {{selectedWordCount}}. '
-        + 'Assessment: {{assessmentStatus}}. Session complete: {{sessionComplete}}. These counts are actions, never proof of an error or repair. '
-        + 'The application owns recording, verdicts and advancement. You are a checking-strategy coach, never this activity\'s speech judge.',
-      contextKeys: ['challengeType', 'challengeNumber', 'totalChallenges', 'stage', 'independentWindowOpen',
-        'supportRecorded', 'supportLevel', 'recordingsCount', 'replayCount', 'selectedWordCount', 'assessmentStatus', 'sessionComplete'],
-      scaffoldingLevels: {
-        level1: 'Only after requested help is recorded: Look at every letter. Does the word you said match?',
-        level2: 'Only after requested help is recorded: Think about what the sentence means. Then check the letters, too. A word that makes sense still needs to match the print.',
-        level3: 'Only after requested help is recorded: Listen to your recording. Follow the printed words. Tap a word you want to check, look at all its letters, and read the whole sentence again.',
-      },
-      commonStruggles: [
-        { pattern: 'Child asks how to check the letters', response: 'When help is requested, remind them to look at every letter and compare with what they said. Do not identify a word for them.' },
-        { pattern: 'Child says a different word is fine because it makes sense', response: 'Meaning helps, and the spoken word also needs to match the printed letters. Do not invent a miscue or quote the sentence.' },
-        { pattern: 'Child asks how to use listening back or word marking', response: 'Explain how to replay their own recording, follow the print, and tap any word they want to revisit. Replaying or marking alone never proves correction.' },
-        { pattern: 'Child reports the recording could not be checked', response: 'Explain that the audio check is unsure. They can try again or continue without a score. Do not diagnose a reading error.' },
-      ],
-      aiDirectives: [
-        { title: 'QUIET INDEPENDENT CHECKING', instruction: 'Do not greet, introduce sentences, narrate context updates, react to marks or recordings, or speak on a new challenge. Remain silent during cold_read, recording and independent checking. No proactive hints. Missing state is not permission to speak. Never model, quote, complete or identify words in the printed sentence, even if raw lesson data includes it. Never infer miscue locations from counts.' },
-        { title: 'REQUESTED READING HELP', instruction: 'On [READING_HELP], support has already been recorded by the application. Speak only the checking tip supplied in that message, once, without a greeting or extra question. The explicit request is authoritative if the debounced context is older. It does not authorize a model reading, an answer, a verdict, or advancement.' },
-        { title: 'PROVISIONAL COMPLETION', instruction: 'On [ALL_COMPLETE], offer one brief encouragement for practicing careful checking, then stop. Never claim correct reading, independent repair, fluency, speed, or mastery. No accuracy or self-correction score is available to you. Optional reflection, help, replay and button taps are not evidence of correction.' },
-      ],
-    },
-  },
-  {
     id: 'read-aloud-studio',
     misconceptionScope: 'primitive',
     description:
       'Live-judged READ-ALOUD FLUENCY with a spoken Direct Instruction tutor. A short connected passage is '
       + 'split into single-breath lines and the child reads them ONE AT A TIME, out loud, into an open '
       + 'microphone; the tutor judges each read from the audio WORD BY WORD — a skipped, added or swapped word '
-      + 'is corrected, not waved through — and a credited read moves the lesson to the next line. Three '
+      + 'is corrected, not waved through — and a credited read moves the lesson to the next line. Four '
       + 'fluency identities: Read It (the child decodes the printed line COLD, with nothing spoken first), Phrase '
-      + 'and Read (the child marks phrase breaks, reads once, hears a suggested grouping and rereads), and Character '
+      + 'and Read (the child marks phrase breaks, reads once, hears a suggested grouping and rereads), Character '
       + 'Voice (the tutor models one character\'s line in that character\'s voice and the child reads it back '
-      + 'their way). Phrase planning is unscored page work; the activity commits the plan and the runtime owns progression. Requires '
+      + 'their way). A fourth, Read and Check, is self-correction: the child reads cold, checks the reading against the '
+      + 'print and rereads to fix a slip, with no wrong word named. Phrase planning is unscored page work; the activity commits the plan and the runtime owns progression. Requires '
       + 'a microphone. Perfect for grades 1-6 oral reading fluency.',
     constraints:
       'Best for grades 1-6. Requires the live tutor and a microphone. Judged lines are 3-8 words — the benched '
@@ -2022,6 +1985,10 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       { evalMode: 'accuracy', label: 'Read It (Tier 2)', beta: 3.0, scaffoldingMode: 1, challengeTypes: ['accuracy'], description: 'Decode the printed line COLD and read it aloud, every word in order. Nothing speaks it first.' },
       { evalMode: 'expression', label: 'Phrase and Read (Tier 3)', beta: 4.5, scaffoldingMode: 3, challengeTypes: ['expression'], affordances: { answers: ['manipulate', 'spoken'] }, description: 'Mark phrase breaks, read the line, hear a suggested phrasing model, and reread. Planning and expression receive coaching; only modeled reread word accuracy is scored.' },
       { evalMode: 'dialogue', label: 'Character Voice (Tier 4)', beta: 5.5, scaffoldingMode: 4, challengeTypes: ['dialogue'], description: 'The tutor models one character\'s line in that character\'s voice; the child reads it back their way.' },
+      // From reading-repair-studio (2026-12-26, principle 6): its notice-and-repair practice judged reading on the page;
+      // here every read is the tutor's verdict. β is accuracy's cold read plus the monitoring it adds (reading-repair
+      // carried 4.5 for the same act).
+      { evalMode: 'repair', label: 'Read and Check (Tier 3)', beta: 4.0, scaffoldingMode: 3, challengeTypes: ['repair'], description: 'Self-correction and monitoring: read the printed line COLD, check it against the print, and reread to fix any word that does not match. The tutor never names the wrong word, so a right reread is the child\'s own repair; outcomes record accurate first reads, independent repairs, repairs after help and unresolved lines.' },
     ],
     supportsEvaluation: true,
   },

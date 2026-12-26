@@ -77,10 +77,9 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   (`LiveRuntimeSurface`) are never disabled while the tutor talks; pressing one cuts the tutor off. `checkFetch` aborts
   any answer check after 20 s (`CHECK_TIMEOUT_MS`), so a slow judge cannot hold the lesson. The scan's rule 3 also
   matches `isAudioPlaying` and `tutorAudible`.
-- **Sweep:** done 12-26: the Next/Try again block (the one Chris hit), Reading Repair's "I'm done checking" during a
-  tip. Left on purpose: Letter Workshop, Practice Problem and Theme Statement disable Check only while their own judge
-  reads the same work (bounded now), and Reading Repair's mic waits for a spoken tip to end (it would record the
-  tutor). Open: controls disabled on `loading` that the scan does not catch.
+- **Sweep:** done 12-26: the Next/Try again block (the one Chris hit). Left on purpose: Letter Workshop, Practice
+  Problem and Theme Statement disable Check only while their own judge reads the same work (bounded now). Open:
+  controls disabled on `loading` that the scan does not catch.
 
 ### 4. Scaffold in small steps
 
@@ -121,9 +120,15 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   canvas that uses it.
 - **Applies to:** every voice canvas, every native primitive that hears the child, letter and sound canvases.
 - **Enforced by:** `lumina.answer` and the literacy answer forms (`canvasLiteracy.ts`); boss framework
-  (`/review-live-wiring`).
-- **Sweep:** Soft Voice, Big Voice moved to the decisions model (PR 26). Open: `principles-scan.mjs --list=6` finds only
-  Soft Voice, Big Voice still reading the mic level on the page; confirm it only shows the level and never decides.
+  (`/review-live-wiring`); the canvas gate refuses a play where heard words met the goal (`wordsIssues` in
+  `agent-kit/canvas/stage.ts`, both authors). Heard words may move a canvas's world; they never meet `lumina.goal`.
+- **Sweep:** done 12-26. Soft Voice, Big Voice moved to the decisions model (PR 26) and only draws the mic level.
+  Tell Puppy, Copy Kitty and Count Out Loud no longer credit words they matched themselves; the tutor judges the said
+  answer, and Tell Puppy and Copy Kitty list three wrong answers per problem so the decisions model hears them blind
+  too. Reading Repair Studio, which compared two model transcripts with the print on the page, is retired: its
+  read-check-fix practice is read-aloud-studio's `repair` mode (Read and Check), where the tutor judges every read and
+  never names the wrong word. The Azure word judge (`useSpokenWordCapture`, `useVoiceAnswer`) is used only by the voice
+  benches, by no primitive. Open: nothing known; `principles-scan.mjs --list=6` and the canvas gate catch new cases.
 
 ### 7. One Lumina look, chosen by what is being taught
 
@@ -142,9 +147,12 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Enforced by:** `CANVAS_STYLE` and `styleNotes` (advisory); `/draw-picture` blind naming.
 - **Sweep:** library restyled, 277 activities moved, toy machines replaced (PR 206), whole-body children (PR 205), day
   sky (PR 203). Open: a new canvas can still reach Chris off-look (Tadpole to Frog, 12-26), so every new or changed
-  canvas is compared with an approved one (Digger Scoops, Biscuits for the Dog) before it is shown. 194
-  native primitive files contain emoji (`principles-scan.mjs --list=7`); audit which are pictures of things and swap
-  those for library drawings.
+  canvas is compared with an approved one (Digger Scoops, Biscuits for the Dog) before it is shown.
+  Native primitives: most emoji already go through `LuminaDrawn` (the 194 raw hits were mostly badge icons and data
+  that is drawn downstream). Swapped 12-26: Pattern Builder's model, Wonder Walk's basket, Vehicle Design Studio's
+  test run, Engine Explorer, the town map's place pins, the Earth and Moon slider labels. Open: 62 files with an emoji
+  picture of a thing the library draws and no drawing step (`principles-scan.mjs --list=7`), each to be read and
+  swapped (`/primitive`); badge icons there move to the kit's icons, not to drawings.
 
 ### 8. Use the picture library wherever a picture appears
 
@@ -154,9 +162,16 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Rule:** any activity that shows a thing shows the library's drawing of it, moving where movement helps and still
   where the child is counting or choosing. A generated image is made only when no drawing fits, and is kept.
 - **Applies to:** every native primitive with pictures, knowledge check, media player, profiles, sorters, food webs.
-- **Enforced by:** `things.test.ts` for canvases. Nothing for native primitives.
-- **Sweep:** canvases, media player (PR 221) and knowledge check for excavators (PR 220) done. Open, in order: knowledge
-  check for every topic the library covers, Machine/Organism/Species profiles, Classification Sorter, Food Web Builder.
+- **Enforced by:** `things.test.ts` for canvases; `things/pictures.guard.test.ts` (in `npm run gates`): an activity
+  that asks the image model must look in the library first, or be listed there with its reason. Measured by
+  `principles-scan.mjs` (principle 8). The library step for a named thing is `LuminaSubjectPicture` (one thing) or
+  `useNamedDrawings` (things shown together, all or none), matched by the drawing's whole name (`drawnThingNamed`).
+- **Sweep:** done: canvases, media player (PR 221), knowledge check part questions for 29 things (machines, animals,
+  plants, volcano, house, lighthouse; PR 220 and 12-26), Machine, Organism and Species profiles, Compare and
+  Contrast, Comparison Panel, Classification Sorter and Food Web Builder (12-26). Open: Image Panel places labels on a
+  made picture; the library views carry part positions, so a thing with views can use them (`/primitive`). Food webs
+  and sorters show drawings only when every living thing has one: grass, hawk, berries and bacteria are the common
+  gaps (`/draw-picture`). The other 9 activities in the guard's list make scenes, not one thing.
 
 ### 9. Records say what really happened
 
@@ -176,7 +191,13 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Rule:** upbeat, short turns, the activity starts at once; no talking about itself, no open "tell me about" openers.
 - **Applies to:** every tutor instruction set (`backend/app/services/tutor_instructions.py`), every canvas and
   primitive's tutor card.
-- **Sweep:** open: compare every card's opening with Cookie for Bear's and shorten the ones that differ.
+- **Enforced by:** `OPEN_ACTIVITY` (`tutor_instructions.py`) writes the first turn of every activity that has no
+  script of its own, at session start and at every switch; `openings.guard.test.ts` (in the local gate) refuses
+  catalog text or a tutor card that asks for a greeting, a welcome or a "tell me about" opener.
+- **Sweep:** done 12-26: the session-start and switch turns asked Pip to "greet the student warmly and let them know
+  you're here to help"; nine catalog lines asked for a greeting or a welcome. Canvas asks already open the Cookie for
+  Bear way ("X wants Y. Do Z."; none asks "tell me about"). Open: a Live session to hear the new first turn (Chris
+  runs it), and the 51 preschool canvas asks over 12 words if a session shows them too long.
 
 ## How the work runs (process principles)
 

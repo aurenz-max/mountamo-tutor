@@ -61,9 +61,11 @@ export function studioItems(lines: ReadAloudLineLike[], mode: ReadAloudMode): St
     const source = lines[Number(item.id.slice(5)) - 1];
     const modelGroups = phraseGroupsFor(source);
     if (mode !== 'expression') return [{ ...item, lineId: item.id, modelGroups,
-      actionContract: { id: mode, label: mode === 'accuracy' ? 'Read it' : 'Character voice',
+      actionContract: { id: mode, label: mode === 'accuracy' ? 'Read it' : mode === 'repair' ? 'Read and check' : 'Character voice',
         icon: '1', answerKind: 'voice', instruction: mode === 'accuracy'
-          ? 'Read the line aloud.' : 'Listen, then read in the character’s voice.',
+          ? 'Read the line aloud.' : mode === 'repair'
+            ? 'Read the line aloud. Check every word against the print, and fix any word that does not match.'
+            : 'Listen, then read in the character’s voice.',
         checkingInstruction: 'Listening to your reading.' } }];
     return (['mark', 'first_read', 'reread'] as const).map((step): StudioItem => ({
       ...item, id: `${item.id}-${step}`, lineId: item.id, step, modelGroups,

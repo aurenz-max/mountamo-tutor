@@ -11,8 +11,7 @@ import {
   LuminaCardTitle,
   LuminaButton,
   LuminaBadge,
-  surface,
-} from '../../../ui';
+  surface, LuminaSubjectPicture, useSubjectDrawing } from '../../../ui';
 import { SoundManager } from '../../../utils/SoundManager';
 
 // ============================================================================
@@ -110,6 +109,7 @@ interface MachineProfileProps {
 }
 
 const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' }) => {
+  const drawing = useSubjectDrawing(data.machineName);
   const [imageError, setImageError] = useState(false);
   const [isLoadingImage, setIsLoadingImage] = useState(false);
   const [generatedImageUrl, setGeneratedImageUrl] = useState<string | null>(null);
@@ -200,8 +200,10 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
 
           {/* Left Column: Image & How It Works */}
           <div className="space-y-4">
-            {/* Image Section */}
-            {isLoadingImage ? (
+            {/* Image Section: our drawing when the library has one, else the picture made on request */}
+            {drawing ? (
+              <SpotlightCard color={colors.rgb}><div className="rounded-xl overflow-hidden bg-black/40 border border-white/10"><LuminaSubjectPicture name={data.machineName} className="h-72" /></div></SpotlightCard>
+            ) : isLoadingImage ? (
               <SpotlightCard color={colors.rgb}>
                 <div className="glass-panel rounded-xl flex flex-col items-center justify-center min-h-[300px] p-8">
                   <div
