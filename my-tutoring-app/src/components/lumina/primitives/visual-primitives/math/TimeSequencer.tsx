@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useCallback, useMemo, useRef, useEffect, useLayoutEffect } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { Button } from '@/components/ui/button';
 import {
   LuminaCard,
@@ -817,6 +818,17 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
     }
   }, [currentChallenge, orderedEvents, selectedPeriod, selectedEvent, durationAnswer, scheduleAnswer]);
 
+  // PRINCIPLES.md 2: a tapped choice is the answer and checks itself; an order that is right checks itself, and a wrong
+  // one waits for Check (a wrong try is never judged automatically).
+  const ordering = currentChallenge?.type === 'sequence-events' || currentChallenge?.type === 'clock-sequence'
+    || currentChallenge?.type === 'duration-order';
+  useCheckWhenDone({
+    work: [orderedEvents, selectedPeriod, selectedEvent, durationAnswer, scheduleAnswer], finished: canCheck,
+    right: ordering && JSON.stringify(orderedEvents) === JSON.stringify(currentChallenge?.correctOrder),
+    judgeWrong: !!currentChallenge && !ordering, closed: isCurrentChallengeCorrect || closed,
+    check: () => { if (!learnerBlocked()) handleCheckAnswer(); },
+  });
+
   // ── Stable shuffle for sequence events ────────────────────────────
   const shuffledEvents = useMemo(() => {
     const events = [...(currentChallenge?.events || [])];
@@ -1270,8 +1282,8 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
                 </div>
               )}
 
-              {/* Check; the runtime moves on, so there is no Next. */}
-              {!isCurrentChallengeCorrect && (
+              {/* Check for an order only (a tap checks itself); the runtime moves on, so there is no Next. */}
+              {!isCurrentChallengeCorrect && ordering && (
                 <div className="flex items-center justify-center gap-3">
                   <LuminaActionButton
                     action="check"

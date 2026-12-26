@@ -77,7 +77,7 @@ it('a credited spoken answer shows the credited choice, and the next challenge s
   expect(screen.getByText("Yes, that's right!")).toBeTruthy();
   h.dispatch('advance'); h.confirmVisible();
   expect(h.state().task!.itemId).toBe('t2');
-  h.press('Night'); h.press(/check/i);
+  h.press('Night'); (h.settle(0), h.pressIfShown(/check/i));
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 
@@ -85,7 +85,7 @@ it.each(SPOKEN)('%s: a tap after a spoken answer is checked by the activity and 
   const h = mount(mode, [c]);
   h.say(right);
   expect(h.state().task!.workspace!.pendingResponse).toBeDefined();
-  h.press(tap); h.press(/check/i);
+  h.press(tap); (h.settle(0), h.pressIfShown(/check/i));
   expect(h.state().task!.evidence.correctness).toBe('correct');
   expect(h.state().task!.workspace!.pendingResponse).toBeUndefined();
 });
@@ -93,7 +93,7 @@ it.each(SPOKEN)('%s: a tap after a spoken answer is checked by the activity and 
 it('a correct tap is recorded once, though onSolved fires for it too', async () => {
   seam.evaluationContext = { lesson: 'test' };
   const h = mount('before-after', [BEFORE]);
-  h.press('Eat breakfast'); h.press(/check/i);
+  h.press('Eat breakfast'); (h.settle(0), h.pressIfShown(/check/i));
   h.dispatch('advance'); h.confirmVisible();
   expect(h.state().status).toBe('completed');
   await flushScoring();

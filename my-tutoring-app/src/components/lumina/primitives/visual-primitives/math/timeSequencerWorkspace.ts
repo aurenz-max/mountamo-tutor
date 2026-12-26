@@ -3,7 +3,7 @@
  * and the scene, which the boss (`timeSequencer.boss.ts`), the component, the levers and the tests read.
  *
  * A one-choice challenge (a time of day, the card before or after, which takes longer, the activity at a schedule time)
- * may be said aloud: the boss hands the tutor its key (`timeKey`), and a tap and Check is still checked by the activity.
+ * may be said aloud: the boss hands the tutor its key (`timeKey`), and a tap is still checked by the activity, at once.
  * An order (sequence-events, clock-sequence) is several answers at once: it has no key, and the tutor is never handed
  * `correctOrder` or the clock hours.
  *
