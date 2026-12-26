@@ -50,6 +50,7 @@ import {
   type TelescopeLeverState,
 } from './telescopeLevers';
 import { telescopeSimulatorBoss } from './telescopeSimulator.boss';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (single source of truth; the generator imports them)
@@ -540,7 +541,7 @@ const TelescopeSimulatorSurface = ({ data, className, runtimePlanItemId }: Teles
   return (
     <LuminaCard className={className}>
       <LuminaCardHeader>
-        <LuminaCardTitle>{`🔭 ${title || 'Telescope Simulator'}`}</LuminaCardTitle>
+        <LuminaCardTitle><LuminaIcon text="🔭" /> {title || 'Telescope Simulator'}</LuminaCardTitle>
         {!done && item && (
           <LuminaSectionLabel accent="cyan" size="sm">
             {`${MODE_LABEL[item.mode]} · item ${Math.min(currentIndex, items.length - 1) + 1} of ${items.length}`}

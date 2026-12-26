@@ -55,6 +55,7 @@ import { withWorkspaceOnly } from '../../../components/live-activity/runtime/wit
 import { useWorkspaceRunner, type TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -342,7 +343,7 @@ function renderMenuPictures(options: readonly MeasurableAttribute[], dropped: Me
       {options.map(a => (
         <span key={a} data-option={a} data-dropped={a === dropped} aria-label={ATTRIBUTE_CHILD_FORM[a]}
           className={`flex h-14 w-14 items-center justify-center rounded-xl border border-white/20 bg-white/5 text-3xl ${
-            a === dropped ? 'opacity-20 grayscale' : ''}`}>{MENU_PICTURE[a]}</span>
+            a === dropped ? 'opacity-20 grayscale' : ''}`}><LuminaIcon text={MENU_PICTURE[a]} /></span>
       ))}
     </div>
   );

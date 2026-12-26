@@ -12,6 +12,8 @@ import OrganismCard from '../primitives/visual-primitives/biology/OrganismCard';
 import ClassificationSorter from '../primitives/visual-primitives/biology/ClassificationSorter';
 import FoodWebBuilder from '../primitives/visual-primitives/biology/FoodWebBuilder';
 import CompareContrast from '../primitives/visual-primitives/biology/CompareContrast';
+import PhaseSummaryPanel from '../components/PhaseSummaryPanel';
+import { LuminaBadge, LuminaIcon } from '../ui';
 import { PartPicture } from '../primitives/problem-primitives/PartPicture';
 import { askableThings, partQuestions } from '../things/partQuestions';
 
@@ -61,6 +63,17 @@ export default function PictureLab() {
       <CompareContrast data={compare} />
       <ClassificationSorter data={sorter} />
       <FoodWebBuilder data={web} />
+      {/* Mode badges and the end-of-activity summary draw their pictures (LuminaIcon). */}
+      <div className="flex flex-wrap gap-3 text-slate-200" data-lab="badges">
+        {['🧲 Magnet test', '🚀 Rocket Builder', '🧱 Build', '🌋 Kitchen volcano', '🐸 Build Hops', '🔭 Telescope', '🧊 Solid', '🌀 Orbits'].map(t => (
+          <LuminaBadge key={t} className="text-sm"><LuminaIcon text={t} /></LuminaBadge>
+        ))}
+      </div>
+      <PhaseSummaryPanel animate={false} overallScore={83} phases={[
+        { label: 'Magnet test', score: 100, attempts: 1, firstTry: true, icon: '🧲', accentColor: 'amber' },
+        { label: 'Plant needs', score: 67, attempts: 3, firstTry: false, icon: '🌱', accentColor: 'emerald' },
+        { label: 'Fly the trip', score: 80, attempts: 2, firstTry: false, icon: '🚁', accentColor: 'blue' },
+      ]} />
       {/* Knowledge Check picture questions: one per thing, the first of its questions. */}
       <div className="grid grid-cols-3 gap-6">
         {askableThings().map(thing => {

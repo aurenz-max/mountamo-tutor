@@ -33,6 +33,7 @@ import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import { usePhaseResults, type PhaseConfig, practiceScore } from '../../../hooks/usePhaseResults';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../utils/SoundManager';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -564,7 +565,7 @@ function StrategyExemplarStrip({ strategies, avoid, lever }: {
           return (
             <div key={strat} className="bg-slate-800/20 rounded-lg p-2 border border-white/5" data-option-picture={strat}>
               <p className="text-center text-[11px] text-slate-400 mb-1 font-medium">
-                {STRATEGY_INFO[strat]?.icon} {STRATEGY_INFO[strat]?.label} · {example.equation}
+                <LuminaIcon text={STRATEGY_INFO[strat]?.icon} /> {STRATEGY_INFO[strat]?.label} · {example.equation}
               </p>
               <div className="scale-90 origin-top">
                 <StrategyVisualization strategy={strat} problem={example} hopsRevealed={999} />
@@ -591,7 +592,7 @@ function StrategyDescriptionList({
       {unique.map((strat) =>
         descriptions[strat] ? (
           <div key={strat} className="flex items-start gap-2">
-            <span className="text-sm">{STRATEGY_INFO[strat]?.icon}</span>
+            <span className="text-sm"><LuminaIcon text={STRATEGY_INFO[strat]?.icon} /></span>
             <span className="text-slate-300 text-xs">
               <span className="font-medium text-slate-200">{STRATEGY_INFO[strat]?.label}:</span>{' '}
               {descriptions[strat]}
@@ -915,7 +916,7 @@ function StrategyPickerSurface({ data, className, runtimePlanItemId }: StrategyP
             </LuminaBadge>
             {currentChallenge && (
               <LuminaBadge accent="cyan" className="text-xs">
-                {CHALLENGE_TYPE_CONFIG[currentChallenge.type]?.icon}{' '}
+                <LuminaIcon text={CHALLENGE_TYPE_CONFIG[currentChallenge.type]?.icon} />{' '}
                 {CHALLENGE_TYPE_CONFIG[currentChallenge.type]?.label}
               </LuminaBadge>
             )}
@@ -1074,7 +1075,7 @@ function StrategyPickerSurface({ data, className, runtimePlanItemId }: StrategyP
                         setChosen({ challengeId: currentChallenge.id, strategy: strat });
                       }}
                     >
-                      <span className="text-xl">{info.icon}</span>
+                      <span className="text-xl"><LuminaIcon text={info.icon} /></span>
                       <span className="text-xs">{info.label}</span>
                     </Button>
                   );

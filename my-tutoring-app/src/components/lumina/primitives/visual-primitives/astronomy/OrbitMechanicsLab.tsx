@@ -50,6 +50,7 @@ import {
   type OrbitLeverState,
 } from './orbitLevers';
 import { orbitMechanicsLabBoss } from './orbitMechanicsLab.boss';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (single source of truth; the generator imports them)
@@ -590,7 +591,7 @@ const OrbitMechanicsLabSurface = ({ data, className, runtimePlanItemId }: OrbitM
   return (
     <LuminaCard className={className}>
       <LuminaCardHeader>
-        <LuminaCardTitle>{`🚀 ${title || 'Orbit Mechanics Lab'}`}</LuminaCardTitle>
+        <LuminaCardTitle><LuminaIcon text="🚀" /> {title || 'Orbit Mechanics Lab'}</LuminaCardTitle>
         {!done && item && !isPre && (
           <LuminaSectionLabel accent="cyan" size="sm">
             {`${MODE_LABEL[item.mode]} · item ${Math.min(currentIndex, items.length - 1) + 1} of ${items.length}`}

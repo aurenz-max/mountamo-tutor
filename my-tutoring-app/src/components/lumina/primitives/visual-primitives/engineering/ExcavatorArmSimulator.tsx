@@ -17,6 +17,7 @@ import {
 } from '../../../ui';
 import { ReadMeButton } from '../../shared/ReadMeButton';
 import { useWorkspacePipSurface } from '../../../pip/useWorkspacePipSurface';
+import { LuminaIcon } from '../../../ui';
 
 /**
  * Excavator Arm Simulator — "Dig Site Job Board"
@@ -816,7 +817,7 @@ const ExcavatorArmSimulator: React.FC<ExcavatorArmSimulatorProps> = ({ data, cla
 
     if (layout.maxDigs !== null && digsUsed >= layout.maxDigs) {
       SoundManager.invalid();
-      toast('⛽ Out of fuel — no digs left!');
+      toast('Out of fuel — no digs left!');
       return;
     }
     if (bucketLoadRef.current.length >= bucketSize) {
@@ -915,7 +916,7 @@ const ExcavatorArmSimulator: React.FC<ExcavatorArmSimulatorProps> = ({ data, cla
       } else {
         setSpilledUnits(prev => prev + load.length);
         SoundManager.invalid();
-        toast('💨 Missed the truck! That load spilled');
+        toast('Missed the truck! That load spilled');
       }
     } else {
       SoundManager.snap();
@@ -1263,7 +1264,7 @@ const ExcavatorArmSimulator: React.FC<ExcavatorArmSimulatorProps> = ({ data, cla
         ctx.fillStyle = load >= goal ? '#34D399' : '#FBBF24';
         ctx.font = 'bold 13px sans-serif';
         ctx.textAlign = 'center';
-        ctx.fillText(`🚚 ${load} / ${goal}`, BED_X0 + BED_W / 2, BED_TOP_Y - 12);
+        ctx.fillText(`${load} / ${goal}`, BED_X0 + BED_W / 2, BED_TOP_Y - 12);
         ctx.textAlign = 'start';
       }
 
@@ -1677,7 +1678,7 @@ const ExcavatorArmSimulator: React.FC<ExcavatorArmSimulatorProps> = ({ data, cla
       {/* Header */}
       <div className="flex items-center gap-4 mb-6">
         <div className="w-12 h-12 rounded-xl bg-slate-800/60 flex items-center justify-center border border-amber-500/30 shadow-lg">
-          <span className="text-2xl">🏗️</span>
+          <span className="text-2xl"><LuminaIcon text="🏗️" /></span>
         </div>
         <div>
           <h3 className="text-2xl font-bold text-white tracking-tight">{title}</h3>
@@ -1753,7 +1754,7 @@ const ExcavatorArmSimulator: React.FC<ExcavatorArmSimulatorProps> = ({ data, cla
           <div className="flex items-center gap-2">
             <span className="text-slate-400 text-xs font-mono">Fuel:</span>
             {Array.from({ length: layout.maxDigs }, (_, i) => (
-              <span key={i} className={`text-base ${i < layout.maxDigs! - digsUsed ? '' : 'opacity-20 grayscale'}`}>⛽</span>
+              <span key={i} className={`text-base ${i < layout.maxDigs! - digsUsed ? '' : 'opacity-20 grayscale'}`}><LuminaIcon text="⛽" /></span>
             ))}
             <span className="text-slate-500 text-xs">({Math.max(0, layout.maxDigs - digsUsed)} digs left)</span>
           </div>
@@ -1788,7 +1789,7 @@ const ExcavatorArmSimulator: React.FC<ExcavatorArmSimulatorProps> = ({ data, cla
           <div className="bg-amber-500/10 border border-amber-500/30 rounded-lg p-4 space-y-2">
             <div className="flex items-start gap-2">
               <div className="flex-1 space-y-1">
-                <p className="text-amber-300 text-sm font-medium">⛽ Out of fuel — and the truck isn&apos;t full yet.</p>
+                <p className="text-amber-300 text-sm font-medium"><LuminaIcon text="⛽" /> Out of fuel — and the truck isn&apos;t full yet.</p>
                 <p className="text-slate-400 text-xs">Every scoop has to be a FULL one. Sink the bucket until the bite meter reads 100%, then dig.</p>
               </div>
               <LuminaReadAloud

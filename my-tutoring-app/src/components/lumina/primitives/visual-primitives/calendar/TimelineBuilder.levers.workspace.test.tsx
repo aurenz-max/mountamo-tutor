@@ -81,7 +81,9 @@ it('daily: reversed pulls the arrow, then the day-part pictures; the next item o
   expect(String(h.state().task!.demand.onScreen)).toMatch(/from Morning \(earlier, flagged\).*to Bedtime \(later\)/);
   expect(nextLever(h.state().task!.workspace!.levers!, 'reversed')).toBe('time_ruler');
   expect(h.dispatch('pull_lever', { lever: 'time_ruler' }).status).toBe('committed');
-  expect(q(h, '[data-lever="ruler-mark"]').map(m => m.textContent)).toEqual(['🌅morning', '☀️middle of the day', '🌇evening', '🌙night']);
+  // Each day part is our drawing beside its words (PRINCIPLES.md 7).
+  expect(q(h, '[data-lever="ruler-mark"]').map(m => m.textContent)).toEqual(['morning', 'middle of the day', 'evening', 'night']);
+  expect(q(h, '[data-lever="ruler-mark"] img').map(m => m.getAttribute('data-thing'))).toEqual(['sunrise', 'sun', 'city-sunset', 'moon']);
   expect(noEvent(DAILY, JSON.stringify(h.state().task!.demand.onScreen))).toBe(true);
   h.dispatch('retry');
   place(h, inOrder(DAILY));

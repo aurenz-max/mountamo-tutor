@@ -48,6 +48,7 @@ import {
   NO_LEVERS, OWN_WEIGHT_LEVER, OWN_WEIGHT_LINE, ROCKET_LEVERS, type RocketLeverState,
 } from './rocketLevers';
 import { rocketBuilderBoss } from './rocketBuilder.boss';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (single source of truth; the generator imports them)
@@ -489,7 +490,7 @@ const RocketBuilderSurface = ({ data, className, runtimePlanItemId }: RocketBuil
           {LIFT_CHOICES.map((c, i) => (
             <LuminaAnswerChoice key={c} aria-label={LIFT_TEXT[c]} state={optionState(i)} disabled={closed}
               className="flex items-center justify-center gap-2 p-3 font-semibold" onClick={() => tap(i)}>
-              <span aria-hidden="true" className="text-2xl">{c === 'lifts' ? '🚀⬆' : '🚀▁'}</span>
+              <span aria-hidden="true" className="text-2xl"><LuminaIcon text={c === 'lifts' ? '🚀⬆' : '🚀▁'} /></span>
               <span>{LIFT_TEXT[c]}</span>
             </LuminaAnswerChoice>
           ))}
@@ -540,7 +541,7 @@ const RocketBuilderSurface = ({ data, className, runtimePlanItemId }: RocketBuil
   return (
     <LuminaCard className={className}>
       <LuminaCardHeader>
-        <LuminaCardTitle>{`🚀 ${title || 'Rocket Builder'}`}</LuminaCardTitle>
+        <LuminaCardTitle><LuminaIcon text="🚀" /> {title || 'Rocket Builder'}</LuminaCardTitle>
         {!done && item && !isPre && (
           <LuminaSectionLabel accent="cyan" size="sm">
             {`${MODE_LABEL[item.mode]} · item ${Math.min(currentIndex, items.length - 1) + 1} of ${items.length}`}
