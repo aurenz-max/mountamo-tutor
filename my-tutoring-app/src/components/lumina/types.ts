@@ -423,7 +423,11 @@ export type VisualPrimitiveType =
   | 'alphabet-sequence'
   | 'rhyming-pairs'
   | 'sight-word-card'
-  | 'sound-sort';
+  | 'sound-sort'
+  | 'part-picture';
+
+/** One of Lumina's drawings whose parts are the choices of the question (`things/partQuestions.ts`). */
+export interface PartPictureData { thing: string; view: 'parts' | 'inside' }
 
 export interface VisualPrimitive {
   type: VisualPrimitiveType;
@@ -434,7 +438,8 @@ export interface VisualPrimitive {
     | AlphabetSequenceData
     | RhymingPairsData
     | SightWordCardData
-    | SoundSortData;
+    | SoundSortData
+    | PartPictureData;
 }
 
 export interface KnowledgeCheckData {
