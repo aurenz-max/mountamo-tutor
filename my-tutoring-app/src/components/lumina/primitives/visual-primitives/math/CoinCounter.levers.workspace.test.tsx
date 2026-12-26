@@ -35,7 +35,8 @@ const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string,
 const write = (h: WorkspaceHarness, name: string, text: string) => act(() => {
   fireEvent.change(h.view.getByRole('spinbutton', { name }), { target: { value: text } });
 });
-const check = (h: WorkspaceHarness) => h.press('Check Answer');
+// A tapped coin checks itself at once; a typed amount or a wrong build waits for Check.
+const check = (h: WorkspaceHarness) => { h.settle(0); h.pressIfShown('Check Answer'); };
 /** What a refused pull must leave alone (the runtime revision may still move). */
 const unchanged = (h: WorkspaceHarness) => JSON.stringify({ d: demand(h), l: levers(h), a: attempts(h), html: h.view.container.innerHTML });
 

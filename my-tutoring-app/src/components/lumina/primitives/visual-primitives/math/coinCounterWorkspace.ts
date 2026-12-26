@@ -4,7 +4,7 @@
  *
  * A count that is not enacted (every mixed count, a like count from Grade 2), a compare and a make-change ask for one
  * amount or one group, so each may also be said aloud: the boss hands the tutor its key (`coinKey`), and a typed or
- * tapped answer and Check is still checked by the activity. Identify (the question names the coin, so the answer is
+ * tapped answer is still checked by the activity (a tap at once, a typed one on Check). Identify (the question names the coin, so the answer is
  * which drawn coin), the Kindergarten and Grade 1 like counts (tapping or tagging every coin is part of the answer,
  * contract R9/R11) and the builds have no key. The scene never states a total, the group with more money, the change
  * or which coin to tap.
