@@ -280,7 +280,7 @@ export function usePrimitiveEvaluation<TMetrics extends PrimitiveMetrics>(
     // their explicit/problem-level ids or lesson fallback.
     // A component marked `ownSkill` (a preschool canvas placed for the lesson's topic) practises a skill that is no
     // objective of this lesson: it submits free-form under that skill, with no lesson id, objective or topic to map it
-    // back onto.
+    // back onto, and marked `ownSkill`, so the backend does not guess a subskill from its wording either.
     const manifestItem = exhibitContext.manifestItems.find((candidate) => candidate.instanceId === instanceId);
     const ownSkill = manifestItem?.config?.ownSkill as { title: string; skill: string; subject: string } | undefined;
     const resolvedSkillId = ownSkill ? undefined : objectiveOwn?.skillId || skillId || evaluationContext?.curriculumSkillId;
@@ -336,6 +336,7 @@ export function usePrimitiveEvaluation<TMetrics extends PrimitiveMetrics>(
       objectiveText: ownSkill ? ownSkill.skill : objectiveText,
       curriculumSubject: effectiveSubject,
       idSource,
+      ...(ownSkill ? { ownSkill: true as const } : {}),
       remediationForPrimitiveType: remediationIdentity?.primitiveType,
       remediationForSkillId: remediationIdentity?.skillId,
     };

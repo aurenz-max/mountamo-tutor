@@ -225,12 +225,16 @@ class CompetencyService:
         component_evidence: Optional[List[Dict[str, Any]]] = None,
         part_tries: Optional[List[Dict[str, Any]]] = None,
         activity: Optional[Dict[str, str]] = None,
+        evidence_only: bool = False,
     ) -> Dict[str, Any]:
         """Update competency based on problem evaluation.
 
         `activity` ({"id", "title"}) names what the child played when one primitive
         hosts many activities (agent-canvas: the canvas); stored on the attempt as
         `activity_id` / `activity_title` so reports show it, not the primitive.
+
+        `evidence_only` saves the attempt and stops: no competency, ability, gate or
+        learner state moves (a play game, which has no subskill of its own).
 
         `component_evidence` (cleaned rows, app/services/component_mastery.py) is
         stored on the attempt; save_attempt folds it into the student's
@@ -411,6 +415,12 @@ class CompetencyService:
             else:
                 logger.error(f"🔍 COMPETENCY_SERVICE: Both database writes failed for attempt")
             
+            if evidence_only:
+                return {
+                    "student_id": student_id, "subject": subject, "skill_id": skill_id,
+                    "subskill_id": subskill_id, "evidence_only": True,
+                }
+
             # Legacy CosmosDB competency blend — needs Cosmos attempt history;
             # skipped entirely when Cosmos is absent (Firestore's incremental
             # writer below is self-contained and independent of this block).
