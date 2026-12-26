@@ -276,7 +276,7 @@ function ArtRock({ x, y, s, color }) {
   );
 }
 
-const ART_PROPS = { plate: 'plate', cloth: 'cloth', nest: 'nest', hippo: 'hippo-eater', bear: 'bear-eater', bunny: 'bunny-eater' };
+const ART_PROPS = { plate: 'plate', cloth: 'cloth', nest: 'nest', hippo: 'hippo-eater', bear: 'bear-eater', bunny: 'bunny-eater', weed: 'pond-weed', 'bitten-weed': 'pond-weed-bitten', reeds: 'reeds', tuft: 'tuft' };
 /** A modelled thing for the child's work to happen on or beside, standing on (x, y). */
 function ArtProp({ kind, x, y, w, h }) {
   const id = ART_PROPS[kind];
