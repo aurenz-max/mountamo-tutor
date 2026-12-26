@@ -1,0 +1,25 @@
+{
+ "id": "ladybug-larva",
+ "kind": "life stage",
+ "words": [
+  "ladybug larva",
+  "young ladybug",
+  "baby ladybug"
+ ],
+ "emoji": [],
+ "subject": "a long, dark, bumpy young ladybug with orange spots and six legs, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is long and dark with orange spots, and it will have red wings with black spots one day",
+  "stand_in": "🐞"
+ },
+ "about": "The young of the ladybug, just out of its egg and grown a little. It has no wings and no red shell yet. It eats greenflies, then turns into a pupa, then a ladybug.",
+ "shows": [
+  "ladybug life cycle",
+  "metamorphosis",
+  "insects",
+  "garden",
+  "how animals change"
+ ],
+ "moves": "It walks on the spot, three legs at a time."
+}

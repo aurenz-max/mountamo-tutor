@@ -1,0 +1,25 @@
+{
+ "id": "kitten",
+ "kind": "life stage",
+ "words": [
+  "kitten",
+  "baby cat",
+  "kitty"
+ ],
+ "emoji": [],
+ "subject": "a small grey tabby kitten with a big head, walking",
+ "lesson": {
+  "category": "animal",
+  "clue": "it is small and furry with whiskers, and it says a tiny meow",
+  "stand_in": "🐱"
+ },
+ "about": "A baby cat a few weeks old. It looks like its mother already: the same ears, whiskers, tail and stripes, only smaller, with a big head and short legs.",
+ "shows": [
+  "pets",
+  "baby animals",
+  "animals that look like their parents",
+  "cats",
+  "letter K"
+ ],
+ "moves": "It walks on the spot."
+}

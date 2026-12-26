@@ -10578,6 +10578,49 @@
    "named": "Chocolate bar"
   },
   {
+   "id": "chrysalis-drawing",
+   "words": [
+    "chrysalis",
+    "butterfly chrysalis",
+    "pupa"
+   ],
+   "emoji": [],
+   "subject": "a green chrysalis with gold dots, hanging from a twig",
+   "lesson": {
+    "category": "animal",
+    "clue": "it hangs still from a twig while a caterpillar inside turns into a butterfly",
+    "stand_in": "🦋"
+   },
+   "about": "The chrysalis of the monarch butterfly. A caterpillar hangs up and becomes this, and about ten days later a butterfly comes out.",
+   "kind": "life stage",
+   "shows": [
+    "butterfly life cycle",
+    "metamorphosis",
+    "insects",
+    "how animals change",
+    "letter C"
+   ],
+   "parts": [
+    "halo",
+    "twig",
+    "stalk",
+    "case",
+    "dots"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1b23a5746dd6c988.svg",
+     "width": 836,
+     "height": 838
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/chrysalis"
+   },
+   "named": "Monarch butterfly chrysalis"
+  },
+  {
    "id": "city-sunset-drawing",
    "words": [
     "city at sunset",
@@ -27151,6 +27194,51 @@
    }
   },
   {
+   "id": "kitten-drawing",
+   "words": [
+    "kitten",
+    "baby cat",
+    "kitty"
+   ],
+   "emoji": [],
+   "subject": "a small grey tabby kitten with a big head, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is small and furry with whiskers, and it says a tiny meow",
+    "stand_in": "🐱"
+   },
+   "about": "A baby cat a few weeks old. It looks like its mother already: the same ears, whiskers, tail and stripes, only smaller, with a big head and short legs.",
+   "kind": "life stage",
+   "shows": [
+    "pets",
+    "baby animals",
+    "animals that look like their parents",
+    "cats",
+    "letter K"
+   ],
+   "parts": [
+    "body"
+   ],
+   "moves": "It walks on the spot.",
+   "forms": {
+    "drawing": {
+     "file": "d7bcc5cc1679161f.svg",
+     "width": 685,
+     "height": 702
+    },
+    "moving": {
+     "file": "8898653ce9c6647e.svg",
+     "width": 719,
+     "height": 709
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/kitten"
+   },
+   "named": "Kitten"
+  },
+  {
    "id": "knot-drawing",
    "words": [
     "knot",
@@ -27577,6 +27665,95 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/ladybug"
    }
+  },
+  {
+   "id": "ladybug-larva-drawing",
+   "words": [
+    "ladybug larva",
+    "young ladybug",
+    "baby ladybug"
+   ],
+   "emoji": [],
+   "subject": "a long, dark, bumpy young ladybug with orange spots and six legs, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is long and dark with orange spots, and it will have red wings with black spots one day",
+    "stand_in": "🐞"
+   },
+   "about": "The young of the ladybug, just out of its egg and grown a little. It has no wings and no red shell yet. It eats greenflies, then turns into a pupa, then a ladybug.",
+   "kind": "life stage",
+   "shows": [
+    "ladybug life cycle",
+    "metamorphosis",
+    "insects",
+    "garden",
+    "how animals change"
+   ],
+   "parts": [
+    "body"
+   ],
+   "moves": "It walks on the spot, three legs at a time.",
+   "forms": {
+    "drawing": {
+     "file": "502b071c5ac3d47e.svg",
+     "width": 844,
+     "height": 531
+    },
+    "moving": {
+     "file": "c748068920f0c2a9.svg",
+     "width": 928,
+     "height": 543
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/ladybug-larva"
+   },
+   "named": "Ladybug larva"
+  },
+  {
+   "id": "lamb-drawing",
+   "words": [
+    "lamb",
+    "baby sheep"
+   ],
+   "emoji": [],
+   "subject": "a white lamb with a black face and black legs, walking",
+   "lesson": {
+    "category": "animal",
+    "clue": "it is a woolly baby on the farm, and it says baa",
+    "stand_in": "🐑"
+   },
+   "about": "A lamb a few weeks old. It looks like its mother already, with a black face, black legs and wool, but its wool is still short and its legs are long for its body.",
+   "kind": "life stage",
+   "shows": [
+    "farm animals",
+    "baby animals",
+    "animals that look like their parents",
+    "spring",
+    "letter L"
+   ],
+   "parts": [
+    "body"
+   ],
+   "moves": "It walks on the spot.",
+   "forms": {
+    "drawing": {
+     "file": "dd4d2c7370727274.svg",
+     "width": 706,
+     "height": 774
+    },
+    "moving": {
+     "file": "b393f41b862cc6d1.svg",
+     "width": 707,
+     "height": 776
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/lamb"
+   },
+   "named": "Sheep lamb"
   },
   {
    "id": "lamp-drawing",
@@ -31095,6 +31272,51 @@
     "spec": "my-tutoring-app/qa/drawings/specs/mirror"
    },
    "named": "Tabletop vanity mirror"
+  },
+  {
+   "id": "monarch-caterpillar-drawing",
+   "words": [
+    "monarch caterpillar",
+    "caterpillar",
+    "striped caterpillar"
+   ],
+   "emoji": [],
+   "subject": "a caterpillar with black, yellow and white stripes and black feelers at both ends, crawling",
+   "lesson": {
+    "category": "animal",
+    "clue": "it has stripes and eats leaves, and one day it will fly",
+    "stand_in": "🐛"
+   },
+   "about": "The caterpillar of the monarch butterfly. It hatches from an egg, eats milkweed leaves, and turns into a chrysalis, then a butterfly.",
+   "kind": "life stage",
+   "shows": [
+    "butterfly life cycle",
+    "metamorphosis",
+    "insects",
+    "stripes",
+    "how animals change"
+   ],
+   "parts": [
+    "body"
+   ],
+   "moves": "It crawls along.",
+   "forms": {
+    "drawing": {
+     "file": "b41534835a4decb2.svg",
+     "width": 832,
+     "height": 495
+    },
+    "moving": {
+     "file": "608c1ef8e81dda0b.svg",
+     "width": 832,
+     "height": 497
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/monarch-caterpillar"
+   },
+   "named": "Monarch butterfly larva"
   },
   {
    "id": "money-bag-drawing",
