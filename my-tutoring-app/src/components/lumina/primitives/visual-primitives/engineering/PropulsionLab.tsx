@@ -15,6 +15,7 @@
  * key, and the runtime moves on. The levers are one lever set in `propulsionLevers.ts`.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { PropulsionLabMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
@@ -361,6 +362,10 @@ const PropulsionLabSurface = ({ data, className, runtimePlanItemId }: Propulsion
     SoundManager.playIncorrect();
     setWrongShown(true);
   };
+  // PRINCIPLES.md 2: a one-tap answer checks itself; a finished build that is right checks itself, and a wrong one
+  // waits for the child's Check (a wrong try is never judged automatically).
+  const oneTap = !!item && (item.mode !== 'experiment');
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), right: !!item && (item.mode !== 'experiment' && propulsionCorrect(item, work)), judgeWrong: oneTap, closed, check });
 
   const metrics = (): PropulsionLabMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -554,7 +559,7 @@ const PropulsionLabSurface = ({ data, className, runtimePlanItemId }: Propulsion
               )}
             </PipWorkspace>
 
-            {!revealed && (
+            {!revealed && !oneTap && (
               <div className="flex justify-center">
                 <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>
                   {item.mode === 'experiment' ? 'Run and check' : 'Check Answer'}

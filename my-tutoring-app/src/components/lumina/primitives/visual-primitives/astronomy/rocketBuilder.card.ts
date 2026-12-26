@@ -2,7 +2,7 @@
  * rocket-builder's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `rocketBuilder.boss.ts`.
  * Every item is one closed choice keyed by code from the flight model: the learner says it (the tutor judges the words
- * against the key) or taps it and presses the check (the activity judges the tap), so every mode is SAY_OR_SHOW.
+ * against the key) or taps it (the activity judges the tap at once), so every mode is SAY_OR_SHOW.
  */
 import type { RocketMiss, RocketMode } from './rocketWorkspace';
 import { defineCard, SAY_OR_SHOW, SPOKEN_AUDIO } from '../../../components/live-activity/boss';
@@ -19,13 +19,13 @@ export const rocketBuilderCard = defineCard<RocketMiss>({
   id: 'rocket-builder',
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
-    can_it_lift: { ...SAY_OR_SHOW, moves: 'may instead tap a choice and press Check Answer',
+    can_it_lift: { ...SAY_OR_SHOW, moves: 'may instead tap a choice (the tap is the answer)',
       misses: ROCKET_MISSES.can_it_lift },
-    add_to_lift: { ...SAY_OR_SHOW, moves: 'may instead tap a part and press Add it and check',
+    add_to_lift: { ...SAY_OR_SHOW, moves: 'may instead tap a part (the tap is the answer)',
       misses: ROCKET_MISSES.add_to_lift },
-    on_budget: { ...SAY_OR_SHOW, moves: 'may instead tap a rocket and press Check Answer',
+    on_budget: { ...SAY_OR_SHOW, moves: 'may instead tap a rocket (the tap is the answer)',
       misses: ROCKET_MISSES.on_budget },
-    reach_target: { ...SAY_OR_SHOW, moves: 'may instead tap a rocket and press Check Answer',
+    reach_target: { ...SAY_OR_SHOW, moves: 'may instead tap a rocket (the tap is the answer)',
       misses: ROCKET_MISSES.reach_target },
   },
   words: {

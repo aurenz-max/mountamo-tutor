@@ -15,6 +15,7 @@
  * `flightForcesLevers.ts`.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { FlightForcesExplorerMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
@@ -352,6 +353,10 @@ const FlightForcesExplorerSurface = ({ data, className, runtimePlanItemId }: Fli
     SoundManager.playIncorrect();
     setWrongShown(true);
   };
+  // PRINCIPLES.md 2: a one-tap answer checks itself; a finished build that is right checks itself, and a wrong one
+  // waits for the child's Check (a wrong try is never judged automatically).
+  const oneTap = !!item && (item.mode !== 'adjust' && askedAxes(item).length === 1);
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), right: !!item && (item.mode !== 'adjust' && flightCorrect(item, work)), judgeWrong: oneTap, closed, check });
 
   const metrics = (): FlightForcesExplorerMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -553,7 +558,7 @@ const FlightForcesExplorerSurface = ({ data, className, runtimePlanItemId }: Fli
               )}
             </PipWorkspace>
 
-            {!revealed && (
+            {!revealed && !oneTap && (
               <div className="flex justify-center">
                 <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>
                   {item.mode === 'adjust' ? 'Fly and check' : 'Check Answer'}

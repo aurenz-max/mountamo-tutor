@@ -134,13 +134,13 @@ describe('MultipleChoiceProblem standard (no preReader)', () => {
   });
   afterEach(() => { cleanup(); vi.unstubAllGlobals(); });
 
-  it('keeps the deliberate select-then-Verify flow and never auto-reads', () => {
+  it('a tapped option checks itself (no Verify step) and never auto-reads', () => {
     const onAskTutor = vi.fn();
     render(<MultipleChoiceProblem data={makeData({ onAskTutor })} />);
     intersectAll();
     expect(onAskTutor).not.toHaveBeenCalled();
-    expect(screen.getByText(/Verify Answer/i)).toBeTruthy();
-    fireEvent.click(screen.getByText('dog')); // selecting does not submit
-    expect(submitResult).not.toHaveBeenCalled();
+    expect(screen.queryByText(/Verify Answer/i)).toBeNull();
+    fireEvent.click(screen.getByText('dog'));
+    expect(submitResult).toHaveBeenCalledOnce();
   });
 });

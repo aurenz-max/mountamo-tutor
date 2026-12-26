@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState } from 'react';
+import { useCheckWhenDone } from '../hooks/useCheckWhenDone';
 import { FeatureExhibitData } from '../service/feature-exhibit/generate-feature-exhibit';
 import { drawPicture } from '../service/lessonApi';
 import {
@@ -154,6 +155,8 @@ export const FeatureExhibit: React.FC<FeatureExhibitProps> = ({ data, onTermClic
       setPhaseStartTime(Date.now());
     }, 3000);
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: exploreAnswer, finished: exploreAnswer !== null, judgeWrong: true, closed: exploreSubmitted, check: handleExploreSubmit });
 
   // Phase 2: Practice - Evidence matching submission
   const handlePracticeSubmit = () => {
@@ -560,17 +563,8 @@ export const FeatureExhibit: React.FC<FeatureExhibitProps> = ({ data, onTermClic
                       })}
                     </div>
 
-                    {/* Submit or Feedback */}
-                    {!exploreSubmitted ? (
-                      <LuminaButton
-                        tone="primary"
-                        onClick={handleExploreSubmit}
-                        disabled={exploreAnswer === null}
-                        className="w-full px-8 py-3 rounded-full font-bold tracking-wide"
-                      >
-                        Check Answer
-                      </LuminaButton>
-                    ) : (
+                    {/* Feedback: a tapped answer checks itself */}
+                    {exploreSubmitted && (
                       <LuminaCallout
                         accent={exploreCorrect ? 'emerald' : 'amber'}
                         label={exploreCorrect ? 'Correct!' : 'Learning Moment'}

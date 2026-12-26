@@ -66,7 +66,7 @@ const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string,
 const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1);
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => l.id);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
-const tap = (h: WorkspaceHarness, label: string) => { h.press(label); h.press(/Check Answer/); h.settle(); };
+const tap = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const run = (h: WorkspaceHarness, item: ExperimentItem, to: { a: ExperimentItem['start']['a']; b: ExperimentItem['start']['b'] }) => {
   for (const l of pressesTo(item.start, to)) h.press(l);
   h.press(/Run and check/); h.settle();

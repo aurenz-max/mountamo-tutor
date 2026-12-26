@@ -6,7 +6,6 @@
  * check, the items, the ask and key, the levers and the harness play.
  */
 import type { TelescopeSimulatorData } from './TelescopeSimulator';
-import type { DriverInput } from '../../../components/live-activity/liveJourneySpec';
 import { spokenBoss } from '../../../components/live-activity/boss';
 import { telescopeSimulatorCard, type TelescopeMiss } from './telescopeSimulator.card';
 import { TELESCOPE_LEVERS } from './telescopeLevers';
@@ -31,7 +30,6 @@ export function validateTelescopeSimulatorData(value: unknown): TelescopeSimulat
   return d;
 }
 
-const check: DriverInput = { type: 'check' };
 
 export const telescopeSimulatorBoss = spokenBoss<TelescopeSimulatorData, TelescopeItem, TelescopeMiss>({
   card: telescopeSimulatorCard,
@@ -51,7 +49,7 @@ export const telescopeSimulatorBoss = spokenBoss<TelescopeSimulatorData, Telesco
     // One unnamed object in the view (`sky-<n>`) and Check Answer; a wrong one shows the mode's first-listed miss.
     show: (right, item) => {
       const { correct, plainWrong } = telescopeHarnessAnswers(item);
-      return [{ type: 'touch', target: skyTarget((right ? correct : plainWrong).pick!) }, check];
+      return [{ type: 'touch', target: skyTarget((right ? correct : plainWrong).pick!) }];
     },
     modeOf: item => item.mode,
   },

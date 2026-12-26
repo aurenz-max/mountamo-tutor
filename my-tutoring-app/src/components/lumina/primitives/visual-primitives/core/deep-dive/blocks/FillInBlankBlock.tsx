@@ -1,13 +1,13 @@
 'use client';
 
 import React, { useState, useCallback } from 'react';
+import { useCheckWhenDone } from '../../../../../hooks/useCheckWhenDone';
 import type { FillInBlankBlockData } from '../types';
 import BlockWrapper from './BlockWrapper';
 import {
   LuminaChip,
   LuminaChipBank,
   LuminaFillBlankSlot,
-  LuminaActionButton,
   LuminaFeedbackCard,
   type FillBlankState, LuminaMathText } from '../../../../../ui';
 import { SoundManager } from '../../../../../utils/SoundManager';
@@ -77,6 +77,8 @@ const FillInBlankBlock: React.FC<FillInBlankBlockProps> = ({
       setSelectedWord(null);
     }
   }, [selectedWord, answered, attempts, correctAnswer, data.id, onAnswer, onAttempt]);
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedWord, finished: !!selectedWord, judgeWrong: true, closed: answered, check: handleSubmit });
 
   // Render the sentence with a blank slot
   const renderSentence = () => {
@@ -148,7 +150,6 @@ const FillInBlankBlock: React.FC<FillInBlankBlockProps> = ({
         {/* Submit button */}
         {!answered && (
           <div className="flex flex-wrap items-center gap-3">
-            <LuminaActionButton action="check" onClick={handleSubmit} disabled={!selectedWord} />
             <BlockTutorHelp
               onAskTutor={onAskTutor}
               message={`[STUDENT_HELP_REQUEST] The student is choosing a word to complete this sentence: "${sentence}". The word bank is: ${wordBank.join(', ')}. The correct word is "${correctAnswer}". Guide them to reason about which word fits — do NOT reveal or name the correct word.`}

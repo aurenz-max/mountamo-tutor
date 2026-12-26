@@ -2,7 +2,7 @@
  * gas-laws-simulator's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `gasLawsSimulator.boss.ts`.
  * Every item is one closed choice keyed by code from PV/(nT) held constant (a direction, or a new value): the learner
- * says it (the tutor judges the words against the key) or taps it and presses Check Answer (the activity judges the
+ * says it (the tutor judges the words against the key) or taps it (the activity judges the
  * tap), so every mode is SAY_OR_SHOW.
  */
 import type { GasLawsMiss, GasMode } from './gasLawsWorkspace';
@@ -15,7 +15,7 @@ export const GAS_MISSES: Record<GasMode, readonly GasLawsMiss[]> = {
   calculate: ['first_change_only', 'second_change_only', 'ratio_inverted', 'celsius_ratio'],
 };
 
-const MOVES = 'may instead tap a choice and press Check Answer';
+const MOVES = 'may instead tap a choice (the tap is the answer)';
 
 export const gasLawsSimulatorCard = defineCard<GasLawsMiss>({
   id: 'gas-laws-simulator',

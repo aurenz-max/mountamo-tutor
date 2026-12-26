@@ -39,7 +39,7 @@ const mount = (mode: string, challenges: ShadowChallenge[]) =>
   mountWorkspace({ primitiveId: 'light-shadow-lab', evalMode: mode, instanceId: 'shadow',
     data: { title: 'Shadows', description: 'Sun and shadow', theme: 'playground', gradeLevel: '1',
       objects: [{ type: 'flagpole', height: 4 }], sunPositions: SUNS, challenges } });
-const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.press('Check Answer'); h.settle(); };
+const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string, unknown>;
 
 it.each(Object.keys(CHALLENGES))('%s mounts under tutor ownership with no scripted cue and no published key', mode => {

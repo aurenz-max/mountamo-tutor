@@ -3,7 +3,7 @@
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `calendarExplorer.boss.ts`.
  * A grid question whose answer is one weekday, date or count (identify, count, pattern, day_offset, interval_count) is
  * said (the tutor judges the words against the key) or tapped and checked (the activity checks it): SAY_OR_SHOW.
- * Marking an event is a tap on its date and Check: its date is printed in the ask, so saying it back proves nothing.
+ * Marking an event is a tap on its date (the tap is the answer): its date is printed in the ask, so saying it back proves nothing.
  * The day and month chains are spoken: the tutor says a day or month, the learner says the one that comes next.
  */
 import { defineCard, SAY_OR_SHOW, SPOKEN, SPOKEN_AUDIO, TAP_ONE } from '../../../components/live-activity/boss';
@@ -40,16 +40,16 @@ export const CALENDAR_MISSES = {
   month_sequence: ['start_month', 'month_after', 'month_before_start', 'other_month'],
 } as const satisfies Record<string, readonly (CalendarMiss | SpokenCalendarMiss)[]>;
 
-const PICK = 'may instead tap a printed choice, then press Check Answer';
+const PICK = 'may instead tap a printed choice (the tap is the answer)';
 const CHAIN = { ...SPOKEN, moves: 'hears a day or month and says the one that comes next' } as const;
 
 export const calendarExplorerCard = defineCard<CalendarMiss | SpokenCalendarMiss>({
   id: 'calendar-explorer',
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
-    identify: { ...SAY_OR_SHOW, moves: 'may instead tap the date on the calendar or a printed choice, then press Check Answer',
+    identify: { ...SAY_OR_SHOW, moves: 'may instead tap the date on the calendar or a printed choice (the tap is the answer)',
       misses: CALENDAR_MISSES.identify },
-    mark_events: { ...TAP_ONE, moves: 'taps the date on the calendar to place the marker, then presses Check Answer',
+    mark_events: { ...TAP_ONE, moves: 'taps the date on the calendar to place the marker (the tap is the answer)',
       misses: CALENDAR_MISSES.mark_events },
     day_sequence: { ...CHAIN, misses: CALENDAR_MISSES.day_sequence },
     count: { ...SAY_OR_SHOW, moves: PICK, misses: CALENDAR_MISSES.count },

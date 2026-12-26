@@ -54,11 +54,23 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   done (an open build, typed or drawn work they may still change), and even there it is a big, obvious "I'm done".
   Wrong tries are never judged automatically.
 - **Applies to:** every canvas (all ages), and every native primitive, preschool first.
-- **Enforced by:** `AgentCanvas` `autoCheck` (default on; preschool hides the button). Counted by
+- **Enforced by:** `AgentCanvas` `autoCheck` (default on; preschool hides the button); for native primitives the shared
+  hook `hooks/useCheckWhenDone.ts` (a one-tap answer checks at once; a finished build that is right checks itself after
+  0.6 s; a wrong one waits for Check), and the journey sweep (`journeySweep.test.tsx`), which fails when a scripted play
+  presses a Check that is gone. Counted by
   `scripts/principles-scan.mjs` (principle 2).
-- **Sweep:** canvases done (PR 27). Open: 69 native primitive components still render a Check or Submit button
-  (`node scripts/principles-scan.mjs --list=2`, 12-26). Audit each: self-judging, keep, or
-  "I'm done" (`/primitive add-affordances`).
+- **Sweep:** canvases done (PR 27). Native primitives, 12-26: every item that is one tapped choice now checks itself
+  with no button in Race Track, Energy of Reactions, Gas Laws, Sound Waves, pH, Reaction Lab, Mixing and Dissolving,
+  Equation Balancer, Mission Planner, Rocket Builder, Orbit Mechanics, Telescope, Planetary Explorer, Light and Shadow,
+  Calendar, Spatial Path, Vocabulary, Timeline, How It Works, Construction Sequence, Propulsion, Flight Forces, Vehicle
+  Comparison, Transport Challenge, Equation Workspace, Equation Builder (number and true/false), Media Player (readers
+  too), Comparison Panel, Formula Card, Feature Exhibit, multiple choice and true/false problems, and the deep-dive and
+  passage-studio question blocks. Builds in Vocabulary, Timeline, How It Works, Construction, Flight, Vehicle and
+  Equation Balancer check themselves when right. Open (scan now counts
+  `action="check"` too: `--list=2`): one-tap modes still behind a Check in Time Sequencer, Coin Counter, Pattern
+  Builder, Histogram, Angle Workshop, Fraction Bar, Story Map, Context Clues, World Globe and the physics claim steps
+  (Buoyancy, Volcano, Circuit, Marble Run); then builds with a code key that could check themselves when right (Number
+  Line, Hundreds Chart, Base Ten, Ten Frame family, Shape Builder). Typed, drawn and open work keeps its button.
 
 ### 3. Never block a tap
 
@@ -68,9 +80,13 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   judge is thinking. A slow or failed judge never holds the lesson; the tap counts on its own.
 - **Applies to:** knowledge check (fixed, PR 25), every native primitive with choices, canvases, play-day navigation,
   voice canvases (every word a child can say also has a picture to tap).
-- **Enforced by:** canvas contract (voice canvases need a tap path). Nothing for native primitives.
-- **Sweep:** open: 3 leads from `principles-scan.mjs --list=3` (ThemeStatementBlock, LetterWorkshop, PracticeProblem),
-  plus controls disabled on `loading` that the scan does not catch; fix them in one pass.
+- **Enforced by:** canvas contract (voice canvases need a tap path). Next challenge and Try again on every workspace
+  (`LiveRuntimeSurface`) are never disabled while the tutor talks; pressing one cuts the tutor off. `checkFetch` aborts
+  any answer check after 20 s (`CHECK_TIMEOUT_MS`), so a slow judge cannot hold the lesson. The scan's rule 3 also
+  matches `isAudioPlaying` and `tutorAudible`.
+- **Sweep:** done 12-26: the Next/Try again block (the one Chris hit). Left on purpose: Letter Workshop, Practice
+  Problem and Theme Statement disable Check only while their own judge reads the same work (bounded now). Open:
+  controls disabled on `loading` that the scan does not catch.
 
 ### 4. Scaffold in small steps
 

@@ -1,8 +1,8 @@
 'use client';
 
 /**
- * Spatial Path: routes past a landmark, all from one START to one FINISH; every item is one tapped route and
- * Animate this route.
+ * Spatial Path: routes past a landmark, all from one START to one FINISH; every item is one tapped route,
+ * which animates and checks itself.
  *
  * Taught only on the shared tutor/JEV workspace (`withWorkspaceOnly`; its wiring is `spatialPath.card.ts` +
  * `spatialPath.boss.ts`): `spatialPathWorkspace.ts` holds the scene, the learner's work in words and the named miss;
@@ -11,8 +11,8 @@
  * same map.
  */
 import React, { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import {
-  LuminaActionButton,
   LuminaBadge,
   LuminaCard,
   LuminaCardContent,
@@ -349,6 +349,8 @@ const SpatialPathSurface = ({ data, className, runtimePlanItemId }: SpatialPathP
         + 'Watch its path at the landmark.' });
     }
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedRouteId, finished: !!selectedRouteId, judgeWrong: true, closed: !current || recordedRef.current || submittedRoute || learnerBlocked(), check: handleCheck });
 
   // Under a lesson's evaluation provider only: the scored session, whose item scores count corrections and whose
   // evidence carries each wrong check's named miss (`diagnosisEvidence.phases`).
@@ -442,12 +444,6 @@ const SpatialPathSurface = ({ data, className, runtimePlanItemId }: SpatialPathP
             {feedback && <LuminaFeedbackCard status={feedback.status} label={feedback.status === 'correct' ? 'Route matched' : 'Compare the paths'}>
               {feedback.text}
             </LuminaFeedbackCard>}
-            {/* Check: the runtime owns Try again and Next. */}
-            {!recordedRef.current && !submittedRoute && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" onClick={handleCheck} disabled={!selectedRouteId || learnerBlocked()}>Animate this route</LuminaActionButton>
-              </div>
-            )}
           </>
         )}
         {challenges.length === 0 && <p className="py-8 text-center text-slate-400">No route challenges loaded.</p>}

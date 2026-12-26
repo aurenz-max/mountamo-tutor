@@ -80,10 +80,10 @@ const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
 const start = (h: WorkspaceHarness) => { h.press('Start the check'); h.settle(); };
 const pair = (h: WorkspaceHarness, item: MatchItem, pairs: Record<string, string>) => {
   item.terms.forEach((t, i) => { h.touch(`term-${i + 1}`); h.touch(`meaning-${item.defs.indexOf(pairs[t]) + 1}`); });
-  h.press(/Check Matches/); h.settle();
+  h.finishWork(/Check Matches/);
 };
 const right = (item: MatchItem) => Object.fromEntries(item.terms.map(t => [t, t]));
-const choose = (h: WorkspaceHarness, word: string) => { h.press(word); h.press(/Check Answer/); h.settle(); };
+const choose = (h: WorkspaceHarness, word: string) => { h.press(word); h.settle(); };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 
 it.each(MODES)('%s opens on the word cards, then binds the check with its key out of the scene and off the screen', mode => {

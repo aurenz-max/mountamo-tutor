@@ -1,8 +1,8 @@
 /**
  * light-shadow-lab's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `lightShadowLab.boss.ts`.
- * Every item is one tapped choice and Check Answer, judged by the activity against the shadow computed in code from the
- * item's sun, so every mode is TAP_ONE with the Check Answer press named in its moves.
+ * Every item is one tapped choice, which checks itself, judged by the activity against the shadow computed in code from the
+ * item's sun, so every mode is TAP_ONE: the tap is the answer.
  */
 import type { ShadowMiss } from './lightShadowWorkspace';
 import { defineCard, TAP_ONE } from '../../../components/live-activity/boss';
@@ -16,11 +16,11 @@ export const lightShadowLabCard = defineCard<ShadowMiss>({
   id: 'light-shadow-lab',
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
-    observe: { ...TAP_ONE, moves: 'may drag the sun along its path to look, then taps one choice and presses Check Answer',
+    observe: { ...TAP_ONE, moves: 'may drag the sun along its path to look, then taps one choice (the tap is the answer)',
       misses: SHADOW_MISSES },
-    predict: { ...TAP_ONE, moves: 'taps the shadow they predict, then presses Check Answer', misses: SHADOW_MISSES },
-    measure: { ...TAP_ONE, moves: 'taps the shadow that matches the picture, then presses Check Answer', misses: SHADOW_MISSES },
-    apply: { ...TAP_ONE, moves: 'taps the time of day the shadow shows, then presses Check Answer', misses: APPLY_MISSES },
+    predict: { ...TAP_ONE, moves: 'taps the shadow they predict (the tap is the answer)', misses: SHADOW_MISSES },
+    measure: { ...TAP_ONE, moves: 'taps the shadow that matches the picture (the tap is the answer)', misses: SHADOW_MISSES },
+    apply: { ...TAP_ONE, moves: 'taps the time of day the shadow shows (the tap is the answer)', misses: APPLY_MISSES },
   },
   words: {
     job: 'work out a shadow from where the sun is (which way it points and how long it is), or the time of day from a shadow',

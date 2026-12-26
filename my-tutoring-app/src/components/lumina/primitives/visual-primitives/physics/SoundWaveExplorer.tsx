@@ -20,7 +20,6 @@ import type { SoundWaveExplorerMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaButton,
   LuminaCard,
@@ -381,14 +380,16 @@ const SoundWaveExplorerSurface = ({ data, className, runtimePlanItemId }: SoundW
   };
 
   // ── Handlers ──
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
   const pick = (c: string) => {
     if (!item || revealed || wrongPick !== null || learnerBlocked()) return;
     SoundManager.select();
     setChoice(c);
+    check(c);
   };
 
-  const check = () => {
-    if (!item || choice === null || revealed || wrongPick !== null || learnerBlocked()) return;
+  const check = (choice: string) => {
+    if (!item || revealed || wrongPick !== null || learnerBlocked()) return;
     const correct = soundCorrect(item, choice);
     progress.commitCheck(describeSoundWork(item, { choice }), correct, correct ? undefined : soundMiss(item, choice));
     if (correct) {
@@ -546,11 +547,6 @@ const SoundWaveExplorerSurface = ({ data, className, runtimePlanItemId }: SoundW
               </div>
             </PipWorkspace>
 
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={choice === null || closed} onClick={check}>Check Answer</LuminaActionButton>
-              </div>
-            )}
 
             {revealed && (
               <LuminaFeedbackCard status="correct">

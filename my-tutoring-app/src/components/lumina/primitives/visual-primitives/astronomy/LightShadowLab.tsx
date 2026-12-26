@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * Light & Shadow Lab: a sun on an arc, an object, and its shadow; every item is one tapped choice and Check Answer.
+ * Light & Shadow Lab: a sun on an arc, an object, and its shadow; every item is one tapped choice, which checks itself.
  *
  * Taught only on the shared tutor/JEV workspace (`withWorkspaceOnly`; its wiring is `lightShadowLab.card.ts` +
  * `lightShadowLab.boss.ts`): `lightShadowWorkspace.ts` holds the choices, the scene, the learner's work in words and the
@@ -13,6 +13,7 @@
  */
 
 import React, { useState, useRef, useEffect, useLayoutEffect, useMemo, useCallback } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -492,6 +493,8 @@ const LightShadowLabSurface = ({ data, className = '', runtimePlanItemId }: Ligh
     SoundManager.playIncorrect();
     setFeedback({ correct: false, message: `Not quite. ${shadowHint(currentChallenge)}` });
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedMcAnswer, finished: !!selectedMcAnswer, judgeWrong: true, closed: !currentChallenge || !!feedback?.correct || learnerBlocked(), check: handleCheckAnswer });
 
   // Under a lesson's evaluation provider only: the scored session, whose item scores count corrections and whose
   // evidence carries each wrong check's named miss.
@@ -755,19 +758,6 @@ const LightShadowLabSurface = ({ data, className = '', runtimePlanItemId }: Ligh
               </div>
             )}
 
-            {/* Check: the runtime owns Try again and Next */}
-            {!solved && (
-              <div className="flex gap-2">
-                <Button
-                  variant="ghost"
-                  className="bg-blue-500/20 border border-blue-400/30 hover:bg-blue-500/30 text-blue-200"
-                  onClick={handleCheckAnswer}
-                  disabled={!selectedMcAnswer}
-                >
-                  Check Answer
-                </Button>
-              </div>
-            )}
 
             {feedback && (
               <div className={`rounded-lg p-3 text-sm ${

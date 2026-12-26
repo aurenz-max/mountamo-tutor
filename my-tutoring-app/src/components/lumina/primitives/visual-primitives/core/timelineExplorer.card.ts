@@ -29,16 +29,16 @@ export const KIND_MISSES: Readonly<Record<'identify' | 'date' | 'order' | 'cause
   cause_effect: ['used_extra', 'effect_before_cause', 'pairs_swapped', 'mixed_links'],
 };
 
-const PICK = 'may instead tap a choice, then press Check Answer';
+const PICK = 'may instead tap a choice (the tap is the answer)';
 
 export const timelineExplorerCard = defineCard<TimelineMiss>({
   id: 'timeline-explorer',
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8'],
   modes: {
     explore: { ...SAY_OR_SHOW, moves: PICK, misses: KIND_MISSES.identify },
-    order: { ...SAY_OR_SHOW, moves: `${PICK}; on a card-order item, moves the cards up and down, earliest at the top, then presses Check Order`,
+    order: { ...SAY_OR_SHOW, moves: `${PICK}; on a card-order item, moves the cards up and down, earliest at the top; a right order checks itself, and a wrong one waits until they press Check Order`,
       misses: [...KIND_MISSES.order, ...KIND_MISSES.identify] },
-    connect: { ...SAY_OR_SHOW, moves: `${PICK}; on a matching item, taps each cause and then the event it led to, then presses Check Matches`,
+    connect: { ...SAY_OR_SHOW, moves: `${PICK}; on a matching item, taps each cause and then the event it led to; right matches check themselves, and wrong ones wait until they press Check Matches`,
       misses: [...KIND_MISSES.cause_effect, ...KIND_MISSES.date] },
   },
   words: {

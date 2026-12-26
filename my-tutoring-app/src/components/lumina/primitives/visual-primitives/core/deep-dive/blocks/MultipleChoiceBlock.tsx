@@ -1,9 +1,10 @@
 'use client';
 
 import React, { useState, useCallback, useEffect, useRef } from 'react';
+import { useCheckWhenDone } from '../../../../../hooks/useCheckWhenDone';
 import type { MultipleChoiceBlockData } from '../types';
 import BlockWrapper from './BlockWrapper';
-import { LuminaAnswerChoice, LuminaActionButton, LuminaFeedbackCard, LuminaReadAloud, type AnswerChoiceState, LuminaMathText } from '../../../../../ui';
+import { LuminaAnswerChoice, LuminaFeedbackCard, LuminaReadAloud, type AnswerChoiceState, LuminaMathText } from '../../../../../ui';
 import { SoundManager } from '../../../../../utils/SoundManager';
 import BlockTutorHelp from './BlockTutorHelp';
 
@@ -107,6 +108,8 @@ const MultipleChoiceBlock: React.FC<MultipleChoiceBlockProps> = ({
       setSelectedIndex(null);
     }
   }, [selectedIndex, answered, attempts, data, onAnswer, onAttempt]);
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedIndex, finished: !preReader && selectedIndex !== null, judgeWrong: true, closed: answered, check: handleSubmit });
 
   // Pre-reader flow: single tap = choose (the selection is atomic, so no Check
   // button — reader-fit rule 2). Same two-attempt policy as the deliberate flow.
@@ -250,11 +253,6 @@ const MultipleChoiceBlock: React.FC<MultipleChoiceBlockProps> = ({
 
         {!answered && (
           <div className="flex flex-wrap items-center gap-3">
-            <LuminaActionButton
-              action="check"
-              onClick={handleSubmit}
-              disabled={selectedIndex === null}
-            />
             <BlockTutorHelp
               onAskTutor={onAskTutor}
               message={`[STUDENT_HELP_REQUEST] The student is stuck on this multiple-choice question: "${data.question}". Options: ${data.options.map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`).join('; ')}. The correct answer is "${data.options[data.correctIndex]}". Guide them toward the reasoning with a question or hint — do NOT reveal or name the correct option.`}

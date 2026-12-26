@@ -14,6 +14,7 @@
  * a separation question (trying each tool would answer it).
  */
 import React, { useState, useCallback, useLayoutEffect, useRef } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -602,6 +603,8 @@ const MixingAndDissolvingSurface = ({ data, className, runtimePlanItemId }: Mixi
     setFeedback('Not quite.');
     setFeedbackType('error');
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedOption, finished: selectedOption !== null, judgeWrong: true, closed: !currentChallenge || wrongPick !== null || learnerBlocked(), check: handleSubmitAnswer });
 
   const metrics = (): MixingAndDissolvingMetrics => ({
     type: 'mixing-and-dissolving',
@@ -953,16 +956,6 @@ const MixingAndDissolvingSurface = ({ data, className, runtimePlanItemId }: Mixi
                   </Button>
                 );
               })}
-            </div>
-            <div className="flex justify-end">
-              <Button
-                variant="ghost"
-                className="bg-indigo-500/20 border border-indigo-400/30 hover:bg-indigo-500/30 text-indigo-300"
-                onClick={handleSubmitAnswer}
-                disabled={selectedOption === null || wrongPick !== null || progress.canAttempt === false}
-              >
-                Submit Answer
-              </Button>
             </div>
           </div>
         )}

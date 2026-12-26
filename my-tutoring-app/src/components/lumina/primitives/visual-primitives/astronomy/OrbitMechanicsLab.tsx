@@ -15,12 +15,12 @@
  * The levers are one lever set in `orbitLevers.ts`.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { OrbitMechanicsLabMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaCard,
   LuminaCardContent,
@@ -383,6 +383,8 @@ const OrbitMechanicsLabSurface = ({ data, className, runtimePlanItemId }: OrbitM
     editLevers(s => ({ picked: [...s.picked, workOption(item, work)] }));
     setWrongShown(true);
   };
+  // The tap that finishes the work is the answer: it checks itself (PRINCIPLES.md 2).
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), judgeWrong: true, closed, check });
 
   const metrics = (): OrbitMechanicsLabMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -654,13 +656,6 @@ const OrbitMechanicsLabSurface = ({ data, className, runtimePlanItemId }: OrbitM
               )}
             </PipWorkspace>
 
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>
-                  {item.mode === 'pick_speed' ? 'Launch and check' : 'Check Answer'}
-                </LuminaActionButton>
-              </div>
-            )}
             {revealed && (
               <LuminaFeedbackCard status={solvedNow ? 'correct' : 'insight'} label={solvedNow ? undefined : 'The answer'}>
                 {revealText(item)}

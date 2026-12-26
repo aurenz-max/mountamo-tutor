@@ -52,7 +52,7 @@ const lesson = (...challenges: EquationWorkspaceChallenge[]): EquationWorkspaceD
 type Case = { mode: string; item: EquationWorkspaceChallenge; before: string[]; wrong: string; miss: string; rest: string[]; key: RegExp };
 const CASES: Case[] = [
   { mode: 'guided-solve', item: twoStep('guided-solve'), before: [], wrong: ADD15.label, miss: 'not_inverse', rest: [SUB15.label, DIV4.label], key: /x = 8|\b32\b/ },
-  { mode: 'identify-operation', item: twoStep('identify-operation'), before: [], wrong: DIV4.label, miss: 'later_step', rest: [SUB15.label, 'Check'], key: /x = 8|\b32\b|algebraic_subtract_15/ },
+  { mode: 'identify-operation', item: twoStep('identify-operation'), before: [], wrong: DIV4.label, miss: 'later_step', rest: [SUB15.label], key: /x = 8|\b32\b|algebraic_subtract_15/ },
   { mode: 'solve', item: twoStep('solve'), before: [SUB15.label], wrong: MUL4.label, miss: 'not_inverse', rest: [DIV4.label], key: /x = 8/ },
   { mode: 'multi-step', item: fourStep(), before: [DIST.label], wrong: SUB16.label, miss: 'other_operation', rest: [COMBINE.label, SUB1.label, DIV3.label], key: /x = 5|3x = 15|\b15\b/ },
 ];
@@ -84,7 +84,7 @@ it.each(CASES)('$mode: operations checked by the activity, no key published; a w
     expect(h.state().task!.evidence.attemptNumber).toBe(0);
     const applied = h.state().task!.demand.stepsApplied;
     h.press(wrong);
-    if (mode === 'identify-operation') h.press(/^check/i);
+    if (mode === 'identify-operation') h.settle(0);
     expect(h.state().task!.evidence.correctness).toBe('incorrect');
     expect(h.state().task!.workspace!.attempts.at(-1)?.miss).toBe(miss);
     expect(JSON.stringify(h.state().task!.demand)).not.toMatch(key);
@@ -97,7 +97,7 @@ it.each(CASES)('$mode: operations checked by the activity, no key published; a w
     expect(h.state().task!.demand.stepsApplied).toBe(applied);
     expect(h.view.container.textContent).not.toMatch(/isn't the right step|Not quite/);
 
-    for (const label of rest) h.press(label === 'Check' ? /^check/i : label);
+    for (const label of rest) { h.press(label); h.settle(0); }
     expect(h.state().task!.evidence.correctness).toBe('correct');
     h.dispatch('advance'); h.confirmVisible();
     expect(h.state().status).toBe('completed');

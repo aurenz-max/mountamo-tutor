@@ -16,13 +16,13 @@
  * runtime moves on. The levers are one lever set in `transportLevers.ts`.
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { cn } from '@/lib/utils';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { TransportChallengeMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaBadge,
   LuminaCard,
@@ -299,6 +299,8 @@ const TransportChallengeSurface = ({ data, className, runtimePlanItemId }: Trans
     SoundManager.playIncorrect();
     setWrongShown(true);
   };
+  // The tap that finishes the work is the answer: it checks itself (PRINCIPLES.md 2).
+  useCheckWhenDone({ work, finished: !!item && !!work.picked, judgeWrong: true, closed, check });
 
   const metrics = (): TransportChallengeMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -434,11 +436,6 @@ const TransportChallengeSurface = ({ data, className, runtimePlanItemId }: Trans
               {revealed && <CompareTable item={item} />}
             </PipWorkspace>
 
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={closed || !work.picked} onClick={check}>Check my pick</LuminaActionButton>
-              </div>
-            )}
 
             {revealed && key && (
               <LuminaFeedbackCard status="correct">{`${runText(item, key).replace(/^the /, 'The ')}.`}</LuminaFeedbackCard>

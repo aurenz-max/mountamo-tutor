@@ -2,7 +2,7 @@
  * race-track-lab's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `raceTrackLab.boss.ts`.
  * Every item is one closed choice keyed by code from the cars' speeds, starts and times: the learner says it (the tutor
- * judges the words against the key) or taps it and presses Check Answer (the activity judges the tap), so every mode
+ * judges the words against the key) or taps it (the activity judges the tap at once), so every mode
  * is SAY_OR_SHOW. Observe and measure first need the race run: there is nothing to answer from before that.
  */
 import type { RaceMode, RaceTrackMiss } from './raceTrackWorkspace';
@@ -17,7 +17,7 @@ export const RACE_MISSES: Record<RaceMode, readonly RaceTrackMiss[]> = {
   graph: ['highest_line', 'ignored_start', 'read_position', 'distance_as_speed', 'slower_racer'],
 };
 
-const TAP = 'may instead tap a choice and press Check Answer';
+const TAP = 'may instead tap a choice (the tap is the answer)';
 const RUN_FIRST = `presses Run the race before there is anything to answer from, and ${TAP}`;
 
 export const raceTrackLabCard = defineCard<RaceTrackMiss>({
