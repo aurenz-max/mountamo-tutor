@@ -6,7 +6,6 @@
  * holds the content check, the items, the ask and key, the levers and the harness play.
  */
 import type { CalendarExplorerChallenge, CalendarExplorerData } from './CalendarExplorer';
-import type { DriverInput } from '../../../components/live-activity/liveJourneySpec';
 import { hasText, spokenBoss } from '../../../components/live-activity/boss';
 import { calendarExplorerCard, type CalendarMiss, type SpokenCalendarMiss } from './calendarExplorer.card';
 import { CALENDAR_LEVERS, calendarPracticeItem, calendarPracticeParent } from './calendarExplorerLevers';
@@ -35,7 +34,6 @@ export function validateCalendarExplorerData(value: unknown): CalendarExplorerDa
   return d;
 }
 
-const check: DriverInput = { type: 'choose', label: 'Check Answer' };
 
 export const calendarExplorerBoss = spokenBoss<CalendarExplorerData, CalendarExplorerChallenge, CalendarMiss | SpokenCalendarMiss>({
   card: calendarExplorerCard,
@@ -54,12 +52,12 @@ export const calendarExplorerBoss = spokenBoss<CalendarExplorerData, CalendarExp
     show: (right, c) => {
       if (isGridDateAnswer(c)) {
         const key = Number(c.correctAnswer);
-        return [{ type: 'touch', target: `date-${right ? key : key > 1 ? key - 1 : key + 1}` }, check];
+        return [{ type: 'touch', target: `date-${right ? key : key > 1 ? key - 1 : key + 1}` }];
       }
       const pick = right ? c.options.find(o => o.trim().toLowerCase() === c.correctAnswer.trim().toLowerCase())
         : c.options.find(o => o.trim().toLowerCase() !== c.correctAnswer.trim().toLowerCase());
       if (!pick) throw new Error(`calendar-explorer ${c.type}: no ${right ? 'right' : 'wrong'} option to choose`);
-      return [{ type: 'choose', label: pick }, check];
+      return [{ type: 'choose', label: pick }];
     },
   },
   drive: {
