@@ -47,12 +47,12 @@ export const worldGlobeBoss = spokenBoss<WorldGlobeData, GlobeChallenge, GlobeMi
     say: globeHarnessWords,
     modeOf: c => c.type,
     // Every keyless ask through the real controls: a tap on a place (a piece may also be dropped by tapping its spot),
-    // each stop of a flight, or the neighbors and Check.
+    // each stop of a flight, or the neighbors (a right set checks itself; a wrong one is then pressed to Check).
     show: (right, c) => {
       if (c.type === 'neighbors') {
         const near = placeOf(c.targetId)!.near!;
         const far = choicesOf(c).find(p => p.ask && p.id !== c.targetId && !near.includes(p.id))!.id;
-        return [...(right ? near : [far]).map(place), { type: 'choose', label: 'Check' }];
+        return right ? near.map(place) : [place(far), { type: 'choose', label: 'Check' }];
       }
       if (c.type === 'fly_in') return right ? c.path!.map(place) : [place(wrongAt(c))];
       return [place(right ? c.targetId : wrongAt(c))];

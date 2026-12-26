@@ -22,6 +22,7 @@ import {
 } from '../../../evaluation';
 import type { ContextCluesDetectiveMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import type { TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
@@ -502,6 +503,19 @@ const ContextCluesDetectiveSurface = ({ data, className, runtimePlanItemId }: Co
   };
 
   // Shared feedback banner.
+  // PRINCIPLES.md 2: a tapped clue type or printed meaning is the answer and checks itself; a right set of clue
+  // sentences checks itself, and a wrong one waits for Check Clue. A typed meaning keeps Check Meaning: the child
+  // decides when the word is written.
+  const typedDefine = step?.phase === 'define' && !currentChallenge?.meaningOptions?.length;
+  useCheckWhenDone({
+    work: [step?.id, view.picked, view.clueType, view.meaning],
+    finished: !!step && !typedDefine && stepAnswered(step, view),
+    right: !!step && step.phase === 'find' && stepCorrect(step, view),
+    judgeWrong: !!step && step.phase !== 'find' && !typedDefine,
+    closed: !step || progress.canAttempt === false || feedbackType === 'success' || showDictionary || hasSubmittedEvaluation,
+    check: handleCheck,
+  });
+
   const renderFeedback = () =>
     feedback && feedbackType ? (
       <LuminaFeedbackCard status={FEEDBACK_STATUS[feedbackType]}>
@@ -581,15 +595,7 @@ const ContextCluesDetectiveSurface = ({ data, className, runtimePlanItemId }: Co
 
       {renderFeedback()}
 
-      <div className="flex justify-end">
-        <LuminaActionButton
-          action="check"
-          onClick={handleCheck}
-          disabled={!selectedClueType || checkClosed}
-        >
-          {CHECK_LABEL.classify}
-        </LuminaActionButton>
-      </div>
+      {/* No Check here: the tapped clue type checks itself. */}
     </div>
   );
 
@@ -670,7 +676,8 @@ const ContextCluesDetectiveSurface = ({ data, className, runtimePlanItemId }: Co
       )}
 
       {/* Actions: the shell's Next challenge moves on once the meaning is credited. */}
-      {!showDictionary && (
+      {/* Check only for a typed meaning (a tapped meaning checks itself). */}
+      {!showDictionary && !currentChallenge?.meaningOptions?.length && (
         <div className="flex justify-end gap-2">
           <LuminaActionButton
             action="check"

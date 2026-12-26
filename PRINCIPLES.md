@@ -66,12 +66,16 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   Calendar, Spatial Path, Vocabulary, Timeline, How It Works, Construction Sequence, Propulsion, Flight Forces, Vehicle
   Comparison, Transport Challenge, Equation Workspace, Equation Builder (number and true/false), Media Player (readers
   too), Comparison Panel, Formula Card, Feature Exhibit, multiple choice and true/false problems, and the deep-dive and
-  passage-studio question blocks. Builds in Vocabulary, Timeline, How It Works, Construction, Flight, Vehicle and
-  Equation Balancer check themselves when right. Open (scan now counts
-  `action="check"` too: `--list=2`): one-tap modes still behind a Check in Time Sequencer, Coin Counter, Pattern
-  Builder, Histogram, Angle Workshop, Fraction Bar, Story Map, Context Clues, World Globe and the physics claim steps
-  (Buoyancy, Volcano, Circuit, Marble Run); then builds with a code key that could check themselves when right (Number
-  Line, Hundreds Chart, Base Ten, Ten Frame family, Shape Builder). Typed, drawn and open work keeps its button.
+  passage-studio question blocks; 12-26 second pass: Time Sequencer, Coin Counter, Pattern Builder, Fraction Bar,
+  Histogram, Angle Workshop (relationships), Story Map (conflict type), Context Clues (clue type, printed meanings),
+  and the claim and call steps in Buoyancy Harbor, Volcano Island and Circuit Workbench. Builds, sets and orders that
+  check themselves when right: Vocabulary, Timeline, How It Works, Construction, Flight, Vehicle, Equation Balancer,
+  Time Sequencer orders, Coin Counter make-amount, Pattern Builder rows, Fraction Bar shading, Story Map, Context Clues
+  find, World Globe neighbours, Buoyancy rule sort, Volcano layers, Circuit "make it light". Left on purpose: Marble
+  Run and the other free experiments ("I'm done!" while the child is still trying pegs or parts), Angle Workshop
+  make_angle (a dragged ray would check itself mid-drag and give the angle away). Open (`--list=2`, 102 left, most
+  typed or open): builds with a code key that could check themselves when right (Number Line, Hundreds Chart, Base
+  Ten, Ten Frame family, Shape Builder). Typed, drawn and open work keeps its button.
 
 ### 3. Never block a tap
 

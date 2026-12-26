@@ -58,7 +58,7 @@ export const angleWorkshopBoss = defineBoss<AngleWorkshopData, AngleWorkshopChal
     current: ctx => currentItem(ctx.data as AngleWorkshopData, ctx.itemId),
     // Every mode through its real controls: make_angle starts over, turns the ray with Open wider and presses I'm done!
     // (wrong: an angle of another kind, or outside the range); measure places the protractor and types; the solving
-    // modes type; classify taps a relationship; then Check.
+    // modes type, then Check; classify taps a relationship, which checks itself.
     play: (right, c, ctx) => angleWorkshopHarnessInputs(c, !right, ctx.demand),
   },
 });

@@ -78,7 +78,7 @@ function taps(c: TimeSequencerChallenge, wrong: boolean): string[] {
 function perform(h: ReturnType<typeof mountWorkspace>, d: Record<string, unknown>, intent: 'wrong' | 'correct') {
   const c = (d.challenges as TimeSequencerChallenge[]).find(x => x.id === h.state().task!.itemId)!;
   for (const label of taps(c, intent === 'wrong')) h.press(label);
-  h.press(/check/i);
+  (h.settle(0), h.pressIfShown(/check/i));
 }
 
 it('every catalog mode has a hand-built challenge', () => {
@@ -112,8 +112,9 @@ it.each(Object.keys(CHALLENGES))('%s: a checked tap that publishes no key; a wro
     const miss = h.state().task!.workspace!.attempts.at(-1)?.miss;
     expect(getComponentById('time-sequencer')!.teachingWorkspace!.misses![mode]).toContain(miss);
     // Closed until Try again.
+    // (A tapped choice has no Check button at all; an order's Check is closed.)
     const check = Array.from(h.view.container.querySelectorAll('button')).find(b => /check/i.test(b.textContent ?? ''));
-    expect(check?.disabled).toBe(true);
+    if (check) expect(check.disabled).toBe(true);
     h.dispatch('retry');
     expect(String(h.state().task!.demand.learnerWork)).toMatch(/^No /);
 

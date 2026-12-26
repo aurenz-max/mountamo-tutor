@@ -83,7 +83,7 @@ export const timeSequencerBoss = spokenBoss<TimeSequencerData, TimeSequencerChal
     misses: timeSpokenMisses,
     say: timeHarnessWords,
     modeOf: timeModeOf,
-    // An order through its real cards (named by their `aria-label`), then Check. The start-here card is already placed
+    // An order through its real cards (named by their `aria-label`), then Check (a right order also checks itself). The start-here card is already placed
     // (and placed again after Try again): tapping it would take it out. A wrong order is the rest reversed.
     show: (right, c) => {
       const order = c.correctOrder ?? [];

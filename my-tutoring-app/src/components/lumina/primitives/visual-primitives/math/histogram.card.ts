@@ -1,8 +1,8 @@
 /**
  * histogram's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `histogram.boss.ts`.
- * Every mode is answered on the screen and checked by the activity itself: a shape word tapped, a bar tapped, or a
- * number typed, then Check. One graph at a time. A bespoke boss: the modes mix taps and a typed number.
+ * Every mode is answered on the screen and checked by the activity itself: a shape word tapped or a bar tapped (the
+ * tap is the answer and checks itself), or a number typed, then Check. One graph at a time. A bespoke boss: the modes mix taps and a typed number.
  */
 import type { HistogramChallengeType } from './Histogram';
 import { defineCard } from '../../../components/live-activity/boss';
@@ -44,9 +44,9 @@ export const histogramCard = defineCard<HistogramMiss>({
   // Every mode publishes levers (`histogramLevers.ts`); every miss is answered by a help lever on every item.
   modes: {
     identify_shape: { ...CHECKED, answer: 'tap', misses: HISTOGRAM_MISSES_BY_MODE.identify_shape,
-      moves: 'taps one shape word and presses Check Answer' },
+      moves: 'taps one shape word (the tap is the answer)' },
     find_modal_bin: { ...CHECKED, answer: 'tap', misses: HISTOGRAM_MISSES_BY_MODE.find_modal_bin,
-      moves: 'taps one bar of the graph and presses Check Answer' },
+      moves: 'taps one bar of the graph (the tap is the answer)' },
     read_frequency: { ...CHECKED, answer: 'type', misses: HISTOGRAM_MISSES_BY_MODE.read_frequency, moves: TYPE_IT },
     estimate_center: { ...CHECKED, answer: 'type', misses: HISTOGRAM_MISSES_BY_MODE.estimate_center, moves: TYPE_IT },
   },

@@ -31,17 +31,18 @@ export const volcanoIslandCard = defineCard<VolcanoMiss>({
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
     kitchen_volcano: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', misses: VOLCANO_MISSES_BY_MODE.kitchen_volcano,
-      moves: 'sets volcano B\'s baking soda and vinegar, guesses which will erupt higher, erupts both, taps which went higher, '
-        + 'and presses Check' },
+      moves: 'sets volcano B\'s baking soda and vinegar, guesses which will erupt higher, erupts both, taps which went higher '
+        + '(the tap is the answer)' },
     runny_or_sticky: { answer: 'tap', judge: 'activity', flow: 'one-at-a-time', misses: VOLCANO_MISSES_BY_MODE.runny_or_sticky,
-      moves: 'erupts each test magma on the island after a guess, then taps what the new volcano\'s magma will do, and '
-        + 'presses Check; a right check erupts it' },
+      moves: 'erupts each test magma on the island after a guess, then taps what the new volcano\'s magma will do '
+        + '(the tap is the answer); a right call erupts it' },
     layers_over_time: { answer: 'tap', judge: 'activity', flow: 'one-at-a-time', misses: VOLCANO_MISSES_BY_MODE.layers_over_time,
-      moves: 'guesses where the new layer will go, erupts the volcano, taps the layers in the cutaway oldest first, and presses Check' },
+      moves: 'guesses where the new layer will go, erupts the volcano, taps the layers in the cutaway oldest first; '
+        + 'a right order checks itself, and a wrong one waits until they press Check' },
     save_the_village: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', misses: VOLCANO_MISSES_BY_MODE.save_the_village,
       moves: 'taps squares on the slope map to place or remove rock walls, erupts to test, and presses "I\'m done!"' },
     cool_the_rock: { answer: 'tap', judge: 'activity', flow: 'one-at-a-time', misses: VOLCANO_MISSES_BY_MODE.cool_the_rock,
-      moves: 'cools each lava sample after guessing its rock, then taps where the found rock cooled, and presses Check' },
+      moves: 'cools each lava sample after guessing its rock, then taps where the found rock cooled (the tap is the answer)' },
   },
   words: {
     job: 'run a fair test with two baking-soda-and-vinegar volcanoes, or erupt real volcanoes\' magma on an island and use what it is like (runny or thick, gas) to say what a new one will do, put a volcano\'s rock layers in order, place walls so lava misses a village, or tell where a rock cooled from its crystals',

@@ -42,10 +42,11 @@ export const FRACTION_BAR_MISSES_BY_MODE: Record<FractionBarMode, readonly Fract
 
 const CHECKED = { judge: 'activity', flow: 'one-at-a-time' } as const;
 const M = FRACTION_BAR_MISSES_BY_MODE;
-/** The three-step item: two picks and a shading, each with its own Check, judged as one item. */
+/** The three-step item: two picks and a shading, each checked on its own, judged as one item. */
 const STEPS = { ...CHECKED, answer: 'build',
-  moves: 'picks the numerator from four number buttons and presses Check Answer, picks the denominator the same way, '
-    + 'then taps parts of the bar to shade them and presses Submit Fraction' } as const;
+  moves: 'taps the numerator among four number buttons (the tap is the answer), taps the denominator the same way, '
+    + 'then taps parts of the bar to shade them; the right shading checks itself, and a wrong one waits until they '
+    + 'press Submit Fraction' } as const;
 
 export const fractionBarCard = defineCard<FractionBarAnyMiss>({
   id: 'fraction-bar',
@@ -56,7 +57,7 @@ export const fractionBarCard = defineCard<FractionBarAnyMiss>({
     build: { ...STEPS, misses: M.build },
     larger_denominators: { ...STEPS, misses: M.larger_denominators },
     // No lever is built for compare yet (QUEUE 8.1g residual: /add-support-tiers).
-    compare: { ...TAP_ONE, moves: 'picks <, = or > between the two fractions, then presses Check Answer',
+    compare: { ...TAP_ONE, moves: 'taps <, = or > between the two fractions (the tap is the answer)',
       misses: M.compare, unanswered: M.compare },
     add_subtract: { ...STEPS, misses: M.add_subtract },
     build_equal: { ...CHECKED, answer: 'build',

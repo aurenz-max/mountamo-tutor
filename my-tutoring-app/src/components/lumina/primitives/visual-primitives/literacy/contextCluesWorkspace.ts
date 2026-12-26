@@ -3,9 +3,9 @@
  * `contextClues.boss.ts`).
  *
  * Pure: the component and the boss read the same steps, ask, scene and check. Each
- * generated word is three checked steps, one workspace item each: find a clue sentence (tap sentences, Check
- * Clue), name the clue type (tap one of five types, Check Type), give the meaning (tap an option or type it,
- * Check Meaning). The activity's own check is the judge, so the tutor is never handed `clueSentenceIds`,
+ * generated word is three checked steps, one workspace item each: find a clue sentence (tap sentences; a right set
+ * checks itself, a wrong one waits for Check Clue), name the clue type (tap one of five types: the tap is the answer),
+ * give the meaning (tap an option, the tap is the answer, or type it and press Check Meaning). The activity's own check is the judge, so the tutor is never handed `clueSentenceIds`,
  * `clueType` or `correctMeaning` before the step that asks for it is credited.
  */
 import { textFacts } from '../../../components/live-activity/runtime/sceneFacts';
@@ -53,9 +53,9 @@ export function clueAsk(step: ClueStep): string {
   const word = `"${step.challenge.targetWord}"`;
   switch (step.phase) {
     case 'find': return `Find a sentence that gives a clue to what ${word} means. Tap it, then press Check Clue.`;
-    case 'classify': return `What type of context clue helps you understand ${word}? Tap a clue type, then press Check Type.`;
+    case 'classify': return `What type of context clue helps you understand ${word}? Tap a clue type.`;
     case 'define': return step.challenge.meaningOptions?.length
-      ? `Use the clue: what does ${word} mean? Tap a meaning, then press Check Meaning.`
+      ? `Use the clue: what does ${word} mean? Tap a meaning.`
       : `Use the clue: what does ${word} mean? Type the meaning, then press Check Meaning.`;
   }
 }
@@ -207,7 +207,9 @@ export type ClueHarnessInput = { kind: 'choose'; label: string } | { kind: 'writ
 /**
  * The real controls for a right or a plain wrong answer to a step: a clue sentence (wrong: a sentence that is not a
  * clue, or none when every sentence is one), the right type (wrong: its signature confusion), the right option or
- * meaning (wrong: another option, or a typed off meaning). Each list ends with the step's Check.
+ * meaning (wrong: another option, or a typed off meaning). A tapped type or option checks itself, so it has no Check.
+ * A find keeps its Check Clue, which stays on screen (a right set also checks itself after a hold), and a typed
+ * meaning keeps Check Meaning.
  */
 export function clueHarnessInputs(step: ClueStep, intent: 'correct' | 'wrong'): ClueHarnessInput[] | null {
   const c = step.challenge, check = { kind: 'choose' as const, label: CHECK_LABEL[step.phase] };
@@ -221,12 +223,12 @@ export function clueHarnessInputs(step: ClueStep, intent: 'correct' | 'wrong'): 
     case 'classify': {
       const swap: Partial<Record<ClueType, ClueType>> = { synonym: 'antonym', antonym: 'synonym', definition: 'synonym', example: 'definition', inference: 'example' };
       const type = intent === 'correct' ? c.clueType : swap[c.clueType]!;
-      return [{ kind: 'choose', label: CLUE_TYPE_LABEL[type] }, check];
+      return [{ kind: 'choose', label: CLUE_TYPE_LABEL[type] }];
     }
     case 'define': {
       if (c.meaningOptions?.length) {
         const option = intent === 'correct' ? c.correctMeaning : c.meaningOptions.find(o => o !== c.correctMeaning);
-        return option ? [{ kind: 'choose', label: option }, check] : null;
+        return option ? [{ kind: 'choose', label: option }] : null;
       }
       return [{ kind: 'write', label: MEANING_INPUT_LABEL, text: intent === 'correct' ? c.correctMeaning : 'a kind of food' }, check];
     }

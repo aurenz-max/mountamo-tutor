@@ -44,17 +44,17 @@ export const buoyancyHarborCard = defineCard<BuoyancyMiss>({
   modes: {
     drop_test: { ...TAP_ONE, ...mode('drop_test'),
       moves: 'says a guess aloud per test (never judged), taps it then the water, calls the mystery float or sink, is asked '
-        + 'which test helped and taps it (the same stuff), and presses Check' },
+        + 'which test helped and taps it (the same stuff; it checks itself)' },
     find_the_rule: { ...TAP_ONE, ...mode('find_the_rule'),
       moves: 'drops each test in after a guess, calls each untested thing on a yellow stand float or sink, picks what '
-        + 'decides it (size, weight or stuff), and presses Check' },
+        + 'decides it (size, weight or stuff); a right sort checks itself' },
     make_it_float: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', ...mode('make_it_float'),
       moves: 'reshapes a sinking clay ball (shape only), guesses, tests it, may add pennies, and presses "I\'m done!"' },
     build_boat: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', ...mode('build_boat'),
       moves: 'chooses the boat\'s stuff, shape and size, may test it with pennies one at a time, and presses "I\'m done!"' },
     cargo_two_designs: { answer: 'build', judge: 'activity', flow: 'one-at-a-time', ...mode('cargo_two_designs'),
       moves: 'builds boat B (and A at hard), guesses which carries more, loads each with pennies until it sinks, taps which '
-        + 'carried more, and presses Check; from medium boat B changes one thing' },
+        + 'carried more (checks itself); from medium boat B changes one thing' },
     salt_water: { answer: 'manipulate', judge: 'activity', flow: 'one-at-a-time', ...mode('salt_water'),
       moves: 'drops each food into fresh water after a guess, adds salt a spoon at a time or pours some out, and presses '
         + '"I\'m done!"' },

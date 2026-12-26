@@ -14,6 +14,7 @@ import {
   dropZoneStateClass,
   LuminaDrawn,
 } from '../../../ui';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import {
   usePrimitiveEvaluation,
   type PrimitiveEvaluationResult,
@@ -545,6 +546,20 @@ function PatternBuilderSurface({ data, className, runtimePlanItemId }: PatternBu
     setRulePick(index);
     commit({ ...view, rule: rules[index] });
   };
+
+  // The one token tapped into a gap is the answer and checks itself at once; any other built row checks itself when
+  // it is right, and a wrong one waits for Check (the child may still undo). The open build keeps I'm done!.
+  const gapTap = currentChallenge?.type === 'fill_gap';
+  useCheckWhenDone({
+    work: view,
+    finished: gapTap ? extensionAnswers.length > 0
+      : extensionAnswers.length + selectedCoreIndices.size + createdPattern.length + translatedPattern.length
+        + copiedPattern.length > 0,
+    right: !!currentChallenge && patternBuilderMatches(data, currentChallenge, view),
+    judgeWrong: gapTap,
+    closed: !currentChallenge || isOpenBuild || learnerBlocked(),
+    check: handleCheckAnswer,
+  });
 
   // -------------------------------------------------------------------------
   // Completion: the runtime advances; once every challenge is solved, submit once
@@ -1145,11 +1160,13 @@ function PatternBuilderSurface({ data, className, runtimePlanItemId }: PatternBu
                     Undo
                   </LuminaButton>
                 )}
-                <LuminaActionButton
-                  action="check"
-                  onClick={handleCheckAnswer}
-                  disabled={learnerBlocked()}
-                />
+                {!gapTap && (
+                  <LuminaActionButton
+                    action="check"
+                    onClick={handleCheckAnswer}
+                    disabled={learnerBlocked()}
+                  />
+                )}
               </>
             )}
             {allChallengesComplete && !hasSubmittedEvaluation && (

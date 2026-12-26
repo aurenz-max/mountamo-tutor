@@ -61,6 +61,8 @@ function perform(h: Mounted, data: PatternBuilderData, c: PatternBuilderChalleng
     if (input.type === 'choose') h.press(input.label);
     else h.touch(input.target);
   }
+  // A right row and the gap's one token check themselves (a right row after a short hold).
+  h.settle(600);
 }
 /** Tokens the learner has placed or selected: filled blanks, the build row, selected row tokens. */
 const work = (h: Mounted) => {
@@ -70,7 +72,8 @@ const work = (h: Mounted) => {
   const selected = c.querySelectorAll('[data-pip-object^="seq-"].ring-orange-400').length;
   return filled + built + selected;
 };
-const check = (h: Mounted) => Array.from(h.view.container.querySelectorAll('button')).find(b => b.textContent === 'Check Answer')!;
+// The gap's one tapped token checks itself, so fill_gap has no Check Answer at all.
+const check = (h: Mounted) => Array.from(h.view.container.querySelectorAll('button')).find(b => b.textContent === 'Check Answer');
 
 it('every catalog mode binds', () => {
   const modes = (getComponentById('pattern-builder')?.evalModes ?? []).map(m => m.evalMode);
@@ -115,11 +118,12 @@ it.each(Object.entries(BY_MODE))('%s: a checked gesture that publishes no key; a
     expect(h.state().task!.evidence.correctness).toBe('incorrect');
     expect(work(h)).toBeGreaterThan(0);
     // Input is closed until Try again: no second Check on the same miss.
-    expect(check(h).disabled).toBe(true);
+    if (c.type === 'fill_gap') expect(check(h)).toBeUndefined();
+    else expect(check(h)!.disabled).toBe(true);
     h.dispatch('retry');
     // Try again clears the rejected work.
     expect(work(h)).toBe(0);
-    expect(check(h).disabled).toBe(false);
+    if (c.type !== 'fill_gap') expect(check(h)!.disabled).toBe(false);
 
     perform(h, data, c, false);
     expect(h.state().task!.evidence.correctness).toBe('correct');

@@ -37,6 +37,7 @@ import {
 import { CoinBuildTray, MAX_TRAY, metalOf } from './CoinBuildTray';
 import { useBuildWatcher } from '../../build-layer/buildLayer';
 import { LuminaIcon } from '../../../ui';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -557,6 +558,20 @@ const CoinCounterSurface = ({ data, className, runtimePlanItemId }: CoinCounterP
     () => placedCoins.reduce((sum, c) => sum + COIN_VALUES[c], 0),
     [placedCoins],
   );
+
+  // A tap that is the answer (a coin to name, a group that has more) checks itself at once; a right make-amount
+  // build checks itself when its last coin lands. Typed totals and a wrong build wait for Check.
+  const tapAnswer = currentChallenge?.type === 'identify' || currentChallenge?.type === 'compare';
+  useCheckWhenDone({
+    work: [selectedCoin, selectedGroup, placedCoins],
+    finished: currentChallenge?.type === 'identify' ? !!selectedCoin
+      : currentChallenge?.type === 'compare' ? !!selectedGroup
+      : currentChallenge?.type === 'make-amount' && placedCoins.length > 0,
+    right: currentChallenge?.type === 'make-amount' && placedTotal === (currentChallenge.targetAmount ?? 0),
+    judgeWrong: tapAnswer,
+    closed: !currentChallenge || isCurrentChallengeCorrect || progress.canAttempt === false,
+    check: () => { if (!learnerBlocked()) handleCheckAnswer(); },
+  });
 
   // ── Enacted count (K + count-like) ─────────────────────────────────
   // At K the counting act itself must be ENACTED, not computed-then-typed: the child
@@ -1284,7 +1299,8 @@ const CoinCounterSurface = ({ data, className, runtimePlanItemId }: CoinCounterP
               {/* The enacted K count has no Check — the taps ARE the answer and it
                   auto-judges, so a Check button would be a dead control. The G1 enacted
                   count keeps Check, but only once every coin is tagged (it appears
-                  together with the total input). */}
+                  together with the total input). A tapped coin or group is the answer and
+                  checks itself; a right build checks itself too. */}
               {/* The open build commits with "I'm done!" through the same check; there is no auto-check. */}
               {isShowAmount && !isCurrentChallengeCorrect ? (
                 <LuminaButton tone="primary" disabled={!buildOpen || placedCoins.length === 0}
@@ -1292,16 +1308,14 @@ const CoinCounterSurface = ({ data, className, runtimePlanItemId }: CoinCounterP
                   I&apos;m done!
                 </LuminaButton>
               ) : !isCurrentChallengeCorrect ? (
-                isEnactedCount || (isEnactedCountG1 && !allEnactedCounted) ? null : (
+                isEnactedCount || (isEnactedCountG1 && !allEnactedCounted) || tapAnswer ? null : (
                 <LuminaActionButton
                   action="check"
                   onClick={() => { if (!learnerBlocked()) handleCheckAnswer(); }}
                   disabled={
                     progress.canAttempt === false ||
-                    (currentChallenge.type === 'identify' && !selectedCoin) ||
                     (currentChallenge.type === 'count' && !countInput) ||
                     (currentChallenge.type === 'make-amount' && placedCoins.length === 0) ||
-                    (currentChallenge.type === 'compare' && !selectedGroup) ||
                     (currentChallenge.type === 'make-change' && !changeInput)
                   }
                 />

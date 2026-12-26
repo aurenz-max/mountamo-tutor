@@ -3,7 +3,8 @@
  * (`/add-eval-modes` references/build-mode.md).
  *
  * identify / build / larger_denominators / add_subtract share one three-step item: pick the numerator, pick the
- * denominator, shade the bar, each with its own Check. A wrong check commits a miss (Try again keeps the
+ * denominator, shade the bar, each checked on its own (a tapped number at once, a right shading by itself, a wrong
+ * one on Submit Fraction). A wrong check commits a miss (Try again keeps the
  * step reached); a right numerator or denominator moves to the next step without a commit, and the
  * right shading commits the item. build_equal: the learner splits the bar into equal parts of their
  * choosing, can cut one part in half, shades parts and presses "I'm done!"; any equal fraction passes.
@@ -11,7 +12,7 @@
  * exactly as it is an arc of the circle.
  *
  * compare: two fractions of the same whole, each drawn as a shaded bar, one above the other; the learner picks
- * <, = or > and presses Check. The pair and its relation come from the fraction-compare item space.
+ * <, = or > (the tap is the answer). The pair and its relation come from the fraction-compare item space.
  *
  * Every item is a gesture checked by code, so no key reaches the tutor. Pure: the component, the
  * generator, the boss and the tests read the same functions.

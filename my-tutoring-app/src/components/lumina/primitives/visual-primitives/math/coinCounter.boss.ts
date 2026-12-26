@@ -70,7 +70,7 @@ export const coinCounterBoss = spokenBoss<CoinCounterData, CoinItem, CoinMiss>({
         const options: string[] = c.options ?? ['penny', 'nickel', 'dime', 'quarter'];
         const pick = right ? c.targetCoin! : options.find(o => o !== c.targetCoin && SILVER.includes(o) === SILVER.includes(c.targetCoin!))
           ?? options.find(o => o !== c.targetCoin)!;
-        return [choose(`Coin ${options.indexOf(pick) + 1}`), check];
+        return [choose(`Coin ${options.indexOf(pick) + 1}`)];
       }
       if (c.type === 'count') {
         const n = (c.displayedCoins ?? []).reduce((s, x) => s + x.count, 0), total = c.correctTotal ?? 0;
@@ -83,7 +83,7 @@ export const coinCounterBoss = spokenBoss<CoinCounterData, CoinItem, CoinMiss>({
         const coins = fewestCoins(c.targetAmount ?? 0, bins);
         if (!coins) throw new Error(`coin-counter make-amount: ${c.targetAmount}¢ cannot be made from ${bins.join(', ')}`);
         const smallest = [...bins].sort((a, b) => COIN_CENTS[a] - COIN_CENTS[b])[0];
-        return [...add(right ? coins : [...coins, smallest]), check];
+        return right ? add(coins) : [...add([...coins, smallest]), check];
       }
       // Open build: Try again keeps the tray, so the play reads what is on it (`centsMade`) and adds to it. A wrong
       // build is one coin short; pressing done again on the kept build is the second wrong.

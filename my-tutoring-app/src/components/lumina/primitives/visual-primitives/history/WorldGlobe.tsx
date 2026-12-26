@@ -14,6 +14,7 @@ import { useWorkspaceProgressFor } from '../../../components/live-activity/runti
 import { usePhaseResults, type PhaseConfig, practiceScore } from '../../../hooks/usePhaseResults';
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../utils/SoundManager';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import { GlobeView, WallMap, type GlobeFrame } from './globe/GlobeView';
@@ -195,6 +196,18 @@ const WorldGlobeSurface: React.FC<WorldGlobeProps> = ({ data, className, runtime
     if (current.type === 'place_piece') commit(current, { kind: 'drop', at }); else SoundManager.select();
   }, [current, blocked, commit]);
 
+  // neighbors: a right set checks itself after a short hold; a wrong one waits for Check (the child may still be choosing).
+  // Every other ask is one tap or drop, which commits at once.
+  const checkSet = useCallback(() => { if (current?.type === 'neighbors' && !blocked) commit(current, { kind: 'set', ids: chosen }); },
+    [current, blocked, commit, chosen]);
+  useCheckWhenDone({
+    work: chosen,
+    finished: current?.type === 'neighbors' && chosen.length > 0,
+    right: current?.type === 'neighbors' && globeMatches(current, { kind: 'set', ids: chosen }, step),
+    closed: current?.type !== 'neighbors' || blocked,
+    check: checkSet,
+  });
+
   useEffect(() => {
     if (!done || hasSubmitted || !challenges.length || !progress.recordsEvaluation) return;
     const total = challenges.length, correctCount = results.filter(r => r.correct).length;
@@ -353,7 +366,7 @@ const WorldGlobeSurface: React.FC<WorldGlobeProps> = ({ data, className, runtime
           {type === 'neighbors' && !solved && (
             <div className="flex flex-wrap items-center justify-between gap-3">
               <p className="text-sm text-slate-300">{chosen.length ? `Chosen: ${chosen.map(nameOf).join(', ')}` : 'Tap a place to choose it. Tap again to take it back.'}</p>
-              <LuminaActionButton action="check" onClick={() => current && commit(current, { kind: 'set', ids: chosen })} disabled={blocked || !chosen.length}>Check</LuminaActionButton>
+              <LuminaActionButton action="check" onClick={checkSet} disabled={blocked || !chosen.length}>Check</LuminaActionButton>
             </div>
           )}
 

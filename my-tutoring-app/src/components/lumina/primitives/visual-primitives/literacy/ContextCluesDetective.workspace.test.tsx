@@ -85,7 +85,7 @@ it.each(Object.keys(ITEMS))('%s: checked steps per word (classify only when the 
     expect(seam.legacyAI).not.toHaveBeenCalled();
     expect(h.view.container.textContent).not.toMatch(/Next Word|Finish/);
     const wrongNo = c.passage.sentences.findIndex(s => !c.clueSentenceIds.includes(s.id) && s.id !== c.targetWordSentenceId) + 1;
-    h.press(`sentence ${wrongNo}`); h.press('Check Clue');
+    h.press(`sentence ${wrongNo}`); h.settle(600); h.pressIfShown('Check Clue');
     expect(h.state().task!.evidence.correctness).toBe('incorrect');
     expect(miss(h)).toBe('no_clue');
     expect(enabled(h, 'Check Clue')).toBe(false);
@@ -93,7 +93,7 @@ it.each(Object.keys(ITEMS))('%s: checked steps per word (classify only when the 
     expect(h.state().task!.demand.learnerWork).toBe(`Tapped sentence ${wrongNo}`);
     h.dispatch('retry');
     expect(h.state().task!.demand.learnerWork).toBe('No sentence tapped yet');
-    h.press(`sentence ${clueNo}`); h.press('Check Clue');
+    h.press(`sentence ${clueNo}`); h.settle(600); h.pressIfShown('Check Clue');
     expect(h.state().task!.evidence.correctness).toBe('correct');
     advance(h);
     if (mixed) {
@@ -102,12 +102,12 @@ it.each(Object.keys(ITEMS))('%s: checked steps per word (classify only when the 
     expect(task.itemId).toBe(`${c.id}:classify`);
     expect(JSON.stringify(task.demand)).not.toMatch(new RegExp(`${c.correctMeaning}|clue type is`, 'i'));
     expect(String(task.demand.clueSentences)).toMatch(/shaded green/);
-    h.press(WRONG_TYPE[mode][0]); h.press('Check Type');
+    h.press(WRONG_TYPE[mode][0]); h.settle(0);
     expect(miss(h)).toBe(WRONG_TYPE[mode][1]);
     expect(h.view.container.textContent).not.toMatch(/Correct! You identified/);
     h.dispatch('retry');
     expect(h.state().task!.demand.learnerWork).toBe('No clue type chosen yet');
-    h.press(typeLabel); h.press('Check Type');
+    h.press(typeLabel); h.settle(0);
     expect(h.state().task!.evidence.correctness).toBe('correct');
     advance(h);
     }
@@ -117,23 +117,23 @@ it.each(Object.keys(ITEMS))('%s: checked steps per word (classify only when the 
     expect(String(task.demand.clueType)).toContain(typeLabel);
     expect(h.state().task!.task).not.toMatch(/Check Type/);
     expect(String(task.demand.step)).toBe(`Word 1 of ${LESSONS[mode].length}, step ${mixed ? 3 : 2} of ${mixed ? 3 : 2}: give the meaning.`);
-    h.press(c.meaningOptions![0]); h.press('Check Meaning');
+    h.press(c.meaningOptions![0]); h.settle(0);
     expect(miss(h)).toBe('other_meaning');
     // A miss shows neither the meaning nor the dictionary.
     expect(h.view.container.textContent).not.toMatch(/The meaning is|Dictionary Definition/);
     expect(h.view.container.querySelector('[data-state="correct"]')).toBeNull();
     h.dispatch('retry');
     expect(h.state().task!.demand.learnerWork).toBe('No meaning chosen yet');
-    h.press(c.correctMeaning); h.press('Check Meaning');
+    h.press(c.correctMeaning); h.settle(0);
     expect(h.state().task!.evidence.correctness).toBe('correct');
     expect(h.view.container.textContent).toMatch(/Dictionary Definition/);
     advance(h);
     if (mixed) {
       expect(h.state().task!.itemId).toBe('y:find');
-      h.press('sentence 1'); h.press('Check Clue'); advance(h);
+      h.press('sentence 1'); h.settle(600); h.pressIfShown('Check Clue'); advance(h);
       expect(h.state().task!.itemId).toBe('y:classify');
-      h.press('Synonym'); h.press('Check Type'); advance(h);
-      h.press('Very big'); h.press('Check Meaning'); advance(h);
+      h.press('Synonym'); h.settle(0); advance(h);
+      h.press('Very big'); h.settle(0); advance(h);
     }
     expect(h.state().status).toBe('completed');
     await flushScoring();
@@ -153,15 +153,15 @@ it('the find check: a clue elsewhere is not found by the highlighted sentence al
   // An example clue sits inside the word's own sentence, which can be tapped.
   expect(findCorrect(e, ['e_s2'])).toBe(true);
   const h = mount('example', [e]);
-  h.press('sentence 2'); h.press('Check Clue');
+  h.press('sentence 2'); h.settle(600); h.pressIfShown('Check Clue');
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
 
 it('the live host (no evaluation provider) never submits', async () => {
   const c = ITEMS.example;
   const h = mount('example', [c]);
-  h.press('sentence 2'); h.press('Check Clue'); advance(h);
-  h.press(c.correctMeaning); h.press('Check Meaning'); advance(h);
+  h.press('sentence 2'); h.settle(600); h.pressIfShown('Check Clue'); advance(h);
+  h.press(c.correctMeaning); h.settle(0); advance(h);
   expect(h.state().status).toBe('completed');
   await flushScoring();
   expect(seam.submit).not.toHaveBeenCalled();

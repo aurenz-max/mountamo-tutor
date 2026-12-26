@@ -2,7 +2,7 @@
  * context-clues-detective's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `contextClues.boss.ts`.
  * Each word is checked steps, the items of the lesson, and the item's kind names its step: `find` (tap the clue
- * sentences, checked together), `classify` (tap one of five clue types; built only when the lesson mixes clue types,
+ * sentences, checked together; a right set checks itself), `classify` (tap one of five clue types; built only when the lesson mixes clue types,
  * so only synonym_antonym has it) and `define` (tap one printed meaning). The activity checks every step.
  */
 import { defineCard, TAP_ONE } from '../../../components/live-activity/boss';
@@ -35,9 +35,10 @@ export const CONTEXT_CLUE_MISSES_BY_MODE: Readonly<Record<string, readonly Conte
  *  checked together, so the tutor never points at one sentence before the check. */
 const STEPS = {
   find: { answer: 'tap', judge: 'activity', flow: 'board',
-    moves: 'taps each sentence that gives a clue to the word (a second tap lifts one), then presses Check Clue' },
-  classify: { ...TAP_ONE, moves: 'taps one of the five clue types, then presses Check Type' },
-  define: { ...TAP_ONE, moves: 'taps one printed meaning, then presses Check Meaning' },
+    moves: 'taps each sentence that gives a clue to the word (a second tap lifts one); a right set checks itself, and '
+      + 'a wrong one waits until they press Check Clue' },
+  classify: { ...TAP_ONE, moves: 'taps one of the five clue types (the tap is the answer)' },
+  define: { ...TAP_ONE, moves: 'taps one printed meaning (the tap is the answer)' },
 } as const;
 const ONE_TYPE = { find: STEPS.find, define: STEPS.define };
 

@@ -108,7 +108,9 @@ it('a tap on a test then the water drops it (no tapped guess); the result goes i
   expect(seam.scene.dropped).toEqual([true, true, false]);
   h.click('water'); // nothing left to drop: the mystery never goes in on a water tap
   act(() => { vi.advanceTimersByTime(3000); });
-  expect(screen.getByRole('button', { name: 'Check' })).toBeTruthy();
+  // The decide step opens with the call to tap; the taps check themselves, so there is no Check.
+  expect(screen.getByRole('button', { name: `The ${c.mystery.name} will float` })).toBeTruthy();
+  expect(screen.queryByRole('button', { name: 'Check' })).toBeNull();
   expect(seam.scene.dropped).toEqual([true, true, false]);
 });
 
@@ -119,18 +121,15 @@ it('judging by size is a named miss; Try again keeps the tests; the right call a
   const h = mount();
   h.testBoth(c);
   h.click('The big log will sink');
-  h.click(`the ${c.tested[ev].name}`);
-  h.click('Check');
+  h.click(`the ${c.tested[ev].name}`); // the tap that completes the answer checks it
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/Big or small is not what decides it/)).toBeTruthy();
   expect(seam.scene.dropped).toEqual([true, true, false]);
   h.dispatch('retry');
   expect(seam.scene.dropped).toEqual([true, true, false]);
-  expect(screen.getByRole('button', { name: 'Check' }).hasAttribute('disabled')).toBe(true);
   h.click('The big log will float');
-  h.click('thing-' + ev); // the 3D tap picks the evidence too
-  expect(seam.scene.evidence).toBe(ev);
-  h.click('Check');
+  expect(h.state().task!.workspace!.attempts).toHaveLength(1); // the call alone is not the whole answer
+  h.click('thing-' + ev); // the 3D tap picks the evidence too, and checks
   expect(h.state().task!.evidence.correctness).toBe('correct');
   expect(seam.scene.dropped).toEqual([true, true, true]);
   expect(screen.getByText(/Yes! The big log is made of wood.*even though it is so big/)).toBeTruthy();
@@ -141,7 +140,6 @@ it('judging by size is a named miss; Try again keeps the tests; the right call a
   h.testBoth(c2);
   h.click('The paper clip will sink');
   h.click(`the ${c2.tested[(1 - evidenceIndex(c2)) as 0 | 1].name}`);
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(screen.getByText(/made of the same stuff as the paper clip/)).toBeTruthy();
 });
@@ -213,7 +211,6 @@ it('drop-test levers: x-ray once a test is in, tags and the same-stuff pair draw
   expect(h.demand()).not.toMatch(/big log[^"]*(floated|sank)/);
   h.click('The big log will sink');
   h.click(`the ${c.tested[evidenceIndex(c)].name}`);
-  h.click('Check');
   const attempt = h.state().task!.workspace!.attempts.at(-1)!;
   expect(attempt).toMatchObject({ correct: false, miss: 'judged_by_size' });
   expect(attempt.levers).toEqual(['xray', 'side_by_side']);
@@ -234,7 +231,6 @@ it('the easier drop test is ungraded practice on a fresh pier; the full item com
   h.testBoth(p);
   h.click(`The ${p.mystery.name} will ${result(p.mystery) === 'floats' ? 'float' : 'sink'}`);
   h.click(`the ${p.tested[evidenceIndex(p)].name}`);
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
   h.next();
   expect(h.state().task!.itemId).toBe('drop-1');
@@ -337,7 +333,9 @@ it('find the rule: the sort stays on its stands, a size rule is a named miss, Tr
   h.dispatch('retry');
   expect(h.demand()).toContain('the learner says it will float');
   h.click('What decides it: what it is made of');
-  h.click('Check');
+  // A right sort checks itself after a short hold (a wrong one, above, waited for Check).
+  expect(h.state().task!.workspace!.attempts).toHaveLength(1);
+  act(() => { vi.advanceTimersByTime(600); });
   expect(h.state().task!.evidence.correctness).toBe('correct');
   expect(seam.scene.dropped).toEqual([true, true, true, true, true]);
   expect(screen.getByText(/the big log is wood like the twig, so it floats/)).toBeTruthy();
@@ -382,8 +380,7 @@ it('two boats: the guess kept against the tests is a named miss, a changed boat 
   for (let i = 0; i < 6; i++) h.click('Add a penny');
   h.click('Fish it out');
   expect(h.demand()).toContain('boat A (a small foil boat with low sides) carried 5 pennies and sank with the next one');
-  h.click('Carried more: Boat A');
-  h.click('Check');
+  h.click('Carried more: Boat A'); // the claim is the answer and checks itself
   expect(h.state().task!.workspace!.attempts.at(-1)).toMatchObject({ correct: false, miss: 'kept_prediction' });
   h.dispatch('retry');
   // Changing boat B clears its test: the claim waits for a new one.
@@ -395,7 +392,6 @@ it('two boats: the guess kept against the tests is a named miss, a changed boat 
   for (let i = 0; i < 12; i++) h.click('Add a penny');
   h.click('Fish it out');
   h.click('Carried more: Boat B');
-  h.click('Check');
   expect(h.state().task!.evidence.correctness).toBe('correct');
   expect(screen.getByText(/Boat B carried 11 pennies and boat A carried 5 pennies/)).toBeTruthy();
   h.next();

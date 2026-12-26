@@ -70,7 +70,7 @@ export const patternBuilderBoss = defineBoss<PatternBuilderData, PatternBuilderC
       return parent ? practiceItem(parent, data) ?? undefined : all.find(c => c.id === ctx.itemId);
     },
     // Every mode through its real controls: palette tokens tapped into the blanks or the build row, or tokens of the
-    // pattern row selected, then Check (create: "I'm done!"). An open-build create keeps its row through Try again, so
+    // pattern row selected; a wrong row then presses Check (create: "I'm done!"). An open-build create keeps its row through Try again, so
     // the driver starts over on a kept row.
     play: (right, c, ctx) => patternBuilderHarnessInputs(ctx.data as PatternBuilderData, c, !right,
       Number(ctx.demand?.tokensInRow ?? 0) > 0),
