@@ -16,6 +16,8 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   the sweep in "Sweep" with its executor skill. Saying "fixed" about the example alone is not finished.
 - **When a principle can be checked by code,** put the check in a gate (`canvas-check`, `styleNotes`, a guard test)
   and name it under "Enforced by". A rule that is only written down drifts.
+- **Measure with `my-tutoring-app/scripts/principles-scan.mjs`** (free) before and after a sweep; add a pattern there when a
+  principle gains one.
 - **Sweep status is state, not history.** Keep each "Sweep" line to what is still open and what owns it.
 
 ## The principles
@@ -45,9 +47,10 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   done (an open build, typed or drawn work they may still change), and even there it is a big, obvious "I'm done".
   Wrong tries are never judged automatically.
 - **Applies to:** every canvas (all ages), and every native primitive, preschool first.
-- **Enforced by:** `AgentCanvas` `autoCheck` (default on; preschool hides the button).
-- **Sweep:** canvases done (PR 27). Open: about 59 native primitive components still render a Check or Submit button
-  (`grep -rlE "Check Answer|>\s*Check\s*<|Submit Answer" src/components/lumina`). Audit each: self-judging, keep, or
+- **Enforced by:** `AgentCanvas` `autoCheck` (default on; preschool hides the button). Counted by
+  `scripts/principles-scan.mjs` (principle 2).
+- **Sweep:** canvases done (PR 27). Open: 69 native primitive components still render a Check or Submit button
+  (`node scripts/principles-scan.mjs --list=2`, 12-26). Audit each: self-judging, keep, or
   "I'm done" (`/primitive add-affordances`).
 
 ### 3. Never block a tap
@@ -59,8 +62,8 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Applies to:** knowledge check (fixed, PR 25), every native primitive with choices, canvases, play-day navigation,
   voice canvases (every word a child can say also has a picture to tap).
 - **Enforced by:** canvas contract (voice canvases need a tap path). Nothing for native primitives.
-- **Sweep:** open: find controls disabled while the tutor speaks or a request is pending (`disabled={...speaking...}`,
-  `disabled={loading}` on answer controls) across native primitives and fix them in one pass.
+- **Sweep:** open: 3 leads from `principles-scan.mjs --list=3` (ThemeStatementBlock, LetterWorkshop, PracticeProblem),
+  plus controls disabled on `loading` that the scan does not catch; fix them in one pass.
 
 ### 4. Scaffold in small steps
 
@@ -102,8 +105,8 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Applies to:** every voice canvas, every native primitive that hears the child, letter and sound canvases.
 - **Enforced by:** `lumina.answer` and the literacy answer forms (`canvasLiteracy.ts`); boss framework
   (`/review-live-wiring`).
-- **Sweep:** Soft Voice, Big Voice moved to the decisions model (PR 26). Open: list any canvas or primitive that still
-  decides a spoken answer locally and move it.
+- **Sweep:** Soft Voice, Big Voice moved to the decisions model (PR 26). Open: `principles-scan.mjs --list=6` finds only
+  Soft Voice, Big Voice still reading the mic level on the page; confirm it only shows the level and never decides.
 
 ### 7. One Lumina look, chosen by what is being taught
 
@@ -122,8 +125,9 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Enforced by:** `CANVAS_STYLE` and `styleNotes` (advisory); `/draw-picture` blind naming.
 - **Sweep:** library restyled, 277 activities moved, toy machines replaced (PR 206), whole-body children (PR 205), day
   sky (PR 203). Open: a new canvas can still reach Chris off-look (Tadpole to Frog, 12-26), so every new or changed
-  canvas is compared with an approved one (Digger Scoops, Biscuits for the Dog) before it is shown. About 220
-  native primitive files contain emoji characters; audit which are pictures of things and swap those for library drawings.
+  canvas is compared with an approved one (Digger Scoops, Biscuits for the Dog) before it is shown. 194
+  native primitive files contain emoji (`principles-scan.mjs --list=7`); audit which are pictures of things and swap
+  those for library drawings.
 
 ### 8. Use the picture library wherever a picture appears
 
