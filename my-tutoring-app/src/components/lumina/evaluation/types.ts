@@ -621,6 +621,8 @@ export interface ScaleSpectrumMetrics extends BasePrimitiveMetrics {
     itemId: number; title: string; placed: number; truePosition: number;
     distance: number; tolerance: number; within: boolean;
   }>;
+}
+
 /** Concept card grid: after opening the cards, the child taps which card each clue belongs to (principle 1). */
 export interface ConceptCardGridMetrics extends BasePrimitiveMetrics {
   type: 'concept-card-grid';
@@ -644,6 +646,8 @@ export interface AnnotatedExampleMetrics extends BasePrimitiveMetrics {
   /** Faded steps picked right. */
   correct: number;
   picks: Array<{ stepIndex: number; stepTitle: string; chosenStepIndex: number; correct: boolean }>;
+}
+
 // --- Profile acts (PRINCIPLES.md principle 1): species profile, machine profile, organism card ---
 
 /** Size it up: the child dragged the thing to the size they thought, before the profile showed its real size. */
