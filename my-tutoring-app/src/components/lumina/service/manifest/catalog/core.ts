@@ -271,6 +271,7 @@ export const CORE_CATALOG: ComponentDefinition[] = [
     description: 'Objective-driven concept exploration with clear diagrams, definitions, and self-checks. Shows a central diagram with multiple labeled concepts that students explore one at a time. Self-check questions match the learning objective verb (IDENTIFY, EXPLAIN, APPLY). BEST for IDENTIFY objectives where students need to learn foundational vocabulary and recognize key parts/components of a system. Use when introducing 2-4 core concepts that students must master before deeper learning.',
     constraints: 'Best for IDENTIFY and EXPLAIN objectives. Requires 2-4 foundational concepts with clear visual representations. Works across all subjects: science (parts of a cell), engineering (parts of a lever), language arts (parts of a sentence), math (components of an equation). Always connects to a specific learning objective from the curator brief.',
     affordances: { representation: ['pictorial', 'symbolic'], reader: 'none', answers: ['tap'], role: 'introduce', minutes: 4 },
+    supportsEvaluation: true,
     tutoring: {
       taskDescription:
         'Guide the student through objective-driven concept exploration. '

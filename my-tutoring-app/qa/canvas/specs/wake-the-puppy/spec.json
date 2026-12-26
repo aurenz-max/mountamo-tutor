@@ -13,7 +13,8 @@
     "Anything tapped does something: an animal wakes, a toy hops. Nothing says which was meant.",
     "It climbs from a puppy among toys, to a puppy among animals, to puppies told apart by their cushion.",
     "12-17: restyled onto the art kit (Art.Scene bedroom by day, a tapped cushion squashes and pops whatever lies on it); goals and plays unchanged.",
-    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-26 (PRINCIPLES.md 4 and 5): problem 4 asked for 'the puppy on the red cushion' on day 2, and colour names come on day 10 (Pop the Balloon). It now asks for the bunny."
   ],
   "problems": [
     {
@@ -147,18 +148,18 @@
             "cushion": "yellow"
           },
           {
-            "kind": "puppy",
+            "kind": "bunny",
             "cushion": "red"
           },
           {
-            "kind": "puppy",
+            "kind": "kitty",
             "cushion": "blue"
           }
         ],
         "wake": 1
       },
-      "ask": "Wake the puppy on the red cushion!",
-      "goal": "The puppy on the red cushion is awake.",
+      "ask": "Now wake the bunny!",
+      "goal": "The bunny is awake.",
       "proof": [
         {
           "do": "click",
@@ -190,6 +191,6 @@
       "choose"
     ],
     "mechanism": "a name tells which one",
-    "summary": "Tap to wake the puppy, the kitty, or the puppy on the red cushion. Listening and first taps, for age 3."
+    "summary": "Tap to wake the puppy, the kitty, or the bunny among other friends. Listening and first taps, for age 3."
   }
 }

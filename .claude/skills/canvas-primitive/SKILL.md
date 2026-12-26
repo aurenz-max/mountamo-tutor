@@ -164,6 +164,15 @@ it, write several canvases, not one long one:
 - Name the canvas's one new idea in the first line of `polish`, and what earlier canvas taught everything else it asks
   for. For letters, sounds and reading that list is code: add the canvas to `LITERACY_NEEDS`
   (`service/manifest/preschool-play/literacySteps.ts`), and the test keeps it on a later play day than what it needs.
+- The same holds for ideas outside letters (USER 12-26, PRINCIPLES.md 4 and 5): a colour's name, the biggest of three,
+  top and bottom, how many, giving a number, one for each, more or fewer, a fair share. Each has its teaching canvas in
+  `service/manifest/preschool-play/playIdeas.ts`, and `playIdeas.test.ts` fails a play canvas whose ask uses one before
+  the day that teaches it (a hands canvas on day 5 asked for "two spots" before giving a number was taught). It also
+  holds the move each canvas declares to the steps its proof takes, and every ask to Bedtime Bear's length: nine words
+  at age 3, twelve at age 4. Bedtime Bear (`specs/bedtime-bear`) is the bar for day 1: one hand action, nothing to
+  read, three things to choose from, targets of 80 px or more.
+- A preschooler never sees the Panel's `title` and `caption`: a play day's page hides them (`displayDocument`'s
+  `bare`). Every word that matters is in the spoken ask or drawn.
 - Two new things in one problem is a split, not a harder problem. At this age three letters, three words or one kind of
   pencil stroke is a whole canvas.
 - The help lever is the next smaller step (hear it slower, a picture for the letter), never a longer explanation.

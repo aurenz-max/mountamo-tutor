@@ -27,7 +27,7 @@
      "teddy"
     ]
    },
-   "ask": "Teddy wants to go to the picnic. Build a raft to take Teddy across.",
+   "ask": "Teddy wants to go across. Build a raft!",
    "goal": "Wood lying on the water by the dock, two squares of wood or more.",
    "proof": [
     {
@@ -111,7 +111,7 @@
      "elephant"
     ]
    },
-   "ask": "Now the elephant wants to go! Build a raft that can carry the elephant.",
+   "ask": "Now the elephant wants to go! Build a raft.",
    "goal": "Five squares of wood or more on the water by the dock, with two squares side by side on top.",
    "proof": [
     {
@@ -200,7 +200,7 @@
      "teddy"
     ]
    },
-   "ask": "The elephant and Teddy want to go together. Build a raft for both of them.",
+   "ask": "Elephant and Teddy go together. Build a raft for both!",
    "goal": "Seven squares of wood or more on the water by the dock, with three squares side by side on top.",
    "proof": [
     {

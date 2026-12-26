@@ -114,7 +114,7 @@ const list = (names: readonly string[]) => names.map(n => `the ${low(n)}`).join(
 
 export const PARTS_WORDS = {
   title: (x: PartsThing) => `${x.inside ? 'Inside the' : 'Parts of the'} ${x.call.replace(/\b[a-z]/g, c => c.toUpperCase())}`,
-  meet: (x: PartsThing, want: number) => `Look at this ${x.call}! Tap ${COUNT[want]} parts to hear their names.`,
+  meet: (x: PartsThing, want: number) => `Look at this ${x.call}! Tap ${COUNT[want]} parts.`,
   meetInside: (want: number) => `Now we can see inside! Tap ${COUNT[want]} things in there.`,
   find: (name: string, tells: string) => (many(name, tells) ? `Where are the ${low(name)}? Tap them!` : `Where is the ${low(name)}? Tap it!`),
   /** What the child practises, for the grown-up and the record. */

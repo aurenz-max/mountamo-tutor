@@ -10,7 +10,7 @@
    "choose"
   ],
   "mechanism": "a name tells which one",
-  "summary": "Tap to wake the puppy, the kitty, or the puppy on the red cushion. Listening and first taps, for age 3."
+  "summary": "Tap to wake the puppy, the kitty, or the bunny among other friends. Listening and first taps, for age 3."
  },
  "request": {
   "topic": "Listening: tap the one named",
@@ -227,18 +227,18 @@
       "cushion": "yellow"
      },
      {
-      "kind": "puppy",
+      "kind": "bunny",
       "cushion": "red"
      },
      {
-      "kind": "puppy",
+      "kind": "kitty",
       "cushion": "blue"
      }
     ],
     "wake": 1
    },
-   "ask": "Wake the puppy on the red cushion!",
-   "goal": "The puppy on the red cushion is awake.",
+   "ask": "Now wake the bunny!",
+   "goal": "The bunny is awake.",
    "proof": [
     {
      "do": "click",
@@ -262,25 +262,25 @@
    "scene": {
     "onTheCushions": [
      "puppy on the yellow cushion",
-     "puppy on the red cushion",
-     "puppy on the blue cushion"
+     "bunny on the red cushion",
+     "kitty on the blue cushion"
     ],
     "tapped": "nothing yet"
    },
    "proofScene": {
     "onTheCushions": [
      "puppy on the yellow cushion",
-     "puppy on the red cushion",
-     "puppy on the blue cushion"
+     "bunny on the red cushion",
+     "kitty on the blue cushion"
     ],
-    "tapped": "puppy",
-    "awake": "puppy"
+    "tapped": "bunny",
+    "awake": "bunny"
    },
    "missScene": {
     "onTheCushions": [
      "puppy on the yellow cushion",
-     "puppy on the red cushion",
-     "puppy on the blue cushion"
+     "bunny on the red cushion",
+     "kitty on the blue cushion"
     ],
     "tapped": "puppy",
     "awake": "puppy"

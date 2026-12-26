@@ -44,6 +44,10 @@
  *                no primitive over its declared `maxPerLesson`.
  *   Q7 evidence  at least one stream block supports evaluation with a mode.
  *   Q8 text      pre-reader band: no stream block declares reads above `none`.
+ *   Q10 act      every block that only shows (no evaluation, no graded boss:
+ *                `recordsAct`) is followed in the same objective by one that
+ *                records an act (PRINCIPLES.md principle 1). A show-only block
+ *                in no objective counts any later act in the stream.
  *   Q9 length    ADVISORY ONLY (2026-09-05) — never sets checks.Q9, never fails
  *                the lesson. `minutes` sums each block's catalog "typical
  *                minutes" tag (a per-primitive estimate authored once, not this
@@ -62,7 +66,7 @@
  * Bucket: any gate 0 → BROKEN, else RUNNABLE. CLEAN is the human's holistic call.
  */
 import type { AffordanceRepresentation, ComponentDefinition, ManifestItem } from '../../../types';
-import { resolveAffordances, type ResolvedAffordances } from '../../manifest/catalog/affordances';
+import { recordsAct, resolveAffordances, type ResolvedAffordances } from '../../manifest/catalog/affordances';
 import { normalizeObjectiveGrade } from '../../generation/resolveGenerationContext';
 import { isPreReaderGrade } from '../../../utils/kindergartenMode';
 import { partitionCaregiverBlocks } from '../../exhibitAssembly';
@@ -316,6 +320,17 @@ export function scoreLessonPackage(
   const scored = stream.filter((b) => b.def?.supportsEvaluation && (b.targetEvalMode || (b.def.evalModes?.length ?? 0) > 0));
   if (scored.length === 0) cite('Q7', null, 'no stream block supports evaluation with an eval mode — nothing feeds IRT');
   checks.Q7 = hasCite('Q7') ? 0 : 1;
+
+  // ── Q10 show, then act (PRINCIPLES.md principle 1) ──
+  for (let i = 0; i < stream.length; i++) {
+    const b = stream[i];
+    if (!b.def || recordsAct(b.def)) continue;
+    const later = stream.slice(i + 1).filter((c) => b.objectiveId === null || c.objectiveId === b.objectiveId || c.isFinalAssessment);
+    if (!later.some((c) => c.def && recordsAct(c.def))) {
+      cite('Q10', b, `${label(b)} only shows, and nothing after it in ${b.objectiveId ?? 'the lesson'} has the child act`);
+    }
+  }
+  checks.Q10 = hasCite('Q10') ? 0 : 1;
 
   // ── Q9 length — ADVISORY ONLY, never a fail (see file docblock). `minutes` is
   // a sum of static per-primitive estimates and `cap` a provisional starting
