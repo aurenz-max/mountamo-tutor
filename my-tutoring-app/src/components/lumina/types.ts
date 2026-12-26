@@ -46,6 +46,20 @@ export interface ConceptCardData {
   cardEmoji?: string;
 }
 
+/**
+ * The concept card grid block: the cards plus the evaluation props the renderer injects. The child opens the cards,
+ * then answers a "which card?" round built by code from the cards (`primitives/conceptCardRound.ts`).
+ */
+export interface ConceptCardGridData {
+  cards: ConceptCardData[];
+  instanceId?: string;
+  skillId?: string;
+  subskillId?: string;
+  objectiveId?: string;
+  exhibitId?: string;
+  onEvaluationSubmit?: (result: unknown) => void;
+}
+
 // --- FOUNDATION EXPLORER (Objective-Driven Concept Teaching) ---
 
 export interface FoundationConcept {

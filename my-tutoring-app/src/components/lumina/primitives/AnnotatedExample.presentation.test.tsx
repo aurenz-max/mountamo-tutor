@@ -13,12 +13,16 @@ vi.mock('./annotated-example/StepContentRenderer', () => ({
     return <button onClick={() => { setAnswered(true); onCompletionChange?.(true); }}>{answered ? 'Answer saved' : challenge ? 'Answer question' : 'Read step'}</button>;
   },
 }));
+vi.mock('../hooks/useLuminaAI', () => ({ useLuminaAI: () => ({ sendText: vi.fn(), isConnected: true }) }));
+vi.mock('../utils/SoundManager', () => ({ SoundManager: { tap: vi.fn(), playCorrect: vi.fn(), playIncorrect: vi.fn() } }));
+const { submitResult } = vi.hoisted(() => ({ submitResult: vi.fn() }));
+vi.mock('../evaluation', () => ({ usePrimitiveEvaluation: () => ({ submitResult, hasSubmitted: false }) }));
 vi.mock('./problem-primitives/insets/InsetRenderer', () => ({
   isGateableInset: (inset: unknown) => Boolean(inset),
   InsetRenderer: ({ onCompletionChange }: { onCompletionChange?: (v: boolean) => void }) => <button onClick={() => onCompletionChange?.(true)}>Answer inset</button>,
 }));
 import { AnnotatedExample } from './AnnotatedExample';
-afterEach(cleanup);
+afterEach(() => { cleanup(); submitResult.mockClear(); });
 const example = (): RichAnnotatedExampleData => ({
   title: 'Three bags of apples', subject: 'Math', solutionStrategy: '', problem: { statement: 'How many apples?' },
   steps: [1, 2].map((id) => ({ id, title: `Apple step ${id}`, content: { type: 'table', caption: 'Apples', headers: ['Bag'], rows: [['4']] },
@@ -55,5 +59,64 @@ describe('focused annotated example', () => {
     expect(screen.queryByRole('heading', { name: 'Apple step 1' })).toBeNull();
     fireEvent.click(screen.getByRole('button', { name: 'Answer inset' }));
     expect(screen.getByRole('heading', { name: 'Your turn' })).toBeTruthy();
+  });
+});
+
+// The faded worked example (PRINCIPLES.md principle 1): the hidden last step is picked from the example's own steps.
+const longer = (n: number): RichAnnotatedExampleData => ({
+  title: 'Solve it', subject: 'Math', solutionStrategy: '', problem: { statement: 'Solve 2x + 3 = 11.' },
+  steps: Array.from({ length: n }, (_, i) => ({ id: i + 1, title: `Move ${i + 1}`, content: { type: 'table' as const, caption: 'Work', headers: ['x'], rows: [['1']] },
+    annotations: { steps: '', strategy: '', misconceptions: '', connections: '' } })),
+});
+const walkTo = (step: number) => {
+  for (let i = 1; i < step; i++) {
+    fireEvent.click(screen.getByRole('button', { name: 'Read step' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+  }
+};
+const choices = () => Array.from(screen.getByRole('group', { name: 'Which step comes next' }).querySelectorAll('button'));
+const pickStep = (stepIndex: number) => fireEvent.click(choices().find(b => b.getAttribute('data-choice') === String(stepIndex))!);
+describe('faded annotated example', () => {
+  it('hides the last step until the child picks it from three of the example\'s steps, and records the pick', () => {
+    render(<AnnotatedExample data={longer(4)} />);
+    walkTo(4);
+    expect(screen.getByText('What comes next?')).toBeTruthy();
+    expect(screen.queryByRole('heading', { name: 'Move 4' })).toBeNull();
+    expect(screen.queryByRole('button', { name: 'Read step' })).toBeNull(); // the step itself is not rendered
+    expect(choices()).toHaveLength(3);
+    expect(choices().map(b => b.textContent)).toContain('Move 4');
+    for (const b of choices()) expect((b as HTMLButtonElement).disabled).toBe(false);
+    expect(screen.queryByRole('button', { name: /check/i })).toBeNull();
+    const wrong = Number(choices().find(b => b.textContent !== 'Move 4')!.getAttribute('data-choice'));
+    pickStep(wrong);
+    expect(screen.getByText('This step comes next:')).toBeTruthy();
+    expect(screen.getByRole('heading', { name: 'Move 4' })).toBeTruthy(); // the right step shows after a miss
+    expect(submitResult).toHaveBeenCalledTimes(1);
+    const [success, score, metrics] = submitResult.mock.calls[0];
+    expect(metrics).toMatchObject({ type: 'annotated-example', totalSteps: 4, fadedSteps: 1, correct: 0 });
+    expect(metrics.picks[0]).toMatchObject({ stepIndex: 3, chosenStepIndex: wrong, correct: false });
+    expect([success, score]).toEqual([false, 0]);
+  });
+  it('a five-step example hides the last two, one at a time, offering only steps already seen', () => {
+    render(<AnnotatedExample data={longer(5)} />);
+    walkTo(4);
+    expect(choices().map(b => b.textContent).sort()).not.toContain('Move 5');
+    expect(screen.getByRole('button', { name: 'Next step' }).hasAttribute('disabled')).toBe(true);
+    pickStep(3);
+    expect(screen.getByText('Right!')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Read step' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+    expect(screen.getByText('What comes next?')).toBeTruthy();
+    expect(submitResult).not.toHaveBeenCalled();
+    pickStep(4);
+    const [success, score, metrics] = submitResult.mock.calls[0];
+    expect(metrics).toMatchObject({ fadedSteps: 2, correct: 2 });
+    expect([success, score]).toEqual([true, 100]);
+  });
+  it('a two-step example has no real choice, so nothing is faded', () => {
+    render(<AnnotatedExample data={longer(2)} />);
+    walkTo(2);
+    expect(screen.queryByText('What comes next?')).toBeNull();
+    expect(screen.getByRole('heading', { name: 'Move 2' })).toBeTruthy();
   });
 });

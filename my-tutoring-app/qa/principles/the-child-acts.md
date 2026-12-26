@@ -38,8 +38,8 @@ act" means for the rows below.
 | Native | What the child does now | Decision | The act, or the canvases |
 |---|---|---|---|
 | `flashcard-deck` | flip, self-mark | **Gains an act: DONE** | Answer before the card turns (pilot above) |
-| `concept-card-grid` | flip 3-4 cards | **Gains an act** | After the cards: code shows each card's curiosity note or a component with the title blanked; the child taps the card it belongs to. Same helper as the pilot |
-| `annotated-example` | step through a worked example | **Gains an act** | Faded example: the last step (then the last two) stays hidden until the child picks it from the example's own steps |
+| `concept-card-grid` | flip 3-4 cards | **Gains an act: BUILT 12-26, needs a browser check** | After the cards: code shows each card's curiosity note or a component with the title blanked; the child taps the card it belongs to. Same helper as the pilot |
+| `annotated-example` | step through a worked example | **Gains an act: BUILT 12-26, needs a browser check** | Faded example: the last step (then the last two) stays hidden until the child picks it from the example's own steps |
 | `species-profile`, `machine-profile` | read a profile | **Gains an act** | Size it up: drag the animal or machine to its real size beside a child, from the profile's own height or length; record the guess before the true size shows |
 | `organism-card` | read a card | **Gains an act** | Put it home: drag the organism to its habitat or its food from three, keyed by the card's own habitat and diet fields |
 | `body-system-explorer` | toggle layers, read organ cards | **Becomes canvases** | `food-tube`, `two-loops`, `nerve-path`, `breath-jar` (hopper, human-body). Native stays for systems no canvas has |
