@@ -36,8 +36,20 @@ const five: RichAnnotatedExampleData = {
   ],
 };
 
-/** Try the faded worked example without a lesson: /lumina/lab/annotated-example (four steps) and ?five (five steps). */
+/** Two steps and no question written (the grade 2 run, without its question): code asks for the last move. */
+const two: RichAnnotatedExampleData = {
+  title: 'Add on by jumps', subject: 'Math', instanceId: 'lab-ae-2',
+  problem: { statement: 'What is 24 + 13?' },
+  solutionStrategy: 'Jump forward by tens, then by ones.',
+  steps: [
+    algebra(1, 'Jump forward by tens', '24 + 10', '34', 'jump forward by 10', 'One jump of ten lands on 34.'),
+    algebra(2, 'Jump forward by ones', '34 + 3', '37', 'count forward 3 ones', 'Three small jumps land on 37.'),
+  ],
+};
+
+/** Try the faded worked example without a lesson: /lumina/lab/annotated-example (four steps), ?five (five steps), ?two (two steps). */
 export default function AnnotatedExampleLab() {
-  const data = typeof window !== 'undefined' && window.location.search.includes('five') ? five : four;
+  const q = typeof window !== 'undefined' ? window.location.search : '';
+  const data = q.includes('five') ? five : q.includes('two') ? two : four;
   return <div className="py-8 px-4"><LuminaAIProvider><AnnotatedExample data={data} /></LuminaAIProvider></div>;
 }

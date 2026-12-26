@@ -39,10 +39,11 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   shows (driven in Chromium on their `/lumina/lab/` pages, 12-26): flashcard deck (answer before the card turns),
   concept cards ("which card?" round), annotated example (faded last step), species and machine profiles (size it up),
   organism card (put it home), scale spectrum (place each item). `principles-scan.mjs --list=1`: 33 before, 25 after
-  (18 are drawers, ungraded by design). Open: build the seeds `leaf-kitchen`, `letter-across-time`,
-  `two-babies-grow` (`/canvas-primitive`); the lesson rule that a show-only block is followed by an act
-  (`/lesson-evidence`); two-step annotated examples (most grade 2-5 runs) fade nothing, so the generator needs a third
-  step or the act needs another source of choices (`/primitive`).
+  (18 are drawers, ungraded by design). Lesson rule done 12-26: the catalog tags every block that records no act
+  "shows only", the curator prompt says such a block is followed in the same objective by an act on the idea, and
+  Lesson Bench check Q10 fails a lesson that breaks it. Two-step worked examples done 12-26: their step questions are
+  now recorded, and one with no question gets one from its last move, built by code (lab `?two`). Open: build the
+  seeds `leaf-kitchen`, `letter-across-time`, `two-babies-grow` (`/canvas-primitive`, needs drawing work).
 
 ### 2. No needless Check button
 

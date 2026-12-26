@@ -8,9 +8,18 @@ vi.mock('./annotated-example/StepContentRenderer', () => ({
   KaTeX: ({ latex }: { latex: string }) => <span>{latex}</span>,
   MixedContent: ({ text }: { text: string }) => <span>{text}</span>,
   StepTypeIcon: () => null,
-  StepContentRenderer: ({ challenge, onCompletionChange }: { challenge?: unknown; onCompletionChange?: (v: boolean) => void }) => {
+  StepContentRenderer: ({ content, challenge, onCompletionChange, onAttempt }: {
+    content: { transitions?: Array<{ challenge?: { prompt: string; acceptableAnswers: string[] } }> };
+    challenge?: { prompt: string; acceptableAnswers: string[] };
+    onCompletionChange?: (v: boolean) => void;
+    onAttempt?: (a: { prompt: string; answer: string; expected: string; correct: boolean }) => void;
+  }) => {
     const [answered, setAnswered] = React.useState(false);
-    return <button onClick={() => { setAnswered(true); onCompletionChange?.(true); }}>{answered ? 'Answer saved' : challenge ? 'Answer question' : 'Read step'}</button>;
+    const q = challenge ?? content.transitions?.find((t) => t.challenge)?.challenge;
+    return <button onClick={() => {
+      setAnswered(true); onCompletionChange?.(true);
+      if (q && !answered) onAttempt?.({ prompt: q.prompt, answer: q.acceptableAnswers[0], expected: q.acceptableAnswers[0], correct: true });
+    }}>{answered ? 'Answer saved' : q ? 'Answer question' : 'Read step'}</button>;
   },
 }));
 vi.mock('../hooks/useLuminaAI', () => ({ useLuminaAI: () => ({ sendText: vi.fn(), isConnected: true }) }));
@@ -118,5 +127,33 @@ describe('faded annotated example', () => {
     walkTo(2);
     expect(screen.queryByText('What comes next?')).toBeNull();
     expect(screen.getByRole('heading', { name: 'Move 2' })).toBeTruthy();
+  });
+  it('a two-step example records the step question the child answered', () => {
+    const data = example();
+    render(<AnnotatedExample data={data} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Answer question' }));
+    expect(submitResult).toHaveBeenCalledTimes(1);
+    const [success, score, metrics] = submitResult.mock.calls[0];
+    expect(metrics).toMatchObject({ type: 'annotated-example', fadedSteps: 0, questions: 1, questionsCorrect: 1 });
+    expect(metrics.answers[0]).toMatchObject({ stepIndex: 0, prompt: 'How many?', correct: true });
+    expect([success, score]).toEqual([true, 100]);
+  });
+  it('a two-step sum with no question gets one from its last move, and the answer is recorded', () => {
+    const move = (from: string, to: string, operation: string) => ({ from: { latex: from }, to: { latex: to }, operation });
+    const data: RichAnnotatedExampleData = {
+      title: 'Add on', subject: 'Math', solutionStrategy: '', problem: { statement: 'What is 24 + 13?' },
+      steps: [
+        { id: 1, title: 'Jump forward by tens', content: { type: 'algebra', transitions: [move('24 + 10', '34', 'jump forward by 10')], result: '34' },
+          annotations: { steps: '', strategy: '', misconceptions: '', connections: '' } },
+        { id: 2, title: 'Jump forward by ones', content: { type: 'algebra', transitions: [move('34 + 3', '37', 'count forward 3 ones')], result: '37' },
+          annotations: { steps: '', strategy: '', misconceptions: '', connections: '' } },
+      ],
+    };
+    render(<AnnotatedExample data={data} />);
+    fireEvent.click(screen.getByRole('button', { name: 'Read step' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Next step' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Answer question' }));
+    const [, , metrics] = submitResult.mock.calls[0];
+    expect(metrics.answers[0]).toMatchObject({ stepIndex: 1, expected: '37', correct: true });
   });
 });

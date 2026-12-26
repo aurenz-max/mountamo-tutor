@@ -646,6 +646,10 @@ export interface AnnotatedExampleMetrics extends BasePrimitiveMetrics {
   /** Faded steps picked right. */
   correct: number;
   picks: Array<{ stepIndex: number; stepTitle: string; chosenStepIndex: number; correct: boolean }>;
+  /** Step questions answered (typed or picked; written by the generator, or built by code from the last move). */
+  questions?: number;
+  questionsCorrect?: number;
+  answers?: Array<{ stepIndex: number; prompt: string; answer: string; expected: string; correct: boolean }>;
 }
 
 // --- Profile acts (PRINCIPLES.md principle 1): species profile, machine profile, organism card ---

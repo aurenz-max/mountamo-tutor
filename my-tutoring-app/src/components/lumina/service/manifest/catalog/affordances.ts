@@ -124,6 +124,17 @@ export function resolveAffordances(def: ComponentDefinition, evalMode?: string):
 }
 
 /**
+ * Whether what the child does in this block is checked or kept (PRINCIPLES.md principle 1): it submits an evaluation,
+ * or it is wired to a graded boss. A block that does neither only shows (a picture, a table, a profile with no act), and
+ * a lesson follows it, in the same objective, with a block where the child acts on the idea. Read by the curator tag
+ * ("shows only"), the Lesson Bench (Q10) and `scripts/principles-scan.mjs` (which reads the same two facts from source).
+ */
+export function recordsAct(def: ComponentDefinition): boolean {
+  if (def.supportsEvaluation) return true;
+  return !!def.teachingWorkspace && !def.teachingWorkspace.ungraded;
+}
+
+/**
  * The tag appended to a catalog line, e.g.
  *   {for: caregiver · shows: concrete · answers: manipulate · role: apply · ~10 min · max 1/lesson}
  * Empty string for an untagged primitive — the line reads exactly as before,
@@ -140,6 +151,8 @@ export function renderAffordanceTag(def: ComponentDefinition): string {
   if (a.role.length) parts.push(`role: ${a.role.join('+')}`);
   if (a.minutes !== null) parts.push(`~${a.minutes} min`);
   if (a.maxPerLesson !== null) parts.push(`max ${a.maxPerLesson}/lesson`);
+  // The curator brief opens the whole lesson; its acts are the blocks that follow it.
+  if (a.audience === 'student' && def.id !== 'curator-brief' && !recordsAct(def)) parts.push('shows only');
   return parts.length ? `{${parts.join(' · ')}}` : '';
 }
 
@@ -154,6 +167,7 @@ export const AFFORDANCE_LEGEND = [
   '- answers: what the child produces — spoken · tap · build · manipulate · type. "spoken" runs with the Live tutor and a microphone.',
   '- for: caregiver marks a block an ADULT reads (a home activity). It does not teach the child on screen: include at most one, place it last in its objective, and do not count it toward that objective\'s teaching blocks.',
   '- role: the rung it serves (introduce · visualize · apply · assess). ~N min: typical time on the block. max N/lesson: how many times it may appear.',
+  '- shows only: nothing the child does in it is checked or kept (a picture, a table, a profile). The child learns little from watching alone: in the same objective, place after it a block where the child acts on that idea (answers, places, builds or says).',
   'Untagged lines are simply not described yet — treat them exactly as before.',
 ].join('\n');
 
