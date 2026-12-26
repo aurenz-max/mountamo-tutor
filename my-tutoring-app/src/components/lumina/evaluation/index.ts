@@ -86,6 +86,7 @@ export type {
   ComparisonPanelMetrics,
   FeatureExhibitMetrics,
   FlashcardDeckMetrics,
+  ScaleSpectrumMetrics,
   // Math metrics
   BalanceScaleMetrics,
   BaseTenBlocksMetrics,

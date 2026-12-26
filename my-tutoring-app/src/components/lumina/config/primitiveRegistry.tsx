@@ -449,6 +449,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
 
   'scale-spectrum': {
     component: ScaleSpectrum,
+    supportsEvaluation: true,
     sectionTitle: 'Spectrum Analysis',
     showDivider: true,
     dividerStyle: 'left',

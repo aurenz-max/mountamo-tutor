@@ -608,6 +608,21 @@ export interface FlashcardDeckMetrics extends BasePrimitiveMetrics {
   answers: Array<{ cardId: string; term: string; chosenId: string; correct: boolean; attempt: number }>;
 }
 
+/** Scale spectrum: the child places each item on the bar before its true position shows (PRINCIPLES.md principle 1). */
+export interface ScaleSpectrumMetrics extends BasePrimitiveMetrics {
+  type: 'scale-spectrum';
+  totalItems: number;
+  /** Items placed within their tolerance (the item's own, held to 10-20 points of 100). */
+  withinTolerance: number;
+  /** Mean distance between placed and true position, in points of 100. */
+  meanDistance: number;
+  /** Every placement, in the order the child made them. */
+  placements: Array<{
+    itemId: number; title: string; placed: number; truePosition: number;
+    distance: number; tolerance: number; within: boolean;
+  }>;
+}
+
 export interface FeatureExhibitMetrics extends BasePrimitiveMetrics {
   type: 'feature-exhibit';
 
@@ -4139,6 +4154,7 @@ export type PrimitiveMetrics =
   | ComparisonPanelMetrics
   | FeatureExhibitMetrics
   | FlashcardDeckMetrics
+  | ScaleSpectrumMetrics
 
   // Math
   | BalanceScaleMetrics

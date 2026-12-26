@@ -1136,6 +1136,13 @@ export interface ScaleSpectrumData {
   };
   items: SpectrumItem[];
   mode?: string;
+  // Evaluation props, injected by the renderer (`supportsEvaluation`).
+  instanceId?: string;
+  skillId?: string;
+  subskillId?: string;
+  objectiveId?: string;
+  exhibitId?: string;
+  onEvaluationSubmit?: (result: unknown) => void;
 }
 
 // Rich Annotated Example types — single source of truth in primitives/annotated-example/types.ts
