@@ -128,3 +128,15 @@ it('a mount with no tutor renders the shared "needs the tutor" card, never a dri
   expect(view.container.textContent).toContain('This activity needs the tutor');
   expect(view.container.querySelector('[data-pip-object="card"]')).toBeNull();
 });
+
+it('shows our drawing on the card when the library has every thing, and none when it lacks one (PRINCIPLES.md 8)', () => {
+  const drawn = mount(data('3-5', CLASSES, [item('whale', 'Whale', 'g-mam'), item('penguin', 'Penguin', 'g-bird')]));
+  expect(drawn.view.container.querySelector('[data-pip-object="card"] img[data-thing="whale"]')).not.toBeNull();
+  cleanup();
+  // "Bat" is first the animal's name; the cricket bat is first "cricket bat".
+  const bat = mount(data('3-5', CLASSES, [item('bat', 'Bat', 'g-mam'), item('penguin', 'Penguin', 'g-bird')]));
+  expect(bat.view.container.querySelector('[data-pip-object="card"] img[data-thing="bat"]')).not.toBeNull();
+  cleanup();
+  const plain = mount(data('K-2', BINARY, [item('robin', 'Robin', 'g-wings'), item('dog', 'Dog', 'g-nowings')]));
+  expect(plain.view.container.querySelector('[data-pip-object="card"] img')).toBeNull();
+});

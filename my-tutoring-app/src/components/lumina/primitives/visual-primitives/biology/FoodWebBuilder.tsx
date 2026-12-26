@@ -21,8 +21,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { AlertTriangle, Trash2 } from 'lucide-react';
 import {
   LuminaActionButton, LuminaBadge, LuminaButton, LuminaCard, LuminaCardContent, LuminaCardDescription, LuminaCardHeader,
-  LuminaCardTitle, LuminaFeedbackCard,
-} from '../../../ui';
+  LuminaCardTitle, LuminaFeedbackCard, LuminaNamedDrawing, useNamedDrawings } from '../../../ui';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { FoodWebBuilderMetrics } from '../../../evaluation/types';
 import { usePhaseResults, type PhaseConfig, practiceScore } from '../../../hooks/usePhaseResults';
@@ -249,6 +248,8 @@ const FoodWebBuilderSurface = ({ data, className, runtimePlanItemId }: FoodWebBu
   });
 
   const organismName = (id: string) => organisms.find(o => o.id === id)?.name ?? id;
+  // Our drawing of each living thing, when the library has every one (PRINCIPLES.md 8).
+  const drawings = useNamedDrawings(organisms.map(o => o.name));
   const view: FoodWebView = {
     mode: isBuild ? 'build_chain' : 'complete_web', ecosystem, organisms: webOrganisms,
     placed: isBuild ? placed.map(p => p.id) : webOrganisms.map(o => o.id), arrows,
@@ -502,6 +503,7 @@ const FoodWebBuilderSurface = ({ data, className, runtimePlanItemId }: FoodWebBu
                     <LuminaButton key={o.id} tone={inScene ? 'primary' : 'ghost'} disabled={!buildOpen}
                       aria-label={`${inScene ? 'Take out' : 'Put in'} ${o.name}`} aria-pressed={inScene} data-pip-object={`list-${o.id}`}
                       onClick={() => toggleListed(o.id)} className="min-h-11 flex-col !h-auto px-3 py-1">
+                      <LuminaNamedDrawing drawings={drawings} name={o.name} className="h-10" />
                       <span>{o.name}</span>
                       {leverOn(FOOD_TAGS_LEVER) && <span className="text-xs text-orange-300" data-lever="food-tag">{FOOD_TAG[o.trophicLevel]}</span>}
                     </LuminaButton>
@@ -559,6 +561,7 @@ const FoodWebBuilderSurface = ({ data, className, runtimePlanItemId }: FoodWebBu
                       style={{ left: o.position.x, top: o.position.y }}>
                       <div className={`px-4 py-2 rounded-lg border-2 backdrop-blur-sm ${TROPHIC_COLOR[o.trophicLevel]}`}>
                         <div className="text-center">
+                          <LuminaNamedDrawing drawings={drawings} name={o.name} className="h-12" />
                           <div className="text-lg font-bold">{o.name}</div>
                           <div className="text-xs opacity-75">{TROPHIC_LABEL[o.trophicLevel]}</div>
                           {leverOn(FOOD_TAGS_LEVER) && <div className="text-xs text-orange-300" data-lever="food-tag">{FOOD_TAG[o.trophicLevel]}</div>}

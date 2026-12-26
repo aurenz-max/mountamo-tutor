@@ -28,6 +28,38 @@ export function drawnThing(emoji: string): DrawnThing | null {
   return { id, src: `/things/${t.file}`, w: Math.round(t.w * k * 1000) / 1000, h: Math.round(t.h * k * 1000) / 1000 };
 }
 
+const plain = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+/**
+ * Each name to its one drawing: the drawing whose own first name it is ("bat" is the animal; the cricket bat is first
+ * "cricket bat"), else the one drawing that lists it. A name two drawings claim equally belongs to neither.
+ */
+const byWord = new Map<string, string | null>();
+const claim = (into: Map<string, string | null>, word: string, id: string) => into.set(word, into.has(word) && into.get(word) !== id ? null : id);
+const firstNames = new Map<string, string | null>(), otherNames = new Map<string, string | null>();
+for (const [id, t] of Object.entries(rows)) {
+  if (t.group || !t.words.length) continue;
+  claim(firstNames, plain(t.words[0]), id);
+  for (const w of Array.from(new Set(t.words.slice(1).map(plain)))) claim(otherNames, w, id);
+}
+otherNames.forEach((id, w) => byWord.set(w, id));
+firstNames.forEach((id, w) => byWord.set(w, id));
+
+/**
+ * The drawing whose name is this whole name ("Fire truck", "owls"), or null. Only the whole name counts: a poison dart frog is
+ * not our green frog, and a sea lion is not our lion, so a profile of one asks for its own picture instead.
+ */
+export function drawnThingNamed(name: string | undefined): DrawnThing | null {
+  const said = plain(name ?? '');
+  const id = said && [said, said.replace(/es$/, ''), said.replace(/s$/, '')].map(w => byWord.get(w)).find(Boolean);
+  return id ? drawnThing(`:${id}`) : null;
+}
+
+/** The drawings of things shown side by side, by whole name: all of them and no two alike, or null (all or none, as above). */
+export function drawnThingsNamed(names: readonly (string | undefined)[]): DrawnThing[] | null {
+  const found = names.map(drawnThingNamed);
+  return found.length && found.every(Boolean) && new Set(found.map(t => t!.id)).size === found.length ? found as DrawnThing[] : null;
+}
+
 /** What stops these emoji from being drawn together. Empty = they can be. */
 export function drawnIssues(emoji: readonly string[]): string[] {
   const found = emoji.map(e => ({ e, id: drawnThing(e)?.id })), missing = found.filter(f => !f.id).map(f => f.e);
