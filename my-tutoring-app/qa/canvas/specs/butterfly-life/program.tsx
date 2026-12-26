@@ -69,39 +69,20 @@ function Display({ params, lumina }) {
 
   // Where the bug rests at each place.
   const REST = { milkweed: { x: 196, y: 262 }, rose: { x: 392, y: 300 }, twig: { x: 586, y: 176 } };
-  const caterpillar = (size, hungry) => {
-    const s = [0, 0.55, 0.78, 1][size];
-    return <g transform={`scale(${s})`}>
-      <g className="blCrawl">
-        {Array.from({ length: 7 }, (_, k) => <g key={k} transform={`translate(${-48 + k * 15} ${k % 2 ? -3 : 0})`}>
-          <circle r="13" fill={['#fef9c3', '#111827', '#fef9c3', '#111827', '#fef9c3', '#111827', '#fef9c3'][k]} />
-          <rect x="-13" y="-4" width="26" height="4" fill={k % 2 ? '#fde047' : '#111827'} />
-          <rect x="-2" y="-13" width="4" height="26" fill={k % 2 ? '#fef9c3' : '#facc15'} opacity="0.9" />
-          <circle r="13" fill={Art.fill.sheen} /><circle r="13" fill={Art.fill.shade} stroke="#fde68a" strokeOpacity="0.55" strokeWidth="1.2" />
-          <path d="M -4 12 v 8 M 4 12 v 8" stroke="#4b5563" strokeWidth="3" strokeLinecap="round" />
-        </g>)}
-        <circle cx="52" cy="-4" r="15" fill="#1f2937" /><circle cx="52" cy="-4" r="15" fill={Art.fill.sheen} stroke="#fde68a" strokeOpacity="0.7" strokeWidth="1.4" /><circle cx="58" cy="-8" r="3.5" fill="#fff" />
-        <path d="M 50 -18 q -6 -14 -14 -16 M 56 -18 q 2 -16 10 -20" stroke="#8b93a7" strokeWidth="3" fill="none" strokeLinecap="round" />
-        {hungry && <path d="M 64 2 q 6 4 0 8" stroke="#fef3c7" strokeWidth="3" fill="none" />}
-      </g>
-    </g>;
-  };
+  // The library's own monarch at every stage, so the caterpillar and the chrysalis are the ones this butterfly comes from.
+  const pic = (thing, y, size) => <Drawn thing={thing} x={0} y={y} textAnchor="middle" dominantBaseline="middle" fontSize={size}> </Drawn>;
+  const caterpillar = (size) => <g className="blCrawl">{pic('monarch-caterpillar', 0, [0, 58, 84, 110][size])}</g>;
   const butterfly = () => <g className="blFloat">
     <Drawn x={0} y={0} textAnchor="middle" dominantBaseline="middle" fontSize="112">🦋</Drawn>
   </g>;
-  const chrysalis = () => <g>
-    <path d="M 0 -30 V -12" stroke="#cbd5e1" strokeWidth="3" />
-    <path d="M 0 -14 C -22 -8 -24 30 -10 46 Q 0 56 10 46 C 24 30 22 -8 0 -14 Z" fill="url(#blJade)" stroke="#bbf7d0" strokeWidth="2" /><path d="M 0 -14 C -22 -8 -24 30 -10 46 Q 0 56 10 46 C 24 30 22 -8 0 -14 Z" fill={Art.fill.sheen} />
-    <path d="M -15 6 Q 0 12 15 6" stroke="#111827" strokeWidth="3" fill="none" />
-    {[[-12, 0], [-4, 2], [4, 2], [12, 0], [-8, 30], [8, 30]].map(([x, y], k) => <circle key={k} cx={x} cy={y} r="2.6" fill="#fbbf24" />)}
-    <ellipse cx="-6" cy="16" rx="4" ry="12" fill="#fff" opacity="0.35" />
-  </g>;
+  // Its short twig lies along the tree's.
+  const chrysalis = () => <g className="blHang">{pic('chrysalis', -11, 128)}</g>;
 
   const bug = () => {
     const home = life.stage === 'chrysalis' ? { x: 586, y: 190 } : REST[at];
     const p = canMove ? dnd.pos('bug', home) : home, held = dnd.held === 'bug';
     const body = life.stage === 'egg' ? <g><circle r="22" fill="#fef9c3" opacity="0.35" /><ellipse rx="8" ry="11" fill="#fefce8" stroke="#ca8a04" strokeWidth="2.5" /><path d="M -5 -4 h 10 M -6 2 h 12" stroke="#eab308" strokeWidth="1.5" /></g>
-      : life.stage === 'caterpillar' ? caterpillar(life.size, at !== 'milkweed')
+      : life.stage === 'caterpillar' ? caterpillar(life.size)
       : life.stage === 'chrysalis' ? chrysalis()
       : butterfly();
     const props = canMove ? dnd.item('bug') : { id: 'bug' };
@@ -129,14 +110,11 @@ function Display({ params, lumina }) {
         <defs>
           <linearGradient id="blSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#081228" /><stop offset="0.8" stopColor="#0d264b" /><stop offset="1" stopColor="#123a6e" /></linearGradient>
           <linearGradient id="blLeaf" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#15803d" /><stop offset="1" stopColor="#4ade80" /></linearGradient>
-          <linearGradient id="blWing" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stopColor="#fdba74" /><stop offset="1" stopColor="#ea580c" /></linearGradient>
-          <radialGradient id="blJade" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#bbf7d0" /><stop offset="1" stopColor="#16a34a" /></radialGradient>
           <radialGradient id="blSun"><stop offset="0" stopColor="#fefce8" stopOpacity="0.95" /><stop offset="1" stopColor="#fde047" stopOpacity="0" /></radialGradient>
           <linearGradient id="blBark" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#25160b" /><stop offset="0.5" stopColor="#3b2512" /><stop offset="1" stopColor="#1f1309" /></linearGradient>
         </defs>
         <style>{`.blCrawl{animation:blCrawl 1.2s ease-in-out infinite alternate}@keyframes blCrawl{to{transform:scaleX(1.06) translateX(3px)}}
-.blWingL{transform-box:fill-box;transform-origin:100% 50%;animation:blFlapL .35s ease-in-out infinite alternate}@keyframes blFlapL{to{transform:scaleX(.35)}}
-.blWingR{transform-box:fill-box;transform-origin:0% 50%;animation:blFlapR .35s ease-in-out infinite alternate}@keyframes blFlapR{to{transform:scaleX(.35)}}
+.blHang{transform-box:fill-box;transform-origin:50% 0%;animation:blHang 3s ease-in-out infinite alternate}@keyframes blHang{from{transform:rotate(-1.5deg)}to{transform:rotate(1.5deg)}}
 .blFloat{animation:blFloat 2s ease-in-out infinite alternate}@keyframes blFloat{to{transform:translateY(-8px)}}
 .blNight{animation:blNight 1s ease-in-out forwards;opacity:0}@keyframes blNight{0%{opacity:0}45%{opacity:.75}100%{opacity:0}}
 .blRays{transform-origin:76px 70px;animation:blSpin 20s linear infinite}@keyframes blSpin{to{transform:rotate(360deg)}}
@@ -163,10 +141,13 @@ function Display({ params, lumina }) {
         </g>
         {PLACES.map(z => <rect key={z} {...dnd.zone(z)} x={ZONES[z].x} y={ZONES[z].y} width={ZONES[z].w} height={ZONES[z].h} fill="transparent" />)}
         {/* the sun: tap it and a night goes by */}
-        <g id="sun" onClick={day} style={{ cursor: 'pointer' }} aria-label="sun">
+        <g style={{ pointerEvents: 'none' }}>
           <circle cx="76" cy="70" r="62" fill="url(#blSun)" />
           <Art.Sun x={76} y={70} r={36} />
         </g>
+        <circle id="sun" onClick={day} cx="76" cy="70" r="56" fill="transparent" style={{ cursor: 'pointer' }} aria-label="sun" />
+        {/* Later stages are asked for at the start, so none is missing for a moment when the bug changes. */}
+        <g opacity="0" style={{ pointerEvents: 'none' }} aria-hidden="true">{caterpillar(3)}{chrysalis()}{butterfly()}</g>
         {bug()}
         {nightKey > 0 && <g key={nightKey} className="blNight" style={{ pointerEvents: 'none' }}>
           <rect width={W} height={H} rx="14" fill="#1e1b4b" />
