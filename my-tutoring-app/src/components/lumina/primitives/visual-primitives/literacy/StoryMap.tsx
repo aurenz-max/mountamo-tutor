@@ -57,6 +57,7 @@ import {
   type PracticeStory,
 } from './storyMapLevers';
 import { storyMapBoss } from './storyMap.boss';
+import { LuminaIcon } from '../../../ui';
 
 // =============================================================================
 // Type Definitions
@@ -1185,7 +1186,7 @@ const StoryMapBoard = ({ data, className = '', runtimePlanItemId }: StoryMapProp
                       i < selectedCharacters.size ? 'border-violet-400 bg-violet-500/20' : 'border-dashed border-white/20'
                     }`}
                   >
-                    <span aria-hidden="true" className={i < selectedCharacters.size ? '' : 'opacity-30'}>🧍</span>
+                    <span aria-hidden="true" className={i < selectedCharacters.size ? '' : 'opacity-30'}><LuminaIcon text="🧍" /></span>
                   </span>
                 ))}
                 {selectedCharacters.size > data.elements.characters.length && (
@@ -1583,7 +1584,7 @@ const StoryMapBoard = ({ data, className = '', runtimePlanItemId }: StoryMapProp
                       {/* The help lever `conflict_pictures`: a picture on every choice, so none is marked. */}
                       {leverOn(CONFLICT_PICTURES_LEVER) && (
                         <span aria-hidden="true" data-lever="conflict-picture" className="mt-1 block text-xs text-slate-400">
-                          <span className="mr-1 text-base">{CONFLICT_PICTURES[type].icon}</span>
+                          <span className="mr-1 text-base"><LuminaIcon text={CONFLICT_PICTURES[type].icon} /></span>
                           {CONFLICT_PICTURES[type].words}
                         </span>
                       )}

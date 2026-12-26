@@ -45,6 +45,7 @@ import {
 } from './mixingAndDissolvingLevers';
 import { mixingAndDissolvingBoss } from './mixingAndDissolving.boss';
 import { GlassShine } from './GlassShine';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -229,7 +230,7 @@ const ParticleView: React.FC<{
 }> = ({ addedSubstances, solventName }) => (
   <div className="bg-slate-800/30 rounded-xl p-4 border border-white/5">
     <div className="flex items-center gap-2 mb-3">
-      <span className="text-sm">{'🔬'}</span>
+      <span className="text-sm"><LuminaIcon text="🔬" /></span>
       <span className="text-slate-300 text-sm font-medium">Particle View</span>
     </div>
 

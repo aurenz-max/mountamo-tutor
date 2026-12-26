@@ -36,6 +36,7 @@ import {
   HEIGHT_MODEL, HEIGHT_MODEL_LEVER, PRACTICE_NOTE, SHADOW_LEVERS, SHADOW_ZONES_LEVER, SIDE_MODEL, SIDE_MODEL_LEVER,
 } from './lightShadowLevers';
 import { lightShadowLabBoss } from './lightShadowLab.boss';
+import { LuminaIcon } from '../../../ui';
 
 // =============================================================================
 // Data Interface — Single Source of Truth
@@ -567,7 +568,7 @@ const LightShadowLabSurface = ({ data, className = '', runtimePlanItemId }: Ligh
           </div>
           <div className="flex gap-2">
             <Badge variant="outline" className="border-white/20 text-slate-300">
-              {theme === 'playground' ? '🏫 Playground' : theme === 'sundial' ? '☀️ Sundial' : '🔬 Science Lab'}
+              <LuminaIcon text={theme === 'playground' ? '🏫 Playground' : theme === 'sundial' ? '☀️ Sundial' : '🔬 Science Lab'} />
             </Badge>
             {!allChallengesComplete && (
               <Badge variant="outline" className="border-white/20 text-slate-300">
@@ -733,7 +734,7 @@ const LightShadowLabSurface = ({ data, className = '', runtimePlanItemId }: Ligh
             <div className="bg-white/5 border border-white/10 rounded-lg p-4">
               <div className="flex items-center gap-2 mb-2">
                 <Badge variant="outline" className="border-white/20 text-slate-300 text-xs">
-                  {PHASE_TYPE_CONFIG[currentChallenge.type]?.icon} {PHASE_TYPE_CONFIG[currentChallenge.type]?.label}
+                  <LuminaIcon text={PHASE_TYPE_CONFIG[currentChallenge.type]?.icon} /> {PHASE_TYPE_CONFIG[currentChallenge.type]?.label}
                 </Badge>
               </div>
               <p className="text-slate-200 text-sm font-medium">{currentChallenge.instruction}</p>

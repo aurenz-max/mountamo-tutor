@@ -42,6 +42,7 @@ import { usePhaseResults, type PhaseConfig, practiceScore } from '../../../hooks
 import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -1081,7 +1082,7 @@ function EquationBuilderSurface({ data, className, runtimePlanItemId }: Equation
             {/* Challenge type badge, and Practice while an easier item stands in for the session item */}
             <div className="flex items-center gap-2">
               <LuminaBadge accent={currentTypeConfig?.accentColor as LuminaAccent}>
-                {currentTypeConfig?.icon}{' '}
+                <LuminaIcon text={currentTypeConfig?.icon} />{' '}
                 {currentTypeConfig?.label}
               </LuminaBadge>
               {practice && <LuminaBadge accent="amber">Practice</LuminaBadge>}

@@ -39,6 +39,7 @@ import {
   CHANGES_LEVER, CRACK_LEVER, FIZZ_LEVER, MAGMA_TAGS_LEVER, NEW_LAYER_LEVER, PRACTICE_NOTE, TRAIL_LEVER, ZOOM_LEVER, VOLCANO_LEVERS, type VolcanoLeverCtx,
 } from './volcanoLevers';
 import { leverScene } from '../../../components/live-activity/bossLevers';
+import { LuminaIcon } from '../../../ui';
 
 export type { VolcanoChallenge } from './volcanoModel';
 
@@ -97,7 +98,7 @@ const PROMPT = {
 /** A picture tag for a magma (the magma_tags lever): runny or thick, and its gas. */
 const MagmaTag: React.FC<{ m: Magma }> = ({ m }) => (
   <span className="ml-1 rounded bg-orange-400/20 px-1 text-xs" data-volcano-magma-tag={`${m.thick ? 'thick' : 'runny'}-${m.gas}`}>
-    {m.thick ? '🥜' : '🍯'} {m.gas === 'lots' ? '🫧🫧🫧' : '🫧'}
+    <LuminaIcon text={m.thick ? '🥜' : '🍯'} /> <LuminaIcon text={m.gas === 'lots' ? '🫧🫧🫧' : '🫧'} />
   </span>
 );
 

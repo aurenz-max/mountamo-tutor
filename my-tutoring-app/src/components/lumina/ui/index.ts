@@ -25,7 +25,7 @@ export {
 export { LuminaButton, type LuminaButtonProps } from './LuminaButton';
 export { LuminaBadge, type LuminaBadgeProps } from './LuminaBadge';
 export { LuminaPanel, type LuminaPanelProps } from './LuminaPanel';
-export { LuminaDrawn, LuminaDrawnSvg, LuminaDrawnText, drawnSetAs, emojiIn, type LuminaDrawnProps } from './LuminaDrawn';
+export { LuminaDrawn, LuminaDrawnSvg, LuminaDrawnText, LuminaIcon, drawnSetAs, emojiIn, type LuminaDrawnProps } from './LuminaDrawn';
 export { loadDrawn, paintCar, paintDrawn, standDrawn } from './drawnCanvas';
 export { LuminaBackdrop, LuminaPlace, LuminaSky, LuminaStage, placeFor, storyPlaceFor, type PartOfDay, type PlaceName } from './LuminaPlace';
 export { LuminaChange } from './LuminaChange';

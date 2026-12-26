@@ -10,6 +10,7 @@ import {
   type FormulaCardMetrics,
   type PrimitiveEvaluationResult,
 } from '../evaluation';
+import { LuminaIcon } from '../ui';
 
 interface ComprehensionGate {
   question: string;
@@ -429,7 +430,7 @@ export const FormulaCard: React.FC<FormulaCardProps> = ({ data }) => {
           <div ref={examplesRef} className="relative z-10 mb-8">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-8 h-8 rounded-lg bg-cyan-500/20 flex items-center justify-center border border-cyan-500/30">
-                <span className="text-cyan-400 text-lg">🌍</span>
+                <span className="text-cyan-400 text-lg"><LuminaIcon text="🌍" /></span>
               </div>
               <h4 className="text-lg font-bold text-cyan-300 uppercase tracking-wide">Real-World Applications</h4>
             </div>

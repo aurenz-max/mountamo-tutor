@@ -72,3 +72,13 @@ export const LuminaDrawnSvg: React.FC<LuminaDrawnProps & { x: number; y: number;
     return <image href={thing.src} data-thing={thing.id} data-drawn-size={size} x={x - w / 2} y={y - h / 2} width={w} height={h} onError={() => setFailed(true)} className={className}
       style={lift ? { filter: LIFT, ...style } : style} />;
   };
+
+/**
+ * A small picture beside words: a mode's badge, a title, a button, a summary row. Each picture in `text` is our drawing
+ * when the library has one (PRINCIPLES.md 7), else its emoji; any words in `text` stay. For things a child counts or
+ * compares together, use `LuminaDrawn` with one `drawnSet` for all of them instead.
+ */
+export const LuminaIcon: React.FC<{ text?: string | null; grow?: number }> = ({ text, grow = 1.3 }) => {
+  if (!text) return null;
+  return <>{text.split(new RegExp(`(${PICTOGRAPH})`, 'gu')).map((part, i) => (i % 2 ? <LuminaDrawn key={i} set={drawnSet([part])} emoji={part} grow={grow} /> : part))}</>;
+};
