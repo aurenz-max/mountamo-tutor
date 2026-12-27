@@ -485,10 +485,10 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'waved through — and a credited read moves the story on. Then it asks comprehension questions about '
       + 'the story, and EVERY answer is spoken: where the answer is a WORD from the text the child says that word, '
       + 'and where the answer is a whole idea the tutor reads three or four picture choices aloud and the child '
-      + 'says which one it is. Nothing is tapped. Two reading modes: READ-ALONG (the tutor reads '
+      + 'says which one it is or presses its card. Two reading modes: READ-ALONG (the tutor reads '
       + 'the whole story aloud to a pre-reader who then answers questions about it) for Kindergarten, and DECODE '
       + '(the child reads it themselves) for Grade 1-2. Every word is phonics-tagged, so the passage is controlled '
-      + 'text, not a generic passage. Nothing advances on a click. Requires a microphone. ESSENTIAL for K-2 reading.',
+      + 'text, not a generic passage. Nothing advances until an answer is credited. Requires a microphone. ESSENTIAL for K-2 reading.',
     constraints:
       'Grades K-5. Requires the live tutor and a microphone. K-2 passages use controlled phonics patterns matching '
       + 'the student decoding level; grades 3-5 read grade-level connected text. config.difficulty (easy/medium/hard) '

@@ -8,7 +8,8 @@ import { spokenBoss } from '../../../components/live-activity/boss';
 import { decodableReaderCard, type DecodableMiss } from './decodableReader.card';
 import { DECODABLE_LEVERS, simplerFor } from './decodableReaderLevers';
 import {
-  askFor, decodableGiven, decodableKey, decodableReaderHarnessAnswers, decodableSpokenMisses, itemsFromChallenges,
+  askFor, decodableGiven, decodableKey, decodableReaderHarnessAnswers, decodableSpokenMisses, decodableStep,
+  itemsFromChallenges,
   type DecodableReaderItem,
 } from './decodableReaderDomain';
 
@@ -25,7 +26,7 @@ export function validateDecodableReaderData(value: unknown): DecodableReaderData
   return d;
 }
 
-export const decodableReaderBoss = spokenBoss<DecodableReaderData, DecodableReaderItem, DecodableMiss>({
+const spoken = spokenBoss<DecodableReaderData, DecodableReaderItem, DecodableMiss>({
   card: decodableReaderCard,
   validate: validateDecodableReaderData,
   items: decodableReaderItems,
@@ -52,3 +53,12 @@ export const decodableReaderBoss = spokenBoss<DecodableReaderData, DecodableRead
     },
   },
 });
+
+/** The spoken preset, plus the printed choice menu taking a touch too (`decodableStep`). */
+export const decodableReaderBoss = {
+  ...spoken,
+  stepOf: decodableStep,
+  assignment: (item: DecodableReaderItem) => ({
+    ...spoken.assignment(item), ...(decodableStep(item) === 'said_or_touched' ? { acceptsGesture: true } : {}),
+  }),
+};
