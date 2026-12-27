@@ -311,7 +311,7 @@ it('how did you know: asked after the second build, on the same frame, recorded 
   expect(h.state().task!.evidence.correctness).toBe('correct');
   h.dispatch('advance'); h.confirmVisible();
   expect(h.state().task!.itemId).toBe('b2~how');
-  expect(h.state().task!.prompt ?? JSON.stringify(h.state().task)).toMatch(/how did you know there were seven eggs/);
+  expect(JSON.stringify(h.state().task)).toMatch(/how did you know there were seven eggs/);
   // The seven eggs stay on the frame to talk about, and a tap cannot change them.
   expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(7);
   h.tap(7);
