@@ -1731,6 +1731,54 @@ type NumberLineConfig = Partial<{
   difficulty: string;
 }>;
 
+/**
+ * Pip's tries (USER 2026-12-27: elevate the old number tools). From the third plot item on, and from the third one-jump
+ * item on, every other one opens with Pip's wrong try on the line; the child checks it and fixes it. Pip's mistake is
+ * the mode's own common miss, so the fix teaches the idea:
+ * - plot: one space short (counting the tick marks from the label it starts on, not the spaces), then one past;
+ * - a jump back: Pip jumps the wrong way (adds instead of taking away); a jump forward: Pip lands one short (counts the
+ *   start as hop 1), or on a jump of 1 goes the wrong way.
+ * Integer lines only. Pip's try, and a fix one past the answer, both stay on the line. Runs after every gate; the key,
+ * the judge and the misses are the item's own. The instruction (the ask) names Pip's try.
+ */
+export function stampPipTries(data: Pick<NumberLineData, 'challenges' | 'range' | 'numberType'>): void {
+  const range = data.range;
+  const onLine = (v: number) => v >= range.min && v <= range.max;
+  const counts = { plot_point: 0, show_jump: 0 }, tries = { plot_point: 0, show_jump: 0 };
+  for (const ch of data.challenges ?? []) {
+    delete ch.pipStart;
+    if (data.numberType !== 'integer' || (ch.type !== 'plot_point' && ch.type !== 'show_jump')) continue;
+    const ops = ch.operations ?? [];
+    if (ch.type === 'plot_point' ? ch.targetValues.length !== 1 : ops.length !== 1) continue;
+    const kind = ch.type, n = ++counts[kind];
+    if (n < 3 || n % 2 === 0) continue;
+    let answer: number, choices: number[];
+    if (kind === 'plot_point') {
+      answer = ch.targetValues[0];
+      choices = tries.plot_point % 2 === 0 ? [answer - 1, answer + 1] : [answer + 1, answer - 1];
+    } else {
+      const op = ops[0], sign = op.type === 'add' ? 1 : -1;
+      answer = op.startValue + sign * op.changeValue;
+      const wrongWay = op.startValue - sign * op.changeValue, oneShort = answer - sign;
+      // A jump of 1 counted from the start lands on the start itself: Pip goes the wrong way instead.
+      choices = op.type === 'subtract' || op.changeValue < 2 ? [wrongWay, oneShort] : [oneShort, wrongWay];
+    }
+    if (![answer, ...ops.flatMap(o => [o.startValue, o.changeValue])].every(Number.isInteger)) continue;
+    // The fix one past the answer, on the far side from Pip, must be on the line too (the harness plays it as a wrong fix).
+    const pip = choices.find(v => v !== answer && onLine(v) && onLine(answer + Math.sign(answer - v)));
+    if (pip === undefined) continue;
+    ch.pipStart = pip;
+    tries[kind] += 1;
+    if (kind === 'plot_point') {
+      ch.instruction = `Pip tried to put a point at ${answer}. Check Pip's point and fix it so it is at ${answer}.`;
+    } else {
+      const op = ops[0];
+      ch.instruction = `Pip tried this jump: start at ${op.startValue} and jump ${op.type === 'add' ? 'forward' : 'back'} `
+        + `${op.changeValue}. Check where Pip landed and fix it.`;
+    }
+  }
+}
+
 export const generateNumberLine = async (ctx: GenerationContext): Promise<NumberLineData> => {
   const { topic } = ctx;
   const gradeLevel = ctx.gradeContext;
@@ -1978,6 +2026,10 @@ export const generateNumberLine = async (ctx: GenerationContext): Promise<Number
       + `jumpArc=${data.challenges.some(c => c.operations?.[0]?.showJumpArc) ? 'on' : 'off'}`,
     );
   }
+
+  // ── Pip's tries (USER 2026-12-27: elevate the old number tools), after every gate: a later plot or jump item opens
+  // with Pip's wrong try on the line, and the child checks and fixes it. No number of the item changes. ──
+  stampPipTries(data);
 
   const typeBreakdown = data.challenges.map(c => c.type).join(', ');
   console.log(`[NumberLine] Final: ${data.challenges.length} challenge(s) → [${typeBreakdown}]`);

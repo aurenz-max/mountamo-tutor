@@ -34,11 +34,11 @@ const jump = (id: string, start: number, back: number) => ({ id, type: 'show_jum
 const DATA: NumberLineData = { title: 'Hops', range: { min: 0, max: 20 }, gradeBand: 'K-2', numberType: 'integer',
   interactionMode: 'jump', supportTier: 'medium', challenges: [jump('j0', 8, 3), jump('j1', 15, 4)] } as NumberLineData;
 
-function mount(evalMode = 'jump') {
+function mount(evalMode = 'jump', base: NumberLineData = DATA) {
   const runtime = new LiveLessonRuntime('test', { allowSupportArtifacts: true, allowAnswerExposure: true, maxSupportLevel: 3 });
   const sent: any[] = [];
   const transport = new RuntimeTransport(runtime, m => sent.push(m));
-  const data = { ...DATA, instanceId: 'line' } as NumberLineData;
+  const data = { ...base, instanceId: 'line' } as NumberLineData;
   let controls: NumberLineControls | null = null;
   render(<LiveRuntimeContext.Provider value={runtime}><LiveRuntimeSurface runtime={runtime}>
     <NumberLine data={data} runtimePlanItemId="plan-line" runtimeEvalMode={evalMode} onControlsReady={c => { controls = c; }} />
@@ -136,4 +136,41 @@ it('Check commits a wrong line, the line stays closed until Try again clears it,
   expect(h.state().status).toBe('completed');
   expect(seam.submit).toHaveBeenCalledOnce();
   expect(seam.submit.mock.calls[0].slice(0, 2)).toEqual([true, 100]);
+});
+
+// USER 2026-12-27 (elevate the old number tools): Pip's try. The line opens with Pip's wrong point or landing, and the
+// learner checks and fixes it with the line's own moves; the line's own Check judges the fix.
+const plot = (id: string, target: number, pipStart?: number) => ({ id, type: 'plot_point' as const,
+  instruction: pipStart === undefined ? `Place a point at ${target}.` : `Pip tried to put a point at ${target}. Check Pip's point and fix it so it is at ${target}.`,
+  hint: 'Count the spaces.', targetValues: [target], ...(pipStart === undefined ? {} : { pipStart }) });
+const pipData = (challenges: NumberLineData['challenges'], interactionMode: NumberLineData['interactionMode']) =>
+  ({ ...DATA, interactionMode, challenges }) as NumberLineData;
+const pipMark = () => document.querySelector('[data-pip]')?.getAttribute('data-pip') ?? null;
+
+it("plot: Pip's point (one space short) opens on the line; an overshooting fix is wrong, a right fix is right", () => {
+  const h = mount('plot', pipData([plot('p0', 7, 6)], 'plot'));
+  expect(h.state().task!.task).toContain('Pip tried to put a point at 7');
+  expect(pipMark()).toBe('6');
+  expect(h.state().task!.demand).toMatchObject({ pipPut: 6, learnerWork: "Left Pip's point at 6, not moved yet" });
+  h.tap(8); h.check();
+  expect(pipMark()).toBeNull();
+  expect(h.state().task!.evidence.correctness).toBe('incorrect');
+  h.dispatch('retry');
+  expect(pipMark()).toBe('6');
+  h.tap(7); h.check();
+  expect(h.state().task!.evidence.correctness).toBe('correct');
+});
+
+it("jump: Pip's landing (the wrong way) opens on the line; a fix past the landing is wrong, a right fix is right", () => {
+  const pipJump = { ...jump('j0', 8, 3), instruction: 'Pip tried this jump: start at 8 and jump back 3. Check where Pip landed and fix it.', pipStart: 11 };
+  const h = mount('jump', pipData([pipJump], 'jump'));
+  expect(pipMark()).toBe('11');
+  expect(h.state().task!.demand).toMatchObject({ pipPut: 11, learnerWork: "Left Pip's landing at 11, not moved yet" });
+  expect(screen.getByRole('button', { name: /check/i })).toHaveProperty('disabled', false);
+  h.tap(4); h.check();
+  expect(h.state().task!.evidence.correctness).toBe('incorrect');
+  h.dispatch('retry');
+  expect(pipMark()).toBe('11');
+  h.tap(5); h.check();
+  expect(h.state().task!.evidence.correctness).toBe('correct');
 });
