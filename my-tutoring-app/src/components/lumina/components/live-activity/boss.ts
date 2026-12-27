@@ -27,6 +27,7 @@ import type { TeachingAssignment } from './runtime/useTeachingWorkspace';
 import type { HearKey } from './runtime/spokenHearContract';
 import { hearCandidates } from '../../service/typesafe/blindWordCandidates';
 import type { KnownMiss, OffByMiss } from './runtime/spokenMissContract';
+import type { KnownWay } from './runtime/spokenWayContract';
 import type { LeverSet } from './bossLevers';
 import { askLeaks, keyAnswers, spokenKeyText, type SpokenKey } from './spokenKey';
 
@@ -197,10 +198,11 @@ export function hearKeyOf(key: SpokenKey, misses: readonly KnownMiss[]): HearKey
 
 /** The one spoken assignment: the ask, the key as the judge reads it (`spokenKeyText`), the known misses, and what
  *  the clip is heard against (`hearKeyOf`). */
-export function spokenAssignment(id: string, task: string, key: SpokenKey, misses: readonly KnownMiss[] = []): TeachingAssignment {
+export function spokenAssignment(id: string, task: string, key: SpokenKey, misses: readonly KnownMiss[] = [],
+  ways: readonly KnownWay[] = []): TeachingAssignment {
   const hear = hearKeyOf(key, misses);
   return { id, task, response: 'speech', expectedAnswer: spokenKeyText(key), ...(misses.length ? { misses: [...misses] } : {}),
-    ...(hear ? { hear } : {}) };
+    ...(ways.length ? { ways: [...ways] } : {}), ...(hear ? { hear } : {}) };
 }
 
 /**
@@ -208,9 +210,9 @@ export function spokenAssignment(id: string, task: string, key: SpokenKey, misse
  * accepted, a SAY_OR_SHOW mode); with none, a gesture the activity checks (a tap, a build, a board).
  */
 export function bossAssignment(id: string, task: string, key: SpokenKey | null, misses: readonly KnownMiss[] = [],
-  orShow = false): TeachingAssignment {
+  orShow = false, ways: readonly KnownWay[] = []): TeachingAssignment {
   if (!key) return { id, task, response: 'gesture' };
-  return { ...spokenAssignment(id, task, key, misses), ...(orShow ? { acceptsGesture: true } : {}) };
+  return { ...spokenAssignment(id, task, key, misses, ways), ...(orShow ? { acceptsGesture: true } : {}) };
 }
 
 /** A non-empty string: the field check every boss validator makes. */
@@ -234,6 +236,8 @@ export function spokenBoss<D extends { title: string }, I extends { id: string }
     /** What the ask says by design, which may contain the answer (`BossSpeech.given`). */
     given?: (item: I) => readonly string[];
     misses?: (item: I) => KnownMiss[];
+    /** A "how did you know?" item's known ways of solving (`spoken_way`), recorded on a credited explanation. */
+    ways?: (item: I) => KnownWay[];
     /** The journey's answers: the key's own words, or a plainly different answer of the same kind. */
     say: (item: I) => { correct: string; plainWrong: string };
     /** The journey's moves on an item with no key, as real learner input. Required when `key` can return null. */
@@ -252,7 +256,7 @@ export function spokenBoss<D extends { title: string }, I extends { id: string }
     throw new Error(`${def.card.id}: a SAY_OR_SHOW mode beside other modes needs speech.modeOf`);
   const orShow = (item: I) => either.has(speech.modeOf?.(item) ?? modes[0][0]);
   const assignment = (item: I) =>
-    bossAssignment(item.id, speech.ask(item), speech.key(item), speech.misses?.(item), orShow(item));
+    bossAssignment(item.id, speech.ask(item), speech.key(item), speech.misses?.(item), orShow(item), speech.ways?.(item));
   return { ...defineBoss<D, I, M>({
     ...rest,
     preset: 'spoken',
