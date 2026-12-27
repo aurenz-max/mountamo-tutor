@@ -206,7 +206,8 @@ TEACH_TURN = ("This screen teaches; nothing on it is graded. Take ONE step of TE
               "just answered your question, say yes or gently set it right, with one line of why. Then teach the next key idea with a real "
               "detail, naming the part of the picture (show_view turns the picture when it is offered), and end with one question that "
               "makes them think, never one that asks back what you just said. When every key idea here is taught, call next_section if it "
-              "is offered, or say in a few words what to press. If they asked something, answer it first in one sentence.")
+              "is offered, or say in a few words what to press. If they asked something, answer it first in one sentence. \"Next\", "
+              "\"continue\" or \"what's next\" is no answer: never praise it, move on at once.")
 
 
 def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) -> str:
