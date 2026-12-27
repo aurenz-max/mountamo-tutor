@@ -142,6 +142,8 @@ export interface LessonConnectionInfo {
   topic: string;
   grade_level: string;
   firstPrimitive: PrimitiveContext;
+  /** The lesson director runs this lesson: Pip says only the director's lines and answers nothing on her own. */
+  director?: boolean;
 }
 
 interface LuminaAIContextType {
@@ -220,6 +222,10 @@ interface LuminaAIContextType {
    * moment. Never put it back on the value.
    */
   subscribeMicLevel: (listener: (level: number) => void) => () => void;
+  /** Each thing the learner finished saying, as written down. For the lesson director, which answers it. */
+  subscribeLearnerWords: (listener: (text: string) => void) => () => void;
+  /** True while the lesson director runs the connected lesson. */
+  directed: boolean;
   /** Current mic RMS, readable synchronously without subscribing or rendering. */
   micLevelRef: React.MutableRefObject<number>;
   /** How often the mic level updates, in ms — one audio-capture frame.
@@ -372,6 +378,12 @@ export const LuminaAIProvider: React.FC<{
       micLevelListenersRef.current.delete(listener);
     };
   }, []);
+  const learnerWordsListenersRef = useRef(new Set<(text: string) => void>());
+  const subscribeLearnerWords = useCallback((listener: (text: string) => void) => {
+    learnerWordsListenersRef.current.add(listener);
+    return () => { learnerWordsListenersRef.current.delete(listener); };
+  }, []);
+  const [directed, setDirected] = useState(false);
 
   // Unexpected-end tracking. sessionEnded flips true on a server/the model close or
   // network drop (NOT on a user-initiated disconnect), so the UI can offer a
@@ -598,6 +610,9 @@ export const LuminaAIProvider: React.FC<{
           ]);
         } else if (messageType === 'user_transcription') {
           if (runtimeEnabledRef.current) activityEventRef.current?.({ type: 'runtime_learner_text', text: message.content, finished: message.finished === true });
+          if (message.finished === true && typeof message.content === 'string' && message.content.trim()) {
+            learnerWordsListenersRef.current.forEach(listener => { try { listener(message.content); } catch (error) { console.error('Lumina learner-words listener threw:', error); } });
+          }
           if (inputTranscriptStreamRef.current === null) inputTranscriptStreamRef.current = ++transcriptStreamRef.current.id;
           transcriptStreamRef.current.role = 'user';
           const streamId = inputTranscriptStreamRef.current;
@@ -953,6 +968,7 @@ export const LuminaAIProvider: React.FC<{
           socket.send(JSON.stringify({
             type: 'authenticate',
             session_mode: 'lesson',
+            ...(info.director ? { director: true } : {}),
             activity_sandbox: info.activitySandbox,
             runtime_sandbox: info.runtimeSandbox,
             runtime_lesson: info.runtimeLesson && liveLessonRuntime ? { sessionEpoch: liveLessonRuntime.sessionEpoch, initialState: runtimePacket(liveLessonRuntime.getSnapshot()),
@@ -983,6 +999,7 @@ export const LuminaAIProvider: React.FC<{
 
           setIsConnected(true);
           setSessionMode('lesson');
+          setDirected(info.director === true);
           activePrimitiveIdRef.current = info.firstPrimitive.instance_id;
           setActivePrimitiveId(info.firstPrimitive.instance_id);
           setActivePrimitiveType(info.firstPrimitive.primitive_type);
@@ -1084,6 +1101,7 @@ export const LuminaAIProvider: React.FC<{
   }, []);
 
   const disconnect = useCallback(() => {
+    setDirected(false);
     if (socketRef.current) {
       (socketRef.current as unknown as { __intentionalClose?: boolean }).__intentionalClose = true;
       socketRef.current.close(1000, 'Manual disconnect');
@@ -1391,6 +1409,8 @@ export const LuminaAIProvider: React.FC<{
     holdVoiceTurns,
     sendVoiceTurnsHeld,
     subscribeMicLevel,
+    subscribeLearnerWords,
+    directed,
     micLevelRef,
     micFramePeriodMs,
     sendActivityStart,

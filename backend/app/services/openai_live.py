@@ -200,8 +200,14 @@ def json_schema(schema: Any) -> Dict[str, Any]:
     return result
 
 
-def turn_detection(realtime_input_config: Any) -> Optional[Dict[str, Any]]:
-    """None when the client brackets each turn itself. LUMINA_OPENAI_TURNS hands every session's turns to OpenAI instead."""
+def turn_detection(realtime_input_config: Any, listen_only: bool = False) -> Optional[Dict[str, Any]]:
+    """None when the client brackets each turn itself. LUMINA_OPENAI_TURNS hands every session's turns to OpenAI instead.
+    `listen_only`: the child's turn is heard and written down, and nothing answers it on its own (the lesson director answers)."""
+    found = _turn_detection(realtime_input_config)
+    return {**found, "create_response": False, "interrupt_response": True} if found and listen_only else found
+
+
+def _turn_detection(realtime_input_config: Any) -> Optional[Dict[str, Any]]:
     if settings.LUMINA_OPENAI_TURNS == "semantic_vad":
         return {"type": "semantic_vad", "eagerness": settings.LUMINA_OPENAI_EAGERNESS, "create_response": True, "interrupt_response": True}
     if settings.LUMINA_OPENAI_TURNS == "server_vad":
@@ -221,7 +227,7 @@ def turn_detection(realtime_input_config: Any) -> Optional[Dict[str, Any]]:
             "create_response": True, "interrupt_response": True}
 
 
-def session_config(config: Any, rules: str = "") -> Dict[str, Any]:
+def session_config(config: Any, rules: str = "", listen_only: bool = False) -> Dict[str, Any]:
     """The `session` of session.update, from the endpoint's LiveConnectConfig. `rules` follow its own instructions."""
     system = config.system_instruction
     parts = getattr(system, "parts", None) or []
@@ -233,7 +239,7 @@ def session_config(config: Any, rules: str = "") -> Dict[str, Any]:
     session = {
         "type": "realtime", "output_modalities": ["audio"], "instructions": f"{text}\n\n{rules}" if rules else text,
         "audio": {
-            "input": {"format": pcm, "turn_detection": turn_detection(config.realtime_input_config),
+            "input": {"format": pcm, "turn_detection": turn_detection(config.realtime_input_config, listen_only),
                       "noise_reduction": {"type": "far_field"},
                       "transcription": {"model": settings.LUMINA_OPENAI_TRANSCRIBE_MODEL, "languages": [language]}},
             "output": {"format": pcm, "voice": settings.LUMINA_OPENAI_VOICE},
@@ -260,9 +266,12 @@ def _b64(data: Any) -> str:
 
 
 class OpenAILiveSession:
-    def __init__(self, ws: Any, manual: bool, handle: Optional[str] = None):
+    def __init__(self, ws: Any, manual: bool, handle: Optional[str] = None, listen_only: bool = False):
         self.ws = ws
         self.manual = manual
+        # The lesson director speaks through this session: the child's words are written down and passed on, and only the app's
+        # lines are said. A reply of the model's own to the child is never asked for.
+        self.listen_only = listen_only
         self.handle = handle or uuid.uuid4().hex
         self.history: List[Dict[str, str]] = (_HISTORY.get(self.handle) or {}).get("turns", [])
         self.opened_at = time.monotonic()
@@ -378,7 +387,7 @@ class OpenAILiveSession:
     async def _respond(self) -> None:
         if not self.manual:
             self.owed = self.alone
-        if self.speaking and not self.manual:
+        if self.speaking and not self.manual and not self.listen_only:
             self.wanted = False
             return  # OpenAI replies when the child stops, with this message already in the conversation
         self._stop_retry()
@@ -528,7 +537,10 @@ class OpenAILiveSession:
                 self.alone = None
                 await self._update_notes()
                 await self._send("input_audio_buffer.commit")
-                await self._respond()
+                if self.listen_only:
+                    self._deliver(_server(turn_complete=True))
+                else:
+                    await self._respond()
             elif audio is not None and self.manual and not self.speaking:
                 self.lead.append(audio.data)
                 while sum(map(len, self.lead)) - len(self.lead[0]) >= LEAD_MS * 32:
@@ -801,7 +813,7 @@ class OpenAILiveSession:
             if self.wait_timer:
                 self.wait_timer.cancel()
             self.wait_timer = asyncio.get_running_loop().call_later(TRANSCRIPT_WAIT_S, self._transcript_late)
-            if not self.manual:
+            if not self.manual and not self.listen_only:
                 self.alone, self.replaced = self.owed, False
                 if not self.active:
                     self.active, self.mine = "asked", False  # the server starts this one itself
@@ -979,12 +991,12 @@ class OpenAILiveSession:
 
 
 @asynccontextmanager
-async def connect(config: Any, rules: str = ""):
+async def connect(config: Any, rules: str = "", listen_only: bool = False):
     """An open session, ready to talk. A handle nobody remembers raises, and the endpoint then starts cold."""
     handle = getattr(config.session_resumption, "handle", None)
     if handle and handle not in _HISTORY:
         raise LookupError("this conversation is no longer remembered")
-    session = session_config(config, rules)
+    session = session_config(config, rules, listen_only)
     async with websockets.connect(URL + settings.LUMINA_OPENAI_LIVE_MODEL, max_size=None,
                                   additional_headers={"Authorization": f"Bearer {settings.OPENAI_API_KEY}"}) as ws:
         await ws.send(json.dumps({"type": "session.update", "session": session}))
@@ -999,7 +1011,7 @@ async def connect(config: Any, rules: str = ""):
                 break
             if e["type"] == "error":
                 raise ConnectionError(f"OpenAI live refused the session: {e['error'].get('message')}")
-        live = OpenAILiveSession(ws, manual=session["audio"]["input"]["turn_detection"] is None, handle=handle)
+        live = OpenAILiveSession(ws, manual=session["audio"]["input"]["turn_detection"] is None, handle=handle, listen_only=listen_only)
         for turn in live.history if handle else []:
             await live._message(turn["role"], turn["text"])
         live.reader = asyncio.create_task(live._read())

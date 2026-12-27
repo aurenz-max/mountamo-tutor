@@ -1054,3 +1054,12 @@ def test_a_checked_miss_gets_the_line_once_and_a_stuck_child_gets_it_when_there_
     assert LINE not in for_your_next_reply(lever)
     spoken = {**working, "workspace": {**working["workspace"], "expectedAnswer": "3"}}
     assert f'Say only: "Hmm, not quite! {LINE}"' in for_your_next_reply({"task": spoken})
+
+
+def test_under_the_lesson_director_pip_only_says_her_lines():
+    """Director mode (2026-12-27): the app decides every step; Pip's prompt gives her no lesson to run and no screen to read."""
+    from app.services.tutor_instructions import director_voice
+    voice = director_voice("K")
+    assert "Say the line you are given" in voice
+    assert "never judge an answer" in voice and "never describe the screen" in voice
+    assert "lesson map" not in voice.lower() and "go_to_activity" not in voice

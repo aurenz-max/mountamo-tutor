@@ -33,7 +33,8 @@ const lesson = (props = {}) => render(<LessonScreen exhibit={{ topic: 'Counting'
   curriculumContext={null} sessionReturn={null} sessionCurrentBlock={null} sessionEvalCount={0} onCompetencyUpdate={vi.fn()}
   onDetailItemClick={vi.fn()} onExhibitComplete={vi.fn()} onGenerateRelated={vi.fn()} onExitLesson={exit} {...props} />);
 const press = (name: string | RegExp) => act(async () => { fireEvent.click(screen.getByRole('button', { name })); });
-beforeEach(() => { localStorage.clear(); vi.clearAllMocks(); vi.spyOn(console, 'error').mockImplementation(() => {}); });
+// These tests are about the ending, not the lesson director.
+beforeEach(() => { localStorage.clear(); localStorage.setItem('lumina.director', 'off'); vi.clearAllMocks(); vi.spyOn(console, 'error').mockImplementation(() => {}); });
 afterEach(cleanup);
 
 it('ends with a way on when nothing was checked, and claims nothing', async () => {

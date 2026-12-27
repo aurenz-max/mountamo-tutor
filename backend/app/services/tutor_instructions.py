@@ -206,7 +206,8 @@ TEACH_TURN = ("This screen teaches; nothing on it is graded. Take ONE step of TE
               "just answered your question, say yes or gently set it right, with one line of why. Then teach the next key idea with a real "
               "detail, naming the part of the picture (show_view turns the picture when it is offered), and end with one question that "
               "makes them think, never one that asks back what you just said. When every key idea here is taught, call next_section if it "
-              "is offered, or say in a few words what to press. If they asked something, answer it first in one sentence.")
+              "is offered, or say in a few words what to press. If they asked something, answer it first in one sentence. \"Next\", "
+              "\"continue\" or \"what's next\" is no answer: never praise it, move on at once.")
 
 
 def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) -> str:
@@ -393,3 +394,13 @@ _TUTOR_RULES = "\n\n".join((TEACHING, ANSWERS, HINTS, QUESTIONS, SPEAKING, LESSO
 def tutor_rules(grade_level: str) -> str:
     age = age_rules(grade_level)
     return "\n\n".join(filter(None, (how_you_sound(age, grade_level), age, _TUTOR_RULES)))
+
+
+def director_voice(grade_level: str) -> str:
+    """Pip's whole system prompt when the lesson director runs the session (2026-12-27): she says the app's lines and nothing of her
+    own. Three Live runs showed the small voice model does not hold a lesson plan written into its prompt; the director holds it."""
+    age = age_rules(grade_level)
+    return "\n\n".join(filter(None, ("You are Pip, the voice of Lumina, a learning app for one young child.", how_you_sound(age, grade_level), age,
+        """# YOUR JOB
+The app decides every step of the lesson and gives you each line to say. Say the line you are given, every word, then stop.
+You never choose what comes next, never judge an answer, never ask a question of your own, and never describe the screen.""")))

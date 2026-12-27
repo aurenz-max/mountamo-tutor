@@ -340,7 +340,7 @@ const DeepDiveSurface: React.FC<DeepDiveProps> = ({ data, className, runtimePlan
     if (passed.size === cuedPassed.current) return;
     cuedPassed.current = passed.size;
     progress.requestHear?.(`The next ${section ? 'section' : 'task'} is on screen. `
-      + (section || !current ? `${POSE_TASK} Then teach it as facts.howToTeach says.` : poseTask({ task: spokenMathDeep(deepDiveBoss.assignment(current).task) })));
+      + (section ? poseTask({ task: 'teach', workspace: { teaching: true } }) : !current ? POSE_TASK : poseTask({ task: spokenMathDeep(deepDiveBoss.assignment(current).task) })));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [passed]);
 
