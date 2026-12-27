@@ -6,10 +6,11 @@
  * line checks a build itself. A mount with no tutor shows the shared "needs the tutor" card (`withWorkspaceOnly`).
  *
  * WHAT THE CHILD DOES, PER MODE.
- *  - identify: at Kindergarten the child SAYS THE NAME of the one in the place asked for; at Grade 1 the child SAYS
+ *  - identify: at Kindergarten the child SAYS THE NAME of the one in the place asked for, or touches it; at Grade 1 the child SAYS
  *    THE PLACE of the character named (one eval mode, band-split: `ordinalLineDomain`).
  *  - match: ONE printed symbol card at a time, READ ALOUD. No word column: the word is the answer.
- *  - relative_position: the child SAYS THE NAME of the one right before or after the marked place.
+ *  - relative_position: the child SAYS THE NAME of the one right before or after the marked place, or touches it.
+ *    A touched character is checked in code (`touchedOnLine`; USER 2026-12-27, Never block a tap).
  *  - sequence_story: the tutor says the story; the child SAYS the place of one character in it. It never prints.
  *  - build_sequence: the child ARRANGES the pictures from spoken clues. The arrangement IS the answer, so this mode
  *    keeps its hands, and the line checks it once the child stops touching.
@@ -44,7 +45,7 @@ import {
   type PrimitiveEvaluationResult,
 } from '../../../evaluation';
 import type { OrdinalLineMetrics } from '../../../evaluation/types';
-import { describeLine, lineMatches, lineMiss, ordinalWordFor, workspaceScene, type OrdinalLineItem } from './ordinalLineDomain';
+import { describeLine, lineAnswers, lineMatches, lineMiss, ordinalWordFor, touchedOnLine, workspaceScene, type OrdinalLineItem } from './ordinalLineDomain';
 import { ordinalContextOf, ordinalLineBoss, ordinalLineItems } from './ordinalLine.boss';
 import { DOTS_LEVER, FLAG_LEVER, ORDINAL_LEVERS, PLACE_MODEL_LEVER, SIDE_MODEL_LEVER, TAP_LEVER, WORD_MODEL_LEVER,
   castEmoji, placeModel, sideModel } from './ordinalLineLevers';
@@ -246,7 +247,11 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
     return map;
   }, [challenges]);
 
+  /** The character the learner touched as the answer. */
+  const [picked, setPicked] = useState<string | null>(null);
+
   const resetStage = useCallback(() => {
+    setPicked(null);
     setPlacedOrder([]);
     setHeldPicture(null);
     pendingOrderRef.current = [];
@@ -325,6 +330,7 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
       // Try again on the easier line keeps it: clear ITS board, not the full item's.
       const item = practiceRef.current ?? sessionItem;
       if (item.kind === 'build_sequence') resetStage();
+      else setPicked(null);
     },
   });
 
@@ -407,9 +413,22 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
     armBuildSettle(next);
   }, [runner, heldPicture, placedOrder, armBuildSettle]);
 
+  // ── A touched answer on the line ──────────────────────────────────────────
+  /** Open while the tutor speaks or listens, and after a wrong answer before it is reopened. */
+  const pickOpen = runner.running && !runner.currentSolved && !runner.practiceSolved;
+  const pickCharacter = (name: string) => {
+    const item = displayItemRef.current;
+    const answered = item && pickOpen ? touchedOnLine(item, name) : null;
+    if (!answered) return;
+    runner.commitGesture({ ...answered, cue: () => '' });
+    // After the commit: a touch that reopens a wrong-answered item clears the old pick first.
+    setPicked(name);
+  };
+
   // ── The drawing ───────────────────────────────────────────────────────────
 
-  /** The line itself. The answer is spoken; only the tap_marks lever makes its pictures tappable. */
+  /** The line itself. Where the answer is one of its characters, a touch on one answers; the tap_marks lever rings
+   *  what is touched. */
   const renderCharacterLine = (item: OrdinalLineItem, markPosition?: number) => (
     <div className="flex items-end justify-center gap-1 sm:gap-2 py-4 px-2">
       <div data-pip-object="start" className="flex flex-col items-center mr-2">
@@ -425,12 +444,23 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
         // tap_marks lever: a picture the learner taps gets a ring; no order, no number.
         const tappable = item.kind === 'identify' && drawnLevers.includes(TAP_LEVER);
         const ringed = tappable && tappedNames.includes(name);
+        const answers = lineAnswers(item);
+        const chosen = answers && picked === name;
+        const press = () => {
+          if (tappable) tapPicture(name);
+          if (answers) pickCharacter(name);
+          if (answers && !tappable) SoundManager.tap();
+        };
         return (
           <div
             key={name}
             data-pip-object={isMarked ? 'marked' : undefined}
-            {...(tappable ? { 'data-tap-mark': name, 'data-ringed': ringed, role: 'button', onClick: () => tapPicture(name) } : {})}
-            className={`flex flex-col items-center transition-all duration-200 ${isMarked ? 'scale-105' : ''} ${tappable ? 'cursor-pointer' : ''}`}
+            {...(tappable ? { 'data-tap-mark': name, 'data-ringed': ringed } : {})}
+            {...(answers ? { 'data-line-pick': name, 'aria-pressed': chosen } : {})}
+            {...(tappable || answers ? { role: 'button', tabIndex: 0, 'aria-label': name, onClick: press,
+              onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); press(); } } } : {})}
+            className={`flex flex-col items-center rounded-xl transition-all duration-200 ${isMarked ? 'scale-105' : ''} ${
+              tappable || answers ? 'cursor-pointer hover:bg-white/10' : ''}`}
           >
             {/* ⭐ THE ORDINAL LABEL IS THE ANSWER. Reveal only (module docblock). */}
             <span className="text-[10px] mb-1 text-emerald-300 font-medium h-3">
@@ -441,7 +471,8 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
               isMarked
                 ? 'bg-blue-500/20 border-2 border-blue-400/60 shadow-lg shadow-blue-500/20'
                 : 'bg-white/5 border border-white/10'
-            } ${ringed ? 'ring-2 ring-amber-300' : ''}`}>
+            } ${ringed ? 'ring-2 ring-amber-300' : chosen
+              ? runner.currentSolved || runner.practiceSolved ? 'ring-2 ring-emerald-400/70' : 'ring-2 ring-blue-400/70' : ''}`}>
               {pictureOf(name)}
             </div>
 

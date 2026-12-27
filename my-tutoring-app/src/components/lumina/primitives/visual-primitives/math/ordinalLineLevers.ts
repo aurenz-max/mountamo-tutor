@@ -11,7 +11,8 @@
  *   absolute place, so printed clues would lay out the whole line.
  * The spoken modes:
  * - `front_flag` (identify, relative_position; marks): a flag at the front of the line.
- * - `tap_marks` (identify; marks): the learner's taps ring pictures on the line; no order, no number.
+ * - `tap_marks` (identify; marks): the learner's taps ring pictures on the line; no order, no number. Where the
+ *   answer is a character, the same tap answers (`touchedOnLine`).
  * - `word_model` (identify where the answer is a place word, sequence_story; legend): three plain circles with 1st,
  *   2nd, 3rd under them, the same for every item, never on the item's line.
  * - `side_model` (relative_position; model): three plain circles, the middle ringed and the one right before (or
@@ -25,7 +26,7 @@
  */
 import { leverSet } from '../../../components/live-activity/bossLevers';
 import { ordinalLineCard } from './ordinalLine.card';
-import { itemsFromChallenge, ordinalWordFor, type OrdinalLineItem } from './ordinalLineDomain';
+import { lineAnswers, itemsFromChallenge, ordinalWordFor, type OrdinalLineItem } from './ordinalLineDomain';
 
 export const FLAG_LEVER = 'front_flag';
 export const DOTS_LEVER = 'place_dots';
@@ -139,8 +140,12 @@ export const ORDINAL_LEVERS = leverSet<OrdinalLineItem, null>({
       fact: 'A flag marks the front of the line.' },
     { id: TAP_LEVER, type: 'marks', modes: ['identify'], answers: ['next_to_place'],
       when: 'The learner lands one place away while counting the line.',
-      does: 'Lets the learner tap each picture as they count it; a tapped picture gets a ring. No numbers.',
-      fact: 'The pictures on the line can be tapped; each tapped one gets a ring.' },
+      does: item => (lineAnswers(item)
+        ? 'Rings each picture the learner touches. No numbers. A touch is also their answer here, so ask them to count '
+          + 'along without touching, then touch only the one they mean.'
+        : 'Lets the learner tap each picture as they count it; a tapped picture gets a ring. No numbers.'),
+      fact: (_content, item) => (lineAnswers(item) ? 'A touched picture gets a ring; a touch is the learner\'s answer.'
+        : 'The pictures on the line can be tapped; each tapped one gets a ring.') },
     { id: WORD_MODEL_LEVER, type: 'legend', modes: ['identify', 'sequence_story'], carrier: 'both', answers: ['cardinal_for_ordinal'],
       offer: item => item.responseClass === 'ordinal_word',
       when: 'The learner says the counting number instead of the place word.',
