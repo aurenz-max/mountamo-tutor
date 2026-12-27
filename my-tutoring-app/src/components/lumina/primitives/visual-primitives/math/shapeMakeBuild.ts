@@ -307,6 +307,11 @@ const count = (n: number, one: string, many = `${one}s`) => `${n} ${n === 1 ? on
 
 /** The ask in the band's words: "square corners" and "same length" at K-2, "right angles" and "parallel" at 3-5. */
 export function shapeAskText(ask: ShapeAsk, band: ShapeBand): string {
+  return `Make ${shapeWithText(ask, band)}.`;
+}
+
+/** "a shape with 4 sides and exactly 1 right angle": the ask's properties, for an ask worded around them. */
+export function shapeWithText(ask: ShapeAsk, band: ShapeBand): string {
   const k2 = band === 'K-2';
   const parts = [count(ask.sides, 'side')];
   if (ask.rightAngles !== undefined) {
@@ -319,7 +324,7 @@ export function shapeAskText(ask: ShapeAsk, band: ShapeBand): string {
   if (ask.equalSides === 'all') parts.push(k2 ? 'all sides the same length' : 'all sides equal in length');
   if (ask.linesOfSymmetry !== undefined) parts.push(`exactly ${count(ask.linesOfSymmetry, 'line', 'lines')} of symmetry`);
   const list = parts.length > 1 ? `${parts.slice(0, -1).join(', ')} and ${parts.at(-1)}` : parts[0];
-  return `Make a shape with ${list}.`;
+  return `a shape with ${list}`;
 }
 
 /** The same ask with its last property dropped (the simplify lever), or null when only the sides are asked. */

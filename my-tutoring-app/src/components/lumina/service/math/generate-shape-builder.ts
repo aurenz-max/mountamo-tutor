@@ -1,5 +1,5 @@
 import { Type, Schema } from "../aiProvider/aiTypes";
-import { ShapeBuilderData } from "../../primitives/visual-primitives/math/ShapeBuilder";
+import { ShapeBuilderData, type ShapeBuilderChallenge } from "../../primitives/visual-primitives/math/ShapeBuilder";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
 import {
@@ -11,6 +11,7 @@ import {
 } from "../evalMode";
 import { buildScopePromptSection } from "../scopeContext";
 import { askIsOpen, asksFor, shapeAskText, type ShapeAsk, type ShapeBand } from "../../primitives/visual-primitives/math/shapeMakeBuild";
+import { stampShapeScenesAndPip } from "../../primitives/visual-primitives/math/shapeBuilderPip";
 
 // ---------------------------------------------------------------------------
 // Challenge type documentation registry
@@ -843,6 +844,16 @@ Return the complete shape builder configuration.
       `[ShapeBuilder] Support tier "${supportTier}" applied per-challenge `
       + `(${pinnedType ? `single-mode ${pinnedType}` : 'blended'})`,
     );
+  }
+
+  // ── Outline scenes and Pip's tries on make_shape (USER 2026-12-27: elevate the old maths tools), after every gate.
+  //    Code picks both: an ask that is the outline of a real thing says so beside its drawing, and from the third
+  //    make_shape on, every other one opens with Pip's wrong try for the child to check and fix. Neither changes an
+  //    ask, the judge or the misses (`shapeBuilderPip.ts`).
+  {
+    const band: ShapeBand = data.gradeBand === '3-5' ? '3-5' : 'K-2';
+    const size = Math.min(data.grid?.size?.rows ?? 10, data.grid?.size?.columns ?? 10);
+    stampShapeScenesAndPip(data.challenges as ShapeBuilderChallenge[], band, size);
   }
 
   return data;
