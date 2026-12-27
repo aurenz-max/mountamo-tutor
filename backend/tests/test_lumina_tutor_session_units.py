@@ -421,6 +421,14 @@ def test_the_tutor_frames_then_asks():
         assert "Say aloud anything they need to read" not in rules
 
 
+def test_a_teaching_screen_gets_one_short_teaching_step():
+    """Trash truck lesson, 2026-12-27: on a deep dive section the note said the child's words were no answer, and she went quiet."""
+    from app.services.tutor_instructions import for_your_next_reply, TEACH_TURN
+    section = {"task": {"task": "Teach A Truck at Work", "phase": "working", "workspace": {"progression": "observer", "teaching": True}}}
+    assert for_your_next_reply(section) == TEACH_TURN
+    assert "next_section" in TEACH_TURN and "never one that asks back what you just said" in TEACH_TURN
+
+
 def test_prompts_document_session_resumed_tag():
     assert "[SESSION RESUMED]" in _lesson_prompt()
     assert "[SESSION RESUMED]" in _standalone_prompt()
@@ -851,7 +859,7 @@ def test_the_note_says_what_the_next_words_count_as():
     assert "not an answer" in by_hand and "The right answer is" not in by_hand
     assert "every choice" in by_hand and "letters" not in by_hand
     assert "letters" in next_words(_packet("observer", task="Read the tag. Put it on its picture."))
-    assert "Nothing was asked" in next_words(_packet("learner"))
+    assert "This screen teaches; nothing on it is graded" in next_words(_packet("learner"))
     # A script owns the words: say nothing.
     for state in (_packet(None), {"task": None}, {}, None):
         assert next_words(state) == ""
@@ -893,7 +901,7 @@ def test_every_boss_mode_says_what_the_next_words_count_as():
             if m["kind"] == "credit" and not key:
                 assert said.startswith("Their try is right."), mode["mode"]
             else:
-                assert ("Nothing was asked" if mode["mode"] == "not graded" else "The child answers this out loud" if key
+                assert ("This screen teaches; nothing on it is graded" if mode["mode"] == "not graded" else "The child answers this out loud" if key
                                        else "The child answers this with their hands") in said, (mode["mode"], m["kind"])
 
 
