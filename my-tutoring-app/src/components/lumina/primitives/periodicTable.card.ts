@@ -3,9 +3,10 @@
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `periodicTable.boss.ts`.
  * explore (Element Hunt) is one tap on a box, checked by the activity: its answer is a position on the table, which
  * has no spoken form. identify (Name It: an element's name read off the table) and trend (one of two named elements,
- * or a count of outer electrons) are spoken, judged by the tutor against the key.
+ * or a count of outer electrons) are spoken, judged by the tutor against the key. A compare also takes a touch on one
+ * of its two boxes once they are ringed (`pair_marks`), checked by the activity (USER 2026-12-27, Never block a tap).
  */
-import { defineCard, OFF_BY, SPOKEN, SPOKEN_AUDIO, TAP_ONE } from '../components/live-activity/boss';
+import { defineCard, OFF_BY, SAY_OR_SHOW, SPOKEN, SPOKEN_AUDIO, TAP_ONE } from '../components/live-activity/boss';
 import type { OffByMiss } from '../components/live-activity/runtime/spokenMissContract';
 
 /**
@@ -30,7 +31,7 @@ export const periodicTableCard = defineCard<PeriodicMiss | SpokenPeriodicMiss>({
   modes: {
     explore: { ...TAP_ONE, misses: PERIODIC_MISSES.explore },
     identify: { ...SPOKEN, misses: PERIODIC_MISSES.identify },
-    trend: { ...SPOKEN, misses: PERIODIC_MISSES.trend },
+    trend: { ...SAY_OR_SHOW, moves: 'on a compare, may touch a ringed box instead', misses: PERIODIC_MISSES.trend },
   },
   words: {
     job: 'tap the box for a named element, say the name of the element in a given box, or say which of two '

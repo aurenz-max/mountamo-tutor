@@ -54,8 +54,9 @@ export function frameMiss(item: TenFrameItem | null, work: { placed: number; yel
   if (off === -1) return 'one_short';
   if (off === 1) return 'one_over';
   if (off > 0 && item.kind === 'decompose_teen' && placed === item.answer) return 'all_flipped';
+  // A build counts everything on the frame (Pip's try included); build_teen counts only what was placed below the ten.
   if (off > 0 && (item.kind === 'build' || item.kind === 'build_teen' || item.kind === 'build_pair')
-    && placed === item.capacity - item.shown) return 'filled_frame';
+    && placed === item.capacity - (item.kind === 'build' ? 0 : item.shown)) return 'filled_frame';
   return off < 0 ? 'short_by_more' : 'over_by_more';
 }
 
@@ -160,7 +161,16 @@ export function workspaceScene(item: TenFrameItem, view: TenFrameView): SceneOf 
       ...(isTeenKind(item.kind) ? { teenNumber: item.teenTotal ?? item.answer } : {}),
       ...(item.kind === 'add' ? { addends: `${item.addend1} and ${item.addend2}` } : {}),
       ...(item.kind === 'subtract' ? { takeAway: item.removed ?? 0 } : {}),
-      constraints: item.kind === 'subitize'
+      // The scene: the counters are drawn as this thing and the frame is this place.
+      ...(item.scene ? { countersShownAs: item.scene.many, frameIs: item.scene.place } : {}),
+      ...(item.pipStart != null ? { pipPut: item.pipStart } : {}),
+      constraints: item.givenFive
+        ? 'Five are already on the frame. The learner adds counters until there are the number asked for. Saying how many '
+          + 'to add answers the item.'
+        : item.pipStart != null
+        ? 'Pip put the counters at the start, and Pip has it wrong. The learner checks Pip\'s count and adds or takes off '
+          + 'until there are the number asked for. Saying how many to add or take off answers the item.'
+        : item.kind === 'subitize'
         ? 'Quick look: call present when the learner is ready. The counters show briefly, then hide.'
         : isPairKind(item.kind)
           ? 'Any two colour groups that make the number are right, except a pair already shown for this number while '

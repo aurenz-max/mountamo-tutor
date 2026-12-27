@@ -1,6 +1,7 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
+import { registerViews } from '../components/live-activity/runtime/viewControl';
 import type { PictureView } from '../service/pictures/look';
 import { movingFile, movingInside } from '../things/moving';
 import { viewedThing, type ViewedThing } from '../things/views';
@@ -33,6 +34,15 @@ export const framed = (it: Pick<ViewedThing, 'width' | 'height'>) => ({
 export const LuminaThreeViews: React.FC<{ thing: string; className?: string }> = ({ thing, className = '' }) => {
   const [view, setView] = useState<PictureView>('whole'), [held, setHeld] = useState(false), [working, setWorking] = useState(false), less = useLessMotion();
   const it = viewedThing(thing);
+  // The live tutor can turn the views as it teaches (`show_view`), so a pre-reader need not find the tabs.
+  const viewRef = useRef(view); viewRef.current = view;
+  const ids = it ? TABS.filter(t => it.views[t.value]).map(t => t.value).join() : '';
+  useEffect(() => {
+    if (!it) return;
+    return registerViews({ views: TABS.filter(t => it.views[t.value]).map(t => ({ id: t.value, label: t.label })),
+      current: () => viewRef.current, show: id => setView(id as PictureView) });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [thing, ids]);
   if (!it) return null;
   const tabs = TABS.filter(t => it.views[t.value]), now = it.views[view];
   const { place, ratio, box } = framed(it);

@@ -408,6 +408,27 @@ def test_the_tutor_talks_to_the_child_it_has():
         assert note and not any(w in note for w in ("gently", "screen checked", "softly", "slowly"))
 
 
+def test_the_tutor_frames_then_asks():
+    """A 2026-12-27 lesson: Pip talked 178 of 337 s, 96 s of it reading the screen out, and asked almost nothing. Chris had to ask
+    "which side is the factory?" himself. Every age gets the teach, check, apply cycle, and nothing asks her to hold questions back or
+    read captions out."""
+    from app.services.tutor_instructions import tutor_rules
+    for grade in ("preschool (age 3)", "Kindergarten", "grade 4"):
+        rules = tutor_rules(grade)
+        assert "teach, check, then the child applies it" in rules and "Never more than two short sentences" in rules
+        assert "Never narrate the lesson" in rules
+        assert "Keep questions for when" not in rules and "one short sentence for each caption" not in rules
+        assert "Say aloud anything they need to read" not in rules
+
+
+def test_a_teaching_screen_gets_one_short_teaching_step():
+    """Trash truck lesson, 2026-12-27: on a deep dive section the note said the child's words were no answer, and she went quiet."""
+    from app.services.tutor_instructions import for_your_next_reply, TEACH_TURN
+    section = {"task": {"task": "Teach A Truck at Work", "phase": "working", "workspace": {"progression": "observer", "teaching": True}}}
+    assert for_your_next_reply(section) == TEACH_TURN
+    assert "next_section" in TEACH_TURN and "never one that asks back what you just said" in TEACH_TURN
+
+
 def test_prompts_document_session_resumed_tag():
     assert "[SESSION RESUMED]" in _lesson_prompt()
     assert "[SESSION RESUMED]" in _standalone_prompt()
@@ -838,7 +859,7 @@ def test_the_note_says_what_the_next_words_count_as():
     assert "not an answer" in by_hand and "The right answer is" not in by_hand
     assert "every choice" in by_hand and "letters" not in by_hand
     assert "letters" in next_words(_packet("observer", task="Read the tag. Put it on its picture."))
-    assert "Nothing was asked" in next_words(_packet("learner"))
+    assert "This screen teaches; nothing on it is graded" in next_words(_packet("learner"))
     # A script owns the words: say nothing.
     for state in (_packet(None), {"task": None}, {}, None):
         assert next_words(state) == ""
@@ -880,7 +901,7 @@ def test_every_boss_mode_says_what_the_next_words_count_as():
             if m["kind"] == "credit" and not key:
                 assert said.startswith("Their try is right."), mode["mode"]
             else:
-                assert ("Nothing was asked" if mode["mode"] == "not graded" else "The child answers this out loud" if key
+                assert ("This screen teaches; nothing on it is graded" if mode["mode"] == "not graded" else "The child answers this out loud" if key
                                        else "The child answers this with their hands") in said, (mode["mode"], m["kind"])
 
 
@@ -1033,3 +1054,16 @@ def test_a_checked_miss_gets_the_line_once_and_a_stuck_child_gets_it_when_there_
     assert LINE not in for_your_next_reply(lever)
     spoken = {**working, "workspace": {**working["workspace"], "expectedAnswer": "3"}}
     assert f'Say only: "Hmm, not quite! {LINE}"' in for_your_next_reply({"task": spoken})
+
+
+def test_a_leading_lesson_prompt_carries_the_map_and_the_move():
+    """Pip leads the lesson (2026-12-27): every activity with its id and parts, and how to move the page."""
+    context = {"topic": "Trash trucks", "grade_level": "K", "objectives": [], "ordered_components": [
+        {"component_id": "deep-dive", "instance_id": "dive-1", "title": "Inside a trash truck", "parts": ["The arms", "The hopper"]},
+        {"component_id": "knowledge-check", "instance_id": "check-1", "title": "Quick check"}]}
+    led = build_lesson_system_instruction(context, {}, lead=True)
+    assert "- Inside a trash truck (id: dive-1) parts: The arms; The hopper" in led
+    assert "- Quick check (id: check-1)" in led
+    assert "go_to_activity" in led and "YOU LEAD THE LESSON" in led
+    plain = build_lesson_system_instruction(context, {})
+    assert "dive-1" not in plain and "go_to_activity" not in plain

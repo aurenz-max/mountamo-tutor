@@ -10,7 +10,7 @@ vi.mock('@/components/lumina/evaluation', async () => (await import('@/component
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, cleanup, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
@@ -98,4 +98,31 @@ it('the adapter refuses a passage with nothing askable', () => {
   const adapter = LIVE_ADAPTERS['text-structure-analyzer'];
   expect(() => adapter.validate({ ...PAYLOADS.cause_effect, passage: '' })).toThrow();
   expect(adapter.validate(PAYLOADS.cause_effect)).toBeTruthy();
+});
+
+it('the structure menu and the parts take a press too (USER 2026-12-27): a wrong press is a miss, the right one credits', () => {
+  const h = mount('cause_effect');
+  const items = itemsOf('cause_effect');
+  const card = (label: string) => screen.getByRole('button', { name: label });
+  let structurePressed = false, partPressed = false;
+  for (const item of items) {
+    expect(h.state().task!.itemId).toBe(item.id);
+    if (item.action === 'find-signal') {
+      h.say(item.answer); h.feedback('correct', 'advance'); h.confirmVisible();
+      continue;
+    }
+    // While the tutor talks too.
+    h.speak(true);
+    fireEvent.click(card(item.choices.find(c => c !== item.answer)!));
+    expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, source: 'gesture' });
+    expect(card(item.answer).className).not.toMatch(/emerald/);
+    h.dispatch('retry'); h.confirmVisible();
+    fireEvent.click(card(item.answer));
+    expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true, source: 'gesture', response: `Touched "${item.answer}".` });
+    if (item.action === 'name-structure') structurePressed = true; else partPressed = true;
+    h.dispatch('advance'); h.confirmVisible();
+    h.speak(false);
+  }
+  expect([structurePressed, partPressed]).toEqual([true, true]);
+  expect(h.state().status).toBe('completed');
 });

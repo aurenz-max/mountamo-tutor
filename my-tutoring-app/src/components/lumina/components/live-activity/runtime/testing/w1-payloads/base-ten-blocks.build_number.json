@@ -23,10 +23,11 @@
    },
    {
     "type": "build_number",
-    "instruction": "Build the number 42 with blocks!",
+    "instruction": "Pip tried to build 42 with blocks. Check Pip's blocks and fix them so they make 42.",
     "targetNumber": 42,
     "secondNumber": null,
-    "hint": "Check the tens place first to find out how many rods you need."
+    "hint": "Check the tens place first to find out how many rods you need.",
+    "pipTry": "swapped"
    },
    {
     "type": "build_number",
@@ -37,10 +38,11 @@
    },
    {
     "type": "build_number",
-    "instruction": "Build the number 87 with blocks!",
+    "instruction": "Pip tried to build 87 with blocks. Check Pip's blocks and fix them so they make 87.",
     "targetNumber": 87,
     "secondNumber": null,
-    "hint": "Count out 8 ten-rods and 7 unit cubes to make 87."
+    "hint": "Count out 8 ten-rods and 7 unit cubes to make 87.",
+    "pipTry": "untraded"
    }
   ],
   "gradeBand": "K-1",

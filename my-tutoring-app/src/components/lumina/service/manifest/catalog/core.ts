@@ -113,7 +113,7 @@ export const CORE_CATALOG: ComponentDefinition[] = [
     tutoring: {
       taskDescription:
         'Guide the student through a side-by-side comparison of "{{item1Name}}" vs "{{item2Name}}". '
-        + 'Topic: {{title}}. The student explores each card by clicking it, then answers true/false '
+        + 'Topic: {{title}}. The student taps each card, then answers true/false '
         + 'comprehension gates to unlock the synthesis section. '
         + 'Exploration status: Item 1 explored={{item1Explored}}, Item 2 explored={{item2Explored}}. '
         + 'Gates: {{currentGateIndex}} of {{totalGates}} completed.',
@@ -130,13 +130,12 @@ export const CORE_CATALOG: ComponentDefinition[] = [
           '"Compare the key features of {{item1Name}} and {{item2Name}}. '
           + 'What is different? What do they have in common?"',
         level3:
-          '"Let me walk you through this. {{item1Name}} is known for its key features — read through them. '
-          + 'Then do the same for {{item2Name}}. We\'ll compare them together."',
+          '"Let\'s look again. Point to {{item1Name}}. Now point to {{item2Name}}. What is one thing only this one does?"',
       },
       commonStruggles: [
-        { pattern: 'Student only clicks one card and does not explore the other', response: 'Make sure to click and read both cards! You need to understand both options before the quiz.' },
-        { pattern: 'Student selects wrong answer on true/false gate', response: 'Go back and re-read the key features on both cards. The answer is in the material you explored.' },
-        { pattern: 'Student rushes through without reading card details', response: 'Slow down and read through the key features. Each point is important for understanding the comparison.' },
+        { pattern: 'Student only clicks one card and does not explore the other', response: 'Tap the other picture too!' },
+        { pattern: 'Student selects wrong answer on true/false gate', response: 'Point to each picture again and ask which one does what the sentence says. Never say which.' },
+        { pattern: 'Student rushes through without looking at the cards', response: 'Ask one quick pointing question about the two pictures before they go on.' },
         { pattern: 'Student struggles with synthesis concepts', response: 'Think about what makes each option unique, and what they share. The differences and similarities are the key takeaways.' },
       ],
       aiDirectives: [
@@ -145,29 +144,29 @@ export const CORE_CATALOG: ComponentDefinition[] = [
           instruction:
             'For a pre-reader (kindergarten) the child CANNOT read the cards, the true/false statement, or any label. '
             + 'When you receive [COMPARE_START], warmly tell the child to tap each of the two pictures to hear about it — keep it to one friendly sentence. '
-            + 'When you receive [ITEM_READ_ALOUD], READ ALOUD, word for word, exactly what the message gives you about the card the child just tapped: '
-            + 'its name and its two features, warmly and simply, then invite them to tap the other card. '
-            + 'When you receive [GATE_READ_ALOUD], READ ALOUD the true/false statement word for word, then say: '
-            + 'tap the thumbs up if it is right, or the thumbs down if it is wrong. '
-            + 'Reading this aloud IS your turn — this OVERRIDES any instruction to keep it to one sentence or to be brief; read all of it. '
+            + 'When you receive [ITEM_READ_ALOUD], never read the card out: teach its name and key ideas in your own short words while '
+            + 'naming the picture, ask one pointing question about it, then invite them to tap the other picture. After the second, '
+            + 'ask the TEACH, CHECK, APPLY question below. '
+            + 'When you receive [GATE_READ_ALOUD], say the true/false statement (it is the question), then say: '
+            + 'tap the thumbs up if it is right, or the thumbs down if it is wrong. Nothing more. '
             + 'Never say or hint whether the statement is true or false. '
             + 'When you receive [GATE_RETRY], give ONE warm spoken hint that points them back to what they can SEE on the two cards, without revealing the answer, and invite them to tap again.',
         },
         {
-          title: 'CARD EXPLORATION WALKTHROUGH',
+          title: 'TEACH, CHECK, APPLY',
           instruction:
-            'When you receive [ITEM_EXPLORED], walk the student through the material on that card. '
-            + 'Mention the item name and highlight 1-2 of its key features in a conversational way. '
-            + 'If this is the first card explored, build curiosity about the other card. '
-            + 'If both cards are now explored, congratulate and prepare them for the comprehension check. '
-            + 'Keep it to 2-3 sentences.',
+            'When you receive [ITEM_EXPLORED] for a card, teach its key ideas in your own short words, naming the picture '
+            + '(never read its points out), and ask one pointing question about it; after the first card, invite them to tap the '
+            + 'other. When both cards are explored, ask ONE '
+            + 'question the child answers by pointing at a side or with a word or two, that makes them tell the two apart '
+            + '("Which side makes the toys?"), and wait. Then say yes with one short line of why, or send them back to look at '
+            + 'both pictures. Never ask the true/false statement itself, and never recap both cards.',
         },
         {
           title: 'GATE QUESTION PRESENTATION',
           instruction:
-            'When you receive [GATE_OPENED], read the true/false question aloud to the student. '
-            + 'Encourage them to think carefully about what they just read before answering. '
-            + 'Do NOT hint at the correct answer. Keep it to 1-2 sentences.',
+            'When you receive [GATE_OPENED], ask the true/false question in your own short words, then stop. '
+            + 'Do NOT hint at the correct answer.',
         },
         {
           title: 'GATE ANSWER FEEDBACK',
@@ -276,8 +275,9 @@ export const CORE_CATALOG: ComponentDefinition[] = [
       taskDescription:
         'Guide the student through objective-driven concept exploration. '
         + 'Objective: "{{objectiveText}}" (verb: {{objectiveVerb}}). '
-        + 'The student explores {{totalConcepts}} foundational concepts by clicking tabs, '
-        + 'reading definitions and context, then completing self-checks. '
+        + 'The student explores {{totalConcepts}} foundational concepts on one picture, one at a time, '
+        + 'each ending in a self-check. When the activity opens, teach "{{selectedConceptName}}" in your own '
+        + 'short words, naming the part of the picture, and ask one question the child answers by pointing. '
         + 'Currently viewing: "{{selectedConceptName}}". '
         + 'Progress: {{completedCount}} of {{totalConcepts}} concepts explored.',
       contextKeys: [
@@ -306,19 +306,19 @@ export const CORE_CATALOG: ComponentDefinition[] = [
           title: 'PRE-READER READ-ALOUD (kindergarten)',
           instruction:
             'For a pre-reader (kindergarten) the child CANNOT read any of the concept text or the self-check. '
-            + 'When you receive [CONCEPT_READ_ALOUD] or [SELFCHECK_READ_ALOUD], READ ALOUD, word for word, exactly what the message gives you: '
-            + 'the concept definition and the real-world example first, then the self-check question, then EVERY option slowly with its letter, then ask which picture they want to tap. '
-            + 'Reading this aloud IS your turn — this OVERRIDES any instruction to keep it to one sentence or to be brief; read all of it. '
+            + 'When the child taps "Read to me" ([CONCEPT_READ_ALOUD] or [SELFCHECK_READ_ALOUD]), they asked: read what the message gives you, slowly. '
+            + 'Otherwise never read the concept text out: teach it in your own short words and ask one pointing question. '
+            + 'For the self-check, say the question and each choice short, then ask which picture they want to tap. '
             + 'Never say or hint which option is correct. '
             + 'When you receive [SELFCHECK_RETRY], give ONE warm spoken hint that narrows it down without revealing the answer, and invite them to tap another picture.',
         },
         {
           title: 'CONCEPT EXPLORATION WALKTHROUGH',
           instruction:
-            'When you receive [CONCEPT_SELECTED], actively TEACH — do not tell them to read the panel. '
-            + 'Give ONE vivid, curiosity-sparking hook about the concept: a mental image, a surprising fact, '
-            + 'or a "notice how…" observation (1-2 sentences). '
-            + 'If they have already explored other concepts, connect this one to what they learned before.',
+            'When the activity opens or you receive [CONCEPT_SELECTED], teach, then check: teach the concept in one or two short '
+            + 'sentences of your own while naming its part of the picture (never read the definition out), then ask ONE question the child answers by pointing at the '
+            + 'picture or with a word or two ("Where do you think the toys get made?"), not the self-check question. Wait, '
+            + 'then build on the answer with one short line of why.',
         },
         {
           title: 'SELF-CHECK GUIDANCE',
@@ -327,15 +327,14 @@ export const CORE_CATALOG: ComponentDefinition[] = [
             + 'When you receive [HINT_REQUESTED] (the student either asked for a hint or picked a wrong option), '
             + 'narrow the choice down — point at the definition or the diagram detail that rules an option out — '
             + 'but NEVER name the correct answer. '
-            + 'When you receive [CONCEPT_COMPLETED], celebrate the correct answer briefly and preview the next concept if there is one. '
+            + 'When you receive [CONCEPT_COMPLETED], say yes in one short happy line. Do not preview the next concept. '
             + 'Keep feedback to 1-2 sentences.',
         },
         {
           title: 'SESSION COMPLETION',
           instruction:
             'When you receive [ALL_COMPLETE], celebrate the student finishing all concepts. '
-            + 'Briefly recap what they learned by connecting the concepts back to the learning objective. '
-            + 'Keep it to 2-3 encouraging sentences.',
+            + 'One short happy sentence, no recap.',
         },
       ],
       studentPrompts: [

@@ -5,14 +5,16 @@
  * runs only on the shared tutor/JEV teaching workspace (the boss:
  * `wordWorkout.card.ts` + `wordWorkout.boss.ts`; one path, user ruling 09-23). The tutor
  * teaches in its own words, the observer judges each spoken answer, the activity
- * checks each picture tap, and the runtime owns progression. An unbound mount shows
+ * checks each picture tap and each pressed word, and the runtime owns progression. An unbound mount shows
  * the shared "needs the tutor" card. There is no advance timer, no Next button, and
  * nothing on screen tells the child which answer is right before it is credited.
  *
  * WHAT WENT, AND WHY:
  *  - **The whole tap surface on three of four modes.** Real-vs-nonsense was a
  *    1-of-2 tap with a 50% guess floor; the child now READS both printed words
- *    and SAYS the real one. Word chains advanced on a "Next Word" button and
+ *    and SAYS the real one. The two words of a real-or-silly or which-word-fits
+ *    choice are also buttons, checked in code and pressable until credit (USER
+ *    2026-12-27, Never block a tap). Word chains advanced on a "Next Word" button and
  *    recorded `correct: true, score: 100` for every chain no matter what came
  *    out of the child's mouth — every word is now a judged read. The sentence
  *    was "read" by pressing a button called "I Read It!", which is the costume
@@ -36,7 +38,7 @@
  * not the task is the comprehension answer, and it stays unmarked until the
  * affirm.
  *
- * PICTURE-MATCH IS THE ONE HANDS MODE and it is honest page-work: the word is
+ * PICTURE-MATCH IS THE ONE HANDS-ONLY MODE and it is honest page-work: the word is
  * printed, so naming its picture aloud would just echo the print (decoding
  * evidence, not meaning evidence). Pointing at the referent is the meaning
  * evidence — picture-vocabulary's `receptive_match` precedent.
@@ -87,6 +89,8 @@ import {
   wordWorkoutKey,
   wordWorkoutMiss,
   wordWorkoutScene,
+  wordWorkoutStep,
+  wordWorkoutTapMiss,
   type ChainCueLevel,
   type WordWorkoutItem,
   type WordWorkoutItemKind,
@@ -443,6 +447,20 @@ function WordWorkoutSurface({ data, className, runtimePlanItemId }: WordWorkoutP
       cue: () => describePictureTap(option.word), miss: wordWorkoutMiss(item, option.word) });
   }, [runner, showSummary]);
 
+  /** A word card of a two-word choice takes a press until its item is credited: while the tutor speaks or listens, and
+   *  after a wrong answer. The match is code-computed. */
+  const wordTapOpen = runner.running && !runner.currentSolved && !runner.practiceSolved && !practiceSolved;
+  const handleWordTap = (item: WordWorkoutItem, word: string) => {
+    if (!wordTapOpen || showSummary || wordWorkoutStep(item) !== 'said_or_touched') return;
+    const correct = word === (item.kind === 'real_word' ? item.realWord : item.answerWord);
+    SoundManager.tap();
+    if (practiceRef.current && correct) setPracticeSolved(true);
+    commitGesture(runner, { response: `Touched "${word}".`, correct, cue: () => '',
+      miss: correct ? undefined : wordWorkoutTapMiss(item) });
+    // After the commit: a press that reopens a wrong-answered item clears the old selection first.
+    setTapped(word);
+  };
+
   /** Hear-again asks the tutor for the instruction or question only: a silent host request, never the print. */
   const hearQuestion = useCallback(() => {
     if (!currentItem) return;
@@ -483,19 +501,26 @@ function WordWorkoutSurface({ data, className, runtimePlanItemId }: WordWorkoutP
       {(item.pair ?? []).map((word) => {
         const isReal = word === item.realWord;
         const state = revealed ? (isReal ? 'correct' : 'dimmed') : 'idle';
+        const picked = !revealed && tapped === word;
         return (
-          <div
+          <button
             key={word}
+            type="button"
+            data-pip-object={`word-${word}`}
+            aria-label={word}
+            aria-pressed={picked}
+            onClick={() => handleWordTap(item, word)}
             className={`
               px-6 py-8 rounded-2xl border-2 text-center select-none transition-all duration-200
-              ${answerStateClass(state)}
+              ${picked ? 'border-blue-400/60 bg-blue-500/15' : answerStateClass(state)}
+              ${!picked && wordTapOpen ? 'cursor-pointer hover:border-white/25' : ''}
               ${revealed && isReal ? 'scale-105' : ''}
             `}
           >
             {dotsOn
               ? <LuminaPrintSupport text={word} soundDots className="text-3xl font-bold text-slate-100 tracking-wide" />
               : <span className="text-3xl font-bold text-slate-100 tracking-wide">{word}</span>}
-          </div>
+          </button>
         );
       })}
     </div>
@@ -711,19 +736,25 @@ function WordWorkoutSurface({ data, className, runtimePlanItemId }: WordWorkoutP
         {(item.contextWords ?? []).map((word) => {
           const active = item.kind === 'read_context_word' && word === item.targetWord;
           const correct = item.kind === 'choose_context_word' && revealed && word === item.answerWord;
+          // Only the choosing step is a button: the near-word read is answered by reading.
+          const pressable = item.kind === 'choose_context_word';
+          const picked = pressable && !revealed && tapped === word;
+          const Card = pressable ? 'button' : 'div';
           return (
-            <div
+            <Card
               key={`${item.id}-${word}`}
-              data-pip-object={active ? 'context-target' : undefined}
+              data-pip-object={active ? 'context-target' : pressable ? `word-${word}` : undefined}
+              {...(pressable ? { type: 'button' as const, 'aria-label': word, 'aria-pressed': picked,
+                onClick: () => handleWordTap(item, word) } : {})}
               className={`rounded-2xl border-2 px-6 py-6 text-center text-3xl font-bold tracking-wide
                 ${correct
                   ? answerStateClass('correct')
-                  : active
+                  : active || picked
                     ? 'border-blue-400/50 bg-blue-500/15 text-blue-100'
-                    : 'border-white/15 bg-white/5 text-slate-300'}`}
+                    : `border-white/15 bg-white/5 text-slate-300 ${pressable && wordTapOpen ? 'cursor-pointer hover:border-white/25' : ''}`}`}
             >
               {active && dotsOn ? <LuminaPrintSupport text={word} soundDots /> : word}
-            </div>
+            </Card>
           );
         })}
       </div>

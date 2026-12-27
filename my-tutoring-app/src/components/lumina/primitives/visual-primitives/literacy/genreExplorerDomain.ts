@@ -3,7 +3,8 @@
  * ask, the key, the known misses and the scene. Pure; the boss (`genreExplorer.boss.ts`), the levers and the component
  * read it, and the generator imports its gates from here so both sides of the wire agree on what is sayable.
  *
- * Every item is SAID, three ways over two or three short texts:
+ * Every item is SAID, three ways over two or three short texts (the printed kinds and, on a which-one item, the two
+ * texts may also be pressed, checked in code: USER 2026-12-27, Never block a tap):
  *
  *   check-feature   yes or no about ONE text          "Does the first one have animals that talk?"  -> "yes"
  *   pick-excerpt    which of two texts has a feature  "Does the first one teach a lesson, or does the second one?"
@@ -290,7 +291,7 @@ export interface GenreExplorerItem extends JudgedScriptItem {
   practiceText?: string;
 }
 
-/** Every item is SAID. Nothing in this pack answers with its hands. */
+/** Every item is SAID; a printed choice may also be touched (`genreStep`). */
 export const answerKindFor = (_action: GenreAction): 'voice' => 'voice';
 
 /**
@@ -1108,18 +1109,35 @@ export function genreSpokenMisses(item: GenreExplorerItem): KnownMiss[] {
   }
 }
 
+// ── Touch ───────────────────────────────────────────────────────────────────
+
+/** The card's step an item is: printed choices (the kinds menu, the two texts) also take a touch (USER 2026-12-27).
+ *  A yes-or-no prints no choices. */
+export const genreStep = (item: GenreExplorerItem): 'said' | 'said_or_touched' =>
+  item.action !== 'check-feature' && item.choices.length >= 2 ? 'said_or_touched' : 'said';
+
+/** The miss a wrong touched choice records, as the spoken judge names it. */
+export function genreTapMiss(item: GenreExplorerItem, choice: string): SpokenGenreMiss {
+  if (item.action === 'pick-excerpt') return 'other_text';
+  const id = idOfAnswer(item);
+  return (id ? GENRE_SIBLING[id] ?? [] : []).some(g => GENRE_LABEL[g] === choice) ? 'close_relative' : 'other_genre';
+}
+
 // ── Scene ───────────────────────────────────────────────────────────────────
 
 /** What is drawn: the texts the item is about and, on a genre item, the printed menu. Never a kind or a verdict. */
 export function genreScene(item: GenreExplorerItem, excerpts: readonly ResolvedExcerpt[], menu: readonly string[],
   view: { readsAloud: boolean; practice?: boolean }): SceneOf {
   const shown = item.excerptIndex < 0 ? excerpts : excerpts.filter(e => e.index === item.excerptIndex);
-  const facts: Record<string, string> = {};
+  const facts: Record<string, string> = { kind: genreStep(item) };
   for (const excerpt of shown) Object.assign(facts, textFacts(shown.length > 1 ? `text${excerpt.index + 1}` : 'text',
     `${excerpts.length > 1 ? `${excerpt.ordinal}: ` : ''}${excerpt.text}`));
   if (menu.length) facts.menu = `Printed kinds of writing: ${menu.join(', ')}.`;
   facts.constraints = 'Nothing on screen marks a kind of writing or a feature until the answer is credited.'
     + (view.readsAloud ? ' The learner does not read yet: read the text aloud when the ask carries it.' : '');
+  if (genreStep(item) === 'said_or_touched') facts.constraints += ' The learner may say which one out loud or touch '
+    + `${item.action === 'pick-excerpt' ? 'its text' : 'its card'}; either one answers it. The screen checks a touch; an answer said aloud `
+    + 'is not marked until it is credited.';
   if (view.practice) facts.practice = 'An easier practice text named from two kinds, ungraded. The full item comes back after it.';
   return { objects: [], facts };
 }

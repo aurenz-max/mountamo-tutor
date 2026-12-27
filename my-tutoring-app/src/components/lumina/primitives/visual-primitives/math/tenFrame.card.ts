@@ -67,4 +67,5 @@ export const tenFrameCard = defineCard<TenFrameMiss>({
   },
   audio: SPOKEN_AUDIO,
   levers: true,
+  explains: true,
 });

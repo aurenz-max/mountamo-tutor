@@ -89,6 +89,12 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   (`LiveRuntimeSurface`) are never disabled while the tutor talks; pressing one cuts the tutor off. `checkFetch` aborts
   any answer check after 20 s (`CHECK_TIMEOUT_MS`), so a slow judge cannot hold the lesson. The scan's rule 3 also
   matches `isAudioPlaying` and `tutorAudible`.
+- **Out loud is never the only way (12-27):** "let me click knowledge assessment please true false, not just say it".
+  Wherever a step is answered aloud and the screen prints the choices, the printed choices are buttons too, checked in
+  code. Done 12-27: knowledge check (True/False, word banks), decodable reader, text structure, genre explorer, word
+  workout, habitat diorama, cause and effect, states of matter, periodic table compare (once the pair is ringed), word
+  problem setup, compare objects, ordinal line (not while tap_marks is counting), era explorer. Left: era explorer
+  lens_id (a lens tap opens it to read).
 - **Sweep:** done 12-26: the Next/Try again block (the one Chris hit). Left on purpose: Letter Workshop, Practice
   Problem and Theme Statement disable Check only while their own judge reads the same work (bounded now). Open:
   controls disabled on `loading` that the scan does not catch.
@@ -219,6 +225,31 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   you're here to help"; nine catalog lines asked for a greeting or a welcome. Canvas asks already open the Cookie for
   Bear way ("X wants Y. Do Z."; none asks "tell me about"). Open: a Live session to hear the new first turn (Chris
   runs it), and the 51 preschool canvas asks over 12 words if a session shows them too long.
+
+### 11. Teach like a teacher: teach, check, apply; never narrate
+
+> "the live tutor goes on and on and on... she focuses a lot on the scaffolding of the lesson and the transitions but she
+> doesnt open the door for self-discovery... i had to do this part myself 'which side is the factory and which is the
+> warehouse'" (12-27); "a student who cant read 'read the content' is clearly part of the pedagogy and not just 'frame then
+> ask' if the content itself is important... we're getting to the heart of how a real teacher would teach content" (12-27)
+
+- **Rule:** one cycle for every screen with something to learn. Teach: one key idea at a time in Pip's own short words,
+  naming the part of the picture, until every key idea is covered (never read word for word, never skip what matters).
+  Check: right after each piece, one question the child answers by looking, pointing, tapping or a word or two; right gets
+  one line of why, wrong gets the piece taught again another way. Apply: the activity's own task or check is where the
+  child shows mastery, with Pip helping only when stuck. Never more than two short sentences before the child's turn; no
+  activity names, transition talk or recaps. Pip reads words out only when the child asks ("Read to me") or reading is the
+  task. A child who reads reads the piece; Pip asks.
+- **Applies to:** every tutor instruction set, the shared doctrine (`adapterContract.ts`), every tutor card, catalog
+  tutoring text and cue a primitive sends.
+- **Enforced by:** `TEACHING` rules 3 to 5 and `OPEN_ACTIVITY` (`tutor_instructions.py`), `frameThenAsk.guard.test.ts` (in
+  the local gate). Measure a session with `node scripts/tutor-talk.mjs <session.jsonl>` (free); baseline 12-27: Pip 53% of
+  the session, one child turn.
+- **Sweep:** done 12-27: shared rules, doctrine, deep dive sections and key facts, opening screen, how-it-works, comparison
+  panel, foundation explorer. Open: concept card grid and media player checks (the guard's not-yet-swept list), flashcard
+  deck, quiz items written for readers ("Read the definition box", blanks read as "hmm"), and the hand-written cues of other
+  primitives (the shared rule already tells Pip to teach in pieces when a cue says read word for word). Chris runs a Live
+  lesson (trash trucks) to hear it.
 
 ## How the work runs (process principles)
 

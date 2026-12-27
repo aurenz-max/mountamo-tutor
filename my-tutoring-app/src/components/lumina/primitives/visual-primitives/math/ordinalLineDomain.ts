@@ -772,6 +772,22 @@ export function ordinalSpokenMisses(item: OrdinalLineItem): KnownMiss[] {
   ];
 }
 
+/** The answer is one of the characters on the drawn line (who is third, who is right before), so touching one answers. */
+export const lineAnswers = (item: OrdinalLineItem): boolean =>
+  item.kind === 'relative_position' || item.kind === 'identify' && item.direction === 'name_character';
+
+/**
+ * A touch on a character in the line, checked against the item's answer, with the miss the spoken judge would name
+ * (read off `ordinalSpokenMisses`' examples); null where the line's characters are not the answers.
+ */
+export function touchedOnLine(item: OrdinalLineItem, name: string)
+  : { response: string; correct: boolean; miss?: string } | null {
+  if (!lineAnswers(item) || !item.lineNames.includes(name)) return null;
+  const correct = name === item.answerText;
+  const miss = correct ? undefined : ordinalSpokenMisses(item).find(m => m.examples?.includes(name))?.id;
+  return { response: `Touched "${name}".`, correct, ...(miss ? { miss } : {}) };
+}
+
 /** Does the committed line put every picture in its clued place? Empty places are ''. */
 export const lineMatches = placementMatches;
 
@@ -816,7 +832,8 @@ export function workspaceScene(item: OrdinalLineItem, view: { placedOrder: reado
             + 'Talk about a part-built line is teaching, not a verdict.' };
       default:
         return { pictured: `${item.lineNames.join(', ')} (from ${front})`, ...(view.markedPlace ? { markedPlace: view.markedPlace } : {}),
-          constraints: 'The place labels under the line stay hidden until the answer is credited: here a place label is the answer. '
+          constraints: (lineAnswers(item) ? 'The learner may say the name or touch that one in the line; either one answers it. ' : '')
+            + 'The place labels under the line stay hidden until the answer is credited: here a place label is the answer. '
             + 'Never count the line aloud up to the place asked about.' };
     }
   })();

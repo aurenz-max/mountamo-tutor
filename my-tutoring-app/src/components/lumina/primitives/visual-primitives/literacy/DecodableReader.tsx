@@ -2,18 +2,19 @@
 
 /**
  * DecodableReader: the child reads a decodable story aloud, one printed line at a time, then answers comprehension
- * questions out loud. It is a boss (`decodableReader.card.ts` + `decodableReader.boss.ts`) on the spoken preset,
+ * questions out loud (a printed choice may also be pressed). It is a boss (`decodableReader.card.ts` + `decodableReader.boss.ts`) on the spoken preset,
  * taught only on the shared tutor/JEV teaching workspace; an unbound mount shows the shared "needs the tutor" card.
- * The observer judges each spoken read or answer and the runtime owns progression: no advance timer, no "Done
+ * The observer judges each spoken read or answer, the activity checks a pressed choice, and the runtime owns progression: no advance timer, no "Done
  * Reading" button, no Check button and no Next.
  *
  * Why the reading is read: the click-era reading phase measured nothing (its only signal was how often the child
  * tapped a word, and it ended on an "I read it!" button a non-reader can press). Now one passage sentence at a time is
  * read aloud and judged word by word.
  *
- * Every answer is spoken (2026-08-13 user ruling): a literal or read-along question by one word from the story, a
- * sequence, inference or main-idea question by saying which printed choice it is. The choice cards stay on screen
- * because they close the set and their pictures let a pre-reader hold it, but they are a menu, not buttons.
+ * A literal or read-along question is answered by one word from the story, a sequence, inference or main-idea
+ * question by saying which printed choice it is. The choice cards close the set and their pictures let a pre-reader
+ * hold it; they are also buttons, checked in code, pressable at any time until credit (USER 2026-12-27, Never block
+ * a tap). A read line has no press: reading it aloud is the task.
  *
  * There is no per-word tap-to-hear: a channel that speaks any word on demand lets a child hear a line and echo it.
  * "Say that again" asks the tutor for the question only.
@@ -49,6 +50,8 @@ import { PipDock, PipWorkspace, useRunnerPip } from '../../../pip/WorkspacePip';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
 import {
   decodableReaderScene,
+  decodableStep,
+  decodableTapMiss,
   hearAgainRequest,
   itemsFromChallenges,
   passageTextFrom,
@@ -237,10 +240,17 @@ function ReaderWorkspace({ data, items, mode, instanceId, className, runtimePlan
   const [practice, setPractice] = useState<DecodableReaderItem | null>(null);
   const openedIndex = useRef(-1);
 
-  const assignments = useMemo(() => items.map(item => ({ ...decodableReaderBoss.assignment(item), checkResponse: () => null })), [items]);
+  /** The activity's own verdict on the pressed choice being submitted, read by `checkResponse`. */
+  const checked = useRef<{ itemId: string; correct: boolean } | null>(null);
+  const verdictFor = (itemId: string) => checked.current?.itemId === itemId ? checked.current.correct : null;
+  /** The choice the learner last pressed, on the item it was pressed on. */
+  const [tapped, setTapped] = useState<{ item: string; option: string } | null>(null);
+  const assignments = useMemo(() => items.map(item => ({ ...decodableReaderBoss.assignment(item), checkResponse: () => verdictFor(item.id) })), [items]);
   const lesson = useTeachingWorkspace({ instanceId, primitiveId: 'decodable-reader',
     objectiveId: data.objectiveId, planItemId: runtimePlanItemId, items: assignments, workspace,
+    checkPractice: verdictFor,
     onItemOpened: opened => {
+      checked.current = null; setTapped(null);
       if (opened !== openedIndex.current) setPractice(null);
       openedIndex.current = opened;
     } });
@@ -319,6 +329,19 @@ function ReaderWorkspace({ data, items, mode, instanceId, className, runtimePlan
 
   const meta = MODE_META[mode];
 
+  /** A choice card takes a press whenever its item is not yet credited: while the tutor speaks or listens, and after
+   *  a wrong answer. The match is code-computed. */
+  const creditedNow = lesson.state.phase === 'checked' && !!lesson.state.lastResponse?.correct;
+  const tapOpen = lesson.state.phase !== 'completed' && !creditedNow;
+  const handleTapChoice = (item: DecodableReaderItem, option: DecodableOption) => {
+    if (!tapOpen || item.id !== currentItem.id || decodableStep(item) !== 'said_or_touched') return;
+    const correct = option.id === item.correctOptionId;
+    checked.current = { itemId: lesson.currentItemId(), correct };
+    lesson.submitGestureResponse(`Touched "${option.text}".`, correct ? undefined : decodableTapMiss(item));
+    // After the submit: a press that reopens a wrong-answered item clears the old selection first.
+    setTapped({ item: item.id, option: option.id });
+  };
+
   /** The printed line, word by word: the phonics tint is the decodable-text surface. No word is tappable: audio on
    *  demand is an echo route through the measurement (see the header). */
   const wordTint = (item: DecodableReaderItem, i: number) => revealed
@@ -339,25 +362,35 @@ function ReaderWorkspace({ data, items, mode, instanceId, className, runtimePlan
     </p>
   );
 
-  /** The choice menu. NOT buttons: the child says which one, and nothing here commits an answer (2026-08-13 ruling).
-   *  It is on screen because it closes the set, in the order the ask says the choices. */
+  /** The choice menu, in the order the ask says the choices. Each card is a button: the child may say which one or
+   *  press it (USER 2026-12-27, Never block a tap). */
   const renderChoices = (item: DecodableReaderItem) => (
     <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2">
       {(item.options ?? []).map((option: DecodableOption) => {
         const isTarget = option.id === item.correctOptionId;
+        const picked = tapped?.item === item.id && tapped.option === option.id;
         return (
-          <li
-            key={option.id}
-            className={`
-              flex min-h-[7rem] flex-col items-center justify-center gap-2 rounded-xl border-2 p-4
-              text-center transition-all duration-200
-              ${revealed && isTarget
-                ? 'border-emerald-400/60 bg-emerald-500/15 ring-2 ring-emerald-400/40'
-                : 'border-white/10 bg-slate-800/40'}
-            `}
-          >
-            <span className="text-5xl leading-none" aria-hidden><LuminaDrawn set={drawnSet((item.options ?? []).map(o => o.emoji || '🔊'))} emoji={option.emoji || '🔊'} grow={1.25} /></span>
-            <span className="text-sm text-slate-100">{option.text}</span>
+          <li key={option.id} className="flex">
+            <button
+              type="button"
+              data-pip-object={`option-${option.id}`}
+              aria-label={option.text}
+              aria-pressed={picked}
+              onClick={() => handleTapChoice(item, option)}
+              className={`
+                flex min-h-[7rem] w-full flex-col items-center justify-center gap-2 rounded-xl border-2 p-4
+                text-center transition-all duration-200
+                ${revealed && isTarget
+                  ? 'border-emerald-400/60 bg-emerald-500/15 ring-2 ring-emerald-400/40'
+                  : picked
+                    ? 'border-blue-400/60 bg-blue-500/15'
+                    : 'border-white/10 bg-slate-800/40'}
+                ${tapOpen ? 'cursor-pointer hover:border-white/25' : ''}
+              `}
+            >
+              <span className="text-5xl leading-none" aria-hidden><LuminaDrawn set={drawnSet((item.options ?? []).map(o => o.emoji || '🔊'))} emoji={option.emoji || '🔊'} grow={1.25} /></span>
+              <span className="text-sm text-slate-100">{option.text}</span>
+            </button>
           </li>
         );
       })}
@@ -398,7 +431,7 @@ function ReaderWorkspace({ data, items, mode, instanceId, className, runtimePlan
         <div className="rounded-2xl border border-cyan-400/20 bg-gradient-to-br from-cyan-500/10 to-slate-900/50 p-6 text-center">
           <p data-pip-object="question" className="text-xl font-semibold leading-snug text-white">{item.question}</p>
           <div className="mt-3 text-xs uppercase tracking-[0.25em] text-cyan-300">
-            {revealed ? 'yes!' : 'say your answer'}
+            {revealed ? 'yes!' : item.kind === 'answer_choice' ? 'say it or touch it' : 'say your answer'}
           </div>
           {/* The answer appears for the first time when it is credited. */}
           {item.kind === 'answer_spoken' && revealed && (
@@ -465,7 +498,7 @@ function ReaderWorkspace({ data, items, mode, instanceId, className, runtimePlan
             <PipWorkspace className="space-y-4">
               {renderStage(currentItem)}
             </PipWorkspace>
-            {/* Every item is answered out loud; the tutor repeats the question on request. On a read line the line
+            {/* Every item can be answered out loud; the tutor repeats the question on request. On a read line the line
                 itself stays unspoken: that is the mode. */}
             <div className="flex items-center justify-center gap-3">
               <LuminaReadAloudGlyph size={22} speaking={lesson.tutorSpeaking} />

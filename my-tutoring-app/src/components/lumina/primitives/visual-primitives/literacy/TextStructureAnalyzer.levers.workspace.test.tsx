@@ -93,7 +93,7 @@ it('place-idea: an example filed, the source sentence ringed, a two-part practic
   expect(q(h, '.ring-sky-400\\/40')).toHaveLength(1);
   h.dispatch('pull_lever', { lever: 'two_part_practice' });
   expect(h.state().task).toMatchObject({ itemId: `${idea.id}~simpler` });
-  expect(q(h, 'h3.mb-2').map(e => e.textContent)).toHaveLength(2);
+  expect(q(h, '[data-mat-label]').map(e => e.textContent)).toHaveLength(2);
   h.close();
 });
 

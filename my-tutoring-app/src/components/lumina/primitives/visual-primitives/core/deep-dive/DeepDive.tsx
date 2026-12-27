@@ -319,7 +319,9 @@ const DeepDiveSurface: React.FC<DeepDiveProps> = ({ data, className, runtimePlan
   useLayoutEffect(() => {
     if (!current) return;
     if (section) {
-      workspace.current = { ...spokenMathDeep(sectionScene(data, section, remaining.length, preReader)), teaching: true };
+      const shown = section.id;
+      workspace.current = { ...spokenMathDeep(sectionScene(data, section, remaining.length, preReader)), teaching: true,
+        nextSection: () => setPassed(prev => new Set(prev).add(shown)) };
       return;
     }
     const view: DeepDiveView = {
@@ -337,7 +339,7 @@ const DeepDiveSurface: React.FC<DeepDiveProps> = ({ data, className, runtimePlan
   useEffect(() => {
     if (passed.size === cuedPassed.current) return;
     cuedPassed.current = passed.size;
-    progress.requestHear?.(`The learner tapped Next. The next ${section ? 'section' : 'task'} is on screen. `
+    progress.requestHear?.(`The next ${section ? 'section' : 'task'} is on screen. `
       + (section || !current ? `${POSE_TASK} Then teach it as facts.howToTeach says.` : poseTask({ task: spokenMathDeep(deepDiveBoss.assignment(current).task) })));
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [passed]);

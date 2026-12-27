@@ -95,3 +95,20 @@ it('the adapter refuses a story with nothing that can be asked', () => {
   expect(() => adapter.validate({ ...data('literal'), passage: { sentences: [] } })).toThrow();
   expect(adapter.validate(data('literal'))).toBeTruthy();
 });
+
+it('a choice card takes a press too (USER 2026-12-27): a wrong press is a miss, the right one credits', () => {
+  const h = mountWorkspace({ primitiveId: 'decodable-reader', evalMode: 'main_idea', data: data('main_idea') });
+  h.say('The cat sat on a mat.'); h.feedback('correct', 'advance'); h.confirmVisible();
+  h.say('The dog can run.'); h.feedback('correct', 'advance'); h.confirmVisible();
+  const card = (id: string) => document.querySelector(`[data-pip-object="option-${id}"]`)!;
+  expect(h.state().task!.workspace!.lastResponse).toBeFalsy();
+  // While the tutor talks too.
+  h.speak(true);
+  fireEvent.click(card('B'));
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, source: 'gesture', response: 'Touched "A trip to the moon.".' });
+  expect(card('A').className).not.toMatch(/emerald/);
+  h.dispatch('retry'); h.confirmVisible();
+  fireEvent.click(card('A'));
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true, source: 'gesture' });
+  expect(card('A').className).toMatch(/emerald/);
+});

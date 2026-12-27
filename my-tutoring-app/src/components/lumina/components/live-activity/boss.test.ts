@@ -135,6 +135,11 @@ describe('every boss on disk', () => {
     }
   });
 
+  it('a boss that asks "how did you know?" tells the tutor so on its card, and only then', async () => {
+    for (const { values: [boss] } of await load<Boss>(bossFiles, isBoss))
+      expect(!!boss.card.explains, `${boss.card.id}: card.explains goes with boss.explain (bossExplain.ts)`).toBe(!!boss.explain);
+  });
+
   it('a card with stepped modes names each item\'s step', async () => {
     for (const { values: [boss] } of await load<Boss>(bossFiles, isBoss)) {
       const stepped = Object.values(boss.card.modes).some(m => 'steps' in m);

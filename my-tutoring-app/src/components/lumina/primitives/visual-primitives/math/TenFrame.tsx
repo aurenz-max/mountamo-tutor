@@ -70,9 +70,12 @@ import {
 } from './tenFrameDomain';
 import { countsFlips, describeFrameResponse, evalModeForKind, frameMiss, workspaceScene } from './tenFrameWorkspace';
 import { COUNT_LEVER, TEN_FRAME_LEVERS, leverView, type ModelFrame, type TenFrameLeverContext } from './tenFrameLevers';
+import { tenFrameExplain } from './tenFrameExplain';
 import { tenFrameBoss, tenFrameItems } from './tenFrame.boss';
 import { numberWordFor } from './countingBoardDomain';
 import { SoundManager } from '../../../utils/SoundManager';
+import { drawnThing } from '../../../things/things';
+import { thingsWord } from '../../../service/math/mathScenes';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
@@ -107,6 +110,8 @@ export interface TenFrameChallenge {
   narration: string;
   /** Item-space calibration stamp (add-sub-20): never rendered or sent to the tutor. */
   itemSpace?: { space: string; structure: string; beta: number };
+  /** `build` only: how many Pip put on the frame; the child fixes Pip's try (`TenFrameItem.pipStart`). */
+  pipStart?: number;
   /** The lesson's support tier, stamped by the generator: when a model lever comes. Absent on older payloads. */
   supportTier?: SupportTier;
 }
@@ -119,6 +124,8 @@ export interface TenFrameData {
   title: string;
   description?: string;
   mode: 'single' | 'double';
+  /** The scene's id (`TEN_FRAME_SCENES`, service/math/mathScenes.ts): the counters are its thing, the frame its place. */
+  scene?: string;
   counters: {
     count: number;
     color: string;
@@ -180,11 +187,13 @@ const COUNTER_COLORS: Record<string, string> = {
  * (answer-leak rule). `yellow` is the flip count the child committed on `split`.
  */
 function rewardFor(item: TenFrameItem, yellow: number): string {
+  // The scene's thing, where there is one: "4 eggs!".
+  const things = (n: number) => (item.scene ? thingsWord(item.scene, n) : n === 1 ? 'counter' : 'counters');
   return item.kind === 'build_pair'
     // The pair the learner MADE, shown only after the check passed.
     ? `${item.answer - yellow} + ${yellow} = ${item.answer}`
     : item.kind === 'subitize'
-    ? `${item.answer} — ${numberWordFor(item.answer)} ${item.answer === 1 ? 'counter' : 'counters'}!`
+    ? `${item.answer} — ${numberWordFor(item.answer)} ${things(item.answer)}!`
     : item.kind === 'split'
       // The pair the CHILD produced, not a target — the only moment either part appears on screen.
       ? `${item.answer - yellow} + ${yellow} = ${item.answer}`
@@ -197,7 +206,7 @@ function rewardFor(item: TenFrameItem, yellow: number): string {
         ? `${item.addend1} + ${item.addend2} = ${item.answer}`
         : item.kind === 'subtract'
           ? `${item.shown} − ${item.removed} = ${item.answer}`
-          : `${item.answer} ${item.answer === 1 ? 'counter' : 'counters'}!`;
+          : `${item.answer} ${things(item.answer)}!`;
 }
 
 const CELL_SIZE = 56;
@@ -410,6 +419,8 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
     primitiveId: 'ten-frame',
     assignment: tenFrameBoss.assignment,
     items,
+    // The way the learner said they solved one item changes the next (`tenFrameExplain.nextAfter`).
+    nextAfter: tenFrameExplain.nextAfter,
     workspace,
     objectiveId,
     planItemId: runtimePlanItemId,
@@ -671,6 +682,10 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
     return counterColor;
   }, [twoColorMode, counterColor, flippedCells, currentItem?.kind]);
 
+  // The scene's thing in place of a counter (`mathScenes.ts`); the two-colour kinds keep their red and yellow.
+  const thingDrawing = useMemo(() => (currentItem?.scene ? drawnThing(currentItem.scene.emoji) : null), [currentItem?.scene]);
+  const thingSize = CELL_SIZE * 0.72;
+
   const frameCount = mode === 'double' ? 2 : 1;
   const svgWidth = frameCount * (FRAME_COLS * (CELL_SIZE + CELL_GAP) - CELL_GAP + FRAME_PADDING * 2)
     + (frameCount - 1) * 24;
@@ -709,7 +724,20 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
               opacity={faded ? 0.2 : 1}
               onClick={() => handleCellClick(cellIndex)}
             />
-            {shouldShowCounter && (
+            {shouldShowCounter && thingDrawing && (
+              <image
+                href={thingDrawing.src}
+                data-thing={currentItem?.scene?.id}
+                x={x + (CELL_SIZE - thingSize * thingDrawing.w) / 2}
+                y={y + (CELL_SIZE - thingSize * thingDrawing.h) / 2}
+                width={thingSize * thingDrawing.w}
+                height={thingSize * thingDrawing.h}
+                className="cursor-pointer"
+                style={{ filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.35))' }}
+                onClick={() => handleCellClick(cellIndex)}
+              />
+            )}
+            {shouldShowCounter && !thingDrawing && (
               <circle
                 cx={x + CELL_SIZE / 2}
                 cy={y + CELL_SIZE / 2}
@@ -755,7 +783,7 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
         )}
       </g>
     );
-  }, [filledCells, countersVisible, colorForCell, handleCellClick, fiveOnFrame, view.emptyGlow, view.hideEmpty]);
+  }, [filledCells, countersVisible, colorForCell, handleCellClick, fiveOnFrame, view.emptyGlow, view.hideEmpty, thingDrawing]);
 
   // ── Phase summary ─────────────────────────────────────────────────────────
   /** `build` runs never speak an answer and `subitize` runs never place one — only a mixed set earns "voice and hands". */
@@ -808,7 +836,9 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
     && (kind === 'build' || kind === 'make_ten' || kind === 'build_teen' || kind === 'build_pair')
     && (filledCells.size > 0 || countPulled);
 
-  const stageWord = currentSolved
+  const stageWord = runner.explaining
+    ? 'tell me how'
+    : currentSolved
     ? 'yes!'
     : runner.running
       ? (isGestureItem ? 'your hands' : 'how many?')

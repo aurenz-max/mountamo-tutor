@@ -10,7 +10,7 @@ vi.mock('@/components/lumina/evaluation', async () => (await import('@/component
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, cleanup, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
@@ -89,6 +89,20 @@ it('a spoken item keeps the explanation hidden until credit', () => {
   h.say('the oak tree'); h.feedback('correct');
   expect(screen.getByText('Trees make food from sunlight.')).toBeTruthy();
 });
+
+it.each([['observe', 'Red Fox', 'Oak Tree'], ['predict', 'Oak Tree', 'Snowshoe Hare'], ['defend', 'e2', 'e1']] as const)(
+  '%s: a printed choice takes a touch (USER 2026-12-27): wrong is a miss, the right one credits', (mode, wrong, right) => {
+    const h = mountWorkspace({ primitiveId: 'habitat-diorama', evalMode: mode, data: data(CHALLENGES[mode]), instanceId: 'habitat' });
+    const touch = (id: string) => fireEvent.click(document.querySelector(`[data-choice="${id}"]`)!);
+    expect(h.state().task!.demand.constraints).toMatch(/touch it on the screen/);
+    act(() => { touch(wrong); });
+    expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false });
+    expect(screen.queryByText(CHALLENGES[mode].explanation)).toBeNull();
+    h.dispatch('retry'); h.confirmVisible();
+    act(() => { touch(right); });
+    expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+    expect(screen.getByText(CHALLENGES[mode].explanation)).toBeTruthy();
+  });
 
 it('the adapter refuses a habitat with nothing askable; no challenges stays the exploration diorama', () => {
   const adapter = LIVE_ADAPTERS['habitat-diorama'];

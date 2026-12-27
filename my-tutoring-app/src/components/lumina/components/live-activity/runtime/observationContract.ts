@@ -40,7 +40,7 @@ export const postObservation = <Request, Decision>(path: string, abstain: (reaso
   };
 
 /** The observation routes a lesson reads. */
-const OBSERVATION_ROUTES = ['/api/lumina/observe-dialogue', '/api/lumina/observe-learner', '/api/lumina/observe-spoken-miss'];
+const OBSERVATION_ROUTES = ['/api/lumina/observe-dialogue', '/api/lumina/observe-learner', '/api/lumina/observe-spoken-miss', '/api/lumina/observe-spoken-way'];
 let warmed = false;
 /** Touch each route once per page with an invalid body (answered 400, no model call), so the first real reading of
  *  a session does not wait on the route loading. 2026-10-13 pulse check: the first reading timed out at 4 s; every

@@ -12,6 +12,7 @@
  * route, so it must stay free of React; the sandbox keeps its own renderer
  * registry keyed by the same ids.
  */
+import { EXPLAIN_DOCTRINE } from '../bossExplain';
 import type { BossCard, BossMode, TutoringScaffold } from '../../../types';
 import { bossInteraction, wiringsOf, type Boss } from '../boss';
 import type { LeverType } from '../bossLevers';
@@ -133,7 +134,7 @@ const FLOW: Record<BossMode['flow'], string> = {
  * How a mode is judged comes from its wiring (`card.modes`): modes wired alike share one sentence, and a family
  * whose modes differ gets one per wiring, named by mode.
  */
-export const ROTATION_DOCTRINE = ({ modes, words }: BossCard) => {
+export const ROTATION_DOCTRINE = ({ modes, words, explains }: BossCard) => {
   // One entry per (mode, step) wiring. A card with no stepped mode reads exactly as it did before steps existed.
   const all = Object.entries(modes).flatMap(([name, mode]) => wiringsOf(mode).map(({ step, wiring }) => ({ name, step, wiring })));
   const stepped = all.some(entry => entry.step);
@@ -159,14 +160,15 @@ export const ROTATION_DOCTRINE = ({ modes, words }: BossCard) => {
     : movesByText(named).map(group => (group.length === Object.keys(modes).length ? 'The learner '
       : `In ${listOf(group.map(e => e.name))}, the learner `) + `${group[0].wiring.moves}.`).join(' ');
   const steps = stepped ? 'Each item is one step of the problem, and the task\'s kind names the step. ' : '';
-  return `The learner's job is to ${words.job}. ${steps}${moves ? `${moves} ` : ''}${judged} ${cap(words.question)} are the question: say them freely `
-    + 'and as often as needed, and read the instruction and every label aloud for a learner who cannot read, unless '
-    + 'reading it is the task: then the print is the answer, so let the learner read it first. Never rule a choice out ("it is not that one") or state the one fact that decides it. '
+  return `The learner's job is to ${words.job}. ${steps}${moves ? `${moves} ` : ''}${judged} ${cap(words.question)} are the question: ask them in `
+    + 'short words, with the choices for a learner who cannot read; never read the screen out. If reading is the task, '
+    + 'let the learner read the print first. Never rule a choice out ("it is not that one") or state the one fact that decides it. '
     + 'Describing one thing on screen at a time is teaching; linking things the way the task asks is the answer. '
     + `When the learner is stuck, do not only repeat the question: point to everything it asks about${board ? ' (on a board, the whole board)' : ''}, then `
     + 'ask what they know about it and whether it fits. You cannot do the task for the learner, in actions or in '
     + 'words, or change what is on screen except with a tool you are offered.'
-    + `${words.special ? ` ${words.special}` : ''}`;
+    + `${words.special ? ` ${words.special}` : ''}`
+    + (explains ? ` ${EXPLAIN_DOCTRINE}` : '');
 };
 // Says only what WORKSPACE_DOCTRINE does not (it already forbids saying the answer and doing the step). When every
 // graded family is on a card, the two merge into one constant and `guidance` prose is deleted (the ratchet in
@@ -210,7 +212,8 @@ export const workspaceGuidance = (domain: string, levers = false) =>
  * be false here. Same rule as that doctrine: instructions in the tutor's own words, no line to recite.
  */
 export const TEACHING_DOCTRINE = 'Nothing on this screen is graded: you are teaching, not testing. '
-  + 'Start from what the learner can see, ask what they notice, and build on what they say. '
+  + 'Teach one key idea at a time in one or two short sentences of your own, naming the part of the picture, then ask '
+  + 'one question about it they answer by pointing or with a word or two; on a miss, teach it again another way. '
   + 'Let them guess before you show a card, then show it and connect it to their guess. '
   + 'Use show with target ids from workspace.objects and wait for its visible result before saying anything is open '
   + 'or marked; talk alone does not show. One idea at a time, in short sentences; invite them to say a new word back. '
@@ -222,7 +225,8 @@ export const TEACHING_DOCTRINE = 'Nothing on this screen is graded: you are teac
  * the card's own facts about covering this content. `TEACHING_DOCTRINE` follows it in the guidance.
  */
 export const TEACHING_ROTATION = ({ words }: BossCard) => `The learner's job is to ${words.job}. ${cap(words.question)} `
-  + 'are what you teach from: say them freely and as often as needed, in your own words for a learner who cannot read.'
+  + 'are what you teach from, never a script to read out: teach every key idea in them, one at a time in your own short '
+  + 'words, each followed by one question the learner answers by looking, pointing or tapping.'
   + `${words.special ? ` ${words.special}` : ''}`;
 
 /** The mount state of an ungraded teaching surface: what it teaches and how many things it can show. */

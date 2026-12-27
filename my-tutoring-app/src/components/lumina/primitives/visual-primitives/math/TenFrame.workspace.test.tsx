@@ -41,12 +41,12 @@ afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 const challenge = (id: string, type: TenFrameChallenge['type'], targetCount: number, extra: Partial<TenFrameChallenge> = {}): TenFrameChallenge =>
   ({ id, type, targetCount, instruction: 'Use the frame.', hint: '', narration: '', ...extra });
 
-function mount(evalMode: string, challenges: TenFrameChallenge[], gradeBand: 'K' | '1-2' = 'K') {
+function mount(evalMode: string, challenges: TenFrameChallenge[], gradeBand: 'K' | '1-2' = 'K', extra: Partial<TenFrameData> = {}) {
   const runtime = new LiveLessonRuntime('test', { allowSupportArtifacts: true, allowAnswerExposure: true, maxSupportLevel: 3 });
   const sent: any[] = [];
   const transport = new RuntimeTransport(runtime, m => sent.push(m));
   const data: TenFrameData = { instanceId: 'frame', title: 'Frame', gradeBand, counters: { count: 0, color: 'red', positions: [] },
-    mode: challenges.some(c => c.type.endsWith('_teen')) ? 'double' : 'single', challenges };
+    mode: challenges.some(c => c.type.endsWith('_teen')) ? 'double' : 'single', challenges, ...extra };
   const tree = () => <LiveRuntimeContext.Provider value={runtime}><LiveRuntimeSurface runtime={runtime}>
     <TenFrame data={data} runtimePlanItemId="plan-frame" runtimeEvalMode={evalMode} />
   </LiveRuntimeSurface></LiveRuntimeContext.Provider>;
@@ -77,7 +77,9 @@ function mount(evalMode: string, challenges: TenFrameChallenge[], gradeBand: 'K'
   const feedback = (verdict: 'correct' | 'incorrect', transition: 'none' | 'advance' | 'retry' = 'none') =>
     dispatch('apply_tutor_verdict', { dialogue: { responseId: state().task!.workspace!.pendingResponse!.id, verdict, transition,
       tutor: verdict === 'correct' ? 'Yes, you saw five.' : 'Not quite.' } });
-  return { runtime, transport, sent, view, state, offer, dispatch, confirmVisible, tap, settle, counters, say, feedback };
+  // A solved item may open "how did you know?" on the same frame: its credit is the last recorded attempt.
+  const creditedLast = () => state().task!.workspace!.attempts.at(-1)?.correct === true;
+  return { runtime, transport, sent, view, state, offer, dispatch, confirmVisible, tap, settle, counters, say, feedback, creditedLast };
 }
 
 const tutorTools = (h: ReturnType<typeof mount>) => h.state().affordances.filter(a => !a.controller)
@@ -133,7 +135,7 @@ it('K make_ten commits the moment the frame is full, with no stillness wait', ()
   const h = mount('make_ten', [challenge('m1', 'make_ten', 6)]);
   expect(h.counters()).toBe(6);
   h.tap(6, 7, 8, 9);
-  expect(h.state().task!.evidence.correctness).toBe('correct');
+  expect(h.creditedLast()).toBe(true);
 });
 
 it('decompose: a repeated pair is checked wrong while another way remains', () => {
@@ -250,7 +252,7 @@ it('build_teen: twenty boxes at K, the ten is fixed, and a full frame waits for 
   h.dispatch('retry');
   expect(h.counters()).toBe(10);
   h.tap(10, 11, 12); h.settle();
-  expect(h.state().task!.evidence.correctness).toBe('correct');
+  expect(h.creditedLast()).toBe(true);
   expect(h.view.container.textContent).toContain('10 + 3 = 13');
 });
 
@@ -270,4 +272,93 @@ it('operate: the frame is a working surface with no count readout, which would b
   expect(h.counters()).toBe(3);
   expect(h.state().task!.evidence.attemptNumber).toBe(0);
   expect(h.view.container.querySelector('[data-lever="running-count"]')).toBeNull();
+});
+
+// USER 2026-12-27 (elevate the old number tools): a scene's thing stands in for the counters, and Pip's try is fixed.
+it('a scene draws its thing in place of counters and the ask says where they go', () => {
+  const h = mount('build', [challenge('b1', 'build', 3)], 'K', { scene: 'eggs' });
+  expect(tenFrameItems({ challenges: [challenge('b1', 'build', 3)], mode: 'single', gradeBand: 'K', scene: 'eggs' })[0].scene?.id).toBe('eggs');
+  h.tap(0, 1, 2);
+  expect(h.counters()).toBe(0);
+  expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(3);
+  h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('correct');
+});
+
+it.each([[7, 5], [5, 7]])("Pip's try: the frame opens with Pip's %i, and fixing it to %i is right", (pip, target) => {
+  const h = mount('build', [challenge('p1', 'build', target, { pipStart: pip })], 'K', { scene: 'cars' });
+  expect(h.view.container.querySelectorAll('image[data-thing="cars"]').length).toBe(pip);
+  // One step the wrong way is checked wrong, then a right fix is checked right.
+  if (pip > target) h.tap(pip - 1, pip - 2, pip - 3); else h.tap(pip, pip + 1, pip + 2);
+  h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('incorrect');
+  h.dispatch('retry');
+  const fix = pip > target ? Array.from({ length: pip - target }, (_, i) => pip - 1 - i) : Array.from({ length: target - pip }, (_, i) => pip + i);
+  h.tap(...fix); h.settle();
+  expect(h.creditedLast()).toBe(true);
+});
+
+// USER 2026-12-27: "how did you know?" is a boss capability. Asked after a solved item whose ways differ, on the same
+// frame; never after building three, never twice in a row; the way is kept on the solved item and nothing is scored.
+it('how did you know: asked on the same frame, recorded on the solved item, never scored', async () => {
+  seam.evaluationContext = { lesson: 'test' };
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('observe-spoken-way')
+    ? { ok: true, json: async () => ({ way: 'five_and_more', reading: 'five_and_more', p: 0.9, accepted: true, reason: 'said five and two', ms: 5 }) }
+    : Promise.reject(new Error('offline'))));
+  const h = mount('build', [challenge('b1', 'build', 3), challenge('b2', 'build', 7), challenge('b3', 'build', 6)], 'K', { scene: 'eggs' });
+  const eggs = () => h.view.container.querySelectorAll('image[data-thing="eggs"]').length;
+  // Three: every child does it the same way, so nothing is asked.
+  h.tap(0, 1, 2); h.settle();
+  expect(h.state().task!.itemId).toBe('b1');
+  h.dispatch('advance'); h.confirmVisible();
+  h.tap(0, 1, 2, 3, 4, 5, 6); h.settle();
+  expect(h.state().task!.itemId).toBe('b2~how');
+  expect(h.state().task!.task).toBe('Tell me — how did you know there were seven eggs?');
+  expect(h.view.container.textContent).toMatch(/tell me how/i);
+  // The seven eggs stay to talk about, and a tap changes nothing.
+  h.tap(7);
+  expect(eggs()).toBe(7);
+  h.say('I saw five and then two more');
+  await act(async () => { for (let tick = 0; tick < 20; tick++) await Promise.resolve(); });
+  h.feedback('correct', 'advance'); h.confirmVisible();
+  expect(h.state().task!.itemId).toBe('b3');
+  expect(eggs()).toBe(0);
+  // Not twice in a row.
+  h.tap(0, 1, 2, 3, 4, 5); h.settle();
+  h.dispatch('advance'); h.confirmVisible();
+  await flushScoring();
+  expect(seam.submit).toHaveBeenCalledOnce();
+  const [passed, accuracy, metrics, work] = seam.submit.mock.calls[0];
+  expect([passed, accuracy, metrics.challengesTotal]).toEqual([true, 100, 3]);
+  expect(work.teachingAttempts.map((a: any) => [a.itemId, a.way, a.wayFrom])).toEqual(
+    [['b1', undefined, undefined], ['b2', 'five_and_more', 'words'], ['b3', undefined, undefined]]);
+});
+
+it('how did you know: "I don\'t know" moves on and records no way', () => {
+  const h = mount('build', [challenge('b1', 'build', 8), challenge('b2', 'build', 2)], 'K');
+  h.tap(0, 1, 2, 3, 4, 5, 6, 7); h.settle();
+  expect(h.state().task!.itemId).toBe('b1~how');
+  h.say("I don't know");
+  h.feedback('incorrect', 'advance'); h.confirmVisible();
+  expect(h.state().task!.itemId).toBe('b2');
+});
+
+// USER 2026-12-27 (not garnish): the way chooses what comes next. "I counted them all" on seven eggs, and the next
+// build opens with five in the box, inviting counting on; the number asked for is the same.
+it('the way picks the next item: after counting every one, the next build starts with five', async () => {
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('observe-spoken-way')
+    ? { ok: true, json: async () => ({ way: 'counted_each', reading: 'counted_each', p: 0.9, accepted: true, reason: 'counted', ms: 5 }) }
+    : Promise.reject(new Error('offline'))));
+  const h = mount('build', [challenge('b1', 'build', 7), challenge('b2', 'build', 8)], 'K', { scene: 'eggs' });
+  const eggs = () => h.view.container.querySelectorAll('image[data-thing="eggs"]').length;
+  h.tap(0, 1, 2, 3, 4, 5, 6); h.settle();
+  expect(h.state().task!.itemId).toBe('b1~how');
+  h.say('one two three four five six seven');
+  await act(async () => { for (let tick = 0; tick < 20; tick++) await Promise.resolve(); });
+  h.feedback('correct', 'advance'); h.confirmVisible();
+  expect(h.state().task!.itemId).toBe('b2');
+  expect(h.state().task!.task).toBe('There are five eggs in the egg box already. Put in more so there are eight. Your turn.');
+  expect(eggs()).toBe(5);
+  h.tap(5, 6, 7); h.settle();
+  expect(h.creditedLast()).toBe(true);
 });

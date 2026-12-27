@@ -104,6 +104,8 @@ interface LessonContext {
     instance_id: string;
     title: string;
     objective_ids?: string[];
+    /** The activity's named parts (lessonMap.lessonParts), so Pip can lead the lesson from the start. */
+    parts?: string[];
   }>;
   current_index: number;
   previous_results: Array<{
@@ -142,6 +144,8 @@ export interface LessonConnectionInfo {
   topic: string;
   grade_level: string;
   firstPrimitive: PrimitiveContext;
+  /** Each activity's named parts by instance id: the lesson map Pip leads from. */
+  lessonParts?: Record<string, string[]>;
 }
 
 interface LuminaAIContextType {
@@ -559,7 +563,7 @@ export const LuminaAIProvider: React.FC<{
         if (runtimeEnabledRef.current && ['ai_audio', 'ai_transcription', 'ai_response'].includes(messageType)) {
           activityEventRef.current?.({ type: 'runtime_turn_output', text: messageType === 'ai_audio' ? '' : message.content });
         }
-        if (runtimeEnabledRef.current && ['runtime_command', 'runtime_compose_move', 'runtime_request_demonstration', 'runtime_cancelled', 'session_resuming', 'session_resumed', 'session_ended'].includes(messageType)) {
+        if (runtimeEnabledRef.current && ['runtime_command', 'runtime_compose_move', 'runtime_request_demonstration', 'lesson_go_to', 'runtime_cancelled', 'session_resuming', 'session_resumed', 'session_ended'].includes(messageType)) {
           activityEventRef.current?.(message);
         }
 
@@ -905,12 +909,14 @@ export const LuminaAIProvider: React.FC<{
     const { objectives, manifestItems } = exhibitContextRef.current;
     const evalCtx = evaluationContextRef.current;
 
-    const lessonContext = buildLessonContext(
+    const builtContext = buildLessonContext(
       info.firstPrimitive,
       manifestItems,
       objectives,
       evalCtx?.submittedResults
     );
+    const lessonContext = info.lessonParts ? { ...builtContext, ordered_components: builtContext.ordered_components.map(c =>
+      info.lessonParts?.[c.instance_id]?.length ? { ...c, parts: info.lessonParts[c.instance_id] } : c) } : builtContext;
 
     try {
       const wsBaseUrl = process.env.NEXT_PUBLIC_WS_URL || 'ws://localhost:8000';

@@ -13,7 +13,7 @@ vi.mock('@/components/lumina/evaluation', async () => (await import('@/component
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, cleanup } from '@testing-library/react';
+import { act, cleanup, fireEvent } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 
@@ -90,6 +90,32 @@ it('order_three: the board checks a still arrangement, Try again clears it, and 
   expect(seam.submit).toHaveBeenCalledOnce();
   expect(seam.submit.mock.calls[0].slice(0, 2)).toEqual([true, 67]);
   expect(seam.sound.playCorrect).toHaveBeenCalledOnce();
+  h.close();
+});
+
+it('compare_two: touching the other object is a miss, and touching the right one credits (USER 2026-12-27)', () => {
+  const h = mount('compare_two', [challengeFor('compare_two')]);
+  const object = (name: string) => h.view.container.querySelector(`[data-object-pick="${name}"]`)!;
+  fireEvent.click(object('crayon'));
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, source: 'gesture', response: 'Touched "crayon".' });
+  expect(h.state().task!.workspace!.attempts.at(-1)).toMatchObject({ miss: 'other_object' });
+  h.dispatch('retry'); h.confirmVisible();
+  fireEvent.click(object('pencil'));
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+  h.close();
+});
+
+it('identify_attribute: no choice is on screen until a lever shows the pictures, which then take a touch', () => {
+  const h = mount('identify_attribute', [challengeFor('identify_attribute')]);
+  const option = (a: string) => h.view.container.querySelector(`[data-option="${a}"]`)!;
+  expect(option('weight')).toBeNull();
+  expect(h.view.container.querySelector('[data-object-pick]')).toBeNull();
+  h.dispatch('pull_lever', { lever: 'menu_pictures' });
+  fireEvent.click(option('weight'));
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, response: 'Touched "how heavy they are".' });
+  h.dispatch('retry'); h.confirmVisible();
+  fireEvent.click(option('length'));
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
   h.close();
 });
 

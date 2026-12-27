@@ -1,4 +1,5 @@
 import { Type, Schema } from "../aiProvider/aiTypes";
+import { sceneForTopic, thingsWord, TEN_FRAME_SCENES, type MathScene } from "./mathScenes";
 import { TenFrameData, TenFrameChallenge } from "../../primitives/visual-primitives/math/TenFrame";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -315,11 +316,21 @@ function resolveSupportStructure(pinnedType: ChallengeType, tier: SupportTier): 
 // instruction from them rather than asking the LLM for a parallel text that can
 // drift. Single source of truth → no consistency guard can ever false-negative.
 
-function buildInstruction(ch: TenFrameChallenge, mode: 'single' | 'double'): string {
+function buildInstruction(ch: TenFrameChallenge, mode: 'single' | 'double', scene?: MathScene): string {
   const frameTarget = mode === 'double' ? 20 : 10;
+  // The one-colour kinds say the scene's thing and place (`mathScenes.ts`); the ask the tutor speaks says the same.
+  if (scene && ch.type === 'build') {
+    return ch.pipStart != null
+      ? `Pip tried to put ${ch.targetCount} ${thingsWord(scene, ch.targetCount)} ${scene.into}. Fix it!`
+      : `Put ${ch.targetCount} ${thingsWord(scene, ch.targetCount)} ${scene.into}!`;
+  }
+  if (scene && ch.type === 'subitize') return `How many ${scene.many} did you see?`;
+  if (scene && ch.type === 'make_ten') return `There are ${ch.targetCount} ${thingsWord(scene, ch.targetCount)} ${scene.into}. How many more make ${frameTarget}?`;
   switch (ch.type) {
     case 'build':
-      return `Put ${ch.targetCount} counters on the ten frame!`;
+      return ch.pipStart != null
+        ? `Pip tried to put ${ch.targetCount} counters on the ten frame. Fix it!`
+        : `Put ${ch.targetCount} counters on the ten frame!`;
     case 'subitize':
       return 'How many counters did you see?';
     case 'make_ten':
@@ -340,6 +351,25 @@ function buildInstruction(ch: TenFrameChallenge, mode: 'single' | 'double'): str
     }
     default:
       return `Build ${ch.targetCount} on the ten frame!`;
+  }
+}
+
+/**
+ * Pip's tries: from the third build item on, every other build opens with Pip's wrong try on the frame, off by one or
+ * two, and the child fixes it. The first builds stay the child's own, so checking comes after making.
+ */
+export function stampPipTries(challenges: TenFrameChallenge[], capacity: number): void {
+  const OFFSETS = [-1, 2, 1, -2];
+  let builds = 0, tries = 0;
+  for (const ch of challenges) {
+    if (ch.type !== 'build') continue;
+    builds += 1;
+    delete ch.pipStart;
+    if (builds < 3 || builds % 2 === 0) continue;
+    const off = OFFSETS[tries++ % OFFSETS.length];
+    const fits = (n: number) => n >= 1 && n <= capacity && n !== ch.targetCount;
+    const pip = [ch.targetCount + off, ch.targetCount - off, ch.targetCount + Math.sign(off), ch.targetCount - Math.sign(off)].find(fits);
+    if (pip != null) ch.pipStart = pip;
   }
 }
 
@@ -1090,10 +1120,17 @@ Return the complete ten frame configuration.
     console.log(`[TenFrame] Support tier "${supportTier}" on mode "${pinnedType}" → showCount=${data.showOptions.showCount}, showEquation=${data.showOptions.showEquation}, flash=${tierScaffold.flashDuration}`);
   }
 
+  // ── The scene and Pip's tries (USER 2026-12-27: elevate the old number tools) ──
+  // Code picks both. A scene gives the count a reason (eggs in the egg box) and changes only words and pictures;
+  // Pip's try turns a later build into checking and fixing someone else's count. Neither touches a target number.
+  const scene = sceneForTopic(TEN_FRAME_SCENES, `${topic} ${config?.objectiveText ?? ''}`, data.gradeBand ?? '');
+  data.scene = scene.id;
+  stampPipTries(data.challenges as TenFrameChallenge[], data.mode === 'double' ? 20 : 10);
+
   // Synthesize every instruction from the now-final numeric fields. Runs last so it
   // reflects the settled frame mode — the on-screen prompt can never contradict the frame.
   for (const ch of data.challenges as TenFrameChallenge[]) {
-    ch.instruction = buildInstruction(ch, data.mode);
+    ch.instruction = buildInstruction(ch, data.mode, ch.type === 'split' || ch.type === 'build_pair' || ch.type === 'decompose_teen' ? undefined : scene);
     // The tier on each item: when a model lever comes (`TEN_FRAME_LEVERS.support`); absent, the lever set reads medium.
     if (supportTier) ch.supportTier = supportTier;
   }

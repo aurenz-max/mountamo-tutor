@@ -4,7 +4,8 @@
  * Habitat Diorama — Living Ecosystem.
  *
  * Challenges run only on the shared tutor/JEV teaching workspace, wired by the boss (`habitatDiorama.card.ts`,
- * `habitatDiorama.boss.ts`): Observe, Predict and Defend are said and the tutor judges them against the key; Connect
+ * `habitatDiorama.boss.ts`): Observe, Predict and Defend are said (the tutor judges them against the key) or touched
+ * on the printed choice (the activity checks it; USER 2026-12-27, Never block a tap); Connect
  * and Restore are taps the activity checks; Build a habitat (`build_habitat`, `habitatBuild.ts`) starts on an empty
  * scene, the learner puts in pieces for a named animal and the activity checks the habitat at "I'm done!". The runtime
  * owns progression; an unbound mount shows the shared "needs the tutor" card. A payload with no askable challenge is
@@ -48,7 +49,7 @@ import {
 import { drawnSet } from '../../../things/things';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  ZONE_LABELS, askFor, describeHabitatMove, habitatMiss, habitatMoveMatches, habitatScene, itemsFromChallenges,
+  ZONE_LABELS, askFor, describeHabitatMove, habitatChoicesOf, habitatMiss, habitatMoveMatches, habitatScene, itemsFromChallenges,
   revealTextFor, type HabitatItem,
 } from './habitatDioramaDomain';
 import {
@@ -177,6 +178,8 @@ interface JudgedFaceProps { data: HabitatDioramaData; items: HabitatItem[]; reso
 const JudgedFace: React.FC<JudgedFaceProps> = ({ data, items, resolvedInstanceId, skillId, exhibitId, runtimePlanItemId, onInteraction }) => {
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [reward, setReward] = useState<{ text: string; ids: string[] } | null>(null);
+  /** The printed choice the learner last touched on a said item. */
+  const [touched, setTouched] = useState<string | null>(null);
   // build_habitat (open build): the pieces put in, in order; the easier ask while a simplify lever holds it; the levers
   // pulled on a session item; and the last check's words, kept until the next check.
   const [placed, setPlaced] = useState<string[]>([]);
@@ -198,8 +201,8 @@ const JudgedFace: React.FC<JudgedFaceProps> = ({ data, items, resolvedInstanceId
     // The SESSION's mode, from the mount: a mount's identity must not change while the workspace owns it.
     instanceId: resolvedInstanceId, onFinished: finish,
     // A new item opens an empty habitat; Try again keeps the build (and the verdict's words) so the learner revises it.
-    onItemOpened: () => { setSelectedId(null); setReward(null); setPlaced([]); setPractice(null); setBuildVerdict(null); },
-    onCorrectionRetry: () => setSelectedId(null),
+    onItemOpened: () => { setSelectedId(null); setTouched(null); setReward(null); setPlaced([]); setPractice(null); setBuildVerdict(null); },
+    onCorrectionRetry: () => { setSelectedId(null); setTouched(null); },
     onAffirmed: (item) => { const ids = item.kind === 'connect' ? [item.fromId, item.toId].filter(Boolean) as string[] : [item.focusOrganismId ?? item.restorationEntityId].filter(Boolean) as string[]; setReward({ text: revealTextFor(item), ids }); },
   });
   const sessionItem = runner.currentItem;
@@ -246,7 +249,7 @@ const JudgedFace: React.FC<JudgedFaceProps> = ({ data, items, resolvedInstanceId
         ? 'An easier habitat, ungraded. The full habitat comes back after it.' : 'An easier one, ungraded. The full item comes back after it.' } }
       : scene;
     const levers = practice || !sessionItem ? [] : HABITAT_LEVERS.declare(sessionItem, leverCtx, pulled);
-    const clearItem = () => { setSelectedId(null); setReward(null); setPlaced([]); setBuildVerdict(null); };
+    const clearItem = () => { setSelectedId(null); setTouched(null); setReward(null); setPlaced([]); setBuildVerdict(null); };
     workspace.current = {
       ...leverScene(withPractice, {
         support: practice || !sessionItem ? '' : HABITAT_LEVERS.support(sessionItem, leverCtx),
@@ -280,6 +283,18 @@ const JudgedFace: React.FC<JudgedFaceProps> = ({ data, items, resolvedInstanceId
     if (!current || !runner.canAttempt || current.kind !== 'connect' || id === current.fromId) return;
     commitMove(current, { toId: id });
     onInteraction?.({ type: 'relationship_committed', organismId: id, relationshipType: current.relationshipType, timestamp: Date.now() });
+  };
+  /** A printed choice of a said item takes a touch whenever the item is open and not yet credited, the tutor talking
+   *  included; the activity checks it (USER 2026-12-27, Never block a tap). */
+  const handleChoiceTap = (id: string) => {
+    const menu = current ? habitatChoicesOf(current) : null;
+    const card = menu?.cards.find((c) => c.id === id);
+    if (!menu || !card || !runner.running || runner.currentSolved || runner.practiceSolved) return;
+    SoundManager.tap();
+    const correct = id === menu.correctId;
+    commitGesture(runner, { response: `Touched "${card.text}".`, correct, cue: () => '', miss: correct ? undefined : 'other_choice' });
+    // After the commit: a touch that reopens a wrong-answered item clears the old pick first.
+    setTouched(id);
   };
   // ── Open build: tap a piece to put it in, tap one in the habitat to take it out; "I'm done!" commits ──
   const putIn = (id: string) => {
@@ -359,8 +374,8 @@ const JudgedFace: React.FC<JudgedFaceProps> = ({ data, items, resolvedInstanceId
           </LuminaPanel>
         )}
         {current?.kind === 'restore' && current.restorationEntityId && <LuminaPanel accent="emerald"><div className="mb-3 flex items-center gap-3"><span className="text-3xl"><LuminaDrawn set={habitatArt} emoji={organismEmoji(data.organisms.find((organism) => organism.id === current.restorationEntityId)!)} grow={1.4} /></span><div><p className="text-xs uppercase tracking-wider text-emerald-300">Restoration candidate</p><p className="font-semibold text-slate-100">{current.organismNames[current.restorationEntityId]}</p></div></div>{clues.length > 0 && <ul data-lever="body-clues" className="mb-3 space-y-1 text-sm text-slate-200">{clues.map((clue) => <li key={clue}>• {clue}</li>)}</ul>}<div className="grid grid-cols-2 gap-2 sm:grid-cols-3">{(Object.keys(ZONE_LABELS) as HabitatZone[]).map((zone) => <button key={zone} type="button" aria-label={ZONE_LABELS[zone]} data-zone-picture={zonePictures ? 'true' : undefined} disabled={!runner.canAttempt} onClick={() => { SoundManager.tap(); commitMove(current, { zone }); onInteraction?.({ type: 'restoration_committed', timestamp: Date.now() }); }} className={`rounded-xl px-3 py-4 text-sm font-semibold transition-all ${dropZoneStateClasses.idle} ${runner.canAttempt ? 'hover:scale-[1.02]' : 'opacity-50'}`}>{zonePictures && <span className="mr-2 text-xl" aria-hidden="true"><LuminaDrawn set={drawnSet(Object.values(ZONE_PICTURES))} emoji={ZONE_PICTURES[zone]} grow={1.4} /></span>}{ZONE_LABELS[zone]}</button>)}</div></LuminaPanel>}
-        {current?.kind === 'defend' && current.evidenceChoices && <div className="grid gap-2 md:grid-cols-3" aria-label="Evidence choices">{current.evidenceChoices.map((choice, index) => <div key={choice.id} className={`rounded-xl border p-4 ${answerStateClasses.idle}`}><p className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">Evidence {index + 1}</p>{cardPics && (cardPics[index]?.length ?? 0) > 0 && <p data-lever="card-pictures" className="mt-1 text-2xl" aria-hidden="true">{cardPics[index].map((id) => { const o = habitat.organisms.find((x) => x.id === id); return o && <span key={id} className="mr-1"><LuminaDrawn set={habitatArt} emoji={organismEmoji(o)} grow={1.4} /></span>; })}</p>}<p className="mt-2 text-sm leading-relaxed text-slate-100">{choice.text}</p></div>)}</div>}
-        {current?.answerKind === 'voice' && current.kind !== 'defend' && <div className="flex flex-wrap justify-center gap-2" aria-label="Answer choices">{current.optionTexts.map((option) => <LuminaBadge key={option} accent="cyan" className="px-3 py-2 text-sm">{option}</LuminaBadge>)}</div>}
+        {current?.kind === 'defend' && current.evidenceChoices && <div className="grid gap-2 md:grid-cols-3" aria-label="Evidence choices">{current.evidenceChoices.map((choice, index) => <button key={choice.id} type="button" data-choice={choice.id} aria-pressed={touched === choice.id} onClick={() => handleChoiceTap(choice.id)} className={`flex cursor-pointer flex-col items-start justify-start rounded-xl border p-4 text-left transition-all ${touched === choice.id ? answerStateClasses.selected : answerStateClasses.idle}`}><span className="text-[10px] font-semibold uppercase tracking-wider text-cyan-300">Evidence {index + 1}</span>{cardPics && (cardPics[index]?.length ?? 0) > 0 && <span data-lever="card-pictures" className="mt-1 block text-2xl" aria-hidden="true">{cardPics[index].map((id) => { const o = habitat.organisms.find((x) => x.id === id); return o && <span key={id} className="mr-1"><LuminaDrawn set={habitatArt} emoji={organismEmoji(o)} grow={1.4} /></span>; })}</span>}<span className="mt-2 block text-sm leading-relaxed text-slate-100">{choice.text}</span></button>)}</div>}
+        {current?.answerKind === 'voice' && current.kind !== 'defend' && <div className="flex flex-wrap justify-center gap-2" aria-label="Answer choices">{current.optionTexts.map((option) => <button key={option} type="button" data-choice={option} aria-pressed={touched === option} onClick={() => handleChoiceTap(option)} className="group min-h-[44px] cursor-pointer rounded-full"><LuminaBadge accent="cyan" className={`px-3 py-2 text-sm transition-all ${touched === option ? 'border-blue-400/60 bg-blue-500/15' : 'group-hover:border-white/25'}`}>{option}</LuminaBadge></button>)}</div>}
       </PipWorkspace>
       {reward && runner.revealHeld && <LuminaPanel accent="emerald" className={`${motion.reveal} text-center`}><Sprout className="mx-auto h-6 w-6 text-emerald-300" /><p className="mt-2 font-semibold text-emerald-100">{reward.text}</p></LuminaPanel>}
     </div>

@@ -2,7 +2,8 @@
  * di-word-problem-setup on the shared tutor/JEV teaching workspace (rollout C6). A printed story is set
  * up one step at a time: name the story kind (spoken), place the big amount or build the whole family
  * with the story-part cards (hands; the activity checks it), read the family, choose add or subtract,
- * and solve (spoken). Pure: the component and the journey read the same assignment and scene.
+ * and solve (spoken). The kind and the operation are a printed menu, so each word is also a button checked in code
+ * (USER 2026-12-27, Never block a tap). Pure: the component and the journey read the same assignment and scene.
  *
  * What the scripted judging contracts carried that is task structure stays in the keys: the three story
  * kinds and each kind's signature error, a family judged on the right numbers in the right slots in any
@@ -18,7 +19,7 @@ import {
 } from './diWordProblemPlan';
 import { itemsFromProblems, type DiWordProblemSetupData, type WordProblemItem } from './diWordProblemScript';
 import type { SpokenKey } from '../../../components/live-activity/spokenKey';
-import { spokenAssignment } from '../../../components/live-activity/boss';
+import { bossAssignment } from '../../../components/live-activity/boss';
 import { numberMisses, offByMisses, spokenNumber, type KnownMiss, type OffByMiss } from '../../../components/live-activity/runtime/spokenMissContract';
 import type { SceneOf } from '../../../components/live-activity/bossLevers';
 
@@ -129,10 +130,32 @@ export function wordProblemSpokenMisses(item: WordProblemItem): KnownMiss[] {
   }
 }
 
+/**
+ * The words the step's instruction prints as its menu (the story kinds; add or subtract), each also a button, and
+ * which one the story's plan makes right; null on a step that prints no menu (USER 2026-12-27, Never block a tap).
+ */
+export function wordProblemMenu(item: WordProblemItem): { choices: Array<{ id: string; text: string }>; correctId: string } | null {
+  if (item.kind === 'classify') {
+    return { choices: STORY_SHAPES.map(shape => ({ id: shape, text: SHAPE_WORD[shape] })), correctId: item.plan.shape };
+  }
+  if (item.kind === 'operation') {
+    return { choices: [{ id: 'add', text: 'add' }, { id: 'subtract', text: 'subtract' }], correctId: item.plan.operation };
+  }
+  return null;
+}
+
+/** What a wrong touched word shows, under the same ids the spoken judge names. */
+export function wordProblemChoiceMiss(item: WordProblemItem, id: string): SpokenWordProblemMiss | undefined {
+  const menu = wordProblemMenu(item);
+  if (!menu || id === menu.correctId) return undefined;
+  if (item.kind === 'operation') return 'opposite_operation';
+  return id === SIGNATURE_KIND[item.plan.shape] ? 'signature_kind' : 'other_kind';
+}
+
+/** A step with a printed menu takes the answer said or touched; the placing step has no key. */
 export function wordProblemAssignment(item: WordProblemItem): TeachingAssignment {
-  const key = wordProblemKey(item);
-  return key ? spokenAssignment(item.id, wordProblemAskFor(item), key, wordProblemSpokenMisses(item))
-    : { id: item.id, task: wordProblemAskFor(item), response: 'gesture' };
+  return bossAssignment(item.id, wordProblemAskFor(item), wordProblemKey(item), wordProblemSpokenMisses(item),
+    !!wordProblemMenu(item));
 }
 
 /** The hands step's check, as the scripted verdict cue computed it: the card in the big slot decides, and a
@@ -174,7 +197,10 @@ export function wordProblemScene(item: WordProblemItem, view: { familyShown: boo
           ? 'The learner drags or taps a story-part card into the big-amount box.'
           : 'The learner puts all three story-part cards into small + small = big; the activity checks the big slot.')
         : `${view.familyShown ? 'The family they built is drawn on screen. ' : ''}`
-          + 'Nothing the learner must say is printed before it is credited.' },
+          + (wordProblemMenu(item)
+            ? 'The learner may say which one out loud or touch its word on the screen; either one answers it. '
+              + 'The screen checks a touch; an answer said aloud is not marked until it is credited.'
+            : 'Nothing the learner must say is printed before it is credited.') },
   };
 }
 

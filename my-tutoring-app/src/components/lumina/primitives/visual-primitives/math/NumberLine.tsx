@@ -31,7 +31,7 @@ import { withWorkspaceOnly } from '../../../components/live-activity/runtime/wit
 import { useWorkspaceProgressFor } from '../../../components/live-activity/runtime/useWorkspaceProgress';
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
-import { buildHopsScene, describeLine, workspaceScene, type NumberLineView } from './numberLineWorkspace';
+import { buildHopsScene, describeLine, pipTryOf, workspaceScene, type NumberLineView } from './numberLineWorkspace';
 import { HOPS_LEVER, NUMBER_LINE_LEVERS, WAY_LEVER, WAYS_LEVER, learnerHops, modelHop, wayArrow, type Hop,
   type NumberLineLeverContext } from './numberLineLevers';
 import { ARROW_LEVER, COUNT_LEVER, ENDS_LEVER, LAST_TRY_LEVER, lastTry, countModelHop, countStart, countTarget, endMarks,
@@ -84,6 +84,11 @@ export interface NumberLineChallenge {
   highlights?: { label: string; value: number }[];
   /** The support tier the generator applied, stamped on each challenge: when the build's model lever comes. */
   supportTier?: 'easy' | 'medium' | 'hard';
+  /**
+   * Pip's try (`pipTryOf`, numberLineWorkspace.ts): on a one-target plot item, where Pip put the point; on a one-jump
+   * item, where Pip landed. Always wrong. The line opens with it placed and the learner checks and fixes it.
+   */
+  pipStart?: number;
 }
 
 import type { LearningAdaptation } from '../../../service/generation/learningAdaptation';
@@ -309,7 +314,12 @@ const NumberLineSurface = ({ data, className, onControlsReady, runtimePlanItemId
       if (!retry) { setPractice(null); setHops([]); setTried(null); }
       // On a build the verdict's words stay on screen until the next "I'm done!".
       if (!(retry && challenges[_index]?.type === BUILD_HOPS)) { setFeedback(''); setFeedbackType(''); }
-      setPlacedPoints([]); setJumpEndPoints([]); setOrderedPlacements(new Map()); setSelectedOrderValue(null);
+      // Pip's try opens on the line (and again after Try again): Pip's point, or Pip's landing, for the learner to fix.
+      // A practice item kept through Try again is the learner's own.
+      const pip = retry && practice ? null : pipTryOf(challenges[_index]);
+      const pipJump = challenges[_index]?.type === 'show_jump';
+      setPlacedPoints(pip !== null && !pipJump ? [pip] : []); setJumpEndPoints(pip !== null && pipJump ? [pip] : []);
+      setOrderedPlacements(new Map()); setSelectedOrderValue(null);
     },
   });
   const {
@@ -360,6 +370,8 @@ const NumberLineSurface = ({ data, className, onControlsReady, runtimePlanItemId
   const triedNow = tried && tried.item === sessionChallenge?.id ? tried.value : null;
   const lastTryAt = !practice && pulledLevers.includes(LAST_TRY_LEVER) && sessionSettled ? lastTry(sessionChallenge, sessionSettled, triedNow) : null;
   const wayOn = !practice && currentChallenge?.type === 'show_jump' && pulledLevers.includes(WAY_LEVER) ? wayArrow(currentChallenge.operations?.[0]) : null;
+  // Pip's try on the session item (never on a practice item): labelled on the line while it is where Pip put it.
+  const pipNow = practice ? null : pipTryOf(sessionChallenge);
   // build_hops (open build)
   const hopsTask = hopsTaskOf(currentChallenge);
   const isBuild = !!hopsTask;
@@ -1212,6 +1224,10 @@ const NumberLineSurface = ({ data, className, onControlsReady, runtimePlanItemId
                 >
                   {formatValue(endPt, activeNumberType)}
                 </text>
+                {pipNow !== null && endPt === pipNow && (
+                  <text data-pip={endPt} x={valueToX(endPt)} y={LINE_Y - POINT_RADIUS - 12} textAnchor="middle" fill="#c4b5fd"
+                    fontSize={isK2 ? 15 : 12} fontWeight="bold">Pip&apos;s try</text>
+                )}
               </g>
             ))}
 
@@ -1290,6 +1306,10 @@ const NumberLineSurface = ({ data, className, onControlsReady, runtimePlanItemId
                   >
                     {formatValue(val, activeNumberType)}
                   </text>
+                  {pipNow !== null && val === pipNow && (
+                    <text data-pip={val} x={x} y={LINE_Y - POINT_RADIUS - 28} textAnchor="middle" fill="#c4b5fd"
+                      fontSize={isK2 ? 15 : 12} fontWeight="bold">Pip&apos;s try</text>
+                  )}
                 </g>
               );
             })}

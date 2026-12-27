@@ -418,6 +418,8 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
     SoundManager.tap();
     setStarted(true);
   };
+  const handleStartRef = useRef(handleStart);
+  handleStartRef.current = handleStart;
 
   const checkWith = (w: HowWork) => {
     if (!item || closed || !workComplete(item, w)) return;
@@ -497,7 +499,9 @@ const HowItWorksSurface = ({ data, className, runtimePlanItemId }: HowItWorksPro
     if (!item || !sessionItem || isComplete) return;
     const reading = !started;
     const scene = workspaceScene(item, { reading, work, solved: revealed, crossed, why: !practice && leverOn(SHOW_WHY_LEVER) }, { title });
-    if (reading) { workspace.current = { ...scene, readyForResponse: false, levers: [] }; return; }
+    // The reading is taught, not checked: the tutor teaches the steps and moves on to the questions itself (`next_section`),
+    // so a pre-reader never has to find Start (Chris, 2026-12-27).
+    if (reading) { workspace.current = { ...scene, readyForResponse: false, levers: [], teaching: true, nextSection: () => handleStartRef.current() }; return; }
     const levers = practice ? [] : HOW_LEVERS.declare(sessionItem, null, pulled);
     const onScreen = practice ? '' : HOW_LEVERS.onScreen(sessionItem, null, pulled);
     if (practice) scene.facts.practice = 'An easier question of the same kind, before the full item comes back.';

@@ -1,11 +1,12 @@
 /**
  * cause-effect-chain's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `causeEffectChain.boss.ts`.
- * Find the causes is one spoken yes or no about one event; root or right before is one spoken pick of an event card;
+ * Find the causes is one spoken yes or no about one event; root or right before is one pick of an event card, said or
+ * touched (a tap is never locked out, USER 2026-12-27, Never block a tap);
  * build the chain is the cards tapped into the slots in causal order, a board the activity checks once it is full and
  * still.
  */
-import { defineCard, SPOKEN, SPOKEN_AUDIO } from '../../../components/live-activity/boss';
+import { defineCard, SAY_OR_SHOW, SPOKEN, SPOKEN_AUDIO } from '../../../components/live-activity/boss';
 
 /**
  * What a wrong answer shows (`TeachingAttempt.miss`), by mode (handoff 20).
@@ -35,7 +36,7 @@ export const causeEffectChainCard = defineCard<ChainMiss | SpokenChainMiss>({
       moves: 'taps each event card into the next empty slot, earliest first (a tap on a placed card takes it back out); '
         + 'the chain is checked once every slot is filled and the board sits still',
       misses: CHAIN_MISSES.build_chain },
-    root_vs_proximate: { ...SPOKEN, misses: CHAIN_MISSES.root_vs_proximate },
+    root_vs_proximate: { ...SAY_OR_SHOW, misses: CHAIN_MISSES.root_vs_proximate },
   },
   words: {
     job: 'work out what led to an ending in history: say whether one event helped cause it, put the event cards in the '

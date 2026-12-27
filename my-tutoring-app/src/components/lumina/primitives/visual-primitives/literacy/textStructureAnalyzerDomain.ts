@@ -4,7 +4,8 @@
  * the levers and the component read it, and the generator imports its gates from here so both sides of the wire agree
  * on what is sayable.
  *
- * Every item is SAID, three ways over one printed passage the learner reads:
+ * Every item is SAID, three ways over one printed passage the learner reads (a printed structure menu or the labelled
+ * parts may also be pressed, checked in code: USER 2026-12-27, Never block a tap):
  *
  *   find-signal     the linking word of a numbered sentence   "Read sentence two. Which word links the ideas?" -> "because"
  *   name-structure  how the whole passage is organised        "How is it put together? Cause and Effect, Time Order, or Description?"
@@ -159,7 +160,7 @@ export interface TextStructureItem extends JudgedScriptItem {
   signals?: readonly string[];
 }
 
-/** Every item is SAID. Nothing in this pack answers with its hands. */
+/** Every item is SAID; a printed menu may also be touched (`textStructureStep`). */
 export const answerKindFor = (_action: TextStructureAction): 'voice' => 'voice';
 
 /** Standing gate 1. See the header for why `place-idea` is the BENCHED class
@@ -940,6 +941,17 @@ export function textStructureSpokenMisses(item: TextStructureItem): KnownMiss[] 
   }
 }
 
+// ── Touch ───────────────────────────────────────────────────────────────────
+
+/** The card's step an item is: a printed menu (the structures, the parts) also takes a touch (USER 2026-12-27). The
+ *  linking word has no menu: finding it in the passage by reading is the task. */
+export const textStructureStep = (item: TextStructureItem): 'said' | 'said_or_touched' =>
+  item.action !== 'find-signal' && item.choices.length >= 2 ? 'said_or_touched' : 'said';
+
+/** The miss a wrong touched card records, as the spoken judge names it. */
+export const textStructureTapMiss = (item: TextStructureItem): SpokenTextStructureMiss =>
+  item.action === 'name-structure' ? 'other_structure' : 'other_part';
+
 // ── Scene ───────────────────────────────────────────────────────────────────
 
 /** The id suffix of a practice item a simplify lever opens (`textStructureAnalyzerLevers.ts`). */
@@ -948,13 +960,16 @@ export const PRACTICE_SUFFIX = '~simpler';
 /** What is drawn: the passage, the asked sentence's ring, the printed menu or the idea card above the parts, and a
  *  practice card while one is open. Never a linking word or a structure before credit. */
 export function textStructureScene(item: TextStructureItem, passage: string): SceneOf {
-  const facts: Record<string, string> = { ...textFacts('passage', passage) };
+  const facts: Record<string, string> = { kind: textStructureStep(item), ...textFacts('passage', passage) };
   if (item.action === 'find-signal' && item.showFocusSentence && !item.onCard) facts.focus = 'The asked sentence is highlighted in the passage.';
   if (item.action === 'name-structure') facts.menu = `Printed structures: ${item.choices.join(', ')}.`;
   if (item.action === 'place-idea') facts.shown = `The idea card "${item.stimulusText}" above the labelled parts: ${item.choices.join(', ')}.`;
   facts.constraints = 'Never read the passage or a sentence of it aloud: reading it is the skill. Name a sentence by its '
     + 'number ("sentence two"), never "first" or "next". The idea in a place-idea ask and a model card are not the passage. '
-    + 'Nothing on screen marks a linking word or a structure until the answer is credited.';
+    + 'Nothing on screen marks a linking word or a structure until the answer is credited.'
+    + (textStructureStep(item) === 'said_or_touched'
+      ? ' The learner may say which one out loud or touch its card; either one answers it. The screen checks a touch; '
+        + 'an answer said aloud is not marked until it is credited.' : '');
   if (item.id.endsWith(PRACTICE_SUFFIX)) {
     const card = item.practiceText ?? (item.action === 'find-signal' ? item.stimulusText : '');
     facts.practice = `An easier practice item, ungraded. The full item comes back after it.${card

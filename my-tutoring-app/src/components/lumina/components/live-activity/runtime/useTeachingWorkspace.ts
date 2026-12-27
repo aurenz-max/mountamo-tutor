@@ -8,6 +8,7 @@ import { TeachingSession, teachingSummary } from './TeachingSession';
 import { scoreSession } from './itemScoringContract';
 import { OBSERVATION_TIMEOUT_MS, postObservation } from './observationContract';
 import { abstainSpokenMiss, type KnownMiss, type SpokenMissDecision, type SpokenMissRequest } from './spokenMissContract';
+import { abstainSpokenWay, type KnownWay, type SpokenWayDecision, type SpokenWayRequest } from './spokenWayContract';
 import { SoundManager } from '../../../utils/SoundManager';
 import { latestLearnerUtterance } from './learnerUtterance';
 import { lastMiss, nextLever } from './observerLever';
@@ -15,6 +16,7 @@ import { useWorkspacePin } from './workspacePin';
 import { useReportPracticeCredit } from './practiceCredit';
 import { pinAllowsMissFromWords } from '../pinnedModes';
 import type { ExecutableAffordance, RuntimeMount, WorkspaceLever } from './contract';
+import { viewAffordances } from './viewControl';
 import { latestLearnerClip } from '../../../utils/learnerClip';
 import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
 
@@ -39,6 +41,16 @@ export interface TeachingItem {
    */
   misses?: KnownMiss[];
   /**
+   * The known ways of solving that a "how did you know?" turn listens for (`spokenWayContract.ts`). The `spoken_way`
+   * observer maps the learner's explanation onto one, recorded on the solved item's attempt. Never published to the tutor.
+   */
+  ways?: KnownWay[];
+  /**
+   * "How did you know?" after this item is solved (`bossExplain.ts`): the ask, its meaning key, and the known ways.
+   * Opened only when the work did not show the way (`wayShown`), never twice in a row, never after help.
+   */
+  explain?: { task: string; expectedAnswer: string; ways: KnownWay[] };
+  /**
    * The closed key the learner's clip is heard blind against (`spoken_hear`: the model picks what was said among
    * options code builds from this key and `misses`, never told the answer); that reading names the miss, and the
    * transcript reading stands when there is no clip or no pick. Set by the spoken preset (`hearKeyOf`), not a primitive.
@@ -62,6 +74,8 @@ export interface TeachingWorkspace {
    * would count as help on the item, and speech heard here is no answer to it. Default false.
    */
   teaching?: boolean;
+  /** While `teaching`: move on to the next section or the check, as the learner's Next button does. */
+  nextSection?: () => void;
   /** The tutor may mark `objects` (`mark`). Default false. */
   canDemonstrate?: boolean;
   /** A timed stimulus the tutor may present (`onPresentStimulus`). Default false. */
@@ -110,11 +124,20 @@ export interface TeachingWorkspaceOptions {
    * recorded. The primitive shows the credit on the practice surface here (VB-F1: a spoken credit showed nothing).
    */
   onPracticeSolved?: (practiceId: string, response: string, source: 'speech' | 'gesture') => void;
+  /**
+   * The way the learner's own work on the solved item at `index` shows (`TeachingItem.explain.ways` ids: a hop of ten
+   * on a number line is `jumped_by_tens`), read in code; null when the work cannot tell. A shown way is recorded and
+   * the item is not asked "how did you know?".
+   */
+  wayShown?: (index: number) => string | null;
+  /** A way was just recorded on the solved item at `index`, from its work or from the learner's words, before any advance. */
+  onWay?: (index: number, way: string) => void;
 }
 const noSubscription = () => () => {};
 /** No scene yet is not ready; a scene that does not say otherwise is. */
 const isReady = (w: TeachingWorkspace | null | undefined) => !!w && w.readyForResponse !== false;
 const nameSpokenMiss = postObservation<SpokenMissRequest, SpokenMissDecision>('/api/lumina/observe-spoken-miss', abstainSpokenMiss);
+const nameSpokenWay = postObservation<SpokenWayRequest, SpokenWayDecision>('/api/lumina/observe-spoken-way', abstainSpokenWay);
 const hearSpoken = postObservation<SpokenHearRequest, SpokenHearDecision>('/api/lumina/observe-spoken-hear', abstainSpokenHear);
 /** A blind hearing takes 0.5-2 s; one later than this is no help to the verdict it would inform. */
 const HEAR_TIMEOUT_MS = 6000;
@@ -164,11 +187,22 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   /** The miss reading of the pending answer; `miss` is set once it lands, before the tutor's reply. `heard`: the blind
    *  audio reading (`spoken_hear`) settled it, and the transcript reading (median 165 ms) no longer may. */
   const spokenMiss = useRef<{ speechId: string; miss: string | null; abort: AbortController; heard?: SpokenHearDecision } | null>(null);
-  const dropSpokenMiss = () => { const dropped = spokenMiss.current; spokenMiss.current = null; dropped?.abort.abort(); };
+  /** The way reading of the pending explanation on a "how did you know?" item (`spoken_way`); `way` is set once it lands. */
+  const spokenWay = useRef<{ speechId: string; way: string | null; abort: AbortController } | null>(null);
+  const dropSpokenMiss = () => {
+    const dropped = spokenMiss.current; spokenMiss.current = null; dropped?.abort.abort();
+    const droppedWay = spokenWay.current; spokenWay.current = null; droppedWay?.abort.abort();
+  };
   /** The simpler item a simplify lever put on screen; the session holds only its id. */
   const practiceItem = useRef<TeachingItem | null>(null);
-  const itemAt = (s: { index: number; practice: string | null }) =>
-    s.practice && practiceItem.current?.id === s.practice ? practiceItem.current : latest.current.items[s.index];
+  /** The "how did you know?" turn about a solved item: a spoken item of its own, ungraded. */
+  const explainItem = (i: TeachingItem): TeachingItem => ({ id: `${i.id}~how`, task: i.explain!.task, response: 'speech',
+    expectedAnswer: i.explain!.expectedAnswer, ways: i.explain!.ways, checkResponse: () => null });
+  /** The index of the last item asked "how did you know?": never two in a row. */
+  const explained = useRef(-2);
+  const itemAt = (s: { index: number; practice: string | null; explain: string | null }) =>
+    s.practice && practiceItem.current?.id === s.practice ? practiceItem.current
+      : s.explain ? explainItem(latest.current.items[s.index]) : latest.current.items[s.index];
   const item = state.practice && practiceItem.current?.id === state.practice ? practiceItem.current : options.items[state.index];
   const currentItem = () => itemAt(session.getSnapshot());
   /**
@@ -195,6 +229,23 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     pendingSpeech.current = null; dropSpokenMiss();
     speechFloor.current = aiRef.current.conversation.length;
     wasReady.current = false;
+  };
+  /**
+   * A session item was just credited. Its work may show how the learner solved it (recorded); otherwise, if it carries
+   * "how did you know?", the turn opens on the same screen. Not twice in a row, and not after help.
+   */
+  const afterSolved = () => {
+    const s = session.getSnapshot();
+    if (s.practice || s.explain || s.phase !== 'checked' || !s.lastResponse?.correct) return false;
+    const i = latest.current.items[s.index];
+    const shown = latest.current.wayShown?.(s.index) ?? null;
+    if (shown) { if (session.noteWay(shown, 'work')) latest.current.onWay?.(s.index, shown); return false; }
+    // After help, the way is the help's: only work the learner did alone is asked about.
+    if (!i.explain?.ways.length || s.assisted || explained.current === s.index - 1) return false;
+    if (!session.openExplain(`${i.id}~how`)) return false;
+    explained.current = s.index;
+    rescope();
+    return true;
   };
   const closePractice = () => {
     if (!session.closePractice()) return false;
@@ -226,13 +277,15 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
         const s = session.getSnapshot(), i = currentItem(), w = latest.current.workspace.current;
         const response = s.lastResponse;
         return { itemId: i.id, phase: suspended.current ? 'paused' : s.phase, task: i.task, completed: s.phase === 'completed',
+          // The solved item stays on screen; this answer is never scored, and any honest way is right.
+          ...(s.explain ? { explaining: latest.current.items[s.index].id } : {}),
           evidence: { attemptNumber: s.attempts.filter(a => a.itemId === i.id).length,
             correctness: response ? response.correct ? 'correct' : 'incorrect' : 'unknown',
             recentResponses: response ? [{ response: response.response, source: response.source, recognition: 'clear' }] : [] },
           demand: { ...w?.facts, ...(workHistory() ? { workHistory: workHistory() } : {}), response: i.response,
             presentation: isReady(w) ? 'ready' : 'not ready' },
           support: { level: s.assisted ? 2 : 0, answerExposure: s.answerExposure },
-          workspace: { progression: 'observer', objects: w?.objects ?? [], demonstration: w?.demonstration ?? [],
+          workspace: { progression: 'observer', ...(w?.teaching ? { teaching: true } : {}), objects: w?.objects ?? [], demonstration: w?.demonstration ?? [],
             ...(w?.levers?.length ? { levers: w.levers } : {}),
             ...(s.practice ? { practice: { returnsTo: latest.current.items[s.index].id } } : {}),
             ...(i.expectedAnswer !== undefined ? { expectedAnswer: i.expectedAnswer } : {}),
@@ -241,7 +294,17 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
       },
       getAffordances: () => {
         const s = session.getSnapshot(), i = currentItem(), w = latest.current.workspace.current;
-        if (!mounted.current || !activeRef.current || suspended.current || s.phase === 'completed' || w?.teaching) return [];
+        if (!mounted.current || !activeRef.current || suspended.current || s.phase === 'completed') return [];
+        // A teaching stretch offers nothing that counts as help on the item; only moving on, when the primitive can
+        // (a pre-reader does not find a Next button: Chris, 2026-12-27).
+        if (w?.teaching) {
+          const next = w.nextSection;
+          return [...(next ? [{ action: { type: 'workspace' as const, operation: 'next_section' },
+            description: 'Show the next part of the lesson, as the learner\'s Next button does. Call it yourself as soon as every key '
+              + 'idea of this part is taught and the learner has answered your last question, so the learner never waits or hunts '
+              + 'for Next. No parameters. Then stop talking: the next part comes on screen and you are asked to teach it.',
+            execute: () => commit(() => { next(); return true; }) }] : []), ...viewAffordances()];
+        }
         const actions: ExecutableAffordance[] = [];
         const operation = (name: string, description: string, execute: ExecutableAffordance['execute'], assisted = false, exposure: 'none' | 'full' = 'none') => {
           actions.push({ action: { type: 'workspace', operation: name }, description, execute,
@@ -264,7 +327,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
           }, true, 'full');
         }
         const pullable = w?.levers?.filter(l => !l.pulled) ?? [];
-        if (pullable.length && w?.pullLever && !s.practice && !(s.phase === 'checked' && s.lastResponse?.correct)) operation('pull_lever',
+        if (pullable.length && w?.pullLever && !s.practice && !s.explain && !(s.phase === 'checked' && s.lastResponse?.correct)) operation('pull_lever',
           'Pull one lever from workspace.levers on this item when the learner is stuck: pick the one whose "when" fits why. '
           + 'It changes the screen and is recorded as help. Supply lever: its id (without one, the first help lever is pulled). Wait for the visible result, then say what changed, '
           + 'in your own words, and let the learner try. A simplify lever opens an easier practice item first; the full item comes back after it.',
@@ -295,7 +358,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
             });
             return refusal ?? applied;
           }, true);
-        if (w?.canPresent && latest.current.onPresentStimulus && s.phase === 'working') operation('present',
+        if (w?.canPresent && latest.current.onPresentStimulus && s.phase === 'working' && !s.explain) operation('present',
           // Nothing re-prompts the tutor after the receipt: add-sub 09-28 told the story around present and never asked.
           'Present this timed stimulus. Use only after preparing the learner; a repeat is assisted practice. No parameters. '
           + 'Nothing prompts you after it: once it is visible, say the rest of the task, ending with its question, in that same turn.', input =>
@@ -305,7 +368,8 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
           description: 'Record observed tutor feedback for this spoken turn and its settled transition.',
           execute: input => {
             const d = input?.dialogue, pending = pendingSpeech.current;
-            if (!d || !pending || (d.transition === 'advance' && d.verdict !== 'correct')) return false;
+            // "How did you know?" moves on after any answer: "I don't know" is honest, never wrong.
+            if (!d || !pending || (d.transition === 'advance' && d.verdict !== 'correct' && !s.explain)) return false;
             // The tutor credited what it heard, and the learner may have spoken again before the reading landed
             // (2026-10-17 knowledge-check). A credit stands on the utterance it judged. A correction of an earlier
             // utterance does not override a newer answer still waiting for feedback.
@@ -314,6 +378,8 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
             if (!speech) return false;
             // Only a reading of THIS answer that has already landed; a late one is dropped, never attached afterwards.
             const miss = d.verdict !== 'correct' && spokenMiss.current?.speechId === speech.id ? spokenMiss.current.miss ?? undefined : undefined;
+            // The way the learner said they solved it, on a credited explanation only, and only once its reading has landed.
+            const way = s.explain && d.verdict === 'correct' && spokenWay.current?.speechId === speech.id ? spokenWay.current.way ?? undefined : undefined;
             if (d.verdict === 'correct' && spokenMiss.current?.speechId === speech.id) flagCreditedMiss(spokenMiss.current.heard);
             // RP-2: a verdict from the learner's words stands only on a named miss, in a mode whose pilot allows it.
             if (d.fromWords && (!miss || !pinAllowsMissFromWords(options.primitiveId, evalMode))) return false;
@@ -321,9 +387,16 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
               if (!session.submit(speech.id, speech.text, 'speech', d.verdict === 'correct', true, d.tutor, miss)) return false;
               pendingSpeech.current = null; dropSpokenMiss();
               const credited = session.getSnapshot();
-              if (d.verdict === 'correct' && !credited.practice) latest.current.onSolved?.(credited.index, speech.text);
-              else if (d.verdict === 'correct') latest.current.onPracticeSolved?.(credited.practice!, speech.text, 'speech');
-              if (d.transition === 'retry') { session.retry(); reset(); }
+              if (credited.explain) {
+                if (way && session.noteWay(way, 'words')) latest.current.onWay?.(credited.index, way);
+                // The solved work stays on screen through the talk: a retry reopens the question, not the board.
+                if (d.transition === 'retry') { session.retry(); rescope(); }
+              } else if (d.verdict === 'correct' && !credited.practice) {
+                latest.current.onSolved?.(credited.index, speech.text);
+                // "How did you know?" opens in place of the advance the tutor asked for.
+                if (afterSolved()) return true;
+              } else if (d.verdict === 'correct') latest.current.onPracticeSolved?.(credited.practice!, speech.text, 'speech');
+              if (d.transition === 'retry' && !credited.explain) { session.retry(); reset(); }
               if (d.transition === 'advance' && session.getSnapshot().practice) closePractice();
               else if (d.transition === 'advance') {
                 session.advance();
@@ -333,13 +406,16 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
               return true;
             });
           } });
-        if (s.phase === 'checked') actions.push({ controller: 'observer', action: { type: 'retry' },
+        if (s.phase === 'checked' && s.explain) actions.push({ controller: 'observer', action: { type: 'retry' },
+          description: 'Ask "how did you know?" again. The solved work stays on screen.',
+          execute: () => commit(() => { if (!session.retry()) return false; rescope(); return true; }) });
+        else if (s.phase === 'checked') actions.push({ controller: 'observer', action: { type: 'retry' },
           description: 'Reopen this same item and clear the working surface. Preserve all attempts and assistance. No automatic correction or speech.',
           execute: () => commit(() => { if (!session.retry()) return false; reset(); return true; }) });
         if (s.phase === 'checked' && s.lastResponse?.correct && s.practice) actions.push({ controller: 'observer', action: { type: 'advance' },
           description: 'After discussing the easier practice item, return to the full item it stood in for, blank. Its levers and assistance stay recorded.',
           execute: () => commit(closePractice) });
-        else if (s.phase === 'checked' && s.lastResponse?.correct) actions.push({ controller: 'observer', action: { type: 'advance' },
+        else if (s.phase === 'checked' && (s.lastResponse?.correct || s.explain)) actions.push({ controller: 'observer', action: { type: 'advance' },
           description: 'After discussing the checked success, open the next blank item, or finish if this is the last. The new item has no inherited assistance.',
           execute: () => commit(() => {
             if (!session.advance()) return false;
@@ -469,6 +545,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   const observeSpokenMiss = (speech: { id: string; text: string; priorTutor?: string }) => {
     dropSpokenMiss();
     const i = currentItem(), epoch = runtime?.getSnapshot().sessionEpoch;
+    if (epoch) observeSpokenWay(speech, i, { sessionEpoch: epoch, instanceId: latest.current.instanceId, itemId: i.id });
     if (!i.misses?.length || i.expectedAnswer === undefined || !epoch) return;
     const abort = new AbortController(), entry: NonNullable<typeof spokenMiss.current> = { speechId: speech.id, miss: null, abort };
     spokenMiss.current = entry;
@@ -488,6 +565,22 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
       })
       .finally(() => clearTimeout(timer));
     hearSpokenAnswer(entry, i, request.scope);
+  };
+  /** On a "how did you know?" item: which of its known ways the learner's words describe. Advisory, like the miss reading. */
+  const observeSpokenWay = (speech: { id: string; text: string }, i: TeachingItem, scope: SpokenWayRequest['scope']) => {
+    if (!i.ways?.length) return;
+    const abort = new AbortController(), entry: NonNullable<typeof spokenWay.current> = { speechId: speech.id, way: null, abort };
+    spokenWay.current = entry;
+    const request: SpokenWayRequest = { scope, task: i.task.slice(0, 1500), learner: speech.text.slice(-2000), ways: i.ways };
+    const timer = setTimeout(() => abort.abort(), OBSERVATION_TIMEOUT_MS);
+    void nameSpokenWay(request, abort.signal).catch(() => abstainSpokenWay(abort.signal.aborted ? 'timeout' : 'unavailable'))
+      .then(decision => {
+        if (spokenWay.current !== entry) return;
+        entry.way = decision.way;
+        runtime?.trace.record({ stage: 'spoken_way', status: decision.way ? 'named' : decision.accepted ? 'unnamed' : 'abstained',
+          reason: decision.reason, input: request, result: decision });
+      })
+      .finally(() => clearTimeout(timer));
   };
   /**
    * The primary reading of an item with `hear`: the learner's clip, heard blind by `DECISIONS_HEAR_MODEL`. A pick
@@ -544,6 +637,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     const credited = session.getSnapshot();
     if (correct && !credited.practice) latest.current.onSolved?.(credited.index, response);
     else if (correct) latest.current.onPracticeSolved?.(credited.practice!, response, 'gesture');
+    if (correct && !credited.practice) commit(afterSolved);
     // Facts trigger the live conversation: what the learner did and what the board found, no instruction. A tail
     // telling the tutor to respond changed no reply in a text replay (2026-10-07); how they got there rides in the
     // packet's demand, which the doctrine's credit rule reads.
@@ -566,7 +660,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   };
   return { state, item, summary, scored, submitGestureResponse, noteLearner, requestHear, publishWorkspace, present: () => currentItem().id === item.id && present(),
     currentItemId: () => currentItem().id,
-    canAttempt: active && state.phase === 'working' && !suspended.current,
+    canAttempt: active && state.phase === 'working' && !state.explain && !suspended.current,
     isBlocked: () => !mounted.current || !activeRef.current || suspended.current || currentItem().id !== item.id || session.getSnapshot().phase !== 'working',
     tutorSpeaking: ai.isAudioPlaying, stop: () => runtime?.stop() };
 }

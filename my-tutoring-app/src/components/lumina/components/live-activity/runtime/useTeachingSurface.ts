@@ -6,6 +6,7 @@ import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import { useWorkspacePin } from './workspacePin';
 import { useLiveRuntimeActive, usePrimitiveRuntime } from './LiveRuntimeContext';
 import type { ExecutableAffordance, RuntimeMount } from './contract';
+import { viewAffordances } from './viewControl';
 
 /**
  * An UNGRADED teaching surface on the live runtime (user ruling 2026-09-24, adaptation-investigator):
@@ -98,7 +99,7 @@ export function useTeachingSurface(options: TeachingSurfaceOptions): TeachingSur
             if (unknown.length) return `Not in workspace.objects: ${unknown.join(', ')}. Use ids listed there.`;
             return commit(() => latest.current.show(input.targets!));
           } };
-        return [show];
+        return [show, ...viewAffordances()];
       },
     },
   }), [options.instanceId, options.primitiveId, options.objectiveId, options.planItemId, evalMode, itemId]);

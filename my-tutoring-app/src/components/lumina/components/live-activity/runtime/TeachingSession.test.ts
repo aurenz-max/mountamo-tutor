@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { TeachingSession, teachingSummary } from './TeachingSession';
+import { scoreSession } from './itemScoringContract';
 
 describe('teaching state without a speech script', () => {
   it('summarizes actual attempts and help only after every item is completed', () => {
@@ -75,5 +76,24 @@ describe('teaching state without a speech script', () => {
     expect(teachingSummary(['one', 'two'], s.getSnapshot())!.outcomes.map(o => [o.id, o.attempts, o.score])).toEqual([['one', 1, 100], ['two', 1, 100]]);
     expect(s.getSnapshot().attempts.map(a => [a.itemId, !!a.practice, a.levers])).toEqual([
       ['one~simpler', true, ['simpler']], ['one', false, ['simpler']], ['two', false, undefined]]);
+  });
+  // USER 2026-12-27: "how did you know?" is a turn after a solved item, never an item of its own.
+  it('"how did you know?" opens only on a solved item, any answer moves on, and only the way is kept', () => {
+    const s = new TeachingSession(['one', 'two']);
+    expect(s.openExplain('one~how')).toBe(false);
+    s.submit('a', '7', 'gesture', true);
+    expect(s.openExplain('one')).toBe(false);
+    expect(s.openExplain('one~how')).toBe(true);
+    expect(s.getSnapshot()).toMatchObject({ index: 0, phase: 'working', explain: 'one~how' });
+    s.submit('b', "I don't know", 'speech', false);
+    expect(s.advance()).toBe(true);
+    expect(s.getSnapshot()).toMatchObject({ index: 1, explain: null });
+    s.submit('c', '3', 'gesture', true);
+    expect(s.noteWay('five_and_more', 'work')).toBe(true);
+    expect(s.noteWay('counted_each', 'words')).toBe(false);
+    s.advance();
+    const scored = scoreSession(['one', 'two'], s.getSnapshot());
+    expect(scored.attempts.map(a => [a.itemId, a.way])).toEqual([['one', undefined], ['two', 'five_and_more']]);
+    expect(scored.summary.outcomes.map(o => o.score)).toEqual([100, 100]);
   });
 });

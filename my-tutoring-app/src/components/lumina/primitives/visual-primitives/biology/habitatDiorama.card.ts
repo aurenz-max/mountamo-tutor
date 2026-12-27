@@ -1,11 +1,12 @@
 /**
  * habitat-diorama's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `habitatDiorama.boss.ts`.
- * Observe, predict and defend are one choice on screen the learner says, judged by the tutor against the key.
+ * Observe, predict and defend are one choice on screen the learner says (the tutor judges the words against the key)
+ * or touches (the activity checks the card): a tap is never locked out (USER 2026-12-27, Never block a tap).
  * Connect (tap the living thing a relationship leads to) and restore (tap the zone) are one tap the activity checks;
  * build_habitat is a whole habitat put together on an empty scene and checked at "I'm done!".
  */
-import { defineCard, SPOKEN, SPOKEN_AUDIO } from '../../../components/live-activity/boss';
+import { defineCard, SAY_OR_SHOW, SPOKEN_AUDIO } from '../../../components/live-activity/boss';
 
 /**
  * What a wrong answer shows (`TeachingAttempt.miss`):
@@ -34,13 +35,13 @@ export const habitatDioramaCard = defineCard<HabitatDioramaMiss>({
   id: 'habitat-diorama',
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6', 'Grade 7', 'Grade 8'],
   modes: {
-    observe: { ...SPOKEN, misses: HABITAT_MISSES.observe },
+    observe: { ...SAY_OR_SHOW, misses: HABITAT_MISSES.observe },
     connect: { answer: 'tap', judge: 'activity', flow: 'one-at-a-time',
       moves: 'taps the living thing the relationship from the lit start leads to', misses: HABITAT_MISSES.connect },
-    predict: { ...SPOKEN, misses: HABITAT_MISSES.predict },
+    predict: { ...SAY_OR_SHOW, misses: HABITAT_MISSES.predict },
     restore: { answer: 'build', judge: 'activity', flow: 'one-at-a-time',
       moves: 'taps the zone button where the missing living thing can meet its needs', misses: HABITAT_MISSES.restore },
-    defend: { ...SPOKEN, misses: HABITAT_MISSES.defend },
+    defend: { ...SAY_OR_SHOW, misses: HABITAT_MISSES.defend },
     build_habitat: { answer: 'build', judge: 'activity', flow: 'board',
       moves: 'taps pieces into the empty habitat (a tap on a placed piece takes it out), then presses the I\'m done! button',
       misses: HABITAT_MISSES.build_habitat },

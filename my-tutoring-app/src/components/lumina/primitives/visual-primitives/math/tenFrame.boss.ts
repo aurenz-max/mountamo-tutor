@@ -4,6 +4,7 @@
  * and it plays through `show`. The card is `tenFrame.card.ts`; this file holds the content check, the items, the ask
  * and key, the levers and the harness play.
  */
+import { tenFrameExplain } from './tenFrameExplain';
 import type { TenFrameData } from './TenFrame';
 import type { DriverInput } from '../../../components/live-activity/liveJourneySpec';
 import { spokenBoss } from '../../../components/live-activity/boss';
@@ -11,10 +12,12 @@ import { tenFrameCard, type TenFrameMiss } from './tenFrame.card';
 import { TEN_FRAME_LEVERS, practiceItem } from './tenFrameLevers';
 import { askFor, itemsFromChallenges, tenFrameHarnessAnswers, type TenFrameBand, type TenFrameItem } from './tenFrameDomain';
 import { countsFlips, tenFrameGiven, tenFrameKey, tenFrameSpokenMisses } from './tenFrameWorkspace';
+import { sceneById, TEN_FRAME_SCENES } from '../../../service/math/mathScenes';
 
 /** The session's items, built through the family's own gate (an unaskable challenge is dropped). */
-export const tenFrameItems = (d: Pick<TenFrameData, 'challenges' | 'mode' | 'gradeBand'>): TenFrameItem[] =>
-  itemsFromChallenges(d.challenges ?? [], { capacity: d.mode === 'double' ? 20 : 10, band: d.gradeBand ?? 'K' });
+export const tenFrameItems = (d: Pick<TenFrameData, 'challenges' | 'mode' | 'gradeBand' | 'scene'>): TenFrameItem[] =>
+  itemsFromChallenges(d.challenges ?? [], { capacity: d.mode === 'double' ? 20 : 10, band: d.gradeBand ?? 'K',
+    scene: sceneById(TEN_FRAME_SCENES, d.scene) });
 
 /** Reject a generated frame whose challenges the component would drop, at the service boundary. */
 export function validateTenFrameData(value: unknown): TenFrameData {
@@ -25,6 +28,7 @@ export function validateTenFrameData(value: unknown): TenFrameData {
       || d.challenges.some(c => !c || typeof c.id !== 'string' || !c.id || typeof c.instruction !== 'string'))
     throw new Error('Generated ten frame has invalid lesson content.');
   if (tenFrameItems(d).length !== d.challenges.length) throw new Error('A ten-frame challenge cannot run in the lesson.');
+  if (d.scene != null && !sceneById(TEN_FRAME_SCENES, d.scene)) throw new Error('Generated ten frame names an unknown scene.');
   return d;
 }
 
@@ -42,6 +46,7 @@ export const tenFrameBoss = spokenBoss<TenFrameData, TenFrameItem, TenFrameMiss>
   validate: validateTenFrameData,
   items: tenFrameItems,
   levers: TEN_FRAME_LEVERS,
+  explain: tenFrameExplain,
   speech: {
     ask: askFor,
     // A placement or a flip has no key: the frame checks it.
@@ -65,6 +70,16 @@ export const tenFrameBoss = spokenBoss<TenFrameData, TenFrameItem, TenFrameMiss>
           ...(yellow ? [{ type: 'choose' as const, label: 'Yellow counters' }, ...Array.from({ length: yellow }, (_, i) => cell(n - yellow + i))] : []),
           { type: 'choose', label: "I'm done!" }];
       }
+      // Pip's try: a right fix adds the missing ones or takes the extra ones off (the last seeded cells first); a wrong
+      // one goes one past the target, as a child who fixes without counting does.
+      if (item.pipStart != null) {
+        const pip = item.pipStart, target = right ? item.answer : item.answer - Math.sign(pip - item.answer);
+        return target > pip
+          ? Array.from({ length: target - pip }, (_, i) => cell(pip + i))
+          : Array.from({ length: pip - target }, (_, i) => cell(pip - 1 - i));
+      }
+      // Five given: a right build adds the rest from the sixth box; a wrong one goes one past.
+      if (item.givenFive) return Array.from({ length: item.answer - 5 + (right ? 0 : 1) }, (_, i) => cell(5 + i));
       // Placing modes tap empty boxes, flipping modes tap the seeded counters.
       const placed = tenFrameHarnessAnswers(item).placed!;
       return frameCells(item).slice(0, right ? placed.correct : placed.wrong).map(cell);

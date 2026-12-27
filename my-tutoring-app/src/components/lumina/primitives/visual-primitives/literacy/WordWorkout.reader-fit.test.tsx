@@ -110,7 +110,8 @@ describe('WordWorkout extended-decoding mask and reveal', () => {
     expect(screen.queryByText('The ___ sat on the mat.')).toBeNull();
     creditAndAdvance(h, 'cap');
     expect(screen.getByText('The ___ sat on the mat.')).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /cat|cap/i })).toBeNull();
+    // The two words are the choice's buttons (USER 2026-12-27, Never block a tap); no other button names a word.
+    expect(screen.getAllByRole('button', { name: /cat|cap/i }).map(b => b.getAttribute('aria-label'))).toEqual(['cat', 'cap']);
   });
 
   it('shows the meaning sentence only on the separately scored comprehension item', () => {

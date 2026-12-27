@@ -1,5 +1,5 @@
 import { expect, it } from 'vitest';
-import { knowledgeCheckMiss, knowledgeCheckSpokenMisses, onScreenWorkText } from './knowledgeCheckWorkspace';
+import { knowledgeCheckAssignment, knowledgeCheckMiss, knowledgeCheckSpokenMisses, knowledgeCheckStep, onScreenWorkText, tapMenuOf } from './knowledgeCheckWorkspace';
 import type { KnowledgeCheckItem } from './knowledgeCheckScript';
 
 const tap = (texts: string[], correct: number) => ({ id: 'p0-mc', kind: 'choice_tap', problemIndex: 0, prompt: '',
@@ -9,6 +9,20 @@ const point = { id: 'p1-pt', kind: 'point_to', problemIndex: 1, prompt: '', targ
   tokens: [{ id: 't0', text: '3', kind: 'number' }, { id: 't1', text: '−', kind: 'operator' }, { id: 't2', text: '1', kind: 'number' },
     { id: 't3', text: '=', kind: 'operator' }, { id: 't4', text: '2', kind: 'number' }] } } as KnowledgeCheckItem;
 
+const tf = { id: 'p2-tf', kind: 'true_false', problemIndex: 2, prompt: 'A factory makes toys.', correctBool: true } as KnowledgeCheckItem;
+const blank = { id: 'p3-blank', kind: 'blank', problemIndex: 3, prompt: 'The ___ is hot.', answerWord: 'sun', wordBank: ['rock', 'Sun'] } as KnowledgeCheckItem;
+
+it('every printed menu beside an out-loud answer is a tap menu', () => {
+  expect(tapMenuOf(tf)).toEqual({ cards: [{ id: 'true', text: 'True' }, { id: 'false', text: 'False' }], correctId: 'true' });
+  expect(tapMenuOf(blank)?.correctId).toBe('bank-1');
+  expect(knowledgeCheckStep(tf)).toBe('said_or_touched');
+  expect(knowledgeCheckStep(blank)).toBe('said_or_touched');
+  // A bank without the answer, or no bank, stays spoken: a touch could never be right.
+  expect(knowledgeCheckStep({ ...blank, wordBank: ['rock', 'moon'] })).toBe('said');
+  expect(knowledgeCheckStep({ ...blank, wordBank: [] })).toBe('said');
+  expect(knowledgeCheckAssignment(tf)).toMatchObject({ id: 'p2-tf' });
+});
+
 it.each([
   [stars, 'B', undefined], [stars, 'A', 'one_less'], [stars, 'C', 'one_more'], [stars, 'D', 'other_number'],
   [words, 'A', undefined], [words, 'B', 'other_choice'],
@@ -16,6 +30,9 @@ it.each([
   // A spoken menu's cards take a touch too (USER 2026-12-13), so a touched spoken choice names its miss the same way.
   [{ ...stars, kind: 'choice' } as KnowledgeCheckItem, 'A', 'one_less'], [{ ...words, kind: 'match' } as KnowledgeCheckItem, 'B', 'other_choice'],
   [{ ...point, kind: 'say_it' } as KnowledgeCheckItem, 't1', undefined],
+  // True or False and a word bank take a touch too (USER 2026-12-27).
+  [tf, 'true', undefined], [tf, 'false', 'opposite_verdict'],
+  [blank, 'bank-1', undefined], [blank, 'bank-0', 'other_bank_word'],
 ] as const)('%#', (item, tapped, miss) => {
   expect(knowledgeCheckMiss(item, tapped)).toBe(miss);
 });

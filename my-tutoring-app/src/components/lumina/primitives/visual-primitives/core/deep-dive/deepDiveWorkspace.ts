@@ -212,8 +212,13 @@ export function sectionsLeft(blocks: readonly DeepDiveBlock[], itemId: string, p
   return sectionsBefore(blocks, itemId).filter(b => !passed.has(b.id));
 }
 
-/** What the learner hears as the task while a section is open. Nothing to answer: the section is taught, not checked. */
-export const deepDiveSectionAsk = (block: DeepDiveBlock) => `Let us look at "${spokenMath(block.label || 'this part')}" together.`;
+/**
+ * The task while a section is open: what the tutor does on it, not a line to say. Nothing to answer: the section is
+ * taught, not checked (facts.howToTeach). "Let us look at X together." was said word for word before every section, and a
+ * bare label was said as the whole turn, then silence until the learner found Next (Chris, 2026-12-27).
+ */
+export const deepDiveSectionAsk = (block: DeepDiveBlock) =>
+  `Teach ${spokenMath(block.label || 'this part')} from the picture, one key idea at a time, as facts.howToTeach says.`;
 
 /** How the learner can touch each kind of section. Facts about the block's controls, for the tutor to use. */
 const TAP_TO_HEAR = 'the learner can tap a part of it to hear more';
@@ -244,15 +249,15 @@ export function sectionScene(data: Pick<DeepDiveData, 'title'>, block: DeepDiveB
       deepDive: data.title,
       stage: 'a teaching section: nothing here is scored',
       section: block.label || block.blockType,
-      ...(preReader ? { reader: 'a pre-reader: the learner cannot read yet, so you say everything the section says, and the pictures carry the rest' } : {}),
+      ...(preReader ? { reader: 'a pre-reader: the learner cannot read yet, so you teach every key idea of the section in your own words, never reading its text out' } : {}),
       ...Object.fromEntries(inParts(`${drawnValues(block) ? `${drawnValues(block)}. ` : ''}${visibleText(block)}`.slice(0, 2000)).map((part, i) => [`sectionContent${i + 1}`, part])),
       ...(block.tutoringBrief ? { sectionBrief: block.tutoringBrief } : {}),
       ...(learnerCan ? { learnerCan } : {}),
       sectionsLeftBeforeCheck: left,
-      howToTeach: 'Teach this section now, from the sectionContent facts, in your own words and short sentences: say what is on screen and '
-        + 'what it means. Get the learner doing something with it: use learnerCan if it is given, or ask what they notice. '
-        + 'One question at a time, and build on what they say. Do not ask the check that comes later. When the section is '
-        + 'covered, tell the learner to tap Next.',
+      howToTeach: 'One key idea of sectionContent at a time: teach it in one or two short sentences of your own, naming '
+        + 'its part of the picture (never read the text out), then ask ONE question about it answered by pointing, tapping or '
+        + 'a word or two (learnerCan if given), and wait. Right: one line of why, then the next idea. Wrong: teach it again '
+        + 'another way. Never ask the later check. When all are taught, call next_section yourself.',
     },
   };
 }

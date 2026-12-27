@@ -485,10 +485,10 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'waved through — and a credited read moves the story on. Then it asks comprehension questions about '
       + 'the story, and EVERY answer is spoken: where the answer is a WORD from the text the child says that word, '
       + 'and where the answer is a whole idea the tutor reads three or four picture choices aloud and the child '
-      + 'says which one it is. Nothing is tapped. Two reading modes: READ-ALONG (the tutor reads '
+      + 'says which one it is or presses its card. Two reading modes: READ-ALONG (the tutor reads '
       + 'the whole story aloud to a pre-reader who then answers questions about it) for Kindergarten, and DECODE '
       + '(the child reads it themselves) for Grade 1-2. Every word is phonics-tagged, so the passage is controlled '
-      + 'text, not a generic passage. Nothing advances on a click. Requires a microphone. ESSENTIAL for K-2 reading.',
+      + 'text, not a generic passage. Nothing advances until an answer is credited. Requires a microphone. ESSENTIAL for K-2 reading.',
     constraints:
       'Grades K-5. Requires the live tutor and a microphone. K-2 passages use controlled phonics patterns matching '
       + 'the student decoding level; grades 3-5 read grade-level connected text. config.difficulty (easy/medium/hard) '
@@ -1278,7 +1278,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
     ...bossEntry(wordWorkoutCard),
     description:
       'Live CVC word reading with a spoken tutor, who teaches in its own words; the activity checks each picture '
-      + 'tap. THE PRINT IS DECODED COLD AND '
+      + 'tap, and a tap on one of two printed words where the child chooses between them. THE PRINT IS DECODED COLD AND '
       + 'MOST ANSWERS ARE SPOKEN: the child READS two printed words and SAYS the real one (Real or Silly?), reads '
       + 'each word of a one-letter-change chain OUT LOUD (Word Chain), and READS a decodable sentence ALOUD before '
       + 'SAYING the answer to a question about it (Read It). It also extends decoding beyond isolated CVC: the '
@@ -1323,7 +1323,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
         beta: 2.5,
         scaffoldingMode: 1,
         challengeTypes: ['real-vs-nonsense'],
-        description: 'Read both printed words and SAY the real one aloud. The guess floor is gone with the tap; β raised for unaided production.',
+        description: 'Read both printed words and SAY the real one aloud, or tap its card.',
       },
       {
         evalMode: 'picture_match',
@@ -1749,10 +1749,10 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'have animals that talk?"), saying which of two texts something is true of, and NAMING what kind of '
       + 'writing each text is from a printed menu (fiction/nonfiction, fable, myth, biography, informational, '
       + 'poem…). The tutor judges each spoken answer and teaches after a miss; a credited answer moves the '
-      + 'lesson on. Nothing is tapped, checked or dragged. REQUIRES A MICROPHONE. Perfect for grades 1-6 genre '
+      + 'lesson on. A printed kind or text may also be tapped; nothing is checked off or dragged. REQUIRES A MICROPHONE. Perfect for grades 1-6 genre '
       + 'study; at grades 1-2 the tutor reads each text aloud to the child.',
     constraints:
-      'REQUIRES A MICROPHONE — every answer is spoken; there is no checkbox, tap or button path. '
+      'REQUIRES A MICROPHONE — a yes or no is only spoken; a kind of writing or a text may be said or tapped. '
       + 'Best for grades 1-6. Needs two or three SHORT texts of different genres (a single text gives one '
       + 'genre question and one is not a measurement). No text may contain the name of a kind of writing — an '
       + 'excerpt saying "this fable" hands over the answer the moment it is read, and is dropped. Feature rows '
@@ -1761,8 +1761,8 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'in a correction.',
     // No reader-fit verdict on file for this primitive: reader omitted rather than guessed.
     affordances: { representation: 'symbolic', answers: ['spoken'], role: 'apply', minutes: 5 },
-    // Every step is spoken, zero taps: a yes/no about a text, a genre name and "which of these two" are all said
-    // across a table. The texts and the printed genre menu stay; the tutor reads the text at grades 1-2, which is safe
+    // A yes/no is said; a genre name and "which of these two" are said or their printed choice tapped (USER
+    // 2026-12-27). The texts and the printed genre menu stay; the tutor reads the text at grades 1-2, which is safe
     // because the answer is a category name no text contains. Wiring: `genreExplorer.card.ts` + `genreExplorer.boss.ts`.
     ...bossEntry(genreExplorerCard),
     evalModes: [
@@ -1787,10 +1787,10 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'passage and ANSWERS OUT LOUD three ways: naming the linking word in a sentence the tutor points them at, '
       + 'naming how the whole passage is organised (cause-effect, compare-contrast, problem-solution, time order or '
       + 'description) from a printed menu, and naming which part of a chart each key idea belongs in. The tutor judges '
-      + 'each spoken answer and teaches after a miss; a credited answer moves the lesson on. Nothing is tapped, '
-      + 'highlighted or dragged. REQUIRES A MICROPHONE. ESSENTIAL for grades 2-6 informational reading.',
+      + 'each spoken answer and teaches after a miss; a credited answer moves the lesson on. The printed menu '
+      + 'and the chart parts may also be tapped; nothing is highlighted or dragged. REQUIRES A MICROPHONE. ESSENTIAL for grades 2-6 informational reading.',
     constraints:
-      'REQUIRES A MICROPHONE — every answer is spoken; there is no tap, highlight, drag or button path. '
+      'REQUIRES A MICROPHONE — the linking word is only spoken; a structure or chart part may be said or tapped. '
       + 'Best for grades 2-6 (the student reads the passage themselves; the tutor never reads it aloud). Requires '
       + 'informational text with ONE clear organizational structure and AT MOST ONE connecting word per sentence — a '
       + 'sentence carrying two of them has two right answers and its question is dropped. Chart regions must be one or '
@@ -1798,7 +1798,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'never contain the name of the region it belongs to.',
     // No reader-fit verdict on file for this primitive: reader omitted rather than guessed.
     affordances: { representation: 'symbolic', answers: ['spoken'], role: 'apply', minutes: 5 },
-    // Every step is spoken, zero taps: a linking word, a structure name and a chart part are all said across a table.
+    // A linking word is said; a structure name and a chart part are said or their printed card tapped (USER 2026-12-27).
     // The passage, the printed structure menu and the labelled parts stay; the tutor never reads the passage, because
     // reading it is the skill and a linking word is a word in it. Wiring: `textStructureAnalyzer.card.ts` +
     // `textStructureAnalyzer.boss.ts`.
@@ -1813,7 +1813,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       // sentence. (The Identify step's β would NOT have moved on its own:
       // word-sorter's rule — the menu is still printed and still named aloud, so
       // the answer set did not change size and only the response channel moved.)
-      { evalMode: 'chronological_description', label: 'Chronological/Description (Tier 1)', beta: 2.5, scaffoldingMode: 1, challengeTypes: ['chronological', 'description'], description: 'SAY the linking word, then SAY whether the passage is Time Order or Description, then SAY where each idea goes. Spoken production; nothing is tapped.' },
+      { evalMode: 'chronological_description', label: 'Chronological/Description (Tier 1)', beta: 2.5, scaffoldingMode: 1, challengeTypes: ['chronological', 'description'], description: 'SAY the linking word, then SAY whether the passage is Time Order or Description, then SAY where each idea goes (or tap the card). Spoken production.' },
       { evalMode: 'cause_effect', label: 'Cause-Effect (Tier 2)', beta: 3.0, scaffoldingMode: 2, challengeTypes: ['cause-effect'], description: 'SAY the linking word (because, so, as a result), then NAME the cause-effect structure aloud, then SAY whether each idea is a Cause or an Effect.' },
       { evalMode: 'compare_contrast', label: 'Compare-Contrast (Tier 3)', beta: 3.5, scaffoldingMode: 3, challengeTypes: ['compare-contrast'], description: 'SAY the linking word (however, similarly, unlike), then NAME the compare-contrast structure aloud, then SAY which side of the chart each idea belongs on.' },
       { evalMode: 'problem_solution', label: 'Problem-Solution (Tier 3)', beta: 4.0, scaffoldingMode: 3, challengeTypes: ['problem-solution'], description: 'SAY the linking word, then NAME the problem-solution structure aloud — the hardest discrimination in the set, since cause-effect also means "this leads to that" — then SAY whether each idea is the Problem or a Solution.' },
