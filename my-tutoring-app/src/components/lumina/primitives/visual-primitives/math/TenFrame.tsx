@@ -125,6 +125,8 @@ export interface TenFrameData {
   mode: 'single' | 'double';
   /** The scene's id (`TEN_FRAME_SCENES`, service/math/mathScenes.ts): the counters are its thing, the frame its place. */
   scene?: string;
+  /** Ask "how did you know?" after some solved items (`withHowSteps`, service/math/howDidYouKnow.ts). */
+  askHow?: boolean;
   counters: {
     count: number;
     color: string;
@@ -172,6 +174,7 @@ const CHALLENGE_TYPE_CONFIG: Record<string, { label: string; icon: string }> = {
   build_pair: { label: 'Make It Two Colours', icon: '🎨' },
   add: { label: 'Add', icon: '➕' },
   subtract: { label: 'Subtract', icon: '➖' },
+  how: { label: 'How Did You Know?', icon: '💬' },
 };
 
 const COUNTER_COLORS: Record<string, string> = {
@@ -331,6 +334,8 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
 
   // ── Per-item frame reset — every item owns its starting state (R6) ────────
   const resetFrameFor = useCallback((item: TenFrameItem) => {
+    // "How did you know?" talks about the frame the learner just solved: it stays as it is, counters showing.
+    if (item.kind === 'how') { setCountersVisible(true); return; }
     if (flashTimeoutRef.current) {
       clearTimeout(flashTimeoutRef.current);
       flashTimeoutRef.current = null;
@@ -374,17 +379,23 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
   // ── The submission, once, from the scored session ─────────────────────────
   const handleFinished = useCallback((summary: TeachingEvaluationResult) => {
     const kindOf = (id: string) => items.find((i) => i.id === id)?.kind;
+    // "How did you know?" is a talk about the way, not a problem: it is saved (with the way the tutor named) but
+    // never scored, so "I don't know" costs the learner nothing.
+    const scored = summary.outcomes.filter((o) => kindOf(o.id) !== 'how');
+    const problems = items.filter((i) => i.kind !== 'how');
+    const solved = scored.filter((o) => o.solved).length;
+    const accuracy = scored.length ? Math.round(scored.reduce((sum, o) => sum + o.score, 0) / scored.length) : 0;
     const subitizeOutcomes = summary.outcomes.filter((o) => kindOf(o.id) === 'subitize');
     const makeTenOutcomes = summary.outcomes.filter((o) => kindOf(o.id) === 'make_ten');
-    const targetSum = items.reduce((sum, item) => sum + item.answer, 0);
+    const targetSum = problems.reduce((sum, item) => sum + item.answer, 0);
 
     const metrics: TenFrameMetrics = {
       type: 'ten-frame',
       // The catalog's mode name, not the challenge type: `split`, `add` and `subtract` are the modes
       // `decompose` and `operate` everywhere difficulty is tracked.
       evalMode: items[0] ? evalModeForKind(items[0].kind) : 'default',
-      challengesCompleted: summary.solvedCount,
-      challengesTotal: items.length,
+      challengesCompleted: solved,
+      challengesTotal: problems.length,
       subitizeAccuracy: subitizeOutcomes.length > 0
         ? Math.round((subitizeOutcomes.filter((o) => o.solved).length / subitizeOutcomes.length) * 100)
         : 0,
@@ -404,8 +415,8 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
     // The workspace's evidence carries the first-response share the shared gate reads.
     const diagnosisEvidence = summary.diagnosisEvidence;
     evaluation.submitResult(
-      summary.solvedCount === items.length,
-      summary.accuracy,
+      solved === problems.length,
+      accuracy,
       metrics,
       { challengeResults: summary.outcomes, learningResponses: summary.learningResponses, diagnosisEvidence,
         teachingAttempts: summary.teachingAttempts, assistanceProvenance: summary.assistanceProvenance },
@@ -543,7 +554,7 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
     if (!item || !runner.canAttempt || evaluation.hasSubmitted) return;
     if (runner.isAwaitingGesture()) return;
     // R4: subitizing is perceptual recognition, never tap-counting, and hidden counters can never be manipulated.
-    if (item.kind === 'subitize') return;
+    if (item.kind === 'subitize' || item.kind === 'how') return;
 
     // build_pair: an empty box takes a counter of the chosen colour, a counter comes off. "I'm done!" commits.
     if (item.kind === 'build_pair') {
@@ -836,7 +847,7 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
   const stageWord = currentSolved
     ? 'yes!'
     : runner.running
-      ? (isGestureItem ? 'your hands' : 'how many?')
+      ? (isGestureItem ? 'your hands' : kind === 'how' ? 'tell me how' : 'how many?')
       : 'get ready';
 
   return (

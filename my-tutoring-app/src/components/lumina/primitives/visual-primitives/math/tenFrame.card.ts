@@ -38,25 +38,29 @@ export const TEN_FRAME_MISSES = {
 
 const BOARD = { answer: 'build', judge: 'activity', flow: 'one-at-a-time' } as const;
 const PLACE = 'taps the empty boxes to put counters on; the frame checks once the learner stops';
+const OPERATE = { ...SPOKEN, moves: 'may move counters' } as const;
+/** "How did you know?" after a solved item: said, judged by the tutor on its meaning, and any honest way is right. */
+const HOW = { ...SPOKEN, moves: 'says how they worked it out' } as const;
 const FLIP = 'taps counters to turn them yellow or back to red; the frame checks once the learner stops';
 
 export const tenFrameCard = defineCard<TenFrameMiss>({
   id: 'ten-frame',
   grades: ['Kindergarten', 'Grade 1', 'Grade 2'],
   modes: {
-    build: { ...BOARD, moves: PLACE, misses: TEN_FRAME_MISSES.build },
+    // Each mode's own step is named by its item kind; `how` (USER 2026-12-27) follows some solved items: the learner
+    // says how they worked it out, any honest way is right, and the `spoken_way` observer names the way.
+    build: { steps: { build: { ...BOARD, moves: PLACE }, how: HOW }, misses: TEN_FRAME_MISSES.build },
     decompose: { ...BOARD, moves: FLIP, misses: TEN_FRAME_MISSES.decompose },
-    build_teen: { ...BOARD, moves: PLACE, misses: TEN_FRAME_MISSES.build_teen },
+    build_teen: { steps: { build_teen: { ...BOARD, moves: PLACE }, how: HOW }, misses: TEN_FRAME_MISSES.build_teen },
     build_pair: { ...BOARD, moves: 'presses Red counters or Yellow counters, taps boxes to put counters of that colour on '
       + '(a tap on a counter takes it off), then presses I\'m done', misses: TEN_FRAME_MISSES.build_pair },
     // RP-2 pilot on real Live transcripts (spoken-miss/rp2-pilot-2026-09-29): 0/150 right-answer readings named wrong.
-    subitize: { ...SPOKEN, moves: 'presses Show me to see the counters for a moment (Show again shows them once more)',
-      misses: TEN_FRAME_MISSES.subitize, missFromWords: true },
+    subitize: { steps: { subitize: { ...SPOKEN, moves: 'presses Show me to see the counters for a moment' },
+      how: HOW }, misses: TEN_FRAME_MISSES.subitize, missFromWords: true },
     decompose_teen: { ...BOARD, moves: FLIP, misses: TEN_FRAME_MISSES.decompose_teen },
-    make_ten: { ...SPOKEN, moves: 'in Kindergarten taps the empty boxes until the frame is full (the frame checks itself); '
-      + 'in Grades 1 and 2 says how many more make ten', misses: TEN_FRAME_MISSES.make_ten },
-    operate: { ...SPOKEN, moves: 'may put counters on the frame or take them off to work it out',
-      misses: TEN_FRAME_MISSES.operate },
+    make_ten: { steps: { make_ten: { ...SPOKEN, moves: 'in Kindergarten taps the empty boxes to fill the frame; '
+      + 'in Grades 1 and 2 says how many more make ten' }, how: HOW }, misses: TEN_FRAME_MISSES.make_ten },
+    operate: { steps: { add: OPERATE, subtract: OPERATE, how: HOW }, misses: TEN_FRAME_MISSES.operate },
   },
   words: {
     job: 'build a number on a ten frame, split a group into two colours, make a teen number as ten and some more or '

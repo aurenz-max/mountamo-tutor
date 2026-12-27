@@ -9,14 +9,18 @@ import type { DriverInput } from '../../../components/live-activity/liveJourneyS
 import { spokenBoss } from '../../../components/live-activity/boss';
 import { tenFrameCard, type TenFrameMiss } from './tenFrame.card';
 import { TEN_FRAME_LEVERS, practiceItem } from './tenFrameLevers';
-import { askFor, itemsFromChallenges, tenFrameHarnessAnswers, type TenFrameBand, type TenFrameItem } from './tenFrameDomain';
-import { countsFlips, tenFrameGiven, tenFrameKey, tenFrameSpokenMisses } from './tenFrameWorkspace';
+import { askFor, itemsFromChallenges, withHowSteps, tenFrameHarnessAnswers, type TenFrameBand, type TenFrameItem } from './tenFrameDomain';
+import { countsFlips, tenFrameGiven, tenFrameKey, tenFrameSpokenMisses, tenFrameWays } from './tenFrameWorkspace';
 import { sceneById, TEN_FRAME_SCENES } from '../../../service/math/mathScenes';
 
 /** The session's items, built through the family's own gate (an unaskable challenge is dropped). */
-export const tenFrameItems = (d: Pick<TenFrameData, 'challenges' | 'mode' | 'gradeBand' | 'scene'>): TenFrameItem[] =>
+const baseItems = (d: Pick<TenFrameData, 'challenges' | 'mode' | 'gradeBand' | 'scene'>): TenFrameItem[] =>
   itemsFromChallenges(d.challenges ?? [], { capacity: d.mode === 'double' ? 20 : 10, band: d.gradeBand ?? 'K',
     scene: sceneById(TEN_FRAME_SCENES, d.scene) });
+
+/** The session's items; a lesson that asks "how did you know?" (`askHow`) has those items in place (`withHowSteps`). */
+export const tenFrameItems = (d: Pick<TenFrameData, 'challenges' | 'mode' | 'gradeBand' | 'scene' | 'askHow'>): TenFrameItem[] =>
+  d.askHow ? withHowSteps(baseItems(d)) : baseItems(d);
 
 /** Reject a generated frame whose challenges the component would drop, at the service boundary. */
 export function validateTenFrameData(value: unknown): TenFrameData {
@@ -26,7 +30,7 @@ export function validateTenFrameData(value: unknown): TenFrameData {
       || !d.challenges.length || d.challenges.length > 12 || new Set(d.challenges.map(c => c?.id)).size !== d.challenges.length
       || d.challenges.some(c => !c || typeof c.id !== 'string' || !c.id || typeof c.instruction !== 'string'))
     throw new Error('Generated ten frame has invalid lesson content.');
-  if (tenFrameItems(d).length !== d.challenges.length) throw new Error('A ten-frame challenge cannot run in the lesson.');
+  if (baseItems(d).length !== d.challenges.length) throw new Error('A ten-frame challenge cannot run in the lesson.');
   if (d.scene != null && !sceneById(TEN_FRAME_SCENES, d.scene)) throw new Error('Generated ten frame names an unknown scene.');
   return d;
 }
@@ -40,7 +44,7 @@ const frameCells = (item: TenFrameItem): number[] => {
     : Array.from({ length: item.capacity }, (_, i) => i).filter(c => !seeded.includes(c));
 };
 
-export const tenFrameBoss = spokenBoss<TenFrameData, TenFrameItem, TenFrameMiss>({
+const tenFrameBase = spokenBoss<TenFrameData, TenFrameItem, TenFrameMiss>({
   card: tenFrameCard,
   validate: validateTenFrameData,
   items: tenFrameItems,
@@ -51,6 +55,7 @@ export const tenFrameBoss = spokenBoss<TenFrameData, TenFrameItem, TenFrameMiss>
     key: tenFrameKey,
     given: tenFrameGiven,
     misses: tenFrameSpokenMisses,
+    ways: tenFrameWays,
     say: item => { const { correct, plainWrong } = tenFrameHarnessAnswers(item); return { correct, plainWrong }; },
     // A quick look not yet shown is the learner's to start: they press Show me, then answer.
     before: (item, ctx) => (item.kind === 'subitize' && ctx.demand?.presentation !== 'ready'
@@ -95,3 +100,6 @@ export const tenFrameBoss = spokenBoss<TenFrameData, TenFrameItem, TenFrameMiss>
     },
   },
 });
+
+/** The step an item is, as its scene publishes it (`kind`): every kind is its own step, and `how` follows a solved one. */
+export const tenFrameBoss = { ...tenFrameBase, stepOf: (item: TenFrameItem) => item.kind };

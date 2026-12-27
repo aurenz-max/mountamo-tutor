@@ -6,12 +6,33 @@ import type { SceneOf } from '../../../components/live-activity/bossLevers';
 import type { SpokenKey } from '../../../components/live-activity/spokenKey';
 import { numberMisses, offByMisses, spokenNumber, type KnownMiss } from '../../../components/live-activity/runtime/spokenMissContract';
 import { numberWordFor } from './countingBoardDomain';
-import { cap, isPairKind, isTeenKind, judgeSplit, teenTargetFor, type TenFrameItem } from './tenFrameDomain';
+import { cap, howWhat, isPairKind, isTeenKind, judgeSplit, teenTargetFor, type TenFrameItem } from './tenFrameDomain';
+import type { KnownWay } from '../../../components/live-activity/runtime/spokenWayContract';
+import { countWays, howKey, type CountWay } from '../../../service/math/howDidYouKnow';
 import type { FrameMiss } from './tenFrame.card';
 
 export { TEN_FRAME_MISSES, type FrameMiss, type SpokenFrameMiss, type TenFrameMiss } from './tenFrame.card';
 
 /** Challenge types whose catalog eval mode has a different name; every other type is its own mode. */
+/** A how item belongs to the mode of the item it explains. */
+export const evalModeForItem = (item: TenFrameItem): string => evalModeForKind(item.kind === 'how' ? item.howOf?.kind ?? 'build' : item.kind);
+
+/** The ways a child can have worked out the item a how item explains, the more structured first (`howDidYouKnow.ts`). */
+export function tenFrameWays(item: TenFrameItem): KnownWay[] {
+  const parent = item.howOf;
+  if (item.kind !== 'how' || !parent) return [];
+  const what = parent.scene?.many ?? 'counters';
+  const ways: Record<string, CountWay[]> = {
+    build: ['five_and_more', 'counted_each'],
+    subitize: ['saw_it', 'five_and_more', 'counted_each'],
+    make_ten: ['empty_spaces', 'five_and_more', 'counted_on', 'counted_each'],
+    build_teen: ['ten_and_more', 'counted_on', 'counted_each'],
+    add: ['ten_and_more', 'five_and_more', 'counted_on', 'counted_each'],
+    subtract: ['counted_back', 'saw_it', 'counted_each'],
+  };
+  return countWays(ways[parent.kind] ?? ['counted_each'], what);
+}
+
 export const evalModeForKind = (kind: TenFrameItem['kind']): string =>
   kind === 'split' ? 'decompose' : kind === 'add' || kind === 'subtract' ? 'operate' : kind;
 
@@ -65,7 +86,7 @@ export function frameMiss(item: TenFrameItem | null, work: { placed: number; yel
  * frame first, then the off-by misses. Quick look is the pilot's (qa/tutor-reports/spoken-miss/, empty boxes first).
  */
 export function tenFrameSpokenMisses(item: TenFrameItem): KnownMiss[] {
-  if (item.answerKind === 'gesture') return [];
+  if (item.answerKind === 'gesture' || item.kind === 'how') return [];
   const n = item.answer, size = item.capacity;
   switch (item.kind) {
     case 'subitize': return [...numberMisses(n, [{ id: 'empty_count', value: size - n,
@@ -98,6 +119,7 @@ const NOT_IT = 'A different number is not the answer, however close it is.';
  */
 export function tenFrameKey(item: TenFrameItem): SpokenKey | null {
   if (item.answerKind !== 'voice') return null;
+  if (item.kind === 'how') return howKey(howWhat(item));
   const word = numberWordFor(item.answer);
   const counted = `Counting aloud and ending on ${word} is that answer: the last number said tells the total.`;
   switch (item.kind) {
@@ -164,7 +186,11 @@ export function workspaceScene(item: TenFrameItem, view: TenFrameView): SceneOf 
       // The scene: the counters are drawn as this thing and the frame is this place.
       ...(item.scene ? { countersShownAs: item.scene.many, frameIs: item.scene.place } : {}),
       ...(item.pipStart != null ? { pipPut: item.pipStart } : {}),
-      constraints: item.pipStart != null
+      ...(item.kind === 'how' ? { explaining: howWhat(item) } : {}),
+      constraints: item.kind === 'how'
+        ? 'The item before is solved. The learner says how they worked it out; any honest way is right, in a few words '
+          + 'or by counting again out loud. Never say a way for them.'
+        : item.pipStart != null
         ? 'Pip put the counters at the start, and Pip has it wrong. The learner checks Pip\'s count and adds or takes off '
           + 'until there are the number asked for. Saying how many to add or take off answers the item.'
         : item.kind === 'subitize'

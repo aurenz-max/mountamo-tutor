@@ -18,7 +18,7 @@ export default function TenFrameLab() {
   const scene = params.get('scene') ?? 'eggs';
   const [runtime] = useState(() => new LiveLessonRuntime('ten-frame-lab', { maxSupportLevel: 3, allowAnswerExposure: true, allowSupportArtifacts: true }));
   const data: TenFrameData = {
-    instanceId: 'lab', title: 'Ten frame', gradeBand: 'K', mode: 'single', scene: scene === 'none' ? undefined : scene,
+    instanceId: 'lab', title: 'Ten frame', gradeBand: 'K', mode: 'single', scene: scene === 'none' ? undefined : scene, askHow: params.get('how') !== 'off',
     counters: { count: 0, color: 'red', positions: [] },
     challenges: [ch('b1', 'build', 4), ch('b2', 'build', 6), ch('b3', 'build', 7, { pipStart: 5 }), ch('b4', 'build', 3), ch('b5', 'build', 5, { pipStart: 7 })],
   };

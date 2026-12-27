@@ -8,6 +8,7 @@ import type { JudgedScriptItem, ResponseClassId } from '../../../hooks/judgedScr
 import type { SupportTier } from '../../../components/live-activity/supportFact';
 import { countWalk, numberWordFor } from './countingBoardDomain';
 import { thingsWord, type MathScene } from '../../../service/math/mathScenes';
+import { asksHowAfter } from '../../../service/math/howDidYouKnow';
 
 export type TenFrameItemKind =
   | 'build'
@@ -18,7 +19,9 @@ export type TenFrameItemKind =
   | 'decompose_teen'
   | 'build_pair'
   | 'add'
-  | 'subtract';
+  | 'subtract'
+  /** "How did you know?" after a solved item (`withHowSteps`): the child says how they worked out `howOf`. */
+  | 'how';
 export type TenFrameBand = 'K' | '1-2';
 
 /**
@@ -108,6 +111,39 @@ export interface TenFrameItem extends JudgedScriptItem {
    * adding or taking off until there are `answer`. Checking someone else's count is the step past making one's own.
    */
   pipStart?: number;
+  /** `how` only: the solved item the child explains. Its frame stays on screen. */
+  howOf?: TenFrameItem;
+}
+
+/** The kinds a "how did you know?" can follow: one number made or said. Two-colour splits have no one number to explain. */
+const HOW_KINDS: readonly TenFrameItemKind[] = ['build', 'subitize', 'make_ten', 'build_teen', 'add', 'subtract'];
+
+/**
+ * The session with its "how did you know?" items in place (`howDidYouKnow.ts`): after the second eligible item, then
+ * every third. Each is its own spoken item, right for any honest way, so the parent's own outcome is unchanged.
+ */
+export function withHowSteps(items: readonly TenFrameItem[]): TenFrameItem[] {
+  let nth = 0;
+  return items.flatMap(item => {
+    if (!HOW_KINDS.includes(item.kind) || !asksHowAfter(++nth)) return [item];
+    const how: TenFrameItem = { id: `${item.id}~how`, kind: 'how', answerKind: 'voice', responseClass: 'procedure_step',
+      action: 'explain', capacity: item.capacity, shown: item.shown, answer: item.answer, howOf: item,
+      ...(item.scene ? { scene: item.scene } : {}), ...(item.supportTier ? { supportTier: item.supportTier } : {}) };
+    return [item, how];
+  });
+}
+
+/** What a how item is about, as said: "the seven eggs", "how many more make ten". */
+export function howWhat(item: TenFrameItem): string {
+  const parent = item.howOf ?? item;
+  const things = (n: number) => (parent.scene ? thingsWord(parent.scene, n) : countersWord(n));
+  switch (parent.kind) {
+    case 'make_ten': return `how many more make ${numberWordFor(parent.capacity)}`;
+    case 'add': return `how many ${parent.scene?.many ?? 'counters'} there were altogether`;
+    case 'subtract': return `how many ${parent.scene?.many ?? 'counters'} were left`;
+    case 'build_teen': return `how to make ${numberWordFor(teenTotalFor(parent))}`;
+    default: return `that there were ${numberWordFor(parent.answer)} ${things(parent.answer)}`;
+  }
 }
 
 /** The kinds a scene's thing can stand in for: one colour, so no red-and-yellow ask needs a counter. */
@@ -203,6 +239,7 @@ export const responseClassFor = (
  *  interleave placing, filling, looking and operating, so "what to do" is not a
  *  static protocol a non-reader can look up (cvc-speller rule). */
 export const actionFor = (kind: TenFrameItemKind, band: TenFrameBand): string => {
+  if (kind === 'how') return 'explain';
   if (kind === 'make_ten') return band === 'K' ? 'fill' : 'complement';
   if (kind === 'add' || kind === 'subtract') return 'operate';
   if (kind === 'split') return 'split';
@@ -257,6 +294,8 @@ export const itemFromChallenge = (
   } as const;
 
   switch (ch.type) {
+    // Never a generated challenge: `withHowSteps` places it after a solved item.
+    case 'how': return null;
     case 'build': {
       // Gestural: the target is the QUESTION (spoken in the ask), the placement
       // is the answer — so the ≤20 bench does not bind, only the frame does.
@@ -431,6 +470,8 @@ export const scatterCells = (count: number, capacity: number, seedKey: string): 
 
 export const howToPlayFor = (item: TenFrameItem): string => {
   switch (item.kind) {
+    case 'how':
+      return 'Tell me how you worked it out. Any way is fine.';
     case 'build':
       return 'Tap the boxes to put counters on the frame. ';
     case 'subitize':
@@ -485,6 +526,10 @@ export const askFor = (item: TenFrameItem): string => {
   const place = scene?.place ?? 'the frame';
 
   switch (item.kind) {
+    case 'how':
+      // After the item closes, so the number is no longer the answer to anything. The way is the child's own.
+      // No "you got it": the item may have closed with help, and the tutor's own words carry the praise.
+      return `Tell me — how did you know ${howWhat(item).replace(/^that /, '')}?`;
     case 'build':
       // Pip's try is on the frame: the child counts it and fixes it. The target is public; Pip's count is on screen.
       if (item.pipStart != null) {
@@ -569,6 +614,9 @@ export const judgeTeen = (item: TenFrameItem, produced: number): TeenVerdict => 
  *  question itself. */
 const publicValuesFor = (item: TenFrameItem): number[] => {
   switch (item.kind) {
+    case 'how':
+      // The ask names the solved number; the answer is a way, not a number.
+      return [item.answer];
     case 'build':
       return [item.answer];
     case 'subitize':
@@ -630,6 +678,9 @@ export const tenFrameHarnessAnswers = (item: TenFrameItem): TenFrameHarnessAnswe
   };
 
   switch (item.kind) {
+    case 'how':
+      // Any honest way is right; the answer said again with nothing about how is not.
+      return { ...base, correct: 'I counted them one by one', plainWrong: "I don't know", leakTokens: [] };
     case 'split': {
       // The gesture number is HOW MANY TURN YELLOW. A correct child leaves both
       // colours on the board; the signature miss turns them ALL yellow, which
