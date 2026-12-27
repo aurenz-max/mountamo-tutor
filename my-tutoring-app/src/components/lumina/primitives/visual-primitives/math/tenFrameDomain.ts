@@ -7,6 +7,7 @@
 import type { JudgedScriptItem, ResponseClassId } from '../../../hooks/judgedScriptContract';
 import type { SupportTier } from '../../../components/live-activity/supportFact';
 import { countWalk, numberWordFor } from './countingBoardDomain';
+import { thingsWord, type MathScene } from '../../../service/math/mathScenes';
 
 export type TenFrameItemKind =
   | 'build'
@@ -100,7 +101,18 @@ export interface TenFrameItem extends JudgedScriptItem {
   splitOrdinal?: number;
   /** The lesson's support tier, stamped by the generator; when a model lever comes (`TEN_FRAME_LEVERS.support`). */
   supportTier?: SupportTier;
+  /** The lesson's scene (`mathScenes.ts`), on the one-colour kinds: the counters are its thing, the frame its place. */
+  scene?: MathScene;
+  /**
+   * `build` only: Pip's try. The frame opens with this many on it, never the target, and the child fixes it by
+   * adding or taking off until there are `answer`. Checking someone else's count is the step past making one's own.
+   */
+  pipStart?: number;
 }
+
+/** The kinds a scene's thing can stand in for: one colour, so no red-and-yellow ask needs a counter. */
+export const takesScene = (kind: TenFrameItemKind): boolean =>
+  kind !== 'split' && kind !== 'build_pair' && kind !== 'decompose_teen';
 
 // ── split: the pair is the answer, so it needs its own vocabulary ───────────
 
@@ -216,6 +228,8 @@ export interface TenFrameChallengeLike {
   addend1?: number;
   addend2?: number;
   supportTier?: SupportTier;
+  /** `build` only: how many Pip put on the frame (see `TenFrameItem.pipStart`). */
+  pipStart?: number;
 }
 
 /**
@@ -247,6 +261,11 @@ export const itemFromChallenge = (
       // Gestural: the target is the QUESTION (spoken in the ask), the placement
       // is the answer — so the ≤20 bench does not bind, only the frame does.
       if (!int(ch.targetCount) || ch.targetCount < 1 || ch.targetCount > capacity) return null;
+      // Pip's try must be wrong and must fit; anything else is a plain build.
+      const pip = ch.pipStart;
+      if (int(pip) && pip >= 1 && pip <= capacity && pip !== ch.targetCount) {
+        return { ...base, shown: pip, answer: ch.targetCount, pipStart: pip };
+      }
       return { ...base, shown: 0, answer: ch.targetCount };
     }
     case 'subitize': {
@@ -335,11 +354,12 @@ export const itemFromChallenge = (
  */
 export const itemsFromChallenges = (
   challenges: readonly TenFrameChallengeLike[],
-  ctx: { capacity: number; band: TenFrameBand },
+  ctx: { capacity: number; band: TenFrameBand; scene?: MathScene },
 ): TenFrameItem[] => {
   const items = challenges
     .map((ch) => itemFromChallenge(ch, ctx))
     .filter((item): item is TenFrameItem => item !== null);
+  if (ctx.scene) for (const item of items) if (takesScene(item.kind)) item.scene = ctx.scene;
 
   // Per kind and total: a `build_pair` of five and a `split` of five keep their own ledgers.
   const seenPerTotal = new Map<string, number>();
@@ -457,18 +477,28 @@ export const askFor = (item: TenFrameItem): string => {
   const answerWord = numberWordFor(item.answer);
   const shownWord = numberWordFor(item.shown);
   const capWord = numberWordFor(item.capacity);
+  // A scene says the thing and its place; without one the counters go on the frame.
+  const scene = item.scene;
+  const things = (n: number) => (scene ? thingsWord(scene, n) : countersWord(n));
+  const many = scene?.many ?? 'counters';
+  const into = scene?.into ?? 'on the frame';
+  const place = scene?.place ?? 'the frame';
 
   switch (item.kind) {
     case 'build':
-      return `Put ${answerWord} ${countersWord(item.answer)} on the frame. Your turn.`;
+      // Pip's try is on the frame: the child counts it and fixes it. The target is public; Pip's count is on screen.
+      if (item.pipStart != null) {
+        return `Pip tried to put ${answerWord} ${things(item.answer)} ${into}. Your turn — check Pip's ${many} and fix it so there are ${answerWord}.`;
+      }
+      return `Put ${answerWord} ${things(item.answer)} ${into}. Your turn.`;
     case 'subitize':
       // Past tense on purpose: by the time this is answered the counters are
       // hidden (R4). Nothing here names a quantity.
-      return 'Eyes ready — watch the frame! Your turn. How many counters did you see?';
+      return `Eyes ready — watch ${place}! Your turn. How many ${many} did you see?`;
     case 'make_ten':
       return item.answerKind === 'gesture'
-        ? `There are ${shownWord} ${countersWord(item.shown)} on the frame. Your turn — fill it up.`
-        : `There are ${shownWord} ${countersWord(item.shown)} on the frame. Your turn. How many more counters make ${capWord}?`;
+        ? `There are ${shownWord} ${things(item.shown)} ${into}. Your turn — fill it up.`
+        : `There are ${shownWord} ${things(item.shown)} ${into}. Your turn. How many more ${many} make ${capWord}?`;
     case 'split':
       // The TOTAL is public — the ask states it, so hearing it back is not a
       // leak. The PARTS never appear in the tutor's mouth before the verdict.
@@ -485,7 +515,9 @@ export const askFor = (item: TenFrameItem): string => {
       // ten, and saying so is the whole of K.NBT.1's "ten ones". The ONES are
       // the answer and never appear before the verdict.
       const totalWord = numberWordFor(item.teenTotal ?? item.answer + TEEN_TEN);
-      return `The top frame is full. That is ten. Your turn — make ${totalWord}.`;
+      return scene
+        ? `The top ${scene.place.replace(/^the /, '')} is full. That is ten ${scene.many}. Your turn — make ${totalWord}.`
+        : `The top frame is full. That is ten. Your turn — make ${totalWord}.`;
     }
     case 'decompose_teen':
       // Both numbers here are the QUESTION: the total is on screen and stated,
@@ -493,9 +525,13 @@ export const askFor = (item: TenFrameItem): string => {
       // how many are LEFT — the ones — which is what the affirmation names.
       return `Here are ${answerWord} counters, all mixed up. Your turn — turn ten of them yellow.`;
     case 'add':
-      return `${cap(numberWordFor(item.addend1 ?? 0))} plus ${numberWordFor(item.addend2 ?? 0)}. Your turn. How many altogether?`;
+      return scene
+        ? `${cap(numberWordFor(item.addend1 ?? 0))} ${things(item.addend1 ?? 0)}, then ${numberWordFor(item.addend2 ?? 0)} more. Your turn. How many ${many} altogether?`
+        : `${cap(numberWordFor(item.addend1 ?? 0))} plus ${numberWordFor(item.addend2 ?? 0)}. Your turn. How many altogether?`;
     case 'subtract':
-      return `${cap(shownWord)} ${countersWord(item.shown)}. Take away ${numberWordFor(item.removed ?? 0)}. Your turn. How many are left?`;
+      return scene
+        ? `${cap(shownWord)} ${things(item.shown)} ${into}. Take away ${numberWordFor(item.removed ?? 0)}. Your turn. How many ${many} are left?`
+        : `${cap(shownWord)} ${countersWord(item.shown)}. Take away ${numberWordFor(item.removed ?? 0)}. Your turn. How many are left?`;
   }
 };
 

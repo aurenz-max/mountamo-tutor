@@ -69,7 +69,8 @@ const isOperate = (item: TenFrameItem) => OPERATE.includes(item.kind);
 
 /** One simpler item of the same mode, with the practice id, or null when the build gates drop it. */
 function simpler(item: TenFrameItem, band: TenFrameBand, ch: Omit<TenFrameChallengeLike, 'id'>): TenFrameItem | null {
-  return itemsFromChallenges([{ ...ch, id: `${item.id}~smaller` }], { capacity: item.capacity, band })[0] ?? null;
+  // The easier item keeps the lesson's scene: eggs stay eggs. It is the child's own build, never Pip's try.
+  return itemsFromChallenges([{ ...ch, id: `${item.id}~smaller` }], { capacity: item.capacity, band, scene: item.scene })[0] ?? null;
 }
 
 /** About half first, then smaller, then up to one below `n`; at least `floor`. */
