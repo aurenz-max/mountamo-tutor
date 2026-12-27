@@ -295,3 +295,34 @@ it.each([[7, 5], [5, 7]])("Pip's try: the frame opens with Pip's %i, and fixing 
   h.tap(...fix); h.settle();
   expect(h.state().task!.evidence.correctness).toBe('correct');
 });
+
+// USER 2026-12-27: "how did you know?" follows the second solved item. The frame stays as the learner left it, the
+// spoken_way observer names the way, the credited attempt records it, and the talk is never scored.
+it('how did you know: asked after the second build, on the same frame, recorded with its way and not scored', async () => {
+  seam.evaluationContext = { lesson: 'test' };
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('observe-spoken-way')
+    ? { ok: true, json: async () => ({ way: 'five_and_more', reading: 'five_and_more', p: 0.9, accepted: true, reason: 'said five and two', ms: 5 }) }
+    : Promise.reject(new Error('offline'))));
+  const challenges = [challenge('b1', 'build', 3), challenge('b2', 'build', 7)];
+  expect(tenFrameItems({ challenges, mode: 'single', gradeBand: 'K', askHow: true }).map(i => i.id)).toEqual(['b1', 'b2', 'b2~how']);
+  const h = mount('build', challenges, 'K', { scene: 'eggs', askHow: true });
+  h.tap(0, 1, 2); h.settle(); h.dispatch('advance'); h.confirmVisible();
+  h.tap(0, 1, 2, 3, 4, 5, 6); h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('correct');
+  h.dispatch('advance'); h.confirmVisible();
+  expect(h.state().task!.itemId).toBe('b2~how');
+  expect(h.state().task!.prompt ?? JSON.stringify(h.state().task)).toMatch(/how did you know there were seven eggs/);
+  // The seven eggs stay on the frame to talk about, and a tap cannot change them.
+  expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(7);
+  h.tap(7);
+  expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(7);
+  h.say('I saw five and then two more');
+  await act(async () => { for (let tick = 0; tick < 20; tick++) await Promise.resolve(); });
+  h.feedback('correct', 'advance'); h.confirmVisible();
+  await flushScoring();
+  expect(seam.submit).toHaveBeenCalledOnce();
+  const [passed, , metrics, work] = seam.submit.mock.calls[0];
+  expect([passed, metrics.challengesTotal, metrics.challengesCompleted]).toEqual([true, 2, 2]);
+  const how = work.teachingAttempts.find((a: any) => a.itemId === 'b2~how');
+  expect(how).toMatchObject({ correct: true, way: 'five_and_more' });
+});
