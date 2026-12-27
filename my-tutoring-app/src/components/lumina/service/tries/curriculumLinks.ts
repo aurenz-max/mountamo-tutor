@@ -61,7 +61,7 @@ export function subskillsFor(about: readonly string[]): string[] {
   return game.length ? game : Array.from(new Set(about.flatMap(subskillsOf)));
 }
 
-const LINKED = new Set<string>([
+export const LINKED = new Set<string>([
   ...Object.values(GAME_LINKS), ...Object.values(LETTER_GROUP).flat(), ...Object.values(READ_VOWEL), ...Object.values(BUILD_VOWEL),
   ...['letter:pair:a', 'letter:starts:a', 'sound:first', 'sound:middle', 'sound:last', 'number:count:5', 'number:count:10', 'number:give:5', 'number:numeral:5',
     'number:trace:5', 'number:order:5', 'number:add:5', 'number:parts:5', 'number:take:5'].flatMap(subskillsOf),

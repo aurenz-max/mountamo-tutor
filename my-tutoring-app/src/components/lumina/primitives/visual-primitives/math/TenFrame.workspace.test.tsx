@@ -41,12 +41,12 @@ afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 const challenge = (id: string, type: TenFrameChallenge['type'], targetCount: number, extra: Partial<TenFrameChallenge> = {}): TenFrameChallenge =>
   ({ id, type, targetCount, instruction: 'Use the frame.', hint: '', narration: '', ...extra });
 
-function mount(evalMode: string, challenges: TenFrameChallenge[], gradeBand: 'K' | '1-2' = 'K') {
+function mount(evalMode: string, challenges: TenFrameChallenge[], gradeBand: 'K' | '1-2' = 'K', extra: Partial<TenFrameData> = {}) {
   const runtime = new LiveLessonRuntime('test', { allowSupportArtifacts: true, allowAnswerExposure: true, maxSupportLevel: 3 });
   const sent: any[] = [];
   const transport = new RuntimeTransport(runtime, m => sent.push(m));
   const data: TenFrameData = { instanceId: 'frame', title: 'Frame', gradeBand, counters: { count: 0, color: 'red', positions: [] },
-    mode: challenges.some(c => c.type.endsWith('_teen')) ? 'double' : 'single', challenges };
+    mode: challenges.some(c => c.type.endsWith('_teen')) ? 'double' : 'single', challenges, ...extra };
   const tree = () => <LiveRuntimeContext.Provider value={runtime}><LiveRuntimeSurface runtime={runtime}>
     <TenFrame data={data} runtimePlanItemId="plan-frame" runtimeEvalMode={evalMode} />
   </LiveRuntimeSurface></LiveRuntimeContext.Provider>;
@@ -270,4 +270,28 @@ it('operate: the frame is a working surface with no count readout, which would b
   expect(h.counters()).toBe(3);
   expect(h.state().task!.evidence.attemptNumber).toBe(0);
   expect(h.view.container.querySelector('[data-lever="running-count"]')).toBeNull();
+});
+
+// USER 2026-12-27 (elevate the old number tools): a scene's thing stands in for the counters, and Pip's try is fixed.
+it('a scene draws its thing in place of counters and the ask says where they go', () => {
+  const h = mount('build', [challenge('b1', 'build', 3)], 'K', { scene: 'eggs' });
+  expect(tenFrameItems({ challenges: [challenge('b1', 'build', 3)], mode: 'single', gradeBand: 'K', scene: 'eggs' })[0].scene?.id).toBe('eggs');
+  h.tap(0, 1, 2);
+  expect(h.counters()).toBe(0);
+  expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(3);
+  h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('correct');
+});
+
+it.each([[7, 5], [5, 7]])("Pip's try: the frame opens with Pip's %i, and fixing it to %i is right", (pip, target) => {
+  const h = mount('build', [challenge('p1', 'build', target, { pipStart: pip })], 'K', { scene: 'cars' });
+  expect(h.view.container.querySelectorAll('image[data-thing="cars"]').length).toBe(pip);
+  // One step the wrong way is checked wrong, then a right fix is checked right.
+  if (pip > target) h.tap(pip - 1, pip - 2, pip - 3); else h.tap(pip, pip + 1, pip + 2);
+  h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('incorrect');
+  h.dispatch('retry');
+  const fix = pip > target ? Array.from({ length: pip - target }, (_, i) => pip - 1 - i) : Array.from({ length: target - pip }, (_, i) => pip + i);
+  h.tap(...fix); h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('correct');
 });
