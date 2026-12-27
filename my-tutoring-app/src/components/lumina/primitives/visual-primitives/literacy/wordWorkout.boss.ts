@@ -11,7 +11,7 @@ import { wordWorkoutCard, type SpokenWordWorkoutMiss, type WordWorkoutMiss } fro
 import { lessonVowels, practiceFor, WORD_WORKOUT_LEVERS } from './wordWorkoutLevers';
 import {
   askFor, challengeAskable, itemsFromChallenges, wordWorkoutGiven, wordWorkoutHarnessAnswers, wordWorkoutKey,
-  wordWorkoutSpokenMisses, type WordWorkoutItem,
+  wordWorkoutSpokenMisses, wordWorkoutStep, type WordWorkoutItem,
 } from './wordWorkoutDomain';
 
 /** The session's items, built through the family's own gates (an unaskable challenge is dropped). */
@@ -24,7 +24,7 @@ export const validateWordWorkoutData = (value: unknown) => validateChallengePool
   c => !!c && challengeAskable(c),
   { pool: 'Generated word workout has invalid lesson content.', item: 'A word workout challenge cannot be asked.' });
 
-export const wordWorkoutBoss = spokenBoss<WordWorkoutData, WordWorkoutItem, WordWorkoutMiss | SpokenWordWorkoutMiss>({
+const spoken = spokenBoss<WordWorkoutData, WordWorkoutItem, WordWorkoutMiss | SpokenWordWorkoutMiss>({
   card: wordWorkoutCard,
   validate: validateWordWorkoutData,
   items: wordWorkoutItems,
@@ -62,3 +62,12 @@ export const wordWorkoutBoss = spokenBoss<WordWorkoutData, WordWorkoutItem, Word
     },
   },
 });
+
+/** The spoken preset, plus a choice between two printed words taking a touch too (`wordWorkoutStep`). */
+export const wordWorkoutBoss = {
+  ...spoken,
+  stepOf: wordWorkoutStep,
+  assignment: (item: WordWorkoutItem) => ({
+    ...spoken.assignment(item), ...(wordWorkoutStep(item) === 'said_or_touched' ? { acceptsGesture: true } : {}),
+  }),
+};

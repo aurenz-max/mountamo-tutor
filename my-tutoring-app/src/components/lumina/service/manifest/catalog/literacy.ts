@@ -1278,7 +1278,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
     ...bossEntry(wordWorkoutCard),
     description:
       'Live CVC word reading with a spoken tutor, who teaches in its own words; the activity checks each picture '
-      + 'tap. THE PRINT IS DECODED COLD AND '
+      + 'tap, and a tap on one of two printed words where the child chooses between them. THE PRINT IS DECODED COLD AND '
       + 'MOST ANSWERS ARE SPOKEN: the child READS two printed words and SAYS the real one (Real or Silly?), reads '
       + 'each word of a one-letter-change chain OUT LOUD (Word Chain), and READS a decodable sentence ALOUD before '
       + 'SAYING the answer to a question about it (Read It). It also extends decoding beyond isolated CVC: the '
@@ -1323,7 +1323,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
         beta: 2.5,
         scaffoldingMode: 1,
         challengeTypes: ['real-vs-nonsense'],
-        description: 'Read both printed words and SAY the real one aloud. The guess floor is gone with the tap; β raised for unaided production.',
+        description: 'Read both printed words and SAY the real one aloud, or tap its card.',
       },
       {
         evalMode: 'picture_match',
