@@ -7,6 +7,8 @@
 import type { JudgedScriptItem, ResponseClassId } from '../../../hooks/judgedScriptContract';
 import type { SupportTier } from '../../../components/live-activity/supportFact';
 import { countWalk, numberWordFor } from './countingBoardDomain';
+import { thingsWord, type MathScene } from '../../../service/math/mathScenes';
+import { asksHowAfter } from '../../../service/math/howDidYouKnow';
 
 export type TenFrameItemKind =
   | 'build'
@@ -17,7 +19,9 @@ export type TenFrameItemKind =
   | 'decompose_teen'
   | 'build_pair'
   | 'add'
-  | 'subtract';
+  | 'subtract'
+  /** "How did you know?" after a solved item (`withHowSteps`): the child says how they worked out `howOf`. */
+  | 'how';
 export type TenFrameBand = 'K' | '1-2';
 
 /**
@@ -100,7 +104,51 @@ export interface TenFrameItem extends JudgedScriptItem {
   splitOrdinal?: number;
   /** The lesson's support tier, stamped by the generator; when a model lever comes (`TEN_FRAME_LEVERS.support`). */
   supportTier?: SupportTier;
+  /** The lesson's scene (`mathScenes.ts`), on the one-colour kinds: the counters are its thing, the frame its place. */
+  scene?: MathScene;
+  /**
+   * `build` only: Pip's try. The frame opens with this many on it, never the target, and the child fixes it by
+   * adding or taking off until there are `answer`. Checking someone else's count is the step past making one's own.
+   */
+  pipStart?: number;
+  /** `how` only: the solved item the child explains. Its frame stays on screen. */
+  howOf?: TenFrameItem;
 }
+
+/** The kinds a "how did you know?" can follow: one number made or said. Two-colour splits have no one number to explain. */
+const HOW_KINDS: readonly TenFrameItemKind[] = ['build', 'subitize', 'make_ten', 'build_teen', 'add', 'subtract'];
+
+/**
+ * The session with its "how did you know?" items in place (`howDidYouKnow.ts`): after the second eligible item, then
+ * every third. Each is its own spoken item, right for any honest way, so the parent's own outcome is unchanged.
+ */
+export function withHowSteps(items: readonly TenFrameItem[]): TenFrameItem[] {
+  let nth = 0;
+  return items.flatMap(item => {
+    if (!HOW_KINDS.includes(item.kind) || !asksHowAfter(++nth)) return [item];
+    const how: TenFrameItem = { id: `${item.id}~how`, kind: 'how', answerKind: 'voice', responseClass: 'procedure_step',
+      action: 'explain', capacity: item.capacity, shown: item.shown, answer: item.answer, howOf: item,
+      ...(item.scene ? { scene: item.scene } : {}), ...(item.supportTier ? { supportTier: item.supportTier } : {}) };
+    return [item, how];
+  });
+}
+
+/** What a how item is about, as said: "the seven eggs", "how many more make ten". */
+export function howWhat(item: TenFrameItem): string {
+  const parent = item.howOf ?? item;
+  const things = (n: number) => (parent.scene ? thingsWord(parent.scene, n) : countersWord(n));
+  switch (parent.kind) {
+    case 'make_ten': return `how many more make ${numberWordFor(parent.capacity)}`;
+    case 'add': return `how many ${parent.scene?.many ?? 'counters'} there were altogether`;
+    case 'subtract': return `how many ${parent.scene?.many ?? 'counters'} were left`;
+    case 'build_teen': return `how to make ${numberWordFor(teenTotalFor(parent))}`;
+    default: return `that there were ${numberWordFor(parent.answer)} ${things(parent.answer)}`;
+  }
+}
+
+/** The kinds a scene's thing can stand in for: one colour, so no red-and-yellow ask needs a counter. */
+export const takesScene = (kind: TenFrameItemKind): boolean =>
+  kind !== 'split' && kind !== 'build_pair' && kind !== 'decompose_teen';
 
 // ── split: the pair is the answer, so it needs its own vocabulary ───────────
 
@@ -191,6 +239,7 @@ export const responseClassFor = (
  *  interleave placing, filling, looking and operating, so "what to do" is not a
  *  static protocol a non-reader can look up (cvc-speller rule). */
 export const actionFor = (kind: TenFrameItemKind, band: TenFrameBand): string => {
+  if (kind === 'how') return 'explain';
   if (kind === 'make_ten') return band === 'K' ? 'fill' : 'complement';
   if (kind === 'add' || kind === 'subtract') return 'operate';
   if (kind === 'split') return 'split';
@@ -216,6 +265,8 @@ export interface TenFrameChallengeLike {
   addend1?: number;
   addend2?: number;
   supportTier?: SupportTier;
+  /** `build` only: how many Pip put on the frame (see `TenFrameItem.pipStart`). */
+  pipStart?: number;
 }
 
 /**
@@ -243,10 +294,17 @@ export const itemFromChallenge = (
   } as const;
 
   switch (ch.type) {
+    // Never a generated challenge: `withHowSteps` places it after a solved item.
+    case 'how': return null;
     case 'build': {
       // Gestural: the target is the QUESTION (spoken in the ask), the placement
       // is the answer — so the ≤20 bench does not bind, only the frame does.
       if (!int(ch.targetCount) || ch.targetCount < 1 || ch.targetCount > capacity) return null;
+      // Pip's try must be wrong and must fit; anything else is a plain build.
+      const pip = ch.pipStart;
+      if (int(pip) && pip >= 1 && pip <= capacity && pip !== ch.targetCount) {
+        return { ...base, shown: pip, answer: ch.targetCount, pipStart: pip };
+      }
       return { ...base, shown: 0, answer: ch.targetCount };
     }
     case 'subitize': {
@@ -335,11 +393,12 @@ export const itemFromChallenge = (
  */
 export const itemsFromChallenges = (
   challenges: readonly TenFrameChallengeLike[],
-  ctx: { capacity: number; band: TenFrameBand },
+  ctx: { capacity: number; band: TenFrameBand; scene?: MathScene },
 ): TenFrameItem[] => {
   const items = challenges
     .map((ch) => itemFromChallenge(ch, ctx))
     .filter((item): item is TenFrameItem => item !== null);
+  if (ctx.scene) for (const item of items) if (takesScene(item.kind)) item.scene = ctx.scene;
 
   // Per kind and total: a `build_pair` of five and a `split` of five keep their own ledgers.
   const seenPerTotal = new Map<string, number>();
@@ -411,6 +470,8 @@ export const scatterCells = (count: number, capacity: number, seedKey: string): 
 
 export const howToPlayFor = (item: TenFrameItem): string => {
   switch (item.kind) {
+    case 'how':
+      return 'Tell me how you worked it out. Any way is fine.';
     case 'build':
       return 'Tap the boxes to put counters on the frame. ';
     case 'subitize':
@@ -457,18 +518,32 @@ export const askFor = (item: TenFrameItem): string => {
   const answerWord = numberWordFor(item.answer);
   const shownWord = numberWordFor(item.shown);
   const capWord = numberWordFor(item.capacity);
+  // A scene says the thing and its place; without one the counters go on the frame.
+  const scene = item.scene;
+  const things = (n: number) => (scene ? thingsWord(scene, n) : countersWord(n));
+  const many = scene?.many ?? 'counters';
+  const into = scene?.into ?? 'on the frame';
+  const place = scene?.place ?? 'the frame';
 
   switch (item.kind) {
+    case 'how':
+      // After the item closes, so the number is no longer the answer to anything. The way is the child's own.
+      // No "you got it": the item may have closed with help, and the tutor's own words carry the praise.
+      return `Tell me — how did you know ${howWhat(item).replace(/^that /, '')}?`;
     case 'build':
-      return `Put ${answerWord} ${countersWord(item.answer)} on the frame. Your turn.`;
+      // Pip's try is on the frame: the child counts it and fixes it. The target is public; Pip's count is on screen.
+      if (item.pipStart != null) {
+        return `Pip tried to put ${answerWord} ${things(item.answer)} ${into}. Your turn — check Pip's ${many} and fix it so there are ${answerWord}.`;
+      }
+      return `Put ${answerWord} ${things(item.answer)} ${into}. Your turn.`;
     case 'subitize':
       // Past tense on purpose: by the time this is answered the counters are
       // hidden (R4). Nothing here names a quantity.
-      return 'Eyes ready — watch the frame! Your turn. How many counters did you see?';
+      return `Eyes ready — watch ${place}! Your turn. How many ${many} did you see?`;
     case 'make_ten':
       return item.answerKind === 'gesture'
-        ? `There are ${shownWord} ${countersWord(item.shown)} on the frame. Your turn — fill it up.`
-        : `There are ${shownWord} ${countersWord(item.shown)} on the frame. Your turn. How many more counters make ${capWord}?`;
+        ? `There are ${shownWord} ${things(item.shown)} ${into}. Your turn — fill it up.`
+        : `There are ${shownWord} ${things(item.shown)} ${into}. Your turn. How many more ${many} make ${capWord}?`;
     case 'split':
       // The TOTAL is public — the ask states it, so hearing it back is not a
       // leak. The PARTS never appear in the tutor's mouth before the verdict.
@@ -485,7 +560,9 @@ export const askFor = (item: TenFrameItem): string => {
       // ten, and saying so is the whole of K.NBT.1's "ten ones". The ONES are
       // the answer and never appear before the verdict.
       const totalWord = numberWordFor(item.teenTotal ?? item.answer + TEEN_TEN);
-      return `The top frame is full. That is ten. Your turn — make ${totalWord}.`;
+      return scene
+        ? `The top ${scene.place.replace(/^the /, '')} is full. That is ten ${scene.many}. Your turn — make ${totalWord}.`
+        : `The top frame is full. That is ten. Your turn — make ${totalWord}.`;
     }
     case 'decompose_teen':
       // Both numbers here are the QUESTION: the total is on screen and stated,
@@ -493,9 +570,13 @@ export const askFor = (item: TenFrameItem): string => {
       // how many are LEFT — the ones — which is what the affirmation names.
       return `Here are ${answerWord} counters, all mixed up. Your turn — turn ten of them yellow.`;
     case 'add':
-      return `${cap(numberWordFor(item.addend1 ?? 0))} plus ${numberWordFor(item.addend2 ?? 0)}. Your turn. How many altogether?`;
+      return scene
+        ? `${cap(numberWordFor(item.addend1 ?? 0))} ${things(item.addend1 ?? 0)}, then ${numberWordFor(item.addend2 ?? 0)} more. Your turn. How many ${many} altogether?`
+        : `${cap(numberWordFor(item.addend1 ?? 0))} plus ${numberWordFor(item.addend2 ?? 0)}. Your turn. How many altogether?`;
     case 'subtract':
-      return `${cap(shownWord)} ${countersWord(item.shown)}. Take away ${numberWordFor(item.removed ?? 0)}. Your turn. How many are left?`;
+      return scene
+        ? `${cap(shownWord)} ${things(item.shown)} ${into}. Take away ${numberWordFor(item.removed ?? 0)}. Your turn. How many ${many} are left?`
+        : `${cap(shownWord)} ${countersWord(item.shown)}. Take away ${numberWordFor(item.removed ?? 0)}. Your turn. How many are left?`;
   }
 };
 
@@ -533,6 +614,9 @@ export const judgeTeen = (item: TenFrameItem, produced: number): TeenVerdict => 
  *  question itself. */
 const publicValuesFor = (item: TenFrameItem): number[] => {
   switch (item.kind) {
+    case 'how':
+      // The ask names the solved number; the answer is a way, not a number.
+      return [item.answer];
     case 'build':
       return [item.answer];
     case 'subitize':
@@ -594,6 +678,9 @@ export const tenFrameHarnessAnswers = (item: TenFrameItem): TenFrameHarnessAnswe
   };
 
   switch (item.kind) {
+    case 'how':
+      // Any honest way is right; the answer said again with nothing about how is not.
+      return { ...base, correct: 'I counted them one by one', plainWrong: "I don't know", leakTokens: [] };
     case 'split': {
       // The gesture number is HOW MANY TURN YELLOW. A correct child leaves both
       // colours on the board; the signature miss turns them ALL yellow, which

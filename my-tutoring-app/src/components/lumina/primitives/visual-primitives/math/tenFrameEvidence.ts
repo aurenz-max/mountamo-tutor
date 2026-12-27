@@ -22,10 +22,15 @@ const n = (v: number) => `${numberWordFor(v)} (${v})`;
 const counters = (v: number) => `${v} ${v === 1 ? 'counter' : 'counters'}`;
 
 /** The task and key of one item, stated from its own fields. Facts only; no error is named. */
-export function tenFrameTask(item: TenFrameItem, response: Pick<TenFrameResponse, 'equationShown' | 'countShown' | 'reshows'> = {}) {
+export function tenFrameTask(item: TenFrameItem, response: Pick<TenFrameResponse, 'equationShown' | 'countShown' | 'reshows'> = {}): { challenge: string; expected: string } {
   const frame = item.capacity === 20 ? 'a double frame of 20' : 'a frame of 10';
   const count = response.countShown ? ' A running count of the counters on the frame was on screen.' : '';
   switch (item.kind) {
+    case 'how': {
+      const parent: { challenge: string } | undefined = item.howOf ? tenFrameTask(item.howOf) : undefined;
+      return { challenge: `After solving this item (${parent?.challenge ?? 'the item before'}), the tutor asked how the learner knew; say how you worked it out.`,
+        expected: 'Any honest account of how: what they counted, saw or did.' };
+    }
     case 'build':
       return { challenge: `An empty ${frame.slice(2)}; the tutor asked for ${counters(item.answer)} and the learner places them.${count}`,
         expected: `${counters(item.answer)} on the frame.` };
@@ -99,6 +104,7 @@ const EXPECTED: Record<TenFrameItemKind, string> = {
   build_pair: 'The number made on an empty frame from red and yellow counters, both colours, a different pair each time the same total comes back.',
   add: 'The number altogether: the first number plus the second.',
   subtract: 'The number left: the start minus the number taken away.',
+  how: 'An honest account of how the learner worked out the item before: what they counted, saw or did.',
 };
 
 const SESSION: Record<TenFrameItemKind, string> = {
@@ -111,6 +117,7 @@ const SESSION: Record<TenFrameItemKind, string> = {
   build_pair: 'the frame is empty and the learner makes the number from red and yellow counters, a different pair each time',
   add: 'the tutor says an addition and the learner says how many altogether',
   subtract: 'the tutor says a take-away and the learner says how many are left',
+  how: 'after a solved item the tutor asks how the learner knew, and the learner says how they worked it out',
 };
 
 /**

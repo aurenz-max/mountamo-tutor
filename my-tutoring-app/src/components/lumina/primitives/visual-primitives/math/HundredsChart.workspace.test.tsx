@@ -16,6 +16,9 @@ import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContrac
 import { workspaceBinding } from '../../../components/live-activity/lessonWorkspacePlan';
 import { getComponentById } from '../../../service/manifest/catalog';
 import type { HundredsChartChallenge } from './HundredsChart';
+import { buildPipTry, hundredsChartHarnessInputs, pipTry, type PipSlip } from './hundredsChartWorkspace';
+import { practiceItem } from './hundredsChartLevers';
+import { stampPipTries } from '../../../service/math/generate-hundreds-chart';
 
 beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
@@ -100,4 +103,81 @@ it('the tutor is told what is drawn: the board, the highlighted numbers and the 
 it('the adapter refuses a choice challenge whose choices lack the answer', () => {
   expect(() => LIVE_ADAPTERS['hundreds-chart'].validate(chart([{ ...CHALLENGES.find_skip_value, options: ['1', '5'] }]))).toThrow();
   expect(() => LIVE_ADAPTERS['hundreds-chart'].validate(chart([{ ...CHALLENGES.complete_sequence, correctCells: [2, 4] }]))).toThrow();
+});
+
+// USER 2026-12-27 (elevate the old number tools): Pip's try opens on the chart, a known slip, and the child fixes it.
+const pipItem = (c: HundredsChartChallenge, slip: PipSlip): HundredsChartChallenge =>
+  ({ ...c, pipCells: buildPipTry(c, slip)!, pipSlip: slip, instruction: `${c.instruction} Pip tried it first.` });
+const by = (sv: number, from: number, to: number) => Array.from({ length: Math.floor((to - from) / sv) + 1 }, (_, i) => from + i * sv);
+/** The slip, the item, what the right fix takes off and taps on, and a fix the wrong way. */
+const PIP_CASES: [PipSlip, HundredsChartChallenge, number[], number[], number[]][] = [
+  // by 2s: Pip counts the jump onto row two as a hop (10, 11); the fix takes 11 off and taps 12.
+  ['row_end', { ...base, id: 'p1', type: 'highlight_sequence', instruction: 'Tap the count by 2s.', givenCells: [], correctCells: by(2, 2, 30) }, [11], [12],
+    // Wrong way: takes 11 off but leaves the gap.
+    [11]],
+  // by 10s from 3: Pip moves one right for ten more (13, 14); the fix takes 14 off and taps 23.
+  ['one_right', { ...base, id: 'p2', type: 'complete_sequence', skipValue: 10, startNumber: 3, instruction: 'Tap the rest.', givenCells: [3, 13], correctCells: [23] }, [14], [23],
+    // Wrong way: keeps Pip's 14 and counts on from it to 24.
+    [24]],
+  // by 5s: Pip leaves out 10, where the tens change; the fix taps 10.
+  ['skipped', { ...base, id: 'p3', type: 'highlight_sequence', skipValue: 5, startNumber: 5, instruction: 'Tap the count by 5s.', givenCells: [], correctCells: by(5, 5, 30) }, [], [10],
+    // Wrong way: taps 11, one past the missing number.
+    [11]],
+];
+const pipChart = (c: HundredsChartChallenge) => ({ title: 'Skip counting', gridMax: 30, gradeBand: '1', challenges: [c] });
+const pipShown = (h: ReturnType<typeof mountWorkspace>) => Array.from(h.view.container.querySelectorAll('[data-pip-try]'))
+  .map(el => Number(el.getAttribute('data-cell'))).sort((a, b) => a - b);
+
+it.each(PIP_CASES)("Pip's try (%s): the chart opens with Pip's numbers; a wrong fix is checked wrong, the right fix right",
+  (slip, plain, takeOff, tapOn, wrongFix) => {
+    const c = pipItem(plain, slip);
+    expect(pipTry(c, 30)).toEqual(c.pipCells);
+    const h = mountWorkspace({ primitiveId: 'hundreds-chart', evalMode: c.type, data: pipChart(c) });
+    // The opening state is Pip's try, and the tutor is told Pip did it, as a kind of slip and never the number.
+    expect(pipShown(h)).toEqual([...c.pipCells!].sort((a, b) => a - b));
+    expect(h.state().task!.demand).toMatchObject({ pipTapped: c.pipCells!.join(', '), pipMistake: expect.any(String) });
+    expect(String((h.state().task!.demand as Record<string, unknown>).constraints)).toMatch(/Pip tapped the numbers/);
+    // Checking Pip's try as it is, and then a fix the wrong way, are both wrong.
+    h.press('Check Answer');
+    expect(h.state().task!.evidence.correctness).toBe('incorrect');
+    h.dispatch('retry');
+    expect(pipShown(h)).toEqual([...c.pipCells!].sort((a, b) => a - b));
+    for (const n of wrongFix) h.touch(`cell-${n}`);
+    h.press('Check Answer');
+    expect(h.state().task!.evidence.correctness).toBe('incorrect');
+    // Try again puts Pip's try back; the right fix is checked right by the chart's own check.
+    h.dispatch('retry');
+    for (const n of [...takeOff, ...tapOn]) h.touch(`cell-${n}`);
+    h.press('Check Answer');
+    expect(h.state().task!.evidence.correctness).toBe('correct');
+  });
+
+it.each(PIP_CASES)("Pip's try (%s): the harness plays a wrong fix and a right fix through the chart's controls", (slip, plain) => {
+  const c = pipItem(plain, slip);
+  for (const wrong of [true, false]) {
+    const h = mountWorkspace({ primitiveId: 'hundreds-chart', evalMode: c.type, data: pipChart(c) });
+    for (const input of hundredsChartHarnessInputs(c, wrong, 30)) {
+      if (input.type === 'choose') h.press(input.label); else h.touch(input.target);
+    }
+    expect(h.state().task!.evidence.correctness).toBe(wrong ? 'incorrect' : 'correct');
+    cleanup();
+  }
+});
+
+it("stampPipTries: from the second cell item, every other one gets a real wrong try; choice items and practice charts never do", () => {
+  const items = [
+    { ...PIP_CASES[0][1], id: 'a' }, { ...CHALLENGES.find_skip_value, id: 'b' }, { ...PIP_CASES[2][1], id: 'c' },
+    { ...PIP_CASES[0][1], id: 'd', skipValue: 3, startNumber: 3, correctCells: by(3, 3, 30) }, { ...PIP_CASES[1][1], id: 'e' },
+    { ...PIP_CASES[2][1], id: 'f' },
+  ];
+  stampPipTries(items);
+  expect(items.map(c => c.pipSlip ?? null)).toEqual([null, null, 'row_end', null, 'one_right', null]);
+  for (const c of items) if (c.pipCells) {
+    expect(pipTry(c, 30)).not.toBeNull();
+    expect(c.instruction).toMatch(/Pip tried it first/);
+    expect(practiceItem(c, { challenges: items, gridMax: 30 })?.pipCells).toBeUndefined();
+  }
+  // The adapter refuses a try that is not wrong.
+  const right = { ...PIP_CASES[2][1], pipCells: by(5, 5, 30) };
+  expect(() => LIVE_ADAPTERS['hundreds-chart'].validate(pipChart(right))).toThrow();
 });

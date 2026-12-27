@@ -26,7 +26,7 @@ import { OFF_BY } from '../../../components/live-activity/boss';
 import { tenFrameCard } from './tenFrame.card';
 import { isPairKind, itemsFromChallenges, teenTotalFor, waysToSplit, type TenFrameBand, type TenFrameChallengeLike,
   type TenFrameItem, type TenFrameSplit } from './tenFrameDomain';
-import { evalModeForKind } from './tenFrameWorkspace';
+import { evalModeForItem } from './tenFrameWorkspace';
 
 export const COUNT_LEVER = 'running_count';
 export const FIVE_LEVER = 'five_frame';
@@ -69,7 +69,8 @@ const isOperate = (item: TenFrameItem) => OPERATE.includes(item.kind);
 
 /** One simpler item of the same mode, with the practice id, or null when the build gates drop it. */
 function simpler(item: TenFrameItem, band: TenFrameBand, ch: Omit<TenFrameChallengeLike, 'id'>): TenFrameItem | null {
-  return itemsFromChallenges([{ ...ch, id: `${item.id}~smaller` }], { capacity: item.capacity, band })[0] ?? null;
+  // The easier item keeps the lesson's scene: eggs stay eggs. It is the child's own build, never Pip's try.
+  return itemsFromChallenges([{ ...ch, id: `${item.id}~smaller` }], { capacity: item.capacity, band, scene: item.scene })[0] ?? null;
 }
 
 /** About half first, then smaller, then up to one below `n`; at least `floor`. */
@@ -238,7 +239,7 @@ const FIVE_DOES = 'Outlines the top row of the frame and marks it 5, so the lear
 const PAIR_MODES = ['decompose', 'build_pair'];
 
 export const TEN_FRAME_LEVERS = leverSet<TenFrameItem, TenFrameLeverContext>({
-  modeOf: item => evalModeForKind(item.kind),
+  modeOf: item => evalModeForItem(item),
   missesOf: mode => tenFrameCard.modes[mode]?.misses ?? [],
   support: { tier: item => item.supportTier ?? 'medium', different: 'a different number, worked on a small frame beside this one',
     own: 'this item\'s answer' },

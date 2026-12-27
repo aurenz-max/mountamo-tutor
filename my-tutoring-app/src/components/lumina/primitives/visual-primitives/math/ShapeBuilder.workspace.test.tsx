@@ -16,6 +16,8 @@ import type { WorkspaceInput } from '../../../components/live-activity/runtime/c
 import { getComponentById } from '../../../service/manifest/catalog';
 import { SHAPE_BUILDER_LEVERS } from './shapeBuilderLevers';
 import { shapeAskText } from './shapeMakeBuild';
+import { pipTryFor, stampShapeScenesAndPip } from './shapeBuilderPip';
+import { shapeBuilderBoss } from './shapeBuilder.boss';
 
 const seam = vi.hoisted(() => ({ send: vi.fn(), submit: vi.fn(), watch: vi.fn(), evaluationContext: null as unknown }));
 vi.mock('@/contexts/LuminaAIContext', () => ({ useMicLevel: () => 0, useLuminaAIContext: () => ({
@@ -240,4 +242,70 @@ it('catalog wiring: the build mode, its misses, and every miss answered by a lev
   for (const l of levers) expect(`${l.when} ${l.does}`).not.toMatch(/trapezoid|rectangle|rhombus|hexagon|exactly 1|drag|type/i);
   expect(SHAPE_BUILDER_LEVERS.declare({ ...CHALLENGES.make_shape, type: 'build' }, '3-5', [])).toEqual([]);
   expect(SHAPE_BUILDER_LEVERS.declare(MAKE('s', { sides: 5 }), 'K-2', []).some(l => l.kind === 'simplify')).toBe(false);
+});
+
+// USER 2026-12-27 (elevate the old maths tools): Pip's wrong try opens the item; the child checks it and fixes it, and
+// the board's own check judges the fix. Where the ask is the outline of a real thing, its drawing sits beside the ask.
+const pipItem = (id: string, ask: Parameters<typeof shapeAskText>[0], band: 'K-2' | '3-5' = 'K-2'): ShapeBuilderChallenge => {
+  const [c] = [MAKE(id, ask, band)];
+  stampShapeScenesAndPip([MAKE('one', { sides: 6 }), MAKE('two', { sides: 5 }), c], band, 10);
+  return c;
+};
+
+it.each([
+  // The door: Pip pushed it over. Straightening one side is still wrong; the last tap makes every corner square.
+  ['door', { sides: 4, rightAngles: 4 }, 'right_angles_off'],
+  // The tent: Pip left a gap. Joining it with an extra corner is wrong (4 sides); taking that corner out is right.
+  ['tent', { sides: 3 }, 'sides_off'],
+] as const)("Pip's try (%s): the grid opens with Pip's shape, a wrong fix is checked wrong, a right fix right", (thing, ask, miss) => {
+  const c = pipItem('p', ask);
+  const pip = pipTryFor(ask)!;
+  expect(c.pipStart).toBeTruthy();
+  const h = mount('make_shape', [c], { gradeBand: 'K-2' });
+  // The opening state is Pip's try, said in the ask, marked on screen and in the tutor's facts, beside the thing's drawing.
+  expect(h.state().task!.task).toMatch(/^Pip tried to draw .*Check Pip's shape and fix it\.$/);
+  expect(h.view.container.querySelector('[data-pip-try]')).toBeTruthy();
+  expect(h.view.container.querySelector(`img[data-thing="${thing}"]`)).toBeTruthy();
+  expect(h.demand()).toMatchObject({ cornersPlaced: pip.points.length, shapeClosed: pip.closed ? 'yes' : 'no', shapeIsPipsTry: 'yes' });
+  expect(String(h.demand().pipsTry)).toContain(pip.mistake);
+  // A fix the wrong way.
+  pip.wrong.forEach(p => h.dot(p.x, p.y));
+  expect(h.demand()).toMatchObject({ shapeIsPipsTry: 'no, the learner has changed it' });
+  expect(h.view.container.querySelector('[data-pip-try]')).toBeNull();
+  h.done();
+  expect(h.last()).toMatchObject({ correct: false, miss });
+  h.dispatch('retry');
+  // The right fix from there: the door's last straightening tap, or the tent's extra corner taken out.
+  if (thing === 'door') h.dot(pip.fix[2].x, pip.fix[2].y); else h.dot(pip.wrong[0].x, pip.wrong[0].y);
+  h.done();
+  expect(h.last()).toMatchObject({ correct: true });
+});
+
+it("the boss harness plays a right and a wrong fix of Pip's try through the real board", () => {
+  for (const right of [false, true]) {
+    cleanup();
+    const c = pipItem('p', { sides: 5, rightAngles: 2 });
+    const h = mount('make_shape', [c], { gradeBand: 'K-2' });
+    const inputs = shapeBuilderBoss.drive.play(right, c, { data: {}, challenge: null, diItems: [], itemId: 'p', demand: h.demand() });
+    for (const i of inputs) {
+      if (i.type === 'touch') act(() => { fireEvent.click(h.view.container.querySelector(`[data-pip-object="${i.target}"]`)!); });
+      else if (i.type === 'choose') act(() => { fireEvent.click(screen.getByRole('button', { name: i.label })); });
+    }
+    expect(h.last()).toMatchObject({ correct: right });
+  }
+});
+
+it("the simplify lever on Pip's item is the child's own build on an empty grid; Pip's try comes back after it", () => {
+  const c = pipItem('p', { sides: 4, rightAngles: 4 });
+  const h = mount('make_shape', [c], { gradeBand: 'K-2' });
+  h.done();
+  expect(h.last()).toMatchObject({ correct: false, miss: 'right_angles_off' });
+  const receipt = h.dispatch('pull_lever', { lever: 'fewer_properties' });
+  expect(receipt.state.task!.task).toBe('Make a shape with 4 sides.');
+  expect(h.demand()).toMatchObject({ cornersPlaced: 0 });
+  expect(h.demand().pipsTry).toBeUndefined();
+  h.draw(SQUARE); h.done();
+  h.dispatch('advance');
+  expect(h.state().task!.itemId).toBe('p');
+  expect(h.demand()).toMatchObject({ shapeIsPipsTry: 'yes', cornersPlaced: 4 });
 });

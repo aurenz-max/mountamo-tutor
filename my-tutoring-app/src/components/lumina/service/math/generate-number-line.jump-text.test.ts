@@ -5,7 +5,11 @@ import type { GenerationContext } from '../generation/generationContext';
 vi.mock('server-only', () => ({}));
 vi.mock('../aiClient', () => ({ ai: { models: { generateContent: vi.fn() } } }));
 import { ai } from '../aiClient';
-import { generateNumberLine, jumpTextNamesEveryHop, jumpTextNamesPosition } from './generate-number-line';
+import { generateNumberLine, jumpTextNamesEveryHop, jumpTextNamesPosition, stampPipTries } from './generate-number-line';
+import { jumpMiss, plotMiss } from '../../primitives/visual-primitives/math/numberLineLevers';
+import { numberLineHarnessInputs } from '../../primitives/visual-primitives/math/numberLineWorkspace';
+import { validateNumberLineData } from '../../primitives/visual-primitives/math/numberLine.boss';
+import type { NumberLineChallenge, NumberLineData, NumberLineOperation } from '../../primitives/visual-primitives/math/NumberLine';
 
 const add = (startValue: number, changeValue: number) => ({ type: 'add' as const, startValue, changeValue, showJumpArc: false });
 const sub = (startValue: number, changeValue: number) => ({ type: 'subtract' as const, startValue, changeValue, showJumpArc: false });
@@ -47,6 +51,8 @@ it('replaces a leaking LLM hint with the code template in the generated challeng
     raw: { targetEvalMode: 'jump', difficulty: 'medium', numberRange: { min: 0, max: 20 } } } as GenerationContext;
   const data = await generateNumberLine(ctx);
   expect(data.challenges).toHaveLength(4);
+  // Only the third jump can be Pip's try (from the third on, every other one).
+  expect([0, 1, 3].map(i => data.challenges![i].pipStart)).toEqual([undefined, undefined, undefined]);
   for (const c of data.challenges!) {
     const op = c.operations![0];
     const next = op.type === 'add' ? op.startValue + 1 : op.startValue - 1;
@@ -54,10 +60,72 @@ it('replaces a leaking LLM hint with the code template in the generated challeng
     expect(c.hint).toBe(next === op.changeValue
       ? `Count out loud: ${next}, then keep going.`
       : `Count the hops one jump at a time, starting from ${op.startValue}.`);
-    expect(c.instruction).toBe(`Start at ${op.startValue} and hop ${op.type === 'add' ? 'forward' : 'back'} ${op.changeValue}.`);
+    // The third jump is Pip's try (`stampPipTries`): its ask names Pip's try, from code.
+    expect(c.instruction).toBe(c.pipStart === undefined
+      ? `Start at ${op.startValue} and hop ${op.type === 'add' ? 'forward' : 'back'} ${op.changeValue}.`
+      : `Pip tried this jump: start at ${op.startValue} and jump ${op.type === 'add' ? 'forward' : 'back'} ${op.changeValue}. Check where Pip landed and fix it.`);
     expect(jumpTextNamesPosition(c.hint, c.operations!)).toBe(false);
   }
 });
 
 // Block body: a function returned from beforeEach runs as teardown.
 beforeEach(() => { vi.mocked(ai.models.generateContent).mockReset(); });
+
+// USER 2026-12-27 (elevate the old number tools): Pip's tries, stamped in code after every gate.
+describe('stampPipTries', () => {
+  const plotItem = (i: number, t: number): NumberLineChallenge => ({ id: `p${i}`, type: 'plot_point', instruction: `Find ${t}.`, hint: '', targetValues: [t] });
+  const jumpItem = (i: number, op: NumberLineOperation): NumberLineChallenge => ({ id: `j${i}`, type: 'show_jump',
+    instruction: 'x', hint: '', startValue: op.startValue, operations: [op],
+    targetValues: [op.type === 'add' ? op.startValue + op.changeValue : op.startValue - op.changeValue] });
+  const lesson = (challenges: NumberLineChallenge[]): NumberLineData =>
+    ({ title: 'Line', range: { min: 0, max: 20 }, numberType: 'integer', gradeBand: 'K-2', challenges });
+
+  it("plot: from the third item, every other one is Pip's point one space short, then one past; the first two are the child's own", () => {
+    const data = lesson([3, 9, 12, 5, 7, 14].map((t, i) => plotItem(i, t)));
+    stampPipTries(data);
+    expect(data.challenges!.map(c => c.pipStart)).toEqual([undefined, undefined, 11, undefined, 8, undefined]);
+    expect(data.challenges![2].instruction).toBe("Pip tried to put a point at 12. Check Pip's point and fix it so it is at 12.");
+    expect(plotMiss(data.challenges![2], [11], 1)).toBe('one_short');
+    expect(() => validateNumberLineData(data)).not.toThrow();
+  });
+
+  it('jump: back is the wrong way, forward counts the start as hop 1; the ask names no landing', () => {
+    const data = lesson([jumpItem(0, sub(9, 2)), jumpItem(1, add(4, 3)), jumpItem(2, sub(12, 4)), jumpItem(3, sub(7, 1)), jumpItem(4, add(6, 5))]);
+    stampPipTries(data);
+    const [, , back, , fwd] = data.challenges!;
+    expect([back.pipStart, fwd.pipStart]).toEqual([16, 10]);
+    expect(jumpMiss(back, [16])).toBe('wrong_direction');
+    expect(jumpMiss(fwd, [10])).toBe('one_short');
+    expect(back.instruction).toBe('Pip tried this jump: start at 12 and jump back 4. Check where Pip landed and fix it.');
+    for (const c of [back, fwd]) {
+      expect(jumpTextNamesPosition(c.instruction, c.operations!)).toBe(false);
+      expect(jumpTextNamesEveryHop(c.instruction, c.operations!)).toBe(true);
+    }
+  });
+
+  it("the harness plays a right fix and a fix one past the answer on Pip's items, and the line's own misses judge them", () => {
+    const data = lesson([plotItem(0, 2), plotItem(1, 4), plotItem(2, 20), plotItem(3, 6), plotItem(4, 19),
+      jumpItem(5, sub(9, 2)), jumpItem(6, add(1, 1)), jumpItem(7, sub(3, 2))]);
+    stampPipTries(data);
+    const [, , edge, , plot, , , back] = data.challenges!;
+    // At the end of the line a fix past the answer would be off it, so that item stays the child's own.
+    expect(edge.pipStart).toBeUndefined();
+    expect([plot.pipStart, back.pipStart]).toEqual([18, 5]);
+    expect(numberLineHarnessInputs(plot, true)).toEqual([{ type: 'place', value: 19 }, { type: 'check' }]);
+    expect(numberLineHarnessInputs(plot, false)).toEqual([{ type: 'place', value: 20 }, { type: 'check' }]);
+    expect(plotMiss(plot, [20], 1)).toBe('one_past');
+    expect(numberLineHarnessInputs(back, true)).toEqual([{ type: 'place', value: 1 }, { type: 'check' }]);
+    expect(numberLineHarnessInputs(back, false)).toEqual([{ type: 'place', value: 0 }, { type: 'check' }]);
+    expect(jumpMiss(back, [0])).toBe('one_past');
+  });
+
+  it("skips Pip on a two-jump item and on a fraction or decimal line", () => {
+    const two: NumberLineChallenge = { ...jumpItem(2, sub(9, 2)), operations: [sub(9, 2), add(7, 3)], targetValues: [7, 10] };
+    const data = lesson([jumpItem(0, sub(9, 2)), jumpItem(1, sub(8, 2)), two]);
+    stampPipTries(data);
+    expect(two.pipStart).toBeUndefined();
+    const dec = { ...lesson([0, 1, 2].map(i => plotItem(i, i + 3))), numberType: 'decimal' as const };
+    stampPipTries(dec);
+    expect(dec.challenges!.every(c => c.pipStart === undefined)).toBe(true);
+  });
+});

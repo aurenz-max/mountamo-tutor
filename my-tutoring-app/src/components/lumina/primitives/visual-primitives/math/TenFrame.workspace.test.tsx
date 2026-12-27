@@ -41,12 +41,12 @@ afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
 const challenge = (id: string, type: TenFrameChallenge['type'], targetCount: number, extra: Partial<TenFrameChallenge> = {}): TenFrameChallenge =>
   ({ id, type, targetCount, instruction: 'Use the frame.', hint: '', narration: '', ...extra });
 
-function mount(evalMode: string, challenges: TenFrameChallenge[], gradeBand: 'K' | '1-2' = 'K') {
+function mount(evalMode: string, challenges: TenFrameChallenge[], gradeBand: 'K' | '1-2' = 'K', extra: Partial<TenFrameData> = {}) {
   const runtime = new LiveLessonRuntime('test', { allowSupportArtifacts: true, allowAnswerExposure: true, maxSupportLevel: 3 });
   const sent: any[] = [];
   const transport = new RuntimeTransport(runtime, m => sent.push(m));
   const data: TenFrameData = { instanceId: 'frame', title: 'Frame', gradeBand, counters: { count: 0, color: 'red', positions: [] },
-    mode: challenges.some(c => c.type.endsWith('_teen')) ? 'double' : 'single', challenges };
+    mode: challenges.some(c => c.type.endsWith('_teen')) ? 'double' : 'single', challenges, ...extra };
   const tree = () => <LiveRuntimeContext.Provider value={runtime}><LiveRuntimeSurface runtime={runtime}>
     <TenFrame data={data} runtimePlanItemId="plan-frame" runtimeEvalMode={evalMode} />
   </LiveRuntimeSurface></LiveRuntimeContext.Provider>;
@@ -270,4 +270,59 @@ it('operate: the frame is a working surface with no count readout, which would b
   expect(h.counters()).toBe(3);
   expect(h.state().task!.evidence.attemptNumber).toBe(0);
   expect(h.view.container.querySelector('[data-lever="running-count"]')).toBeNull();
+});
+
+// USER 2026-12-27 (elevate the old number tools): a scene's thing stands in for the counters, and Pip's try is fixed.
+it('a scene draws its thing in place of counters and the ask says where they go', () => {
+  const h = mount('build', [challenge('b1', 'build', 3)], 'K', { scene: 'eggs' });
+  expect(tenFrameItems({ challenges: [challenge('b1', 'build', 3)], mode: 'single', gradeBand: 'K', scene: 'eggs' })[0].scene?.id).toBe('eggs');
+  h.tap(0, 1, 2);
+  expect(h.counters()).toBe(0);
+  expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(3);
+  h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('correct');
+});
+
+it.each([[7, 5], [5, 7]])("Pip's try: the frame opens with Pip's %i, and fixing it to %i is right", (pip, target) => {
+  const h = mount('build', [challenge('p1', 'build', target, { pipStart: pip })], 'K', { scene: 'cars' });
+  expect(h.view.container.querySelectorAll('image[data-thing="cars"]').length).toBe(pip);
+  // One step the wrong way is checked wrong, then a right fix is checked right.
+  if (pip > target) h.tap(pip - 1, pip - 2, pip - 3); else h.tap(pip, pip + 1, pip + 2);
+  h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('incorrect');
+  h.dispatch('retry');
+  const fix = pip > target ? Array.from({ length: pip - target }, (_, i) => pip - 1 - i) : Array.from({ length: target - pip }, (_, i) => pip + i);
+  h.tap(...fix); h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('correct');
+});
+
+// USER 2026-12-27: "how did you know?" follows the second solved item. The frame stays as the learner left it, the
+// spoken_way observer names the way, the credited attempt records it, and the talk is never scored.
+it('how did you know: asked after the second build, on the same frame, recorded with its way and not scored', async () => {
+  seam.evaluationContext = { lesson: 'test' };
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('observe-spoken-way')
+    ? { ok: true, json: async () => ({ way: 'five_and_more', reading: 'five_and_more', p: 0.9, accepted: true, reason: 'said five and two', ms: 5 }) }
+    : Promise.reject(new Error('offline'))));
+  const challenges = [challenge('b1', 'build', 3), challenge('b2', 'build', 7)];
+  expect(tenFrameItems({ challenges, mode: 'single', gradeBand: 'K', askHow: true }).map(i => i.id)).toEqual(['b1', 'b2', 'b2~how']);
+  const h = mount('build', challenges, 'K', { scene: 'eggs', askHow: true });
+  h.tap(0, 1, 2); h.settle(); h.dispatch('advance'); h.confirmVisible();
+  h.tap(0, 1, 2, 3, 4, 5, 6); h.settle();
+  expect(h.state().task!.evidence.correctness).toBe('correct');
+  h.dispatch('advance'); h.confirmVisible();
+  expect(h.state().task!.itemId).toBe('b2~how');
+  expect(JSON.stringify(h.state().task)).toMatch(/how did you know there were seven eggs/);
+  // The seven eggs stay on the frame to talk about, and a tap cannot change them.
+  expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(7);
+  h.tap(7);
+  expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(7);
+  h.say('I saw five and then two more');
+  await act(async () => { for (let tick = 0; tick < 20; tick++) await Promise.resolve(); });
+  h.feedback('correct', 'advance'); h.confirmVisible();
+  await flushScoring();
+  expect(seam.submit).toHaveBeenCalledOnce();
+  const [passed, , metrics, work] = seam.submit.mock.calls[0];
+  expect([passed, metrics.challengesTotal, metrics.challengesCompleted]).toEqual([true, 2, 2]);
+  const how = work.teachingAttempts.find((a: any) => a.itemId === 'b2~how');
+  expect(how).toMatchObject({ correct: true, way: 'five_and_more' });
 });

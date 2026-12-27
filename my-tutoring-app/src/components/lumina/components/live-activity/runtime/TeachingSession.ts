@@ -23,6 +23,11 @@ export interface TeachingAttempt {
    * they answer, so which lever comes next is code, testable without a model. Absent when correct or unnamed.
    */
   miss?: string;
+  /**
+   * How the learner said they solved a "how did you know?" item, named by the `spoken_way` observer from their words
+   * (`spokenWayContract.ts`): `counted_each`, `five_and_more`. Advisory; on credited speech only. Absent when unnamed.
+   */
+  way?: string;
 }
 export interface TeachingState {
   index: number;
@@ -97,7 +102,7 @@ export class TeachingSession {
     return true;
   }
   submit(responseId: string, response: string, source: TeachingAttempt['source'], correct: boolean, spokenCorrection = false, tutorResponse?: string,
-    miss?: string, missedFirst?: string) {
+    miss?: string, missedFirst?: string, way?: string) {
     if (this.responses.has(responseId)) return false;
     // A new, recognizable spoken correction is itself another attempt. It must not
     // disappear because the child answered faster than the dialogue observer.
@@ -109,7 +114,7 @@ export class TeachingSession {
       ...(tutorResponse ? { tutorResponse, judgment: 'tutor' as const } : {}),
       assisted: this.state.assisted, answerExposure: this.state.answerExposure,
       ...(this.state.levers.length ? { levers: [...this.state.levers] } : {}), ...(practice ? { practice: true as const } : {}),
-      ...(!correct && miss ? { miss } : {}) };
+      ...(!correct && miss ? { miss } : {}), ...(correct && way ? { way } : {}) };
     // The surface showed the learner that an earlier choice on this item was wrong before this first check (agent-canvas
     // `wrong-try`): that choice was the first try, so it is recorded ahead of the right answer.
     const early: TeachingAttempt[] = correct && missedFirst && !this.state.attempts.some(a => a.itemId === attempt.itemId)

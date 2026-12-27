@@ -73,6 +73,8 @@ import { COUNT_LEVER, TEN_FRAME_LEVERS, leverView, type ModelFrame, type TenFram
 import { tenFrameBoss, tenFrameItems } from './tenFrame.boss';
 import { numberWordFor } from './countingBoardDomain';
 import { SoundManager } from '../../../utils/SoundManager';
+import { drawnThing } from '../../../things/things';
+import { thingsWord } from '../../../service/math/mathScenes';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
@@ -107,6 +109,8 @@ export interface TenFrameChallenge {
   narration: string;
   /** Item-space calibration stamp (add-sub-20): never rendered or sent to the tutor. */
   itemSpace?: { space: string; structure: string; beta: number };
+  /** `build` only: how many Pip put on the frame; the child fixes Pip's try (`TenFrameItem.pipStart`). */
+  pipStart?: number;
   /** The lesson's support tier, stamped by the generator: when a model lever comes. Absent on older payloads. */
   supportTier?: SupportTier;
 }
@@ -119,6 +123,10 @@ export interface TenFrameData {
   title: string;
   description?: string;
   mode: 'single' | 'double';
+  /** The scene's id (`TEN_FRAME_SCENES`, service/math/mathScenes.ts): the counters are its thing, the frame its place. */
+  scene?: string;
+  /** Ask "how did you know?" after some solved items (`withHowSteps`, service/math/howDidYouKnow.ts). */
+  askHow?: boolean;
   counters: {
     count: number;
     color: string;
@@ -166,6 +174,7 @@ const CHALLENGE_TYPE_CONFIG: Record<string, { label: string; icon: string }> = {
   build_pair: { label: 'Make It Two Colours', icon: '🎨' },
   add: { label: 'Add', icon: '➕' },
   subtract: { label: 'Subtract', icon: '➖' },
+  how: { label: 'How Did You Know?', icon: '💬' },
 };
 
 const COUNTER_COLORS: Record<string, string> = {
@@ -180,11 +189,13 @@ const COUNTER_COLORS: Record<string, string> = {
  * (answer-leak rule). `yellow` is the flip count the child committed on `split`.
  */
 function rewardFor(item: TenFrameItem, yellow: number): string {
+  // The scene's thing, where there is one: "4 eggs!".
+  const things = (n: number) => (item.scene ? thingsWord(item.scene, n) : n === 1 ? 'counter' : 'counters');
   return item.kind === 'build_pair'
     // The pair the learner MADE, shown only after the check passed.
     ? `${item.answer - yellow} + ${yellow} = ${item.answer}`
     : item.kind === 'subitize'
-    ? `${item.answer} — ${numberWordFor(item.answer)} ${item.answer === 1 ? 'counter' : 'counters'}!`
+    ? `${item.answer} — ${numberWordFor(item.answer)} ${things(item.answer)}!`
     : item.kind === 'split'
       // The pair the CHILD produced, not a target — the only moment either part appears on screen.
       ? `${item.answer - yellow} + ${yellow} = ${item.answer}`
@@ -197,7 +208,7 @@ function rewardFor(item: TenFrameItem, yellow: number): string {
         ? `${item.addend1} + ${item.addend2} = ${item.answer}`
         : item.kind === 'subtract'
           ? `${item.shown} − ${item.removed} = ${item.answer}`
-          : `${item.answer} ${item.answer === 1 ? 'counter' : 'counters'}!`;
+          : `${item.answer} ${things(item.answer)}!`;
 }
 
 const CELL_SIZE = 56;
@@ -323,6 +334,8 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
 
   // ── Per-item frame reset — every item owns its starting state (R6) ────────
   const resetFrameFor = useCallback((item: TenFrameItem) => {
+    // "How did you know?" talks about the frame the learner just solved: it stays as it is, counters showing.
+    if (item.kind === 'how') { setCountersVisible(true); return; }
     if (flashTimeoutRef.current) {
       clearTimeout(flashTimeoutRef.current);
       flashTimeoutRef.current = null;
@@ -366,17 +379,23 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
   // ── The submission, once, from the scored session ─────────────────────────
   const handleFinished = useCallback((summary: TeachingEvaluationResult) => {
     const kindOf = (id: string) => items.find((i) => i.id === id)?.kind;
+    // "How did you know?" is a talk about the way, not a problem: it is saved (with the way the tutor named) but
+    // never scored, so "I don't know" costs the learner nothing.
+    const scored = summary.outcomes.filter((o) => kindOf(o.id) !== 'how');
+    const problems = items.filter((i) => i.kind !== 'how');
+    const solved = scored.filter((o) => o.solved).length;
+    const accuracy = scored.length ? Math.round(scored.reduce((sum, o) => sum + o.score, 0) / scored.length) : 0;
     const subitizeOutcomes = summary.outcomes.filter((o) => kindOf(o.id) === 'subitize');
     const makeTenOutcomes = summary.outcomes.filter((o) => kindOf(o.id) === 'make_ten');
-    const targetSum = items.reduce((sum, item) => sum + item.answer, 0);
+    const targetSum = problems.reduce((sum, item) => sum + item.answer, 0);
 
     const metrics: TenFrameMetrics = {
       type: 'ten-frame',
       // The catalog's mode name, not the challenge type: `split`, `add` and `subtract` are the modes
       // `decompose` and `operate` everywhere difficulty is tracked.
       evalMode: items[0] ? evalModeForKind(items[0].kind) : 'default',
-      challengesCompleted: summary.solvedCount,
-      challengesTotal: items.length,
+      challengesCompleted: solved,
+      challengesTotal: problems.length,
       subitizeAccuracy: subitizeOutcomes.length > 0
         ? Math.round((subitizeOutcomes.filter((o) => o.solved).length / subitizeOutcomes.length) * 100)
         : 0,
@@ -396,8 +415,8 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
     // The workspace's evidence carries the first-response share the shared gate reads.
     const diagnosisEvidence = summary.diagnosisEvidence;
     evaluation.submitResult(
-      summary.solvedCount === items.length,
-      summary.accuracy,
+      solved === problems.length,
+      accuracy,
       metrics,
       { challengeResults: summary.outcomes, learningResponses: summary.learningResponses, diagnosisEvidence,
         teachingAttempts: summary.teachingAttempts, assistanceProvenance: summary.assistanceProvenance },
@@ -535,7 +554,7 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
     if (!item || !runner.canAttempt || evaluation.hasSubmitted) return;
     if (runner.isAwaitingGesture()) return;
     // R4: subitizing is perceptual recognition, never tap-counting, and hidden counters can never be manipulated.
-    if (item.kind === 'subitize') return;
+    if (item.kind === 'subitize' || item.kind === 'how') return;
 
     // build_pair: an empty box takes a counter of the chosen colour, a counter comes off. "I'm done!" commits.
     if (item.kind === 'build_pair') {
@@ -671,6 +690,10 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
     return counterColor;
   }, [twoColorMode, counterColor, flippedCells, currentItem?.kind]);
 
+  // The scene's thing in place of a counter (`mathScenes.ts`); the two-colour kinds keep their red and yellow.
+  const thingDrawing = useMemo(() => (currentItem?.scene ? drawnThing(currentItem.scene.emoji) : null), [currentItem?.scene]);
+  const thingSize = CELL_SIZE * 0.72;
+
   const frameCount = mode === 'double' ? 2 : 1;
   const svgWidth = frameCount * (FRAME_COLS * (CELL_SIZE + CELL_GAP) - CELL_GAP + FRAME_PADDING * 2)
     + (frameCount - 1) * 24;
@@ -709,7 +732,20 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
               opacity={faded ? 0.2 : 1}
               onClick={() => handleCellClick(cellIndex)}
             />
-            {shouldShowCounter && (
+            {shouldShowCounter && thingDrawing && (
+              <image
+                href={thingDrawing.src}
+                data-thing={currentItem?.scene?.id}
+                x={x + (CELL_SIZE - thingSize * thingDrawing.w) / 2}
+                y={y + (CELL_SIZE - thingSize * thingDrawing.h) / 2}
+                width={thingSize * thingDrawing.w}
+                height={thingSize * thingDrawing.h}
+                className="cursor-pointer"
+                style={{ filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.35))' }}
+                onClick={() => handleCellClick(cellIndex)}
+              />
+            )}
+            {shouldShowCounter && !thingDrawing && (
               <circle
                 cx={x + CELL_SIZE / 2}
                 cy={y + CELL_SIZE / 2}
@@ -755,7 +791,7 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
         )}
       </g>
     );
-  }, [filledCells, countersVisible, colorForCell, handleCellClick, fiveOnFrame, view.emptyGlow, view.hideEmpty]);
+  }, [filledCells, countersVisible, colorForCell, handleCellClick, fiveOnFrame, view.emptyGlow, view.hideEmpty, thingDrawing]);
 
   // ── Phase summary ─────────────────────────────────────────────────────────
   /** `build` runs never speak an answer and `subitize` runs never place one — only a mixed set earns "voice and hands". */
@@ -811,7 +847,7 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
   const stageWord = currentSolved
     ? 'yes!'
     : runner.running
-      ? (isGestureItem ? 'your hands' : 'how many?')
+      ? (isGestureItem ? 'your hands' : kind === 'how' ? 'tell me how' : 'how many?')
       : 'get ready';
 
   return (

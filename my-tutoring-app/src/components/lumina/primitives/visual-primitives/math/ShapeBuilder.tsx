@@ -33,6 +33,8 @@ import { CORNER_MARKS_LEVER, EQUAL_TICKS_LEVER, FOLD_LINES_LEVER, PARALLEL_MARKS
   from './shapeBuilderLevers';
 import { SHAPE_WATCH_NEVER_SAY, shapeMarks, tapDot, type ShapeBuild } from './shapeMakeBuild';
 import { shapeBuilderBoss } from './shapeBuilder.boss';
+import { isPipsTry } from './shapeBuilderPip';
+import { drawnThing } from '../../../things/things';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -62,6 +64,10 @@ export interface ShapeBuilderChallenge {
   showTargetGhost?: boolean;
   showSideCountBadge?: boolean;
   supportTier?: 'easy' | 'medium' | 'hard';
+  /** make_shape only: Pip's wrong try, on the grid when the item opens; the child checks it and fixes it (`shapeBuilderPip.ts`). */
+  pipStart?: { points: Point[]; closed: boolean };
+  /** make_shape only: the real thing whose outline the ask is (`SHAPE_OUTLINES`), drawn beside the ask. */
+  outline?: string;
 }
 
 export interface PreloadedShape {
@@ -387,14 +393,14 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
   const stableInstanceIdRef = useRef(instanceId || `shape-builder-${Date.now()}`);
   const resolvedInstanceId = instanceId || stableInstanceIdRef.current;
   // Bound below, once the setters and the evaluation exist.
-  const openItem = useRef<(retry: boolean) => void>(() => {});
+  const openItem = useRef<(retry: boolean, index: number) => void>(() => {});
   const finish = useRef<(result: TeachingEvaluationResult) => void>(() => {});
   const progress = useShapeBuilderProgress({
     challenges,
     getChallengeId: (ch) => ch.id,
     instanceId: resolvedInstanceId, objectiveId, planItemId: runtimePlanItemId,
     workspace, assignment: shapeBuilderBoss.assignment!,
-    onItemOpened: (_index, retry) => openItem.current(retry),
+    onItemOpened: (index, retry) => openItem.current(retry, index),
     onFinished: result => finish.current(result),
   });
   const {
@@ -886,10 +892,21 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
     setValidSymmetryLines(0);
   }, []);
 
+  /** Puts a make_shape item's Pip's try on the grid (after a reset), if it has one. */
+  const putPipTry = (ch: ShapeBuilderChallenge | undefined) => {
+    const pip = ch?.type === 'make_shape' ? ch.pipStart : undefined;
+    if (pip) { setPlacedVertices(pip.points.map(p => ({ ...p }))); setIsShapeClosed(pip.closed); }
+  };
+
   // The runtime opens a fresh item and Try again. On the open build (make_shape) Try again keeps the
   // shape and the verdict's words, so the learner revises the build; a new item opens an empty grid.
-  openItem.current = (retry) => {
-    if (!retry) { resetDomainState(); setPractice(null); return; }
+  openItem.current = (retry, index) => {
+    if (!retry) {
+      resetDomainState(); setPractice(null);
+      // Pip's try is on the grid when its item opens; the child's fixes then work on it like their own shape.
+      putPipTry(challenges[index]);
+      return;
+    }
     if (currentChallenge?.type === 'make_shape') return;
     resetDomainState();
   };
@@ -964,7 +981,8 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
         setLeverState(pulled);
         return true;
       },
-      endPractice: () => { resetDomainState(); setPractice(null); },
+      // The full item comes back as it opened: with Pip's try on the grid, if it has one.
+      endPractice: () => { resetDomainState(); setPractice(null); putPipTry(sessionChallenge); },
     };
   });
 
@@ -981,6 +999,10 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
     setIsShapeClosed(next.closed);
   };
   const marks = isMakeShape && isShapeClosed ? shapeMarks(placedVertices) : null;
+  // Pip's try, while the grid still holds it unchanged, and the outline's drawing (`shapeBuilderPip.ts`).
+  const pipsTryShowing = isMakeShape && !practice && !isCurrentChallengeComplete
+    && isPipsTry(currentChallenge?.pipStart, { points: placedVertices, closed: isShapeClosed });
+  const outlineDrawing = isMakeShape && !practice && currentChallenge?.outline ? drawnThing(`:${currentChallenge.outline}`) : null;
   // The live line (shared build layer): what the shape looks like so far. Never a number, a shape name or a
   // property word: counting sides, checking corners and naming the shape can each be the skill.
   const buildSeeing = useBuildWatcher({
@@ -1305,7 +1327,18 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
         {/* Instruction */}
         {currentChallenge && !allChallengesComplete && (
           <LuminaPanel className="p-3">
-            <p className="text-slate-200 text-sm font-medium">{currentChallenge.instruction}</p>
+            <div className="flex items-center gap-3">
+              {outlineDrawing && (
+                // The real thing whose outline the ask is (`SHAPE_OUTLINES`): a picture of the goal, never on the grid.
+                // eslint-disable-next-line @next/next/no-img-element
+                <img src={outlineDrawing.src} alt="" data-thing={currentChallenge.outline}
+                  className="h-14 w-14 object-contain shrink-0" style={{ filter: 'drop-shadow(0 2px 3px rgba(0,0,0,0.35))' }} />
+              )}
+              <p className="text-slate-200 text-sm font-medium">{currentChallenge.instruction}</p>
+            </div>
+            {pipsTryShowing && (
+              <p data-pip-try className="mt-1 text-amber-300 text-xs font-medium">This is Pip&apos;s try. Is it right?</p>
+            )}
           </LuminaPanel>
         )}
 

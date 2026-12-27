@@ -20,12 +20,13 @@
  * fork, gates and every spoken line live in `knowledgeCheckScript.ts`
  * (hand-authored, DISTAR):
  *  - true_false: the mic-orb + Verify chrome is gone; the child SAYS
- *    "true"/"false" (or "yes"/"no") and the tutor judges it.
+ *    "true"/"false" (or "yes"/"no") and the tutor judges it, or touches
+ *    the True or False card, checked in code (USER 2026-12-27).
  *  - multiple_choice: sayable options are a spoken menu (`closed_set_choice`
  *    — the child says which one); KaTeX/symbol draws are an honest POINT
  *    (tap), checked by the activity.
  *  - fill_in_blanks: the child SAYS the missing word (the ruled
- *    letter-spotter case); the word bank stays on screen as the closed set.
+ *    letter-spotter case) or touches it in the word bank, the closed set.
  *  - matching: one ask per pair over a bank that never shrinks on screen; at
  *    most N-1 pairs are asked so the last is never elimination.
  *  - categorization: the slice-1 microstep, spoken — "which group does X go
@@ -77,7 +78,7 @@ import {
   partPictureOf,
   type KnowledgeCheckItem,
 } from './knowledgeCheckScript';
-import { knowledgeCheckItems, knowledgeCheckMiss, knowledgeCheckScene, onScreenWorkText, tappableMenu } from './knowledgeCheckWorkspace';
+import { knowledgeCheckItems, knowledgeCheckMiss, knowledgeCheckScene, onScreenWorkText, tapMenuOf, tappableMenu } from './knowledgeCheckWorkspace';
 import { CUE_LEVER, DROP_LEVER, KNOWLEDGE_CHECK_LEVERS, NO_LEVERS, SPREAD_LEVER, farChoice, pictureRuns,
   type KnowledgeCheckLeverState } from './knowledgeCheckLevers';
 import { knowledgeCheckBoss } from './knowledgeCheck.boss';
@@ -344,10 +345,12 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
       if (!runner.canAttempt || runner.isAwaitingGesture()) return;
     } else if (!tappableMenu(item) || !menuTapOpen(item)) return;
     if (leversFor(item.id).dropped.includes(optionId)) return;
-    if (optionId !== item.correctOptionId) updateLevers(item.id, (s) => ({ picked: [...s.picked, optionId] }));
+    const menu = item.kind === 'choice_tap' ? null : tapMenuOf(item);
+    const correctId = menu ? menu.correctId : item.correctOptionId;
+    if (optionId !== correctId) updateLevers(item.id, (s) => ({ picked: [...s.picked, optionId] }));
     // The match is CODE-COMPUTED.
-    const text = item.options?.find((o) => o.id === optionId)?.text ?? optionId;
-    commitGesture(runner, { response: `Touched "${text}".`, correct: optionId === item.correctOptionId, cue: () => '',
+    const text = (menu ? menu.cards : item.options)?.find((o) => o.id === optionId)?.text ?? optionId;
+    commitGesture(runner, { response: `Touched "${text}".`, correct: optionId === correctId, cue: () => '',
       miss: knowledgeCheckMiss(item, optionId) });
     // After the commit: a touch that reopens a wrong-answered item clears the old selection first.
     setTappedId(optionId);
@@ -569,15 +572,38 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
               {runner.revealHeld && reveal?.itemId === item.id && (
                 <div className={`text-3xl font-black text-emerald-300 ${motion.pop}`}>{item.answerWord}</div>
               )}
-              {!!item.wordBank?.length && (
-                <div className="mt-3 flex flex-wrap justify-center gap-2">
-                  {item.wordBank.map((word) => (
-                    <span key={word} className="px-3 py-1.5 rounded-lg border border-white/10 bg-black/20 text-slate-200 text-sm">
-                      {word}
-                    </span>
-                  ))}
-                </div>
-              )}
+              {!!item.wordBank?.length && (() => {
+                // The word bank: buttons when it holds the answer (say the word, or touch it), plain words otherwise.
+                const menu = tapMenuOf(item);
+                if (!menu) return (
+                  <div className="mt-3 flex flex-wrap justify-center gap-2">
+                    {item.wordBank.map((word, i) => (
+                      <span key={`${word}-${i}`} className="px-3 py-1.5 rounded-lg border border-white/10 bg-black/20 text-slate-200 text-sm">
+                        {word}
+                      </span>
+                    ))}
+                  </div>
+                );
+                const open = menuTapOpen(item);
+                return (
+                  <div className="mt-3 flex flex-wrap justify-center gap-2">
+                    {menu.cards.map((card) => {
+                      const isIt = runner.revealHeld && reveal?.itemId === item.id && card.id === menu.correctId;
+                      const tapped = tappedId === card.id;
+                      return (
+                        <button key={card.id} type="button" data-pip-object={`option-${card.id}`} aria-label={card.text}
+                          onClick={() => handleTapChoice(item, card.id)}
+                          className={`min-h-[2.75rem] px-4 py-2 rounded-lg border-2 text-slate-100 ${preReader ? 'text-lg' : 'text-base'} transition-all duration-200 ${
+                            isIt ? 'border-emerald-400/60 bg-emerald-500/15 ring-2 ring-emerald-400/40'
+                              : tapped ? 'border-blue-400/60 bg-blue-500/15'
+                              : 'border-white/10 bg-black/20'} ${open ? 'cursor-pointer hover:border-white/25' : 'opacity-80'}`}>
+                          {card.text}
+                        </button>
+                      );
+                    })}
+                  </div>
+                );
+              })()}
             </div>
           )}
           {/* true_false: the two verdict cards are the printed menu. */}
@@ -585,17 +611,24 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
             <div className="mt-4 grid grid-cols-2 gap-4 max-w-md mx-auto">
               {[{ id: 'true', label: 'True', icon: '✓', isIt: item.correctBool === true },
                 { id: 'false', label: 'False', icon: '✗', isIt: item.correctBool === false }].map((v) => (
-                <div
+                // Buttons: the child may say it or touch it (USER 2026-12-27); the touch is checked in code.
+                <button
                   key={v.id}
+                  type="button"
+                  data-pip-object={`option-${v.id}`}
+                  aria-label={v.label}
+                  onClick={() => handleTapChoice(item, v.id)}
                   className={`flex flex-col items-center gap-2 rounded-xl border-2 p-5 transition-all duration-200 ${
                     runner.revealHeld && reveal?.itemId === item.id && v.isIt
                       ? 'border-emerald-400/60 bg-emerald-500/15 ring-2 ring-emerald-400/40'
-                      : 'border-white/10 bg-slate-800/40'
-                  }`}
+                      : tappedId === v.id
+                        ? 'border-blue-400/60 bg-blue-500/15'
+                        : 'border-white/10 bg-slate-800/40'
+                  } ${menuTapOpen(item) ? 'cursor-pointer hover:border-white/25' : 'opacity-80'}`}
                 >
                   <span className="text-3xl" aria-hidden>{v.icon}</span>
                   <span className="text-lg font-bold text-slate-100">{v.label}</span>
-                </div>
+                </button>
               ))}
             </div>
           )}
