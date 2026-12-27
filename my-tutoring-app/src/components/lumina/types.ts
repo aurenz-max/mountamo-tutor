@@ -1857,6 +1857,8 @@ export interface BossWords {
 export interface BossCard {
   modes: Readonly<Record<string, BossModeWiring>>;
   words: BossWords;
+  /** After some solved items the learner is asked how they knew (`bossExplain.ts`); the doctrine says so once. */
+  explains?: true;
 }
 
 /**

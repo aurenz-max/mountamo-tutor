@@ -1126,8 +1126,6 @@ Return the complete ten frame configuration.
   const scene = sceneForTopic(TEN_FRAME_SCENES, `${topic} ${config?.objectiveText ?? ''}`, data.gradeBand ?? '');
   data.scene = scene.id;
   stampPipTries(data.challenges as TenFrameChallenge[], data.mode === 'double' ? 20 : 10);
-  // "How did you know?" after some solved items (`withHowSteps`): the learner says the way, the tutor names it.
-  data.askHow = true;
 
   // Synthesize every instruction from the now-final numeric fields. Runs last so it
   // reflects the settled frame mode — the on-screen prompt can never contradict the frame.

@@ -12,6 +12,7 @@
  * route, so it must stay free of React; the sandbox keeps its own renderer
  * registry keyed by the same ids.
  */
+import { EXPLAIN_DOCTRINE } from '../bossExplain';
 import type { BossCard, BossMode, TutoringScaffold } from '../../../types';
 import { bossInteraction, wiringsOf, type Boss } from '../boss';
 import type { LeverType } from '../bossLevers';
@@ -133,7 +134,7 @@ const FLOW: Record<BossMode['flow'], string> = {
  * How a mode is judged comes from its wiring (`card.modes`): modes wired alike share one sentence, and a family
  * whose modes differ gets one per wiring, named by mode.
  */
-export const ROTATION_DOCTRINE = ({ modes, words }: BossCard) => {
+export const ROTATION_DOCTRINE = ({ modes, words, explains }: BossCard) => {
   // One entry per (mode, step) wiring. A card with no stepped mode reads exactly as it did before steps existed.
   const all = Object.entries(modes).flatMap(([name, mode]) => wiringsOf(mode).map(({ step, wiring }) => ({ name, step, wiring })));
   const stepped = all.some(entry => entry.step);
@@ -166,7 +167,8 @@ export const ROTATION_DOCTRINE = ({ modes, words }: BossCard) => {
     + `When the learner is stuck, do not only repeat the question: point to everything it asks about${board ? ' (on a board, the whole board)' : ''}, then `
     + 'ask what they know about it and whether it fits. You cannot do the task for the learner, in actions or in '
     + 'words, or change what is on screen except with a tool you are offered.'
-    + `${words.special ? ` ${words.special}` : ''}`;
+    + `${words.special ? ` ${words.special}` : ''}`
+    + (explains ? ` ${EXPLAIN_DOCTRINE}` : '');
 };
 // Says only what WORKSPACE_DOCTRINE does not (it already forbids saying the answer and doing the step). When every
 // graded family is on a card, the two merge into one constant and `guidance` prose is deleted (the ratchet in

@@ -26,7 +26,7 @@ import { OFF_BY } from '../../../components/live-activity/boss';
 import { tenFrameCard } from './tenFrame.card';
 import { isPairKind, itemsFromChallenges, teenTotalFor, waysToSplit, type TenFrameBand, type TenFrameChallengeLike,
   type TenFrameItem, type TenFrameSplit } from './tenFrameDomain';
-import { evalModeForItem } from './tenFrameWorkspace';
+import { evalModeForKind } from './tenFrameWorkspace';
 
 export const COUNT_LEVER = 'running_count';
 export const FIVE_LEVER = 'five_frame';
@@ -239,7 +239,7 @@ const FIVE_DOES = 'Outlines the top row of the frame and marks it 5, so the lear
 const PAIR_MODES = ['decompose', 'build_pair'];
 
 export const TEN_FRAME_LEVERS = leverSet<TenFrameItem, TenFrameLeverContext>({
-  modeOf: item => evalModeForItem(item),
+  modeOf: item => evalModeForKind(item.kind),
   missesOf: mode => tenFrameCard.modes[mode]?.misses ?? [],
   support: { tier: item => item.supportTier ?? 'medium', different: 'a different number, worked on a small frame beside this one',
     own: 'this item\'s answer' },

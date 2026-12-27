@@ -77,7 +77,9 @@ function mount(evalMode: string, challenges: TenFrameChallenge[], gradeBand: 'K'
   const feedback = (verdict: 'correct' | 'incorrect', transition: 'none' | 'advance' | 'retry' = 'none') =>
     dispatch('apply_tutor_verdict', { dialogue: { responseId: state().task!.workspace!.pendingResponse!.id, verdict, transition,
       tutor: verdict === 'correct' ? 'Yes, you saw five.' : 'Not quite.' } });
-  return { runtime, transport, sent, view, state, offer, dispatch, confirmVisible, tap, settle, counters, say, feedback };
+  // A solved item may open "how did you know?" on the same frame: its credit is the last recorded attempt.
+  const creditedLast = () => state().task!.workspace!.attempts.at(-1)?.correct === true;
+  return { runtime, transport, sent, view, state, offer, dispatch, confirmVisible, tap, settle, counters, say, feedback, creditedLast };
 }
 
 const tutorTools = (h: ReturnType<typeof mount>) => h.state().affordances.filter(a => !a.controller)
@@ -133,7 +135,7 @@ it('K make_ten commits the moment the frame is full, with no stillness wait', ()
   const h = mount('make_ten', [challenge('m1', 'make_ten', 6)]);
   expect(h.counters()).toBe(6);
   h.tap(6, 7, 8, 9);
-  expect(h.state().task!.evidence.correctness).toBe('correct');
+  expect(h.creditedLast()).toBe(true);
 });
 
 it('decompose: a repeated pair is checked wrong while another way remains', () => {
@@ -250,7 +252,7 @@ it('build_teen: twenty boxes at K, the ten is fixed, and a full frame waits for 
   h.dispatch('retry');
   expect(h.counters()).toBe(10);
   h.tap(10, 11, 12); h.settle();
-  expect(h.state().task!.evidence.correctness).toBe('correct');
+  expect(h.creditedLast()).toBe(true);
   expect(h.view.container.textContent).toContain('10 + 3 = 13');
 });
 
@@ -293,36 +295,50 @@ it.each([[7, 5], [5, 7]])("Pip's try: the frame opens with Pip's %i, and fixing 
   h.dispatch('retry');
   const fix = pip > target ? Array.from({ length: pip - target }, (_, i) => pip - 1 - i) : Array.from({ length: target - pip }, (_, i) => pip + i);
   h.tap(...fix); h.settle();
-  expect(h.state().task!.evidence.correctness).toBe('correct');
+  expect(h.creditedLast()).toBe(true);
 });
 
-// USER 2026-12-27: "how did you know?" follows the second solved item. The frame stays as the learner left it, the
-// spoken_way observer names the way, the credited attempt records it, and the talk is never scored.
-it('how did you know: asked after the second build, on the same frame, recorded with its way and not scored', async () => {
+// USER 2026-12-27: "how did you know?" is a boss capability. Asked after a solved item whose ways differ, on the same
+// frame; never after building three, never twice in a row; the way is kept on the solved item and nothing is scored.
+it('how did you know: asked on the same frame, recorded on the solved item, never scored', async () => {
   seam.evaluationContext = { lesson: 'test' };
   vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('observe-spoken-way')
     ? { ok: true, json: async () => ({ way: 'five_and_more', reading: 'five_and_more', p: 0.9, accepted: true, reason: 'said five and two', ms: 5 }) }
     : Promise.reject(new Error('offline'))));
-  const challenges = [challenge('b1', 'build', 3), challenge('b2', 'build', 7)];
-  expect(tenFrameItems({ challenges, mode: 'single', gradeBand: 'K', askHow: true }).map(i => i.id)).toEqual(['b1', 'b2', 'b2~how']);
-  const h = mount('build', challenges, 'K', { scene: 'eggs', askHow: true });
-  h.tap(0, 1, 2); h.settle(); h.dispatch('advance'); h.confirmVisible();
-  h.tap(0, 1, 2, 3, 4, 5, 6); h.settle();
-  expect(h.state().task!.evidence.correctness).toBe('correct');
+  const h = mount('build', [challenge('b1', 'build', 3), challenge('b2', 'build', 7), challenge('b3', 'build', 6)], 'K', { scene: 'eggs' });
+  const eggs = () => h.view.container.querySelectorAll('image[data-thing="eggs"]').length;
+  // Three: every child does it the same way, so nothing is asked.
+  h.tap(0, 1, 2); h.settle();
+  expect(h.state().task!.itemId).toBe('b1');
   h.dispatch('advance'); h.confirmVisible();
+  h.tap(0, 1, 2, 3, 4, 5, 6); h.settle();
   expect(h.state().task!.itemId).toBe('b2~how');
-  expect(JSON.stringify(h.state().task)).toMatch(/how did you know there were seven eggs/);
-  // The seven eggs stay on the frame to talk about, and a tap cannot change them.
-  expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(7);
+  expect(h.state().task!.task).toBe('Tell me — how did you know there were seven eggs?');
+  expect(h.view.container.textContent).toMatch(/tell me how/i);
+  // The seven eggs stay to talk about, and a tap changes nothing.
   h.tap(7);
-  expect(h.view.container.querySelectorAll('image[data-thing="eggs"]').length).toBe(7);
+  expect(eggs()).toBe(7);
   h.say('I saw five and then two more');
   await act(async () => { for (let tick = 0; tick < 20; tick++) await Promise.resolve(); });
   h.feedback('correct', 'advance'); h.confirmVisible();
+  expect(h.state().task!.itemId).toBe('b3');
+  expect(eggs()).toBe(0);
+  // Not twice in a row.
+  h.tap(0, 1, 2, 3, 4, 5); h.settle();
+  h.dispatch('advance'); h.confirmVisible();
   await flushScoring();
   expect(seam.submit).toHaveBeenCalledOnce();
-  const [passed, , metrics, work] = seam.submit.mock.calls[0];
-  expect([passed, metrics.challengesTotal, metrics.challengesCompleted]).toEqual([true, 2, 2]);
-  const how = work.teachingAttempts.find((a: any) => a.itemId === 'b2~how');
-  expect(how).toMatchObject({ correct: true, way: 'five_and_more' });
+  const [passed, accuracy, metrics, work] = seam.submit.mock.calls[0];
+  expect([passed, accuracy, metrics.challengesTotal]).toEqual([true, 100, 3]);
+  expect(work.teachingAttempts.map((a: any) => [a.itemId, a.way, a.wayFrom])).toEqual(
+    [['b1', undefined, undefined], ['b2', 'five_and_more', 'words'], ['b3', undefined, undefined]]);
+});
+
+it('how did you know: "I don\'t know" moves on and records no way', () => {
+  const h = mount('build', [challenge('b1', 'build', 8), challenge('b2', 'build', 2)], 'K');
+  h.tap(0, 1, 2, 3, 4, 5, 6, 7); h.settle();
+  expect(h.state().task!.itemId).toBe('b1~how');
+  h.say("I don't know");
+  h.feedback('incorrect', 'advance'); h.confirmVisible();
+  expect(h.state().task!.itemId).toBe('b2');
 });
