@@ -160,6 +160,8 @@ function LessonWorkspaceBridge({ handler, progress }: {
     const instanceId = host.activeId;
     let opened = false;
     const introduce = async () => {
+      // Under the lesson director the director opens every activity; the task's own line would talk over it.
+      if (aiRef.current.directed) return;
       const state = host.runtime.getSnapshot();
       if (opened || state.instanceId !== instanceId || !state.task) return;
       opened = true;

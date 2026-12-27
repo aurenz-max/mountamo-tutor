@@ -8,6 +8,7 @@ import type { LessonBlock } from '@/lib/sessionPlanAPI';
 import type { GenerateOptions } from '../hooks/useExhibitSession';
 import { ManifestOrderRenderer, OrderedSection } from './ManifestOrderRenderer';
 import { KindergartenStage } from './KindergartenStage';
+import { LessonDirector, directorWanted } from './director/LessonDirector';
 import { resolveKindergartenStage, useKindergartenOverride } from '../utils/kindergartenMode';
 import { CuratorCompanion } from './CuratorCompanion';
 import { EvaluationProvider } from '../evaluation';
@@ -30,7 +31,9 @@ import { LessonWorkspaceProvider, useLessonWorkspace, workspaceConnectionInfo } 
 const LessonAIBootstrap: React.FC<{
   exhibit: ExhibitData;
   gradeLevel: string;
-}> = ({ exhibit, gradeLevel }) => {
+  /** The lesson director runs the lesson: Pip only says its lines. */
+  director: boolean;
+}> = ({ exhibit, gradeLevel, director }) => {
   const aiContext = useLuminaAIContext();
   const workspace = useLessonWorkspace();
   const hasBootstrappedRef = React.useRef(false);
@@ -54,6 +57,7 @@ const LessonAIBootstrap: React.FC<{
         topic: exhibit.topic,
         grade_level: gradeLevel,
       },
+      ...(director ? { director: true } : {}),
     };
 
     hasBootstrappedRef.current = true;
@@ -137,6 +141,9 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
   // Parent cards (caregiver blocks, item 12) ride BEHIND the rails on the K
   // stage: the stage skips them and they appear here once the child finishes.
   // The scroll layout renders them inline — assembly already put them last.
+  // The lesson director runs the one-at-a-time stage (pre-readers), decided once when the lesson opens.
+  const [directed] = React.useState(() => stageActive && directorWanted());
+
   const parentCards = React.useMemo(
     () => (exhibit.orderedComponents || []).filter((c) => c.audience === 'caregiver'),
     [exhibit],
@@ -161,7 +168,8 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
         sections={exhibit.orderedComponents}
       >
         <LessonWorkspaceProvider key={sessionId} exhibit={exhibit}>
-          <LessonAIBootstrap exhibit={exhibit} gradeLevel={gradeLevel} />
+          <LessonAIBootstrap exhibit={exhibit} gradeLevel={gradeLevel} director={directed} />
+          {directed && <LessonDirector sections={exhibit.orderedComponents || []} topic={exhibit.topic || 'Learning Activity'} gradeLevel={gradeLevel} />}
           <div className="w-full animate-fade-in-up">
             {/* Stage mode drops the title block: it's adult chrome a pre-reader
                 can't decode — the tutor greeting carries the orientation. */}

@@ -1,0 +1,21 @@
+import type { MoveRequest, PrepareRequest } from './director';
+import type { DirectorActivity } from './plan';
+
+const str = (v: unknown, max: number) => typeof v === 'string' && v.length <= max;
+
+function validActivities(v: unknown): v is DirectorActivity[] {
+  return Array.isArray(v) && v.length >= 1 && v.length <= 20 && v.every(a => a && typeof a === 'object'
+    && str(a.id, 200) && a.id && str(a.kind, 80) && str(a.title, 300) && str(a.content, 6000) && typeof a.task === 'boolean');
+}
+
+export function validPrepareRequest(v: unknown): v is PrepareRequest {
+  const r = v as Partial<PrepareRequest>;
+  return !!r && str(r.topic, 500) && str(r.gradeLevel, 40) && validActivities(r.activities);
+}
+
+export function validMoveRequest(v: unknown): v is MoveRequest {
+  const r = v as Partial<MoveRequest>;
+  return !!r && str(r.topic, 500) && validActivities(r.activities) && str(r.activityId, 200) && str(r.said, 1000)
+    && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600))
+    && (r.waiting === undefined || (!!r.waiting && str(r.waiting.ask, 400) && str(r.waiting.teach, 400) && str(r.waiting.part, 80)));
+}

@@ -17,7 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LIVE_SIGN_IN_CODE, LearnerDataNotAllowed, live_allowed
-from ...services.tutor_instructions import OPEN_ACTIVITY, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
+from ...services.tutor_instructions import OPEN_ACTIVITY, director_voice, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -984,7 +984,7 @@ async def lumina_tutor_session(websocket: WebSocket):
             except ValueError as error:
                 await websocket.close(code=4003, reason=str(error))
                 return
-        if auth_data.get("runtime_lesson") is not None:
+        if auth_data.get("runtime_lesson") is not None and not (auth_data.get("director") is True):
             if runtime_spec or sandbox_enabled or auth_data.get("session_mode") != "lesson":
                 await websocket.close(code=4003, reason="Lesson runtime requires an ordinary lesson session")
                 return
@@ -995,6 +995,9 @@ async def lumina_tutor_session(websocket: WebSocket):
                 return
         primitive_context = auth_data.get("primitive_context", {})
         lesson_context = auth_data.get("lesson_context", {})
+        # The lesson director runs this session (2026-12-27): Pip only says the app's lines, answers nothing on her own, and hears
+        # no activity notes. Lesson sessions only.
+        director = auth_data.get("director") is True and auth_data.get("session_mode") == "lesson"
         student_progress = auth_data.get("student_progress", {})
         # Optional resumption handle: present when the client reconnects after its
         # own WebSocket dropped (vs. the server-side transparent resume below).
@@ -1057,9 +1060,11 @@ async def lumina_tutor_session(websocket: WebSocket):
             logger.info(f"Standalone system instruction built for {primitive_type}")
 
         # Step 3: Generic transport rules plus the host's actual capabilities.
+        if director:
+            system_instruction = director_voice(lesson_context.get("grade_level", ""))
         if sandbox_spec:
             system_instruction += "\n" + activity_instruction(sandbox_spec)
-        if runtime_spec:
+        if runtime_spec and not director:
             system_instruction += "\n" + RUNTIME_INSTRUCTION + (MOVE_INSTRUCTION if runtime_spec.get("teachingMoves") else "") + (DEMONSTRATION_INSTRUCTION if runtime_spec.get("demonstrations") else "")
 
         speech_config = SpeechConfig(
@@ -1123,7 +1128,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                 realtime_input_config=realtime_input_config,
                 session_resumption=types.SessionResumptionConfig(handle=handle),
                 system_instruction=Content(parts=[{"text": system_instruction}]),
-                tools=((([runtime_tool(runtime_spec)] if runtime_spec else []) +
+                tools=None if director else ((([runtime_tool(runtime_spec)] if runtime_spec else []) +
                         ([activity_tool(sandbox_spec)] if sandbox_enabled else [])) or None),
             )
 
@@ -1247,7 +1252,7 @@ async def lumina_tutor_session(websocket: WebSocket):
         # "compose a how-to-play" directive removed one job from that turn; it
         # could not remove the turn, because the backend is what asks for it.
         # A DI pack must be SILENT until its first cue.
-        if not should_queue_greeting(
+        if director or not should_queue_greeting(
             owns_opening=owns_opening,
             resumption_handle=initial_resumption_handle,
         ):
@@ -1473,19 +1478,21 @@ async def lumina_tutor_session(websocket: WebSocket):
                         # announcement in the batch would reopen the state
                         # channel and the model would narrate the item, target
                         # answer included (the defect `scripted` exists for).
-                        await text_queue.put(TextQueueEntry(
-                            text="[PRIMITIVE SWITCH]",
-                            interrupt=interrupt,
-                            held=owns_opening,
-                            scripted=owns_opening,
-                            render=_switch_render({
-                                "primitive_type": primitive_type,
-                                "instance_id": instance_id,
-                                "primitive_data": primitive_data,
-                                "tutoring": tutoring_scaffold,
-                                "owns_opening": owns_opening,
-                            }),
-                        ))
+                        # Under the lesson director the switch is no turn and no note: the director says what comes next.
+                        if not director:
+                            await text_queue.put(TextQueueEntry(
+                                text="[PRIMITIVE SWITCH]",
+                                interrupt=interrupt,
+                                held=owns_opening,
+                                scripted=owns_opening,
+                                render=_switch_render({
+                                    "primitive_type": primitive_type,
+                                    "instance_id": instance_id,
+                                    "primitive_data": primitive_data,
+                                    "tutoring": tutoring_scaffold,
+                                    "owns_opening": owns_opening,
+                                }),
+                            ))
 
                         # Confirm switch to frontend immediately (UI state
                         # never waits on the settle window)
@@ -1499,12 +1506,17 @@ async def lumina_tutor_session(websocket: WebSocket):
                         if sandbox and message.get("content", "").startswith("[ACTIVITY_START]"):
                             # The mount tool response already gives the tutor its opening.
                             continue
+                        say = str(message.get("say") or "")[:1000]
+                        if director and not say:
+                            # Under the lesson director only an exact line is spoken; Pip needs no notes to say it.
+                            ledger.write("director-dropped-note", text=str(message.get("content", ""))[:200])
+                            continue
                         await text_queue.put(TextQueueEntry(
                             text=message.get("content", ""),
                             end_of_turn=True,
                             interrupt=interrupt,
                             scripted=bool(message.get("scripted")),
-                            say=str(message.get("say") or "")[:1000],
+                            say=say,
                             tapped=message.get("tapped") is True,
                         ))
 
@@ -2116,7 +2128,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                 config = build_ai_config(resumption_handle["value"])
 
                 try:
-                    async with openai_live.connect(config) as session:
+                    async with openai_live.connect(config, listen_only=director) as session:
                         ai_session = session
                         logger.info(
                             f"Live voice session connected "
