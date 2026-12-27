@@ -229,15 +229,17 @@ export const POSE_TASK = 'Pose it to the learner, saying everything liveRuntime.
 /** The same with the task's own words. Told only to pose it, gpt-realtime mini said "Okay, I'll read the instruction out loud" and stopped
  *  (Read Short A, 2026-12-22), or "The prompt says..." and a question of its own (Power Up Robot, age 3). A teaching surface's task is
  *  a direction to the tutor, so it is not quoted: told to pose it, she announced it ("let me talk through the lesson prompts out loud"). */
-export const poseTask = (task: { task?: string; workspace?: { progression?: string } } | null | undefined): string =>
-  task?.task && task.workspace?.progression === 'learner'
+export const poseTask = (task: { task?: string; workspace?: { progression?: string; teaching?: boolean } } | null | undefined): string =>
+  task?.task && (task.workspace?.progression === 'learner' || task.workspace?.teaching)
     ? 'Do what liveRuntime.task says now, speaking to the learner. Your first sentence is already about the topic, from the facts in liveRuntime. Never say what you are about to do. A learner who cannot read hears it only from you.'
     : !task?.task ? POSE_TASK
     : `Say the task to the learner now, all of it, in its own words: "${task.task}" Say it once, with nothing before or after it, in this turn only.`;
 
-/** The same task as the exact line to speak, for the message's `say`: the reply then gets this line and nothing else. */
-export const taskLine = (task: { task?: string; workspace?: { progression?: string } } | null | undefined): { say?: string } =>
-  task?.task && task.workspace?.progression === 'observer' ? { say: task.task } : {};
+/** The same task as the exact line to speak, for the message's `say`: the reply then gets this line and nothing else.
+ *  Never on a teaching stretch: its task is a direction to the tutor, and as a say-line Pip spoke it aloud ("Teach At the
+ *  Worksite from the picture, one key idea at a time, as facts dot howToTeach says", excavator lesson, 2026-12-27). */
+export const taskLine = (task: { task?: string; workspace?: { progression?: string; teaching?: boolean } } | null | undefined): { say?: string } =>
+  task?.task && task.workspace?.progression === 'observer' && !task.workspace.teaching ? { say: task.task } : {};
 
 export const SUPPORT_PURPOSE: Record<SupportArtifact['kind'], string> = {
   'counter-example': 'Worked example',
