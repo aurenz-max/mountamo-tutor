@@ -5,11 +5,15 @@
  * show: what the child knows, mixes up, is still learning and has not been asked, and one thing to try away from the
  * screen. Every line opens to the tries behind it. The answer is worked out in code (`service/progressAnswer`), with no
  * model call. It changes nothing about which day or game comes next.
+ *
+ * The child agent (`service/childAgent/askChild.ts`) answers what the rules cannot: a question they do not recognise
+ * goes to it at once, and any other can be asked of it too. Its lines have passed code's checks and open to their tries.
  */
 import React, { useMemo, useState } from 'react';
 import { ChevronDown } from 'lucide-react';
 import { analyticsApi, type PartTriesResponse } from '@/lib/studentAnalyticsAPI';
 import { useStudent } from '../contexts/StudentContext';
+import { askTheAgent, type AgentReply } from '../service/childAgent/askTheAgent';
 import { PLAY_CANVASES } from '../service/manifest/preschool-play/playCanvases';
 import { gameLine, gameWent, loadPlayNotes, type PlayNote } from '../service/manifest/preschool-play/playNotes';
 import { answerLetters, answerWords, tryWords, type Answer, type Claim } from '../service/progressAnswer/answer';
@@ -93,6 +97,42 @@ const GameAnswer: React.FC<{ games: string[]; notes: PlayNote[] }> = ({ games, n
   );
 };
 
+const AGENT_WHY: Record<string, string> = {
+  'not allowed': 'The agent runs only at home for now, so this answer uses the rules alone.',
+  'daily limit': 'The agent has answered all it may today. It can answer again tomorrow.',
+};
+
+const AgentAnswer: React.FC<{ reply: AgentReply | 'asking' | 'failed' }> = ({ reply }) => {
+  if (reply === 'asking') return <p className="text-slate-400">The agent is reading the saved tries. This takes up to a minute.</p>;
+  if (reply === 'failed' || !reply.answer) {
+    const why = reply === 'failed' ? undefined : AGENT_WHY[reply.why];
+    return <p className="text-slate-300">{why ?? 'The agent could not answer this time. Press Ask to try again.'}</p>;
+  }
+  const { lines, notes, leftOut } = reply.answer;
+  return (
+    <div className="space-y-3" data-agent-answer="">
+      {lines.length ? (
+        <ul className="space-y-1">
+          {lines.map((l, i) => (
+            <li key={i} className="text-slate-100">
+              <p>{l.says}</p>
+              {l.because.length > 0 && <p className="text-xs text-slate-500">From {l.because.length} saved {l.because.length === 1 ? 'record' : 'records'}: {l.because.slice(0, 8).join(', ')}{l.because.length > 8 ? ' and more' : ''}</p>}
+            </li>
+          ))}
+        </ul>
+      ) : <p className="text-slate-200">The agent found nothing it could say for sure.</p>}
+      {notes.length > 0 && (
+        <Part title="The agent noticed (not saved)" accent="purple">
+          <ul className="space-y-1 pl-2 text-slate-300">{notes.map((n, i) => <li key={i}>{n.says}</li>)}</ul>
+        </Part>
+      )}
+      <p className="text-xs text-slate-500">
+        Every line was checked against the saved tries before it was shown{leftOut ? `. ${leftOut} ${leftOut === 1 ? 'line was' : 'lines were'} left out because ${leftOut === 1 ? 'it' : 'they'} did not pass` : ''}.
+      </p>
+    </div>
+  );
+};
+
 export default function AskAboutChild({ studentId }: { studentId: number }) {
   const { children } = useStudent();
   const name = children.find(c => c.student_id === studentId)?.name;
@@ -101,6 +141,7 @@ export default function AskAboutChild({ studentId }: { studentId: number }) {
   const [saved, setSaved] = useState<PartTriesResponse | null>(null);
   const [notes, setNotes] = useState<PlayNote[] | null>(null);
   const [failed, setFailed] = useState(false);
+  const [agent, setAgent] = useState<AgentReply | 'asking' | 'failed' | null>(null);
   const tries = useMemo(() => readTries(saved?.attempts ?? []), [saved]);
 
   const ask = async (text: string) => {
@@ -109,12 +150,19 @@ export default function AskAboutChild({ studentId }: { studentId: number }) {
     setFailed(false);
     const next = readTopic(text, PLAY_CANVASES);
     setTopic(next);
+    setAgent(null);
+    if (next.kind === 'unknown') void askAgent(text);
     try {
       if (next.kind === 'letters') { setSaved(null); setSaved(await analyticsApi.getPartTries(studentId)); }
       if (next.kind === 'games') { setNotes(null); setNotes(await loadPlayNotes(String(studentId))); }
     } catch {
       setFailed(true);
     }
+  };
+
+  const askAgent = async (text: string) => {
+    setAgent('asking');
+    try { setAgent(await askTheAgent(studentId, text)); } catch { setAgent('failed'); }
   };
 
   const words = topic?.kind === 'letters' && topic.letters.length === 26 && topic.skills.length === 1 && topic.skills[0] === 'word';
@@ -137,7 +185,7 @@ export default function AskAboutChild({ studentId }: { studentId: number }) {
         <div aria-live="polite" data-answer="">
           {waiting && <p className="text-slate-400">Looking through the saved tries...</p>}
           {failed && <p className="text-rose-200">The saved tries could not load. Press Ask to try again.</p>}
-          {topic?.kind === 'unknown' && <p className="text-slate-200">I can answer about letters, letter sounds, words, and the kinds of play games, like counting or shapes. I did not find &ldquo;{topic.title}&rdquo;.</p>}
+          {topic?.kind === 'unknown' && !agent && <p className="text-slate-200">I can answer about letters, letter sounds, words, and the kinds of play games, like counting or shapes. I did not find &ldquo;{topic.title}&rdquo;.</p>}
           {topic?.kind === 'letters' && saved && !failed && (
             <div className="space-y-4">
               <h3 className="font-semibold text-slate-100">About {topic.title}</h3>
@@ -148,6 +196,14 @@ export default function AskAboutChild({ studentId }: { studentId: number }) {
             <div className="space-y-4"><h3 className="font-semibold text-slate-100">About {topic.title}</h3><GameAnswer games={topic.games} notes={notes} /></div>
           )}
         </div>
+        {topic && (
+          <div className="space-y-3 border-t border-white/10 pt-4" aria-live="polite">
+            <LuminaSectionLabel accent="purple">The agent that knows {name ?? 'your child'}</LuminaSectionLabel>
+            {agent ? <AgentAnswer reply={agent} /> : (
+              <LuminaButton type="button" tone="ghost" onClick={() => void askAgent(question)}>Ask the agent too</LuminaButton>
+            )}
+          </div>
+        )}
       </LuminaCardContent>
     </LuminaCard>
   );
