@@ -97,3 +97,30 @@ it('no challenges is the exploration table; challenges outside a runtime show th
   const judged = render(<PeriodicTable data={payload('explore')} />);
   expect(judged.container.querySelector('[data-workspace-unbound]')).not.toBeNull();
 });
+
+it('compare: a ringed box takes a touch (USER 2026-12-27): another box is nothing, the other one a miss, the right one credits', () => {
+  const data = { ...payload('trend'), challenges: [BY_MODE.trend[0]], supportTier: 'easy' as const };
+  const item = periodicItems(data)[0];
+  expect(item.kind).toBe('compare');
+  const h = mountWorkspace({ primitiveId: 'periodic-table', evalMode: 'trend', data, instanceId: 'periodic-table' });
+  const right = item.answerName!.toLowerCase();
+  const other = item.pair!.map(e => e.name.toLowerCase()).find(n => n !== right)!;
+  const touch = (name: string) => act(() => { tap(name); });
+  expect(h.state().task!.demand.constraints).toMatch(/touch its ringed box/);
+  touch('carbon');
+  expect(h.state().task!.workspace!.attempts).toHaveLength(0);
+  touch(other);
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(false);
+  expect(document.querySelector('.ring-emerald-400')).toBeNull();
+  h.dispatch('retry'); h.confirmVisible();
+  touch(right);
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+});
+
+it('compare: before the pair is ringed a touch is looking, not answering; a count never takes one', () => {
+  const h = mount('trend');
+  expect(document.querySelector('[data-ringed]')).toBeNull();
+  const item = periodicItems(payload('trend'))[0];
+  act(() => { tap((item.pair?.[0].name ?? item.element!.name).toLowerCase()); });
+  expect(h.state().task!.workspace!.attempts).toHaveLength(0);
+});
