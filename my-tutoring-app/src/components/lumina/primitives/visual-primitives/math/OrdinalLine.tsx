@@ -427,8 +427,8 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
 
   // ── The drawing ───────────────────────────────────────────────────────────
 
-  /** The line itself. Where the answer is one of its characters, a touch on one answers; the tap_marks lever rings
-   *  what is touched. */
+  /** The line itself. Where the answer is one of its characters, a touch on one answers; once the tap_marks lever
+   *  is pulled a touch only rings (the learner counts with it) and the answer is said. */
   const renderCharacterLine = (item: OrdinalLineItem, markPosition?: number) => (
     <div className="flex items-end justify-center gap-1 sm:gap-2 py-4 px-2">
       <div data-pip-object="start" className="flex flex-col items-center mr-2">
@@ -446,10 +446,10 @@ const OrdinalLineSurface = ({ data, className, runtimePlanItemId }: OrdinalLineP
         const ringed = tappable && tappedNames.includes(name);
         const answers = lineAnswers(item);
         const chosen = answers && picked === name;
+        // With tap_marks pulled the hands count: a touch only rings, so counting along never records a wrong answer.
         const press = () => {
-          if (tappable) tapPicture(name);
-          if (answers) pickCharacter(name);
-          if (answers && !tappable) SoundManager.tap();
+          if (tappable) { tapPicture(name); return; }
+          if (answers) { pickCharacter(name); SoundManager.tap(); }
         };
         return (
           <div
