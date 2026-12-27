@@ -13,12 +13,14 @@ import { hundredsChartCard, type HundredsChartMiss } from './hundredsChart.card'
 import { HUNDREDS_LEVERS, practiceItem, practiceParent } from './hundredsChartLevers';
 import {
   CELL_TYPES, hundredsChartAsk, hundredsChartHarnessInputs, hundredsChartHarnessWords, hundredsChartKey,
-  hundredsChartSpokenMisses, neededCells,
+  hundredsChartSpokenMisses, neededCells, pipTry,
 } from './hundredsChartWorkspace';
 
 /** Reject a challenge the chart cannot check: a cell mode needs numbers left to tap, a choice mode its key among the choices. */
 export const validateHundredsChartData = (value: unknown): HundredsChartData => validateChallengePool<HundredsChartData>(value,
   c => !!c && typeof c.instruction === 'string' && !!c.instruction
+    // Pip's try, where there is one, is a real wrong try on the board.
+    && (c.pipCells == null || pipTry(c) !== null)
     && (CELL_TYPES.has(c.type) ? Array.isArray(c.correctCells) && neededCells(c).length > 0
       : c.type === 'identify_pattern' ? Array.isArray(c.options) && c.options.includes(c.correctAnswer)
         : c.type === 'find_skip_value' && Array.isArray(c.options) && c.options.includes(String(c.skipValue))),
@@ -37,7 +39,7 @@ export const hundredsChartBoss = spokenBoss<HundredsChartData, HundredsChartData
     say: hundredsChartHarnessWords,
     modeOf: c => c.type,
     // The keyless items through their real controls: every needed cell (one stray in place of the last when wrong),
-    // then Check.
+    // then Check. On Pip's try: Pip's numbers fixed, or fixed short with a stray (`hundredsChartHarnessInputs`).
     show: (right, c, ctx) => hundredsChartHarnessInputs(c, !right, ctx.data.gridMax ?? 100) as DriverInput[],
   },
   drive: {

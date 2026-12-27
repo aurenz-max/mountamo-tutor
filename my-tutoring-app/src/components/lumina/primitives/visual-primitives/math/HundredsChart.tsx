@@ -25,8 +25,10 @@ import { useWorkspaceProgressFor } from '../../../components/live-activity/runti
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import { hundredsChartBoss } from './hundredsChart.boss';
-import { answerChoice, describeHundredsChartCheck, hundredsChartMatches, hundredsChartMiss, hundredsChartScene }
-  from './hundredsChartWorkspace';
+import {
+  answerChoice, describeHundredsChartCheck, hundredsChartMatches, hundredsChartMiss, hundredsChartScene, pipTry,
+  type PipSlip,
+} from './hundredsChartWorkspace';
 import {
   DOTS_LEVER, HUNDREDS_LEVERS, MODEL_LEVER, PRACTICE_NOTE, TALLY_LEVER, hopDots, modelChart, rowTally, startsShown,
   type ChartModel,
@@ -60,6 +62,11 @@ export interface HundredsChartChallenge {
   supportTier?: 'easy' | 'medium' | 'hard';
   /** The item-space count this challenge came from (calibration only; never rendered or sent to the tutor). */
   itemSpace?: { space: string; structure: string; beta: number };
+  /** Cell modes only: Pip's wrong try, tapped on the chart when the item opens; the child checks and fixes it. Set by
+   *  the generator (`stampPipTries`); a try that is not wrong by the chart's own check is dropped (`pipTry`). */
+  pipCells?: number[];
+  /** The known slip in Pip's try (`PipSlip`), told to the tutor as a kind, never as a number. */
+  pipSlip?: PipSlip;
 }
 
 export interface HundredsChartData {
@@ -136,7 +143,7 @@ function HundredsChartSurface({ data, className, runtimePlanItemId }: HundredsCh
   const stableInstanceIdRef = useRef(instanceId || `hundreds-chart-${Date.now()}`);
   const resolvedInstanceId = instanceId || stableInstanceIdRef.current;
   /** Bound after the state it clears is declared; the progress hook calls it only after render. */
-  const reopen = useRef<(retry: boolean) => void>(() => {});
+  const reopen = useRef<(retry: boolean, index: number) => void>(() => {});
   /** Bound below; a spoken answer the observer credited (`onSolved`). */
   const solvedAloud = useRef<(index: number) => void>(() => {});
   /** Bound below; an answer the observer credited on the simplify lever's practice item. */
@@ -152,7 +159,7 @@ function HundredsChartSurface({ data, className, runtimePlanItemId }: HundredsCh
     getChallengeId: (ch) => ch.id,
     instanceId: resolvedInstanceId, objectiveId, planItemId: runtimePlanItemId,
     workspace, assignment: hundredsChartBoss.assignment,
-    onItemOpened: (_index, retry) => reopen.current(retry),
+    onItemOpened: (index, retry) => reopen.current(retry, index),
     onSolved: index => solvedAloud.current(index),
     onPracticeSolved: (_id, source) => practiceAloud.current(source),
   });
@@ -184,7 +191,8 @@ function HundredsChartSurface({ data, className, runtimePlanItemId }: HundredsCh
   // -------------------------------------------------------------------------
   // State
   // -------------------------------------------------------------------------
-  const [selectedCells, setSelectedCells] = useState<Set<number>>(new Set());
+  // An item with Pip's try opens with Pip's numbers tapped (`pipTry`); every other item opens blank.
+  const [selectedCells, setSelectedCells] = useState<Set<number>>(() => new Set(pipTry(challenges[currentChallengeIndex], gridMax) ?? []));
   const [selectedOption, setSelectedOption] = useState<string | null>(null);
   const [feedback, setFeedback] = useState('');
   const [feedbackType, setFeedbackType] = useState<'success' | 'error' | 'info' | ''>('');
@@ -195,13 +203,17 @@ function HundredsChartSurface({ data, className, runtimePlanItemId }: HundredsCh
   const dragModeRef = useRef<'select' | 'deselect'>('select');
   const gridRef = useRef<HTMLDivElement>(null);
 
-  // A fresh challenge starts clean; Try again clears the rejected cells or choice.
-  reopen.current = (retry) => {
-    if (!retry) setPractice(null);
-    setSelectedCells(new Set());
+  // A chart as it opens: blank, or with Pip's try on it. A practice chart is never Pip's.
+  const openWith = (shown: HundredsChartChallenge | null | undefined) => {
+    setSelectedCells(new Set(pipTry(shown, gridMax) ?? []));
     setSelectedOption(null);
     setFeedback('');
     setFeedbackType('');
+  };
+  // A fresh challenge starts as it opens; Try again puts the item back as it opened (Pip's try, if it has one).
+  reopen.current = (retry, index) => {
+    if (!retry) setPractice(null);
+    openWith(retry ? (practice ?? challenges[index]) : challenges[index]);
     if (!retry) setCurrentRetries(0);
   };
 
@@ -236,6 +248,9 @@ function HundredsChartSurface({ data, className, runtimePlanItemId }: HundredsCh
     if (!currentChallenge) return new Set<number>();
     return new Set(currentChallenge.givenCells ?? []);
   }, [currentChallenge]);
+
+  // Pip's numbers, drawn orange while they are still tapped.
+  const pipSet = useMemo(() => new Set(pipTry(currentChallenge, gridMax) ?? []), [currentChallenge, gridMax]);
 
   const isInteractive = currentChallenge?.type === 'highlight_sequence' ||
                         currentChallenge?.type === 'complete_sequence';
@@ -448,14 +463,14 @@ function HundredsChartSurface({ data, className, runtimePlanItemId }: HundredsCh
         if (lever.kind === 'simplify') {
           const easier = HUNDREDS_LEVERS.simpler(sessionChallenge, leverCtx, id);
           if (!easier) return 'This item is already the plainest of its kind.';
-          setLeverState(next); setPractice(easier); reopen.current(true);
+          setLeverState(next); setPractice(easier); openWith(easier);
           return { practice: hundredsChartBoss.assignment(easier) };
         }
         setLeverState(next);
         return true as const;
       },
       // Back to the full item, blank: the practice chart is not the learner's work on it.
-      endPractice: () => { setPractice(null); reopen.current(true); },
+      endPractice: () => { setPractice(null); openWith(sessionChallenge); },
     };
   });
 
@@ -510,7 +525,9 @@ function HundredsChartSurface({ data, className, runtimePlanItemId }: HundredsCh
             <p className="text-sm font-medium">{currentChallenge.instruction}</p>
             {isInteractive && (
               <p className="text-slate-400 text-xs mt-1">
-                Click or drag across cells to select them
+                {pipSet.size
+                  ? "Pip's numbers are orange. Tap a number to take it off or to add it."
+                  : 'Click or drag across cells to select them'}
               </p>
             )}
           </LuminaPrompt>
@@ -539,6 +556,8 @@ function HundredsChartSurface({ data, className, runtimePlanItemId }: HundredsCh
               let cellBg = 'bg-white/5 hover:bg-white/15';
               if (isGiven) {
                 cellBg = `${CELL_COLORS[0]} ring-1 ring-purple-400/40`;
+              } else if (isSelected && pipSet.has(num)) {
+                cellBg = 'bg-orange-500/70 ring-1 ring-orange-300/60';
               } else if (isSelected) {
                 cellBg = `${CELL_COLORS[1]} ring-1 ring-blue-400/40`;
               }
@@ -552,6 +571,7 @@ function HundredsChartSurface({ data, className, runtimePlanItemId }: HundredsCh
                   type="button"
                   data-cell={num}
                   data-pip-object={`cell-${num}`}
+                  data-pip-try={isSelected && pipSet.has(num) ? '' : undefined}
                   onMouseDown={(e) => {
                     e.preventDefault(); // prevent text selection
                     if (clickable) handlePointerDown(num);
