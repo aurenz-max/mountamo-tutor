@@ -98,6 +98,68 @@ export const neededCells = (c: HundredsChartChallenge) => {
   return (c.correctCells ?? []).filter(n => !given.has(n));
 };
 
+// ── Pip's try (USER 2026-12-27: elevate the old number tools) ──────────────
+
+/**
+ * The slip in Pip's try on a cell item, each a known way a count goes wrong on the chart:
+ * - `skipped`: Pip left out one number of the count, where the tens change if the count lands there (losing count at
+ *   the decade); unfixed it is `gaps_left` (or `stopped_early`);
+ * - `row_end`: Pip counted the jump onto the next row as one of the hops, so the first number on the new row is one too
+ *   small (by 2s: 18, 20, 21); unfixed it is `stray_cells`;
+ * - `one_right`: on a count by 10s, Pip moved one cell right for "ten more" instead of one row down (13, 14 in place of
+ *   13, 23); unfixed it is `stray_cells`.
+ */
+export type PipSlip = 'skipped' | 'row_end' | 'one_right';
+
+const rowOf = (n: number) => Math.floor((n - 1) / 10);
+
+/**
+ * Pip's wrong try for this slip, the cells Pip tapped, or null when the item cannot show that slip. Pip's cells are
+ * the item's answer with the one slip in it; the child fixes them with the chart's own taps and its own Check.
+ */
+export function buildPipTry(c: HundredsChartChallenge, slip: PipSlip): number[] | null {
+  if (!CELL_TYPES.has(c.type)) return null;
+  const needed = neededCells(c).sort((a, b) => a - b);
+  const given = new Set(c.givenCells ?? []);
+  if (slip === 'skipped') {
+    if (needed.length < 2) return null;
+    // Where the tens change (a number ending in 0), else the middle of the count; never the last, which reads as stopping.
+    const at = needed.findIndex((n, i) => n % 10 === 0 && i < needed.length - 1);
+    const drop = needed[at >= 0 ? at : Math.floor((needed.length - 1) / 2)];
+    return needed.filter(n => n !== drop);
+  }
+  if ((slip === 'one_right') !== (c.skipValue === 10) || c.skipValue < 2) return null;
+  const lastGiven = Math.max(0, ...Array.from(given).filter(n => n < (needed[0] ?? 0)));
+  for (let i = 0; i < needed.length; i++) {
+    const before = i === 0 ? lastGiven : needed[i - 1];
+    if (!before || rowOf(before) === rowOf(needed[i])) continue;
+    const slipped = slip === 'one_right' ? before + 1 : needed[i] - 1;
+    if (slipped < 1 || given.has(slipped) || needed.includes(slipped)) continue;
+    return needed.map((n, j) => (j === i ? slipped : n));
+  }
+  return null;
+}
+
+/**
+ * The cells Pip's try puts on the chart when the item opens, or null when there is no try or it is not a real one:
+ * a cell item, numbers on the board, none of them highlighted, and wrong by the chart's own check.
+ */
+export function pipTry(c: HundredsChartChallenge | null | undefined, gridMax = 100): number[] | null {
+  if (!c || !CELL_TYPES.has(c.type) || !Array.isArray(c.pipCells) || !c.pipCells.length) return null;
+  const cells = c.pipCells;
+  const given = new Set(c.givenCells ?? []);
+  if (new Set(cells).size !== cells.length
+    || cells.some(n => !Number.isInteger(n) || n < 1 || n > gridMax || given.has(n))) return null;
+  return hundredsChartMatches(c, { cells: new Set(cells), option: null }) ? null : [...cells];
+}
+
+/** What Pip got wrong, for the tutor: the kind of slip, never the number. */
+const PIP_SLIP_FACT: Record<PipSlip, string> = {
+  skipped: 'Pip left one number of the count out',
+  row_end: 'Pip counted the jump onto a new row as a hop, so one of Pip\'s numbers is one too small',
+  one_right: 'Once, Pip moved one cell right for ten more instead of one row down',
+};
+
 /** The chart's own check. */
 export function hundredsChartMatches(c: HundredsChartChallenge, view: { cells: Set<number>; option: string | null }): boolean {
   if (CELL_TYPES.has(c.type)) {
@@ -181,6 +243,7 @@ function coaching(c: HundredsChartChallenge): string | undefined {
 export function hundredsChartScene(c: HundredsChartChallenge, view: { gridMax: number; option?: string | null }): SceneOf {
   const tip = coaching(c);
   const choice = !CELL_TYPES.has(c.type);
+  const pip = pipTry(c, view.gridMax);
   return { objects: [], facts: {
     kind: c.type,
     board: `A chart of the numbers 1 to ${view.gridMax}, ten to a row`,
@@ -189,7 +252,13 @@ export function hundredsChartScene(c: HundredsChartChallenge, view: { gridMax: n
     ...(c.supportTier ? { supportTier: c.supportTier } : {}),
     ...(tip ? { coaching: tip } : {}),
     ...(choice ? { learnerWork: view.option ? `Tapped "${view.option}"` : 'No choice tapped yet' } : {}),
-    constraints: CONSTRAINTS[c.type],
+    ...(pip ? { pipTapped: pip.join(', '), ...(c.pipSlip ? { pipMistake: PIP_SLIP_FACT[c.pipSlip] } : {}) } : {}),
+    constraints: pip
+      ? 'Pip tapped the numbers at the start (drawn orange), and Pip has one wrong or missing. The learner checks Pip\'s '
+        + 'numbers, taps to add a missing one or take a wrong one off, then presses Check. Which number to add or take off '
+        + 'is the answer: never say it, and use pipMistake only as a hint after a wrong Check. '
+        + CONSTRAINTS[c.type]
+      : CONSTRAINTS[c.type],
   } };
 }
 
@@ -204,6 +273,19 @@ export function hundredsChartHarnessInputs(c: HundredsChartChallenge, wrong: boo
   // The driver's `check` presses the first button matching /check/i, which a choice such as
   // "A checkerboard pattern" would be; press the Check button by its whole label instead.
   const check: HarnessInput = { type: 'choose', label: 'Check Answer' };
+  const pip = pipTry(c, gridMax);
+  if (pip) {
+    // Pip's try: a right fix takes Pip's wrong numbers off and taps the missing ones. A wrong fix stops one short of
+    // that and taps a number outside the count instead, as a child who fixes by guessing does.
+    const needed = new Set(neededCells(c));
+    const fix = [...pip.filter(n => !needed.has(n)), ...Array.from(needed).filter(n => !pip.includes(n))];
+    if (wrong) {
+      const taken = new Set([...(c.givenCells ?? []), ...(c.correctCells ?? []), ...pip]);
+      const stray = Array.from({ length: gridMax }, (_, i) => i + 1).find(n => !taken.has(n));
+      fix.splice(-1, 1, ...(stray ? [stray] : []));
+    }
+    return [...fix.map(n => ({ type: 'touch' as const, target: `cell-${n}` })), check];
+  }
   if (CELL_TYPES.has(c.type)) {
     const needed = neededCells(c);
     let cells = needed;

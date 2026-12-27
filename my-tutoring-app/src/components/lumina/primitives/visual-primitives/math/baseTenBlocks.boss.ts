@@ -14,17 +14,17 @@ import { baseTenBlocksCard, type BaseTenBlocksMiss } from './baseTenBlocks.card'
 import { BASE_TEN_LEVERS, FEWER_LEVER, SMALL_START_LEVER, practiceFromId, problemsOf, spokenPracticeItem } from './baseTenLevers';
 import { blockNoun, blockNounPlural, readCount, type BtMode } from './baseTenModel';
 import { baseTenHarnessAnswers, itemsFromChallenges, usesBaseTenDi, wrongTradePlace, type BaseTenItem } from './baseTenScript';
-import { baseTenAsk, baseTenGiven, baseTenKey, baseTenSpokenMisses, baseTenStepOf, clickItemsOf, isSpokenItem,
+import { baseTenAsk, baseTenGiven, baseTenKey, baseTenSpokenMisses, baseTenStepOf, clickItemsOf, isSpokenItem, pipTryOf,
   type BaseTenBlocksItem, type BaseTenClickItem } from './baseTenWorkspace';
 
 const CHALLENGE_TYPES = ['build_number', 'read_blocks', 'regroup', 'add_with_blocks', 'subtract_with_blocks', 'build_two_ways'];
 
 /** The session's items, built exactly as the components build them: the spoken mat's steps, or the click mat's challenges. */
-export function baseTenBlocksItems(d: Pick<BaseTenBlocksData, 'challenges' | 'supportTier'>): BaseTenBlocksItem[] {
+export function baseTenBlocksItems(d: Pick<BaseTenBlocksData, 'challenges' | 'supportTier' | 'decimalMode'>): BaseTenBlocksItem[] {
   const challenges = d.challenges ?? [];
   return usesBaseTenDi(challenges)
     ? itemsFromChallenges(challenges, challenges[0].type as BtMode, d.supportTier)
-    : clickItemsOf(challenges);
+    : clickItemsOf(challenges, { decimal: d.decimalMode });
 }
 
 /** Reject a mat whose challenges cannot be asked before it reaches a child. */
@@ -79,6 +79,14 @@ function playClick(right: boolean, c: BaseTenClickItem, data: BaseTenBlocksData)
   const wrong = !right;
   if (data.decimalMode) throw new Error(`base-ten-blocks ${c.type}: decimal mats are not driven`);
   if (c.type === 'build_number') {
+    // Pip's try: the mat opens with Pip's blocks. A right fix adds or takes off blocks in each column until the mat is
+    // the number; a wrong fix stops one ones cube over, as a child who fixes without counting does.
+    const pip = pipTryOf(c);
+    if (pip) {
+      const have = [pip.thousands, pip.hundreds, pip.tens, pip.ones], want = digitsOf(c.targetNumber + (wrong ? 1 : 0));
+      return [...COLUMNS.flatMap((column, i) => Array.from({ length: Math.abs(want[i] - have[i]) },
+        () => press(`${want[i] > have[i] ? 'Add one to' : 'Take one from'} ${column}`))), press('Check My Blocks')];
+    }
     const digits = digitsOf(c.targetNumber);
     if (wrong && digits[2] > 0) { digits[2] -= 1; digits[3] += 10; } else if (wrong) digits[3] += 1;
     return [...presses(digits), press('Check My Blocks')];

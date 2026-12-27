@@ -79,3 +79,19 @@ describe('scope', () => {
     expect(new Set(cs.map(c => c.instruction)).size).toBe(3);
   });
 });
+
+describe("Pip's tries: code stamps them after every gate", () => {
+  it('from the third build on, every other build is Pip\'s try, each a different known mistake that fits the number', async () => {
+    const { stampPipTries } = await import('./generate-base-ten-blocks');
+    const cs = [24, 35, 42, 60, 87, 51, 77, 90].map(n => build(`Build the number ${n} with blocks.`, n));
+    expect(stampPipTries(cs)).toBe(3);
+    expect(cs.map(c => c.pipTry ?? null)).toEqual([null, null, 'swapped', null, 'untraded', null, 'face_value', null]);
+    expect(cs[2].instruction).toBe("Pip tried to build 42 with blocks. Check Pip's blocks and fix them so they make 42.");
+    // 77 has no swap; a decimal mat gets none.
+    const same = [11, 12, 77].map(n => build('x', n));
+    stampPipTries(same);
+    expect(same[2].pipTry).toBe('untraded');
+    const dec = [1, 2, 3].map(n => build('x', n + 20));
+    expect(stampPipTries(dec, true)).toBe(0);
+  });
+});

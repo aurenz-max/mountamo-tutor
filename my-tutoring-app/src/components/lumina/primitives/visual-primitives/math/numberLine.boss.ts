@@ -9,7 +9,7 @@ import { bossAssignment, defineBoss } from '../../../components/live-activity/bo
 import { hopsTaskOf, simplerHops, waysFor } from './numberLineBuildHops';
 import { NUMBER_LINE_LEVERS, practiceParent, simplerItem } from './numberLineLevers';
 import { settledView } from './numberLineView';
-import { numberLineHarnessInputs } from './numberLineWorkspace';
+import { numberLineHarnessInputs, pipTryOf } from './numberLineWorkspace';
 import { numberLineCard, type NumberLineMiss } from './numberLine.card';
 
 /** Validate the renderer contract at the service boundary, including jump arithmetic. */
@@ -26,6 +26,8 @@ export function validateNumberLineData(value: unknown): NumberLineData {
         || !Array.isArray(c.targetValues) || !c.targetValues.length || !c.targetValues.every(inRange))
       throw new Error('Generated number line has an invalid challenge');
     if (c.exactTargetValue !== undefined && !inRange(c.exactTargetValue)) throw new Error('Invalid missing value');
+    // Pip's try: on the line, and a real wrong try on an item that takes one (`pipTryOf`).
+    if (c.pipStart !== undefined && (!inRange(c.pipStart) || pipTryOf(c) === null)) throw new Error("Invalid Pip's try");
     if (c.type === 'build_hops') {
       // The open build: a start on the line, and a target its hop buttons reach at least two different ways.
       const task = hopsTaskOf(c);

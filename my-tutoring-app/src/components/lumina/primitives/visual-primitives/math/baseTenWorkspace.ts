@@ -41,9 +41,58 @@ export type BaseTenBlocksItem = BaseTenItem | BaseTenClickItem;
 export const isSpokenItem = (item: BaseTenBlocksItem): item is BaseTenItem => 'step' in item && 'problem' in item;
 export const isOperateType = (type: string | undefined) => type === 'add_with_blocks' || type === 'subtract_with_blocks';
 
-/** The click mat's items: each challenge with its id. */
-export const clickItemsOf = (challenges: readonly BaseTenBlocksChallenge[]): BaseTenClickItem[] =>
-  challenges.map((challenge, i) => ({ ...challenge, id: `${challenge.type}-${i}` }));
+/**
+ * The click mat's items: each challenge with its id. A build_number item that carries Pip's try opens with Pip's
+ * blocks and asks the child to check and fix them (`pipAsk`); a try that cannot be built here (a decimal mat, or a
+ * number with no such mistake) is dropped, so the item is a plain build.
+ */
+export const clickItemsOf = (challenges: readonly BaseTenBlocksChallenge[], opts: { decimal?: boolean } = {}): BaseTenClickItem[] =>
+  challenges.map((challenge, i) => {
+    const { pipTry, ...plain } = { ...challenge, id: `${challenge.type}-${i}` };
+    if (pipTry == null) return plain;
+    return !opts.decimal && challenge.type === 'build_number' && pipColumns(challenge.targetNumber, pipTry)
+      ? { ...plain, pipTry, instruction: pipAsk(challenge.targetNumber) } : plain;
+  });
+
+// ── Pip's try (build_number) ────────────────────────────────────────────────
+// USER 2026-12-27 (elevate the old number tools): from the third build on, every other build opens with Pip's WRONG
+// build on the mat, and the child checks it and fixes it with the mat's own moves. Each try is a known place-value
+// mistake, the same ones the card's misses name, so finding Pip's mistake is the idea itself. The mat's own Check My
+// Blocks judges the fixed build: the key, the judge and the misses are a plain build's.
+
+/**
+ * Pip's mistakes, each a real place-value misconception:
+ * - `swapped`: the tens and ones digits in each other's place (42 built as 2 tens and 4 ones), `digits_swapped`;
+ * - `untraded`: one ten left as ten ones (42 as 3 tens and 12 ones), the right value but not traded up, `not_traded_up`;
+ * - `face_value`: every digit read as ones (42 as 6 ones), what a child who does not see place value builds;
+ * - `ten_short`: one ten short (42 as 3 tens and 2 ones), `one_ten_off`.
+ */
+export type PipTry = 'swapped' | 'untraded' | 'face_value' | 'ten_short';
+export const PIP_TRIES: readonly PipTry[] = ['swapped', 'untraded', 'face_value', 'ten_short'];
+
+/** Blocks per whole-number place, as the click mat holds them. */
+export type PipColumns = { thousands: number; hundreds: number; tens: number; ones: number };
+
+/** Pip's wrong build of `target`, or null when this mistake does not exist for it (never the target's own build). */
+export function pipColumns(target: number, kind: PipTry): PipColumns | null {
+  if (!Number.isInteger(target) || target < 10 || target > 9999) return null;
+  const d = (place: number) => Math.floor(target / 10 ** place) % 10;
+  const std: PipColumns = { thousands: d(3), hundreds: d(2), tens: d(1), ones: d(0) };
+  switch (kind) {
+    case 'swapped': return std.tens === std.ones ? null : { ...std, tens: std.ones, ones: std.tens };
+    case 'untraded': return std.tens < 1 ? null : { ...std, tens: std.tens - 1, ones: std.ones + 10 };
+    case 'face_value': return { thousands: 0, hundreds: 0, tens: 0, ones: std.thousands + std.hundreds + std.tens + std.ones };
+    case 'ten_short': return std.tens < 1 ? null : { ...std, tens: std.tens - 1 };
+    default: return null;
+  }
+}
+
+/** The ask on Pip's try: the number is public (it is the task); Pip's blocks are on the mat. */
+export const pipAsk = (n: number) => `Pip tried to build ${n} with blocks. Check Pip's blocks and fix them so they make ${n}.`;
+
+/** Pip's try of a click item, or null on the child's own build. */
+export const pipTryOf = (item: { type: string; targetNumber: number; pipTry?: PipTry }): PipColumns | null =>
+  (item.type === 'build_number' && item.pipTry ? pipColumns(item.targetNumber, item.pipTry) : null);
 
 /** The item's eval mode. */
 export const baseTenModeOf = (item: BaseTenBlocksItem): BaseTenMode =>
@@ -208,10 +257,17 @@ const PLAIN_CONSTRAINTS: Record<string, string> = {
     + 'and total are hidden because they are the answer.',
 };
 
+const PIP_CONSTRAINT = 'Pip built the blocks on the mat at the start, and Pip has it wrong. The learner checks Pip\'s '
+  + 'blocks and adds, takes off or trades blocks until they make the number with the fewest blocks. Saying which blocks '
+  + 'to add, take off or trade answers the item.';
+
 export function plainWorkspaceScene(challenge: BaseTenClickItem, view: PlainBaseTenView): SceneOf {
-  const constraints = PLAIN_CONSTRAINTS[challenge.type];
+  const pip = pipTryOf(challenge);
+  const constraints = pip ? `${PIP_CONSTRAINT} ${PLAIN_CONSTRAINTS.build_number}` : PLAIN_CONSTRAINTS[challenge.type];
   return { objects: [], facts: {
     kind: baseTenStepOf(challenge),
+    // Pip's try: what Pip put on the mat, in blocks (on screen at the start), never which mistake it is.
+    ...(pip ? { pipBuilt: describeWay(pip, ['thousands', 'hundreds', 'tens', 'ones']) } : {}),
     // What the learner built is their work; on read_blocks the mat is the answer and is not described.
     ...(challenge.type === 'read_blocks' ? {} : { learnerBlocks: view.blocks }),
     ...(constraints ? { constraints } : {}),
