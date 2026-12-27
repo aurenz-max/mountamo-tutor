@@ -90,6 +90,35 @@ describe('DiWordProblemSetup — the board commits only when finished and still'
   });
 });
 
+describe('DiWordProblemSetup — a printed menu word may be touched (USER 2026-12-27)', () => {
+  const word = (id: string) => document.querySelector(`[data-menu-word="${id}"]`) as HTMLButtonElement;
+
+  it('the story kind: a wrong touch is a miss, Try again, and the right touch credits', () => {
+    const h = mount(pack('classify_and_build'));
+    fireEvent.click(word('change'));
+    expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, source: 'gesture', response: 'Touched "change".' });
+    expect(h.state().task!.workspace!.attempts.at(-1)).toMatchObject({ miss: 'signature_kind' });
+    h.dispatch('retry'); h.confirmVisible();
+    fireEvent.click(word('comparison'));
+    expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+  });
+
+  it('add or subtract: the words take a touch, after a wrong spoken answer too', () => {
+    const h = mount(pack('build_family'));
+    place("Jen's stickers", smallZones()[0]);
+    place('how many more', smallZones()[1]);
+    place("Tom's stickers", bigZone());
+    settle();
+    h.dispatch('advance'); h.confirmVisible();
+    expect(word('add')).toBeNull();
+    h.say('twelve plus eight equals box'); h.feedback('correct', 'advance'); h.confirmVisible();
+    fireEvent.click(word('subtract'));
+    expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, response: 'Touched "subtract".' });
+    fireEvent.click(word('add'));
+    expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+  });
+});
+
 describe('DiWordProblemSetup — the page draws only what is credited', () => {
   it('a right build draws the bar model; the spoken steps fill in the working; the lesson completes once', async () => {
     seam.evaluationContext = { lesson: 'test' };
