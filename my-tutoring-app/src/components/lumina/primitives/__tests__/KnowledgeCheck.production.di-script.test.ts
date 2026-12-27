@@ -77,7 +77,7 @@ describe('production kinds — items', () => {
     const { items, judgedViable } = itemsFromProblems(productionSet());
     expect(judgedViable).toBe(true);
     expect(items.map((i) => i.kind)).toEqual(['how_many', 'point_to', 'say_it', 'true_false']);
-    expect(items.map(knowledgeCheckStep)).toEqual(['said', 'touched', 'said', 'said']);
+    expect(items.map(knowledgeCheckStep)).toEqual(['said', 'touched', 'said', 'said_or_touched']);
   });
 
   it('point_to is the honest gesture: manipulation class, no key, a gesture assignment', () => {
