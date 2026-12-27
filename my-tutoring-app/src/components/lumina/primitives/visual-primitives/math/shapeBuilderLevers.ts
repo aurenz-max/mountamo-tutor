@@ -37,7 +37,9 @@ export function fewerShape(c: ShapeBuilderChallenge, band: ShapeBand): ShapeBuil
   if (c.type !== 'make_shape' || isPracticeShape(c)) return null;
   const ask = fewerProperties(askOf(c));
   if (!ask) return null;
-  return { ...c, id: `${c.id}${FEWER}`, instruction: shapeAskText(ask, band),
+  // The easier ask is the child's own build on an empty grid: never Pip's try, and no outline (it may no longer fit).
+  const { pipStart: _pip, outline: _outline, ...own } = c;
+  return { ...own, id: `${c.id}${FEWER}`, instruction: shapeAskText(ask, band),
     targetProperties: { sides: ask.sides, rightAngles: ask.rightAngles, parallelPairs: ask.parallelPairs,
       equalSides: ask.equalSides, linesOfSymmetry: ask.linesOfSymmetry } };
 }

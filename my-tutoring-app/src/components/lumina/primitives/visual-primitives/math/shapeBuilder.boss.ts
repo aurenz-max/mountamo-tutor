@@ -8,6 +8,7 @@ import { bossAssignment, defineBoss } from '../../../components/live-activity/bo
 import type { DriverInput } from '../../../components/live-activity/liveJourneySpec';
 import { askOf } from './shapeBuilderWorkspace';
 import { askIsOpen, witnessesFor } from './shapeMakeBuild';
+import { outlineById, pipStartIsWrong, pipTryFor } from './shapeBuilderPip';
 import { SHAPE_BUILDER_LEVERS, fewerShape, practiceParent } from './shapeBuilderLevers';
 import { shapeBuilderCard, type ShapeBuilderMiss } from './shapeBuilder.card';
 
@@ -30,6 +31,12 @@ export function validateShapeBuilderData(value: unknown): ShapeBuilderData {
         : c.type === 'measure' || c.type === 'find_symmetry' ? shapes.length > 0
           : true;
     if (!ok) throw new Error(`A shape-builder ${c.type} challenge cannot be answered as generated.`);
+    // Pip's try is a real wrong try at this ask that fits the grid; an outline is one the scenes know.
+    if (c.pipStart != null && (c.type !== 'make_shape'
+        || !pipStartIsWrong(askOf(c), c.pipStart, Math.min(d.grid?.size?.rows ?? 10, d.grid?.size?.columns ?? 10))))
+      throw new Error('A shape-builder challenge has an unusable Pip\'s try.');
+    if (c.outline != null && (c.type !== 'make_shape' || !outlineById(c.outline)))
+      throw new Error('A shape-builder challenge names an unknown outline.');
   }
   return d;
 }
@@ -63,6 +70,10 @@ export const shapeBuilderBoss = defineBoss<ShapeBuilderData, ShapeBuilderChallen
     play: (right, c, ctx) => {
       if (c.type !== 'make_shape') throw new Error(`shape-builder ${c.type}: placed by svg position, undriven`);
       const done: DriverInput = { type: 'choose', label: "I'm done!" };
+      // Pip's try, still as Pip left it: the right play fixes it with the board's taps, the wrong play fixes it the
+      // wrong way (or agrees with Pip). Both are proved through `tapDot` in shapeBuilderPip.test.ts.
+      const pip = c.pipStart && ctx.demand?.shapeIsPipsTry === 'yes' ? pipTryFor(askOf(c)) : undefined;
+      if (pip) return [...(right ? pip.fix : pip.wrong).map(p => ({ type: 'touch' as const, target: `dot-${p.x}-${p.y}` })), done];
       if (!right && ctx.demand?.shapeClosed === 'yes') return [done];
       const ask = askOf(c);
       const shape = right ? witnessesFor(ask)[0] : witnessesFor({ sides: ask.sides === 3 ? 4 : 3 })[0];
