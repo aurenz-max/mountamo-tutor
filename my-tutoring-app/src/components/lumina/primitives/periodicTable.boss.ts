@@ -1,6 +1,6 @@
 /**
  * Periodic table's boss, on the spoken preset (`components/live-activity/boss.ts`): Name It and Trends are spoken
- * answers the tutor judges against the key; an Element Hunt has no key (the activity checks the tap, and the tutor is
+ * answers the tutor judges against the key (a compare also takes a touch on a ringed box); an Element Hunt has no key (the activity checks the tap, and the tutor is
  * never told where the box is), so it plays through `show`. The card is `periodicTable.card.ts`; this file holds the
  * content check, the items, the ask and key, the levers and the harness play. A payload with no askable challenge is
  * the ungraded exploration table, which no workspace session binds.
@@ -39,6 +39,8 @@ export const periodicTableBoss = spokenBoss<PeriodicTableData, PeriodicTableItem
   levers: PERIODIC_LEVERS,
   speech: {
     ask: askFor,
+    // Of the Trends items only a compare also takes a touch (SAY_OR_SHOW on `trend`); a count is only said.
+    modeOf: item => (item.kind === 'compare' ? item.challengeType : item.kind),
     // An Element Hunt has no key: the activity checks the tap.
     key: periodicKey,
     misses: periodicSpokenMisses,

@@ -11,8 +11,8 @@
  *  - answer_spoken: a one-word answer stated in the story (`short_spoken_word`). literal and read_along ask this way,
  *    and fall back to the choice menu when the generator gives no usable one-word answer.
  *  - answer_choice: a whole proposition, so the printed picture choices close the set and the learner SAYS which one
- *    (`closed_set_choice`; the tap is gone, user ruling 2026-08-13). sequence, inference and main_idea always ask this
- *    way. A choice set where one option's words sit inside another's cannot be told apart by ear and is dropped.
+ *    (`closed_set_choice`) or presses its card, checked in code (USER 2026-12-27, Never block a tap). sequence,
+ *    inference and main_idea always ask this way. A choice set where one option's words sit inside another's cannot be told apart by ear and is dropped.
  * A question that can be asked neither way is dropped.
  *
  * LEAKS DIFFER PER KIND. A read line is the printed answer by design, so the tutor must not SAY it before the learner
@@ -57,8 +57,8 @@ const SPOKEN_ANSWER_MODES: ReadonlySet<DecodableReaderMode> = new Set<DecodableR
   'literal',
 ]);
 
-/** Standing gate 1: what each item's answer is MADE of. Every kind is SPOKEN —
- *  there is nothing to tap in this pack. */
+/** Standing gate 1: what each item's answer is MADE of. Every kind is spoken;
+ *  a printed choice may also be touched (`decodableStep`). */
 export const responseClassFor = (kind: DecodableItemKind): ResponseClassId =>
   kind === 'read_line'
     ? 'sentence_read_aloud'
@@ -583,9 +583,17 @@ export function decodableSpokenMisses(item: DecodableReaderItem): KnownMiss[] {
   ];
 }
 
+/** The card's step an item is: a printed choice menu also takes a touch (USER 2026-12-27, Never block a tap). */
+export const decodableStep = (item: DecodableReaderItem): 'said' | 'said_or_touched' =>
+  item.kind === 'answer_choice' ? 'said_or_touched' : 'said';
+
+/** The miss a wrong touched choice records; only the choice modes' card names it. */
+export const decodableTapMiss = (item: DecodableReaderItem): string | undefined =>
+  item.mode === 'literal' || item.mode === 'read_along' ? undefined : 'other_choice';
+
 /** What is drawn and asked. A practice item says what it is, so the tutor knows the lesson item comes back. */
 export function decodableReaderScene(item: DecodableReaderItem, practice = false): WorkspaceScene {
-  const facts: Record<string, string | number> = {};
+  const facts: Record<string, string | number> = { kind: decodableStep(item) };
   if (item.kind === 'read_line') {
     facts.printedLine = item.text;
     facts.wordCount = item.wordCount;
@@ -595,7 +603,8 @@ export function decodableReaderScene(item: DecodableReaderItem, practice = false
     if (item.storyText) Object.assign(facts, textFacts('story', item.storyText));
     if (item.kind === 'answer_choice') facts.choicesInScreenOrder = choicesSpokenFor(item);
     facts.constraints = item.kind === 'answer_choice'
-      ? 'The question and the picture choices are printed; the learner says which choice out loud. Nothing is tapped.'
+      ? 'The question and the picture choices are printed; the learner may say which choice out loud or touch its card, '
+        + 'either one answers it. The screen checks a touch; an answer said aloud is not marked until it is credited.'
       : 'The question is printed; the learner says the answer out loud. The answer appears only after credit.';
   }
   if (practice) facts.practice = item.kind === 'read_line'

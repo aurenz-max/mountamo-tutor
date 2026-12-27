@@ -6,9 +6,9 @@
  * gates from it.
  *
  * Why the modes are shaped as they are (moved from the retired scripted pack, 2026-10-20):
- *  - K.MD.1 is a SPEAKING standard. identify_attribute, compare_two and non_standard are said: attribute chips, two
- *    object buttons and a number keypad could each be operated without the skill, and the measurement words never
- *    left the child's mouth.
+ *  - identify_attribute, compare_two and non_standard are said. Where the choices are on the screen (the two objects
+ *    of compare_two; identify_attribute's choice pictures once a lever shows them) a touch answers too, checked here
+ *    (`touchedAnswer`; USER 2026-12-27, Never block a tap). non_standard shows no choices and has no keypad.
  *  - order_three keeps its hands: the ARRANGEMENT is the answer, and reciting three names in order is a different,
  *    memory-loaded task.
  *  - identify_attribute is ambiguous unless the ask names the closed set (any two objects have a length AND a
@@ -426,6 +426,23 @@ export function compareObjectsSpokenMisses(item: CompareObjectsItem): KnownMiss[
   return [];
 }
 
+/**
+ * A touch on a shown choice (an object name on compare_two, a menu attribute on identify_attribute), checked against
+ * the item's own answer, with the miss the spoken judge would name; null where a touch answers nothing.
+ */
+export function touchedAnswer(item: CompareObjectsItem, choice: string)
+  : { response: string; correct: boolean; miss?: 'other_object' | 'other_attribute' } | null {
+  if (item.kind === 'compare_two' && item.objectNames.includes(choice)) {
+    const correct = choice === item.answerNames[0];
+    return { response: `Touched "${choice}".`, correct, ...(correct ? {} : { miss: 'other_object' as const }) };
+  }
+  const attribute = item.kind === 'identify_attribute' ? item.attributeOptions.find(a => a === choice) : undefined;
+  if (!attribute) return null;
+  const correct = attribute === item.attribute;
+  return { response: `Touched "${ATTRIBUTE_CHILD_FORM[attribute]}".`, correct,
+    ...(correct ? {} : { miss: 'other_attribute' as const }) };
+}
+
 // ============================================================================
 // The board's check of an ordering, and the scene
 // ============================================================================
@@ -457,8 +474,10 @@ export function workspaceScene(item: CompareObjectsItem, view: { placedOrder: re
       ...(item.kind === 'non_standard' ? { unit: item.unitName,
         constraints: 'The unit boxes are unnumbered until the answer is credited.' } : {}),
       ...(item.kind === 'order_three' ? { touchedOrder: view.placedOrder.length ? view.placedOrder.join(', ') : 'none yet' } : {}),
-      ...(item.kind === 'compare_two' || item.kind === 'identify_attribute'
-        ? { constraints: 'The picture is the only measuring tool; nothing on screen can be tapped.' } : {}),
+      ...(item.kind === 'compare_two' ? { constraints: 'The picture is the only measuring tool. The learner may say the '
+        + 'name or touch the object; either one answers it.' } : {}),
+      ...(item.kind === 'identify_attribute' ? { constraints: 'The picture is the only measuring tool. When the choice '
+        + 'pictures are on screen, the learner may say one or touch it; either one answers it.' } : {}),
     },
   };
 }

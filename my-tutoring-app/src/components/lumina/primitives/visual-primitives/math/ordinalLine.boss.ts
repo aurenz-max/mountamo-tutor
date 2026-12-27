@@ -10,7 +10,7 @@ import { spokenBoss } from '../../../components/live-activity/boss';
 import { ordinalLineCard, type OrdinalLineMiss } from './ordinalLine.card';
 import { ORDINAL_LEVERS, practiceFromId } from './ordinalLineLevers';
 import {
-  askFor, itemsFromChallenges, ordinalKey, ordinalLineHarnessAnswers, ordinalSpokenMisses, VALID_CONTEXTS,
+  askFor, itemsFromChallenges, lineAnswers, ordinalKey, ordinalLineHarnessAnswers, ordinalSpokenMisses, VALID_CONTEXTS,
   type OrdinalContext, type OrdinalLineItem,
 } from './ordinalLineDomain';
 
@@ -43,6 +43,8 @@ export const ordinalLineBoss = spokenBoss<OrdinalLineData, OrdinalLineItem, Ordi
   levers: ORDINAL_LEVERS,
   speech: {
     ask: askFor,
+    modeOf: item => item.kind,
+    showable: lineAnswers,
     // A build has no key: the line checks it, and its misses come from that check.
     key: ordinalKey,
     // The story states every character's place by design: hearing it is the task.

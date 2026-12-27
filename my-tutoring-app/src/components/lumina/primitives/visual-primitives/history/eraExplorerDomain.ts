@@ -3,7 +3,8 @@
  * known misses and the scene. Pure; the boss (`eraExplorer.boss.ts`), the levers and the component read it, and the
  * generator imports its leak gates from here so both sides of the wire run one copy.
  *
- * Every item is SAID: one whole choice out of three that the ask names aloud (a menu key).
+ * Every item is SAID: one whole choice out of three that the ask names aloud (a menu key). On era_sort and era_compare
+ * the three choices are also buttons, checked here (`touchedEra`; USER 2026-12-27, Never block a tap).
  *
  *   lens_id          which lens a life detail came from
  *   era_sort         only back then, only today, or both
@@ -294,8 +295,7 @@ export const answerWordsInStatement = (statement: string, correct: EraChoice): b
 // The split (standing gate 1 arithmetic, not a preference)
 // ============================================================================
 
-/** Every mode SPEAKS. See the header for why there is no gesture item — the
- *  three bins were never the page, they were a menu with a tap on it. */
+/** Every mode SPEAKS; `eraTouchable` says which modes also take a touch. */
 export const answerKindFor = (_kind: EraKind): 'voice' | 'gesture' => 'voice';
 
 export const responseClassFor = (_kind: EraKind): ResponseClassId => 'closed_set_choice';
@@ -650,6 +650,20 @@ const COMPARE_IDS = ['said_earlier', 'said_later', 'said_both'] as const;
 const THING_STOP = new Set(['their', 'there', 'they', 'with', 'from', 'that', 'this', 'had', 'have', 'were', 'used', 'every',
   'single', 'right', 'together', 'different', 'own', 'help']);
 
+/** The modes whose three choices are also buttons. lens_id's titles are how a card is opened to read, and a
+ *  cause_of_change menu is not printed. */
+export const eraTouchable = (item: EraExplorerItem): boolean => item.kind === 'era_sort' || item.kind === 'era_compare';
+
+/** A touch on choice `index`, checked against the item's key, with the miss the spoken judge would name. */
+export function touchedEra(item: EraExplorerItem, index: number)
+  : { response: string; correct: boolean; miss?: SpokenEraMiss } | null {
+  const choice = item.choices[index];
+  if (!eraTouchable(item) || !choice) return null;
+  const correct = index === item.correctIndex;
+  const miss = (item.kind === 'era_sort' ? SORT_IDS : COMPARE_IDS)[index];
+  return { response: `Touched "${choice.label}".`, correct, ...(correct ? {} : { miss }) };
+}
+
 /**
  * An item's known wrong answers, in precedence order, for the `spoken_miss` observer: on era_sort, each other time
  * named for what it is; on era_compare, each other choice, then "today" (not a choice there); on lens_id, another lens,
@@ -704,7 +718,10 @@ export function eraScene(item: EraExplorerItem, data: EraPayloadLike,
   } else {
     facts.cards = 'The era cards are folded away; the learner can open them.';
   }
-  facts.constraints = 'No choice is printed until the answer is credited.'
+  facts.constraints = (eraTouchable(item)
+    ? 'The three choices are also buttons: the learner may say one or touch it; either one answers it. The screen checks '
+      + 'a touch; an answer said aloud is not marked until it is credited.'
+    : 'No choice is printed until the answer is credited.')
     + (view.readsAloud ? ' The learner does not read yet: read the detail aloud, and a card when the learner asks.' : '');
   if (view.practice) facts.practice = 'An easier practice item, ungraded: its detail is copied word for word from one era card. '
     + 'The full item comes back after it.';

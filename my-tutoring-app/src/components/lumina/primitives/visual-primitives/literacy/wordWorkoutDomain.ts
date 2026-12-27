@@ -48,7 +48,7 @@ import { opensWithSentinel } from '../../../hooks/judgedScriptContract';
 import type { KnownMiss } from '../../../components/live-activity/runtime/spokenMissContract';
 import type { SpokenKey } from '../../../components/live-activity/spokenKey';
 import type { SceneOf } from '../../../components/live-activity/bossLevers';
-import { WORD_WORKOUT_SPOKEN_MISSES, type WordWorkoutMiss } from './wordWorkout.card';
+import { type SpokenWordWorkoutMiss, WORD_WORKOUT_SPOKEN_MISSES, type WordWorkoutMiss } from './wordWorkout.card';
 import {
   MAX_SENTENCE_WORDS,
   MIN_SENTENCE_WORDS,
@@ -713,6 +713,15 @@ export function wordWorkoutSpokenMisses(item: WordWorkoutItem): KnownMiss[] {
 
 // ── The scene ───────────────────────────────────────────────────────────────
 
+/** The card's step an item is: two printed words to choose between also take a touch (USER 2026-12-27, Never block a
+ *  tap). A word to be read has no choice to press: reading it aloud is the task. */
+export const wordWorkoutStep = (item: Pick<WordWorkoutItem, 'kind'>): 'said' | 'said_or_touched' =>
+  item.kind === 'real_word' || item.kind === 'choose_context_word' ? 'said_or_touched' : 'said';
+
+/** The miss a wrong touched word records, as the spoken judge names it. */
+export const wordWorkoutTapMiss = (item: Pick<WordWorkoutItem, 'kind'>): SpokenWordWorkoutMiss =>
+  item.kind === 'real_word' ? 'said_nonword' : 'wrong_fit';
+
 /** What is printed, and this item's never-say rule. */
 const PRINTED: Record<WordWorkoutItemKind, { printed: string; constraints?: string }> = {
   real_word: { printed: 'Two printed words, one real and one made up.',
@@ -735,10 +744,13 @@ const PRINTED: Record<WordWorkoutItemKind, { printed: string; constraints?: stri
 
 export function wordWorkoutScene(item: WordWorkoutItem): SceneOf {
   const { printed, constraints } = PRINTED[item.kind];
-  const facts: Record<string, string> = { printed };
+  const facts: Record<string, string> = { ...(item.kind === 'picture_tap' ? {} : { kind: wordWorkoutStep(item) }), printed };
   if (item.kind === 'answer_question') facts.question = item.question ?? '';
   if (item.kind === 'choose_context_word') facts.words = (item.contextWords ?? []).join(' or ');
   if (constraints) facts.constraints = constraints;
+  if (wordWorkoutStep(item) === 'said_or_touched') facts.constraints = `${constraints ? `${constraints} ` : ''}The learner `
+    + 'may say the word or touch its card; either one answers it. The screen checks a touch; an answer said aloud is not '
+    + 'marked until it is credited.';
   return { objects: [], facts };
 }
 

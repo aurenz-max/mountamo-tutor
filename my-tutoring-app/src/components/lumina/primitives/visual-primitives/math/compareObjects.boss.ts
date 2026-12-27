@@ -37,6 +37,7 @@ export const compareObjectsBoss = spokenBoss<CompareObjectsData, CompareObjectsI
   levers: COMPARE_LEVERS,
   speech: {
     ask: askFor,
+    modeOf: item => item.kind,
     // An ordering has no key: the board checks it, and its misses come from that check.
     key: compareKey,
     // The closed menu (identify_attribute) and both names (compare_two) must be said for the question to be answerable.

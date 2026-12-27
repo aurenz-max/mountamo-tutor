@@ -5,7 +5,8 @@
  * `textStructureAnalyzer.boss.ts`, the spoken preset); it runs only on the shared tutor/JEV
  * teaching workspace. The observer judges each spoken answer and the runtime owns
  * progression. There is no Next button, no mic panel, and no answer on screen
- * before credit. An unbound mount shows the shared "needs the tutor" card.
+ * before credit. The printed structure menu and the labelled parts are also buttons,
+ * checked in code and pressable until credit (USER 2026-12-27, Never block a tap). An unbound mount shows the shared "needs the tutor" card.
  *
  * THE MODALITY, in one sitting:
  *
@@ -15,11 +16,11 @@
  *   "Listen: the river rose over its banks.
  *    Does that go with Cause, or Effect?"                     → "Cause"
  *
- * WHAT WENT, AND WHY:
+ * WHAT WENT, AND WHY (the menu and the parts take a press again, above):
  *  - **All four phases' taps.** Clicking a highlighted span, tapping one of two
  *    cards at a 1-in-2 floor, and re-tapping a misplaced idea until it landed
  *    are three actions a child who cannot analyse structure performs perfectly.
- *    All three answers are spoken now (`textStructureAnalyzerDomain.ts`).
+ *    All three answers can be spoken now (`textStructureAnalyzerDomain.ts`).
  *  - **⚠️ THE HEADER BADGE THAT PRINTED THE ANSWER.** The card rendered
  *    `<LuminaBadge>{structureType.replace('-', ' ')}</LuminaBadge>` beside the
  *    grade chip, so "cause effect" was on screen from the first paint, above a
@@ -72,7 +73,7 @@ import {
 import type { TextStructureAnalyzerMetrics } from '../../../evaluation/types';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
-import { useWorkspaceRunner, type TeachingEvaluationResult }
+import { commitGesture, useWorkspaceRunner, type TeachingEvaluationResult }
   from '../../../components/live-activity/runtime/useWorkspaceRunner';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
@@ -82,6 +83,8 @@ import {
   isStructureType as isStructureId,
   textStructureItems,
   textStructureScene,
+  textStructureStep,
+  textStructureTapMiss,
   wordBoundedIndexOf,
   type StructureTypeId,
   type TextStructureAction,
@@ -226,6 +229,9 @@ const TextStructureAnalyzerSurface: React.FC<TextStructureAnalyzerProps> = ({ da
   /** Items credited so far: the only route by which a linking word or a filed idea reaches the screen. */
   const [solvedIds, setSolvedIds] = useState<ReadonlySet<string>>(() => new Set());
 
+  /** The card the learner last pressed, on the item it was pressed on. */
+  const [tapped, setTapped] = useState<{ item: string; choice: string } | null>(null);
+
   // ── Evaluation ─────────────────────────────────────────────────────────────
   const evaluation = usePrimitiveEvaluation<TextStructureAnalyzerMetrics>({
     primitiveType: 'text-structure-analyzer',
@@ -278,6 +284,7 @@ const TextStructureAnalyzerSurface: React.FC<TextStructureAnalyzerProps> = ({ da
     // The SESSION's mode, from the mount: a mount's identity must not change while the workspace owns it.
     instanceId: resolvedInstanceId,
     onFinished: finish,
+    onItemOpened: () => setTapped(null),
     onAffirmed: (item) => {
       setReveal({ action: item.action, answer: item.answer });
       setSolvedIds((prev) => new Set(prev).add(item.id));
@@ -366,6 +373,20 @@ const TextStructureAnalyzerSurface: React.FC<TextStructureAnalyzerProps> = ({ da
       ? currentItem.sentenceIndex
       : source ? source.index : -1;
 
+  /** A menu or part card takes a press until its item is credited: while the tutor speaks or listens, and after a
+   *  wrong answer. The match is code-computed. */
+  const tapOpen = runner.running && !runner.currentSolved && !runner.practiceSolved;
+  const handleTapChoice = (item: TextStructureItem, choice: string) => {
+    if (!tapOpen || textStructureStep(item) !== 'said_or_touched') return;
+    const correct = choice === item.answer;
+    commitGesture(runner, { response: `Touched "${choice}".`, correct, cue: () => '',
+      miss: correct ? undefined : textStructureTapMiss(item) });
+    // After the commit: a press that reopens a wrong-answered item clears the old selection first.
+    setTapped({ item: item.id, choice });
+  };
+  const pickedChoice = tapped && tapped.item === currentItem?.id ? tapped.choice : null;
+  const hover = tapOpen ? 'cursor-pointer hover:border-white/25' : '';
+
   // ── Phase summary ─────────────────────────────────────────────────────────
   const phaseResults = useMemo<PhaseResult[]>(() => {
     if (!runner.practiceSummary) return [];
@@ -428,52 +449,70 @@ const TextStructureAnalyzerSurface: React.FC<TextStructureAnalyzerProps> = ({ da
     </LuminaPanel>
   );
 
-  /** The structure menu — printed, glossed, and not a button. The child says
-   *  which one it is; the ring appears only when the tutor affirms. */
+  /** The structure menu — printed and glossed. The child says which one it is or presses its card; the green ring
+   *  appears only at credit. */
   const renderStructureMenu = (item: TextStructureItem) => (
     <div className="grid gap-2">
       {item.choices.map((label, idx) => {
         const isRevealed = revealedChoice === label;
+        const picked = pickedChoice === label;
         return (
-          <div
+          <button
             key={label}
-            className={`rounded-xl border p-3 transition-colors ${
+            type="button"
+            data-pip-object={`option-${idx}`}
+            aria-label={label}
+            aria-pressed={picked}
+            onClick={() => handleTapChoice(item, label)}
+            className={`w-full rounded-xl border p-3 text-left transition-colors ${
               isRevealed
                 ? 'border-emerald-400/40 bg-emerald-500/15'
-                : 'border-white/10 bg-white/5'
+                : picked
+                  ? 'border-blue-400/60 bg-blue-500/15'
+                  : `border-white/10 bg-white/5 ${hover}`
             }`}
           >
-            <p className={`text-sm font-medium ${isRevealed ? 'text-emerald-200' : 'text-slate-100'}`}>
+            <span className={`block text-sm font-medium ${isRevealed ? 'text-emerald-200' : 'text-slate-100'}`}>
               {label}
               {sayChoices && <span data-lever="say-choices" aria-hidden="true" className="ml-1 text-xs">🔊</span>}
-            </p>
+            </span>
             {item.choiceNotes[idx] && (
-              <p className="mt-0.5 text-xs text-slate-400">{item.choiceNotes[idx]}</p>
+              <span className="mt-0.5 block text-xs text-slate-400">{item.choiceNotes[idx]}</span>
             )}
-          </div>
+          </button>
         );
       })}
     </div>
   );
 
-  /** The mats. Nothing is clickable and nothing is dragged: the child says the
-   *  mat's name. Filed ideas are what the tutor has already affirmed, plus the
-   *  `easy` worked anchor, which is marked as the example it is. */
+  /** The mats. The child says the mat's name or presses the mat; nothing is dragged. Filed ideas are what has already
+   *  been credited, plus the `easy` worked anchor, which is marked as the example it is. */
   const renderMats = (item: TextStructureItem) => (
     <div className={`grid gap-3 ${item.choices.length === 2 ? 'grid-cols-2' : 'grid-cols-3'}`}>
       {item.choices.map((label, idx) => {
         const filed = filedByRegion.get(label) ?? [];
         const isRevealed = revealedChoice === label;
+        const picked = pickedChoice === label;
         const zoneState: DropZoneState = isRevealed ? 'correct' : filed.length > 0 ? 'filled' : 'idle';
         return (
-          <div key={label} className="w-full">
-            <h3 className={`mb-2 text-center text-sm font-bold ${MAT_COLORS[idx] ?? MAT_COLORS[0]}`}>
+          <button
+            key={label}
+            type="button"
+            data-pip-object={`option-${idx}`}
+            aria-label={label}
+            aria-pressed={picked}
+            onClick={() => handleTapChoice(item, label)}
+            className={`flex w-full flex-col rounded-xl border p-2 transition-colors ${
+              picked && !isRevealed ? 'border-blue-400/60 bg-blue-500/15' : `border-transparent ${hover}`
+            }`}
+          >
+            <span data-mat-label className={`mb-2 block text-center text-sm font-bold ${MAT_COLORS[idx] ?? MAT_COLORS[0]}`}>
               {label}
               {sayChoices && <span data-lever="say-choices" aria-hidden="true" className="ml-1 text-xs">🔊</span>}
-            </h3>
+            </span>
             <LuminaDropZone
               state={zoneState}
-              className="min-h-[88px] content-start justify-start gap-1 pointer-events-none p-2"
+              className="min-h-[88px] w-full content-start justify-start gap-1 pointer-events-none p-2"
             >
               {filed.map((text) => (
                 <span key={text} className="rounded bg-black/20 px-2 py-1 text-xs text-slate-200">
@@ -483,7 +522,7 @@ const TextStructureAnalyzerSurface: React.FC<TextStructureAnalyzerProps> = ({ da
                 </span>
               ))}
             </LuminaDropZone>
-          </div>
+          </button>
         );
       })}
     </div>
@@ -579,7 +618,7 @@ const TextStructureAnalyzerSurface: React.FC<TextStructureAnalyzerProps> = ({ da
             overallScore={practiceScore(runner.practiceSummary) ?? (evaluation.submittedResult?.score ?? runner.teachingResult?.accuracy)}
             durationMs={evaluation.elapsedMs}
             heading="Text Structure Complete!"
-            celebrationMessage="Great reading — you told me every answer out loud!"
+            celebrationMessage="Great reading — you worked out every answer!"
           />
         )}
       </LuminaCardContent>

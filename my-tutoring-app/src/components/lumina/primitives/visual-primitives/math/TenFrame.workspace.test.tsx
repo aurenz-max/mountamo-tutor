@@ -342,3 +342,23 @@ it('how did you know: "I don\'t know" moves on and records no way', () => {
   h.feedback('incorrect', 'advance'); h.confirmVisible();
   expect(h.state().task!.itemId).toBe('b2');
 });
+
+// USER 2026-12-27 (not garnish): the way chooses what comes next. "I counted them all" on seven eggs, and the next
+// build opens with five in the box, inviting counting on; the number asked for is the same.
+it('the way picks the next item: after counting every one, the next build starts with five', async () => {
+  vi.stubGlobal('fetch', vi.fn(async (url: string) => String(url).includes('observe-spoken-way')
+    ? { ok: true, json: async () => ({ way: 'counted_each', reading: 'counted_each', p: 0.9, accepted: true, reason: 'counted', ms: 5 }) }
+    : Promise.reject(new Error('offline'))));
+  const h = mount('build', [challenge('b1', 'build', 7), challenge('b2', 'build', 8)], 'K', { scene: 'eggs' });
+  const eggs = () => h.view.container.querySelectorAll('image[data-thing="eggs"]').length;
+  h.tap(0, 1, 2, 3, 4, 5, 6); h.settle();
+  expect(h.state().task!.itemId).toBe('b1~how');
+  h.say('one two three four five six seven');
+  await act(async () => { for (let tick = 0; tick < 20; tick++) await Promise.resolve(); });
+  h.feedback('correct', 'advance'); h.confirmVisible();
+  expect(h.state().task!.itemId).toBe('b2');
+  expect(h.state().task!.task).toBe('There are five eggs in the egg box already. Put in more so there are eight. Your turn.');
+  expect(eggs()).toBe(5);
+  h.tap(5, 6, 7); h.settle();
+  expect(h.creditedLast()).toBe(true);
+});

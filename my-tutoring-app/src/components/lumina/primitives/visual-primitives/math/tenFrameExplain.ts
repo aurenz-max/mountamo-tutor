@@ -34,4 +34,13 @@ export const tenFrameExplain: BossExplain<TenFrameItem> = {
       default: return `there were ${numberWordFor(item.answer)} ${item.scene ? thingsWord(item.scene, item.answer) : countersWord(item.answer)}`;
     }
   },
+  // Counting every one is the first rung; the next is counting on from a group already known. So after "I counted",
+  // the next build starts with five in the box, and the next add starts with its first number on the frame. A child
+  // who already used five or counted on is left as they are.
+  nextAfter: (way, _solved, next) => {
+    if (way !== 'counted_each' || next.shown !== 0) return null;
+    if (next.kind === 'build' && next.answer > 5 && next.pipStart == null && next.capacity >= 10) return { ...next, shown: 5, givenFive: true };
+    if (next.kind === 'add' && next.addend1) return { ...next, shown: next.addend1 };
+    return null;
+  },
 };

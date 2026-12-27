@@ -9,7 +9,7 @@ vi.mock('@/components/lumina/evaluation', async () => (await import('@/component
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, cleanup, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
@@ -71,4 +71,16 @@ it('the adapter refuses a lesson with nothing askable', () => {
   expect(() => adapter.validate(data({ ...CHALLENGES.observe, substanceKey: 'unobtanium' }))).toThrow();
   expect(() => adapter.validate(data())).toThrow();
   expect(adapter.validate(data(CHALLENGES.observe))).toBeTruthy();
+});
+
+it('compare: a beaker takes a touch (USER 2026-12-27): the other one is a miss, the right one credits', () => {
+  const h = mount(data(CHALLENGES.compare), 'compare');
+  const touch = (key: string) => act(() => { fireEvent.click(document.querySelector(`[data-choice="${key}"]`)!); });
+  expect(h.state().task!.demand.constraints).toMatch(/touch its beaker/);
+  touch('butter');
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, response: 'Touched "Butter".' });
+  expect(screen.queryByText(/°C/)).toBeNull();
+  h.dispatch('retry'); h.confirmVisible();
+  touch('coconutOil');
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
 });

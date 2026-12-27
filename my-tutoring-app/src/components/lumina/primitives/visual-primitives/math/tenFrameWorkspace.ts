@@ -164,7 +164,10 @@ export function workspaceScene(item: TenFrameItem, view: TenFrameView): SceneOf 
       // The scene: the counters are drawn as this thing and the frame is this place.
       ...(item.scene ? { countersShownAs: item.scene.many, frameIs: item.scene.place } : {}),
       ...(item.pipStart != null ? { pipPut: item.pipStart } : {}),
-      constraints: item.pipStart != null
+      constraints: item.givenFive
+        ? 'Five are already on the frame. The learner adds counters until there are the number asked for. Saying how many '
+          + 'to add answers the item.'
+        : item.pipStart != null
         ? 'Pip put the counters at the start, and Pip has it wrong. The learner checks Pip\'s count and adds or takes off '
           + 'until there are the number asked for. Saying how many to add or take off answers the item.'
         : item.kind === 'subitize'
