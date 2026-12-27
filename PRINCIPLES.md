@@ -89,6 +89,12 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   (`LiveRuntimeSurface`) are never disabled while the tutor talks; pressing one cuts the tutor off. `checkFetch` aborts
   any answer check after 20 s (`CHECK_TIMEOUT_MS`), so a slow judge cannot hold the lesson. The scan's rule 3 also
   matches `isAudioPlaying` and `tutorAudible`.
+- **Out loud is never the only way (12-27):** "let me click knowledge assessment please true false, not just say it".
+  Wherever a step is answered aloud and the screen prints the choices, the printed choices are buttons too, checked in
+  code. Done 12-27: knowledge check (True/False, word banks), decodable reader, text structure, genre explorer, word
+  workout, habitat diorama, cause and effect, states of matter, periodic table compare (once the pair is ringed), word
+  problem setup, compare objects, ordinal line (not while tap_marks is counting), era explorer. Left: era explorer
+  lens_id (a lens tap opens it to read).
 - **Sweep:** done 12-26: the Next/Try again block (the one Chris hit). Left on purpose: Letter Workshop, Practice
   Problem and Theme Statement disable Check only while their own judge reads the same work (bounded now). Open:
   controls disabled on `loading` that the scan does not catch.
