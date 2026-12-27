@@ -17,9 +17,9 @@
  *
  * ⭐ ALL THREE EVAL MODES ARE SPOKEN. observe says the state, predict says the
  * state it will reach or names the change, compare says one of two substances.
- * The click era answered every one of those with a tile, a True/False pair or a
- * text box, and the costume test cleared the board in one pass: a child who
- * cannot read a particle view can still click one of three tiles.
+ * A compare item's two named beakers are also pressable at any time (USER
+ * 2026-12-27, Never block a tap); the activity checks the touch and the spoken
+ * path is unchanged.
  *
  * WHAT THE JUDGED SURFACE HIDES, and why each one is the answer rather than
  * chrome:
@@ -62,7 +62,7 @@ import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSu
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
-import { useWorkspaceRunner, type TeachingEvaluationResult }
+import { commitGesture, useWorkspaceRunner, type TeachingEvaluationResult }
   from '../../../components/live-activity/runtime/useWorkspaceRunner';
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import {
@@ -688,6 +688,9 @@ const StatesOfMatterSurface: React.FC<SurfaceProps> = ({ data, items, className,
     [title],
   );
 
+  /** A compare item's beaker last touched, kept with its item so a new item opens unpicked. */
+  const [touched, setTouched] = useState<{ item: string; key: string } | null>(null);
+
   /** The reveal payload (18b): set in `onAffirmed`, rendered behind `runner.revealHeld`. */
   const [reveal, setReveal] = useState<RevealPayload | null>(null);
   const [rampTemp, setRampTemp] = useState<number | null>(null);
@@ -752,9 +755,9 @@ const StatesOfMatterSurface: React.FC<SurfaceProps> = ({ data, items, className,
     // The SESSION's mode, from the mount: a mount's identity must not change while the workspace owns it.
     instanceId: resolvedInstanceId,
     onFinished: finish,
-    onItemOpened: () => { setReveal(null); setPractice(null); },
+    onItemOpened: () => { setTouched(null); setReveal(null); setPractice(null); },
     // A retry keeps a practice item on screen; only the return to the full item removes it.
-    onCorrectionRetry: () => setReveal(null),
+    onCorrectionRetry: () => { setTouched(null); setReveal(null); },
     onPracticeClosed: () => { setReveal(null); setPractice(null); },
     onAffirmed: (item) => {
       const from = item.startTemp ?? 0;
@@ -810,6 +813,17 @@ const StatesOfMatterSurface: React.FC<SurfaceProps> = ({ data, items, className,
       endPractice: () => setPractice(null),
     };
   });
+
+  /** A compare beaker takes a touch whenever its item is open and not yet credited, the tutor talking included; the
+   *  activity checks it (USER 2026-12-27, Never block a tap). */
+  const handleTouchBeaker = (item: StatesOfMatterItem, s: SubstanceFacts) => {
+    if (shownItem?.id !== item.id || !runner.running || runner.currentSolved || runner.practiceSolved) return;
+    const correct = s.name === item.answerName;
+    SoundManager.tap();
+    commitGesture(runner, { response: `Touched "${s.name}".`, correct, cue: () => '', miss: correct ? undefined : 'other_of_pair' });
+    // After the commit: a touch that reopens a wrong-answered item clears the old pick first.
+    setTouched({ item: item.id, key: s.key });
+  };
 
   /**
    * The experiment RUNS on the credit — the reveal ramps the beaker from where
@@ -895,16 +909,30 @@ const StatesOfMatterSurface: React.FC<SurfaceProps> = ({ data, items, className,
             <PipWorkspace>
               <div data-pip-object="stimulus" className="flex flex-col sm:flex-row gap-4 items-start justify-center">
                 {staged?.pair
-                  ? staged.pair.map((s) => (
-                      <MatterLab
-                        key={s.key}
-                        substance={s}
-                        temperature={stagedTemp}
-                        particles={particles}
-                        revealed={showReveal}
-                        compact
-                      />
-                    ))
+                  ? staged.pair.map((s) => {
+                      const picked = touched?.item === staged.id && touched.key === s.key;
+                      return (
+                        <button
+                          key={s.key}
+                          type="button"
+                          data-choice={s.key}
+                          aria-label={s.name}
+                          aria-pressed={picked}
+                          onClick={() => handleTouchBeaker(staged, s)}
+                          className={`w-full sm:w-auto flex-1 min-w-0 cursor-pointer rounded-2xl border-2 p-2 transition-colors ${
+                            picked ? 'border-blue-400/60 bg-blue-500/15' : 'border-transparent hover:border-white/25'
+                          }`}
+                        >
+                          <MatterLab
+                            substance={s}
+                            temperature={stagedTemp}
+                            particles={particles}
+                            revealed={showReveal}
+                            compact
+                          />
+                        </button>
+                      );
+                    })
                   : staged?.substance && (
                       <MatterLab
                         substance={staged.substance}

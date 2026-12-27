@@ -1,6 +1,7 @@
 /**
  * cause-effect-chain's boss, on the spoken preset (`components/live-activity/boss.ts`): find the causes and root or
- * right before are spoken answers the tutor judges against `causeEffectKey`; a chain has no key (the board checks the
+ * right before are spoken answers the tutor judges against `causeEffectKey` (a root pick also takes a touch on its
+ * card, checked by the activity); a chain has no key (the board checks the
  * order, and the tutor is never told it), so the harness plays it through `show`. The card is
  * `causeEffectChain.card.ts`; this file holds the content check, the items, the ask and key, the levers and the
  * harness play.
@@ -35,6 +36,8 @@ export const causeEffectChainBoss = spokenBoss<CauseEffectChainData, CauseEffect
   levers: CHAIN_LEVERS,
   speech: {
     ask: askFor,
+    // A root pick also takes a touch on its card (SAY_OR_SHOW on the card).
+    modeOf: item => item.kind,
     // A chain has no key: the board checks the order.
     key: causeEffectKey,
     given: askGiven,

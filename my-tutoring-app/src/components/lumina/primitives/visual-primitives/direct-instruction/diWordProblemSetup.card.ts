@@ -3,10 +3,10 @@
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `diWordProblemSetup.boss.ts`.
  * The first stepped card: an item is one STEP of a story, and the steps are wired differently. Saying the kind, the
  * family, the operation and the answer is spoken and tutor-judged; placing the story parts is hands-on and the
- * activity checks the big slot. The step names are the scene's `kind`.
+ * activity checks the big slot. The kind and the operation may also be touched. The step names are the scene's `kind`.
  */
 import type { SpokenWordProblemMiss, WordProblemMiss } from './diWordProblemWorkspace';
-import { defineCard, SPOKEN, SPOKEN_AUDIO, OFF_BY } from '../../../components/live-activity/boss';
+import { defineCard, SAY_OR_SHOW, SPOKEN, SPOKEN_AUDIO, OFF_BY } from '../../../components/live-activity/boss';
 
 const PLACE = ['box_in_big', 'printed_small_in_big'] as const;
 const BUILD = { answer: 'manipulate', judge: 'activity', flow: 'one-at-a-time',
@@ -27,11 +27,11 @@ export const diWordProblemSetupCard = defineCard<WordProblemMiss | SpokenWordPro
       misses: [...PLACE, 'wrong_way', 'said_story_number', ...OFF_BY],
     },
     build_family: {
-      steps: { big_number: BUILD, family: SPOKEN, operation: SPOKEN, solve: SPOKEN },
+      steps: { big_number: BUILD, family: SPOKEN, operation: SAY_OR_SHOW, solve: SPOKEN },
       misses: [...PLACE, 'big_in_small_slot', 'subtraction_sentence', 'opposite_operation', 'wrong_way', 'said_story_number', ...OFF_BY],
     },
     classify_and_build: {
-      steps: { classify: SPOKEN, big_number: BUILD, family: SPOKEN, operation: SPOKEN, solve: SPOKEN },
+      steps: { classify: SAY_OR_SHOW, big_number: BUILD, family: SPOKEN, operation: SAY_OR_SHOW, solve: SPOKEN },
       misses: ['signature_kind', 'other_kind', ...PLACE, 'big_in_small_slot', 'subtraction_sentence', 'opposite_operation',
         'wrong_way', 'said_story_number', ...OFF_BY],
     },
@@ -42,7 +42,8 @@ export const diWordProblemSetupCard = defineCard<WordProblemMiss | SpokenWordPro
     answer: 'the step\'s answer',
     question: 'the printed story and the ask',
     special: 'Never say which part is the big amount or where a part belongs before the learner tries. The family '
-      + 'decides the operation, not the story\'s words. Nothing the learner must say is printed before it is credited.',
+      + 'decides the operation, not the story\'s words. The story kinds and add or subtract are also words the learner '
+      + 'may touch; no other answer is printed before it is credited.',
   },
   audio: SPOKEN_AUDIO,
   levers: true,

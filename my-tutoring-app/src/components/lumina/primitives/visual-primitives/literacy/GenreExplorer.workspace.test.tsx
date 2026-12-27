@@ -10,7 +10,7 @@ vi.mock('@/components/lumina/evaluation', async () => (await import('@/component
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { act, cleanup, screen } from '@testing-library/react';
+import { act, cleanup, fireEvent, screen } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
@@ -90,4 +90,33 @@ it('the adapter refuses a lesson with nothing askable', () => {
   const adapter = LIVE_ADAPTERS['genre-explorer'];
   expect(() => adapter.validate({ ...PAYLOADS.identify_basic, excerpts: [] })).toThrow();
   expect(adapter.validate(PAYLOADS.identify_basic)).toBeTruthy();
+});
+
+it('the printed kinds and the two texts take a press (USER 2026-12-27): a wrong press is a miss, the right one credits', () => {
+  const card = (label: string) => screen.getByRole('button', { name: label });
+  const pressed = new Set<string>();
+  for (const mode of ['classify_genre', 'compare_genres']) {
+    const h = mount(mode);
+    for (const item of itemsFromPayload(PAYLOADS[mode] as never).items) {
+      expect(h.state().task!.itemId).toBe(item.id);
+      if (item.action === 'check-feature') {
+        expect(screen.queryAllByRole('button')).toHaveLength(0);
+        h.say(item.answer); h.feedback('correct', 'advance'); h.confirmVisible();
+        continue;
+      }
+      // While the tutor talks too.
+      h.speak(true);
+      fireEvent.click(card(item.choices.find(c => c !== item.answer)!));
+      expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, source: 'gesture' });
+      expect(card(item.answer).className).not.toMatch(/emerald/);
+      h.dispatch('retry'); h.confirmVisible();
+      fireEvent.click(card(item.answer));
+      expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true, source: 'gesture', response: `Touched "${item.answer}".` });
+      pressed.add(item.action);
+      h.speak(false);
+      h.dispatch('advance'); h.confirmVisible();
+    }
+    h.close(); cleanup();
+  }
+  expect(Array.from(pressed).sort()).toEqual(['name-genre', 'pick-excerpt']);
 });

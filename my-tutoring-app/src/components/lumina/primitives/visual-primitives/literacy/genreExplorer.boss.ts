@@ -8,7 +8,7 @@ import { spokenBoss } from '../../../components/live-activity/boss';
 import { genreExplorerCard } from './genreExplorer.card';
 import { farKindsFor, GENRE_LEVERS, genreSession, practiceParent } from './genreExplorerLevers';
 import {
-  askFor, genreExplorerHarnessAnswers, genreGiven, genreKey, genreSpokenMisses, itemsFromPayload,
+  askFor, genreExplorerHarnessAnswers, genreGiven, genreKey, genreSpokenMisses, genreStep, itemsFromPayload,
   type GenreExplorerItem, type SpokenGenreMiss,
 } from './genreExplorerDomain';
 
@@ -25,7 +25,7 @@ export function validateGenreExplorerData(value: unknown): GenreExplorerData {
   return d;
 }
 
-export const genreExplorerBoss = spokenBoss<GenreExplorerData, GenreExplorerItem, SpokenGenreMiss>({
+const spoken = spokenBoss<GenreExplorerData, GenreExplorerItem, SpokenGenreMiss>({
   card: genreExplorerCard,
   validate: validateGenreExplorerData,
   items: genreItems,
@@ -51,3 +51,12 @@ export const genreExplorerBoss = spokenBoss<GenreExplorerData, GenreExplorerItem
     },
   },
 });
+
+/** The spoken preset, plus printed choices taking a touch too (`genreStep`). */
+export const genreExplorerBoss = {
+  ...spoken,
+  stepOf: genreStep,
+  assignment: (item: GenreExplorerItem) => ({
+    ...spoken.assignment(item), ...(genreStep(item) === 'said_or_touched' ? { acceptsGesture: true } : {}),
+  }),
+};

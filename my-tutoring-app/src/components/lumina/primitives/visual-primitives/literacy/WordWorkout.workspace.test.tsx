@@ -97,3 +97,36 @@ it('the adapter refuses a challenge the pack would drop', () => {
   expect(() => adapter.validate(data('word-chains', { ...CHAIN, chain: ['cat', 'dog'] }))).toThrow();
   expect(adapter.validate(data('mixed', REAL, PIC, CHAIN, SENT))).toBeTruthy();
 });
+
+const press = (h: ReturnType<typeof mountWorkspace>, word: string) => {
+  const card = () => h.view.container.querySelector(`[data-pip-object="word-${word}"]`) as HTMLElement;
+  return { card, click: () => act(() => { fireEvent.click(card()); }) };
+};
+
+it('the two words of real-or-silly take a press too (USER 2026-12-27): a wrong press is a miss, the right one credits', () => {
+  const h = mountWorkspace({ primitiveId: 'word-workout', evalMode: 'real_vs_nonsense', data: BY_MODE.real_vs_nonsense.data });
+  // While the tutor talks too.
+  h.speak(true);
+  press(h, 'zat').click();
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, source: 'gesture', response: 'Touched "zat".' });
+  expect(press(h, 'cat').card().className).not.toMatch(/emerald/);
+  h.dispatch('retry'); h.confirmVisible();
+  press(h, 'cat').click();
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true, source: 'gesture' });
+});
+
+it('choosing the word that fits takes a press; reading a near word does not', () => {
+  const h = mountWorkspace({ primitiveId: 'word-workout', evalMode: 'choose_in_context', data: BY_MODE.choose_in_context.data });
+  for (const word of ['cat', 'cap']) {
+    expect(h.view.container.querySelector(`[data-pip-object="word-${word}"]`)).toBeNull();
+    const item = h.state().task!.workspace!.expectedAnswer!.match(/"([a-z]+)"/)![1];
+    h.say(item); h.feedback('correct', 'advance'); h.confirmVisible();
+  }
+  const answer = h.state().task!.workspace!.expectedAnswer!.match(/"([a-z]+)"/)![1];
+  const other = answer === 'cat' ? 'cap' : 'cat';
+  press(h, other).click();
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, source: 'gesture' });
+  h.dispatch('retry'); h.confirmVisible();
+  press(h, answer).click();
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true, source: 'gesture' });
+});

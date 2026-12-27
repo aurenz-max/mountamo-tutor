@@ -14,7 +14,7 @@ vi.mock('@/components/lumina/evaluation', async () => (await import('@/component
 vi.mock('@/components/lumina/utils/SoundManager', async () => (await import('@/components/lumina/components/live-activity/runtime/testing/liveRuntimeSeams')).soundSeam());
 
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
-import { cleanup } from '@testing-library/react';
+import { cleanup, fireEvent } from '@testing-library/react';
 import { installRuntimeTimers, restoreRuntimeTimers, seam } from '../../../components/live-activity/runtime/testing/liveRuntimeSeams';
 import { mountWorkspace, type WorkspaceHarness } from '../../../components/live-activity/runtime/testing/workspaceHarness';
 
@@ -72,6 +72,25 @@ it('a spoken item publishes its spoken key; a build never publishes its answer l
   expect(b.state().task!.task).toContain('The Fox goes first.');
   expect(b.state().task!.demand).toMatchObject({ places: 3, line: 'Placed none of the pictures' });
   b.close();
+});
+
+it.each([['identify', 'Duck', 'Bear', 'wrong_end'], ['relative_position', 'Duck', 'Fox', 'wrong_side']] as const)(
+  '%s: touching a wrong one is a miss, and touching the right one credits (USER 2026-12-27)', (mode, right, wrong, miss) => {
+    const h = mount(mode);
+    const one = (name: string) => h.view.container.querySelector(`[data-line-pick="${name}"]`)!;
+    fireEvent.click(one(wrong));
+    expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, source: 'gesture', response: `Touched "${wrong}".` });
+    expect(h.state().task!.workspace!.attempts.at(-1)).toMatchObject({ miss });
+    h.dispatch('retry'); h.confirmVisible();
+    fireEvent.click(one(right));
+    expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+    h.close();
+  });
+
+it('a place-word ask at Grade 1 has nothing to touch: the line is no menu of place words', () => {
+  const h = mount('identify', '1');
+  expect(h.view.container.querySelector('[data-line-pick]')).toBeNull();
+  h.close();
 });
 
 it('build: the line checks a still, full line, Try again clears it, and a right one completes once', () => {

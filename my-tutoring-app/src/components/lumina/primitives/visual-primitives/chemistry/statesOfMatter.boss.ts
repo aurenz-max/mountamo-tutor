@@ -1,6 +1,6 @@
 /**
  * states-of-matter's boss, on the spoken preset (`components/live-activity/boss.ts`): every item is one spoken answer
- * the tutor judges against its key. The card is `statesOfMatter.card.ts`; this file holds the content check, the
+ * the tutor judges against its key (a compare item also takes a touch on a beaker, checked by the activity). The card is `statesOfMatter.card.ts`; this file holds the content check, the
  * items, the ask and key, the levers and the harness play.
  */
 import type { StatesOfMatterData } from './StatesOfMatter';
@@ -33,6 +33,8 @@ export const statesOfMatterBoss = spokenBoss<StatesOfMatterData, StatesOfMatterI
   levers: STATES_LEVERS,
   speech: {
     ask: askFor,
+    // compare also takes a touch on one of its two beakers (SAY_OR_SHOW on the card).
+    modeOf: item => item.challengeType,
     key: statesKey,
     misses: statesSpokenMisses,
     say: statesOfMatterHarnessAnswers,

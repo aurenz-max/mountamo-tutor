@@ -3,7 +3,7 @@
 /**
  * CauseEffectChain — taught on the shared teaching workspace only (the boss:
  * `causeEffectChain.card.ts` + `causeEffectChain.boss.ts`). The tutor judges each
- * spoken answer against its key, the activity checks the built chain, and the
+ * spoken answer against its key, the activity checks the built chain and a touched event card, and the
  * runtime owns progression. There is no Next or Check button, no mic panel, and no
  * answer on screen before credit. A mount with no tutor shows the shared "needs the
  * tutor" card (`withWorkspaceOnly`); the boss refuses a lesson with no askable chain.
@@ -11,16 +11,13 @@
  * ⭐ THE ANSWER-MATERIAL FORK (`causeEffectChainDomain.ts`):
  *   identify_cause     SPOKEN — one yes/no per card      the child SAYS it
  *   build_chain        HANDS  — the cards placed in order the arrangement IS the answer
- *   root_vs_proximate  SPOKEN — which card                the child SAYS it
- * The click era answered all three by tapping chips and pressing Check, and the
- * costume test cleared two of the three in one pass: a child who cannot reason
- * about causation can still tap a chip. The third — ordering the cards — is
- * the one action a child at a table would do ON THE PAGE, so the page stays.
+ *   root_vs_proximate  SAY OR TOUCH — which card          the child says it or touches it
+ * A printed event card on a root pick is pressable at any time (USER 2026-12-27,
+ * Never block a tap); the activity checks the touch and the spoken path is unchanged.
  *
  * WHAT THE JUDGED SURFACE DELETES, and why each was the answer rather than chrome:
- *  - the PICK CHIPS on identify_cause and root_vs_proximate — a menu with a tap
- *    on it; the cards survive as the page (root) or the stimulus (identify),
- *    the TAP is what goes.
+ *  - the PICK CHIPS on identify_cause — a menu with a tap on it; the card
+ *    survives as the stimulus.
  *  - the CHECK button per rung and the two-strikes REVEAL ladder — the tutor's
  *    verdict is the check, its correction is the second try, and a chain
  *    commits on STILLNESS once every slot is filled.
@@ -92,7 +89,9 @@ import {
   describeChain,
   hearBackgroundRequest,
   placeLabel,
+  rootTapMiss,
   type CauseEffectChainItem,
+  type RootProximateItem,
   type ChainCard,
   type ChainKind,
   type ChainTier,
@@ -336,6 +335,9 @@ const CauseEffectChainSurface: React.FC<CauseEffectChainProps> = ({ data, classN
   const session = useMemo(() => chainSession({ challenges, periodLabel, gradeLevel, supportTier }, items),
     [challenges, periodLabel, gradeLevel, supportTier, items]);
 
+  /** A root pick's card last touched, kept with its item so a new item opens unpicked. */
+  const [touched, setTouched] = useState<{ item: string; card: string } | null>(null);
+
   const evaluation = usePrimitiveEvaluation<CauseEffectChainMetrics>({
     primitiveType: 'cause-effect-chain',
     instanceId: resolvedInstanceId,
@@ -393,7 +395,7 @@ const CauseEffectChainSurface: React.FC<CauseEffectChainProps> = ({ data, classN
     // All-or-nothing: the whole board clears, because leaving the right cards
     // in place would hand back which ones were already right. A retry on a
     // practice item keeps the practice item and clears its board.
-    onCorrectionRetry: (item) => resetBoard(practiceRef.current ?? item),
+    onCorrectionRetry: (item) => { setTouched(null); resetBoard(practiceRef.current ?? item); },
     // The full item back after its practice item: empty, the practice board is not work on it.
     onPracticeClosed: (item) => { setPractice(null); resetBoard(item); },
     onAffirmed: (item) => setReveal({ item }),
@@ -441,6 +443,18 @@ const CauseEffectChainSurface: React.FC<CauseEffectChainProps> = ({ data, classN
   });
 
   const showReveal = runner.revealHeld && reveal !== null;
+
+  // ── A root pick: the printed cards also take a touch ──────────────────────
+  /** Open whenever the item is not yet credited, the tutor talking included (USER 2026-12-27, Never block a tap). */
+  const handleTouchCard = (item: RootProximateItem, cardId: string) => {
+    if (shownItem?.id !== item.id || !runner.running || runner.currentSolved || runner.practiceSolved) return;
+    const card = item.cards.find((c) => c.id === cardId);
+    if (!card) return;
+    SoundManager.tap();
+    commitGesture(runner, { response: `Touched "${card.text}".`, correct: cardId === correctChoiceOf(item).card.id,
+      cue: () => '', miss: rootTapMiss(item, cardId) });
+    setTouched({ item: item.id, card: cardId });
+  };
 
   // ── Hands: place, remove, and the stillness close ─────────────────────────
   /** Called by the stillness window once the full chain has sat still. Reads the
@@ -728,19 +742,25 @@ const CauseEffectChainSurface: React.FC<CauseEffectChainProps> = ({ data, classN
           <div className="space-y-2">
             {item.cards.map((card, i) => {
               const isAnswer = revealed && card.id === answerId;
+              const picked = touched?.item === item.id && touched.card === card.id;
               return (
-                <div
+                <button
                   key={card.id}
-                  className={`flex items-start gap-2 rounded-2xl border-2 px-3 py-3 text-sm font-medium text-slate-100 transition-colors ${
-                    isAnswer ? 'border-emerald-400/40 bg-emerald-500/10' : 'border-white/10 bg-slate-900/40'
+                  type="button"
+                  data-choice={card.id}
+                  aria-pressed={picked}
+                  onClick={() => handleTouchCard(item, card.id)}
+                  className={`flex w-full cursor-pointer items-start gap-2 rounded-2xl border-2 px-3 py-3 text-left text-sm font-medium text-slate-100 transition-colors ${
+                    isAnswer ? 'border-emerald-400/40 bg-emerald-500/10'
+                      : picked ? 'border-blue-400/60 bg-blue-500/15' : 'border-white/10 bg-slate-900/40 hover:border-white/25'
                   }`}
                 >
                   <span className="mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-amber-400/30 bg-amber-400/10 text-xs font-semibold text-amber-200">
                     {i + 1}
                   </span>
-                  <div className="min-w-0 flex-1">{renderCardBody(card)}</div>
+                  <span className="block min-w-0 flex-1">{renderCardBody(card)}</span>
                   {ordered && <span className="self-end text-[11px] text-slate-500" aria-hidden>↓ which led to</span>}
-                </div>
+                </button>
               );
             })}
           </div>

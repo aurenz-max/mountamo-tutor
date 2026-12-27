@@ -9,7 +9,7 @@ import { spokenBoss } from '../../../components/live-activity/boss';
 import { textStructureAnalyzerCard } from './textStructureAnalyzer.card';
 import { practiceFor, practiceParent, TSA_LEVERS, tsaSession } from './textStructureAnalyzerLevers';
 import {
-  askFor, textStructureAnalyzerHarnessAnswers, textStructureItems, textStructureKey, textStructureSpokenMisses,
+  askFor, textStructureAnalyzerHarnessAnswers, textStructureItems, textStructureKey, textStructureSpokenMisses, textStructureStep,
   type SpokenTextStructureMiss, type TextStructureItem,
 } from './textStructureAnalyzerDomain';
 
@@ -27,7 +27,7 @@ export function validateTextStructureAnalyzerData(value: unknown): TextStructure
   return d;
 }
 
-export const textStructureAnalyzerBoss = spokenBoss<TextStructureAnalyzerData, TextStructureItem, SpokenTextStructureMiss>({
+const spoken = spokenBoss<TextStructureAnalyzerData, TextStructureItem, SpokenTextStructureMiss>({
   card: textStructureAnalyzerCard,
   validate: validateTextStructureAnalyzerData,
   items: tsaItems,
@@ -52,3 +52,12 @@ export const textStructureAnalyzerBoss = spokenBoss<TextStructureAnalyzerData, T
     },
   },
 });
+
+/** The spoken preset, plus a printed menu taking a touch too (`textStructureStep`). */
+export const textStructureAnalyzerBoss = {
+  ...spoken,
+  stepOf: textStructureStep,
+  assignment: (item: TextStructureItem) => ({
+    ...spoken.assignment(item), ...(textStructureStep(item) === 'said_or_touched' ? { acceptsGesture: true } : {}),
+  }),
+};

@@ -1,6 +1,7 @@
 /**
  * habitat-diorama's boss, on the spoken preset (`components/live-activity/boss.ts`): an observe, predict or defend
- * item is one choice on screen the learner says, judged by the tutor against `habitatKey`; a connect, restore or
+ * item is one choice on screen the learner says (judged by the tutor against `habitatKey`) or touches (checked by the
+ * activity, `habitatChoicesOf`); a connect, restore or
  * build_habitat item has no key, the activity checks it, and the harness plays it through `show`. The card is
  * `habitatDiorama.card.ts`; this file holds the content check, the items, the ask and key, the levers and the
  * harness play. A payload with no askable challenge is the ungraded exploration diorama, which no session binds.
@@ -56,6 +57,8 @@ export const habitatDioramaBoss = spokenBoss<HabitatBossData, HabitatItem, Habit
   levers: HABITAT_LEVERS,
   speech: {
     ask: askFor,
+    // observe, predict and defend also take a touch on the choice (SAY_OR_SHOW on the card).
+    modeOf: item => item.kind,
     // connect, restore and build_habitat have no key: the activity checks the tap or the habitat.
     key: habitatKey,
     misses: habitatSpokenMisses,
