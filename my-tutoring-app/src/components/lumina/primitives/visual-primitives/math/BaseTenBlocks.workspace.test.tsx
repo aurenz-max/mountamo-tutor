@@ -312,3 +312,46 @@ it('operate: the keypad result is checked by the activity and never published', 
 it('its fixture list covers every catalog mode, and validation holds', () => {
   expect([...LIVE_ADAPTERS['base-ten-blocks'].modes].sort()).toEqual(['build_number', 'build_two_ways', 'operate', 'read_blocks', 'regroup']);
 });
+
+// USER 2026-12-27 (elevate the old number tools): Pip's try. The mat opens with Pip's wrong build of 43, the child
+// checks and fixes it, and the mat's own Check My Blocks judges the fix with a plain build's misses.
+const PLACES = ['Hundreds', 'Tens', 'Ones'] as const;
+/** Press + or - under each column until the mat holds `to` (hundreds, tens, ones), from `from`. */
+const fixTo = (h: ReturnType<typeof mount>, from: number[], to: number[]) => PLACES.forEach((place, i) => {
+  for (let k = 0; k < Math.abs(to[i] - from[i]); k++) h.press(`${to[i] > from[i] ? 'Add one to' : 'Take one from'} ${place}`);
+});
+it.each([
+  ['swapped', [0, 3, 4], '3 tens and 4 ones', 'digits_swapped'],
+  ['untraded', [0, 3, 13], '3 tens and 13 ones', 'not_traded_up'],
+  ['face_value', [0, 0, 7], '7 ones', 'short_by_more'],
+  ['ten_short', [0, 3, 3], '3 tens and 3 ones', 'one_ten_off'],
+] as const)("Pip's try (%s): the mat opens with Pip's build; agreeing or a wrong fix is checked wrong, a right fix right", (kind, pip, words, miss) => {
+  const h = mount('build_number', [{ ...challenge('build_number', 43, 'Build the number 43 with blocks.'), pipTry: kind }]);
+  // The opening state: Pip's blocks on the mat, the ask names Pip's try, the scene says Pip built them.
+  expect(h.view.container.querySelector('[data-pip-try]')).not.toBeNull();
+  expect(h.state().task!.task).toBe("Pip tried to build 43 with blocks. Check Pip's blocks and fix them so they make 43.");
+  expect(h.state().task!.demand).toMatchObject({ pipBuilt: words, learnerBlocks: words });
+  expect(JSON.stringify(h.state().task!.demand)).toMatch(/Pip built the blocks .* answers the item/);
+  // Checking Pip's build as it is: the mat names Pip's mistake.
+  h.press(/check my blocks/i);
+  expect(h.state().task!.workspace!.attempts.at(-1)).toMatchObject({ correct: false, miss });
+  // Try again puts Pip's try back; a fix one ones cube over is wrong.
+  h.dispatch('retry');
+  expect(h.state().task!.demand).toMatchObject({ learnerBlocks: words });
+  fixTo(h, [...pip], [0, 4, 4]);
+  h.press(/check my blocks/i);
+  expect(h.state().task!.workspace!.attempts.at(-1)).toMatchObject({ correct: false, miss: 'one_over' });
+  h.dispatch('retry');
+  fixTo(h, [...pip], [0, 4, 3]);
+  h.press(/check my blocks/i);
+  expect(h.state().task!.evidence.correctness).toBe('correct');
+});
+
+it("Pip's try: the plainer build a simplify lever opens is the child's own, on an empty mat", () => {
+  const h = mount('build_number', [{ ...challenge('build_number', 43, 'Build the number 43 with blocks.'), pipTry: 'swapped' }]);
+  h.dispatch('pull_lever', { lever: 'plainer_build' });
+  expect(h.state().task!.task).toBe('Build the number 22 with blocks.');
+  expect(h.state().task!.demand).toMatchObject({ learnerBlocks: 'no blocks' });
+  expect(h.state().task!.demand).not.toHaveProperty('pipBuilt');
+  expect(h.view.container.querySelector('[data-pip-try]')).toBeNull();
+});

@@ -22,8 +22,8 @@ import type { TeachingWorkspace } from '../../../components/live-activity/runtim
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
 import { useWorkspaceProgressFor } from '../../../components/live-activity/runtime/useWorkspaceProgress';
 import { leverScene } from '../../../components/live-activity/bossLevers';
-import { TWO_WAYS, clickItemsOf, describePlainCheck, describeTwoWaysCheck, plainMiss, plainWorkspaceScene,
-  twoWaysMiss, twoWaysScene, type BaseTenClickItem } from './baseTenWorkspace';
+import { TWO_WAYS, clickItemsOf, describePlainCheck, describeTwoWaysCheck, pipTryOf, plainMiss, plainWorkspaceScene,
+  twoWaysMiss, twoWaysScene, type BaseTenClickItem, type PipTry } from './baseTenWorkspace';
 import { BaseTenBuildScene, MatButtons, TenModel, columnCapacity, type MatPlace } from './BaseTenBuildScene';
 import { useBuildWatcher } from '../../build-layer/buildLayer';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
@@ -54,6 +54,8 @@ export interface BaseTenBlocksChallenge {
   showBlocksTotal?: boolean;  // live "Blocks Total" self-check panel
   /** Item-space calibration stamp (add-sub-100 / add-sub-1000): never rendered or sent to the tutor. */
   itemSpace?: { space: string; structure: string; beta: number };
+  /** build_number only: Pip's wrong try, which the mat opens with and the child fixes (`pipColumns`). Set by code. */
+  pipTry?: PipTry;
 }
 
 import type { LearningAdaptation } from '../../../service/generation/learningAdaptation';
@@ -236,25 +238,28 @@ const BaseTenBlocksSurface = ({ data, className, runtimePlanItemId }: BaseTenBlo
 
   const activePlaces = useMemo(() => getActivePlaces(maxPlace, decimalMode), [maxPlace, decimalMode]);
 
-  // Stable challenges with IDs (BaseTenBlocksChallenge has no id field)
-  const challengesWithIds = useMemo(() => clickItemsOf(challenges), [challenges]);
+  // Stable challenges with IDs (BaseTenBlocksChallenge has no id field); Pip's tries only on a whole-number mat.
+  const challengesWithIds = useMemo(() => clickItemsOf(challenges, { decimal: decimalMode }), [challenges, decimalMode]);
+
+  /** The mat a challenge starts from: pre-placed for read/regroup, Pip's try on a Pip build, empty otherwise. */
+  const startColumnsFor = (challenge: BaseTenBlocksChallenge | null | undefined): Record<PlaceValue, number> => {
+    if (challenge && (challenge.type === 'read_blocks' || challenge.type === 'regroup')) {
+      return decomposeNumber(challenge.targetNumber, activePlaces);
+    }
+    const empty: Record<string, number> = {};
+    activePlaces.forEach(p => { empty[p] = 0; });
+    const pip = challenge ? pipTryOf(challenge) : null;
+    if (pip) for (const p of activePlaces) if (p in pip) empty[p] = pip[p as keyof typeof pip];
+    return empty as Record<PlaceValue, number>;
+  };
 
   // -------------------------------------------------------------------------
   // State
   // -------------------------------------------------------------------------
   // BT-1/BT-3 fix: Initialize from first challenge type, not top-level interactionMode (SP-5)
   const initialColumns = useMemo(() => {
-    const firstChallenge = challenges[0];
-    if (firstChallenge) {
-      const t = firstChallenge.type;
-      if (t === 'read_blocks' || t === 'regroup') {
-        return decomposeNumber(firstChallenge.targetNumber, activePlaces);
-      }
-      // build_number, add_with_blocks, subtract_with_blocks → start empty
-      const empty: Record<string, number> = {};
-      activePlaces.forEach(p => { empty[p] = 0; });
-      return empty as Record<PlaceValue, number>;
-    }
+    // build_number, add_with_blocks, subtract_with_blocks → start empty (or Pip's try); read/regroup pre-placed
+    if (challengesWithIds[0]) return startColumnsFor(challengesWithIds[0]);
     // No challenges — fall back to top-level interactionMode
     if (interactionMode === 'decompose' || interactionMode === 'regroup') {
       return decomposeNumber(numberValue, activePlaces);
@@ -262,7 +267,8 @@ const BaseTenBlocksSurface = ({ data, className, runtimePlanItemId }: BaseTenBlo
     const empty: Record<string, number> = {};
     activePlaces.forEach(p => { empty[p] = 0; });
     return empty as Record<PlaceValue, number>;
-  }, [challenges, numberValue, interactionMode, activePlaces]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [challengesWithIds, numberValue, interactionMode, activePlaces]);
 
   const [columns, setColumns] = useState<Record<PlaceValue, number>>(initialColumns);
   const [regroupAnimating, setRegroupAnimating] = useState<PlaceValue | null>(null);
@@ -282,16 +288,6 @@ const BaseTenBlocksSurface = ({ data, className, runtimePlanItemId }: BaseTenBlo
   // Refs
   const stableInstanceIdRef = useRef(instanceId || `base-ten-blocks-${Date.now()}`);
   const resolvedInstanceId = instanceId || stableInstanceIdRef.current;
-
-  /** The mat a challenge starts from: pre-placed for read/regroup, empty otherwise. */
-  const startColumnsFor = (challenge: BaseTenBlocksChallenge | null | undefined): Record<PlaceValue, number> => {
-    if (challenge && (challenge.type === 'read_blocks' || challenge.type === 'regroup')) {
-      return decomposeNumber(challenge.targetNumber, activePlaces);
-    }
-    const empty: Record<string, number> = {};
-    activePlaces.forEach(p => { empty[p] = 0; });
-    return empty as Record<PlaceValue, number>;
-  };
 
   // Challenge progress. The runtime moves the index.
   const progress = useBaseTenProgress<PlainChallenge>({
@@ -773,6 +769,10 @@ const BaseTenBlocksSurface = ({ data, className, runtimePlanItemId }: BaseTenBlo
         {/* Instruction */}
         {currentChallenge && !showSummary && (
           <LuminaPanel className="p-3">
+            {/* Pip's try: the blocks on the mat are Pip's, and the child fixes them. */}
+            {pipTryOf(currentChallenge) && (
+              <span data-pip-try className="mb-1 inline-block rounded-full bg-amber-400/20 px-2 text-xs text-amber-200">Pip&apos;s try</span>
+            )}
             <p className="text-slate-200 text-sm font-medium">{currentChallenge.instruction}</p>
           </LuminaPanel>
         )}
