@@ -34,7 +34,7 @@ export const deepDiveCard = defineCard<DeepDiveMiss>({
     answer: 'their choice',
     question: 'the check on screen and its choices',
     special: 'Before each check the lesson stops on each section in turn. While facts.stage names a teaching section, you '
-      + 'teach it as facts.howToTeach says, no tool is offered and none is needed, and the learner taps Next to go on.',
+      + 'teach it as facts.howToTeach says, then move on yourself with next_section (the learner may tap Next too).',
   },
   audio: SPOKEN_AUDIO,
 });
