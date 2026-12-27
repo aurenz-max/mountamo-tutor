@@ -220,6 +220,25 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   Bear way ("X wants Y. Do Z."; none asks "tell me about"). Open: a Live session to hear the new first turn (Chris
   runs it), and the 51 preschool canvas asks over 12 words if a session shows them too long.
 
+### 11. Frame, then ask; never narrate
+
+> "the live tutor goes on and on and on... she focuses a lot on the scaffolding of the lesson and the transitions but she
+> doesnt open the door for self-discovery... i had to do this part myself 'which side is the factory and which is the
+> warehouse'" (12-27)
+
+- **Rule:** for each screen, Pip says its one idea in one short sentence, then asks one question the child answers by
+  looking, pointing, tapping or with a word or two, waits, and builds on the answer with one line of why. She never reads
+  captions, cards, sections or steps out (only when the child asks, or reading is the task), never names an activity or
+  announces a transition, and never recaps. Mastery stays with the checks.
+- **Applies to:** every tutor instruction set, the shared doctrine (`adapterContract.ts`), every tutor card, catalog
+  tutoring text and cue a primitive sends.
+- **Enforced by:** `TEACHING` rules 3 to 5 (`tutor_instructions.py`), `frameThenAsk.guard.test.ts` (in the local gate).
+  Measure a session with `node scripts/tutor-talk.mjs <session.jsonl>` (free).
+- **Sweep:** pilot 12-27: shared rules, doctrine, deep dive sections, opening screen, how-it-works, comparison panel,
+  foundation explorer. Open after Chris hears it: concept card grid and media player (the guard's not-yet-swept list),
+  flashcard deck, and the auto-fired "read this aloud, word for word" cues in about 20 primitives (key facts, diagram,
+  pull quote, mini sim, organism, species, astronomy and engineering labs).
+
 ## How the work runs (process principles)
 
 - **Go wide once a direction is approved.** "i think you are dreaming too small... not just like 4 at a time" (12-24);

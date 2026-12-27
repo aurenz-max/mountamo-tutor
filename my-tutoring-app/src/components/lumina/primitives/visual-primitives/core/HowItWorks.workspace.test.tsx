@@ -363,7 +363,7 @@ it('plays the change while the steps are read, and never beside the questions, w
 });
 
 // Moved from the scripted reader-fit suite (HowItWorks.reader-fit.test.tsx, 2026-07-21) onto a bound mount.
-it('pre-reader: the picture story (read aloud), then the picture order with no Check button; a full tray checks itself', async () => {
+it('pre-reader: the picture story (framed, then a pointing question), then the picture order with no Check button; a full tray checks itself', async () => {
   seam.evaluationContext = { lesson: 'test' };
   const pre: HowItWorksData = { ...BASE, steps: [], preReader: { question: 'Put the tow truck steps in order.', steps: [
     { id: 'p0', emoji: '🚗', label: 'Car stops', spoken: 'The car stops.' },
@@ -375,7 +375,7 @@ it('pre-reader: the picture story (read aloud), then the picture order with no C
   expect(text(h)).toMatch(/Car stops/);
   expect(text(h)).not.toMatch(/Steps explored|Glossary|Quick Facts/i);
   expect(demand(h).phase).toBe('reading');
-  expect(String(demand(h).constraints)).toMatch(/read the picture steps aloud/);
+  expect(String(demand(h).constraints)).toMatch(/Never read the steps out: say in one short sentence what the process does, then ask one question they answer by pointing at a picture/);
   expect(String(demand(h).step3)).toContain('The truck tows the car away.');
   start(h);
   const [item] = howChecks(pre);

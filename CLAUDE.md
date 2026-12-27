@@ -27,6 +27,7 @@ Feedback on one example is a rule for everything it fits. Full list, his words, 
 8. **Use the picture library** wherever a thing is shown; generate only when nothing fits, then keep it.
 9. **Records say what happened:** real activity name, real child, real curriculum link.
 10. **Pip sounds like Cookie for Bear:** upbeat, short, starts at once.
+11. **Frame, then ask:** one line of the idea, then one question the child answers by looking or tapping; never read the screen out, narrate transitions or recap.
 
 Process: pilot, show Chris, then sweep everything it fits in parallel (not four at a time); decide what you can; cheapest model that does the job.
 

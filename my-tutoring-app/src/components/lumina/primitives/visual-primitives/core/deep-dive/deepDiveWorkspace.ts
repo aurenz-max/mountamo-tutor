@@ -212,8 +212,12 @@ export function sectionsLeft(blocks: readonly DeepDiveBlock[], itemId: string, p
   return sectionsBefore(blocks, itemId).filter(b => !passed.has(b.id));
 }
 
-/** What the learner hears as the task while a section is open. Nothing to answer: the section is taught, not checked. */
-export const deepDiveSectionAsk = (block: DeepDiveBlock) => `Let us look at "${spokenMath(block.label || 'this part')}" together.`;
+/**
+ * The task while a section is open: its topic, not a line to say. Nothing to answer: the section is taught, not checked,
+ * and the tutor frames it and asks (facts.howToTeach). "Let us look at X together." was said word for word before every
+ * section, as narration (Chris, 2026-12-27).
+ */
+export const deepDiveSectionAsk = (block: DeepDiveBlock) => spokenMath(block.label || 'this part');
 
 /** How the learner can touch each kind of section. Facts about the block's controls, for the tutor to use. */
 const TAP_TO_HEAR = 'the learner can tap a part of it to hear more';
@@ -244,15 +248,15 @@ export function sectionScene(data: Pick<DeepDiveData, 'title'>, block: DeepDiveB
       deepDive: data.title,
       stage: 'a teaching section: nothing here is scored',
       section: block.label || block.blockType,
-      ...(preReader ? { reader: 'a pre-reader: the learner cannot read yet, so you say everything the section says, and the pictures carry the rest' } : {}),
+      ...(preReader ? { reader: 'a pre-reader: the learner cannot read yet, so the pictures and your few words carry the section; never read its text out' } : {}),
       ...Object.fromEntries(inParts(`${drawnValues(block) ? `${drawnValues(block)}. ` : ''}${visibleText(block)}`.slice(0, 2000)).map((part, i) => [`sectionContent${i + 1}`, part])),
       ...(block.tutoringBrief ? { sectionBrief: block.tutoringBrief } : {}),
       ...(learnerCan ? { learnerCan } : {}),
       sectionsLeftBeforeCheck: left,
-      howToTeach: 'Teach this section now, from the sectionContent facts, in your own words and short sentences: say what is on screen and '
-        + 'what it means. Get the learner doing something with it: use learnerCan if it is given, or ask what they notice. '
-        + 'One question at a time, and build on what they say. Do not ask the check that comes later. When the section is '
-        + 'covered, tell the learner to tap Next.',
+      howToTeach: 'Frame this section, then ask. Say its one big idea in one short sentence of your own; never read the '
+        + 'sectionContent out or name the section. Then ask ONE question the learner answers by looking at the picture, pointing, '
+        + 'tapping or with a word or two (use learnerCan if it is given), and wait. Build on the answer with one short line of '
+        + 'why. Do not ask the check that comes later. When they have answered, tell the learner to tap Next.',
     },
   };
 }

@@ -241,7 +241,7 @@ const FoundationExplorer: React.FC<FoundationExplorerProps> = ({ data, className
       `[ALL_COMPLETE] The student passed the self-check on all ${concepts.length} concepts: ${conceptNames}. ` +
       `Overall accuracy ${overallAccuracy}%, ${firstTryCount} on the first try. ` +
       `Learning objective: "${objectiveText}". ` +
-      `Celebrate their effort and briefly recap how these concepts connect to the objective.`,
+      `Say yes in one short happy sentence. No recap.`,
       { silent: true }
     );
   // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -275,8 +275,8 @@ const FoundationExplorer: React.FC<FoundationExplorerProps> = ({ data, className
         `[CONCEPT_SELECTED] The student is now looking at "${concept.name}". ` +
         `Definition: "${concept.briefDefinition}". ` +
         `Progress: ${completedCount} of ${concepts.length} concepts mastered so far. ` +
-        `Give ONE vivid, curiosity-sparking teaching hook about this concept (1-2 sentences) — ` +
-        `a mental image or a "notice how..." nudge. Do NOT just tell them to read the panel.`,
+        `Frame, then ask: say what it is in one short sentence of your own (never read the definition out), then ask ONE ` +
+        `question they answer by pointing at the picture or with a word or two, not the self-check question, and wait.`,
         { silent: true }
       );
     }

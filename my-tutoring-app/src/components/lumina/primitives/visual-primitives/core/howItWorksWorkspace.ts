@@ -498,8 +498,10 @@ export function workspaceScene(c: HowCheck, view: HowView, meta: { title: string
       : 'The steps are on screen in order with their descriptions. The questions open when the learner presses "Start the questions"; nothing is asked until then.';
     steps.forEach((s, i) => { facts[`step${i + 1}`] = clip(`${s.emoji ? `${s.emoji} ` : ''}${s.title}: ${firstSentences(s.clue, 2, 300)}`, 360); });
     facts.constraints = pictures
-      ? 'The learner cannot read yet: read the picture steps aloud, in order, word for word, then invite them to press Start.'
-      : 'Nothing is asked yet: talk about the steps freely while the learner reads.';
+      ? 'The learner cannot read yet. Never read the steps out: say in one short sentence what the process does, then ask one '
+        + 'question they answer by pointing at a picture ("Point to the one where ..."), never the order the questions will ask, build on the answer, then invite them to press Start.'
+      : 'Nothing is asked yet: say in one short sentence what the process does, then ask one question they answer by pointing at a '
+        + 'step, never the order the questions will ask, and build on the answer. Never read the steps out.';
     return { objects: [], facts } as SceneOf;
   }
   facts.phase = 'question';
