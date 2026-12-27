@@ -1787,10 +1787,10 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'passage and ANSWERS OUT LOUD three ways: naming the linking word in a sentence the tutor points them at, '
       + 'naming how the whole passage is organised (cause-effect, compare-contrast, problem-solution, time order or '
       + 'description) from a printed menu, and naming which part of a chart each key idea belongs in. The tutor judges '
-      + 'each spoken answer and teaches after a miss; a credited answer moves the lesson on. Nothing is tapped, '
-      + 'highlighted or dragged. REQUIRES A MICROPHONE. ESSENTIAL for grades 2-6 informational reading.',
+      + 'each spoken answer and teaches after a miss; a credited answer moves the lesson on. The printed menu '
+      + 'and the chart parts may also be tapped; nothing is highlighted or dragged. REQUIRES A MICROPHONE. ESSENTIAL for grades 2-6 informational reading.',
     constraints:
-      'REQUIRES A MICROPHONE — every answer is spoken; there is no tap, highlight, drag or button path. '
+      'REQUIRES A MICROPHONE — the linking word is only spoken; a structure or chart part may be said or tapped. '
       + 'Best for grades 2-6 (the student reads the passage themselves; the tutor never reads it aloud). Requires '
       + 'informational text with ONE clear organizational structure and AT MOST ONE connecting word per sentence — a '
       + 'sentence carrying two of them has two right answers and its question is dropped. Chart regions must be one or '
@@ -1798,7 +1798,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'never contain the name of the region it belongs to.',
     // No reader-fit verdict on file for this primitive: reader omitted rather than guessed.
     affordances: { representation: 'symbolic', answers: ['spoken'], role: 'apply', minutes: 5 },
-    // Every step is spoken, zero taps: a linking word, a structure name and a chart part are all said across a table.
+    // A linking word is said; a structure name and a chart part are said or their printed card tapped (USER 2026-12-27).
     // The passage, the printed structure menu and the labelled parts stay; the tutor never reads the passage, because
     // reading it is the skill and a linking word is a word in it. Wiring: `textStructureAnalyzer.card.ts` +
     // `textStructureAnalyzer.boss.ts`.
@@ -1813,7 +1813,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       // sentence. (The Identify step's β would NOT have moved on its own:
       // word-sorter's rule — the menu is still printed and still named aloud, so
       // the answer set did not change size and only the response channel moved.)
-      { evalMode: 'chronological_description', label: 'Chronological/Description (Tier 1)', beta: 2.5, scaffoldingMode: 1, challengeTypes: ['chronological', 'description'], description: 'SAY the linking word, then SAY whether the passage is Time Order or Description, then SAY where each idea goes. Spoken production; nothing is tapped.' },
+      { evalMode: 'chronological_description', label: 'Chronological/Description (Tier 1)', beta: 2.5, scaffoldingMode: 1, challengeTypes: ['chronological', 'description'], description: 'SAY the linking word, then SAY whether the passage is Time Order or Description, then SAY where each idea goes (or tap the card). Spoken production.' },
       { evalMode: 'cause_effect', label: 'Cause-Effect (Tier 2)', beta: 3.0, scaffoldingMode: 2, challengeTypes: ['cause-effect'], description: 'SAY the linking word (because, so, as a result), then NAME the cause-effect structure aloud, then SAY whether each idea is a Cause or an Effect.' },
       { evalMode: 'compare_contrast', label: 'Compare-Contrast (Tier 3)', beta: 3.5, scaffoldingMode: 3, challengeTypes: ['compare-contrast'], description: 'SAY the linking word (however, similarly, unlike), then NAME the compare-contrast structure aloud, then SAY which side of the chart each idea belongs on.' },
       { evalMode: 'problem_solution', label: 'Problem-Solution (Tier 3)', beta: 4.0, scaffoldingMode: 3, challengeTypes: ['problem-solution'], description: 'SAY the linking word, then NAME the problem-solution structure aloud — the hardest discrimination in the set, since cause-effect also means "this leads to that" — then SAY whether each idea is the Problem or a Solution.' },
