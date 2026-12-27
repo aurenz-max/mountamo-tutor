@@ -1590,7 +1590,7 @@ export const MATH_CATALOG: ComponentDefinition[] = [
     evalModes: [
       {
         evalMode: 'build',
-        affordances: { answers: ['build', 'spoken'] },
+        affordances: { answers: ['build'] },
         label: 'Build (Concrete)',
         beta: 1.5,
         scaffoldingMode: 1,
@@ -1608,7 +1608,7 @@ export const MATH_CATALOG: ComponentDefinition[] = [
       },
       {
         evalMode: 'build_teen',
-        affordances: { answers: ['build', 'spoken'] },
+        affordances: { answers: ['build'] },
         label: 'Ten and Some More (Teen Numbers)',
         beta: 2.0,
         scaffoldingMode: 1,

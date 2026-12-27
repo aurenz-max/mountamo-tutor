@@ -13,8 +13,9 @@ export interface ScoredSession { attempts: TeachingAttempt[]; summary: TeachingS
  * after one miss = 67, later = 33, never = 0.
  */
 export function scoreSession(itemIds: readonly string[], state: TeachingState): ScoredSession {
-  // Work on a simpler item a simplify lever opened is ungraded: it is never part of the record.
-  const attempts = state.attempts.filter(a => !a.practice);
+  // Work on a simpler item a simplify lever opened, and an answer to "how did you know?", are ungraded: neither is part
+  // of the record. The way an explanation named is kept on the solved item's own attempt (`TeachingSession.noteWay`).
+  const attempts = state.attempts.filter(a => !a.practice && !a.explain);
   const outcomes = itemIds.map(id => {
     const mine = attempts.filter(a => a.itemId === id);
     const first = mine.findIndex(a => a.correct);

@@ -202,7 +202,6 @@ const pairCorrectionFor = (item: TenFrameItem, verdict: SplitVerdict): string =>
 };
 
 const correctionFor = (item: TenFrameItem): string => {
-  if (item.kind === 'how') return '';
   const answerWord = numberWordFor(item.answer);
   const shownWord = numberWordFor(item.shown);
   const capWord = numberWordFor(item.capacity);
@@ -522,7 +521,6 @@ export const pronounceCue = (item: TenFrameItem): string =>
  */
 export const stimulusFor = (item: TenFrameItem): string => {
   switch (item.kind) {
-    case 'how': return '';
     case 'build':
       return `put ${numberWordFor(item.answer)} ${countersWord(item.answer)} on the frame`;
     case 'subitize':
