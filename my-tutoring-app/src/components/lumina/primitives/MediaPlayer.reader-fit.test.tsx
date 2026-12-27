@@ -217,7 +217,7 @@ describe('MediaPlayer follows the voice', () => {
 
 describe('MediaPlayer @ Grade 2 (readers)', () => {
   const openQuestion = () => fireEvent.click(screen.getByText(/ready for the question/i));
-  const answer = (text: string) => { fireEvent.click(screen.getByText(text)); fireEvent.click(screen.getByText('Check Answer')); };
+  const answer = (text: string) => { fireEvent.click(screen.getByText(text)); act(() => { vi.advanceTimersByTime(0); }); };
 
   it('shows the words, opens the question when asked, and picks nothing beforehand', () => {
     render(<MediaPlayer data={withFilm('2')} />);

@@ -5,7 +5,6 @@ import { afterEach, describe, it, vi } from 'vitest';
 import fixtures from './testing/workspaceFixtures.json';
 import { expectClassicWorkspace, mountWithStore } from './testing/classicSurface';
 import CharacterWeb from '../primitives/visual-primitives/literacy/CharacterWeb';
-import ReadingRepairStudio from '../primitives/visual-primitives/literacy/ReadingRepairStudio';
 
 const tutor = vi.hoisted(() => ({ isAudioPlaying: false, activePrimitiveId: null as string | null }));
 vi.mock('../hooks/useLuminaAI', () => ({ useLuminaAI: () => ({ sendText: vi.fn(), isConnected: false, isAIResponding: false, ...tutor }) }));
@@ -22,9 +21,6 @@ afterEach(() => { cleanup(); Object.assign(tutor, { isAudioPlaying: false, activ
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type AnyPrimitive = React.ComponentType<{ data: any }>;
 // Components without a tutor hook (`no_ai`) never point; they keep the rest of the contract.
-const SPEAKING: Array<[string, AnyPrimitive]> = [
-  ['reading-repair-studio', ReadingRepairStudio],
-];
 const SILENT: Array<[string, AnyPrimitive]> = [
   ['character-web', CharacterWeb],
 ];
@@ -32,10 +28,6 @@ const SILENT: Array<[string, AnyPrimitive]> = [
 const data = (id: string): any => ({ ...(fixtures as Record<string, object>)[id], instanceId: id });
 
 describe('classic literacy primitives share one workspace with Pip', () => {
-  it.each(SPEAKING)('%s keeps the workspace contract', (id, Primitive) => {
-    expectClassicWorkspace({ mounted: mountWithStore(() => <Primitive data={data(id)} />), tutor, instanceId: id });
-  });
-
   it.each(SILENT)('%s keeps the workspace contract without tutor speech', (id, Primitive) => {
     expectClassicWorkspace({ mounted: mountWithStore(() => <Primitive data={data(id)} />), tutor, instanceId: id, silent: true });
   });

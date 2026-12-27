@@ -25,7 +25,7 @@
     "view": "parts",
     "want": 2
    },
-   "ask": "Look at this apple! Tap two parts to hear their names.",
+   "ask": "Look at this apple! Tap two parts.",
    "goal": "2 different parts are lit, one after another.",
    "proof": [
     {

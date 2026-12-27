@@ -47,7 +47,7 @@ const snapshot = (h: WorkspaceHarness) => ({ demand: JSON.stringify(h.state().ta
 it('find: the sentence list and cross_out change the passage in the same commit, never mark the clue; the next attempt records them', () => {
   const h = mount();
   expect(levers(h)).toEqual([['sentence_list', false]]);
-  h.press('sentence 3'); h.press('Check Clue');
+  h.press('sentence 3'); h.settle(600); h.pressIfShown('Check Clue');
   expect(attempts(h).at(-1)).toMatchObject({ correct: false, miss: 'no_clue' });
   expect(levers(h)).toEqual([['sentence_list', false], ['cross_out', false]]);
   expect(nextLever(h.state().task!.workspace!.levers!, 'no_clue')).toBe('sentence_list');
@@ -66,17 +66,17 @@ it('find: the sentence list and cross_out change the passage in the same commit,
   expect(onScreen(h)).toMatch(/no clue there: sentence 3\./);
   expect(onScreen(h)).not.toMatch(/sentence 2/);
   h.dispatch('retry');
-  h.press('sentence 2'); h.press('Check Clue');
+  h.press('sentence 2'); h.settle(600); h.pressIfShown('Check Clue');
   expect(attempts(h).at(-1)).toMatchObject({ correct: true });
   expect(attempts(h).at(-1)!.levers).toEqual(expect.arrayContaining(['sentence_list', 'cross_out']));
 });
 
 it('classify: descriptions and signal words appear in the same commit and never name a type', () => {
   const h = mount({ showClueTypeDescriptions: false });
-  h.press('sentence 2'); h.press('Check Clue'); advance(h);
+  h.press('sentence 2'); h.settle(600); h.pressIfShown('Check Clue'); advance(h);
   expect(levers(h)).toEqual([['type_descriptions', false], ['signal_words', false]]);
   expect(h.view.container.textContent).not.toMatch(/An opposite word shows the contrast/);
-  h.press('Synonym'); h.press('Check Type');
+  h.press('Synonym'); h.settle(0);
   expect(attempts(h).at(-1)).toMatchObject({ miss: 'similar_opposite' });
   h.dispatch('pull_lever', { lever: 'type_descriptions' });
   expect(h.view.container.textContent).toMatch(/An opposite word shows the contrast/);
@@ -85,16 +85,16 @@ it('classify: descriptions and signal words appear in the same commit and never 
   expect(onScreen(h)).toBe('Each clue-type button shows its one-line description. Underlined in the green clue sentence: "unlike".');
   expect(onScreen(h)).not.toMatch(/antonym/i);
   h.dispatch('retry');
-  h.press('Antonym'); h.press('Check Type');
+  h.press('Antonym'); h.settle(0);
   expect(attempts(h).at(-1)).toMatchObject({ correct: true });
 });
 
 it('define: the strategy and the try-it sentence show only the learner\'s pick; a tier-shown strategy reads as pulled', () => {
   const h = mount();
-  h.press('sentence 2'); h.press('Check Clue'); advance(h);
-  h.press('Antonym'); h.press('Check Type'); advance(h);
+  h.press('sentence 2'); h.settle(600); h.pressIfShown('Check Clue'); advance(h);
+  h.press('Antonym'); h.settle(0); advance(h);
   expect(levers(h)).toEqual([['strategy', false], ['try_in_place', false]]);
-  h.press('Very brave'); h.press('Check Meaning');
+  h.press('Very brave'); h.settle(0);
   expect(attempts(h).at(-1)).toMatchObject({ miss: 'other_meaning' });
   h.dispatch('pull_lever', { lever: 'strategy' });
   expect(q(h, '[data-lever="strategy"]')[0]?.textContent).toMatch(/opposite word/);
@@ -110,6 +110,6 @@ it('define: the strategy and the try-it sentence show only the learner\'s pick; 
   // The easy tier's list is on from the start, and is not recorded as help.
   expect(levers(tiered)).toEqual([['sentence_list', true]]);
   expect(q(tiered, '[data-lever="sentence-list"]')).toHaveLength(1);
-  tiered.press('sentence 2'); tiered.press('Check Clue');
+  tiered.press('sentence 2'); tiered.settle(600); tiered.pressIfShown('Check Clue');
   expect(attempts(tiered).at(-1)!.levers ?? []).toEqual([]);
 });

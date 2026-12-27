@@ -29,6 +29,7 @@ import {
 } from './sentenceBuild';
 import { SENTENCE_LEVERS, isBuildItem } from './sentenceBuilderLevers';
 import { sentenceBuilderBoss, sentenceBuilderItems } from './sentenceBuilder.boss';
+import { LuminaIcon } from '../../../ui';
 
 const PHASES: Record<string, PhaseConfig> = { build_sentence: { label: 'Make a sentence', icon: '🧱', accentColor: 'blue' } };
 const useProgress = useWorkspaceProgressFor('sentence-builder');
@@ -187,7 +188,7 @@ export default function SentenceBuildSurface({ data, className, runtimePlanItemI
       <LuminaCardHeader className="pb-3">
         <div className="flex items-start justify-between gap-2">
           <LuminaCardTitle className="text-lg">{title}</LuminaCardTitle>
-          {!allDone && <LuminaBadge accent="blue" className="text-xs">🧱 Make a sentence</LuminaBadge>}
+          {!allDone && <LuminaBadge accent="blue" className="text-xs"><LuminaIcon text="🧱" /> Make a sentence</LuminaBadge>}
         </div>
       </LuminaCardHeader>
       <LuminaCardContent className="space-y-4">

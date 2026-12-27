@@ -64,7 +64,7 @@ const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string,
 const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1);
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.kind, l.pulled]);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
-const tap = (h: WorkspaceHarness, ...labels: string[]) => { for (const l of labels) h.press(l); h.press(/Check Answer/); h.settle(); };
+const tap = (h: WorkspaceHarness, ...labels: string[]) => { for (const l of labels) h.press(l); h.finishWork(/Check Answer/); };
 const fly = (h: WorkspaceHarness, item: AdjustItem, to: { thrust: number; nose: number }) => {
   for (const l of pressesTo(item.start, to)) h.press(l);
   h.press(/Fly and check/); h.settle();
@@ -168,7 +168,7 @@ it('observe: both rows are needed; the nose-up miss is named; pair_up and count_
   // The Check stays closed until both rows have a choice.
   h.press('Speeds up');
   expect((Array.from(h.view.container.querySelectorAll('button')).find(b => /Check Answer/.test(b.textContent ?? '')) as HTMLButtonElement).disabled).toBe(true);
-  h.press('Climbs'); h.press(/Check Answer/); h.settle();
+  h.press('Climbs'); h.finishWork(/Check Answer/);
   expect(last(h)).toMatchObject({ correct: false, miss: 'followed_nose' });
   expect(levers(h).map(([id]) => id)).toEqual([PAIR_UP_LEVER, COUNT_UNITS_LEVER, ONE_AXIS_LEVER]);
   expect(h.dispatch('pull_lever', { lever: PAIR_UP_LEVER }).status).toBe('committed');

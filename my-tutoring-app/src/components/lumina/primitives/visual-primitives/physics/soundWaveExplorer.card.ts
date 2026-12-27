@@ -2,7 +2,7 @@
  * sound-wave-explorer's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `soundWaveExplorer.boss.ts`.
  * Every item is one closed choice keyed by code from a sound maker, its drawn waves and one change: the learner says it
- * (the tutor judges the words against the key) or taps it and presses Check Answer (the activity judges the tap), so
+ * (the tutor judges the words against the key) or taps it (the activity judges the tap at once), so
  * every mode is SAY_OR_SHOW.
  */
 import type { SoundMode, SoundWaveMiss } from './soundWaveWorkspace';
@@ -16,7 +16,7 @@ export const SOUND_MISSES: Record<SoundMode, readonly SoundWaveMiss[]> = {
   apply: ['wrong_feature', 'opposite_change', 'loudness_misread', 'pitch_misread', 'both_misread'],
 };
 
-const TAP = 'may instead tap a choice and press Check Answer';
+const TAP = 'may instead tap a choice (the tap is the answer)';
 
 export const soundWaveExplorerCard = defineCard<SoundWaveMiss>({
   id: 'sound-wave-explorer',

@@ -76,7 +76,7 @@ describe('Tier A scorer', () => {
     const s = score(pkgWith([['concrete-thing', 'ct', 'obj1', 'count'], ['symbol-grid', 'sg', 'obj1', 'highlight']], { final: ['checker', 'kc', 'obj1', 'recall|apply'] }));
     expect(s.bucket).toBe('RUNNABLE');
     expect(s.gates).toEqual({ G1: 1, G4: 1, G6: 1 });
-    expect(s.checks).toEqual({ Q8: 1, Q3: 1, Q6: 1, Q7: 1 });
+    expect(s.checks).toEqual({ Q8: 1, Q3: 1, Q6: 1, Q7: 1, Q10: 1 });
     expect(s.holistic).toEqual([]);
     // symbol-grid has no reader verdict → unknown on Q8, never a fail
     expect((s.unknowns ?? []).some((u) => u.checkId === 'Q8' && u.instanceId === 'sg')).toBe(true);
@@ -178,6 +178,29 @@ describe('Tier A scorer', () => {
   });
 });
 
+describe('Q10 show, then act (PRINCIPLES.md principle 1)', () => {
+  it('cites a show-only block with no act after it in its objective', () => {
+    const s = score(pkgWith([['concrete-thing', 'ct', 'obj1', 'count'], ['reader-block', 'rb', 'obj2']], { gradeLevel: 'Grade 3' }));
+    expect(s.checks.Q10).toBe(0);
+    expect(cites(s, 'Q10').map((c) => c.instanceId)).toEqual(['rb']);
+  });
+
+  it('passes when an act follows in the same objective, or in the final assessment', () => {
+    expect(score(pkgWith([['reader-block', 'rb', 'obj1'], ['concrete-thing', 'ct', 'obj1', 'count']], { gradeLevel: 'Grade 3' })).checks.Q10).toBe(1);
+    expect(score(pkgWith([['reader-block', 'rb', 'obj2'], ['concrete-thing', 'ct', 'obj1', 'count']], { gradeLevel: 'Grade 3', final: ['checker', 'kc', 'obj1', 'recall'] })).checks.Q10).toBe(1);
+  });
+
+  it('an act before the show-only block does not count', () => {
+    const s = score(pkgWith([['concrete-thing', 'ct', 'obj1', 'count'], ['reader-block', 'rb', 'obj1']], { gradeLevel: 'Grade 3' }));
+    expect(cites(s, 'Q10').map((c) => c.instanceId)).toEqual(['rb']);
+  });
+
+  it('a caregiver card is not the child\'s stream and is never cited', () => {
+    const s = score(pkgWith([['concrete-thing', 'ct', 'obj1', 'count'], ['home-card', 'home', 'obj1']], { gradeLevel: 'Grade 3' }));
+    expect(s.checks.Q10).toBe(1);
+  });
+});
+
 describe('machine vs human', () => {
   it('compares per check, cites blocks on both sides, and separates unrouted and parent-card labels', () => {
     const pkg = pkgWith([['symbol-grid', 'sg', 'obj1'], ['concrete-thing', 'ct', 'obj1'], ['home-card', 'home', 'obj1']], { final: ['checker', 'kc', 'obj1', 'recall'] });
@@ -199,8 +222,9 @@ describe('machine vs human', () => {
     // Q9 is advisory-only — never a machine verdict — and was one of the agreeing rows
     // before this change, so dropping it takes both scored and agreed down by one;
     // Q8 (the parent-card case, asserted above) stays the lesson's one disagreement.
-    expect(a.scored).toBe(7);
-    expect(a.agreed).toBe(6);
+    // Q10 (show, then act) is scored by code and the rater raised nothing on it: one more agreeing row.
+    expect(a.scored).toBe(8);
+    expect(a.agreed).toBe(7);
     expect(a.holistic).toBe(4);
   });
 });
@@ -269,6 +293,6 @@ describe('Q4 coverage — the judge\'s verdict, merged when the package carries 
     pkg.coverage = verdict([['obj1', 'ASSESSED_SUFFICIENTLY'], ['obj2', 'TAUGHT_NOT_ASSESSED']]);
     const a = machineVsHuman(score(pkg), { ...emptyHumanLabel(), holistic: 3, lessonReasons: ['missing'] });
     expect(a.rows.find((r) => r.checkId === 'Q4')).toMatchObject({ machine: 0, human: 'fail', agree: true, humanBlocks: [LESSON_SCOPE], machineBlocks: ['sg'] });
-    expect(a.scored).toBe(8); // Q9 is advisory-only — never a machine verdict, so it drops out of scoring
+    expect(a.scored).toBe(9); // Q10 scored; Q9 is advisory-only — never a machine verdict, so it drops out of scoring
   });
 });

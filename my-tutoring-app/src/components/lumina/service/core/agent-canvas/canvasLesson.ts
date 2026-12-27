@@ -11,7 +11,7 @@ import type { TeachSpec } from '../../agent-kit/teachSurface';
 import { compileDisplay, MAX_SPEC_SOURCE } from '../../gen-display/compile';
 import { displayDocument } from '../../gen-display/document';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';
-import { SHARED_PARAMS } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvasWorkspace';
+import { SHARED_PARAMS, isPreschoolBand } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvasWorkspace';
 import { TUTOR_HIDES } from '../../../primitives/visual-primitives/core/agent-canvas/canvasTutorFacts';
 import { validateAgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvas.boss';
 
@@ -96,6 +96,8 @@ export function canvasLesson(c: Omit<CanvasData, 'miss' | 'proofScene' | 'missSc
   const plays = debug.playLog ?? [];
   // Every lesson built from a canvas a person has read carries its answer facts, whoever opens it (a lesson, a play day, the tester).
   const hides = opts.id && Object.hasOwn(TUTOR_HIDES, opts.id) ? TUTOR_HIDES[opts.id] : undefined;
+  // A preschooler cannot read the program's title and caption: the page leaves them out (PRINCIPLES.md 5).
+  const bare = isPreschoolBand(opts.grade);
   if (c.problems?.length) {
     // A spec with easy, normal and stretch runs holds up to 8 problems; a saved run opened whole shows one run of them.
     const all = c.problems;
@@ -107,7 +109,7 @@ export function canvasLesson(c: Omit<CanvasData, 'miss' | 'proofScene' | 'missSc
     return validateAgentCanvasData({
       title: c.title, description: '', ...(opts.grade ? { gradeBand: opts.grade } : {}), challengeType: 'canvas',
       // One page for the lesson (a page is 170-430 KB); each challenge carries only its params.
-      page: displayDocument(compiled.js, { ...SHARED_PARAMS }),
+      page: displayDocument(compiled.js, { ...SHARED_PARAMS }, { bare }),
       challenges: shown.map((p, i) => {
         const id = `canvas-${i + 1}`, ask = p.ask ?? c.ask, goal = p.goal ?? c.goal;
         // The kit's slots (help_1, help_2, simpler_1): each lever's item is this problem with the lever's params.
@@ -123,7 +125,7 @@ export function canvasLesson(c: Omit<CanvasData, 'miss' | 'proofScene' | 'missSc
   if (opts.rebuild) {
     const compiled = compileDisplay(c.source);
     if (!compiled.ok) throw new Error(`the saved canvas no longer compiles: ${compiled.errors.join('; ')}`);
-    html = displayDocument(compiled.js, c.params ?? {});
+    html = displayDocument(compiled.js, c.params ?? {}, { bare });
   }
   return validateAgentCanvasData({
     title: c.title, description: '', ...(opts.grade ? { gradeBand: opts.grade } : {}), challengeType: 'canvas',

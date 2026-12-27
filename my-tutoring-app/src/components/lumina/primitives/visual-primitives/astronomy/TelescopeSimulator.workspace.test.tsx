@@ -59,8 +59,8 @@ const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string,
 const last = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts.at(-1);
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => l.id);
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
-const tapSky = (h: WorkspaceHarness, i: number) => { h.touch(skyTarget(i)); h.press(/Check Answer/); h.settle(); };
-const tap = (h: WorkspaceHarness, label: string) => { h.press(label); h.press(/Check Answer/); h.settle(); };
+const tapSky = (h: WorkspaceHarness, i: number) => { h.touch(skyTarget(i)); h.settle(); };
+const tap = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 const NAMES = /Saturn|Mars|Sirius|Polaris|Andromeda|Orion|Pleiades|Venus|Jupiter|the Moon\b/;
 const KIND_WORDS = /\b(moon|planet|star|stars|cluster|nebula|galaxy)\b/i;

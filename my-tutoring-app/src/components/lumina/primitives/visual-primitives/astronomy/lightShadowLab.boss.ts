@@ -40,7 +40,7 @@ export const lightShadowLabBoss = tapBoss<LightShadowLabData, ShadowChallenge, S
   validate: validateLightShadowLabData,
   items: data => data.challenges,
   levers: SHADOW_LEVERS,
-  choice: { ask: c => c.instruction, targets: shadowTargets, commit: 'Check Answer' },
+  choice: { ask: c => c.instruction, targets: shadowTargets },
   drive: {
     component: 'primitives/visual-primitives/astronomy/LightShadowLab.tsx',
     instanceId: 'shadow',

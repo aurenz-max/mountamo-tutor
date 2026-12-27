@@ -510,7 +510,8 @@ export const generateExhibitManifestStreaming = async (
     const blockOrderRule = `2. Components should PROGRESS within each objective through these PHASES:
    - Phase 1 (Introduce): Explain core vocabulary/concepts, including visual exhibits if relevant
    - Phase 2 (Visualize): Demonstrate with an interactive or visual tool
-   - Phase 3 (Apply): Practice or applications`;
+   - Phase 3 (Apply): Practice or applications
+   Every block the catalog tags "shows only" is followed, in the same objective, by a block where the child acts on the same idea: a child learns little from watching alone.`;
 
     // Format objectives if provided. Curriculum-launched objectives carry a
     // precise grade ('K'|'1'..'12') — surface it so the curator's primitive

@@ -63,7 +63,7 @@ function mount(mode: FractionBarChallengeType, challenges: FractionBarChallenge[
   const attempts = () => state().task!.workspace!.attempts;
   /** The whole item, right: numerator, denominator, then the shading. */
   const solve = (c: FractionBarChallenge) => {
-    press(String(c.numerator)); press('Check Answer'); press(String(c.denominator)); press('Check Answer');
+    press(String(c.numerator)); press(String(c.denominator));
     shadeTo(c.numerator); press('Submit Fraction');
   };
   return { runtime, view, state, dispatch, confirmVisible, press, shadeTo, attempts, solve };
@@ -85,22 +85,22 @@ it.each(['identify', 'build', 'larger_denominators', 'add_subtract'] as const)('
 
 it('a wrong step commits its named miss, Try again keeps the step reached, and the right shading completes the item', () => {
   const h = mount('build', [fraction('q0', 3, 4), fraction('q1', 2, 5)]);
-  h.press('4'); h.press('Check Answer');
+  h.press('4');
   expect(h.attempts().at(-1)).toMatchObject({ correct: false, miss: 'chose_denominator', response: 'Chose 4 as the numerator' });
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   h.dispatch('retry');
   expect(h.state().task!.demand).toMatchObject({ step: 'numerator' });
   // A right numerator moves to the denominator at once, with no commit.
-  h.press('3'); h.press('Check Answer');
+  h.press('3');
   expect(h.attempts()).toHaveLength(1);
   expect(h.state().task!.demand).toMatchObject({ step: 'denominator' });
-  h.press('3'); h.press('Check Answer');
+  h.press('3');
   expect(h.attempts().at(-1)).toMatchObject({ correct: false, miss: 'chose_numerator' });
   h.dispatch('retry');
   // Try again keeps the denominator step: the numerator is not asked again.
   expect(h.state().task!.demand).toMatchObject({ step: 'denominator' });
   expect(screen.queryByText(/Step 1: Identify the Numerator/)).toBeNull();
-  h.press('4'); h.press('Check Answer');
+  h.press('4');
   expect(h.state().task!.demand).toMatchObject({ step: 'shade', barParts: 4, partsShaded: 0 });
   h.shadeTo(4); h.press('Submit Fraction');
   expect(h.attempts().at(-1)).toMatchObject({ correct: false, miss: 'shaded_all', response: 'Shaded 4 of 4 parts' });

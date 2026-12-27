@@ -313,20 +313,36 @@ export const ENGINEERING_CATALOG: ComponentDefinition[] = [
   // Vehicles, Flight & Machines Primitives
   {
     id: 'machine-profile',
-    description: 'Rich display profile for any vehicle or machine — the engineering equivalent of species-profile. Presents beautifully themed profiles for airplanes, trains, cars, ships, helicopters, submarines, bikes, bulldozers, spacecraft and more. Each profile includes specifications, how-it-works explanations, key components with fun analogies, history, fascinating facts, and real-world connections. Category-based color theming (10 categories) makes each machine type visually distinct. AI-generated machine illustrations. Perfect for K-5 vehicle and machine education. ESSENTIAL for answering "How does a [machine] work?" questions.',
-    constraints: 'Best for grades K-5. Display-only (no direct evaluation). Use for any vehicle or machine topic: airplanes, cars, trains, ships, helicopters, trucks, submarines, bicycles, construction equipment, spacecraft. K-2: simple vocabulary, 2-3 sentence howItWorks, 3 keyComponents, fun analogies. 3-5: technical vocabulary, full paragraph howItWorks, 4-6 keyComponents, science connections.',
-    affordances: { representation: 'pictorial', role: 'introduce', minutes: 3 },
+    description: 'Rich profile for any vehicle or machine, with an act first: Size it up. Before the profile shows how big the machine is, the child drags a handle to make it as big as they think beside a child figure (1.2 m); on release the real size slides into place and the guess stays as an outline. The key is read by code from the profile\'s own size ("9.5 m long", or "as long as 2 school buses"); a guess within a factor of 1.5 counts as right, and the guess, the real size and their ratio are recorded. Then the profile: specifications, how-it-works, key components with fun analogies, history, fascinating facts and real-world connections, themed for airplanes, trains, cars, ships, helicopters, submarines, bikes, bulldozers, spacecraft and more. Pictures come from the picture library. Perfect for K-5 vehicle and machine education. ESSENTIAL for answering "How does a [machine] work?" questions.',
+    constraints: 'Best for grades K-5. Use for any vehicle or machine topic: airplanes, cars, trains, ships, helicopters, trucks, submarines, bicycles, construction equipment, spacecraft. The act needs a size in quickStats.size (a number with a unit, or a comparison to a bus, car, door or person); without one the profile is shown with no act and nothing is recorded. K-2: simple vocabulary, 2-3 sentence howItWorks, 3 keyComponents, fun analogies; a pre-reader hears the question and only drags. 3-5: technical vocabulary, full paragraph howItWorks, 4-6 keyComponents, science connections.',
+    affordances: { representation: 'pictorial', answers: ['manipulate'], role: ['introduce', 'apply'], minutes: 4 },
+    supportsEvaluation: true,
     tutoring: {
-      taskDescription: 'Exploring a machine profile: {{machineName}} ({{category}}). Help the student understand how this machine works and connect to their experience.',
-      contextKeys: ['machineName', 'category', 'era', 'sectionsOpened'],
+      taskDescription: 'Exploring a machine profile: {{machineName}} ({{category}}). First the student sizes it up: drags it to the size they think beside a child figure, before the profile shows its size. Size act active: {{sizeActive}}. Answered: {{sizeAnswered}}. Close (within 1.5x): {{sizeGuessClose}}. Real size: {{realSize}}. Then help the student understand how this machine works and connect to their experience.',
+      contextKeys: ['machineName', 'category', 'era', 'sectionsOpened', 'gradeBand', 'sizeActive', 'sizeAnswered', 'sizeGuessClose', 'realSize'],
       scaffoldingLevels: {
-        level1: '"What do you already know about {{machineName}}? Have you ever seen one?"',
-        level2: '"Let\'s look at the How It Works section. What part surprises you most?"',
-        level3: '"This machine works by {{howItWorksSummary}}. Can you think of another machine that works in a similar way?"',
+        level1: '"How big do you think {{machineName}} is? Bigger than you? Bigger than a car?"',
+        level2: '"Picture standing next to it. Would it fit in your room? In a garage? Drag it to that size."',
+        level3: '"Think of something you know the size of, a door or a bus, and make it about that big. There is no wrong try: the real size shows when you let go."',
       },
       commonStruggles: [
+        { pattern: 'Student lets go without trying to size it', response: '"Have a look at how close you got! Next time, think about whether it is bigger than a car first."' },
         { pattern: 'Only looks at the picture, doesn\'t explore sections', response: '"There\'s so much more to discover! Try tapping the Key Components section — you\'ll learn what\'s inside."' },
         { pattern: 'Asks questions the profile doesn\'t cover', response: 'Answer the student\'s question using your general knowledge about {{machineName}}, then guide them back to the profile content.' },
+      ],
+      aiDirectives: [
+        {
+          title: 'NEVER GIVE THE SIZE BEFORE THE CHILD LETS GO',
+          instruction:
+            'While {{sizeAnswered}} is false, never say how big {{machineName}} is: no number, no comparison ("as long as a bus"), no "it is huge". '
+            + 'Hints may only help them think (is it bigger than a car? than a house?). Once they let go the real size shows and you may talk about it.',
+        },
+        {
+          title: 'PRE-READER SIZE IT UP (kindergarten to grade 2)',
+          instruction:
+            'When you receive [SIZE_ASK], say the machine\'s name warmly and ask the question the message gives you, in one short sentence; never say the size. '
+            + 'When you receive [SIZE_REVEAL], say in one short happy sentence whether it is bigger or smaller than they made it, then the comparison the message gives you. Never say a number to a pre-reader.',
+        },
       ],
     },
   },

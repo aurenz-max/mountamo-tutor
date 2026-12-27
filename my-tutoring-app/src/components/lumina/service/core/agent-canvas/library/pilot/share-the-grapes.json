@@ -10,7 +10,7 @@
    "place"
   ],
   "mechanism": "fair means the same for each",
-  "summary": "Share grapes between two or three friends so that each has the same, also when one took some already. Fair sharing for a four-year-old."
+  "summary": "Share grapes between two or three friends one for each, and help the friend who has none. Fair sharing for a four-year-old."
  },
  "request": {
   "topic": "Friends: the same for each",
@@ -25,10 +25,10 @@
      "bear",
      "bunny"
     ],
-    "bowl": 4
+    "bowl": 2
    },
-   "ask": "Share the grapes. Each friend gets the same.",
-   "goal": "Bear has two and Bunny has two.",
+   "ask": "Share the grapes. One for each friend.",
+   "goal": "Bear has one and Bunny has one.",
    "proof": [
     {
      "do": "drag",
@@ -42,24 +42,6 @@
     {
      "do": "drag",
      "target": "#grape-1",
-     "to": "#plate-bunny"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-2",
-     "to": "#plate-bear"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-3",
      "to": "#plate-bunny"
     },
     {
@@ -81,24 +63,6 @@
      "do": "drag",
      "target": "#grape-1",
      "to": "#plate-bear"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-2",
-     "to": "#plate-bear"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-3",
-     "to": "#plate-bunny"
     },
     {
      "do": "wait",
@@ -110,19 +74,19 @@
      "bear has 0",
      "bunny has 0"
     ],
-    "grapesInTheBowl": 4
+    "grapesInTheBowl": 2
    },
    "proofScene": {
     "plates": [
-     "bear has 2",
-     "bunny has 2"
+     "bear has 1",
+     "bunny has 1"
     ],
     "grapesInTheBowl": 0
    },
    "missScene": {
     "plates": [
-     "bear has 3",
-     "bunny has 1"
+     "bear has 2",
+     "bunny has 0"
     ],
     "grapesInTheBowl": 0
    }
@@ -134,10 +98,10 @@
      "bear",
      "bunny"
     ],
-    "bowl": 6
+    "bowl": 3
    },
-   "ask": "Three friends now! Give each the same.",
-   "goal": "Each friend has two.",
+   "ask": "Three friends now! One grape for each.",
+   "goal": "Each friend has one.",
    "proof": [
     {
      "do": "drag",
@@ -165,33 +129,6 @@
     {
      "do": "wait",
      "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-3",
-     "to": "#plate-cat"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-4",
-     "to": "#plate-bear"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-5",
-     "to": "#plate-bunny"
-    },
-    {
-     "do": "wait",
-     "ms": 350
     }
    ],
    "miss": [
@@ -207,7 +144,7 @@
     {
      "do": "drag",
      "target": "#grape-1",
-     "to": "#plate-bear"
+     "to": "#plate-cat"
     },
     {
      "do": "wait",
@@ -216,33 +153,6 @@
     {
      "do": "drag",
      "target": "#grape-2",
-     "to": "#plate-bunny"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-3",
-     "to": "#plate-cat"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-4",
-     "to": "#plate-cat"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-5",
      "to": "#plate-bunny"
     },
     {
@@ -256,21 +166,21 @@
      "bear has 0",
      "bunny has 0"
     ],
-    "grapesInTheBowl": 6
+    "grapesInTheBowl": 3
    },
    "proofScene": {
     "plates": [
-     "cat has 2",
-     "bear has 2",
-     "bunny has 2"
+     "cat has 1",
+     "bear has 1",
+     "bunny has 1"
     ],
     "grapesInTheBowl": 0
    },
    "missScene": {
     "plates": [
-     "cat has 3",
-     "bear has 1",
-     "bunny has 2"
+     "cat has 2",
+     "bear has 0",
+     "bunny has 1"
     ],
     "grapesInTheBowl": 0
    }
@@ -282,13 +192,13 @@
      "cat"
     ],
     "start": [
-     1,
-     3
+     0,
+     1
     ],
-    "bowl": 0
+    "bowl": 1
    },
-   "ask": "Bunny is sad. Cat has more! Make it fair.",
-   "goal": "Bunny has two and Cat has two.",
+   "ask": "Cat has a grape. Bunny has none! Help Bunny.",
+   "goal": "Bunny has one and Cat has one.",
    "proof": [
     {
      "do": "drag",
@@ -303,7 +213,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#grape-0",
+     "target": "#grape-1",
      "to": "#plate-cat"
     },
     {
@@ -313,22 +223,22 @@
    ],
    "scene": {
     "plates": [
-     "bunny has 1",
-     "cat has 3"
+     "bunny has 0",
+     "cat has 1"
     ],
-    "grapesInTheBowl": 0
+    "grapesInTheBowl": 1
    },
    "proofScene": {
     "plates": [
-     "bunny has 2",
-     "cat has 2"
+     "bunny has 1",
+     "cat has 1"
     ],
     "grapesInTheBowl": 0
    },
    "missScene": {
     "plates": [
      "bunny has 0",
-     "cat has 4"
+     "cat has 2"
     ],
     "grapesInTheBowl": 0
    }
@@ -340,45 +250,18 @@
      "cat"
     ],
     "start": [
-     2,
+     1,
      0
     ],
-    "bowl": 4
+    "bowl": 1
    },
-   "ask": "Bear took some already. Make it the same for both.",
-   "goal": "Bear has three and Cat has three.",
+   "ask": "Bear has a grape. Give Cat one too!",
+   "goal": "Bear has one and Cat has one.",
    "proof": [
     {
      "do": "drag",
-     "target": "#grape-2",
+     "target": "#grape-1",
      "to": "#plate-cat"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-3",
-     "to": "#plate-cat"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-4",
-     "to": "#plate-cat"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-5",
-     "to": "#plate-bear"
     },
     {
      "do": "wait",
@@ -388,34 +271,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#grape-2",
-     "to": "#plate-cat"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-3",
-     "to": "#plate-cat"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-4",
-     "to": "#plate-bear"
-    },
-    {
-     "do": "wait",
-     "ms": 350
-    },
-    {
-     "do": "drag",
-     "target": "#grape-5",
+     "target": "#grape-1",
      "to": "#plate-bear"
     },
     {
@@ -425,22 +281,22 @@
    ],
    "scene": {
     "plates": [
-     "bear has 2",
+     "bear has 1",
      "cat has 0"
     ],
-    "grapesInTheBowl": 4
+    "grapesInTheBowl": 1
    },
    "proofScene": {
     "plates": [
-     "bear has 3",
-     "cat has 3"
+     "bear has 1",
+     "cat has 1"
     ],
     "grapesInTheBowl": 0
    },
    "missScene": {
     "plates": [
-     "bear has 4",
-     "cat has 2"
+     "bear has 2",
+     "cat has 0"
     ],
     "grapesInTheBowl": 0
    }

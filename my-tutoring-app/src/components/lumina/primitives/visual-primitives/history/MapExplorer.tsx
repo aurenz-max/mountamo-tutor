@@ -27,6 +27,7 @@ import {
 import { describeMapAnswer, mapScene } from './mapExplorerWorkspace';
 import { mapExplorerBoss } from './mapExplorer.boss';
 import { COMPASS_LEVER, MAP_LEVERS } from './mapExplorerLevers';
+import { LuminaIcon } from '../../../ui';
 
 export type { MapChallenge, MapTask, TownMap } from './map/mapModel';
 
@@ -374,7 +375,7 @@ const MapExplorerSurface: React.FC<MapExplorerProps> = ({ data, className, runti
             </LuminaFeedbackCard>
           )}
           {!allChallengesComplete && solved && fact && (fact.text || fact.mapsUri) && (
-            <LuminaCallout accent="emerald" icon={fact.icon} label={fact.title}>
+            <LuminaCallout accent="emerald" icon={<LuminaIcon text={fact.icon} />} label={fact.title}>
               <span>{fact.text}</span>
               {fact.mapsUri && (
                 <a href={fact.mapsUri} target="_blank" rel="noreferrer" className="ml-2 text-cyan-300 underline">See it on Google Maps</a>

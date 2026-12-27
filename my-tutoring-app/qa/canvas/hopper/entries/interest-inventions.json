@@ -1,0 +1,33 @@
+[
+ {
+  "id": "letter-across-time",
+  "title": "Get the Letter There",
+  "lane": "interest",
+  "topic": "inventions",
+  "hook": "How did people send a message before phones?",
+  "subject": "social-studies",
+  "grades": [
+   "1",
+   "2",
+   "3"
+  ],
+  "modality": "choose",
+  "idea": "Each new way to travel or send a message let people do in hours what once took weeks; each invention was built on the one before (wheel, then cart, then train).",
+  "hands": "A map with a town on each side. In each era the child picks from the ways that exist then (walk, horse, ship, train, car, plane, telegraph wire) and taps Go; the letter travels at that speed while a day counter runs. Later ways appear only once the era moves on.",
+  "draws": "Nearest is propulsion-timeline (native: scrub through eras and read milestone cards, then order them) and timeline-explorer (native, model-filled). Those are read and ordered; here the child feels the change as days on a counter, and the deadline makes the choice matter.",
+  "ladder": [
+   "Long ago: walk or ride a horse; beat 10 days",
+   "Across the sea: horse cannot cross, ship can",
+   "Rails arrive: the train is faster than the horse on the same road",
+   "Deadline of 1 day: only the plane or the wire makes it",
+   "Put the four ways you used in the order they were invented (code checks the era each was unlocked)"
+  ],
+  "miss": "Picks the newest-looking way in an era where it does not exist yet (it is greyed and says 'not yet'), or thinks the ship is fastest because it is biggest.",
+  "goal": "The letter arrives within each problem's day limit from params; the last problem's order matches the unlock order code holds.",
+  "homes": "Changes in transport and communication over time; then and now (grades 1-3, in words; match to a published subskill before writing serves).",
+  "nearest": "propulsion-timeline (native), timeline-explorer (native), drawer-then-and-now (native drawer)",
+  "size": "M",
+  "added": "2026-12-26",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><rect x='8' y='20' width='224' height='92' rx='6' fill='#1e3a5f' stroke='#94a3b8'/><rect x='14' y='56' width='22' height='20' fill='#fbbf24' stroke='none'/><rect x='204' y='56' width='22' height='20' fill='#fbbf24' stroke='none'/><path d='M36 66 C90 40 150 92 204 66' stroke='#e2e8f0' stroke-dasharray='5 4'/><rect x='100' y='54' width='14' height='10' fill='#f8fafc' stroke='none'/><text x='168' y='36' fill='#e2e8f0' stroke='none' font-size='11'>day 3</text><g><rect x='10' y='122' width='40' height='30' rx='5' fill='#334155'/><rect x='56' y='122' width='40' height='30' rx='5' fill='#334155'/><rect x='102' y='122' width='40' height='30' rx='5' fill='#334155'/><rect x='148' y='122' width='40' height='30' rx='5' fill='#1f2937' stroke-dasharray='3 3'/><rect x='194' y='122' width='40' height='30' rx='5' fill='#1f2937' stroke-dasharray='3 3'/></g><text x='160' y='141' fill='#64748b' stroke='none' font-size='8'>not yet</text></svg>"
+ }
+]

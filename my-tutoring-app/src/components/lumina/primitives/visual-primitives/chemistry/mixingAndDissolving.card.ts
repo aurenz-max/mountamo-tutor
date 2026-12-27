@@ -2,7 +2,7 @@
  * mixing-and-dissolving's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `mixingAndDissolving.boss.ts`.
  * Every item is one closed choice keyed by code (`correctOptionIndex`): the learner may test substances in the beaker
- * first, then says the choice (the tutor judges the words against the key) or taps it and presses Submit Answer (the
+ * first, then says the choice (the tutor judges the words against the key) or taps it (the
  * activity judges the tap), so every mode is SAY_OR_SHOW.
  */
 import type { DissolvingMiss, DissolvingMode } from './mixingAndDissolvingWorkspace';
@@ -17,7 +17,7 @@ export const DISSOLVING_MISSES: Record<DissolvingMode, readonly DissolvingMiss[]
 };
 
 const MOVES = 'may add substances to the beaker, stir and open the particle view to test them, and may instead tap a '
-  + 'choice and press Submit Answer';
+  + 'choice (the tap is the answer)';
 
 export const mixingAndDissolvingCard = defineCard<DissolvingMiss>({
   id: 'mixing-and-dissolving',

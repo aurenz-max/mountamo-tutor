@@ -1,6 +1,6 @@
 import React from 'react';
 import { CuratorBrief } from '../primitives/CuratorBrief';
-import { ConceptCard } from '../primitives/ConceptCard';
+import ConceptCardGrid from '../primitives/ConceptCardGrid';
 import { GenerativeTable } from '../primitives/GenerativeTable';
 import { KnowledgeCheck } from '../primitives/KnowledgeCheck';
 import { FeatureExhibit } from '../primitives/FeatureExhibit';
@@ -225,7 +225,6 @@ import GenreExplorer from '../primitives/visual-primitives/literacy/GenreExplore
 import InteractiveBook from '../primitives/visual-primitives/literacy/InteractiveBook';
 import SpellingPatternExplorer from '../primitives/visual-primitives/literacy/SpellingPatternExplorer';
 import ReadAloudStudio from '../primitives/visual-primitives/literacy/ReadAloudStudio';
-import ReadingRepairStudio from '../primitives/visual-primitives/literacy/ReadingRepairStudio';
 import RhymeStudio from '../primitives/visual-primitives/literacy/RhymeStudio';
 import SyllableClapper from '../primitives/visual-primitives/literacy/SyllableClapper';
 import PhonemeExplorer from '../primitives/visual-primitives/literacy/PhonemeExplorer';
@@ -317,7 +316,9 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
   },
 
   'concept-card-grid': {
-    component: ConceptCard,
+    component: ConceptCardGrid,
+    // The grid records its "which card?" round (PRINCIPLES.md principle 1).
+    supportsEvaluation: true,
     allowMultiple: true,
     containerClassName: 'grid grid-cols-1 lg:grid-cols-3 gap-8 justify-items-center max-w-7xl mx-auto mb-20',
   },
@@ -449,6 +450,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
 
   'scale-spectrum': {
     component: ScaleSpectrum,
+    supportsEvaluation: true,
     sectionTitle: 'Spectrum Analysis',
     showDivider: true,
     dividerStyle: 'left',
@@ -458,6 +460,8 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
 
   'annotated-example': {
     component: AnnotatedExample,
+    // The faded last step is picked by the child and recorded (PRINCIPLES.md principle 1).
+    supportsEvaluation: true,
     sectionTitle: 'Worked Example',
     showDivider: true,
     dividerStyle: 'left',
@@ -1355,7 +1359,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
     dividerStyle: 'left',
     allowMultiple: true,
     containerClassName: 'max-w-5xl mx-auto mb-20',
-    supportsEvaluation: false, // Display-only reference card
+    supportsEvaluation: true, // Put it home: the child drags it to its home and food before the card says
   },
 
   'species-profile': {
@@ -1365,6 +1369,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
     dividerStyle: 'left',
     allowMultiple: true,
     containerClassName: 'max-w-6xl mx-auto mb-20',
+    supportsEvaluation: true, // Size it up: the child sizes the animal before the profile shows its size
   },
 
   'classification-sorter': {
@@ -1548,6 +1553,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
 
   'flashcard-deck': {
     component: FlashcardDeck,
+    supportsEvaluation: true,
     sectionTitle: 'Study Flashcards',
     showDivider: true,
     dividerStyle: 'left',
@@ -1703,7 +1709,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
     dividerStyle: 'left',
     allowMultiple: true,
     containerClassName: 'max-w-6xl mx-auto mb-20',
-    supportsEvaluation: false,
+    supportsEvaluation: true, // Size it up: the child sizes the machine before the profile shows its size
   },
 
   'paper-airplane-designer': {
@@ -2420,15 +2426,6 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
     allowMultiple: true,
     containerClassName: 'max-w-5xl mx-auto mb-20',
     supportsEvaluation: true,
-  },
-  'reading-repair-studio': {
-    component: ReadingRepairStudio,
-    sectionTitle: 'Reading Repair Studio',
-    showDivider: true,
-    dividerStyle: 'left',
-    allowMultiple: true,
-    containerClassName: 'max-w-4xl mx-auto mb-20',
-    supportsEvaluation: false, // Provisional local evidence; not an adaptive assessment yet.
   },
   'read-aloud-studio': {
     component: ReadAloudStudio,

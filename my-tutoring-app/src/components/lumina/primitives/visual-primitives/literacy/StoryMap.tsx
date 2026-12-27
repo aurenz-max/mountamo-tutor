@@ -2,6 +2,7 @@ import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 're
 import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../evaluation';
 import type { StoryMapMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import {
   LuminaCard,
   LuminaCardHeader,
@@ -57,6 +58,7 @@ import {
   type PracticeStory,
 } from './storyMapLevers';
 import { storyMapBoss } from './storyMap.boss';
+import { LuminaIcon } from '../../../ui';
 
 // =============================================================================
 // Type Definitions
@@ -960,6 +962,25 @@ const StoryMapBoard = ({ data, className = '', runtimePlanItemId }: StoryMapProp
   const phase3Success = storyMapCorrect({ phase: 'analyze' }, shown, view);
   const finished = hasSubmitted || workspaceDone;
 
+  // PRINCIPLES.md 2: the tapped conflict is the answer and checks itself; a right set of names and setting, or a right
+  // arc, checks itself, and a wrong one waits for Check (the child may still be changing it).
+  const stepChecked = phase === 'identify' ? phase1Checked : phase === 'sequence' ? phase2Checked : phase3Checked;
+  useCheckWhenDone({
+    work: [phase, view.selectedCharacters, selectedSetting, placedEvents, selectedConflict],
+    finished: phase === 'identify' ? selectedCharacters.size > 0 && selectedSetting !== null
+      : phase === 'sequence' ? placedEvents.length === shown.events.length
+      : selectedConflict !== null,
+    right: phase === 'identify' ? phase1Success : phase === 'sequence' ? phase2Success : phase3Success,
+    judgeWrong: phase === 'analyze',
+    closed: finished || stepChecked || progress.canAttempt === false,
+    check: () => {
+      if (learnerBlocked()) return;
+      if (phase === 'identify') checkPhase1();
+      else if (phase === 'sequence') checkPhase2();
+      else checkPhase3();
+    },
+  });
+
   return (
     <LuminaCard className={className}>
       <LuminaCardHeader className="pb-4">
@@ -1185,7 +1206,7 @@ const StoryMapBoard = ({ data, className = '', runtimePlanItemId }: StoryMapProp
                       i < selectedCharacters.size ? 'border-violet-400 bg-violet-500/20' : 'border-dashed border-white/20'
                     }`}
                   >
-                    <span aria-hidden="true" className={i < selectedCharacters.size ? '' : 'opacity-30'}>🧍</span>
+                    <span aria-hidden="true" className={i < selectedCharacters.size ? '' : 'opacity-30'}><LuminaIcon text="🧍" /></span>
                   </span>
                 ))}
                 {selectedCharacters.size > data.elements.characters.length && (
@@ -1583,7 +1604,7 @@ const StoryMapBoard = ({ data, className = '', runtimePlanItemId }: StoryMapProp
                       {/* The help lever `conflict_pictures`: a picture on every choice, so none is marked. */}
                       {leverOn(CONFLICT_PICTURES_LEVER) && (
                         <span aria-hidden="true" data-lever="conflict-picture" className="mt-1 block text-xs text-slate-400">
-                          <span className="mr-1 text-base">{CONFLICT_PICTURES[type].icon}</span>
+                          <span className="mr-1 text-base"><LuminaIcon text={CONFLICT_PICTURES[type].icon} /></span>
                           {CONFLICT_PICTURES[type].words}
                         </span>
                       )}
@@ -1593,16 +1614,7 @@ const StoryMapBoard = ({ data, className = '', runtimePlanItemId }: StoryMapProp
               </div>
             </div>
 
-            {/* Phase 3 Check Button */}
-            {!phase3Checked && (
-              <LuminaActionButton
-                action="check"
-                onClick={checkPhase3}
-                disabled={selectedConflict === null || progress.canAttempt === false}
-              >
-                Check Answer
-              </LuminaActionButton>
-            )}
+            {/* No Check here: the tapped conflict checks itself. */}
 
             {/* Phase 3 result feedback */}
             {phase3Checked && (

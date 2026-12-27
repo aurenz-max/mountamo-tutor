@@ -1,9 +1,9 @@
 'use client';
 
 import React, { useCallback, useState } from 'react';
+import { useCheckWhenDone } from '../../../../../hooks/useCheckWhenDone';
 import {
   LuminaAnswerChoice,
-  LuminaActionButton,
   LuminaFeedbackCard,
   type AnswerChoiceState, LuminaMathText } from '../../../../../ui';
 import { SoundManager } from '../../../../../utils/SoundManager';
@@ -66,6 +66,8 @@ const BlockChoiceCheck: React.FC<BlockChoiceCheckProps> = ({ check, blockId, onA
       setSelectedIndex(null);
     }
   }, [check, selectedIndex, answered, attempts, blockId, onAnswer, onAttempt]);
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedIndex, finished: selectedIndex !== null, judgeWrong: true, closed: answered, check: handleSubmit });
 
   const wasCorrect = selectedIndex === check.correctIndex;
 
@@ -110,7 +112,6 @@ const BlockChoiceCheck: React.FC<BlockChoiceCheckProps> = ({ check, blockId, onA
 
       {!answered && (
         <div className="flex flex-wrap items-center gap-3">
-          <LuminaActionButton action="check" onClick={handleSubmit} disabled={selectedIndex === null} />
           <BlockTutorHelp
             onAskTutor={onAskTutor}
             message={`[STUDENT_HELP_REQUEST] The student is stuck on this question about ${about}: "${check.question}". Options: ${check.options.map((o, i) => `${String.fromCharCode(65 + i)}) ${o}`).join('; ')}. The correct answer is "${check.options[check.correctIndex]}". Point them at ${lookAt} — do NOT reveal or name the correct option.`}

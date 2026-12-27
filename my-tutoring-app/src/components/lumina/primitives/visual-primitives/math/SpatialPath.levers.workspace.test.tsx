@@ -27,7 +27,7 @@ const DATA: SpatialPathData = { title: 'Path Explorer', description: 'Routes', c
 const mount = () => mountWorkspace({ primitiveId: 'spatial-path', evalMode: 'choose_route', instanceId: 'routes',
   data: DATA as unknown as Record<string, unknown> });
 const numberOf = (c: SpatialPathChallenge, id: string) => c.routes.findIndex(r => r.id === id) + 1;
-const choose = (h: WorkspaceHarness, n: number) => { h.touch(`route-${n}`); h.press('Animate this route'); };
+const choose = (h: WorkspaceHarness, n: number) => { h.touch(`route-${n}`); h.settle(0); };
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.pulled]);
 const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;
 const q = (h: WorkspaceHarness, sel: string) => Array.from(h.view.container.querySelectorAll(sel));

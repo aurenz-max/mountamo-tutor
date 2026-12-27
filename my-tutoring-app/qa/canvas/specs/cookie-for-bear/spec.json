@@ -118,7 +118,7 @@
      }
     ]
    },
-   "ask": "Kitty is up on the shelf. Give Kitty the cookie!",
+   "ask": "Kitty is up high. Give her the cookie!",
    "goal": "A drag up and across to a friend up high.",
    "proof": [
     {
@@ -218,7 +218,8 @@
   "The place to aim at is the whole friend and plate, and a drop within reach of it lands, so the first aimed drag forgives a small hand.",
   "A cookie let go on the way stays where it fell and can be picked up again.",
   "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "2026-12-24: the plate is white china with a rim; dark blue read as a rug.",
-    "2026-12-24: the flat shapes are Lumina's own drawings, or have light, material and shadow, and the place is the kit's. Only the drawing changed."
+  "2026-12-24: the plate is white china with a rim; dark blue read as a rug.",
+  "2026-12-24: the flat shapes are Lumina's own drawings, or have light, material and shadow, and the place is the kit's. Only the drawing changed.",
+  "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
  ]
 }

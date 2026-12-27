@@ -37,7 +37,7 @@ const mount = (mode: string, challenges: ShadowChallenge[]) => {
   h.settle(1000);
   return h;
 };
-const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.press('Check Answer'); h.settle(); };
+const answer = (h: WorkspaceHarness, label: string) => { h.press(label); h.settle(); };
 const q = (h: WorkspaceHarness, sel: string) => Array.from(h.view.container.querySelectorAll(sel));
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.pulled]);
 const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;

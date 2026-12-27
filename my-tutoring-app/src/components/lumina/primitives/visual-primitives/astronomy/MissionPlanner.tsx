@@ -17,12 +17,12 @@
  * K and Grade 1: the ungraded planning story (`MissionStory.tsx`), which never mounts the graded workspace.
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { MissionPlannerMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaCard,
   LuminaCardContent,
@@ -341,6 +341,8 @@ const MissionPlannerSurface = ({ data, className, runtimePlanItemId }: MissionPl
     editLevers(s => ({ picked: [...s.picked, work.pick!] }));
     setWrongShown(true);
   };
+  // The tap that finishes the work is the answer: it checks itself (PRINCIPLES.md 2).
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), judgeWrong: true, closed, check });
 
   const metrics = (): MissionPlannerMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -502,13 +504,6 @@ const MissionPlannerSurface = ({ data, className, runtimePlanItemId }: MissionPl
               {revealed && item.mode === 'farther_closer' && <DistanceStrip places={item.places} />}
             </PipWorkspace>
 
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>
-                  Check Answer
-                </LuminaActionButton>
-              </div>
-            )}
             {revealed && <LuminaFeedbackCard status="correct">{revealText(item)}</LuminaFeedbackCard>}
             {!revealed && wrongShown && <LuminaFeedbackCard status="incorrect">That is not it.</LuminaFeedbackCard>}
           </>

@@ -16,6 +16,7 @@
  * lever set in `constructionSequenceLevers.ts`.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { ConstructionSequencePlannerMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
@@ -297,6 +298,10 @@ const ConstructionSequencePlannerSurface = ({ data, className, runtimePlanItemId
     SoundManager.playIncorrect();
     setWrongShown(true);
   };
+  // PRINCIPLES.md 2: a one-tap answer checks itself; a finished build that is right checks itself, and a wrong one
+  // waits for the child's Check (a wrong try is never judged automatically).
+  const oneTap = !!item && (item.mode === 'critical_path');
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), right: !!item && (cspCorrect(item, work)), judgeWrong: oneTap, closed, check });
 
   const metrics = (): ConstructionSequencePlannerMetrics => {
     const right = items.filter(i => results.some(r => r.challengeId === i.id && r.correct));
@@ -542,7 +547,7 @@ const ConstructionSequencePlannerSurface = ({ data, className, runtimePlanItemId
               {checked && item.mode !== 'critical_path' && <BuildRun item={item} plan={checked} step={buildStep} />}
             </PipWorkspace>
 
-            {!revealed && (
+            {!revealed && !oneTap && (
               <div className="flex justify-center">
                 <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>
                   {item.mode === 'critical_path' ? 'Check Answer' : 'Check and build'}

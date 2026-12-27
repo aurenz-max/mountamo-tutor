@@ -39,7 +39,8 @@ const data = (challenges: CalendarExplorerChallenge[], over: Record<string, unkn
   ({ title: 'Calendar Explorer', gradeBand: '1', challenges, ...over });
 const mount = (d: Record<string, unknown>, mode = 'identify') =>
   mountWorkspace({ primitiveId: 'calendar-explorer', evalMode: mode, data: d, instanceId: 'calendar' });
-const check = () => fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+/** A tapped answer checks itself (`useCheckWhenDone`): let its timer run. */
+const check = () => act(() => { vi.advanceTimersByTime(0); });
 const headers = () => screen.queryAllByTestId('day-header');
 const tinted = () => document.querySelectorAll('[data-target-day="true"]');
 
@@ -147,7 +148,8 @@ describe('answer surfaces', () => {
   it('a day-name identify answers from its options, and a grid click does not poison it', () => {
     const h = mount(data([dayNameIdentify(), count()]));
     fireEvent.click(screen.getByTestId('date-15'));
-    expect((screen.getByRole('button', { name: 'Check Answer' }) as HTMLButtonElement).disabled).toBe(true);
+    check();
+    expect(h.state().task!.workspace!.attempts).toHaveLength(0);
     fireEvent.click(screen.getByTestId('option-Saturday'));
     check();
     expect(h.state().task!.evidence.correctness).toBe('correct');

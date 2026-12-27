@@ -1,7 +1,7 @@
 'use client';
 
 /**
- * CalendarExplorer — a monthly calendar (tap a date or an option, then Check Answer) and a spoken day/month successor
+ * CalendarExplorer — a monthly calendar (tap a date or an option: the tap is the answer) and a spoken day/month successor
  * chain, taught only on the shared tutor/JEV teaching workspace. Its wiring is the boss (`calendarExplorer.boss.ts`,
  * card `calendarExplorer.card.ts`): the assignment, the key, the levers (`CALENDAR_LEVERS`) and the harness play. The
  * grid's Check is the activity's own check of the learner's pick; a grid question with one weekday, date or count to
@@ -11,6 +11,7 @@
  */
 
 import React, { useState, useCallback, useEffect, useLayoutEffect, useMemo, useRef } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -393,6 +394,8 @@ const CalendarGridSurface = ({ data, runtimePlanItemId }: CalendarExplorerProps)
       isCorrect ? undefined : calendarMiss(currentChallenge, selectedAnswer));
   // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [currentChallenge, selectedAnswer, currentAttempts, recordResult, practice]);
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedAnswer, finished: selectedAnswer !== null, judgeWrong: true, closed: !currentChallenge || !!feedback || allChallengesComplete || learnerBlocked(), check: handleCheckAnswer });
 
   // ── Session complete: submit once, and only under a lesson's evaluation provider ──
   const submittedOnce = useRef(false);
@@ -785,19 +788,10 @@ const CalendarGridSurface = ({ data, runtimePlanItemId }: CalendarExplorerProps)
                 </div>
               )}
 
-              {/* Check and the printed hint; the runtime moves on, so there is no Next. */}
+              {/* The printed hint; a tapped answer checks itself and the runtime moves on, so there is no Check or Next. */}
               <div className="flex items-center gap-3">
                 {!hasAnsweredCurrent && (
                   <>
-                    <Button
-                      variant="ghost"
-                      onClick={handleCheckAnswer}
-                      disabled={!canCheckAnswer}
-                      aria-label="Check Answer"
-                      className="bg-blue-500/10 border border-blue-500/30 hover:bg-blue-500/20 text-blue-300 disabled:opacity-40"
-                    >
-                      Check Answer
-                    </Button>
                     <Button
                       variant="ghost"
                       onClick={() => setShowHint(true)}

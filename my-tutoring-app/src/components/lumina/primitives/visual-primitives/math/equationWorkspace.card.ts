@@ -3,8 +3,8 @@
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `equationWorkspace.boss.ts`.
  * Every mode is one equation to solve for a variable by choosing operations from a menu, and the activity checks each
  * choice against the solution path. In guided-solve, solve and multi-step the learner works the equation down step by
- * step (each right operation is applied to both sides); under identify-operation they choose one operation and press
- * Check. Every mode is TAP_ONE: a solving item takes several checked taps, which `tapBoss` plays.
+ * step (each right operation is applied to both sides); under identify-operation they tap one operation
+ * (the tap is the answer). Every mode is TAP_ONE: a solving item takes several checked taps, which `tapBoss` plays.
  */
 import { TAP_ONE, defineCard } from '../../../components/live-activity/boss';
 
@@ -35,7 +35,7 @@ export const equationWorkspaceCard = defineCard<EquationMiss>({
   // Every mode publishes levers (`equationWorkspaceLevers.ts`); every miss is answered by a help lever in every mode.
   modes: {
     'guided-solve': STEPS,
-    'identify-operation': { ...TAP_ONE, misses: MISSES, moves: 'taps the one operation to apply next, then presses Check' },
+    'identify-operation': { ...TAP_ONE, misses: MISSES, moves: 'taps the one operation to apply next (the tap is the answer)' },
     solve: STEPS,
     'multi-step': STEPS,
   },

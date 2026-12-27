@@ -11,7 +11,8 @@
  "polish": [
   "One new idea: making the rhyme come out. The word to rhyme with stays on screen and can be heard again.",
   "The other pictures make sense in the line (a cat can have a silly sock), so the sound has to decide and not the story.",
-  "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were."
+  "12-24: pictures and shapes redrawn in the new look (library drawings, lit shapes). Only the drawing changed: the task, goal, places, touch areas, levers and proofs are as they were.",
+  "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
  ],
  "problems": [
   {
@@ -52,7 +53,7 @@
      }
     ]
    },
-   "ask": "The cat has a silly... What rhymes with cat? Put it in the gap.",
+   "ask": "The cat has a silly... What rhymes with cat?",
    "goal": "The hat is in the gap.",
    "proof": [
     {
@@ -195,7 +196,7 @@
      }
     ]
    },
-   "ask": "The bee lost her... What rhymes with bee? Put it in the gap.",
+   "ask": "The bee lost her... What rhymes with bee?",
    "goal": "The key is in the gap.",
    "proof": [
     {
@@ -338,7 +339,7 @@
      }
     ]
    },
-   "ask": "The goat drives a... What rhymes with goat? Put it in the gap.",
+   "ask": "The goat drives a... What rhymes with goat?",
    "goal": "The boat is in the gap.",
    "proof": [
     {
@@ -481,7 +482,7 @@
      }
     ]
    },
-   "ask": "The bear sat on a... What rhymes with bear? Put it in the gap.",
+   "ask": "The bear sat on a... What rhymes with bear?",
    "goal": "The chair is in the gap.",
    "proof": [
     {
@@ -624,7 +625,7 @@
      }
     ]
    },
-   "ask": "The fox jumped on a... What rhymes with fox? Put it in the gap.",
+   "ask": "The fox jumped on a... What rhymes with fox?",
    "goal": "The box is in the gap.",
    "proof": [
     {

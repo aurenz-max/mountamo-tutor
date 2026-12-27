@@ -61,13 +61,13 @@ export const howItWorksBoss = spokenBoss<HowItWorksData, HowCheck, HowMiss>({
     },
     before: (_c, ctx) => readFirst(ctx),
     modeOf: c => c.mode,
-    // A keyless item through its real controls: tap the choice (its aria-label) or each card into the next slot, then
-    // Check Answer (a pre-reader's tap checks itself). A wrong answer is the item's first-listed miss: a neighbouring
-    // step, or the first two cards swapped.
+    // A keyless item through its real controls: tap the choice (its aria-label; the tap checks itself) or each card
+    // into the next slot (a right order checks itself; a wrong word order waits for Check Answer). A wrong answer is the
+    // item's first-listed miss: a neighbouring step, or the first two cards swapped.
     show: (right, c, ctx) => {
       const answers = howHarnessAnswers(c), work = right ? answers.correct : answers.plainWrong;
       return [...readFirst(ctx), ...howPresses(c.steps, c, work).map((label): DriverInput => ({ type: 'choose', label })),
-        ...(c.pictures ? [] : [{ type: 'check' } as DriverInput])];
+        ...(c.pictures || c.kind !== 'sequence' || right ? [] : [{ type: 'check' } as DriverInput])];
     },
   },
   drive: {

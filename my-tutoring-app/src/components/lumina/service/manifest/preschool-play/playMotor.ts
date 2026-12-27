@@ -80,13 +80,13 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'simon-bear': 'tap-in-time', 'echo-drums': 'tap-in-time', 'march-with-the-band': 'tap-in-time',
   'freeze-dance': 'tap-in-time', 'my-turn-your-turn': 'tap-in-time',
   // hold
-  'power-up-robot': 'hold', 'blow-up-balloon': 'hold', 'fill-the-cup': 'hold', 'smell-the-flower': 'hold', 'stop-and-go': 'hold', 'grow-a-flower': 'hold',
+  'power-up-robot': 'hold', 'blow-up-balloon': 'hold', 'fill-the-cup': 'hold', 'smell-the-flower': 'hold', 'stop-and-go': 'hold',
   // pull
   'open-the-curtains': 'pull', 'wipe-the-window': 'pull',
   // drag to one place
   'cookie-for-bear': 'drag-to-one', 'ball-in-the-box': 'drag-to-one', 'press-the-button': 'drag-to-one',
   'feed-the-hippo': 'drag-to-one', 'biscuits-for-the-dog': 'drag-to-one', 'fuel-the-rocket': 'drag-to-one', 'give-the-same': 'drag-to-one',
-  'leave-some': 'drag-to-one', 'fill-the-dump-truck': 'drag-to-one', 'pack-for-grandma': 'drag-to-one',
+  'leave-some': 'drag-to-one', 'fill-the-dump-truck': 'drag-to-one', 'grow-a-flower': 'drag-to-one', 'pack-for-grandma': 'drag-to-one',
   'load-the-truck': 'drag-to-one', 'silly-soup': 'drag-to-one',
   // drag to the right one of a few places
   'ice-pops': 'drag-to-choice', 'tree-through-the-year': 'drag-to-choice',
@@ -105,7 +105,7 @@ export const CANVAS_MOTOR: Record<string, MotorStep> = {
   'who-is-alone': 'drag-to-choice', 'make-it-right': 'drag-to-choice', 'toy-map': 'drag-to-choice',
   'hide-by-color': 'drag-to-choice',
   // drag to a choice of places, several times over (sorting)
-  'first-letter': 'drag-to-choice', 'finish-the-word': 'drag-to-choice', 'all-letter-post': 'tap', 'case-jars': 'tap',
+  'first-letter': 'drag-to-choice', 'finish-the-word': 'drag-to-choice', 'all-letter-post': 'drag-to-choice', 'case-jars': 'drag-to-choice',
   'first-sound-basket': 'drag-to-choice', 'big-and-little-letters': 'drag-to-choice', 'letter-board': 'drag-to-choice', 'fire-truck-each': 'drag-to-choice',
   'bone-for-each-dog': 'drag-to-choice', 'hard-hats': 'drag-to-choice', 'big-bed-small-bed': 'drag-to-choice', 'three-bears-beds': 'drag-to-choice',
   'boat-or-truck': 'drag-to-choice', 'oops-move-it': 'drag-to-choice', 'dino-bedtime': 'drag-to-choice', 'sock-baskets': 'drag-to-choice',

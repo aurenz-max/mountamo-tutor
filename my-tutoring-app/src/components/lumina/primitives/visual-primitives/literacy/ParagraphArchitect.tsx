@@ -33,6 +33,7 @@ import {
 } from './paragraphBuild';
 import { PARAGRAPH_LEVERS } from './paragraphArchitectLevers';
 import { paragraphArchitectBoss } from './paragraphArchitect.boss';
+import { LuminaIcon } from '../../../ui';
 
 export interface ParagraphArchitectData {
   title: string;
@@ -203,7 +204,7 @@ function ParagraphBuildSurface({ data, className, runtimePlanItemId }: Paragraph
       <LuminaCardHeader className="pb-3">
         <div className="flex items-start justify-between gap-2">
           <LuminaCardTitle className="text-lg">{title}</LuminaCardTitle>
-          {!allDone && <LuminaBadge accent="emerald" className="text-xs">🧱 Build a paragraph</LuminaBadge>}
+          {!allDone && <LuminaBadge accent="emerald" className="text-xs"><LuminaIcon text="🧱" /> Build a paragraph</LuminaBadge>}
         </div>
       </LuminaCardHeader>
       <LuminaCardContent className="space-y-4">

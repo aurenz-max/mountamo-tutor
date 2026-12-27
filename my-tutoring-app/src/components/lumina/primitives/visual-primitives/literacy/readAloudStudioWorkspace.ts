@@ -21,7 +21,7 @@ export const readAloudItems = (data: { lines?: ReadAloudLineLike[]; fluencyFocus
 
 /** The ask for this item, without the pack's "Your turn." hand-over. */
 export const readAloudAsk = (item: StudioItem) => (item.step ? phraseAsk(item)
-  : item.kind === 'accuracy' ? item.actionContract.instruction : askFor(item))
+  : item.kind === 'accuracy' || item.kind === 'repair' ? item.actionContract.instruction : askFor(item))
   .replace(/\s*Your turn\.\s*/, ' ').replace(/\s+/g, ' ').trim();
 const ask = readAloudAsk;
 
@@ -64,6 +64,10 @@ export function readAloudScene(item: StudioItem, breaks: readonly number[]): Wor
   facts.constraints = item.step === 'mark'
     ? 'The learner taps between words to mark pauses, then taps Use my phrase plan. Any plan is accepted: it is page '
       + 'work, not a test. You cannot tap.'
+    : item.kind === 'repair'
+      ? 'A cold read the learner checks and repairs: never say the line or any word of it. After a read that is not '
+        + 'right, never say which word was wrong, what it says or what was said: say only to check every word against '
+        + 'the print and read it again. Finding the slip is the learner\'s job.'
     : item.kind === 'accuracy' || item.step === 'first_read'
       ? 'A cold read: never say the line or any word of it before the learner reads it.'
       : 'Read the line aloud first as the ask says; then the learner reads it back.';
@@ -78,4 +82,22 @@ export const describePhrasePlan = (item: StudioItem, breaks: readonly number[]) 
 export function readAloudJourneyAnswers(item: StudioItem): { correct: string; plainWrong: string } {
   const words = item.text.split(' ');
   return { correct: item.text, plainWrong: words.filter((_, i) => i !== Math.floor(words.length / 2)).join(' ') };
+}
+
+/** What a repair line's reads add up to (from reading-repair-studio's outcomes, now judged by the tutor). */
+export type RepairOutcome = 'accurate_first_read' | 'independent_repair' | 'supported_repair' | 'unresolved';
+
+/**
+ * Each repair line's outcome from the tutor's verdicts: right the first time; right after a wrong read with no lever
+ * pulled (the learner found and fixed the slip); right after a lever; or never right. Practice lines are not counted.
+ */
+export function repairOutcomes(outcomes: readonly { id: string; solved: boolean; corrections: number }[],
+  attempts: readonly { itemId: string; correct: boolean; levers?: string[]; practice?: true }[]): Array<{ id: string; outcome: RepairOutcome }> {
+  return outcomes.map(o => {
+    const mine = attempts.filter(a => a.itemId === o.id && !a.practice);
+    const helped = mine.some(a => a.levers?.length);
+    const outcome: RepairOutcome = !o.solved ? 'unresolved' : helped ? 'supported_repair'
+      : o.corrections === 0 ? 'accurate_first_read' : 'independent_repair';
+    return { id: o.id, outcome };
+  });
 }

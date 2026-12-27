@@ -60,6 +60,7 @@ import { interactiveBookBoss, interactiveBookItems } from './interactiveBook.bos
 import { FOCUS_DOTS_LEVER, INTERACTIVE_BOOK_LEVERS, MODEL_LEVER, modelFor } from './interactiveBookLevers';
 import { drawPicture } from '../../../service/lessonApi';
 import { SoundManager } from '../../../utils/SoundManager';
+import { LuminaIcon } from '../../../ui';
 
 export type InteractiveBookMode = 'text-features' | 'focus-word-reading' | 'mixed';
 export type InteractiveBookChallengeType = 'find-feature' | 'read-focus-word';
@@ -604,7 +605,7 @@ function InteractiveBookSurface({ data, className, runtimePlanItemId }: Interact
               <div data-pip-object="page" data-lever="practice-page" className="mx-auto max-w-md rounded-[2rem] border border-white/10 bg-slate-900/75 p-5 shadow-2xl">
                 {practice.parts.filter(part => part.feature !== 'caption').map(part => renderHotspot(part,
                   part.feature === 'heading' ? 'text-2xl font-black text-cyan-50' : 'float-right text-sm font-bold'))}
-                <div className="clear-both my-4 flex h-24 items-center justify-center rounded-xl bg-white/5 text-4xl" aria-hidden="true">🖼️</div>
+                <div className="clear-both my-4 flex h-24 items-center justify-center rounded-xl bg-white/5 text-4xl" aria-hidden="true"><LuminaIcon text="🖼️" grow={2} /></div>
                 {practice.parts.filter(part => part.feature === 'caption').map(part => renderHotspot(part, 'w-full text-center italic'))}
               </div>
             ) : currentPageId === 'cover' ? (

@@ -32,10 +32,18 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   written cards is a candidate for a canvas where the child's choices change the world.
 - **Applies to:** media player, concept cards, flashcards, How It Works, profiles (machine, organism, species),
   sequencers, timelines, vocabulary explorers, every AI-filled primitive whose task is recall of text it shows.
-- **Enforced by:** canvas bar 1 "Hands in the world" (`/canvas-primitive`); nothing for native primitives yet.
-- **Sweep:** media player done (PR 221, film hides while the child answers). Life cycle moved to canvases (Tadpole to
-  Frog, Babies Grow Up). Open: list the native primitives whose only act is reading and card-picking, and decide for each
-  "becomes a canvas", "add an act" or "keep as fallback" (`/curriculum-lumina-audit` style table, then `/canvas-backlog`).
+- **Enforced by:** canvas bar 1 "Hands in the world" (`/canvas-primitive`). Counted by `scripts/principles-scan.mjs`
+  (principle 1: catalog entries that record no act).
+- **Sweep:** every read-or-pick native decided in `my-tutoring-app/qa/principles/the-child-acts.md` (12-26). Done:
+  media player (PR 221), life cycle moved to canvases, and seven natives where the child now acts before the answer
+  shows (driven in Chromium on their `/lumina/lab/` pages, 12-26): flashcard deck (answer before the card turns),
+  concept cards ("which card?" round), annotated example (faded last step), species and machine profiles (size it up),
+  organism card (put it home), scale spectrum (place each item). `principles-scan.mjs --list=1`: 33 before, 25 after
+  (18 are drawers, ungraded by design). Lesson rule done 12-26: the catalog tags every block that records no act
+  "shows only", the curator prompt says such a block is followed in the same objective by an act on the idea, and
+  Lesson Bench check Q10 fails a lesson that breaks it. Two-step worked examples done 12-26: their step questions are
+  now recorded, and one with no question gets one from its last move, built by code (lab `?two`). Open: build the
+  seeds `leaf-kitchen`, `letter-across-time`, `two-babies-grow` (`/canvas-primitive`, needs drawing work).
 
 ### 2. No needless Check button
 
@@ -47,11 +55,27 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   done (an open build, typed or drawn work they may still change), and even there it is a big, obvious "I'm done".
   Wrong tries are never judged automatically.
 - **Applies to:** every canvas (all ages), and every native primitive, preschool first.
-- **Enforced by:** `AgentCanvas` `autoCheck` (default on; preschool hides the button). Counted by
+- **Enforced by:** `AgentCanvas` `autoCheck` (default on; preschool hides the button); for native primitives the shared
+  hook `hooks/useCheckWhenDone.ts` (a one-tap answer checks at once; a finished build that is right checks itself after
+  0.6 s; a wrong one waits for Check), and the journey sweep (`journeySweep.test.tsx`), which fails when a scripted play
+  presses a Check that is gone. Counted by
   `scripts/principles-scan.mjs` (principle 2).
-- **Sweep:** canvases done (PR 27). Open: 69 native primitive components still render a Check or Submit button
-  (`node scripts/principles-scan.mjs --list=2`, 12-26). Audit each: self-judging, keep, or
-  "I'm done" (`/primitive add-affordances`).
+- **Sweep:** canvases done (PR 27). Native primitives, 12-26: every item that is one tapped choice now checks itself
+  with no button in Race Track, Energy of Reactions, Gas Laws, Sound Waves, pH, Reaction Lab, Mixing and Dissolving,
+  Equation Balancer, Mission Planner, Rocket Builder, Orbit Mechanics, Telescope, Planetary Explorer, Light and Shadow,
+  Calendar, Spatial Path, Vocabulary, Timeline, How It Works, Construction Sequence, Propulsion, Flight Forces, Vehicle
+  Comparison, Transport Challenge, Equation Workspace, Equation Builder (number and true/false), Media Player (readers
+  too), Comparison Panel, Formula Card, Feature Exhibit, multiple choice and true/false problems, and the deep-dive and
+  passage-studio question blocks; 12-26 second pass: Time Sequencer, Coin Counter, Pattern Builder, Fraction Bar,
+  Histogram, Angle Workshop (relationships), Story Map (conflict type), Context Clues (clue type, printed meanings),
+  and the claim and call steps in Buoyancy Harbor, Volcano Island and Circuit Workbench. Builds, sets and orders that
+  check themselves when right: Vocabulary, Timeline, How It Works, Construction, Flight, Vehicle, Equation Balancer,
+  Time Sequencer orders, Coin Counter make-amount, Pattern Builder rows, Fraction Bar shading, Story Map, Context Clues
+  find, World Globe neighbours, Buoyancy rule sort, Volcano layers, Circuit "make it light". Left on purpose: Marble
+  Run and the other free experiments ("I'm done!" while the child is still trying pegs or parts), Angle Workshop
+  make_angle (a dragged ray would check itself mid-drag and give the angle away). Open (`--list=2`, 102 left, most
+  typed or open): builds with a code key that could check themselves when right (Number Line, Hundreds Chart, Base
+  Ten, Ten Frame family, Shape Builder). Typed, drawn and open work keeps its button.
 
 ### 3. Never block a tap
 
@@ -61,9 +85,13 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   judge is thinking. A slow or failed judge never holds the lesson; the tap counts on its own.
 - **Applies to:** knowledge check (fixed, PR 25), every native primitive with choices, canvases, play-day navigation,
   voice canvases (every word a child can say also has a picture to tap).
-- **Enforced by:** canvas contract (voice canvases need a tap path). Nothing for native primitives.
-- **Sweep:** open: 3 leads from `principles-scan.mjs --list=3` (ThemeStatementBlock, LetterWorkshop, PracticeProblem),
-  plus controls disabled on `loading` that the scan does not catch; fix them in one pass.
+- **Enforced by:** canvas contract (voice canvases need a tap path). Next challenge and Try again on every workspace
+  (`LiveRuntimeSurface`) are never disabled while the tutor talks; pressing one cuts the tutor off. `checkFetch` aborts
+  any answer check after 20 s (`CHECK_TIMEOUT_MS`), so a slow judge cannot hold the lesson. The scan's rule 3 also
+  matches `isAudioPlaying` and `tutorAudible`.
+- **Sweep:** done 12-26: the Next/Try again block (the one Chris hit). Left on purpose: Letter Workshop, Practice
+  Problem and Theme Statement disable Check only while their own judge reads the same work (bounded now). Open:
+  controls disabled on `loading` that the scan does not catch.
 
 ### 4. Scaffold in small steps
 
@@ -77,10 +105,14 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Applies to:** every preschool and kindergarten canvas, every literacy and maths ladder, native primitives' support
   tiers, and the order of play days.
 - **Enforced by:** "A ladder of small canvases" in `/canvas-primitive`; `LITERACY_NEEDS` and `playSessions.test.ts`;
-  the "Hands and lines" row of `qa/canvas/ladder/PRESCHOOL_LADDER.md`.
-- **Sweep:** preschool hands ladder and literacy ladder built. Open: check that every play-day canvas asks only for hand
-  skills an earlier day taught (the same rule `LITERACY_NEEDS` applies to letters), and that maths and science ladders
-  follow the one-idea rule.
+  `playDays.test.ts` (hand moves and number steps in order); `playIdeas.test.ts` (no idea before the day that teaches it:
+  colour names, biggest of three, top and bottom, how many, giving a number, one for each, more or fewer, a fair share;
+  and every canvas's declared move is at least what its proof does); the "Hands and lines" row of
+  `qa/canvas/ladder/PRESCHOOL_LADDER.md`.
+- **Sweep:** play days done (12-26): all 161 days and 379 canvases checked; 7 ideas asked too early fixed on 6 canvases (Ladybug Spots, Wake the
+  Puppy, Tell Puppy, Quick Look, Puddle Jump, Share the Grapes) and 3 move labels corrected. Open: the ideas list covers
+  what an ask's words show; a canvas whose picture alone needs an idea is named by hand in `CANVAS_IDEAS`. Maths and
+  science ladders above kindergarten still need the one-idea check (`/canvas-eval`).
 
 ### 5. Fit the real child
 
@@ -90,9 +122,13 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Rule:** design for a 3, 4 or 5 year old who cannot read yet and is still learning the mouse or the tablet. Print
   only words an earlier day taught; every word that matters is heard or drawn. Bedtime Bear is the bar for day 1.
 - **Applies to:** every canvas and primitive served below grade 1, every tutor line, every spec handed to a model.
-- **Enforced by:** `playSessions.test.ts` (taught letters and words), `/eval-test reader-fit`.
-- **Sweep:** open: hand Bedtime Bear to every canvas author as the day-1 reference, and when a model writes a spec or
-  canvas, state the child's reading and hand skills in the prompt.
+- **Enforced by:** `playSessions.test.ts` (taught letters and words), `playIdeas.test.ts` (asks of nine words at age 3,
+  twelve at age 4; a play day's page has no printed title or caption: `displayDocument` `bare`), `/eval-test reader-fit`.
+  `qa/canvas/ladder/fit-screens.mjs` measures the screens (printed words, things to touch, smallest target).
+- **Sweep:** play days done (12-26): printed titles and captions hidden for every preschool canvas, 36 long asks cut,
+  every age 3 target measured at 70 px or more; Bedtime Bear's bar is written into `/canvas-primitive` for Claude Code
+  authors. Open: the live author (`canvasAuthor.ts`, model-written canvases) does not yet get the child's reading and
+  hand skills in its prompt.
 
 ### 6. Judge through the established pathway
 
@@ -106,13 +142,13 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
 - **Enforced by:** `lumina.answer` and the literacy answer forms (`canvasLiteracy.ts`); boss framework
   (`/review-live-wiring`); the canvas gate refuses a play where heard words met the goal (`wordsIssues` in
   `agent-kit/canvas/stage.ts`, both authors). Heard words may move a canvas's world; they never meet `lumina.goal`.
-- **Sweep:** Soft Voice, Big Voice moved to the decisions model (PR 26), and it only draws the mic level (checked
-  12-26). Tell Puppy, Copy Kitty and Count Out Loud no longer credit words they matched themselves; the tutor judges
-  the said answer (12-26). Open: Reading Repair Studio (grade 2, unscored practice) still compares two model
-  transcripts with the print on the page; move it onto a boss spoken mode (`/add-live-tutor-tools`). Tell Puppy and
-  Copy Kitty's said answers are judged by the tutor only: add three misrules each so the decisions model also hears
-  them blind (`/canvas-primitive`). The Azure word judge (`useSpokenWordCapture`, `useVoiceAnswer`) is used only by
-  the voice benches, by no primitive.
+- **Sweep:** done 12-26. Soft Voice, Big Voice moved to the decisions model (PR 26) and only draws the mic level.
+  Tell Puppy, Copy Kitty and Count Out Loud no longer credit words they matched themselves; the tutor judges the said
+  answer, and Tell Puppy and Copy Kitty list three wrong answers per problem so the decisions model hears them blind
+  too. Reading Repair Studio, which compared two model transcripts with the print on the page, is retired: its
+  read-check-fix practice is read-aloud-studio's `repair` mode (Read and Check), where the tutor judges every read and
+  never names the wrong word. The Azure word judge (`useSpokenWordCapture`, `useVoiceAnswer`) is used only by the voice
+  benches, by no primitive. Open: nothing known; `principles-scan.mjs --list=6` and the canvas gate catch new cases.
 
 ### 7. One Lumina look, chosen by what is being taught
 
@@ -134,9 +170,10 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   canvas is compared with an approved one (Digger Scoops, Biscuits for the Dog) before it is shown.
   Native primitives: most emoji already go through `LuminaDrawn` (the 194 raw hits were mostly badge icons and data
   that is drawn downstream). Swapped 12-26: Pattern Builder's model, Wonder Walk's basket, Vehicle Design Studio's
-  test run, Engine Explorer, the town map's place pins, the Earth and Moon slider labels. Open: 62 files with an emoji
-  picture of a thing the library draws and no drawing step (`principles-scan.mjs --list=7`), each to be read and
-  swapped (`/primitive`); badge icons there move to the kit's icons, not to drawings.
+  test run, Engine Explorer, the town map's place pins, the Earth and Moon slider labels; then every other file the
+  scan found. Mode badges, titles, buttons and the end-of-activity summary draw their pictures through the kit's
+  `LuminaIcon` (each picture is ours when the library has it, else the emoji); toasts and canvas text dropped the
+  emoji. `principles-scan.mjs --list=7` is at 0 and is the check for new code.
 
 ### 8. Use the picture library wherever a picture appears
 

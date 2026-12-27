@@ -370,29 +370,31 @@ function spoil(palette: string[], row: string[]): string[] {
 }
 
 /**
- * The journey's inputs for one challenge, through the real controls, ending with Check. `wrong` swaps
+ * The journey's inputs for one challenge, through the real controls. A wrong row ends with Check; a right row and the
+ * gap's one token check themselves. `wrong` swaps
  * the last token of a row, selects one token too many, or builds a row that does not repeat.
  */
 export function patternBuilderHarnessInputs(data: PatternSource, c: PatternBuilderChallenge, wrong: boolean, kept = false): HarnessInput[] {
-  const check: HarnessInput = { type: 'choose', label: CHECK_LABEL };
+  const checkInput: HarnessInput = { type: 'choose', label: CHECK_LABEL };
+  const check: HarnessInput[] = wrong ? [checkInput] : [];
   const palette = paletteFor(data, c);
   const seq = activeSequence(data, c);
   if (c.type === 'extend' || c.type === 'find_rule') {
-    return [...tapRow(palette, wrong ? spoil(palette, seq.hidden) : seq.hidden), check];
+    return [...tapRow(palette, wrong ? spoil(palette, seq.hidden) : seq.hidden), ...check];
   }
-  if (c.type === 'copy') return [...tapRow(palette, wrong ? spoil(palette, seq.given) : seq.given), check];
+  if (c.type === 'copy') return [...tapRow(palette, wrong ? spoil(palette, seq.given) : seq.given), ...check];
   if (c.type === 'fill_gap') {
     // Wrong: the token beside the gap (copying a neighbour), or any other token.
     const key = seq.hidden[0], gap = c.gapIndex ?? 0;
     const near = [seq.given[gap - 1], seq.given[gap + 1]].find(t => t && t.toLowerCase() !== key.toLowerCase());
     const other = near ?? palette.find(t => t.toLowerCase() !== key.toLowerCase());
     if (!other) throw new Error(`fill_gap ${c.id} has no wrong token`);
-    return [...tapRow(palette, [wrong ? other : key]), check];
+    return tapRow(palette, [wrong ? other : key]);
   }
   if (c.type === 'translate') {
     const row = translationOf(data, c);
     if (!row) throw new Error(`No translation key for ${c.id}`);
-    return [...tapRow(palette, wrong ? spoil(palette, row) : row), check];
+    return [...tapRow(palette, wrong ? spoil(palette, row) : row), ...check];
   }
   if (c.type === 'create') {
     // Open build: the asked shape in the palette's first different tokens, twice, then I'm done. Wrong: the other
@@ -402,7 +404,7 @@ export function patternBuilderHarnessInputs(data: PatternSource, c: PatternBuild
       // An older payload with no asked shape: any repeat passes, so wrong is a row that does not repeat.
       if (distinct.length < 2) throw new Error(`create ${c.id} has fewer than two distinct tokens`);
       const [a, b] = distinct;
-      return [...tapRow(palette, wrong ? [a, b, b, a] : [a, b, a, b]), check];
+      return [...tapRow(palette, wrong ? [a, b, b, a] : [a, b, a, b]), ...check];
     }
     const madeShape = wrong ? (c.createShape === 'AB' ? 'ABB' : 'AB') : c.createShape;
     if (distinct.length < tokensNeeded(madeShape)) throw new Error(`create ${c.id} has too few different tokens for ${madeShape}`);
@@ -419,5 +421,5 @@ export function patternBuilderHarnessInputs(data: PatternSource, c: PatternBuild
   if (start < 0) throw new Error(`The core of ${c.id} is not in its row`);
   const count = wrong ? (start + n + 1 <= seq.given.length ? n + 1 : n - 1) : n;
   if (count < 1) throw new Error(`No wrong selection for ${c.id}`);
-  return [...Array.from({ length: count }, (_, k) => ({ type: 'touch' as const, target: `seq-${start + k}` })), check];
+  return [...Array.from({ length: count }, (_, k) => ({ type: 'touch' as const, target: `seq-${start + k}` })), ...check];
 }

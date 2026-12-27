@@ -112,6 +112,7 @@ export interface TenFrameChallenge {
 }
 
 import type { LearningAdaptation } from '../../../service/generation/learningAdaptation';
+import { LuminaIcon } from '../../../ui';
 export interface TenFrameData {
   /** Safe adaptation metadata; `source` is stamped only by the observation delivery server. */
   learningAdaptation?: LearningAdaptation<'contrast_same_first_number_different_second'>;
@@ -825,7 +826,7 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
                 <LuminaBadge accent="orange" className="text-xs">Grade 1-2</LuminaBadge>
                 {kind && (
                   <LuminaBadge accent="emerald" className="text-xs">
-                    {CHALLENGE_TYPE_CONFIG[kind]?.icon} {CHALLENGE_TYPE_CONFIG[kind]?.label}
+                    <LuminaIcon text={CHALLENGE_TYPE_CONFIG[kind]?.icon} /> {CHALLENGE_TYPE_CONFIG[kind]?.label}
                   </LuminaBadge>
                 )}
               </div>
@@ -911,7 +912,7 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
             {isSubitize && (
               <div className="flex flex-col items-center gap-2">
                 {view.longLook && (
-                  <span className="text-cyan-300 text-xs font-medium" data-lever="longer-look">🐢 Long look</span>
+                  <span className="text-cyan-300 text-xs font-medium" data-lever="longer-look"><LuminaIcon text="🐢" /> Long look</span>
                 )}
                 {!flashAnswerReady && (
                   <span className="text-orange-300 text-sm font-medium">

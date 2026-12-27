@@ -103,6 +103,16 @@ const CHALLENGE_TYPE_DOCS: Record<string, ChallengeTypeDoc> = {
       + `so the voices differ. Do NOT set stressWord. Most advanced — grades 4-6.`,
     schemaDescription: "'dialogue' (one character's spoken line, modelled then imitated)",
   },
+  // From reading-repair-studio (2026-12-26): the same cold read, and the learner checks and fixes their own reading.
+  repair: {
+    promptDoc:
+      `"repair": Read it, check it, fix it. The child reads each line COLD, checks their reading against `
+      + `the print, and rereads to fix a slip; the tutor never names the wrong word. Write a plain connected `
+      + `passage whose sentence meaning helps a reader check a word, with ordinary decodable vocabulary. `
+      + `Avoid words with two pronunciations (read, wind, lead, live, tear, bow, minute, close, record, present). `
+      + `Do NOT set speaker. Do NOT set stressWord. Grades 1-3.`,
+    schemaDescription: "'repair' (read cold, check against the print, fix own slips)",
+  },
 };
 
 const readAloudStudioSchema: Schema = {
@@ -112,7 +122,7 @@ const readAloudStudioSchema: Schema = {
     gradeLevel: { type: Type.STRING, description: "Target grade level ('1' through '6')" },
     fluencyFocus: {
       type: Type.STRING,
-      enum: ["accuracy", "expression", "dialogue"],
+      enum: ["accuracy", "expression", "dialogue", "repair"],
       description: "Which fluency sub-skill this passage targets",
     },
     lexileLevel: { type: Type.STRING, description: "Approximate Lexile level e.g. '520L'" },
@@ -159,7 +169,7 @@ const readAloudStudioSchema: Schema = {
 };
 
 type ReadAloudStudioConfig = Partial<ReadAloudStudioData> & {
-  /** Target eval mode from the IRT calibration system (accuracy | expression | dialogue). */
+  /** Target eval mode from the IRT calibration system (accuracy | expression | dialogue | repair). */
   targetEvalMode?: string;
 };
 

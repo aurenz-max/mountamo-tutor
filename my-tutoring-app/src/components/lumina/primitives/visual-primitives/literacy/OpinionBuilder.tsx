@@ -32,6 +32,7 @@ import {
 } from './opinionBuild';
 import { OPINION_LEVERS } from './opinionBuilderLevers';
 import { opinionBuilderBoss } from './opinionBuilder.boss';
+import { LuminaIcon } from '../../../ui';
 
 export interface OpinionBuilderData {
   title: string;
@@ -184,7 +185,7 @@ function OpinionBuildSurface({ data, className, runtimePlanItemId }: OpinionBuil
       <LuminaCardHeader className="pb-3">
         <div className="flex items-start justify-between gap-2">
           <LuminaCardTitle className="text-lg">{title}</LuminaCardTitle>
-          {!allDone && <LuminaBadge accent="amber" className="text-xs">🍪 Build an opinion</LuminaBadge>}
+          {!allDone && <LuminaBadge accent="amber" className="text-xs"><LuminaIcon text="🍪" /> Build an opinion</LuminaBadge>}
         </div>
       </LuminaCardHeader>
       <LuminaCardContent className="space-y-4">

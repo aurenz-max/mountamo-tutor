@@ -40,7 +40,8 @@ export const PATTERN_MISSES_BY_MODE: Record<PatternBuilderChallenge['type'], rea
 };
 
 const CHECKED = { judge: 'activity', flow: 'one-at-a-time' } as const;
-const BLANKS = 'taps tokens from the choices into the "?" blanks in order, then presses Check Answer';
+const BLANKS = 'taps tokens from the choices into the "?" blanks in order; a right row checks itself, and a wrong one '
+  + 'waits until they press Check Answer';
 // A Check with "?" blanks left needs no picture (the blanks are on screen); a row longer than its blanks cannot be made
 // (the row stops at the last blank).
 const NO_LEVER: readonly PatternBuilderMiss[] = ['blanks_left', 'extra_tokens'];
@@ -53,19 +54,21 @@ export const patternBuilderCard = defineCard<PatternBuilderMiss>({
   modes: {
     extend: { answer: 'build', ...CHECKED, moves: BLANKS, misses: PATTERN_MISSES_BY_MODE.extend, unanswered: NO_LEVER },
     identify_core: { answer: 'tap', ...CHECKED, misses: PATTERN_MISSES_BY_MODE.identify_core,
-      moves: 'taps the tokens in the row that make the smallest part that repeats, then presses Check Answer' },
+      moves: 'taps the tokens in the row that make the smallest part that repeats; the right part checks itself, and a wrong one waits until they '
+        + 'press Check Answer' },
     translate: { answer: 'build', ...CHECKED, misses: PATTERN_MISSES_BY_MODE.translate,
-      moves: 'taps the new tokens in order, following the drawn key (each old token becomes its new token), then presses '
-        + 'Check Answer' },
+      moves: 'taps the new tokens in order, following the drawn key (each old token becomes its new token); a right row checks '
+        + 'itself, and a wrong one waits until they press Check Answer' },
     create: { answer: 'build', ...CHECKED, misses: PATTERN_MISSES_BY_MODE.create,
       moves: 'taps tokens to make their own row in the asked shape (the letters, such as A B B; any '
         + 'tokens) at least twice, presses I\'m done!, then taps the part of their row that repeats; Try again keeps '
         + 'the row' },
     copy: { answer: 'build', ...CHECKED, misses: PATTERN_MISSES_BY_MODE.copy,
-      moves: 'taps tokens to build the model row again, then presses Check Answer' },
-    // The gap's token is one word: said (the tutor judges it) or tapped into the gap and checked.
+      moves: 'taps tokens to build the model row again; a right row checks itself, and a wrong one waits until they '
+        + 'press Check Answer' },
+    // The gap's token is one word: said (the tutor judges it) or tapped into the gap (the activity checks the tap).
     fill_gap: { ...SAY_OR_SHOW, misses: PATTERN_MISSES_BY_MODE.fill_gap, unanswered: ['blanks_left'],
-      moves: 'may instead tap the token for the "?" gap, then press Check Answer' },
+      moves: 'may instead tap the token for the "?" gap (the tap is the answer)' },
     find_rule: { answer: 'tap', ...CHECKED, moves: BLANKS, misses: PATTERN_MISSES_BY_MODE.find_rule, unanswered: NO_LEVER },
   },
   words: {

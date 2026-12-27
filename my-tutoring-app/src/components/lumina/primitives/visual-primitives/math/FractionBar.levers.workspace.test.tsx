@@ -129,7 +129,7 @@ const lesson = (mode: Step, challenges: FractionBarChallenge[], tier = OFF): Fra
 const q = (h: WorkspaceHarness, sel: string) => h.view.container.querySelectorAll(sel);
 const levers = (h: WorkspaceHarness) => h.state().task!.workspace!.levers ?? [];
 const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;
-const pick = (h: WorkspaceHarness, n: number) => { h.press(String(n)); h.press('Check Answer'); };
+const pick = (h: WorkspaceHarness, n: number) => { h.press(String(n)); }; // the tap is the answer
 const shade = (h: WorkspaceHarness, n: number) => { h.touch(`part-${n - 1}`); h.press('Submit Fraction'); };
 
 it('a swapped pick, then the model: drawn in the same commit, a different fraction, recorded on the credited answer', () => {

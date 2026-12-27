@@ -29,7 +29,8 @@ export const worldGlobeCard = defineCard<GlobeMiss>({
     fly_in: { answer: 'tap', judge: 'activity', flow: 'board',
       moves: 'taps the continent, then the country, then the state', misses: GLOBE_MISSES.fly_in },
     neighbors: { answer: 'tap', judge: 'activity', flow: 'board',
-      moves: 'taps every place that touches the glowing one, then presses Check', misses: GLOBE_MISSES.neighbors },
+      moves: 'taps every place that touches the glowing one; a right set checks itself, and a wrong one waits until '
+        + 'they press Check', misses: GLOBE_MISSES.neighbors },
   },
   words: {
     job: 'find, place, compare and name places on a real globe',

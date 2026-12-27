@@ -20,6 +20,13 @@ const sendTextSpy = vi.fn();
 vi.mock('../../../../hooks/useLuminaAI', () => ({
   useLuminaAI: () => ({ sendText: sendTextSpy, isAudioPlaying: false, isConnected: true }),
 }));
+vi.mock('../../../../utils/SoundManager', () => ({
+  SoundManager: new Proxy({}, { get: () => vi.fn() }),
+}));
+const submitResult = vi.fn();
+vi.mock('../../../../evaluation', () => ({
+  usePrimitiveEvaluation: () => ({ submitResult, hasSubmitted: false }),
+}));
 
 import OrganismCard, { type OrganismCardData } from '../OrganismCard';
 
@@ -92,8 +99,13 @@ describe('OrganismCard reader-fit — the voice (was the SCAFFOLD-GAP)', () => {
     expect(screen.getByText('as long as three school buses')).toBeTruthy();
   });
 
-  it('read-aloud on the header covers name, habitat, diet and the fun fact', () => {
+  it('read-aloud on the header covers name, habitat, diet and the fun fact (habitat only once the child has put it home)', () => {
     render(<OrganismCard data={kData()} />);
+    sendTextSpy.mockClear();
+    fireEvent.click(screen.getByRole('button', { name: /tell me about the blue whale/i }));
+    const before = sent().find((m) => m.includes('[ORGANISM_READ_ALOUD]'))!;
+    expect(before).not.toContain('the open ocean');
+    fireEvent.click(document.querySelector('[data-choice="ocean"]')!);
     sendTextSpy.mockClear();
     fireEvent.click(screen.getByRole('button', { name: /tell me about the blue whale/i }));
     const msg = sent().find((m) => m.includes('[ORGANISM_READ_ALOUD]'))!;
@@ -145,9 +157,11 @@ describe('OrganismCard reader-fit — band contract at PRE (K-2)', () => {
     expect(screen.getByText('Animalia')).toBeTruthy();
   });
 
-  it('still shows the child the name, the picture slot and the facts', () => {
+  it('still shows the child the name, the picture slot and the facts (the home once they have put it there)', () => {
     render(<OrganismCard data={kData()} />);
     expect(screen.getByText('Blue Whale')).toBeTruthy();
+    expect(screen.queryByText('the open ocean')).toBeNull();
+    fireEvent.click(document.querySelector('[data-choice="ocean"]')!);
     expect(screen.getByText('the open ocean')).toBeTruthy();
     expect(screen.getByText(FUN_FACT)).toBeTruthy();
   });

@@ -1,11 +1,13 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, useMemo, useRef } from 'react';
 import { FlashcardDeckData, FlashcardItem } from '../types';
-import { Check, X, BookOpen, Shuffle, AlertCircle } from 'lucide-react';
+import { BookOpen, Shuffle, ArrowRight } from 'lucide-react';
 import { SoundManager } from '../utils/SoundManager';
 import { useActivityPictures, type PictureWord } from '../utils/pictures';
 import { useLuminaAI } from '../hooks/useLuminaAI';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
-import { LuminaButton, LuminaPanel, LuminaPicture, LuminaReadAloud } from '../ui';
+import { LuminaAnswerChoice, LuminaButton, LuminaPanel, LuminaPicture, LuminaReadAloud } from '../ui';
+import { usePrimitiveEvaluation, type FlashcardDeckMetrics, type PrimitiveEvaluationResult } from '../evaluation';
+import { recallChoices, maskTerm, type CardAnswer } from './flashcardRecall';
 
 interface FlashcardDeckProps {
   data: FlashcardDeckData;
@@ -15,49 +17,64 @@ interface FlashcardDeckProps {
 
 type GamePhase = 'ready' | 'playing' | 'summary';
 
-interface GameStats {
-  correct: number;
-  incorrect: number;
-  remaining: number;
-  streak: number;
-}
+/** How long a right answer stays on screen before the next card, so the child sees the meaning they chose. */
+const RIGHT_PAUSE_MS = 1400;
+const RIGHT_PAUSE_PRE_MS = 3200;
 
+/**
+ * Flashcards the child answers (PRINCIPLES.md principle 1: the child acts). Each card asks before it turns over:
+ * a reader sees the word and taps its meaning, a pre-reader hears the meaning and taps its picture. The choices are
+ * other cards of the same deck, built by code (`flashcardRecall.ts`). Tapping an answer turns the card over to the
+ * real meaning; a right answer moves on by itself, a missed card shows its meaning until the child taps on, and
+ * comes back once at the end. There is no "I know it" button: what is recorded is what the child chose.
+ */
 const FlashcardDeck: React.FC<FlashcardDeckProps> = ({ data, className, instanceId }) => {
-  // Pre-reader (kindergarten / PRE band): the card FACE is a big emoji (the child
-  // cannot read the term), the tutor voices the term on show + reads the card on flip,
-  // adult chrome (category badge, "Click to Reveal", the N/M counter, progress dots,
-  // button sublabels, the stat ledger) is hidden, and the deck auto-starts (no text
-  // ready screen). Driven by the generator-stamped gradeLevel.
   const preReader = isPreReaderGrade(data.gradeLevel);
 
   const [phase, setPhase] = useState<GamePhase>(preReader ? 'playing' : 'ready');
   const [deck, setDeck] = useState<FlashcardItem[]>(data.cards);
-  const [currentCardIndex, setCurrentCardIndex] = useState(0);
-  const [isFlipped, setIsFlipped] = useState(false);
-  const [direction, setDirection] = useState<'left' | 'right' | null>(null);
-  const [stats, setStats] = useState<GameStats>(
-    preReader
-      ? { correct: 0, incorrect: 0, remaining: data.cards.length, streak: 0 }
-      : { correct: 0, incorrect: 0, remaining: 0, streak: 0 }
-  );
-  const [results, setResults] = useState<(boolean | null)[]>(
-    preReader ? new Array(data.cards.length).fill(null) : []
-  );
+  // The cards still to answer, by id: the deck in order, then each missed card once more.
+  const [queue, setQueue] = useState<string[]>(() => data.cards.map(c => c.id));
+  const [pos, setPos] = useState(0);
+  const [chosenId, setChosenId] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<CardAnswer[]>([]);
+  const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
 
-  const currentCard = deck[currentCardIndex];
-  const pictureWord = (card: typeof currentCard | undefined): PictureWord[] => (preReader && card?.cardEmoji ? [{ word: card.term.toLowerCase(), emoji: card.cardEmoji }] : []);
-  const pictures = useActivityPictures(instanceId || 'flashcard-deck', pictureWord(currentCard), deck.flatMap(pictureWord));
-  const resolvedInstanceId = instanceId || `flashcard-deck-${Date.now()}`;
+  const byId = useMemo(() => new Map(deck.map(c => [c.id, c])), [deck]);
+  const currentCard = phase === 'playing' ? byId.get(queue[pos]) : undefined;
+  const choices = useMemo(
+    () => (currentCard && deck.length >= 2 ? recallChoices(deck, currentCard) : []),
+    [deck, currentCard],
+  );
+  const answered = chosenId !== null;
+  const isFlipped = answered || (currentCard !== undefined && choices.length === 0);
+  const attemptOf = (cardId: string) => answers.filter(a => a.cardId === cardId).length + 1;
 
-  // --- AI Tutoring Integration (new: the deck had no tutor block before item 9d) ---
+  const pictureWord = (card: FlashcardItem | undefined): PictureWord[] => (preReader && card?.cardEmoji ? [{ word: card.term.toLowerCase(), emoji: card.cardEmoji }] : []);
+  const pictures = useActivityPictures(instanceId || 'flashcard-deck', choices.flatMap(pictureWord), deck.flatMap(pictureWord));
+  const resolvedInstanceId = data.instanceId || instanceId || `flashcard-deck-${Date.now()}`;
+
+  const { submitResult, hasSubmitted } = usePrimitiveEvaluation<FlashcardDeckMetrics>({
+    primitiveType: 'flashcard-deck',
+    instanceId: resolvedInstanceId,
+    skillId: data.skillId,
+    subskillId: data.subskillId,
+    objectiveId: data.objectiveId,
+    exhibitId: data.exhibitId,
+    onSubmit: data.onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
+  });
+
+  // --- AI Tutoring Integration ---
   const aiPrimitiveData = {
     title: data.title || 'Flashcards',
     term: currentCard?.term || '',
-    definition: currentCard?.definition || '',
+    definition: answered ? (currentCard?.definition || '') : '',
     category: currentCard?.category || '',
-    cardIndex: currentCardIndex + 1,
-    totalCards: deck.length,
+    cardIndex: pos + 1,
+    totalCards: queue.length,
     isFlipped,
+    answered,
+    answeredRight: answered ? chosenId === currentCard?.id : null,
   };
 
   const { sendText } = useLuminaAI({
@@ -66,126 +83,117 @@ const FlashcardDeck: React.FC<FlashcardDeckProps> = ({ data, className, instance
     primitiveData: aiPrimitiveData,
   });
 
-  // The read-aloud script for the flipped card (term → meaning). The durable carrier
-  // is the catalog PRE-READER READ-ALOUD directive, which overrides the one-sentence cap.
   const cardReadAloudMsg = currentCard
     ? `[FLASHCARD_READ_ALOUD] Read this card aloud to the child, word for word, warmly and simply. `
       + `The word is "${currentCard.term}". It means: "${currentCard.definition}".`
     : '';
+  const askMsg = currentCard
+    ? `[FLASHCARD_ASK] A pre-reader is choosing a picture. Read this clue aloud, word for word, then ask "Which one?": `
+      + `"${maskTerm(currentCard.definition, currentCard.term)}". Do not say the word or name any picture.`
+    : '';
 
-  // PRE: voice the term when a new card is shown (front = a picture the child can't read).
+  // PRE: the tutor reads the clue (the word itself taken out) when a card is asked.
   useEffect(() => {
-    if (!preReader || phase !== 'playing' || !currentCard) return;
-    sendText(
-      `[FLASHCARD_SHOWN] A pre-reader is looking at a picture card. Warmly say the word and invite `
-      + `them to tap the card to learn about it. The word is "${currentCard.term}".`,
-      { silent: true },
-    );
+    if (!preReader || phase !== 'playing' || !currentCard || answered || choices.length === 0) return;
+    sendText(askMsg, { silent: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [currentCardIndex, phase, preReader]);
+  }, [pos, phase, preReader, queue]);
 
-  // PRE: read the whole card aloud when it is flipped to the meaning side.
+  // PRE: the whole card is read aloud once it has turned over.
   useEffect(() => {
     if (!preReader || !isFlipped || !currentCard) return;
     sendText(cardReadAloudMsg, { silent: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [isFlipped]);
+  }, [isFlipped, pos]);
 
-  const handleStart = () => {
-    setCurrentCardIndex(0);
-    setResults(new Array(deck.length).fill(null));
-    setStats({ correct: 0, incorrect: 0, remaining: deck.length, streak: 0 });
-    setIsFlipped(false);
-    setPhase('playing');
-  };
+  useEffect(() => () => { if (advanceTimer.current) clearTimeout(advanceTimer.current); }, []);
 
-  const handleShuffle = () => {
-    const shuffled = [...deck];
-    for (let i = shuffled.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+  const finish = useCallback((all: CardAnswer[]) => {
+    setPhase('summary');
+    if (preReader) {
+      sendText(
+        `[DECK_COMPLETE] The pre-reader finished all ${deck.length} picture cards. `
+        + `Celebrate their effort in 1-2 warm sentences.`,
+        { silent: true },
+      );
     }
-    setDeck(shuffled);
-    setCurrentCardIndex(0);
-    setResults(new Array(shuffled.length).fill(null));
-    setStats({ correct: 0, incorrect: 0, remaining: shuffled.length, streak: 0 });
-    setIsFlipped(false);
-    setPhase('playing');
-  };
+    if (hasSubmitted || deck.length === 0) return;
+    const first = new Map<string, CardAnswer>();
+    const returned = new Map<string, CardAnswer>();
+    for (const a of all) (a.attempt === 1 ? first : returned).set(a.cardId, a);
+    const firsts = Array.from(first.values());
+    const firstTryCorrect = firsts.filter(a => a.correct).length;
+    const missed = firsts.length - firstTryCorrect;
+    const rightOnReturn = Array.from(returned.values()).filter(a => a.correct).length;
+    const score = Math.round((firstTryCorrect / deck.length) * 100);
+    submitResult(score >= 80, score, {
+      type: 'flashcard-deck',
+      totalCards: deck.length,
+      firstTryCorrect,
+      missedCards: missed,
+      rightOnReturn,
+      answers: all,
+    }, { answers: all });
+  }, [deck.length, hasSubmitted, preReader, sendText, submitResult]);
 
-  const handleFlip = () => {
-    if (phase === 'playing') {
-      SoundManager.tap();
-      setIsFlipped(!isFlipped);
+  const goNext = useCallback(() => {
+    if (advanceTimer.current) { clearTimeout(advanceTimer.current); advanceTimer.current = null; }
+    if (pos + 1 >= queue.length) {
+      finish(answers);
+      return;
     }
-  };
+    setChosenId(null);
+    setPos(pos + 1);
+  }, [answers, finish, pos, queue.length]);
 
-  const handleNextCard = useCallback((known: boolean) => {
-    if (phase !== 'playing') return;
-
-    setDirection(known ? 'right' : 'left');
-    if (known) {
+  const choose = (card: FlashcardItem) => {
+    if (!currentCard || answered) return;
+    const correct = card.id === currentCard.id;
+    const attempt = attemptOf(currentCard.id);
+    const answer: CardAnswer = { cardId: currentCard.id, term: currentCard.term, chosenId: card.id, correct, attempt };
+    setChosenId(card.id);
+    setAnswers(prev => [...prev, answer]);
+    if (correct) {
       SoundManager.playCorrect();
+      advanceTimer.current = setTimeout(() => goNextRef.current(), preReader ? RIGHT_PAUSE_PRE_MS : RIGHT_PAUSE_MS);
     } else {
       SoundManager.playIncorrect();
+      if (attempt === 1) setQueue(q => [...q, currentCard.id]);
     }
+  };
 
-    setTimeout(() => {
-      setStats(prev => ({
-        correct: known ? prev.correct + 1 : prev.correct,
-        incorrect: !known ? prev.incorrect + 1 : prev.incorrect,
-        remaining: prev.remaining - 1,
-        streak: known ? prev.streak + 1 : 0
-      }));
+  // The timer reads the latest goNext, which closes over the answers just added.
+  const goNextRef = useRef(goNext);
+  useEffect(() => { goNextRef.current = goNext; }, [goNext]);
 
-      setResults(prev => {
-        const newResults = [...prev];
-        newResults[currentCardIndex] = known;
-        return newResults;
-      });
-
-      setDirection(null);
-      setIsFlipped(false);
-
-      const nextIndex = currentCardIndex + 1;
-      if (nextIndex < deck.length) {
-        setCurrentCardIndex(nextIndex);
-      } else {
-        if (preReader) {
-          sendText(
-            `[DECK_COMPLETE] The pre-reader finished all ${deck.length} picture cards. `
-            + `Celebrate their effort in 1-2 warm sentences.`,
-            { silent: true },
-          );
-        }
-        setPhase('summary');
+  const restart = (shuffle: boolean) => {
+    if (advanceTimer.current) { clearTimeout(advanceTimer.current); advanceTimer.current = null; }
+    const next = [...deck];
+    if (shuffle) {
+      for (let i = next.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [next[i], next[j]] = [next[j], next[i]];
       }
-    }, 300);
-  }, [currentCardIndex, deck.length, phase, preReader, sendText]);
+    }
+    setDeck(next);
+    setQueue(next.map(c => c.id));
+    setPos(0);
+    setChosenId(null);
+    setAnswers([]);
+    setPhase('playing');
+  };
 
-  // Keyboard shortcuts
+  // Keyboard: 1-3 choose, Enter or the right arrow moves on after a miss.
   useEffect(() => {
-    const handleKeyDown = (e: KeyboardEvent) => {
+    const onKey = (e: KeyboardEvent) => {
       if (phase !== 'playing') return;
-
-      if (e.code === 'Space') {
-        e.preventDefault();
-        if (!direction) {
-          SoundManager.tap();
-          setIsFlipped(prev => !prev);
-        }
-      } else if (isFlipped && !direction) {
-        if (e.key === 'ArrowLeft') {
-          handleNextCard(false);
-        } else if (e.key === 'ArrowRight') {
-          handleNextCard(true);
-        }
-      }
+      const n = Number(e.key);
+      if (!answered && n >= 1 && n <= choices.length) choose(choices[n - 1]);
+      else if (answered && (e.key === 'Enter' || e.key === 'ArrowRight')) goNext();
     };
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [phase, direction, isFlipped, handleNextCard]);
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  });
 
   // Ready Screen (reader grades only — pre-readers auto-start)
   if (phase === 'ready') {
@@ -195,237 +203,146 @@ const FlashcardDeck: React.FC<FlashcardDeckProps> = ({ data, className, instance
           <div className="mb-6 p-4 bg-indigo-500/10 rounded-full text-indigo-400 border border-indigo-500/30">
             <BookOpen size={48} />
           </div>
-
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4">
             {data.title || 'Flashcard Deck'}
           </h2>
-
           {data.description && (
-            <p className="text-slate-400 text-lg mb-8 max-w-md">
-              {data.description}
-            </p>
+            <p className="text-slate-400 text-lg mb-8 max-w-md">{data.description}</p>
           )}
-
-          <div className="mb-8 text-slate-300">
-            <p className="text-sm mb-2">
-              <span className="font-bold text-2xl text-white">{deck.length}</span> cards ready to study
-            </p>
-          </div>
-
+          <p className="mb-8 text-slate-300 text-sm">
+            <span className="font-bold text-2xl text-white">{deck.length}</span> cards. Pick the meaning before the card turns over.
+          </p>
           <div className="flex gap-4">
-            <LuminaButton
-              onClick={handleStart}
-              tone="primary"
-              className="px-8 py-4 h-auto rounded-xl font-bold text-lg"
-            >
-              Start Studying
+            <LuminaButton onClick={() => restart(false)} tone="primary" className="px-8 py-4 h-auto rounded-xl font-bold text-lg">
+              Start
             </LuminaButton>
-            <LuminaButton
-              onClick={handleShuffle}
-              tone="ghost"
-              className="px-8 py-4 h-auto rounded-xl font-bold text-lg flex items-center gap-2"
-            >
+            <LuminaButton onClick={() => restart(true)} tone="ghost" className="px-8 py-4 h-auto rounded-xl font-bold text-lg flex items-center gap-2">
               <Shuffle size={20} />
               Shuffle
             </LuminaButton>
           </div>
-
-          <p className="mt-8 text-slate-500 text-sm">
-            Use <kbd className="px-2 py-1 bg-slate-800 rounded border border-slate-600">Space</kbd> to flip,{' '}
-            <kbd className="px-2 py-1 bg-slate-800 rounded border border-slate-600">←</kbd> if you don't know,{' '}
-            <kbd className="px-2 py-1 bg-slate-800 rounded border border-slate-600">→</kbd> if you know
-          </p>
         </div>
       </div>
     );
   }
 
-  // Playing Phase
   if (phase === 'playing' && currentCard) {
-    let animationClass = 'animate-slide-in';
-    if (direction === 'left') animationClass = 'animate-slide-out-left';
-    if (direction === 'right') animationClass = 'animate-slide-out-right';
-
     const cardEmoji = currentCard.cardEmoji || '⭐';
+    const stateOf = (c: FlashcardItem) => (!answered ? 'idle'
+      : c.id === currentCard.id ? 'correct'
+      : c.id === chosenId ? 'incorrect' : 'dimmed');
+    const missed = answered && chosenId !== currentCard.id;
 
     return (
       <div className={`w-full max-w-2xl mx-auto px-6 py-8 ${className || ''}`}>
         <div className="flex flex-col items-center gap-6">
-          {/* Flashcard */}
-          <div
-            className={`relative w-full max-w-md h-80 cursor-pointer perspective-1000 group ${animationClass}`}
-            onClick={handleFlip}
-            style={{ perspective: '1000px' }}
-          >
+          {/* The card: the question on the front, the real meaning on the back. It turns only when answered. */}
+          <div className="relative w-full max-w-md h-72" style={{ perspective: '1000px' }} data-testid="flashcard">
             <div
-              className={`relative w-full h-full duration-500 transition-all`}
-              style={{
-                transformStyle: 'preserve-3d',
-                transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)'
-              }}
+              className="relative w-full h-full duration-500 transition-all"
+              style={{ transformStyle: 'preserve-3d', transform: isFlipped ? 'rotateY(180deg)' : 'rotateY(0deg)' }}
             >
-              {/* Front */}
               <div
-                className="absolute w-full h-full rounded-2xl p-8 flex flex-col items-center justify-center bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] text-white group-hover:border-white/30 group-hover:shadow-[0_8px_32px_0_rgba(99,102,241,0.2)] transition-all"
+                className="absolute w-full h-full rounded-2xl p-8 flex flex-col items-center justify-center bg-white/10 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] text-white"
                 style={{ backfaceVisibility: 'hidden' }}
+                aria-hidden={isFlipped}
               >
-                {/* Category badge (adult chrome — hidden for pre-readers) */}
-                {!preReader && (
-                  <span className="absolute top-4 right-4 text-xs font-bold tracking-wider text-indigo-200/70 uppercase border border-indigo-200/20 px-2 py-1 rounded-full">
-                    {currentCard.category}
-                  </span>
-                )}
-
                 {preReader ? (
-                  <div className="flex flex-col items-center justify-center gap-4 text-center">
-                    <LuminaPicture set={pictures} word={currentCard.term.toLowerCase()} emoji={cardEmoji} emojiSize="text-[6rem] leading-none" className="h-40 w-60" moves={!isFlipped && 'by-itself'} />
-                    <h2 className="text-3xl font-bold select-none">{currentCard.term}</h2>
-                    <span className="text-2xl animate-bounce" aria-hidden title="Tap the card">👆</span>
-                  </div>
+                  <LuminaReadAloud
+                    iconOnly
+                    size="lg"
+                    accent="cyan"
+                    className="scale-150"
+                    aria-label="Hear it again"
+                    onClick={() => { SoundManager.tap(); sendText(askMsg, { silent: true }); }}
+                  />
                 ) : (
                   <>
-                    <h2 className="text-3xl font-bold text-center leading-tight select-none drop-shadow-md">
-                      {currentCard.term}
-                    </h2>
-                    <p className="absolute bottom-6 text-indigo-200/60 text-sm font-medium animate-pulse">
-                      Click to Reveal
-                    </p>
+                    {currentCard.category && (
+                      <span className="absolute top-4 right-4 text-xs font-bold tracking-wider text-indigo-200/70 uppercase border border-indigo-200/20 px-2 py-1 rounded-full">
+                        {currentCard.category}
+                      </span>
+                    )}
+                    <h2 className="text-3xl font-bold text-center leading-tight select-none drop-shadow-md">{currentCard.term}</h2>
+                    <p className="absolute bottom-6 text-indigo-200/70 text-sm font-medium">What does it mean?</p>
                   </>
                 )}
               </div>
 
-              {/* Back */}
               <div
-                className="absolute w-full h-full rounded-2xl p-8 flex flex-col items-center justify-center bg-indigo-950 border border-indigo-400/30 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] text-white"
-                style={{
-                  backfaceVisibility: 'hidden',
-                  transform: 'rotateY(180deg)'
-                }}
+                className="absolute w-full h-full rounded-2xl p-8 flex flex-col items-center justify-center gap-4 bg-indigo-950 border border-indigo-400/30 shadow-[0_8px_32px_0_rgba(0,0,0,0.36)] text-white text-center"
+                style={{ backfaceVisibility: 'hidden', transform: 'rotateY(180deg)' }}
+                aria-hidden={!isFlipped}
               >
                 {preReader ? (
-                  <div className="flex flex-col items-center justify-center gap-4 text-center">
+                  <>
                     <div className="flex items-center gap-3">
-                      <LuminaPicture set={pictures} word={currentCard.term.toLowerCase()} emoji={cardEmoji} emojiSize="text-4xl" className="h-20 w-28" />
+                      <LuminaPicture set={pictures} word={currentCard.term.toLowerCase()} emoji={cardEmoji} emojiSize="text-5xl" className="h-24 w-32" moves={isFlipped && 'by-itself'} />
                       <span className="text-2xl font-bold">{currentCard.term}</span>
-                      <LuminaReadAloud
-                        iconOnly
-                        size="md"
-                        accent="cyan"
-                        aria-label="Hear this card again"
-                        onClick={(e?: React.MouseEvent) => {
-                          e?.stopPropagation();
-                          SoundManager.tap();
-                          sendText(cardReadAloudMsg, { silent: true });
-                        }}
-                      />
                     </div>
-                    <p className="text-2xl font-medium leading-snug select-none">
-                      {currentCard.definition}
-                    </p>
-                  </div>
+                    <p className="text-xl font-medium leading-snug select-none">{currentCard.definition}</p>
+                  </>
                 ) : (
                   <>
-                    <h3 className="text-xl text-indigo-300 font-semibold mb-3 uppercase tracking-wide text-xs">
-                      Answer
-                    </h3>
-                    <p className="text-2xl font-medium text-center leading-snug select-none drop-shadow-sm">
-                      {currentCard.definition}
-                    </p>
+                    <span className="text-xl font-bold text-indigo-200">{currentCard.term}</span>
+                    <p className="text-2xl font-medium leading-snug select-none drop-shadow-sm">{currentCard.definition}</p>
                   </>
                 )}
               </div>
             </div>
           </div>
 
-          {/* Controls */}
-          {!isFlipped ? (
-            <div className="h-24 flex items-center justify-center text-slate-400 text-sm">
-              {!preReader && 'Flip the card to reveal options'}
-            </div>
-          ) : (
-            <div className="flex gap-6 h-24 items-center justify-center animate-slide-in">
-              <button
-                onClick={() => handleNextCard(false)}
-                disabled={direction !== null}
-                className="flex flex-col items-center gap-2 group focus:outline-none"
-                aria-label="I don't know this yet"
-              >
-                <div className="w-16 h-16 rounded-full bg-red-500/10 border-2 border-red-500 text-red-500 flex items-center justify-center transition-all duration-200 group-hover:bg-red-500 group-hover:text-white group-active:scale-95">
-                  <X size={32} />
-                </div>
-                {/* Text sublabels — adult chrome, hidden for pre-readers */}
-                {!preReader && <span className="text-xs font-semibold text-red-400 uppercase tracking-wider group-hover:text-red-300">Study Again</span>}
-                {!preReader && <span className="text-[10px] text-slate-500 hidden md:block">Left Arrow</span>}
-              </button>
-
-              <div className="w-px h-12 bg-slate-700/50"></div>
-
-              <button
-                onClick={() => handleNextCard(true)}
-                disabled={direction !== null}
-                className="flex flex-col items-center gap-2 group focus:outline-none"
-                aria-label="I know this"
-              >
-                <div className="w-16 h-16 rounded-full bg-emerald-500/10 border-2 border-emerald-500 text-emerald-500 flex items-center justify-center transition-all duration-200 group-hover:bg-emerald-500 group-hover:text-white group-active:scale-95">
-                  <Check size={32} />
-                </div>
-                {!preReader && <span className="text-xs font-semibold text-emerald-400 uppercase tracking-wider group-hover:text-emerald-300">Got It</span>}
-                {!preReader && <span className="text-[10px] text-slate-500 hidden md:block">Right Arrow</span>}
-              </button>
+          {/* The choices: always tappable until one is chosen, even while the tutor talks. */}
+          {choices.length > 0 && (
+            <div className={preReader ? 'grid grid-cols-3 gap-4 w-full max-w-lg' : 'flex flex-col gap-3 w-full max-w-md'} role="group" aria-label="Choices">
+              {choices.map((c, i) => (
+                <LuminaAnswerChoice
+                  key={c.id}
+                  data-choice={c.id}
+                  state={stateOf(c)}
+                  disabled={answered}
+                  onClick={() => choose(c)}
+                  aria-label={preReader ? `Picture ${i + 1}` : c.definition}
+                  className={preReader ? 'p-3 flex items-center justify-center min-h-32' : 'p-4 text-base text-slate-100'}
+                >
+                  {preReader
+                    ? <LuminaPicture set={pictures} word={c.term.toLowerCase()} emoji={c.cardEmoji || '⭐'} emojiSize="text-6xl" className="h-24 w-24" />
+                    : c.definition}
+                </LuminaAnswerChoice>
+              ))}
             </div>
           )}
 
-          {/* Progress (adult chrome — hidden for pre-readers) */}
+          {(missed || choices.length === 0) && (
+            <LuminaButton
+              onClick={goNext}
+              tone="primary"
+              aria-label="Next card"
+              className="h-16 px-8 rounded-full text-lg font-bold flex items-center gap-2"
+            >
+              {!preReader && 'Next'}
+              <ArrowRight size={28} />
+            </LuminaButton>
+          )}
+
           {!preReader && (
-            <div className="flex flex-col items-center gap-2 mt-4">
-              <div className="flex items-center gap-1.5 p-2 rounded-full bg-slate-900/40 backdrop-blur-md border border-white/5">
-                {Array.from({ length: deck.length }).map((_, i) => {
-                  const isPast = i < currentCardIndex;
-                  const isCurrent = i === currentCardIndex;
-                  const result = results[i];
-
-                  let statusClasses = 'w-2 bg-slate-700/50';
-
-                  if (isCurrent) {
-                    statusClasses = 'w-8 bg-white shadow-[0_0_10px_rgba(255,255,255,0.5)]';
-                  } else if (isPast) {
-                    if (result === true) {
-                      statusClasses = 'w-2 bg-emerald-500 shadow-[0_0_5px_rgba(16,185,129,0.4)]';
-                    } else if (result === false) {
-                      statusClasses = 'w-2 bg-red-500 shadow-[0_0_5px_rgba(239,68,68,0.4)]';
-                    } else {
-                      statusClasses = 'w-2 bg-slate-500';
-                    }
-                  }
-
-                  return (
-                    <div
-                      key={i}
-                      className={`h-2 rounded-full transition-all duration-500 ease-out ${statusClasses}`}
-                    />
-                  );
-                })}
-              </div>
-              <span className="text-[10px] uppercase tracking-widest text-slate-500 font-medium">
-                {currentCardIndex + 1} / {deck.length}
-              </span>
-            </div>
+            <span className="text-[10px] uppercase tracking-widest text-slate-500 font-medium">
+              {pos + 1} / {queue.length}
+            </span>
           )}
         </div>
       </div>
     );
   }
 
-  // Summary Screen
   if (phase === 'summary') {
     if (preReader) {
-      // Wordless celebration + a big replay button (no percentage/accuracy ledger).
       return (
         <div className={`w-full max-w-lg mx-auto px-6 py-12 ${className || ''}`}>
           <div className="flex flex-col items-center text-center gap-8">
             <div className="text-7xl" role="status" aria-label="All done">🎉</div>
             <button
-              onClick={handleShuffle}
+              onClick={() => restart(true)}
               aria-label="Play again"
               className="w-20 h-20 rounded-full bg-indigo-500/15 border-2 border-indigo-400 text-indigo-300 flex items-center justify-center hover:bg-indigo-500/30 active:scale-95 transition-all"
             >
@@ -436,44 +353,28 @@ const FlashcardDeck: React.FC<FlashcardDeckProps> = ({ data, className, instance
       );
     }
 
-    const total = stats.correct + stats.incorrect;
-    const percentage = total > 0 ? Math.round((stats.correct / total) * 100) : 0;
+    const firstTry = answers.filter(a => a.attempt === 1 && a.correct).length;
+    const missedTerms = Array.from(new Set(answers.filter(a => a.attempt === 1 && !a.correct).map(a => a.term)));
 
     return (
       <div className={`w-full max-w-lg mx-auto px-6 py-12 ${className || ''}`}>
         <div className="flex flex-col items-center text-center">
-          <h2 className="text-3xl font-bold text-white mb-8">Session Complete!</h2>
-
-          <div className="grid grid-cols-2 gap-4 w-full mb-8">
-            <LuminaPanel className="p-6 rounded-2xl flex flex-col items-center">
-              <AlertCircle className="text-yellow-400 mb-2" size={32} />
-              <span className="text-3xl font-bold text-white">{percentage}%</span>
-              <span className="text-slate-400 text-sm">Accuracy</span>
-            </LuminaPanel>
-            <LuminaPanel className="p-6 rounded-2xl flex flex-col items-center">
-              <Check className="text-emerald-400 mb-2" size={32} />
-              <span className="text-3xl font-bold text-white">{stats.correct}/{total}</span>
-              <span className="text-slate-400 text-sm">Correct Cards</span>
-            </LuminaPanel>
-          </div>
-
-          <div className="flex flex-col gap-3 w-full">
-            <LuminaButton
-              onClick={handleShuffle}
-              tone="primary"
-              className="w-full py-4 h-auto rounded-xl font-bold text-lg flex items-center justify-center gap-2"
-            >
-              <Shuffle size={20} />
-              Shuffle & Review Again
-            </LuminaButton>
-            <LuminaButton
-              onClick={() => setPhase('ready')}
-              tone="subtle"
-              className="w-full py-4 h-auto rounded-xl font-bold text-lg"
-            >
-              Back to Start
-            </LuminaButton>
-          </div>
+          <h2 className="text-3xl font-bold text-white mb-8">Deck done</h2>
+          <LuminaPanel className="p-6 rounded-2xl flex flex-col items-center w-full mb-6">
+            <span className="text-3xl font-bold text-white">{firstTry} / {deck.length}</span>
+            <span className="text-slate-400 text-sm">right the first time</span>
+          </LuminaPanel>
+          {missedTerms.length > 0 && (
+            <p className="text-slate-300 mb-8">Practise again: {missedTerms.join(', ')}</p>
+          )}
+          <LuminaButton
+            onClick={() => restart(true)}
+            tone="primary"
+            className="w-full py-4 h-auto rounded-xl font-bold text-lg flex items-center justify-center gap-2"
+          >
+            <Shuffle size={20} />
+            Shuffle and go again
+          </LuminaButton>
         </div>
       </div>
     );

@@ -11,10 +11,8 @@ import React from 'react';
 import { render, screen, fireEvent, cleanup } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 
+// The card speaks through the grid's tutor line (ConceptCardGrid owns useLuminaAI), passed in as `sendText`.
 const sendText = vi.fn<(m: string, opts?: unknown) => void>();
-vi.mock('../hooks/useLuminaAI', () => ({
-  useLuminaAI: () => ({ sendText, isConnected: true }),
-}));
 
 // vi.hoisted: the SoundManager mock reads these EAGERLY when the factory runs at
 // import, so they must exist before hoisting (a plain top-level const is in the TDZ).
@@ -58,7 +56,7 @@ describe('ConceptCard @ PRE (kindergarten)', () => {
   afterEach(() => cleanup());
 
   it('renders an emoji face + title and hides adult chrome', () => {
-    render(<ConceptCard data={makeCard()} index={0} totalCards={3} />);
+    render(<ConceptCard data={makeCard()} index={0} totalCards={3} sendText={sendText} />);
     expect(shownText(document.body)).toContain('🐱');
     expect(screen.queryByText(/Exhibit 0/i)).toBeNull();
     expect(screen.queryByText(/Flip to Analyze/i)).toBeNull();
@@ -68,7 +66,7 @@ describe('ConceptCard @ PRE (kindergarten)', () => {
   });
 
   it('flipping reads the card aloud (name + definition + curiosity note)', () => {
-    render(<ConceptCard data={makeCard()} index={0} totalCards={3} />);
+    render(<ConceptCard data={makeCard()} index={0} totalCards={3} sendText={sendText} />);
     expect(readAloud()).toHaveLength(0); // nothing on mount
     fireEvent.click(screen.getAllByText('Cat')[0]); // tap the card face → flip
     expect(toggle).toHaveBeenCalled();
@@ -79,7 +77,7 @@ describe('ConceptCard @ PRE (kindergarten)', () => {
   });
 
   it('the 🔊 button replays the read-aloud WITHOUT closing the card', () => {
-    render(<ConceptCard data={makeCard()} index={0} totalCards={3} />);
+    render(<ConceptCard data={makeCard()} index={0} totalCards={3} sendText={sendText} />);
     toggle.mockClear();
     fireEvent.click(screen.getByLabelText('Hear this card again'));
     expect(readAloud()).toHaveLength(1); // replayed
@@ -93,7 +91,7 @@ describe('ConceptCard standard (reader grade)', () => {
   afterEach(() => cleanup());
 
   it('keeps the Exhibit chrome + fires [CARD_FLIPPED] (not the read-aloud) at grade 3', () => {
-    render(<ConceptCard data={makeCard({ gradeLevel: '3' })} index={0} totalCards={3} />);
+    render(<ConceptCard data={makeCard({ gradeLevel: '3' })} index={0} totalCards={3} sendText={sendText} />);
     expect(screen.getByText(/Exhibit 01/i)).toBeTruthy();
     expect(screen.getByText(/Flip to Analyze/i)).toBeTruthy();
     fireEvent.click(screen.getByText(/Flip to Analyze/i)); // flip

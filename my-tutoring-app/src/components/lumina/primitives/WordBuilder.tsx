@@ -73,6 +73,7 @@ import PhaseSummaryPanel, { type PhaseResult } from '../components/PhaseSummaryP
 import { phaseResultsFromSummary, practiceScore } from '../hooks/usePhaseResults';
 import type { WordBuilderData } from '../types';
 import WordBuildAffix from './visual-primitives/literacy/WordBuildAffix';
+import { LuminaIcon } from '../ui';
 
 // ============================================================================
 // Props
@@ -289,7 +290,7 @@ function SpokenWordBuilderSurface({ data, className, runtimePlanItemId }: WordBu
           <LuminaCardTitle className="text-lg">{title}</LuminaCardTitle>
           {!showSummary && (
             <LuminaBadge accent={meta.accent} className="text-xs">
-              {meta.icon} {meta.badge}
+              <LuminaIcon text={meta.icon} /> {meta.badge}
             </LuminaBadge>
           )}
         </div>

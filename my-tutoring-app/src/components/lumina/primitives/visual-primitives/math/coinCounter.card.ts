@@ -2,9 +2,9 @@
  * coin-counter's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `coinCounter.boss.ts`.
  * A total, the group worth more and the change are each one sayable answer: the learner says it (the tutor judges the
- * words against the key) or types or taps it and presses Check (the activity checks it), so count-mixed, compare and
+ * words against the key) or types it and presses Check, or taps it (the activity checks the tap at once), so count-mixed, compare and
  * make-change are SAY_OR_SHOW. count-like is too, from Grade 2; in Kindergarten and Grade 1 tapping every coin is part
- * of the answer, so those items have no key and are only shown. Identify is a tap and Check. The builds are boards.
+ * of the answer, so those items have no key and are only shown. Identify is a tap. The builds are boards.
  */
 import { defineCard, SAY_OR_SHOW, SPOKEN_AUDIO, TAP_ONE } from '../../../components/live-activity/boss';
 
@@ -38,7 +38,7 @@ export const COIN_MISSES = {
   'fewest-coins': BUILD,
 } as const satisfies Record<string, readonly CoinMiss[]>;
 
-const MAKE = 'taps coins to add them (a tap on one takes it out), then presses Check';
+const MAKE = 'taps coins to add them (a tap on one takes it out); the right amount checks itself, and a wrong one waits until they press Check';
 /** A said amount may instead be typed: one sentence for both modes. */
 const TYPE_IT = 'may instead type it and press Check';
 
@@ -46,13 +46,13 @@ export const coinCounterCard = defineCard<CoinMiss>({
   id: 'coin-counter',
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3'],
   modes: {
-    identify: { ...TAP_ONE, moves: 'taps a coin, then presses Check', misses: COIN_MISSES.identify },
+    identify: { ...TAP_ONE, moves: 'taps a coin (the tap is the answer)', misses: COIN_MISSES.identify },
     'count-like': { ...SAY_OR_SHOW,
       moves: 'in Kindergarten taps each coin once (the count checks itself); in Grade 1 taps each coin once, then types '
         + 'the total and presses Check; from Grade 2 may instead type it and press Check',
       misses: COIN_MISSES['count-like'] },
     'count-mixed': { ...SAY_OR_SHOW, moves: TYPE_IT, misses: COIN_MISSES['count-mixed'] },
-    compare: { ...SAY_OR_SHOW, moves: 'may instead tap a group or They\'re Equal, then press Check', misses: COIN_MISSES.compare },
+    compare: { ...SAY_OR_SHOW, moves: 'may instead tap a group or They\'re Equal (the tap is the answer)', misses: COIN_MISSES.compare },
     'make-amount': { answer: 'manipulate', judge: 'activity', flow: 'board', moves: MAKE, misses: COIN_MISSES['make-amount'] },
     'show-amount': { answer: 'build', judge: 'activity', flow: 'board',
       moves: 'taps bins to put coins on the tray (a tap on one takes it off), then presses I\'m done',

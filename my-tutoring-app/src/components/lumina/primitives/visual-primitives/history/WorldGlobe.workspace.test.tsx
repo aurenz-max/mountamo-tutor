@@ -79,13 +79,17 @@ it('fly_in: a right stop is not the answer, and Try again starts from the last r
   expect(h.evidence()).toBe('correct');
 });
 
-it('neighbors: Try again keeps the right ones and drops the one that does not touch', () => {
+it('neighbors: a wrong set waits for Check; Try again keeps the right ones; a right set checks itself', async () => {
   const h = mount({ type: 'neighbors', scope: SA, targetId: 'CHL' });
-  h.touch('PER'); h.touch('BRA'); h.press('Check');
+  h.touch('PER'); h.touch('BRA');
+  await act(() => new Promise(r => setTimeout(r, 700)));
+  expect(h.evidence()).toBe('unknown');
+  h.press('Check');
   expect(h.evidence()).toBe('incorrect');
   h.dispatch('retry');
   expect(screen.getByText('Chosen: Peru')).toBeTruthy();
-  h.touch('ARG'); h.touch('BOL'); h.press('Check');
+  h.touch('ARG'); h.touch('BOL');
+  await act(() => new Promise(r => setTimeout(r, 700)));
   expect(h.evidence()).toBe('correct');
 });
 

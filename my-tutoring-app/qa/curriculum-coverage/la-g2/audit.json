@@ -132,7 +132,7 @@
    "skill": "LA001-05 Reading Fluency",
    "family": "P06",
    "route": "specialist",
-   "target": "read-aloud-studio accuracy, expression; reading-repair-studio notice_and_repair",
+   "target": "read-aloud-studio accuracy, expression; read-aloud-studio repair",
    "level": 1,
    "why": "service/manifest/catalog/literacy.ts."
   },
@@ -142,7 +142,7 @@
    "skill": "LA001-05 Reading Fluency",
    "family": "P06",
    "route": "specialist",
-   "target": "read-aloud-studio accuracy, expression; reading-repair-studio notice_and_repair",
+   "target": "read-aloud-studio accuracy, expression; read-aloud-studio repair",
    "level": 1,
    "why": "service/manifest/catalog/literacy.ts."
   },
@@ -152,7 +152,7 @@
    "skill": "LA003-03 Oral Language Proficiency",
    "family": "P06",
    "route": "specialist",
-   "target": "read-aloud-studio accuracy, expression; reading-repair-studio notice_and_repair",
+   "target": "read-aloud-studio accuracy, expression; read-aloud-studio repair",
    "level": 1,
    "why": "service/manifest/catalog/literacy.ts."
   },
@@ -722,7 +722,7 @@
    "evidence": "Accuracy, rate and prosody from the recording",
    "access": "spoken",
    "route": "specialist",
-   "target": "read-aloud-studio accuracy, expression; reading-repair-studio notice_and_repair",
+   "target": "read-aloud-studio accuracy, expression; read-aloud-studio repair",
    "executor": null,
    "level": 1,
    "why": "service/manifest/catalog/literacy.ts."

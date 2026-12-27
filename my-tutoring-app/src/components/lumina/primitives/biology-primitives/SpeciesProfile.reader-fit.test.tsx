@@ -22,6 +22,10 @@ vi.mock('../../hooks/useLuminaAI', () => ({
 vi.mock('../../utils/SoundManager', () => ({
   SoundManager: new Proxy({}, { get: () => vi.fn() }),
 }));
+const submitResult = vi.fn();
+vi.mock('../../evaluation', () => ({
+  usePrimitiveEvaluation: () => ({ submitResult, hasSubmitted: false }),
+}));
 
 import SpeciesProfile, { type SpeciesProfileData } from './SpeciesProfile';
 
@@ -146,11 +150,14 @@ describe('SpeciesProfile — band contract rule 7 (no adult chrome at K-2)', () 
 });
 
 describe('SpeciesProfile — sizes are comparisons, not numbers, at K-2', () => {
-  it('drops the raw metric value and keeps the child-scale comparison', () => {
+  it('drops the raw metric value and keeps the child-scale comparison (the height once the child has sized it up)', () => {
     const { container } = render(<SpeciesProfile data={kData()} />);
     expect(container.textContent).not.toMatch(/300 to 600 kilograms/);
     expect(container.textContent).not.toMatch(/1\.3 to 1\.6 meters/);
     expect(container.textContent).toMatch(/Heavier than a grand piano/);
+    expect(container.textContent).not.toMatch(/As tall as a kitchen counter/);
+    fireEvent.keyDown(screen.getByRole('slider'), { key: 'Enter' });
+    expect(container.textContent).not.toMatch(/1\.3 to 1\.6 meters/);
     expect(container.textContent).toMatch(/As tall as a kitchen counter/);
   });
 

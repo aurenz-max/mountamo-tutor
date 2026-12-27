@@ -73,7 +73,7 @@ const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []
 const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
 const enter = (h: WorkspaceHarness, item: CspItem, work: ReturnType<typeof cspHarnessAnswers>['correct']) => {
   for (const l of cspTaps(item, work)) h.press(l);
-  h.press(/Check/); h.settle();
+  h.finishWork(/Check/);
 };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 
@@ -222,7 +222,7 @@ it('critical_path: adding every job is added_all; trace_chains and week_blocks d
   seam.evaluationContext = { lesson: 'test' };
   const h = mount('critical_path');
   expect(levers(h).map(([id]) => id)).toEqual([TRACE_CHAINS_LEVER, WEEK_BLOCKS_LEVER, FEWER_JOBS_LEVER]);
-  h.press('11 weeks'); h.press(/Check Answer/); h.settle();
+  h.press('11 weeks'); h.settle();
   expect(last(h)).toMatchObject({ correct: false, miss: 'added_all' });
   expect(nextLever(h.state().task!.workspace!.levers!, 'added_all')).toBe(TRACE_CHAINS_LEVER);
   expect(h.dispatch('pull_lever', { lever: TRACE_CHAINS_LEVER }).status).toBe('committed');

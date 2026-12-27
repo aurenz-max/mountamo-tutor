@@ -35,7 +35,7 @@
     "rhyme": true,
     "place": "meadow"
    },
-   "ask": "Cat, hat. Both end in at! Do they rhyme? Yes: Bunny. No: Bear.",
+   "ask": "Cat, hat. Do they rhyme? Yes: Bunny. No: Bear.",
    "goal": "Bunny nods: the two words rhyme.",
    "proof": [
     {

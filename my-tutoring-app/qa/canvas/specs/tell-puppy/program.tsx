@@ -35,7 +35,17 @@ function Display({ params, lumina }) {
   useHeard((text, done) => { if (!done) return; const k = named(text); if (k) tell(k, 'voice'); else setPuzzled(n => n + 1); });
   const last = told.length ? told[told.length - 1] : null;
   const brought = last ? last.k : null;
-  useEffect(() => { lumina.answer(THINGS[show].say); }, []);
+  // The wrong answers children give (principle 6: with three, the decisions model hears the said answer blind among
+  // them, beside the tutor): another picture on the cards, and for a colour and a thing, the wrong colour, the wrong
+  // thing, or the thing without its colour. For one thing alone, the kind of thing in place of its name.
+  const KIND = { ball: 'toy', cup: 'drink', shoe: 'sock', banana: 'fruit', apple: 'fruit', hat: 'head', bear: 'toy', robot: 'toy', spoon: 'fork' };
+  useEffect(() => {
+    const others = cards.filter(c => c !== show).map(c => ({ says: THINGS[c].words.length > 1 ? THINGS[c].say : THINGS[c].words[0][0], because: 'named another picture' }));
+    const two = THINGS[show].words.length > 1;
+    const more = two ? [{ says: THINGS[show].words[1][0], because: 'left out the colour' }]
+      : KIND[show] ? [{ says: KIND[show], because: 'said what kind of thing, not its name' }] : [];
+    lumina.answer(THINGS[show].say, [...others, ...more].filter(m => m.says !== THINGS[show].say).slice(0, 3));
+  }, []);
   useEffect(() => {
     lumina.goal(!!last && last.by === 'hand' && last.k === show);
     lumina.scene({ inTheWindow: THINGS[show].say, cards: cards.map(c => THINGS[c].say), puppyWasTold: told.length ? told.map(t => THINGS[t.k].say) : 'nothing yet', puppyIsHolding: brought ? THINGS[brought].say : 'nothing', wordsPuppyDidNotKnow: puzzled });

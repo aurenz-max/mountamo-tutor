@@ -216,7 +216,7 @@ export function LiveRuntimeSurface({ runtime, children, active = true, learnerPr
   const buttonDisabled = !!learnerProgress?.disabled, buttonItem = state.task?.itemId;
   useEffect(() => {
     if (buttonShown) runtime.trace.record({ stage: 'learner_progress', status: buttonDisabled ? 'button_disabled' : 'button_enabled',
-      reason: buttonDisabled ? 'The tutor is speaking; the button ignores clicks until its audio ends.' : undefined,
+      reason: buttonDisabled ? 'The host disabled the button.' : undefined,
       input: { type: progress, itemId: buttonItem } });
   }, [runtime, buttonShown, buttonDisabled, progress, buttonItem]);
   useEffect(() => {

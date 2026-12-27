@@ -15,6 +15,7 @@
  * `vocabularyExplorerLevers.ts`.
  */
 import React, { useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { VocabularyExplorerMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
@@ -235,6 +236,10 @@ const VocabularyExplorerSurface = ({ data, className, runtimePlanItemId }: Vocab
     }
     setWrongShown(true);
   };
+  // PRINCIPLES.md 2: a one-tap answer checks itself; a finished build that is right checks itself, and a wrong one
+  // waits for the child's Check (a wrong try is never judged automatically).
+  const oneTap = !!item && (item.kind !== 'match');
+  useCheckWhenDone({ work, finished: !!item && workComplete(item, work), right: !!item && (vocabCorrect(item, work)), judgeWrong: oneTap, closed, check });
 
   const metrics = (): VocabularyExplorerMetrics => {
     const firstTry = (kind: VocabKind) => {
@@ -531,7 +536,7 @@ const VocabularyExplorerSurface = ({ data, className, runtimePlanItemId }: Vocab
               )}
             </PipWorkspace>
 
-            {!revealed && (
+            {!revealed && !oneTap && (
               <div className="flex justify-center">
                 <LuminaActionButton action="check" disabled={closed || !workComplete(item, work)} onClick={check}>
                   {item.kind === 'match' ? 'Check Matches' : 'Check Answer'}

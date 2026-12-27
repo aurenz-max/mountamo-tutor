@@ -10,6 +10,7 @@
  * moves the item.
  */
 import React, { useState, useCallback, useLayoutEffect, useMemo, useRef, useEffect } from 'react';
+import { useCheckWhenDone } from '../../../hooks/useCheckWhenDone';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
@@ -41,6 +42,7 @@ import {
 } from './reactionLabLevers';
 import { reactionLabBoss } from './reactionLab.boss';
 import { GlassShine } from './GlassShine';
+import { LuminaIcon } from '../../../ui';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -270,7 +272,7 @@ const ParticleView: React.FC<{
   return (
     <div className="bg-slate-800/30 rounded-xl p-4 border border-white/5 space-y-3" data-lever="particle-view">
       <div className="flex items-center gap-2 mb-2">
-        <span className="text-sm">🔬</span>
+        <span className="text-sm"><LuminaIcon text="🔬" /></span>
         <span className="text-slate-300 text-sm font-medium">Particle View</span>
       </div>
       <div className="flex items-center justify-around gap-4">
@@ -293,7 +295,7 @@ const SignsLegend: React.FC = () => (
     <div className="flex flex-wrap gap-2">
       {SIGN_LEGEND.map(l => (
         <span key={l.sign} className="text-xs text-slate-300 bg-white/5 border border-white/10 rounded-full px-2 py-1">
-          <span aria-hidden="true">{l.emoji}</span> {l.label}
+          <span aria-hidden="true"><LuminaIcon text={l.emoji} /></span> {l.label}
         </span>
       ))}
     </div>
@@ -484,6 +486,8 @@ const ReactionLabSurface = ({ data, className, runtimePlanItemId }: ReactionLabP
     setWrongPick(choice);
     editLevers((s) => ({ picked: [...s.picked, choice] }));
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: choice, finished: choice !== null, judgeWrong: true, closed: !currentItem || solvedNow || wrongPick !== null || learnerBlocked() || hasSubmittedEvaluation, check: handleCheckChallenge });
 
   // ── The scored session (under a lesson's evaluation provider only) ──
   const buildMetrics = (): ReactionLabMetrics => {
@@ -577,7 +581,7 @@ const ReactionLabSurface = ({ data, className, runtimePlanItemId }: ReactionLabP
     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
       {substances.map(sub => (
         <div key={sub.id} className="rounded-lg border p-3 text-center bg-white/5 border-white/10">
-          <div className="text-xl mb-1">{STATE_EMOJIS[sub.state] || '🧪'}</div>
+          <div className="text-xl mb-1"><LuminaIcon text={STATE_EMOJIS[sub.state] || '🧪'} /></div>
           <div className="text-slate-200 text-xs font-medium">{sub.name}</div>
           {sub.formula && gradeBand !== 'K-2' && <div className="text-slate-500 text-[10px] font-mono">{sub.formula}</div>}
           <div className="text-slate-600 text-[10px]">{sub.amount}</div>
@@ -630,7 +634,7 @@ const ReactionLabSurface = ({ data, className, runtimePlanItemId }: ReactionLabP
       </div>
       {!animating && reaction.energyChange !== 'neutral' && (
         <div className={`text-center text-xs ${reaction.energyChange === 'exothermic' ? 'text-red-400' : 'text-blue-400'}`}>
-          {reaction.energyChange === 'exothermic' ? '🔥 Exothermic — released heat' : '❄️ Endothermic — absorbed heat'}
+          <LuminaIcon text={reaction.energyChange === 'exothermic' ? '🔥 Exothermic — released heat' : '❄️ Endothermic — absorbed heat'} />
         </div>
       )}
     </div>
@@ -682,11 +686,6 @@ const ReactionLabSurface = ({ data, className, runtimePlanItemId }: ReactionLabP
             ) : (
               <div className="flex gap-2 max-w-sm mx-auto">{choices.map(c => choiceButton(c, false))}</div>
             )}
-            <Button variant="ghost" className="bg-white/5 border border-white/20 hover:bg-white/10 text-slate-200"
-              onClick={handleCheckChallenge}
-              disabled={choice === null || wrongPick !== null || hasSubmittedEvaluation || progress.canAttempt === false}>
-              Check Answer
-            </Button>
           </>
         )}
         {solvedNow && (
@@ -730,7 +729,7 @@ const ReactionLabSurface = ({ data, className, runtimePlanItemId }: ReactionLabP
             {showSafetyBadge && (
               <Badge className={`text-xs cursor-pointer ${SAFETY_CONFIG[experiment.safetyLevel].bg} ${SAFETY_CONFIG[experiment.safetyLevel].color}`}
                 onClick={() => setSafetyViewed(true)}>
-                {SAFETY_CONFIG[experiment.safetyLevel].emoji} {SAFETY_CONFIG[experiment.safetyLevel].label}
+                <LuminaIcon text={SAFETY_CONFIG[experiment.safetyLevel].emoji} /> {SAFETY_CONFIG[experiment.safetyLevel].label}
               </Badge>
             )}
           </div>

@@ -42,7 +42,7 @@ const mount = (mode: string, extra: TimeSequencerChallenge[] = []) => {
 const q = (h: WorkspaceHarness, sel: string) => Array.from(h.view.container.querySelectorAll(sel));
 const levers = (h: WorkspaceHarness) => (h.state().task!.workspace!.levers ?? []).map(l => [l.id, l.pulled]);
 const attempts = (h: WorkspaceHarness) => h.state().task!.workspace!.attempts;
-const check = (h: WorkspaceHarness) => h.press(/check/i);
+const check = (h: WorkspaceHarness) => (h.settle(0), h.pressIfShown(/check/i));
 const onScreen = (h: WorkspaceHarness) => String(h.state().task!.demand.onScreen ?? '');
 const snapshot = (h: WorkspaceHarness) => ({ demand: JSON.stringify(h.state().task!.demand), levers: levers(h),
   attempts: attempts(h).length, html: h.view.container.innerHTML });

@@ -21,7 +21,8 @@ beforeEach(() => { installRuntimeTimers(); });
 afterEach(() => { cleanup(); restoreRuntimeTimers(); });
 
 const flushScoring = () => act(async () => { for (let tick = 0; tick < 20; tick++) await Promise.resolve(); });
-const check = () => fireEvent.click(screen.getByRole('button', { name: 'Check Answer' }));
+/** A tapped answer checks itself (`useCheckWhenDone`): let its timer run. */
+const check = () => act(() => { vi.advanceTimersByTime(0); });
 
 const base = (over: Partial<CalendarExplorerChallenge>): CalendarExplorerChallenge => ({
   id: 'c1', type: 'identify', question: 'Calendar question', month: 3, year: 2025, correctAnswer: '11',

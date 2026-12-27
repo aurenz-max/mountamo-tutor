@@ -1,12 +1,12 @@
 'use client';
 
 import React, { useCallback, useState } from 'react';
+import { useCheckWhenDone } from '../../../../../hooks/useCheckWhenDone';
 import BlockShell from './BlockShell';
 import { SoundManager } from '../../../../../utils/SoundManager';
 import {
   LuminaSectionLabel,
   LuminaAnswerChoice,
-  LuminaActionButton,
   LuminaBadge,
   LuminaFeedbackCard,
   type AnswerChoiceState,
@@ -50,6 +50,8 @@ const VocabInContextBlock: React.FC<VocabInContextBlockProps> = ({
       setSelectedIndex(null);
     }
   }, [selectedIndex, answered, attempts, data, onAnswer]);
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedIndex, finished: selectedIndex !== null, judgeWrong: true, closed: answered, check: handleSubmit });
 
   return (
     <BlockShell innerRef={innerRef} blockId={data.id} label={data.label} accent="cyan">
@@ -96,13 +98,6 @@ const VocabInContextBlock: React.FC<VocabInContextBlockProps> = ({
           })}
         </div>
 
-        {!answered && (
-          <LuminaActionButton
-            action="check"
-            onClick={handleSubmit}
-            disabled={selectedIndex === null}
-          />
-        )}
 
         {answered && (
           <div className="flex items-center gap-2">

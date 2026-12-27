@@ -78,7 +78,7 @@
     "thirsty": true,
     "say": true
    },
-   "ask": "It is a hot day. What does Puppy need: food, water or a home? Give it to Puppy.",
+   "ask": "It is so hot! Food, water or a home?",
    "goal": "The water bowl is filled from the tap and the puppy has drunk.",
    "proof": [
     {

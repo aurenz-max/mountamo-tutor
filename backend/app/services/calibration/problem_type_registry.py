@@ -569,12 +569,6 @@ PROBLEM_TYPE_REGISTRY: Dict[str, Dict[str, PriorConfig]] = {
         "production":     PriorConfig(5.0, "Open production: SAY any real word that rhymes with the target"),
         "collection":     PriorConfig(6.5, "Open family construction: retain three distinct valid rhymes"),
     },
-    # L1 design prior only: cold reading plus independent monitoring/rereading.
-    # Catalog and renderer keep supportsEvaluation false; this metadata does
-    # not authorize scoring or establish child-voice judge calibration.
-    "reading-repair-studio": {
-        "notice_and_repair": PriorConfig(4.5, "Provisional local practice: check one's own cold reading against print and reread"),
-    },
     # DI port 2026-08-12 — the STRUCTURE changed, so the betas moved with it.
     # Every mode went from an ungraded button press (record, then self-rate 1-5)
     # to unaided spoken production judged word by word by the live tutor.
@@ -585,6 +579,9 @@ PROBLEM_TYPE_REGISTRY: Dict[str, Dict[str, PriorConfig]] = {
         "accuracy":   PriorConfig(3.0, "Production: decode a printed line COLD and read it aloud, every word in order"),
         "expression": PriorConfig(4.5, "Production: read back a modelled phrase — phrasing taught, words judged"),
         "dialogue":   PriorConfig(5.5, "Production: read back a modelled character line — voice taught, words judged"),
+        # From reading-repair-studio (2026-12-26, principle 6): a cold read the child checks against the print and
+        # repairs; the tutor judges every read and never names the wrong word.
+        "repair":     PriorConfig(4.0, "Production: read a printed line COLD, check it against the print, reread to fix a slip"),
     },
     "context-clues-detective": {
         "definition":      PriorConfig(1.5, "Definition: meaning stated directly in text"),

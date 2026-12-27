@@ -78,7 +78,7 @@ const text = (h: WorkspaceHarness) => h.view.container.textContent ?? '';
 const start = (h: WorkspaceHarness) => { h.press('Start the questions'); h.settle(); };
 const tap = (h: WorkspaceHarness, item: HowItem, ...choices: number[]) => {
   for (const c of choices) h.press(item.kind === 'sequence' ? cardText(steps, item, c) : choiceText(steps, item, c));
-  h.press(/Check Answer/); h.settle();
+  h.finishWork(/Check Answer/);
 };
 const flush = () => act(async () => { for (let i = 0; i < 20; i++) await Promise.resolve(); });
 

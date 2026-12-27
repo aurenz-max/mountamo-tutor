@@ -15,7 +15,8 @@
     "A toy let go half way stays on the floor there and can be picked up again.",
     "12-17: restyled onto the art kit (Art.Scene room with its window and light; every toy let go lands in an Art.Burst of dust, in the box or on the floor); goals and plays unchanged.",
     "2026-12-24: moved to the night look (deep backgrounds, bright same-colour outlines). Only the drawing changed; the task, sizes and touch areas are the same.",
-    "12-24: teddy, the car and the plant are the library drawings, the toy box is planked wood, the rug is a woven one. Only the drawing changed."
+    "12-24: teddy, the car and the plant are the library drawings, the toy box is planked wood, the rug is a woven one. Only the drawing changed.",
+    "2026-12-26 (PRINCIPLES.md 5): asks cut to Bedtime Bear's length (nine words at age 3, twelve at age 4). Only the words changed."
   ],
   "problems": [
     {
@@ -64,7 +65,7 @@
         ],
         "box": "left"
       },
-      "ask": "Teddy is far away! Put teddy in the toy box.",
+      "ask": "Teddy is far away! Put him in the box.",
       "goal": "The teddy bear is in the box.",
       "proof": [
         {

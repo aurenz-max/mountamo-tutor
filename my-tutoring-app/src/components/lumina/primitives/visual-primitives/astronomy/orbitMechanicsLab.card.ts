@@ -2,7 +2,7 @@
  * orbit-mechanics-lab's card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `orbitMechanicsLab.boss.ts`.
  * Every item is one closed choice keyed by code from the orbital physics: the learner says it (the tutor judges the
- * words against the key) or taps it and presses the check (the activity judges the tap), so every mode is SAY_OR_SHOW.
+ * words against the key) or taps it (the activity judges the tap at once), so every mode is SAY_OR_SHOW.
  */
 import type { OrbitMiss, OrbitMode } from './orbitWorkspace';
 import { defineCard, SAY_OR_SHOW, SPOKEN_AUDIO } from '../../../components/live-activity/boss';
@@ -15,15 +15,15 @@ export const ORBIT_MISSES: Record<OrbitMode, readonly OrbitMiss[]> = {
   circularize: ['other_circle', 'wrong_way', 'wrong_place'],
 };
 
-const TAP_CHOICE = 'may instead tap a choice and press Check Answer';
+const TAP_CHOICE = 'may instead tap a choice (the tap is the answer)';
 
 export const orbitMechanicsLabCard = defineCard<OrbitMiss>({
   id: 'orbit-mechanics-lab',
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
-    pick_speed: { ...SAY_OR_SHOW, moves: 'may instead tap a push and press Launch and check',
+    pick_speed: { ...SAY_OR_SHOW, moves: 'may instead tap a push (the tap is the answer)',
       misses: ORBIT_MISSES.pick_speed },
-    orbit_speed: { ...SAY_OR_SHOW, moves: 'may instead tap a rocket and press Check Answer',
+    orbit_speed: { ...SAY_OR_SHOW, moves: 'may instead tap a rocket (the tap is the answer)',
       misses: ORBIT_MISSES.orbit_speed },
     predict_burn: { ...SAY_OR_SHOW, moves: TAP_CHOICE, misses: ORBIT_MISSES.predict_burn },
     circularize: { ...SAY_OR_SHOW, moves: TAP_CHOICE, misses: ORBIT_MISSES.circularize },

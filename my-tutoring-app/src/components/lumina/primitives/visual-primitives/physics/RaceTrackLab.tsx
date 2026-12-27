@@ -21,7 +21,6 @@ import type { RaceTrackLabMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaButton,
   LuminaCard,
@@ -364,14 +363,16 @@ const RaceTrackLabSurface = ({ data, className, runtimePlanItemId }: RaceTrackLa
     setRan(true); setRunKey(k => k + 1);
   };
 
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
   const pick = (c: string) => {
     if (!item || revealed || waitingForRun || wrongPick !== null || learnerBlocked()) return;
     SoundManager.select();
     setChoice(c);
+    check(c);
   };
 
-  const check = () => {
-    if (!item || choice === null || revealed || waitingForRun || wrongPick !== null || learnerBlocked()) return;
+  const check = (choice: string) => {
+    if (!item || revealed || waitingForRun || wrongPick !== null || learnerBlocked()) return;
     const correct = raceCorrect(item, choice);
     progress.commitCheck(describeRaceWork(item, { choice }), correct, correct ? undefined : raceMiss(item, choice));
     if (correct) {
@@ -551,12 +552,6 @@ const RaceTrackLabSurface = ({ data, className, runtimePlanItemId }: RaceTrackLa
                 ))}
               </div>
             </PipWorkspace>
-
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={choice === null || closed} onClick={check}>Check Answer</LuminaActionButton>
-              </div>
-            )}
 
             {revealed && (
               <LuminaFeedbackCard status={solvedNow ? 'correct' : 'insight'} label={solvedNow ? undefined : 'The answer'}>

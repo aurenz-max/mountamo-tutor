@@ -20,7 +20,6 @@ import type { EnergyOfReactionsMetrics } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
 import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
 import {
-  LuminaActionButton,
   LuminaAnswerChoice,
   LuminaButton,
   LuminaCard,
@@ -291,10 +290,12 @@ const EnergyOfReactionsSurface = ({ data, className, runtimePlanItemId }: Energy
   };
 
   // ── Handlers ──
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
   const pick = (c: string) => {
     if (!item || revealed || wrongPick !== null || learnerBlocked()) return;
     SoundManager.select();
     setChoice(c);
+    check(c);
   };
 
   const run = () => {
@@ -303,8 +304,8 @@ const EnergyOfReactionsSurface = ({ data, className, runtimePlanItemId }: Energy
     setRan(true);
   };
 
-  const check = () => {
-    if (!item || choice === null || revealed || wrongPick !== null || learnerBlocked()) return;
+  const check = (choice: string) => {
+    if (!item || revealed || wrongPick !== null || learnerBlocked()) return;
     const correct = energyCorrect(item, choice);
     progress.commitCheck(describeEnergyWork(item, { choice }), correct, correct ? undefined : energyMiss(item, choice));
     if (correct) {
@@ -501,11 +502,6 @@ const EnergyOfReactionsSurface = ({ data, className, runtimePlanItemId }: Energy
               </div>
             </PipWorkspace>
 
-            {!revealed && (
-              <div className="flex justify-center">
-                <LuminaActionButton action="check" disabled={choice === null || closed} onClick={check}>Check Answer</LuminaActionButton>
-              </div>
-            )}
 
             {revealed && (
               <LuminaFeedbackCard status="correct">

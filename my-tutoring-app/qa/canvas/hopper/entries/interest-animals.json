@@ -1,0 +1,33 @@
+[
+ {
+  "id": "two-babies-grow",
+  "title": "Two Babies Grow",
+  "lane": "interest",
+  "topic": "animals",
+  "hook": "Does every baby animal look like its mum?",
+  "subject": "science",
+  "grades": [
+   "K",
+   "1",
+   "2"
+  ],
+  "modality": "place",
+  "idea": "All animals grow and change, but some babies look like their parents (a chick, a puppy) and some change shape completely on the way (a tadpole, a caterpillar).",
+  "hands": "Two nests side by side, each with an egg. The child taps Grow on one; the young animal grows a step, and the child drags the next picture card for the other animal into its row, then taps Grow to see if it was right. The two rows end with the grown-ups side by side.",
+  "draws": "Nearest are butterfly-life and frog-life (canvases, one animal each) and life-cycle-sequencer (native: put written stage cards in order). Comparing two cycles at once is the idea the single canvases leave out (CANVAS_SUBSTITUTION_QUEUE CS-30 names it as the next canvas).",
+  "ladder": [
+   "Chick and frog: which baby looks like its parent?",
+   "Puppy and butterfly: put the butterfly's next card after the egg",
+   "Same number of steps? Count both rows (said answer)",
+   "A new pair (turtle and mosquito): which one changes shape?"
+  ],
+  "miss": "Puts a little frog straight after the egg (skips the tadpole), or thinks the caterpillar is a different animal from the butterfly.",
+  "goal": "Each placed card matches the next stage in params for that animal; said answers on problems 1, 3 and 4 match the animal code marks as changing shape or the counts.",
+  "says": "Problem 1: 'the chick'; problem 3: a number; problem 4: 'the mosquito'.",
+  "homes": "Animals have life cycles; young animals are like and unlike their parents (K-2, in words; match to a published subskill before writing serves).",
+  "nearest": "butterfly-life, frog-life (canvases), life-cycle-sequencer (native)",
+  "size": "M",
+  "added": "2026-12-26",
+  "sketch": "<svg viewBox='0 0 240 160' fill='none' stroke='currentColor' stroke-width='1.5'><path d='M10 70 h220 M10 140 h220' stroke='#475569'/><ellipse cx='30' cy='56' rx='10' ry='13' fill='#fef3c7' stroke='none'/><circle cx='80' cy='54' r='14' fill='#fde047' stroke='none'/><rect x='118' y='36' width='34' height='30' rx='4' stroke-dasharray='4 3' stroke='#e2e8f0'/><circle cx='30' cy='126' r='9' fill='#a3a3a3' stroke='none' opacity='.6'/><path d='M66 126 c8 -8 20 -8 26 0 c-4 4 -10 6 -26 0z' fill='#4ade80' stroke='none'/><path d='M92 126 q10 6 16 -2' stroke='#4ade80' stroke-width='3'/><rect x='118' y='106' width='34' height='30' rx='4' stroke-dasharray='4 3' stroke='#e2e8f0'/><rect x='176' y='12' width='54' height='20' rx='10' fill='#0ea5e9' stroke='none'/><text x='190' y='26' fill='#f8fafc' stroke='none' font-size='10'>Grow</text></svg>"
+ }
+]

@@ -61,11 +61,11 @@ const mount = (mode: string, data: StoryMapData) =>
 const identify = (h: WorkspaceHarness, d: StoryMapData, names = d.elements.characters.map(c => c.name), settingId = 'correct') => {
   names.forEach(n => h.press(n));
   h.press(settingChoices(d).find(s => s.id === settingId)!.text);
-  h.press('Check Answers');
+  h.settle(600); h.pressIfShown('Check Answers');
 };
 const sequence = (h: WorkspaceHarness, d: StoryMapData, at: (e: StoryMapData['events'][number]) => string = e => e.arcPosition) => {
   eventBank(d).forEach(e => { h.press(e.text); h.touch(`zone-${at(e)}`); });
-  h.press('Check Sequence');
+  h.settle(600); h.pressIfShown('Check Sequence');
 };
 const advance = (h: WorkspaceHarness) => { h.dispatch('advance'); h.confirmVisible(); };
 
@@ -91,7 +91,7 @@ it.each(Object.keys(BY_MODE))('%s binds every phase with no scripted cue and no 
   if (mode === 'plot_diagram' || mode === 'heros_journey') {
     expect(h.state().task!.itemId).toBe('analyze');
     keyFree();
-    h.press('Character vs. Nature'); h.press('Check Answer'); advance(h);
+    h.press('Character vs. Nature'); h.settle(0); advance(h);
   }
   expect(h.state().status).toBe('completed');
   expect(seam.legacyAI).not.toHaveBeenCalled();
@@ -120,12 +120,12 @@ it('a wrong identify commits its miss, marks nothing, and Try again clears the p
   expect(h.state().task!.demand).toMatchObject({ learnerWork: 'No character picked yet. No setting picked yet.' });
   identify(h, d); advance(h);
   sequence(h, d); advance(h);
-  h.press('Character vs. Self'); h.press('Check Answer');
+  h.press('Character vs. Self'); h.settle(0);
   expect(JSON.stringify(h.state().task)).toContain('inside_outside');
   expect(h.view.container.textContent).not.toMatch(/correct answer is/i);
   h.dispatch('retry');
   expect(h.state().task!.demand).toMatchObject({ learnerWork: 'No conflict type picked yet' });
-  h.press('Character vs. Nature'); h.press('Check Answer'); advance(h);
+  h.press('Character vs. Nature'); h.settle(0); advance(h);
   expect(h.state().status).toBe('completed');
   expect(seam.submit).toHaveBeenCalledOnce();
   const [, , metrics, work, , evidence] = seam.submit.mock.calls[0];

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState } from 'react';
+import { useCheckWhenDone } from '../../hooks/useCheckWhenDone';
 import { TrueFalseProblemData, VisualObjectCollection, VisualComparisonData, LetterTracingData, LetterPictureData, AlphabetSequenceData, RhymingPairsData, SightWordCardData, SoundSortData } from '../../types';
 import { ObjectCollection, ComparisonPanel, LetterPicture, AlphabetSequence, RhymingPairs, SightWordCard, SoundSort } from '../visual-primitives';
 import { LetterTracing } from '../LetterTracing';
@@ -108,6 +109,8 @@ export const TrueFalseProblem: React.FC<TrueFalseProblemProps> = ({ data }) => {
       }
     );
   };
+  // A tapped choice is the answer: it checks itself, with no Check button to press (PRINCIPLES.md 2).
+  useCheckWhenDone({ work: selectedAnswer, finished: selectedAnswer !== null, judgeWrong: true, closed: isSubmitted || hasSubmittedEvaluation, check: handleSubmit });
 
   const handleReset = () => {
     setSelectedAnswer(null);
@@ -191,15 +194,7 @@ export const TrueFalseProblem: React.FC<TrueFalseProblemProps> = ({ data }) => {
 
       {/* Action Area */}
       <div className="flex flex-col items-center">
-        {!isSubmitted ? (
-          <LuminaActionButton
-            action="check"
-            disabled={selectedAnswer === null}
-            onClick={handleSubmit}
-          >
-            Verify Answer
-          </LuminaActionButton>
-        ) : (
+        {isSubmitted && (
           <div className="w-full space-y-4">
             <LuminaFeedbackCard
               status={isCorrect ? 'correct' : 'insight'}

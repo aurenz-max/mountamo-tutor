@@ -1,11 +1,15 @@
 'use client';
 
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Bug, ChevronDown, Lock } from 'lucide-react';
 import { Card } from '../../ui/card';
-import { Button } from '../../ui/button';
-import { KaTeX, MixedContent } from './annotated-example/StepContentRenderer';
+import { LuminaAnswerChoice, LuminaButton } from '../ui';
+import { useLuminaAI } from '../hooks/useLuminaAI';
+import { SoundManager } from '../utils/SoundManager';
+import { usePrimitiveEvaluation, type AnnotatedExampleMetrics, type PrimitiveEvaluationResult } from '../evaluation';
+import { fadedSteps, withLastMoveQuestion, type StepPick } from './annotated-example/fadedSteps';
+import { KaTeX, MixedContent, type StepAttempt } from './annotated-example/StepContentRenderer';
 import { RichStepCard } from './annotated-example/RichStepCard';
 import { InsetRenderer, isGateableInset } from './problem-primitives/insets/InsetRenderer';
 import type {
@@ -20,9 +24,11 @@ import type {
 //
 // The orchestrator authors the problem upstream and the pipeline hydrates
 // the worked solution before mount. The primitive renders the example with
-// annotation layers and challenger gates. Practice on a sibling problem
-// lives in the standalone `PracticeProblem` primitive — this component is
-// pure Watch.
+// annotation layers and challenger gates. It is a faded worked example
+// (PRINCIPLES.md principle 1): the last step (the last two from five steps)
+// stays hidden until the child picks it from the example's own steps
+// (`annotated-example/fadedSteps.ts`); the pick judges itself and is
+// recorded. Practice on a sibling problem lives in `PracticeProblem`.
 // ═══════════════════════════════════════════════════════════════════════
 
 interface AnnotatedExampleProps {
@@ -44,9 +50,85 @@ const AnnotatedExampleSession: React.FC<AnnotatedExampleProps> = ({ data, classN
   const reportCompletion = useCallback((idx: number, complete: boolean) => {
     setCompletions((prev) => prev[idx] === complete ? prev : { ...prev, [idx]: complete });
   }, []);
+  // Faded steps: hidden until the child picks them. Display-only examples fade nothing. An example with nothing faded
+  // and no question gets one from its own last move (`withLastMoveQuestion`), so every interactive example has an act.
+  const steps = useMemo(() => (data.interactive === false ? data.steps
+    : withLastMoveQuestion(data.steps, [data.problem.statement, ...(data.problem.equations ?? [])].join(' '))), [data.interactive, data.steps, data.problem]);
+  const faded = useMemo(() => (data.interactive === false ? new Map<number, number[]>() : fadedSteps(steps)), [data.interactive, steps]);
+  const questionCount = useMemo(() => (data.interactive === false ? 0 : steps.reduce((n, s) => n + (s.content.type === 'algebra'
+    ? s.content.transitions.filter((t) => !!t.challenge).length : s.challenge ? 1 : 0), 0)), [data.interactive, steps]);
+  const [picks, setPicks] = useState<Record<number, number>>({});
+  const [answers, setAnswers] = useState<Array<StepAttempt & { stepIndex: number }>>([]);
+  const awaitingPick = faded.has(currentStep) && picks[currentStep] === undefined;
+
+  const { submitResult, hasSubmitted } = usePrimitiveEvaluation<AnnotatedExampleMetrics>({
+    primitiveType: 'annotated-example',
+    instanceId: data.instanceId || 'annotated-example',
+    skillId: data.skillId,
+    subskillId: data.subskillId,
+    objectiveId: data.objectiveId,
+    exhibitId: data.exhibitId,
+    onSubmit: data.onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
+  });
+
+  // --- AI Tutoring Integration --- (the hidden step's title is withheld until it is picked)
+  const pickedHere = picks[currentStep];
+  useLuminaAI({
+    primitiveType: 'annotated-example',
+    instanceId: data.instanceId || 'annotated-example',
+    primitiveData: {
+      title: data.title,
+      problem: data.problem.statement,
+      currentStep: currentStep + 1,
+      totalSteps: data.steps.length,
+      stepTitle: awaitingPick ? '' : data.steps[currentStep]?.title || '',
+      awaitingPick,
+      pickedRight: pickedHere === undefined ? null : pickedHere === currentStep,
+      fadedSteps: faded.size,
+    },
+  });
+
+  // The record goes once every act is done: each faded step picked and each step question answered.
+  const submitIfDone = (nextPicks: Record<number, number>, nextAnswers: typeof answers) => {
+    const all = Array.from(faded.keys());
+    if (hasSubmitted || !all.every(k => nextPicks[k] !== undefined) || nextAnswers.length < questionCount) return;
+    if (all.length + nextAnswers.length === 0) return;
+    const records: StepPick[] = all.map(k => ({ stepIndex: k, stepTitle: steps[k].title, chosenStepIndex: nextPicks[k], correct: nextPicks[k] === k }));
+    const right = records.filter(r => r.correct).length;
+    const answeredRight = nextAnswers.filter(a => a.correct).length;
+    const acts = records.length + nextAnswers.length;
+    const score = Math.round(((right + answeredRight) / acts) * 100);
+    submitResult(right + answeredRight === acts, score, {
+      type: 'annotated-example',
+      totalSteps: steps.length,
+      fadedSteps: records.length,
+      correct: right,
+      picks: records,
+      questions: nextAnswers.length,
+      questionsCorrect: answeredRight,
+      answers: nextAnswers,
+    }, { picks: records, answers: nextAnswers });
+  };
+
+  const pick = (stepIndex: number, chosen: number) => {
+    if (picks[stepIndex] !== undefined) return;
+    const correct = chosen === stepIndex;
+    if (correct) SoundManager.playCorrect(); else SoundManager.playIncorrect();
+    const next = { ...picks, [stepIndex]: chosen };
+    setPicks(next);
+    submitIfDone(next, answers);
+  };
+
+  const answer = (stepIndex: number, attempt: StepAttempt) => {
+    const next = [...answers, { stepIndex, ...attempt }];
+    setAnswers(next);
+    submitIfDone(picks, next);
+  };
+
   const isComplete = (idx: number) => {
+    if (faded.has(idx) && picks[idx] === undefined) return false;
     if (completions[idx] !== undefined) return completions[idx];
-    const step = data.steps[idx];
+    const step = steps[idx];
     return step.content.type === 'algebra'
       ? step.content.transitions.length <= 1 && !step.content.transitions.some((transition) => transition.challenge)
       : !step.challenge;
@@ -69,7 +151,7 @@ const AnnotatedExampleSession: React.FC<AnnotatedExampleProps> = ({ data, classN
             <p className="mt-2 leading-relaxed"><MixedContent text={data.problem.context} /></p>
           </details>}
         </Card>
-        {data.solutionStrategy && insetComplete && data.steps.every((_, idx) => isComplete(idx)) && <details className="rounded-xl border border-white/10 px-4 py-3">
+        {data.solutionStrategy && insetComplete && steps.every((_, idx) => isComplete(idx)) && <details className="rounded-xl border border-white/10 px-4 py-3">
           <summary className="cursor-pointer text-sm text-slate-300">Our plan</summary>
           <p className="mt-2 leading-relaxed"><MixedContent text={data.solutionStrategy} /></p>
         </details>}
@@ -77,26 +159,75 @@ const AnnotatedExampleSession: React.FC<AnnotatedExampleProps> = ({ data, classN
       </div>
       <section aria-label="Worked solution" className="space-y-4">
         <p className="text-sm text-slate-400" aria-live="polite">Step {currentStep + 1} of {data.steps.length}</p>
-        {data.steps.slice(0, visitedStep + 1).map((step, idx) => (
+        {steps.slice(0, visitedStep + 1).map((step, idx) => (
           <div key={step.id} hidden={idx !== currentStep}>
-            {insetComplete ? <RichStepCard
-              step={step} index={idx} activeLayers={[]} optionalAnnotations isCompact
-              interactive={data.interactive !== false}
-              onCompletionChange={(complete) => reportCompletion(idx, complete)}
-            /> : <LockedStepPlaceholder index={idx} total={data.steps.length} />}
+            {!insetComplete ? <LockedStepPlaceholder index={idx} total={data.steps.length} /> : <>
+              {faded.has(idx) && <FadedStepPick
+                steps={steps} index={idx} choices={faded.get(idx)!} chosen={picks[idx]}
+                onPick={(chosen) => pick(idx, chosen)}
+              />}
+              {(!faded.has(idx) || picks[idx] !== undefined) && <RichStepCard
+                step={step} index={idx} activeLayers={[]} optionalAnnotations isCompact
+                interactive={data.interactive !== false}
+                onCompletionChange={(complete) => reportCompletion(idx, complete)}
+                onAttempt={(attempt) => answer(idx, attempt)}
+              />}
+            </>}
           </div>
         ))}
         <div className="flex items-center justify-between gap-3 border-t border-white/10 pt-4">
-          <Button variant="ghost" disabled={currentStep === 0} onClick={() => setCurrentStep((step) => step - 1)}>Back</Button>
+          <LuminaButton tone="ghost" disabled={currentStep === 0} onClick={() => setCurrentStep((step) => step - 1)}>Back</LuminaButton>
           {currentStep < data.steps.length - 1 ? (
-            <Button disabled={!canContinue} onClick={() => {
+            <LuminaButton tone="primary" className="h-14 px-8 rounded-full text-lg font-bold" disabled={!canContinue} onClick={() => {
               setVisitedStep((step) => Math.max(step, currentStep + 1));
               setCurrentStep((step) => step + 1);
-            }}>Next step</Button>
+            }}>Next step</LuminaButton>
           ) : canContinue ? <p className="text-sm text-emerald-300">You reached the last step.</p>
-            : <p className="text-sm text-slate-400">Try the question above.</p>}
+            : <p className="text-sm text-slate-400">{awaitingPick ? 'Pick the step that comes next.' : 'Try the question above.'}</p>}
         </div>
       </section>
+    </div>
+  );
+};
+
+/**
+ * A faded step: "What comes next?" with three of the example's own steps, by title. A tap judges itself; then the
+ * choices stay with their marks (the right one shown) and the step appears below. Choices are never locked before
+ * the tap, whatever the tutor is doing.
+ */
+const FadedStepPick: React.FC<{
+  steps: RichAnnotatedExampleData['steps'];
+  index: number;
+  choices: number[];
+  chosen: number | undefined;
+  onPick: (chosen: number) => void;
+}> = ({ steps, index, choices, chosen, onPick }) => {
+  const answered = chosen !== undefined;
+  const stateOf = (i: number) => (!answered ? 'idle' : i === index ? 'correct' : i === chosen ? 'incorrect' : 'dimmed');
+  return (
+    <div className="flex gap-4 mb-4" data-testid="faded-step">
+      <div className="flex-shrink-0">
+        <div className="w-10 h-10 rounded-full bg-slate-800 border-2 border-dashed border-blue-400/60 flex items-center justify-center font-bold text-blue-200">
+          {index + 1}
+        </div>
+      </div>
+      <div className="flex-grow min-w-0 space-y-3">
+        <h3 className="text-lg font-semibold text-slate-100 pt-1.5">{answered ? (chosen === index ? 'Right!' : 'This step comes next:') : 'What comes next?'}</h3>
+        <div className="flex flex-col gap-3" role="group" aria-label="Which step comes next">
+          {choices.map((i) => (
+            <LuminaAnswerChoice
+              key={i}
+              data-choice={i}
+              state={stateOf(i)}
+              disabled={answered}
+              onClick={() => onPick(i)}
+              className="p-4 text-base text-slate-100 text-left"
+            >
+              <MixedContent text={steps[i].title} />
+            </LuminaAnswerChoice>
+          ))}
+        </div>
+      </div>
     </div>
   );
 };
