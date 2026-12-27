@@ -151,7 +151,7 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
         // to the catalog PRE-READER READ-ALOUD directive (which survives the cap).
         sendText(
           `[ITEM_READ_ALOUD] The child tapped "${data.item1.name}". About it: ${data.item1.points.slice(0, 2).join('; ')}. `
-          + `Never read this out: say its one big idea in one short sentence of your own. `
+          + `Never read this out: teach it in your own short words, naming the picture, and ask one pointing question about it. `
           + (isSecond
             ? `Both pictures are tapped: now ask ONE question they answer by pointing at a side, that tells the two apart, and wait.`
             : `Then invite them to tap the other picture.`),
@@ -164,7 +164,7 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
           (isSecond
             ? `Both items are now explored. Ask ONE question they answer by pointing at a side or with a word or two, that tells `
               + `the two apart (like "Which side makes the toys?"), and wait. No recap, no true/false statement.`
-            : `This is the first card explored. Say its one big idea in one short sentence of your own (never read it out), then invite them to tap "${data.item2.name}".`),
+            : `This is the first card explored. Teach its key ideas in your own short words, naming the picture (never read them out), ask one pointing question about it, then invite them to tap "${data.item2.name}".`),
           { silent: true }
         );
       }
@@ -179,7 +179,7 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
       if (preReader) {
         sendText(
           `[ITEM_READ_ALOUD] The child tapped "${data.item2.name}". About it: ${data.item2.points.slice(0, 2).join('; ')}. `
-          + `Never read this out: say its one big idea in one short sentence of your own. `
+          + `Never read this out: teach it in your own short words, naming the picture, and ask one pointing question about it. `
           + (isSecond
             ? `Both pictures are tapped: now ask ONE question they answer by pointing at a side, that tells the two apart, and wait.`
             : `Then invite them to tap the other picture.`),
@@ -192,7 +192,7 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
           (isSecond
             ? `Both items are now explored. Ask ONE question they answer by pointing at a side or with a word or two, that tells `
               + `the two apart (like "Which side makes the toys?"), and wait. No recap, no true/false statement.`
-            : `This is the first card explored. Say its one big idea in one short sentence of your own (never read it out), then invite them to tap "${data.item1.name}".`),
+            : `This is the first card explored. Teach its key ideas in your own short words, naming the picture (never read them out), ask one pointing question about it, then invite them to tap "${data.item1.name}".`),
           { silent: true }
         );
       }

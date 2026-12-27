@@ -214,7 +214,7 @@ export function sectionsLeft(blocks: readonly DeepDiveBlock[], itemId: string, p
 
 /**
  * The task while a section is open: its topic, not a line to say. Nothing to answer: the section is taught, not checked,
- * and the tutor frames it and asks (facts.howToTeach). "Let us look at X together." was said word for word before every
+ * and the tutor teaches it in pieces and asks (facts.howToTeach). "Let us look at X together." was said word for word before every
  * section, as narration (Chris, 2026-12-27).
  */
 export const deepDiveSectionAsk = (block: DeepDiveBlock) => spokenMath(block.label || 'this part');
@@ -248,15 +248,15 @@ export function sectionScene(data: Pick<DeepDiveData, 'title'>, block: DeepDiveB
       deepDive: data.title,
       stage: 'a teaching section: nothing here is scored',
       section: block.label || block.blockType,
-      ...(preReader ? { reader: 'a pre-reader: the learner cannot read yet, so the pictures and your few words carry the section; never read its text out' } : {}),
+      ...(preReader ? { reader: 'a pre-reader: the learner cannot read yet, so you teach every key idea of the section in your own words, never reading its text out' } : {}),
       ...Object.fromEntries(inParts(`${drawnValues(block) ? `${drawnValues(block)}. ` : ''}${visibleText(block)}`.slice(0, 2000)).map((part, i) => [`sectionContent${i + 1}`, part])),
       ...(block.tutoringBrief ? { sectionBrief: block.tutoringBrief } : {}),
       ...(learnerCan ? { learnerCan } : {}),
       sectionsLeftBeforeCheck: left,
-      howToTeach: 'Frame this section, then ask. Say its one big idea in one short sentence of your own; never read the '
-        + 'sectionContent out or name the section. Then ask ONE question the learner answers by looking at the picture, pointing, '
-        + 'tapping or with a word or two (use learnerCan if it is given), and wait. Build on the answer with one short line of '
-        + 'why. Do not ask the check that comes later. When they have answered, tell the learner to tap Next.',
+      howToTeach: 'One key idea of sectionContent at a time: teach it in one or two short sentences of your own, naming '
+        + 'its part of the picture (never read the text out), then ask ONE question about it answered by pointing, tapping or '
+        + 'a word or two (learnerCan if given), and wait. Right: one line of why, then the next idea. Wrong: teach it again '
+        + 'another way. Never ask the later check. When all are taught, tell the learner to tap Next.',
     },
   };
 }

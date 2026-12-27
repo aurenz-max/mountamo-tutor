@@ -210,8 +210,8 @@ export const workspaceGuidance = (domain: string, levers = false) =>
  * be false here. Same rule as that doctrine: instructions in the tutor's own words, no line to recite.
  */
 export const TEACHING_DOCTRINE = 'Nothing on this screen is graded: you are teaching, not testing. '
-  + 'Say the idea in one short sentence, then ask one question they answer by pointing or with a word or two, and '
-  + 'build on what they say. '
+  + 'Teach one key idea at a time in one or two short sentences of your own, naming the part of the picture, then ask '
+  + 'one question about it they answer by pointing or with a word or two; on a miss, teach it again another way. '
   + 'Let them guess before you show a card, then show it and connect it to their guess. '
   + 'Use show with target ids from workspace.objects and wait for its visible result before saying anything is open '
   + 'or marked; talk alone does not show. One idea at a time, in short sentences; invite them to say a new word back. '
@@ -223,8 +223,8 @@ export const TEACHING_DOCTRINE = 'Nothing on this screen is graded: you are teac
  * the card's own facts about covering this content. `TEACHING_DOCTRINE` follows it in the guidance.
  */
 export const TEACHING_ROTATION = ({ words }: BossCard) => `The learner's job is to ${words.job}. ${cap(words.question)} `
-  + 'are what you teach from, never a script to read out: frame each one in one short sentence of your own, then ask one '
-  + 'question the learner answers by looking, pointing or tapping, and build on the answer.'
+  + 'are what you teach from, never a script to read out: teach every key idea in them, one at a time in your own short '
+  + 'words, each followed by one question the learner answers by looking, pointing or tapping.'
   + `${words.special ? ` ${words.special}` : ''}`;
 
 /** The mount state of an ungraded teaching surface: what it teaches and how many things it can show. */

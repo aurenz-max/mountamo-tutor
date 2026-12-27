@@ -275,7 +275,7 @@ const FoundationExplorer: React.FC<FoundationExplorerProps> = ({ data, className
         `[CONCEPT_SELECTED] The student is now looking at "${concept.name}". ` +
         `Definition: "${concept.briefDefinition}". ` +
         `Progress: ${completedCount} of ${concepts.length} concepts mastered so far. ` +
-        `Frame, then ask: say what it is in one short sentence of your own (never read the definition out), then ask ONE ` +
+        `Teach, then check: teach it in one or two short sentences of your own, naming its part of the picture (never read the definition out), then ask ONE ` +
         `question they answer by pointing at the picture or with a word or two, not the self-check question, and wait.`,
         { silent: true }
       );

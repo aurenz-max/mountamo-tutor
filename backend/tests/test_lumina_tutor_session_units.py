@@ -410,11 +410,13 @@ def test_the_tutor_talks_to_the_child_it_has():
 
 def test_the_tutor_frames_then_asks():
     """A 2026-12-27 lesson: Pip talked 178 of 337 s, 96 s of it reading the screen out, and asked almost nothing. Chris had to ask
-    "which side is the factory?" himself. Every age gets frame-then-ask, and nothing asks her to hold questions back or read captions."""
+    "which side is the factory?" himself. Every age gets the teach, check, apply cycle, and nothing asks her to hold questions back or
+    read captions out."""
     from app.services.tutor_instructions import tutor_rules
     for grade in ("preschool (age 3)", "Kindergarten", "grade 4"):
         rules = tutor_rules(grade)
-        assert "Frame, then ask" in rules and "Never read the screen to the child" in rules and "Never narrate the lesson" in rules
+        assert "teach, check, then the child applies it" in rules and "Never more than two short sentences" in rules
+        assert "Never narrate the lesson" in rules
         assert "Keep questions for when" not in rules and "one short sentence for each caption" not in rules
         assert "Say aloud anything they need to read" not in rules
 

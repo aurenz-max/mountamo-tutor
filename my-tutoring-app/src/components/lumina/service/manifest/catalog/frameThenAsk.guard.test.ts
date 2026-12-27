@@ -3,11 +3,12 @@ import { UNIVERSAL_CATALOG } from './index';
 import { TEACHING_DOCTRINE, WORKSPACE_DOCTRINE } from '../../../components/live-activity/adapters/adapterContract';
 
 /**
- * Frame, then ask (PRINCIPLES.md, principle 11). In a live session on 2026-12-27 Pip talked for about 178 of 337 seconds,
+ * Teach like a teacher: teach, check, apply (PRINCIPLES.md, principle 11). In a live session on 2026-12-27 Pip talked for about 178 of 337 seconds,
  * about 96 of them reading the screen out: every caption of the opening, a 107-word section word for word, and recaps of
- * each card. The child spoke once. Chris: the tutor should frame the screen briefly, open the door with a question the
- * child answers by looking or tapping ("which side is the factory?"), and make sure of mastery. The standing text that
- * asked for the reading is gone; this guard keeps it from coming back.
+ * each card. The child spoke once. Chris: a pre-reader still needs the content taught, the way a teacher does: teach a
+ * piece in the tutor's own words while pointing at the picture, ask a question the child answers by looking or tapping
+ * ("which side is the factory?"), then let the activity's check confirm mastery. The standing text that asked for the
+ * reading is gone; this guard keeps it from coming back.
  *
  * A read-aloud the CHILD asks for (a "Read to me" button) is still read: it is not narration.
  */
@@ -27,13 +28,14 @@ const NARRATION: Array<[RegExp, string]> = [
  */
 const NOT_YET_SWEPT = new Set(['concept-card-grid', 'media-player']);
 
-describe('the tutor frames, then asks (no narration)', () => {
-  it('the shared doctrine asks for a question, not a reading', () => {
+describe('the tutor teaches, checks, then the child applies (no narration)', () => {
+  it('the shared doctrine teaches in pieces and asks, not reads', () => {
     for (const [pattern] of NARRATION) {
       expect(WORKSPACE_DOCTRINE).not.toMatch(pattern);
       expect(TEACHING_DOCTRINE).not.toMatch(pattern);
     }
-    expect(TEACHING_DOCTRINE).toMatch(/ask one question they answer by pointing or with a word or two/);
+    expect(TEACHING_DOCTRINE).toMatch(/Teach one key idea at a time/);
+    expect(TEACHING_DOCTRINE).toMatch(/one question about it they answer by pointing/);
   });
 
   it('no catalog tutoring text or tutor card asks Pip to read the screen out', () => {

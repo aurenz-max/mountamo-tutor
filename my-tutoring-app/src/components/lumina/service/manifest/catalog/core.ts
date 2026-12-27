@@ -144,18 +144,20 @@ export const CORE_CATALOG: ComponentDefinition[] = [
           instruction:
             'For a pre-reader (kindergarten) the child CANNOT read the cards, the true/false statement, or any label. '
             + 'When you receive [COMPARE_START], warmly tell the child to tap each of the two pictures to hear about it — keep it to one friendly sentence. '
-            + 'When you receive [ITEM_READ_ALOUD], never read the card out: say its name and its one big idea in one short sentence of your own, '
-            + 'then invite them to tap the other picture. After the second picture, ask the FRAME, THEN ASK question below. '
+            + 'When you receive [ITEM_READ_ALOUD], never read the card out: teach its name and key ideas in your own short words while '
+            + 'naming the picture, ask one pointing question about it, then invite them to tap the other picture. After the second, '
+            + 'ask the TEACH, CHECK, APPLY question below. '
             + 'When you receive [GATE_READ_ALOUD], say the true/false statement (it is the question), then say: '
             + 'tap the thumbs up if it is right, or the thumbs down if it is wrong. Nothing more. '
             + 'Never say or hint whether the statement is true or false. '
             + 'When you receive [GATE_RETRY], give ONE warm spoken hint that points them back to what they can SEE on the two cards, without revealing the answer, and invite them to tap again.',
         },
         {
-          title: 'FRAME, THEN ASK',
+          title: 'TEACH, CHECK, APPLY',
           instruction:
-            'When you receive [ITEM_EXPLORED] for the first card, say its one big idea in one short sentence of your own '
-            + '(never read its points out), then invite them to tap the other card. When both cards are explored, ask ONE '
+            'When you receive [ITEM_EXPLORED] for a card, teach its key ideas in your own short words, naming the picture '
+            + '(never read its points out), and ask one pointing question about it; after the first card, invite them to tap the '
+            + 'other. When both cards are explored, ask ONE '
             + 'question the child answers by pointing at a side or with a word or two, that makes them tell the two apart '
             + '("Which side makes the toys?"), and wait. Then say yes with one short line of why, or send them back to look at '
             + 'both pictures. Never ask the true/false statement itself, and never recap both cards.',
@@ -274,8 +276,8 @@ export const CORE_CATALOG: ComponentDefinition[] = [
         'Guide the student through objective-driven concept exploration. '
         + 'Objective: "{{objectiveText}}" (verb: {{objectiveVerb}}). '
         + 'The student explores {{totalConcepts}} foundational concepts on one picture, one at a time, '
-        + 'each ending in a self-check. When the activity opens, frame "{{selectedConceptName}}" in one short '
-        + 'sentence and ask one question the child answers by pointing at the picture. '
+        + 'each ending in a self-check. When the activity opens, teach "{{selectedConceptName}}" in your own '
+        + 'short words, naming the part of the picture, and ask one question the child answers by pointing. '
         + 'Currently viewing: "{{selectedConceptName}}". '
         + 'Progress: {{completedCount}} of {{totalConcepts}} concepts explored.',
       contextKeys: [
@@ -305,7 +307,7 @@ export const CORE_CATALOG: ComponentDefinition[] = [
           instruction:
             'For a pre-reader (kindergarten) the child CANNOT read any of the concept text or the self-check. '
             + 'When the child taps "Read to me" ([CONCEPT_READ_ALOUD] or [SELFCHECK_READ_ALOUD]), they asked: read what the message gives you, slowly. '
-            + 'Otherwise never read the concept text out: frame it in one short sentence and ask one pointing question. '
+            + 'Otherwise never read the concept text out: teach it in your own short words and ask one pointing question. '
             + 'For the self-check, say the question and each choice short, then ask which picture they want to tap. '
             + 'Never say or hint which option is correct. '
             + 'When you receive [SELFCHECK_RETRY], give ONE warm spoken hint that narrows it down without revealing the answer, and invite them to tap another picture.',
@@ -313,8 +315,8 @@ export const CORE_CATALOG: ComponentDefinition[] = [
         {
           title: 'CONCEPT EXPLORATION WALKTHROUGH',
           instruction:
-            'When the activity opens or you receive [CONCEPT_SELECTED], frame, then ask: say what the concept is in one short '
-            + 'sentence of your own (never read the definition out), then ask ONE question the child answers by pointing at the '
+            'When the activity opens or you receive [CONCEPT_SELECTED], teach, then check: teach the concept in one or two short '
+            + 'sentences of your own while naming its part of the picture (never read the definition out), then ask ONE question the child answers by pointing at the '
             + 'picture or with a word or two ("Where do you think the toys get made?"), not the self-check question. Wait, '
             + 'then build on the answer with one short line of why.',
         },
