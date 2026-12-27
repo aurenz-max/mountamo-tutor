@@ -24,6 +24,7 @@ import { useLessonExitGuard } from '../hooks/useLessonExitGuard';
 import { getRemediationLabels } from '../service/manifest/remediationTrace';
 
 import { LessonWorkspaceProvider, useLessonWorkspace, workspaceConnectionInfo } from './live-activity/LessonWorkspace';
+import { lessonParts } from './live-activity/lessonMap';
 
 // Bootstraps the lesson-mode AI session when the exhibit mounts.
 // Must be rendered inside LuminaAIProvider + ExhibitProvider.
@@ -54,6 +55,7 @@ const LessonAIBootstrap: React.FC<{
         topic: exhibit.topic,
         grade_level: gradeLevel,
       },
+      lessonParts: Object.fromEntries(orderedComponents.map(c => [c.instanceId, lessonParts(c.data)])),
     };
 
     hasBootstrappedRef.current = true;

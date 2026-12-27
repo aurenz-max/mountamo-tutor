@@ -17,7 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LIVE_SIGN_IN_CODE, LearnerDataNotAllowed, live_allowed
-from ...services.tutor_instructions import OPEN_ACTIVITY, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
+from ...services.tutor_instructions import LEAD_THE_LESSON, OPEN_ACTIVITY, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -625,8 +625,8 @@ def format_objectives(objectives: List[Dict]) -> str:
     return "\n".join(formatted)
 
 
-def format_activities(activities: List[Dict], results: Optional[List[Dict]] = None) -> str:
-    """Format activity list for context."""
+def format_activities(activities: List[Dict], results: Optional[List[Dict]] = None, lead: bool = False) -> str:
+    """Format activity list for context. `lead`: the lesson map Pip leads from, with each activity's id and parts."""
     if not activities:
         return "None"
 
@@ -645,7 +645,11 @@ def format_activities(activities: List[Dict], results: Optional[List[Dict]] = No
                 else:
                     status = " (in progress)"
 
-        formatted.append(f"- {title}{status}")
+        if lead:
+            parts = [str(p)[:48] for p in (act.get('parts') or []) if isinstance(p, str) and p.strip()][:8]
+            formatted.append(f"- {title}{status} (id: {instance_id})" + (f" parts: {'; '.join(parts)}" if parts else ""))
+        else:
+            formatted.append(f"- {title}{status}")
 
     return "\n".join(formatted)
 
@@ -853,6 +857,7 @@ Use the child's name if you know it.
 def build_lesson_system_instruction(
     lesson_context: Dict,
     student_progress: Dict,
+    lead: bool = False,
 ) -> str:
     """
     Generate a primitive-agnostic system prompt for LESSON mode.
@@ -881,7 +886,8 @@ Learning Objectives:
 {format_objectives(objectives)}
 
 **LESSON ACTIVITIES ({len(ordered_components)} total):**
-{format_activities(ordered_components)}
+{format_activities(ordered_components, lead=lead)}
+{LEAD_THE_LESSON if lead else ""}
 
 {tutor_rules(grade_level)}
 """
@@ -1043,7 +1049,7 @@ async def lumina_tutor_session(websocket: WebSocket):
         # Step 2: Build system instruction based on session mode
         if session_mode == "lesson":
             system_instruction = build_lesson_system_instruction(
-                lesson_context, student_progress
+                lesson_context, student_progress, lead=bool(runtime_spec and runtime_spec.get("lesson"))
             )
             logger.info(f"Lesson-mode system instruction built for: {lesson_context.get('topic', 'Unknown')}")
         else:
@@ -1138,7 +1144,9 @@ async def lumina_tutor_session(websocket: WebSocket):
         ws_send_queue: asyncio.Queue[dict] = asyncio.Queue()
         tool_response_queue: asyncio.Queue = asyncio.Queue()
         sandbox = LiveActivityTools(ws_send_queue.put, tool_response_queue.put, sandbox_spec) if sandbox_enabled else None
-        runtime_bridge = LiveRuntimeTools(ws_send_queue.put, tool_response_queue.put, runtime_spec, grade_level=str((lesson_context or {}).get("grade_level") or "")) if runtime_spec else None
+        runtime_bridge = LiveRuntimeTools(ws_send_queue.put, tool_response_queue.put, runtime_spec, grade_level=str((lesson_context or {}).get("grade_level") or ""),
+                                          activities=[c.get("instance_id") for c in (lesson_context or {}).get("ordered_components", []) if isinstance(c, dict)],
+                                          current_activity=instance_id) if runtime_spec else None
         tool_bridge = CombinedLiveTools(sandbox, runtime_bridge) if sandbox and runtime_bridge else runtime_bridge or sandbox
 
         async def handle_tool_responses(session):
@@ -1455,6 +1463,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                         # in its scaffold, so it counts as already conveyed.
                         primitive_state.reset(note_seed(primitive_data, bool(runtime_bridge)))
                         if runtime_bridge:
+                            runtime_bridge.current_activity = instance_id
                             primitive_state.merge({"liveRuntime": runtime_bridge.state})
 
                         # Straight into the floor gate, in FIFO order with
