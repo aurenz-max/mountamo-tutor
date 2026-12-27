@@ -104,6 +104,11 @@ export interface TenFrameItem extends JudgedScriptItem {
   /** The lesson's scene (`mathScenes.ts`), on the one-colour kinds: the counters are its thing, the frame its place. */
   scene?: MathScene;
   /**
+   * `build` only: five are already on the frame (`shown: 5`), set when the learner said they counted every one on the
+   * item before (`tenFrameExplain.nextAfter`). It invites counting on from five; the number asked for is unchanged.
+   */
+  givenFive?: true;
+  /**
    * `build` only: Pip's try. The frame opens with this many on it, never the target, and the child fixes it by
    * adding or taking off until there are `answer`. Checking someone else's count is the step past making one's own.
    */
@@ -490,6 +495,7 @@ export const askFor = (item: TenFrameItem): string => {
       if (item.pipStart != null) {
         return `Pip tried to put ${answerWord} ${things(item.answer)} ${into}. Your turn — check Pip's ${many} and fix it so there are ${answerWord}.`;
       }
+      if (item.givenFive) return `There are five ${many} ${into} already. Put in more so there are ${answerWord}. Your turn.`;
       return `Put ${answerWord} ${things(item.answer)} ${into}. Your turn.`;
     case 'subitize':
       // Past tense on purpose: by the time this is answered the counters are
@@ -570,7 +576,7 @@ export const judgeTeen = (item: TenFrameItem, produced: number): TeenVerdict => 
 const publicValuesFor = (item: TenFrameItem): number[] => {
   switch (item.kind) {
     case 'build':
-      return [item.answer];
+      return item.givenFive ? [item.answer, 5] : [item.answer];
     case 'subitize':
       return [];
     case 'make_ten':

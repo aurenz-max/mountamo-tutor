@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useRef, type MutableRefObject } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type MutableRefObject } from 'react';
 import { useEvaluationContext } from '../../../evaluation';
 // The file, not the index: tests mock the index with only the hooks they substitute.
 import { useWorkspaceSubmission } from '../../../evaluation/workspaceSubmission';
@@ -55,6 +55,8 @@ export interface WorkspaceRunOptions<Item extends WorkspaceRunItem> {
   onPracticeSolved?: (practiceId: string, response: string, source: 'speech' | 'gesture') => void;
   /** The way the learner's work on the solved item shows, read in code (`TeachingWorkspaceOptions.wayShown`); null when it cannot tell. */
   wayShown?: (item: Item, index: number) => string | null;
+  /** The next item changed for the way just recorded (`BossExplain.nextAfter`): same id; null leaves it. */
+  nextAfter?: (way: string, solved: Item, next: Item) => Item | null;
   /** Once, with the finished record, and only under an evaluation provider. */
   onFinished?: (result: TeachingEvaluationResult) => void;
 }
@@ -154,7 +156,12 @@ const DEFAULT_STILLNESS_MS = 3000;
 
 export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: WorkspaceRunOptions<Item>): WorkspaceRun<Item> {
   const latest = useRef(options); latest.current = options;
-  const { items } = options;
+  // Items the learner's way changed (`nextAfter`), by id. The session's ids never change; an item's content may,
+  // before it opens.
+  const adapted = useRef(new Map<string, Item>());
+  const [, setAdaptedTick] = useState(0);
+  const itemsNow = () => latest.current.items.map(i => adapted.current.get(i.id) ?? i);
+  const items = options.items.map(i => adapted.current.get(i.id) ?? i);
   // The lesson's pin, a blend or `mixed` included, from the family wrapper (`workspacePin.ts`).
   const evalMode = useWorkspacePin();
   const stillness = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -179,7 +186,7 @@ export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: Works
     items: items.map(item => ({ ...options.assignment(item),
       checkResponse: () => checked.current?.itemId === item.id ? checked.current.correct : null })),
     onItemOpened: (index, returned) => {
-      const item = latest.current.items[index], o = latest.current;
+      const item = itemsNow()[index], o = latest.current;
       clearStillness(); checked.current = null;
       const retry = opened.current === item.id;
       opened.current = item.id;
@@ -187,13 +194,20 @@ export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: Works
       else if (retry) (o.onCorrectionRetry ?? (i => o.onItemOpened?.(i, index)))(item);
       else o.onItemOpened?.(item, index);
     },
-    onPresentStimulus: index => latest.current.onPresentStimulus?.(latest.current.items[index], index),
+    onPresentStimulus: index => latest.current.onPresentStimulus?.(itemsNow()[index], index),
     // At the commit, while the primitive still shows this item: a verdict that also advances
     // never renders the solved state, and the next item's reset would run first.
-    onSolved: (index, response) => affirm(latest.current.items[index], response),
+    onSolved: (index, response) => affirm(itemsNow()[index], response),
     checkPractice: itemId => checked.current?.itemId === itemId ? checked.current.correct : null,
     onPracticeSolved: (practiceId, response, source) => latest.current.onPracticeSolved?.(practiceId, response, source),
-    ...(options.wayShown ? { wayShown: (index: number) => latest.current.wayShown!(latest.current.items[index], index) } : {}),
+    ...(options.wayShown ? { wayShown: (index: number) => latest.current.wayShown!(itemsNow()[index], index) } : {}),
+    onWay: (index, way) => {
+      const all = itemsNow(), solved = all[index], next = all[index + 1];
+      const changed = solved && next ? latest.current.nextAfter?.(way, solved, next) : null;
+      if (!changed || changed.id !== next.id) return;
+      adapted.current.set(next.id, changed);
+      setAdaptedTick(t => t + 1);
+    },
   });
   const { state } = lesson;
   const item = items[state.index];

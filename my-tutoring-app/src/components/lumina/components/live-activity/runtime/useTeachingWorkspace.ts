@@ -127,6 +127,8 @@ export interface TeachingWorkspaceOptions {
    * the item is not asked "how did you know?".
    */
   wayShown?: (index: number) => string | null;
+  /** A way was just recorded on the solved item at `index`, from its work or from the learner's words, before any advance. */
+  onWay?: (index: number, way: string) => void;
 }
 const noSubscription = () => () => {};
 /** No scene yet is not ready; a scene that does not say otherwise is. */
@@ -234,7 +236,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     if (s.practice || s.explain || s.phase !== 'checked' || !s.lastResponse?.correct) return false;
     const i = latest.current.items[s.index];
     const shown = latest.current.wayShown?.(s.index) ?? null;
-    if (shown) { session.noteWay(shown, 'work'); return false; }
+    if (shown) { if (session.noteWay(shown, 'work')) latest.current.onWay?.(s.index, shown); return false; }
     // After help, the way is the help's: only work the learner did alone is asked about.
     if (!i.explain?.ways.length || s.assisted || explained.current === s.index - 1) return false;
     if (!session.openExplain(`${i.id}~how`)) return false;
@@ -373,7 +375,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
               pendingSpeech.current = null; dropSpokenMiss();
               const credited = session.getSnapshot();
               if (credited.explain) {
-                if (way) session.noteWay(way, 'words');
+                if (way && session.noteWay(way, 'words')) latest.current.onWay?.(credited.index, way);
                 // The solved work stays on screen through the talk: a retry reopens the question, not the board.
                 if (d.transition === 'retry') { session.retry(); rescope(); }
               } else if (d.verdict === 'correct' && !credited.practice) {
