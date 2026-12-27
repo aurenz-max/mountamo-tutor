@@ -78,6 +78,8 @@ export const tenFrameBoss = spokenBoss<TenFrameData, TenFrameItem, TenFrameMiss>
           ? Array.from({ length: target - pip }, (_, i) => cell(pip + i))
           : Array.from({ length: pip - target }, (_, i) => cell(pip - 1 - i));
       }
+      // Five given: a right build adds the rest from the sixth box; a wrong one goes one past.
+      if (item.givenFive) return Array.from({ length: item.answer - 5 + (right ? 0 : 1) }, (_, i) => cell(5 + i));
       // Placing modes tap empty boxes, flipping modes tap the seeded counters.
       const placed = tenFrameHarnessAnswers(item).placed!;
       return frameCells(item).slice(0, right ? placed.correct : placed.wrong).map(cell);

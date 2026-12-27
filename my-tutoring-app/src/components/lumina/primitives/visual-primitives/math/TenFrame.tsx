@@ -70,6 +70,7 @@ import {
 } from './tenFrameDomain';
 import { countsFlips, describeFrameResponse, evalModeForKind, frameMiss, workspaceScene } from './tenFrameWorkspace';
 import { COUNT_LEVER, TEN_FRAME_LEVERS, leverView, type ModelFrame, type TenFrameLeverContext } from './tenFrameLevers';
+import { tenFrameExplain } from './tenFrameExplain';
 import { tenFrameBoss, tenFrameItems } from './tenFrame.boss';
 import { numberWordFor } from './countingBoardDomain';
 import { SoundManager } from '../../../utils/SoundManager';
@@ -418,6 +419,8 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
     primitiveId: 'ten-frame',
     assignment: tenFrameBoss.assignment,
     items,
+    // The way the learner said they solved one item changes the next (`tenFrameExplain.nextAfter`).
+    nextAfter: tenFrameExplain.nextAfter,
     workspace,
     objectiveId,
     planItemId: runtimePlanItemId,

@@ -26,6 +26,13 @@ export interface BossExplain<I> {
   ways: (item: I) => KnownWay[];
   /** What was worked out, as said after "how did you know": "there were seven eggs", "how many more make ten". */
   what: (item: I) => string;
+  /**
+   * The next item, changed for the way the learner just showed (`TeachingAttempt.way`): the move that invites the next
+   * step on the progression (a child who counted every egg gets five already in the box, to count on from). Same id,
+   * same skill, same number asked for; null to leave it as it is. This is what the way is for: a way that changes
+   * nothing would be garnish (USER 2026-12-27).
+   */
+  nextAfter?: (way: string, solved: I, next: I) => I | null;
 }
 
 /** The ask: the same words for every primitive, so the learner hears one question across tools. */
