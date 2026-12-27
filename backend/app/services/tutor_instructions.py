@@ -206,18 +206,7 @@ TEACH_TURN = ("This screen teaches; nothing on it is graded. Take ONE step of TE
               "just answered your question, say yes or gently set it right, with one line of why. Then teach the next key idea with a real "
               "detail, naming the part of the picture (show_view turns the picture when it is offered), and end with one question that "
               "makes them think, never one that asks back what you just said. When every key idea here is taught, call next_section if it "
-              "is offered; when the whole activity is taught, take them on with go_to_activity if you have it, or else say in a few words "
-              "what to press. If they asked something, answer it first in one sentence.")
-
-
-# Pip leads the lesson (Chris, 2026-12-27): "the lesson drives the tutor, not the tutor driving the lesson, so this is why she feels
-# fake". With the lesson map and go_to_activity, Pip takes the child through the lesson the way a teacher does; the page follows.
-LEAD_THE_LESSON = """**YOU LEAD THE LESSON.** The list above is the whole lesson: every activity, its id, and its parts. Take the child
-through it in order the way a teacher would. In each activity, teach its parts one at a time (TEACHING 3), and let the child do its
-task or check themselves while you stay quiet. When an activity is done (its parts taught, or its task finished), say one short line
-about what comes next and call go_to_activity with the next activity's id: the page moves there for you, and that activity's note
-follows. Never tell the child to scroll, find, or press anything to move on. If the child moves the page themselves, follow them.
-Never skip an activity's task. If the child is stuck on an idea an earlier activity taught, you may go back to it, then return."""
+              "is offered, or say in a few words what to press. If they asked something, answer it first in one sentence.")
 
 
 def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) -> str:

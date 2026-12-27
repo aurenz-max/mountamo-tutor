@@ -32,7 +32,6 @@ import { lessonPrimitiveContext } from './live-activity/lessonWorkspacePlan';
 import { SoundManager } from '../utils/SoundManager';
 import { isSectionDone } from '../utils/sectionDone';
 import { BRIEF_START_EVENT } from '../primitives/curatorBriefWorkspace';
-import { useLessonGoTo } from './live-activity/lessonMap';
 
 /** Dwell before a display-only section unlocks its arrow (mirrors DeepDive's
  * reveal_progressive DWELL_MS) — prevents machine-gunning through frames. */
@@ -149,12 +148,6 @@ export const KindergartenStage: React.FC<KindergartenStageProps> = ({
     }
     goTo(activeIndex + 1);
   }, [activeIndex, sections.length, goTo, onFinished]);
-
-  // Pip leads: go_to_activity switches the stage to that section (the child's arrow still works too).
-  useLessonGoTo(instanceId => {
-    const index = sections.findIndex(s => s.instanceId === instanceId);
-    if (index >= 0 && index !== activeIndex) goTo(index);
-  });
 
   // The lesson opening's own Start button moves the rails on, so a pre-reader's one press is enough.
   const activeInstanceId = active?.instanceId;
