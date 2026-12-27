@@ -4,7 +4,9 @@
  * GenreExplorer — wired to the live tutor by its boss (`genreExplorer.card.ts` +
  * `genreExplorer.boss.ts`, the spoken preset); it runs only on the shared tutor/JEV
  * teaching workspace. The observer judges each spoken answer and the runtime owns progression. There
- * is no Next button, no mic panel, and no answer on screen before credit. An
+ * is no Next button, no mic panel, and no answer on screen before credit. The printed
+ * kinds on a naming item, and the two texts on a which-one item, are also buttons,
+ * checked in code and pressable until credit (USER 2026-12-27, Never block a tap). An
  * unbound mount shows the shared "needs the tutor" card.
  *
  * THE MODALITY, in one sitting:
@@ -23,8 +25,6 @@
  *    perfectly. The rows survive as the evidence step — SPOKEN, one judged yes/no
  *    each, which is the DISTAR discrimination question the checklist was pretending
  *    to be.
- *  - **The genre tap.** `LuminaAnswerChoice` cards over `genreOptions`. Saying the
- *    genre is production; tapping it is recognition at 1/N.
  *  - **The Read/Features/Classify/Review rail, the phase chips, the excerpt tabs,
  *    the "Compare Excerpts Side by Side" button and Submit.** Corrections cap in
  *    the runner; `PhaseSummaryPanel` reports.
@@ -67,7 +67,7 @@ import {
 import type { GenreExplorerMetrics } from '../../../evaluation/types';
 import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
 import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
-import { useWorkspaceRunner, type TeachingEvaluationResult }
+import { commitGesture, useWorkspaceRunner, type TeachingEvaluationResult }
   from '../../../components/live-activity/runtime/useWorkspaceRunner';
 import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
@@ -80,6 +80,8 @@ import {
   type GenreExplorerItem,
   type GenreTier,
   type ResolvedExcerpt,
+  genreStep,
+  genreTapMiss,
 } from './genreExplorerDomain';
 import { GENRE_LEVERS, GLOSSES_LEVER, KIND_PAIR_LEVER, PAIR_MODEL_LEVER, READ_AGAIN_LEVER, ROWS_LEVER, TEXT_MODEL_LEVER,
   TWO_CHECKS_LEVER, kindPairFor, pairModelFor, sentenceRows, startingLevers, textModelFor, type GenreSession } from './genreExplorerLevers';
@@ -208,6 +210,9 @@ const GenreExplorerSurface: React.FC<GenreExplorerProps> = ({ data, className, r
   const [leverState, setLeverState] = useState<{ item: string; pulled: string[] }>({ item: '', pulled: [] });
   const [practice, setPractice] = useState<GenreExplorerItem | null>(null);
 
+  /** The choice the learner last pressed, on the item it was pressed on. */
+  const [tapped, setTapped] = useState<{ item: string; choice: string } | null>(null);
+
   // ── Evaluation ─────────────────────────────────────────────────────────────
   const evaluation = usePrimitiveEvaluation<GenreExplorerMetrics>({
     primitiveType: 'genre-explorer',
@@ -260,6 +265,7 @@ const GenreExplorerSurface: React.FC<GenreExplorerProps> = ({ data, className, r
     // The SESSION's mode, from the mount: a mount's identity must not change while the workspace owns it.
     instanceId: resolvedInstanceId,
     onFinished: finish,
+    onItemOpened: () => setTapped(null),
     onAffirmed: (item) => {
       setReveal({ action: item.action, answer: item.answer });
       setSolvedIds((prev) => new Set(prev).add(item.id));
@@ -361,6 +367,20 @@ const GenreExplorerSurface: React.FC<GenreExplorerProps> = ({ data, className, r
     return excerpts.filter((e) => e.index === currentItem.excerptIndex);
   }, [currentItem, excerpts, practiceExcerpt]);
 
+  /** A printed choice takes a press until its item is credited: while the tutor speaks or listens, and after a wrong
+   *  answer. The match is code-computed. */
+  const tapOpen = runner.running && !runner.currentSolved && !runner.practiceSolved;
+  const handleTapChoice = (item: GenreExplorerItem, choice: string) => {
+    if (!tapOpen || genreStep(item) !== 'said_or_touched') return;
+    const correct = choice === item.answer;
+    commitGesture(runner, { response: `Touched "${choice}".`, correct, cue: () => '',
+      miss: correct ? undefined : genreTapMiss(item, choice) });
+    // After the commit: a press that reopens a wrong-answered item clears the old selection first.
+    setTapped({ item: item.id, choice });
+  };
+  const pickedChoice = tapped && tapped.item === currentItem?.id ? tapped.choice : null;
+  const hover = tapOpen ? 'cursor-pointer hover:border-white/25' : '';
+
   // ── Phase summary ─────────────────────────────────────────────────────────
   const phaseResults = useMemo<PhaseResult[]>(() => {
     if (!runner.practiceSummary) return [];
@@ -386,7 +406,7 @@ const GenreExplorerSurface: React.FC<GenreExplorerProps> = ({ data, className, r
   }
 
   /**
-   * The texts — printed material, never an answer surface and never clickable.
+   * The texts — printed material. On a which-one item each is also a button (the texts are the two choices).
    * A genre label appears here only once the tutor has affirmed it, which is what
    * the click era's Review phase was doing four phases too early.
    */
@@ -395,11 +415,23 @@ const GenreExplorerSurface: React.FC<GenreExplorerProps> = ({ data, className, r
       {shownExcerpts.map((excerpt) => {
         const affirmedGenre = affirmedGenreByExcerpt.get(excerpt.index);
         const isRevealed = revealed === excerpt.ordinal;
+        const pressable = currentItem?.action === 'pick-excerpt';
+        const picked = pressable && pickedChoice === excerpt.ordinal;
         return (
           <LuminaPanel
             key={excerpt.excerptId}
+            {...(pressable ? {
+              role: 'button', tabIndex: 0, 'aria-label': excerpt.ordinal, 'aria-pressed': picked,
+              onClick: () => handleTapChoice(currentItem, excerpt.ordinal),
+              onKeyDown: (e: React.KeyboardEvent) => {
+                if (e.key !== 'Enter' && e.key !== ' ') return;
+                e.preventDefault(); handleTapChoice(currentItem, excerpt.ordinal);
+              },
+            } : {})}
             className={`p-4 transition-colors ${
-              isRevealed ? 'ring-2 ring-emerald-400/50 bg-emerald-500/10' : ''
+              isRevealed ? 'ring-2 ring-emerald-400/50 bg-emerald-500/10'
+                : picked ? 'border-blue-400/60 bg-blue-500/15'
+                  : pressable ? hover : ''
             }`}
           >
             <div className="mb-2 flex items-center gap-2">
@@ -449,30 +481,39 @@ const GenreExplorerSurface: React.FC<GenreExplorerProps> = ({ data, className, r
     </div>
   );
 
-  /** The genre menu — printed, glossed, and not a button. The child says which
-   *  one it is; the ring appears only when the tutor affirms. */
+  /** The genre menu — printed and glossed. On a naming item each card is a button: the child says which one it is or
+   *  presses it. On the other items it is page material. The green ring appears only at credit. */
   const renderMenu = () => (
     <div className="grid gap-2 sm:grid-cols-2">
       {shownMenu.map((label, idx) => {
         const isRevealed = revealed === label;
+        const pressable = currentItem?.action === 'name-genre';
+        const picked = pressable && pickedChoice === label;
+        const Card = pressable ? 'button' : 'div';
         return (
-          <div
+          <Card
             key={label}
-            className={`rounded-xl border p-3 transition-colors ${
+            {...(pressable ? {
+              type: 'button' as const, 'data-pip-object': `option-${idx}`, 'aria-label': label, 'aria-pressed': picked,
+              onClick: () => handleTapChoice(currentItem, label),
+            } : {})}
+            className={`rounded-xl border p-3 text-left transition-colors ${
               isRevealed
                 ? 'border-emerald-400/40 bg-emerald-500/15'
-                : 'border-white/10 bg-white/5'
+                : picked
+                  ? 'border-blue-400/60 bg-blue-500/15'
+                  : `border-white/10 bg-white/5 ${pressable ? hover : ''}`
             }`}
           >
-            <p className={`text-sm font-medium ${isRevealed ? 'text-emerald-200' : 'text-slate-100'}`}>
+            <span className={`block text-sm font-medium ${isRevealed ? 'text-emerald-200' : 'text-slate-100'}`}>
               {label}
               {/* read_glosses: a speaker mark on every card; the tutor reads them all, in order. */}
               {leverOn(GLOSSES_LEVER) && !practice && <span data-lever="read-glosses" aria-hidden="true" className="ml-1 text-xs">🔊</span>}
-            </p>
+            </span>
             {shownNotes[idx] && (
-              <p className="mt-0.5 text-xs text-slate-400">{shownNotes[idx]}</p>
+              <span className="mt-0.5 block text-xs text-slate-400">{shownNotes[idx]}</span>
             )}
-          </div>
+          </Card>
         );
       })}
     </div>
@@ -508,7 +549,7 @@ const GenreExplorerSurface: React.FC<GenreExplorerProps> = ({ data, className, r
               <LuminaReadAloudGlyph size={22} speaking={runner.tutorSpeaking} />
             </div>
 
-            {/* Every answer is spoken: Pip outlines the texts as a whole and never the menu. */}
+            {/* Every answer can be spoken: Pip outlines the texts as a whole and never the menu. */}
             <PipDock />
             <PipWorkspace>
               <div data-pip-object="stimulus">{renderExcerpts()}</div>
@@ -548,7 +589,7 @@ const GenreExplorerSurface: React.FC<GenreExplorerProps> = ({ data, className, r
             overallScore={practiceScore(runner.practiceSummary) ?? (evaluation.submittedResult?.score ?? runner.teachingResult?.accuracy)}
             durationMs={evaluation.elapsedMs}
             heading="Genre Work Complete!"
-            celebrationMessage="Great reading — you told me every answer out loud!"
+            celebrationMessage="Great reading — you worked out every answer!"
           />
         )}
       </LuminaCardContent>

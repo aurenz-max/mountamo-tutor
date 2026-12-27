@@ -1749,10 +1749,10 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'have animals that talk?"), saying which of two texts something is true of, and NAMING what kind of '
       + 'writing each text is from a printed menu (fiction/nonfiction, fable, myth, biography, informational, '
       + 'poem…). The tutor judges each spoken answer and teaches after a miss; a credited answer moves the '
-      + 'lesson on. Nothing is tapped, checked or dragged. REQUIRES A MICROPHONE. Perfect for grades 1-6 genre '
+      + 'lesson on. A printed kind or text may also be tapped; nothing is checked off or dragged. REQUIRES A MICROPHONE. Perfect for grades 1-6 genre '
       + 'study; at grades 1-2 the tutor reads each text aloud to the child.',
     constraints:
-      'REQUIRES A MICROPHONE — every answer is spoken; there is no checkbox, tap or button path. '
+      'REQUIRES A MICROPHONE — a yes or no is only spoken; a kind of writing or a text may be said or tapped. '
       + 'Best for grades 1-6. Needs two or three SHORT texts of different genres (a single text gives one '
       + 'genre question and one is not a measurement). No text may contain the name of a kind of writing — an '
       + 'excerpt saying "this fable" hands over the answer the moment it is read, and is dropped. Feature rows '
@@ -1761,8 +1761,8 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
       + 'in a correction.',
     // No reader-fit verdict on file for this primitive: reader omitted rather than guessed.
     affordances: { representation: 'symbolic', answers: ['spoken'], role: 'apply', minutes: 5 },
-    // Every step is spoken, zero taps: a yes/no about a text, a genre name and "which of these two" are all said
-    // across a table. The texts and the printed genre menu stay; the tutor reads the text at grades 1-2, which is safe
+    // A yes/no is said; a genre name and "which of these two" are said or their printed choice tapped (USER
+    // 2026-12-27). The texts and the printed genre menu stay; the tutor reads the text at grades 1-2, which is safe
     // because the answer is a category name no text contains. Wiring: `genreExplorer.card.ts` + `genreExplorer.boss.ts`.
     ...bossEntry(genreExplorerCard),
     evalModes: [
