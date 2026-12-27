@@ -27,7 +27,7 @@ import type { TeachingAssignment } from './runtime/useTeachingWorkspace';
 import type { HearKey } from './runtime/spokenHearContract';
 import { hearCandidates } from '../../service/typesafe/blindWordCandidates';
 import type { KnownMiss, OffByMiss } from './runtime/spokenMissContract';
-import type { KnownWay } from './runtime/spokenWayContract';
+import { explainOf, type BossExplain } from './bossExplain';
 import type { LeverSet } from './bossLevers';
 import { askLeaks, keyAnswers, spokenKeyText, type SpokenKey } from './spokenKey';
 
@@ -61,6 +61,8 @@ export interface Card<M extends string = string> {
   audio?: AudioInputConfig;
   /** The boss declares in-item levers (`bossLevers.ts`); the guidance then carries `LEVER_DOCTRINE`. */
   levers?: true;
+  /** The boss asks "how did you know?" after some solved items (`Boss.explain`); the doctrine says so once. */
+  explains?: true;
   /**
    * A teaching surface, not an assessment (user ruling 2026-10-26: an ungraded surface still gets a card, which tells
    * the tutor how to cover the content). It has no modes (the catalog declares no eval modes and it binds as `mixed`);
@@ -99,7 +101,7 @@ export function bossWorkspace(card: Card): NonNullable<ComponentDefinition['teac
   return {
     // Everything but the judge's miss lists is wiring the doctrine reads.
     card: { modes: Object.fromEntries(modes.map(([k, { misses: _m, unanswered: _u, missFromWords: _w, ...wiring }]) =>
-      [k, wiring])), words: card.words },
+      [k, wiring])), words: card.words, ...(card.explains ? { explains: true as const } : {}) },
     grades: card.grades,
     ...(card.ungraded ? { ungraded: true as const } : {}),
     ...(card.levers ? { levers: true as const } : {}),
@@ -153,6 +155,8 @@ export interface Boss<D extends { title: string } = any, I = any, M extends stri
   stepOf?: (item: I) => string;
   /** Required on a boss with spoken items (boss.test.ts): each item's key, so no ask can say its answer. */
   spoken?: BossSpeech<I>;
+  /** "How did you know?" after some solved items (`bossExplain.ts`). Its card says `explains` (boss.test.ts). */
+  explain?: BossExplain<I>;
   drive: BossDrive<I>;
 }
 
@@ -198,11 +202,10 @@ export function hearKeyOf(key: SpokenKey, misses: readonly KnownMiss[]): HearKey
 
 /** The one spoken assignment: the ask, the key as the judge reads it (`spokenKeyText`), the known misses, and what
  *  the clip is heard against (`hearKeyOf`). */
-export function spokenAssignment(id: string, task: string, key: SpokenKey, misses: readonly KnownMiss[] = [],
-  ways: readonly KnownWay[] = []): TeachingAssignment {
+export function spokenAssignment(id: string, task: string, key: SpokenKey, misses: readonly KnownMiss[] = []): TeachingAssignment {
   const hear = hearKeyOf(key, misses);
   return { id, task, response: 'speech', expectedAnswer: spokenKeyText(key), ...(misses.length ? { misses: [...misses] } : {}),
-    ...(ways.length ? { ways: [...ways] } : {}), ...(hear ? { hear } : {}) };
+    ...(hear ? { hear } : {}) };
 }
 
 /**
@@ -210,16 +213,17 @@ export function spokenAssignment(id: string, task: string, key: SpokenKey, misse
  * accepted, a SAY_OR_SHOW mode); with none, a gesture the activity checks (a tap, a build, a board).
  */
 export function bossAssignment(id: string, task: string, key: SpokenKey | null, misses: readonly KnownMiss[] = [],
-  orShow = false, ways: readonly KnownWay[] = []): TeachingAssignment {
-  if (!key) return { id, task, response: 'gesture' };
-  return { ...spokenAssignment(id, task, key, misses, ways), ...(orShow ? { acceptsGesture: true } : {}) };
+  orShow = false, explain?: TeachingAssignment['explain']): TeachingAssignment {
+  const how = explain ? { explain } : {};
+  if (!key) return { id, task, response: 'gesture', ...how };
+  return { ...spokenAssignment(id, task, key, misses), ...(orShow ? { acceptsGesture: true } : {}), ...how };
 }
 
 /** A non-empty string: the field check every boss validator makes. */
 export const hasText = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 
 type Drive<I> = Omit<BossDrive<I>, 'play'>;
-type BossBase<D extends { title: string }, I, M extends string> = Pick<Boss<D, I, M>, 'card' | 'validate' | 'items' | 'levers'>;
+type BossBase<D extends { title: string }, I, M extends string> = Pick<Boss<D, I, M>, 'card' | 'validate' | 'items' | 'levers' | 'explain'>;
 
 /**
  * A spoken boss: each item is a spoken answer the tutor judges against its key; the `spoken_miss` observer names
@@ -236,8 +240,6 @@ export function spokenBoss<D extends { title: string }, I extends { id: string }
     /** What the ask says by design, which may contain the answer (`BossSpeech.given`). */
     given?: (item: I) => readonly string[];
     misses?: (item: I) => KnownMiss[];
-    /** A "how did you know?" item's known ways of solving (`spoken_way`), recorded on a credited explanation. */
-    ways?: (item: I) => KnownWay[];
     /** The journey's answers: the key's own words, or a plainly different answer of the same kind. */
     say: (item: I) => { correct: string; plainWrong: string };
     /** The journey's moves on an item with no key, as real learner input. Required when `key` can return null. */
@@ -256,7 +258,7 @@ export function spokenBoss<D extends { title: string }, I extends { id: string }
     throw new Error(`${def.card.id}: a SAY_OR_SHOW mode beside other modes needs speech.modeOf`);
   const orShow = (item: I) => either.has(speech.modeOf?.(item) ?? modes[0][0]);
   const assignment = (item: I) =>
-    bossAssignment(item.id, speech.ask(item), speech.key(item), speech.misses?.(item), orShow(item), speech.ways?.(item));
+    bossAssignment(item.id, speech.ask(item), speech.key(item), speech.misses?.(item), orShow(item), explainOf(def.explain, item));
   return { ...defineBoss<D, I, M>({
     ...rest,
     preset: 'spoken',
@@ -298,7 +300,7 @@ export function tapBoss<D extends { title: string }, I extends { id: string }, M
     ...rest,
     preset: 'tap',
     ask: choice.ask,
-    assignment: item => bossAssignment(item.id, choice.ask(item), null),
+    assignment: item => bossAssignment(item.id, choice.ask(item), null, [], false, explainOf(def.explain, item)),
     drive: { ...drive, play: 'play' in choice ? choice.play : (right, item, ctx) => {
       const targets = choice.targets(item, ctx.data as D);
       const target = right ? targets.correct : targets.wrong;

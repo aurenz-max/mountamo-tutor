@@ -53,6 +53,8 @@ export interface WorkspaceRunOptions<Item extends WorkspaceRunItem> {
    * affirmation of `currentItem`, never recorded; the full item comes back blank when the practice closes.
    */
   onPracticeSolved?: (practiceId: string, response: string, source: 'speech' | 'gesture') => void;
+  /** The way the learner's work on the solved item shows, read in code (`TeachingWorkspaceOptions.wayShown`); null when it cannot tell. */
+  wayShown?: (item: Item, index: number) => string | null;
   /** Once, with the finished record, and only under an evaluation provider. */
   onFinished?: (result: TeachingEvaluationResult) => void;
 }
@@ -78,6 +80,8 @@ export interface WorkspaceRun<Item extends WorkspaceRunItem> {
   practice: boolean;
   /** The practice item on screen has been credited and is held there (never `currentSolved`). */
   practiceSolved?: boolean;
+  /** "How did you know?" is open about the solved `currentItem`: the screen stays as the learner left it. */
+  explaining?: boolean;
   tutorSpeaking: boolean;
   cuedItemId: string;
   summary: null;
@@ -189,11 +193,13 @@ export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: Works
     onSolved: (index, response) => affirm(latest.current.items[index], response),
     checkPractice: itemId => checked.current?.itemId === itemId ? checked.current.correct : null,
     onPracticeSolved: (practiceId, response, source) => latest.current.onPracticeSolved?.(practiceId, response, source),
+    ...(options.wayShown ? { wayShown: (index: number) => latest.current.wayShown!(latest.current.items[index], index) } : {}),
   });
   const { state } = lesson;
   const item = items[state.index];
   // A simpler item's success is practice: it never affirms, reveals or closes the session item.
-  const solved = state.phase === 'checked' && !!state.lastResponse?.correct && !state.practice;
+  // The item stays solved, and on screen, through "how did you know?".
+  const solved = (state.phase === 'checked' && !!state.lastResponse?.correct && !state.practice) || !!state.explain;
   const practiceSolved = state.phase === 'checked' && !!state.lastResponse?.correct && !!state.practice;
 
   useEffect(() => { if (solved) affirm(item, state.lastResponse?.response); }, [solved, item, affirm, state.lastResponse]);
@@ -223,7 +229,7 @@ export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: Works
 
   return { currentIndex: state.index, currentItem: item, running: state.phase !== 'completed', preparing: false,
     stage: state.phase === 'completed' ? 'done' : solved ? 'affirmed' : 'asking',
-    currentSolved: solved, canAttempt: lesson.canAttempt, revealHeld: solved, practice: !!state.practice, practiceSolved, tutorSpeaking: lesson.tutorSpeaking,
+    currentSolved: solved, canAttempt: lesson.canAttempt, revealHeld: solved, practice: !!state.practice, practiceSolved, explaining: !!state.explain, tutorSpeaking: lesson.tutorSpeaking,
     cuedItemId: item.id, summary: null, practiceSummary: lesson.summary, teachingResult,
     lastMiss: lastMiss(state.attempts, item.id),
     start: async () => {}, isAwaitingGesture: lesson.isBlocked,

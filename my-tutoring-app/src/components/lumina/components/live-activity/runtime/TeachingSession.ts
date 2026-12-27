@@ -24,10 +24,14 @@ export interface TeachingAttempt {
    */
   miss?: string;
   /**
-   * How the learner said they solved a "how did you know?" item, named by the `spoken_way` observer from their words
-   * (`spokenWayContract.ts`): `counted_each`, `five_and_more`. Advisory; on credited speech only. Absent when unnamed.
+   * On a credited answer, how the learner solved it (`counted_each`, `five_and_more`; `spokenWayContract.ts`): read in
+   * code from their work (`wayFrom: 'work'`), or named by the `spoken_way` observer from their answer to "how did you
+   * know?" (`'words'`). Advisory, never scored. Absent when unnamed.
    */
   way?: string;
+  wayFrom?: 'work' | 'words';
+  /** The learner's answer to "how did you know?" after a solved item (`openExplain`): ungraded, never an outcome. */
+  explain?: true;
 }
 export interface TeachingState {
   index: number;
@@ -38,6 +42,8 @@ export interface TeachingState {
   levers: readonly string[];
   /** The id of the simpler item on screen in place of the current session item, or null. */
   practice: string | null;
+  /** The id of the "how did you know?" turn open after the current session item was solved, or null. */
+  explain: string | null;
   lastResponse: TeachingAttempt | null;
   attempts: readonly TeachingAttempt[];
 }
@@ -63,7 +69,7 @@ export function teachingSummary(itemIds: readonly string[], state: TeachingState
 
 export class TeachingSession {
   private state: TeachingState = { index: 0, phase: 'working', assisted: false, answerExposure: 'none', levers: [], practice: null,
-    lastResponse: null, attempts: [] };
+    explain: null, lastResponse: null, attempts: [] };
   private listeners = new Set<() => void>();
   private responses = new Set<string>();
   private practiceIds = new Set<string>();
@@ -95,6 +101,26 @@ export class TeachingSession {
     this.publish({ practice: id, phase: 'working', lastResponse: null });
     return true;
   }
+  /**
+   * After the current session item is solved, ask how the learner knew (`TeachingItem.explain`). The item stays solved
+   * and on screen; the answer is ungraded and any verdict may advance. Its id must be new to the session.
+   */
+  openExplain(id: string) {
+    const s = this.state;
+    if (s.phase !== 'checked' || !s.lastResponse?.correct || s.practice || s.explain || this.itemIds.includes(id)) return false;
+    this.publish({ explain: id, phase: 'working', lastResponse: null });
+    return true;
+  }
+  /** Record how the learner solved the current session item on its credited attempt. Once per item. */
+  noteWay(way: string, from: NonNullable<TeachingAttempt['wayFrom']>) {
+    const id = this.itemIds[this.state.index];
+    const at = this.state.attempts.findLastIndex(a => a.itemId === id && a.correct && !a.practice);
+    if (at < 0 || this.state.attempts[at].way) return false;
+    const attempts = [...this.state.attempts];
+    attempts[at] = { ...attempts[at], way, wayFrom: from };
+    this.publish({ attempts });
+    return true;
+  }
   /** Back to the same session item, blank, with its levers and assistance kept. */
   closePractice() {
     if (!this.state.practice || this.state.phase === 'completed') return false;
@@ -102,22 +128,22 @@ export class TeachingSession {
     return true;
   }
   submit(responseId: string, response: string, source: TeachingAttempt['source'], correct: boolean, spokenCorrection = false, tutorResponse?: string,
-    miss?: string, missedFirst?: string, way?: string) {
+    miss?: string, missedFirst?: string) {
     if (this.responses.has(responseId)) return false;
     // A new, recognizable spoken correction is itself another attempt. It must not
     // disappear because the child answered faster than the dialogue observer.
     const correcting = spokenCorrection && source === 'speech' && this.state.phase === 'checked' && this.state.lastResponse?.correct === false;
     if (this.state.phase !== 'working' && !correcting) return false;
     this.responses.add(responseId);
-    const practice = this.state.practice;
-    const attempt: TeachingAttempt = { itemId: practice ?? this.itemIds[this.state.index], response, source, correct,
+    const { practice, explain } = this.state;
+    const attempt: TeachingAttempt = { itemId: practice ?? explain ?? this.itemIds[this.state.index], response, source, correct,
       ...(tutorResponse ? { tutorResponse, judgment: 'tutor' as const } : {}),
       assisted: this.state.assisted, answerExposure: this.state.answerExposure,
       ...(this.state.levers.length ? { levers: [...this.state.levers] } : {}), ...(practice ? { practice: true as const } : {}),
-      ...(!correct && miss ? { miss } : {}), ...(correct && way ? { way } : {}) };
+      ...(explain ? { explain: true as const } : {}), ...(!correct && miss ? { miss } : {}) };
     // The surface showed the learner that an earlier choice on this item was wrong before this first check (agent-canvas
     // `wrong-try`): that choice was the first try, so it is recorded ahead of the right answer.
-    const early: TeachingAttempt[] = correct && missedFirst && !this.state.attempts.some(a => a.itemId === attempt.itemId)
+    const early: TeachingAttempt[] = correct && missedFirst && !explain && !this.state.attempts.some(a => a.itemId === attempt.itemId)
       ? [{ ...attempt, response: missedFirst, correct: false, miss: 'wrong_first_try' }] : [];
     this.publish({ phase: 'checked', lastResponse: attempt, attempts: [...this.state.attempts, ...early, attempt] });
     return true;
@@ -128,11 +154,12 @@ export class TeachingSession {
     return true;
   }
   advance() {
-    if (this.state.practice || this.state.phase !== 'checked' || !this.state.lastResponse?.correct) return false;
+    // From a "how did you know?" turn, any answer moves on: "I don't know" is an honest answer, never a wrong one.
+    if (this.state.practice || this.state.phase !== 'checked' || (!this.state.lastResponse?.correct && !this.state.explain)) return false;
     const last = this.state.index === this.itemIds.length - 1;
     this.publish({ phase: last ? 'completed' : 'working', index: last ? this.state.index : this.state.index + 1,
       assisted: last ? this.state.assisted : false, answerExposure: last ? this.state.answerExposure : 'none',
-      levers: last ? this.state.levers : [], lastResponse: last ? this.state.lastResponse : null });
+      levers: last ? this.state.levers : [], explain: null, lastResponse: last ? this.state.lastResponse : null });
     return true;
   }
 }
