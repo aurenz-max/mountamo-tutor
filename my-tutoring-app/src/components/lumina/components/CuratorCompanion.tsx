@@ -366,7 +366,9 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
       ? null // animated dots instead
       : studentTalking
         ? "I'm listening…"
-        : lastAssistant ?? (focusName ? `Let's look at the ${focusName}!` : 'Tap a bubble and I can help!');
+        // Before Pip's first words on an activity, thinking dots: a filler line ("Let's look at the How It Works!") read as Pip
+        // naming the activity and then going quiet (Chris, 2026-12-27).
+        : lastAssistant ?? (focusName ? null : 'Tap a bubble and I can help!');
 
   const thinkingDots = (
     <div className="flex items-center gap-1.5 py-1">

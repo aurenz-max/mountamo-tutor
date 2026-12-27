@@ -16,6 +16,7 @@ import { useWorkspacePin } from './workspacePin';
 import { useReportPracticeCredit } from './practiceCredit';
 import { pinAllowsMissFromWords } from '../pinnedModes';
 import type { ExecutableAffordance, RuntimeMount, WorkspaceLever } from './contract';
+import { viewAffordances } from './viewControl';
 import { latestLearnerClip } from '../../../utils/learnerClip';
 import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
 
@@ -73,6 +74,8 @@ export interface TeachingWorkspace {
    * would count as help on the item, and speech heard here is no answer to it. Default false.
    */
   teaching?: boolean;
+  /** While `teaching`: move on to the next section or the check, as the learner's Next button does. */
+  nextSection?: () => void;
   /** The tutor may mark `objects` (`mark`). Default false. */
   canDemonstrate?: boolean;
   /** A timed stimulus the tutor may present (`onPresentStimulus`). Default false. */
@@ -282,7 +285,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
           demand: { ...w?.facts, ...(workHistory() ? { workHistory: workHistory() } : {}), response: i.response,
             presentation: isReady(w) ? 'ready' : 'not ready' },
           support: { level: s.assisted ? 2 : 0, answerExposure: s.answerExposure },
-          workspace: { progression: 'observer', objects: w?.objects ?? [], demonstration: w?.demonstration ?? [],
+          workspace: { progression: 'observer', ...(w?.teaching ? { teaching: true } : {}), objects: w?.objects ?? [], demonstration: w?.demonstration ?? [],
             ...(w?.levers?.length ? { levers: w.levers } : {}),
             ...(s.practice ? { practice: { returnsTo: latest.current.items[s.index].id } } : {}),
             ...(i.expectedAnswer !== undefined ? { expectedAnswer: i.expectedAnswer } : {}),
@@ -291,7 +294,17 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
       },
       getAffordances: () => {
         const s = session.getSnapshot(), i = currentItem(), w = latest.current.workspace.current;
-        if (!mounted.current || !activeRef.current || suspended.current || s.phase === 'completed' || w?.teaching) return [];
+        if (!mounted.current || !activeRef.current || suspended.current || s.phase === 'completed') return [];
+        // A teaching stretch offers nothing that counts as help on the item; only moving on, when the primitive can
+        // (a pre-reader does not find a Next button: Chris, 2026-12-27).
+        if (w?.teaching) {
+          const next = w.nextSection;
+          return [...(next ? [{ action: { type: 'workspace' as const, operation: 'next_section' },
+            description: 'Show the next part of the lesson, as the learner\'s Next button does. Call it yourself as soon as every key '
+              + 'idea of this part is taught and the learner has answered your last question, so the learner never waits or hunts '
+              + 'for Next. No parameters. Then stop talking: the next part comes on screen and you are asked to teach it.',
+            execute: () => commit(() => { next(); return true; }) }] : []), ...viewAffordances()];
+        }
         const actions: ExecutableAffordance[] = [];
         const operation = (name: string, description: string, execute: ExecutableAffordance['execute'], assisted = false, exposure: 'none' | 'full' = 'none') => {
           actions.push({ action: { type: 'workspace', operation: name }, description, execute,
