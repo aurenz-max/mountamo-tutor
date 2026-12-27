@@ -66,7 +66,9 @@ export function autoView(data: Pick<NumberLineData, 'range' | 'operations' | 'hi
   const ops = ch.operations?.length ? ch.operations : data.operations ?? [];
   const opValues = ops.flatMap(op => [op.startValue, op.type === 'add' ? op.startValue + op.changeValue : op.startValue - op.changeValue]);
   const highlights = (ch.highlights ?? data.highlights ?? []).map(h => h.value);
-  const values = [...targets, ...opValues, ...highlights].filter(v => v >= range.min && v <= range.max);
+  // Pip's try is on screen from the start, so the window fits it too (a wrong-way landing is past the start).
+  const pips = (items.length ? items : [ch]).flatMap(c => (typeof c.pipStart === 'number' ? [c.pipStart] : []));
+  const values = [...targets, ...opValues, ...highlights, ...pips].filter(v => v >= range.min && v <= range.max);
   if (!values.length) return null;
   const total = range.max - range.min;
   const lo = Math.min(...values), hi = Math.max(...values);

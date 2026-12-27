@@ -9,6 +9,7 @@
 import type { SceneOf } from '../../../components/live-activity/bossLevers';
 import type { ShapeBuilderChallenge } from './ShapeBuilder';
 import { readShape, shapeMakeMiss, type Pt, type ShapeAsk, type ShapeMakeMiss } from './shapeMakeBuild';
+import { isPipsTry, outlineById, pipTryFor } from './shapeBuilderPip';
 
 export { SHAPE_BUILDER_MISSES_BY_MODE, type ShapeBuilderMiss } from './shapeBuilder.card';
 
@@ -99,6 +100,18 @@ export function workspaceScene(challenge: ShapeBuilderChallenge, view: ShapeView
     Object.assign(drawn, makeShapeFacts(view));
     drawn.shapeFacts = "the numbers above are the learner's own shape as it is now, measured by the activity; the "
       + 'shape is not named (square, trapezoid), because naming it can be the skill';
+    // The outline scene: the ask is the outline of this real thing, drawn beside the ask (`SHAPE_OUTLINES`).
+    const outline = outlineById(challenge.outline);
+    if (outline) drawn.outlineOf = outline.what;
+    // Pip's try: the item opened with Pip's wrong shape on the grid (`shapeBuilderPip.ts`).
+    if (challenge.pipStart) {
+      const pip = pipTryFor(askOf(challenge));
+      drawn.shapeIsPipsTry = isPipsTry(challenge.pipStart, view) ? 'yes' : 'no, the learner has changed it';
+      drawn.pipsTry = 'Pip made the shape that was on the grid when this item opened, and Pip has it wrong'
+        + (pip ? `: ${pip.mistake}` : '.') + ' The learner checks Pip\'s shape against the ask and fixes it with the '
+        + 'same taps as their own shape, then presses "I\'m done!". Saying what to change answers the item: let the '
+        + 'learner find and make the fix.';
+    }
   } else if (challenge.type === 'build' || challenge.type === 'coordinate_shape') {
     drawn.cornersPlaced = view.points.length;
     drawn.shapeClosed = view.closed ? 'yes' : 'no';

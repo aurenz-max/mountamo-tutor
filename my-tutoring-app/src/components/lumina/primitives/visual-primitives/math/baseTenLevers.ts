@@ -194,7 +194,9 @@ export function practiceItem<T extends PracticeSource>(challenge: T, lever: stri
   }
   if (lever === PLAINER_LEVER && challenge.type === 'build_number') {
     const n = plainerNumber(challenge.targetNumber);
-    return n === null ? null : { ...challenge, id, targetNumber: n, instruction: `Build the number ${n} with blocks.` };
+    // The plainer build is the child's own, on an empty mat: never Pip's try.
+    const { pipTry: _pip, ...own } = challenge as T & { pipTry?: unknown };
+    return n === null ? null : { ...own as T, id, targetNumber: n, instruction: `Build the number ${n} with blocks.` };
   }
   // The read instruction names no number (BT-3), so the practice mat keeps it.
   if (lever === PLAINER_READ_LEVER && challenge.type === 'read_blocks') {

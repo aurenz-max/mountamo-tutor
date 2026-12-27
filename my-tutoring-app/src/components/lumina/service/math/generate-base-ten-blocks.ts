@@ -25,7 +25,7 @@ import { BASE_TEN_DI_TYPE_DOCS, isBaseTenDiChallengeType } from '../../primitive
 import { isAskableTarget, MAX_TARGET, MIN_TARGET } from '../../primitives/visual-primitives/math/baseTenScript';
 import type { BtMode } from '../../primitives/visual-primitives/math/baseTenModel';
 import { selectBlockWorthContrast } from './baseTenRemediation';
-import { TWO_WAYS, twoWaysInstruction } from '../../primitives/visual-primitives/math/baseTenWorkspace';
+import { PIP_TRIES, TWO_WAYS, pipAsk, pipColumns, twoWaysInstruction } from '../../primitives/visual-primitives/math/baseTenWorkspace';
 import { adaptationTaskFor, planAdaptation, plannedMode, stampAdaptation } from '../generation/adaptationStep';
 import { baseTenTeaching, eligibleBaseTenTeaching } from './placeValueTeachingCapabilities';
 
@@ -484,6 +484,32 @@ export function normalizeBuildNumberInstructions(challenges: BaseTenBlocksChalle
     if (!namesTarget) c.hint = `Which place values make ${target}? Start with the biggest.`;
   });
   return rewritten;
+}
+
+// ---------------------------------------------------------------------------
+// Pip's tries (USER 2026-12-27: elevate the old number tools)
+// ---------------------------------------------------------------------------
+
+/**
+ * From the third build_number item on, every other build opens with Pip's wrong build on the mat, and the child checks
+ * it and fixes it. Each try is a known place-value mistake (`PipTry`), taken in turn and skipped where the number has
+ * no such mistake. The first builds stay the child's own, so checking comes after making. Runs after every gate, on
+ * the final numbers; a decimal mat gets none. Returns how many were stamped.
+ */
+export function stampPipTries(challenges: BaseTenBlocksChallenge[], decimal = false): number {
+  let builds = 0, tries = 0;
+  for (const ch of challenges) {
+    delete ch.pipTry;
+    if (ch.type !== 'build_number') continue;
+    builds += 1;
+    if (decimal || builds < 3 || builds % 2 === 0) continue;
+    const kind = [0, 1, 2, 3].map(k => PIP_TRIES[(tries + k) % PIP_TRIES.length]).find(k => pipColumns(ch.targetNumber, k));
+    if (!kind) continue;
+    tries += 1;
+    ch.pipTry = kind;
+    ch.instruction = pipAsk(ch.targetNumber);
+  }
+  return tries;
 }
 
 // ---------------------------------------------------------------------------
@@ -1018,6 +1044,10 @@ Return the complete base-ten blocks data structure.`;
     data.challenges = [...selected.challenges];
     data.learningAdaptation = stampAdaptation(remediationMove, selected);
   }
+
+  // ── Pip's tries: after every gate, on the final numbers ──
+  const pipCount = stampPipTries(data.challenges as BaseTenBlocksChallenge[], !!data.decimalMode);
+  if (pipCount > 0) console.log(`[BaseTenBlocks] Pip's tries: ${pipCount} build(s) open with Pip's wrong build to fix`);
 
   // Final summary log
   const typeBreakdown = (data.challenges as Array<{ type: string }>).map((c: { type: string }) => c.type).join(', ');

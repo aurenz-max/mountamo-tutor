@@ -1,6 +1,7 @@
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { HundredsChartData, HundredsChartChallenge } from '../../primitives/visual-primitives/math/HundredsChart';
 import { PATTERN_DESCRIPTIONS } from '../../primitives/visual-primitives/math/hundredsChartLevers';
+import { buildPipTry, CELL_TYPES, type PipSlip } from '../../primitives/visual-primitives/math/hundredsChartWorkspace';
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
 import {
@@ -328,6 +329,35 @@ function buildInstruction(
       return `Look at the highlighted numbers. What is the skip value (how much is added each step)?`;
     default:
       return `Look at the highlighted numbers.`;
+  }
+}
+
+/**
+ * Pip's tries (USER 2026-12-27: elevate the old number tools): from the second cell item on (highlight or complete),
+ * every other one opens with Pip's wrong try on the chart, and the child checks and fixes it. A lesson has three to five
+ * items, so the pilot's "third build on" would leave most lessons with none; the first cell item is still the child's
+ * own. Pip's slip is a known one (`PipSlip`), taking turns: the jump onto a new row (or, by 10s, one right for ten
+ * more), then a number left out where the tens change. The key, the chart's check and the misses are unchanged: the
+ * fixed chart is the item's own answer. Runs after every gate, so the item it stamps is the item the child sees.
+ */
+export function stampPipTries(challenges: HundredsChartChallenge[]): void {
+  let cellItems = 0, tries = 0;
+  for (const c of challenges) {
+    if (!CELL_TYPES.has(c.type)) continue;
+    cellItems += 1;
+    delete c.pipCells; delete c.pipSlip;
+    if (cellItems < 2 || cellItems % 2 === 1) continue;
+    const rowSlip: PipSlip = c.skipValue === 10 ? 'one_right' : 'row_end';
+    const order: PipSlip[] = tries % 2 === 0 ? [rowSlip, 'skipped'] : ['skipped', rowSlip];
+    for (const slip of order) {
+      const cells = buildPipTry(c, slip);
+      if (!cells) continue;
+      c.pipCells = cells;
+      c.pipSlip = slip;
+      c.instruction = `${c.instruction} Pip tried it first: Pip's numbers are orange. Check Pip's numbers and fix them.`;
+      tries += 1;
+      break;
+    }
   }
 }
 
@@ -994,6 +1024,9 @@ ${effectiveChallengeTypes ? `- All challenges must use type: ${effectiveChalleng
 
   // Ids are positional, so renumber after dedupe/top-up (the component keys on them).
   challenges.forEach((challenge, index) => { challenge.id = `c${index + 1}`; });
+
+  // Pip's tries, after every gate: code picks which items and what Pip got wrong.
+  stampPipTries(challenges);
 
   if (supportTier) {
     const tierBreakdown = challenges
