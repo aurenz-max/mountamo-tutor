@@ -220,6 +220,31 @@ how it is enforced and how far the sweep has got. Skills link here instead of re
   Bear way ("X wants Y. Do Z."; none asks "tell me about"). Open: a Live session to hear the new first turn (Chris
   runs it), and the 51 preschool canvas asks over 12 words if a session shows them too long.
 
+### 11. Teach like a teacher: teach, check, apply; never narrate
+
+> "the live tutor goes on and on and on... she focuses a lot on the scaffolding of the lesson and the transitions but she
+> doesnt open the door for self-discovery... i had to do this part myself 'which side is the factory and which is the
+> warehouse'" (12-27); "a student who cant read 'read the content' is clearly part of the pedagogy and not just 'frame then
+> ask' if the content itself is important... we're getting to the heart of how a real teacher would teach content" (12-27)
+
+- **Rule:** one cycle for every screen with something to learn. Teach: one key idea at a time in Pip's own short words,
+  naming the part of the picture, until every key idea is covered (never read word for word, never skip what matters).
+  Check: right after each piece, one question the child answers by looking, pointing, tapping or a word or two; right gets
+  one line of why, wrong gets the piece taught again another way. Apply: the activity's own task or check is where the
+  child shows mastery, with Pip helping only when stuck. Never more than two short sentences before the child's turn; no
+  activity names, transition talk or recaps. Pip reads words out only when the child asks ("Read to me") or reading is the
+  task. A child who reads reads the piece; Pip asks.
+- **Applies to:** every tutor instruction set, the shared doctrine (`adapterContract.ts`), every tutor card, catalog
+  tutoring text and cue a primitive sends.
+- **Enforced by:** `TEACHING` rules 3 to 5 and `OPEN_ACTIVITY` (`tutor_instructions.py`), `frameThenAsk.guard.test.ts` (in
+  the local gate). Measure a session with `node scripts/tutor-talk.mjs <session.jsonl>` (free); baseline 12-27: Pip 53% of
+  the session, one child turn.
+- **Sweep:** done 12-27: shared rules, doctrine, deep dive sections and key facts, opening screen, how-it-works, comparison
+  panel, foundation explorer. Open: concept card grid and media player checks (the guard's not-yet-swept list), flashcard
+  deck, quiz items written for readers ("Read the definition box", blanks read as "hmm"), and the hand-written cues of other
+  primitives (the shared rule already tells Pip to teach in pieces when a cue says read word for word). Chris runs a Live
+  lesson (trash trucks) to hear it.
+
 ## How the work runs (process principles)
 
 - **Go wide once a direction is approved.** "i think you are dreaming too small... not just like 4 at a time" (12-24);
