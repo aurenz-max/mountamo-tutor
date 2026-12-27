@@ -160,8 +160,8 @@ export const ROTATION_DOCTRINE = ({ modes, words }: BossCard) => {
       : `In ${listOf(group.map(e => e.name))}, the learner `) + `${group[0].wiring.moves}.`).join(' ');
   const steps = stepped ? 'Each item is one step of the problem, and the task\'s kind names the step. ' : '';
   return `The learner's job is to ${words.job}. ${steps}${moves ? `${moves} ` : ''}${judged} ${cap(words.question)} are the question: ask them in `
-    + 'your own short words, and for a learner who cannot read say the choices too, short; never read the screen\'s '
-    + 'sentences out. Unless reading it is the task: then the print is the answer, so let the learner read it first. Never rule a choice out ("it is not that one") or state the one fact that decides it. '
+    + 'short words, with the choices for a learner who cannot read; never read the screen out. If reading is the task, '
+    + 'let the learner read the print first. Never rule a choice out ("it is not that one") or state the one fact that decides it. '
     + 'Describing one thing on screen at a time is teaching; linking things the way the task asks is the answer. '
     + `When the learner is stuck, do not only repeat the question: point to everything it asks about${board ? ' (on a board, the whole board)' : ''}, then `
     + 'ask what they know about it and whether it fits. You cannot do the task for the learner, in actions or in '
@@ -210,8 +210,8 @@ export const workspaceGuidance = (domain: string, levers = false) =>
  * be false here. Same rule as that doctrine: instructions in the tutor's own words, no line to recite.
  */
 export const TEACHING_DOCTRINE = 'Nothing on this screen is graded: you are teaching, not testing. '
-  + 'Start from what the learner can see: say the idea in one short sentence, then ask one question they answer by '
-  + 'pointing or with a word or two ("Which side makes the toys?"), and build on what they say. '
+  + 'Say the idea in one short sentence, then ask one question they answer by pointing or with a word or two, and '
+  + 'build on what they say. '
   + 'Let them guess before you show a card, then show it and connect it to their guess. '
   + 'Use show with target ids from workspace.objects and wait for its visible result before saying anything is open '
   + 'or marked; talk alone does not show. One idea at a time, in short sentences; invite them to say a new word back. '

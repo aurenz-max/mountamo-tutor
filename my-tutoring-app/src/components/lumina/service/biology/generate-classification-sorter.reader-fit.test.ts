@@ -89,7 +89,7 @@ describe('classification-sorter — reader-fit scaffold + band resolution', () =
 
     it('says the rule, groups and card freely and reads them aloud for a non-reader', () => {
       expect(guidance).toMatch(/The sorting rule, the group names and the card’s name are the question/);
-      expect(guidance).toMatch(/for a learner who cannot read say the choices too/);
+      expect(guidance).toMatch(/with the choices for a learner who cannot read/);
       expect(guidance).toMatch(/The learner's job is to tap the group each card belongs in/);
     });
 

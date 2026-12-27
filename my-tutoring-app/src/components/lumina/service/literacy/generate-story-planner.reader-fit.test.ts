@@ -219,7 +219,7 @@ describe('story-planner catalog: the teaching workspace carries the read-aloud c
     const said = String(storyScene(order, 'A lost puppy', { picture: true }).facts.constraints);
     expect(said).toMatch(/cannot read yet: read the story idea, the question and the words under every picture aloud/);
     const g = LIVE_ADAPTERS['story-planner'].guidance;
-    expect(g).toMatch(/for a learner who cannot read say the choices too/);
+    expect(g).toMatch(/with the choices for a learner who cannot read/);
     expect(g).toMatch(/Never rule a choice out/);
   });
 });

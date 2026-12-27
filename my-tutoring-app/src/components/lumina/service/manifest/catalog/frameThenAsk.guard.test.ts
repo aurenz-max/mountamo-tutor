@@ -33,7 +33,7 @@ describe('the tutor frames, then asks (no narration)', () => {
       expect(WORKSPACE_DOCTRINE).not.toMatch(pattern);
       expect(TEACHING_DOCTRINE).not.toMatch(pattern);
     }
-    expect(TEACHING_DOCTRINE).toMatch(/ask one question they answer by pointing/);
+    expect(TEACHING_DOCTRINE).toMatch(/ask one question they answer by pointing or with a word or two/);
   });
 
   it('no catalog tutoring text or tutor card asks Pip to read the screen out', () => {
