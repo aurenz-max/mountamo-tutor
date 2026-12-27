@@ -12,7 +12,6 @@ import { waitForVisible } from './runtime/waitForVisible';
 import { poseTask, taskLine } from './runtime/contract';
 import { LiveRuntimeActiveContext, LiveRuntimeConnectionContext, LiveRuntimeContext } from './runtime/LiveRuntimeContext';
 import { LiveRuntimeSurface } from './runtime/LiveRuntimeSurface';
-import { requestLessonGoTo } from './lessonMap';
 
 interface LessonWorkspaceContextValue {
   runtime: LiveLessonRuntime;
@@ -137,7 +136,6 @@ function LessonWorkspaceBridge({ handler, progress }: {
         case 'runtime_cancelled': t?.cancel(event.commandId); break;
         case 'runtime_request_demonstration': void t?.requestDemonstration(event.commandId, event.scope, event.need,
           (need, signal) => composeLessonDemonstration(hostRef.current, need, signal)); break;
-        case 'lesson_go_to': if (typeof event.instanceId === 'string') requestLessonGoTo(event.instanceId); break;
         case 'runtime_turn_output': t?.beginTurn(String(event.text ?? '')); break;
         case 'runtime_learner_text': t?.learnerText(String(event.text ?? ''), event.finished === true); break;
         case 'runtime_host_text': t?.hostText(); break;

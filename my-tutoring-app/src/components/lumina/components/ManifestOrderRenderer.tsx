@@ -8,7 +8,6 @@ import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import { usePipSurfaceStore } from '../pip/PipSurfaceContext';
 import { WorkspaceSection, useLessonWorkspace, workspaceMountProps } from './live-activity/LessonWorkspace';
 import { lessonPrimitiveContext } from './live-activity/lessonWorkspacePlan';
-import { useLessonGoTo } from './live-activity/lessonMap';
 import { LuminaPanel, LuminaSectionLabel } from '../ui';
 
 interface ManifestOrderRendererProps {
@@ -264,14 +263,6 @@ export const ManifestOrderRenderer: React.FC<ManifestOrderRendererProps> = ({
       ctx.switchPrimitive(lessonPrimitiveContext({ componentId, instanceId, data, title: '' }, workspaceRef.current?.items.get(instanceId)));
     }, 500);
   }, []);
-
-  // Pip leads: go_to_activity scrolls the page to the activity, and the tracking below hands it to Pip.
-  useLessonGoTo(instanceId => {
-    const el = Array.from(containerRef.current?.querySelectorAll<HTMLElement>('[data-primitive-instance-id]') ?? [])
-      .find(e => e.dataset.primitiveInstanceId === instanceId);
-    if (!el) return;
-    window.scrollTo({ top: window.scrollY + el.getBoundingClientRect().top - window.innerHeight * 0.12, behavior: 'smooth' });
-  });
 
   // Viewport-based primitive tracking.
   //

@@ -1054,16 +1054,3 @@ def test_a_checked_miss_gets_the_line_once_and_a_stuck_child_gets_it_when_there_
     assert LINE not in for_your_next_reply(lever)
     spoken = {**working, "workspace": {**working["workspace"], "expectedAnswer": "3"}}
     assert f'Say only: "Hmm, not quite! {LINE}"' in for_your_next_reply({"task": spoken})
-
-
-def test_a_leading_lesson_prompt_carries_the_map_and_the_move():
-    """Pip leads the lesson (2026-12-27): every activity with its id and parts, and how to move the page."""
-    context = {"topic": "Trash trucks", "grade_level": "K", "objectives": [], "ordered_components": [
-        {"component_id": "deep-dive", "instance_id": "dive-1", "title": "Inside a trash truck", "parts": ["The arms", "The hopper"]},
-        {"component_id": "knowledge-check", "instance_id": "check-1", "title": "Quick check"}]}
-    led = build_lesson_system_instruction(context, {}, lead=True)
-    assert "- Inside a trash truck (id: dive-1) parts: The arms; The hopper" in led
-    assert "- Quick check (id: check-1)" in led
-    assert "go_to_activity" in led and "YOU LEAD THE LESSON" in led
-    plain = build_lesson_system_instruction(context, {})
-    assert "dive-1" not in plain and "go_to_activity" not in plain

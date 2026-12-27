@@ -5,7 +5,6 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { KindergartenStage } from './KindergartenStage';
 import { ManifestOrderRenderer } from './ManifestOrderRenderer';
 import type { OrderedComponent } from '../types';
-import { requestLessonGoTo } from './live-activity/lessonMap';
 
 const ctx = vi.hoisted(() => ({
   sessionMode: 'lesson', isConnected: true, activePrimitiveId: 'first',
@@ -117,23 +116,5 @@ it('rechecks the visible activity on connection without another scroll', () => {
   ctx.isConnected = true;
   view.rerender(<ManifestOrderRenderer orderedComponents={sections} />);
   act(() => vi.advanceTimersByTime(500));
-  expect(ctx.activePrimitiveId).toBe('second');
-});
-
-it('moves the stage to the activity Pip asks for, with no arrow pressed (Pip leads, 2026-12-27)', () => {
-  render(<KindergartenStage orderedComponents={sections} onFinished={vi.fn()} />);
-  act(() => requestLessonGoTo('second'));
-  expect(ctx.activePrimitiveId).toBe('second');
-  expect(openings).toHaveBeenLastCalledWith('second', 'second');
-  act(() => requestLessonGoTo('nowhere'));
-  expect(ctx.activePrimitiveId).toBe('second');
-});
-
-it('scrolls the page to the activity Pip asks for, and the scroll tracking hands it over', () => {
-  render(<ManifestOrderRenderer orderedComponents={sections} />);
-  act(() => requestLessonGoTo('second'));
-  expect(window.scrollTo).toHaveBeenLastCalledWith(expect.objectContaining({ behavior: 'smooth' }));
-  nearest = 'second';
-  act(() => { pick(); vi.advanceTimersByTime(500); });
   expect(ctx.activePrimitiveId).toBe('second');
 });

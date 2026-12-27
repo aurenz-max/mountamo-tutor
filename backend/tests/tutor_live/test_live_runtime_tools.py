@@ -243,7 +243,7 @@ class RuntimeToolsTest(IsolatedAsyncioTestCase):
         spec = parse_runtime_spec({"sessionEpoch": "test", "initialState": ready, "demonstrations": True},
                                   activity_enabled=False, lesson_enabled=True)
         self.assertEqual([d.name for d in runtime_tool(spec).function_declarations],
-                         ["go_to_activity", "observe_runtime", "request_demonstration", "perform_runtime_action"])
+                         ["observe_runtime", "request_demonstration", "perform_runtime_action"])
         events, replies = [], []
         async def emit(event): events.append(event)
         async def reply(response): replies.append(response)
@@ -277,31 +277,6 @@ class RuntimeToolsTest(IsolatedAsyncioTestCase):
         await off.call(SimpleNamespace(id="off", name="request_demonstration", args=need))
         self.assertEqual(replies[-1].response["status"], "invalid")
 
-    async def test_the_tutor_moves_the_lesson_page_to_a_listed_activity(self):
-        """Pip leads (2026-12-27): go_to_activity moves the page; the switch that follows carries the opening."""
-        spec = parse_runtime_spec({"sessionEpoch": "test", "initialState": packet()}, activity_enabled=False, lesson_enabled=True)
-        events, replies = [], []
-        async def emit(event): events.append(event)
-        async def reply(response): replies.append(response)
-        bridge = LiveRuntimeTools(emit, reply, spec, activities=["intro", "dive", "check"], current_activity="dive")
-        for n, args in enumerate([{}, {"activityId": "nowhere"}, {"activityId": 3}, {"activityId": "check", "extra": 1}]):
-            await bridge.call(SimpleNamespace(id=f"bad{n}", name="go_to_activity", args=args))
-            self.assertEqual(replies[-1].response["status"], "invalid")
-        self.assertIn("intro, dive, check", replies[-1].response["reason"])
-        await bridge.call(SimpleNamespace(id="same", name="go_to_activity", args={"activityId": "dive"}))
-        self.assertEqual(replies[-1].response["status"], "unchanged")
-        self.assertFalse(events)
-        await bridge.call(SimpleNamespace(id="go", name="go_to_activity", args={"activityId": "check"}))
-        self.assertEqual(events, [{"type": "lesson_go_to", "instanceId": "check", "commandId": "go"}])
-        self.assertEqual(replies[-1].response["status"], "moving")
-        self.assertEqual(replies[-1].scheduling.value, "SILENT")
-        # A sandbox runtime is no lesson: the tool is neither declared nor obeyed.
-        sandbox = parse_runtime_spec({"sessionEpoch": "test", "initialState": packet()}, activity_enabled=True)
-        self.assertNotIn("go_to_activity", [d.name for d in runtime_tool(sandbox).function_declarations])
-        off = LiveRuntimeTools(emit, reply, sandbox, activities=["check"])
-        await off.call(SimpleNamespace(id="off", name="go_to_activity", args={"activityId": "check"}))
-        self.assertEqual(replies[-1].response["status"], "invalid")
-
     async def test_later_student_state_supersedes_an_older_visible_receipt(self):
         await self.bridge.call(self.call())
         self.bridge.update(packet(3))
@@ -312,7 +287,7 @@ class RuntimeToolsTest(IsolatedAsyncioTestCase):
     async def test_lesson_runtime_has_read_stream_without_activity_generation(self):
         spec = parse_runtime_spec({"sessionEpoch": "test", "initialState": packet()}, activity_enabled=False, lesson_enabled=True)
         names = [f.name for f in runtime_tool(spec).function_declarations]
-        self.assertEqual(names, ["go_to_activity", "observe_runtime", "perform_runtime_action"])
+        self.assertEqual(names, ["observe_runtime", "perform_runtime_action"])
         bridge = LiveRuntimeTools(AsyncMock(), AsyncMock(), spec)
         await bridge.call(SimpleNamespace(id="observe", name="observe_runtime", args={}))
         response = bridge.reply.call_args.args[0]

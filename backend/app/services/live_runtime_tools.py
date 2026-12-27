@@ -141,19 +141,12 @@ def runtime_tool(spec=None):
             "note": types.Schema(type="STRING", description="Optional. Only what the activity cannot see, e.g. something the learner said: 'said she always starts counting on the first number'."),
         }),
     )] if spec and spec.get("demonstrations") else []
-    lead = [types.FunctionDeclaration(
-        name="go_to_activity", behavior=types.Behavior.NON_BLOCKING,
-        description="Take the child to another activity of this lesson: the page moves there and that activity's note follows. Say one short line about what comes next first. Use when the current activity is done, or to go back to an idea the child needs.",
-        parameters=types.Schema(type="OBJECT", properties={
-            "activityId": types.Schema(type="STRING", description="The id of an activity from the lesson list, exactly as written there."),
-        }, required=["activityId"]),
-    )] if spec and spec.get("lesson") else []
     observe = [types.FunctionDeclaration(
         name="observe_runtime", behavior=types.Behavior.NON_BLOCKING,
         description="Read the mounted lesson workspace again. You already get its updates silently, so call it only when you are not sure what is on the screen. This does not grade, advance, or change the screen.",
         parameters=types.Schema(type="OBJECT", properties={}),
     )] if spec and spec.get("lesson") else []
-    return types.Tool(function_declarations=lead + observe + moves + demonstrate + [types.FunctionDeclaration(
+    return types.Tool(function_declarations=observe + moves + demonstrate + [types.FunctionDeclaration(
         name="perform_runtime_action", behavior=types.Behavior.NON_BLOCKING,
         description="Perform one currently advertised action. Copy its exact actionId ticket from liveRuntime. The ticket is scoped to that item and revision. Wait for visible before describing a screen change.",
         parameters=types.Schema(type="OBJECT", properties={
@@ -190,16 +183,12 @@ def parse_runtime_spec(spec, *, activity_enabled, lesson_enabled=False):
 
 
 class LiveRuntimeTools:
-    def __init__(self, emit, reply, spec, timeout=8, picture_timeout=60, demonstration_timeout=30, grade_level="",
-                 activities=None, current_activity=None):
+    def __init__(self, emit, reply, spec, timeout=8, picture_timeout=60, demonstration_timeout=30, grade_level=""):
         self.emit, self.reply, self.timeout, self.picture_timeout = emit, reply, timeout, picture_timeout
         self.demonstration_timeout = demonstration_timeout
         self.demonstrations = bool(spec.get("demonstrations"))
         self.lesson = bool(spec.get("lesson"))
         self.grade_level = grade_level
-        # The lesson's activity ids (go_to_activity) and the one the page shows now, set on every switch.
-        self.activities = [a for a in (activities or []) if isinstance(a, str) and a]
-        self.current_activity = current_activity
         self.observation_call = self.watch()
         # Set by the session before each tool call: has the tutor already spoken in the turn that made it? The lesson
         # opener poses the task and then calls observe_runtime in the same turn; a WHEN_IDLE first answer then gave
@@ -253,9 +242,6 @@ class LiveRuntimeTools:
                     response={"status": "replaced"}, will_continue=False, scheduling="SILENT"))
             self.observation_call = call
             await self.publish_observation(initial=not self.spoke_this_turn)
-            return
-        if call.name == "go_to_activity":
-            await self.go_to(call, args)
             return
         if call.name == "compose_move":
             await self.compose(call, args)
@@ -340,19 +326,6 @@ class LiveRuntimeTools:
         if "targets" in args:
             move["targets"] = [t.strip() for t in args["targets"]]
         await self.emit({"type": "runtime_compose_move", "commandId": call.id, "scope": scope, "move": move})
-
-    async def go_to(self, call, args):
-        """Move the page to another activity. The switch that follows carries that activity's opening, so this answer is silent."""
-        target = args.get("activityId") if isinstance(args, dict) and set(args) == {"activityId"} else None
-        if not self.lesson or not isinstance(target, str) or target not in self.activities:
-            await self.respond(call, "invalid", reason="Use an activity id from the lesson list, exactly as written: " + ", ".join(self.activities))
-            return
-        if target == self.current_activity:
-            await self.respond(call, "unchanged", reason="That activity is already on screen. Carry on teaching it.")
-            return
-        await self.emit({"type": "lesson_go_to", "instanceId": target, "commandId": call.id})
-        await self.reply(types.FunctionResponse(id=call.id, name=call.name, scheduling="SILENT",
-            response={"status": "moving", "note": "The page is moving there. Wait for that activity's note, then open it."}))
 
     async def demonstrate(self, call, args):
         """Relay the request. The browser diagnoses from the activity's evidence, then authors and shows it.
@@ -442,7 +415,7 @@ class CombinedLiveTools:
                 and state.get('status') not in ('empty', 'completed', 'stopped')):
             await self.runtime.respond(call, 'blocked', reason='An unfinished activity is already mounted. Use its current runtime choices; do not request a replacement.')
             return
-        await (self.runtime if call.name in ("perform_runtime_action", "compose_move", "request_demonstration", "observe_runtime", "go_to_activity") else self.activity).call(call)
+        await (self.runtime if call.name in ("perform_runtime_action", "compose_move", "request_demonstration", "observe_runtime") else self.activity).call(call)
 
     async def cancelled_by_model(self, ids):
         await self.activity.cancelled_by_model(ids)
