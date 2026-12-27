@@ -23,6 +23,7 @@ import {
   correctOptionText,
   evidenceDescription,
   itemsFromProblems,
+  normalizeWord,
   knowledgeCheckHarnessAnswers,
   partPictureOf,
   stimulusDescription,
@@ -112,7 +113,31 @@ export function knowledgeCheckGiven(item: KnowledgeCheckItem): string[] {
 export type KnowledgeCheckStep = 'said' | 'touched' | 'said_or_touched' | 'said_or_worked' | 'worked';
 /** A printed menu (a choice, a partner, a group) is answered aloud OR by touching it: a tap is never locked out
  *  (USER 2026-12-13, a pre-K child said "wheel", the judge never credited "big wheel" and the cards could not be pressed). */
-export const tappableMenu = (item: KnowledgeCheckItem) => item.kind === 'choice' || item.kind === 'match' || item.kind === 'sort';
+export const tappableMenu = (item: KnowledgeCheckItem) => !!tapMenuOf(item);
+
+/** A card on a printed menu the child may touch instead of saying it. */
+export interface TapCard { id: string; text: string; emoji?: string }
+/**
+ * The printed menu of a spoken item, as cards the child can touch, and which card is right; null when the item
+ * prints no menu. A choice, partner or group is its options; true or false is the two verdict cards; a missing
+ * word is its word bank, when the bank holds the answer (USER 2026-12-27: "let me click true false, not just say
+ * it" — every menu printed beside an out-loud answer takes a touch too).
+ */
+export function tapMenuOf(item: KnowledgeCheckItem): { cards: TapCard[]; correctId: string } | null {
+  if (item.kind === 'choice' || item.kind === 'match' || item.kind === 'sort') {
+    return item.correctOptionId && item.options?.length ? { cards: item.options, correctId: item.correctOptionId } : null;
+  }
+  if (item.kind === 'true_false' && typeof item.correctBool === 'boolean') {
+    return { cards: [{ id: 'true', text: 'True' }, { id: 'false', text: 'False' }], correctId: item.correctBool ? 'true' : 'false' };
+  }
+  if (item.kind === 'blank' && item.wordBank?.length && item.answerWord) {
+    const cards = item.wordBank.map((text, i) => ({ id: `bank-${i}`, text }));
+    const answers = [item.answerWord, ...(item.alternates ?? [])].map(normalizeWord);
+    const right = cards.find(c => answers.includes(normalizeWord(c.text)));
+    return right ? { cards, correctId: right.id } : null;
+  }
+  return null;
+}
 export function knowledgeCheckStep(item: KnowledgeCheckItem): KnowledgeCheckStep {
   if (item.kind === 'choice_tap' || item.kind === 'point_to') return 'touched';
   if (tappableMenu(item)) return 'said_or_touched';
@@ -131,7 +156,8 @@ export const knowledgeCheckAsk = ask;
  *   - point_to on a printed number sentence: `sign_token` (a +, − or = sign), `other_number_token`.
  * Every other item kind is spoken: `knowledgeCheckSpokenMisses` (Part B).
  */
-export type KnowledgeCheckMiss = 'one_less' | 'one_more' | 'other_number' | 'other_choice' | 'sign_token' | 'other_number_token';
+export type KnowledgeCheckMiss = 'one_less' | 'one_more' | 'other_number' | 'other_choice' | 'sign_token' | 'other_number_token'
+  | 'opposite_verdict' | 'other_bank_word';
 
 const asNumber = (text?: string) => (text && /^\s*-?\d+(\.\d+)?\s*$/.test(text) ? Number(text) : NaN);
 
@@ -140,6 +166,11 @@ export function knowledgeCheckMiss(item: KnowledgeCheckItem, tappedId: string): 
     if (tappedId === item.targetTokenId || item.stimulus?.insetType !== 'number-sentence') return undefined;
     const token = item.stimulus.tokens.find(t => t.id === tappedId);
     return token?.kind === 'operator' ? 'sign_token' : token?.kind === 'number' ? 'other_number_token' : undefined;
+  }
+  if (item.kind === 'true_false' || item.kind === 'blank') {
+    const menu = tapMenuOf(item);
+    if (!menu || tappedId === menu.correctId || !menu.cards.some(c => c.id === tappedId)) return undefined;
+    return item.kind === 'true_false' ? 'opposite_verdict' : 'other_bank_word';
   }
   if ((item.kind !== 'choice_tap' && !tappableMenu(item)) || tappedId === item.correctOptionId) return undefined;
   const text = (id?: string) => item.options?.find(o => o.id === id)?.text;

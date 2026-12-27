@@ -60,6 +60,29 @@ it('a wrong touch commits as a miss and Try again reopens the choices; the right
   expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
 });
 
+it('True or False takes a touch too (USER 2026-12-27): a wrong touch is a miss, the right one credits', () => {
+  const h = mount([TF]);
+  fireEvent.click(document.querySelector('[data-pip-object="option-false"]')!);
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, response: 'Touched "False".' });
+  h.dispatch('retry'); h.confirmVisible();
+  fireEvent.click(document.querySelector('[data-pip-object="option-true"]')!);
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+});
+
+it('a missing word takes a touch in its word bank', () => {
+  const BLANK = { ...base, type: 'fill_in_blanks', id: 'fb1', textWithBlanks: 'A cow says [blank_1].',
+    blanks: [{ id: 'blank_1', correctAnswer: 'moo', caseSensitive: false }], wordBank: ['quack', 'moo', 'oink'] };
+  const kinds = knowledgeCheckItems(data([BLANK]) as never).items.map(i => i.kind);
+  expect(kinds).toEqual(['blank']);
+  const h = mount([BLANK]);
+  const bank = (word: string) => Array.from(document.querySelectorAll('button')).find(b => b.textContent === word)!;
+  fireEvent.click(bank('quack'));
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(false);
+  h.dispatch('retry'); h.confirmVisible();
+  fireEvent.click(bank('moo'));
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+});
+
 it('the answer shows only after credit', () => {
   const h = mount([TF]);
   const reward = () => Array.from(document.querySelectorAll('span')).find(s => s.textContent === '✓ True');
