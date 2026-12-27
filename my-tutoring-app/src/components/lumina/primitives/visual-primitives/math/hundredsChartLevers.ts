@@ -168,8 +168,11 @@ const FAR = ['They are scattered randomly', 'They fill the whole grid'];
 const FAR_STEPS = [10, 3, 7, 9];
 const PRACTICE_RUN = 5;
 
-const practiceOf = (c: HundredsChartChallenge, fields: Partial<HundredsChartChallenge>): HundredsChartChallenge =>
-  ({ ...c, id: `${c.id}${PRACTICE_SUFFIX}`, supportTier: undefined, hint: '', options: [], correctAnswer: '', ...fields });
+/** A practice chart is the child's own work, never Pip's try. */
+const practiceOf = (c: HundredsChartChallenge, fields: Partial<HundredsChartChallenge>): HundredsChartChallenge => {
+  const { pipCells: _pipCells, pipSlip: _pipSlip, ...own } = c;
+  return { ...own, id: `${c.id}${PRACTICE_SUFFIX}`, supportTier: undefined, hint: '', options: [], correctAnswer: '', ...fields };
+};
 
 /** The answer an item asks for, as text: the cells still to tap, the description, or the skip value. */
 const answerOf = (c: HundredsChartChallenge) => c.type === 'identify_pattern' ? c.correctAnswer
