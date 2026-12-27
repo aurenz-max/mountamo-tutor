@@ -107,3 +107,18 @@ it('the adapter refuses a lesson with nothing askable; outside a runtime the sur
   const view = render(<CauseEffectChain data={GENERATED} />);
   expect(view.container.querySelector('[data-workspace-unbound]')).not.toBeNull();
 });
+
+it('root: a printed event card takes a touch (USER 2026-12-27): a wrong one is a miss, the right one credits', () => {
+  const h = mount('root_vs_proximate');
+  const item = itemsOf('root_vs_proximate')[0] as Extract<ReturnType<typeof itemsOf>[0], { kind: 'root_vs_proximate' }>;
+  const right = item.choices[item.correctIndex].card.id;
+  const wrong = item.cards.find(c => c.id !== right)!.id;
+  const touch = (id: string) => act(() => { fireEvent.click(document.querySelector(`[data-choice="${id}"]`)!); });
+  expect(h.state().task!.demand.constraints).toMatch(/touch its card/);
+  touch(wrong);
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(false);
+  expect(document.querySelector('.border-emerald-400\\/40')).toBeNull();
+  h.dispatch('retry'); h.confirmVisible();
+  touch(right);
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+});

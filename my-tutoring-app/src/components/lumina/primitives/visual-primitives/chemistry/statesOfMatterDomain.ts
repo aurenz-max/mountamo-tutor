@@ -4,12 +4,13 @@
  * generator read it. It was the judged DI script (third science port, second chemistry port); the cue protocol went
  * with the move to the boss (2026-10-19).
  *
- * ── EVERY MODE SPEAKS, ZERO TAPS ────────────────────────────────────────────
+ * ── EVERY MODE SPEAKS; A PRINTED PAIR ALSO TAKES A TOUCH ────────────────────
  * The table picture (user ruling 2026-08-13): a teacher, one child, and a beaker on a hot plate.
  *
  *   observe  → the state          say "solid" / "liquid" / "gas"
  *   predict  → the state it WILL be, or the CHANGE it goes through
- *   compare  → one of two substances, both named in the ask
+ *   compare  → one of two substances, both named in the ask; its beaker may be touched instead (USER 2026-12-27,
+ *             Never block a tap), checked in code
  *
  * The click era answered all of it with multiple-choice tiles, a True/False pair and a free-text box; a child who
  * cannot read a particle view can still click one of three tiles. The temperature slider is hidden on the judged
@@ -234,8 +235,8 @@ export const CHANGE_VERB: Record<PhaseChange, string> = {
 
 // ── The split (standing gate 1 arithmetic, not a preference) ────────────────
 
-/** Every mode SPEAKS. There is no gesture item in this pack, and the absence is
- *  the port's whole point — see the header. */
+/** Every mode SPEAKS. There is no gesture-only item in this pack; a compare
+ *  item's beakers also take a touch — see the header. */
 export const answerKindFor = (_kind: StatesKind): 'voice' | 'gesture' => 'voice';
 
 export const responseClassFor = (kind: StatesKind): ResponseClassId => {
@@ -691,7 +692,9 @@ export function statesScene(item: StatesOfMatterItem, view: { practice?: boolean
     // The tier lever: below hard, the rule that names every option may be said before the ask.
     ...(item.tier !== 'hard' ? { rule: `You may say this before the ask: ${modelLine(item)}` } : {}),
     constraints: 'No temperature, state label or particle caption is printed until the answer is credited'
-      + (item.kind === 'name_state' ? '.' : '; then the beaker runs to the new temperature.'),
+      + (item.kind === 'name_state' ? '.' : '; then the beaker runs to the new temperature.')
+      + (item.pair ? ' The learner may say which one out loud or touch its beaker; either one answers it. The screen checks '
+        + 'a touch; an answer said aloud is not marked until it is credited.' : ''),
   };
   if (view.practice) facts.practice = 'An easier practice item, ungraded, on another substance. The full item comes back after it.';
   return { objects: [], facts };

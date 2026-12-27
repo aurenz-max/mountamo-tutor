@@ -8,7 +8,9 @@
  *  - JUDGED (challenges present): taught on the shared teaching workspace only (the boss: `periodicTable.card.ts` +
  *    `periodicTable.boss.ts`). A mount with no tutor shows the shared "needs the tutor" card (`withWorkspaceOnly`).
  *    An Element Hunt is one tap on a box, checked by the activity (`commitGesture`); Name It and Trends are spoken and
- *    the tutor judges them against the key.
+ *    the tutor judges them against the key. A compare's two boxes, once ringed (`pair_marks`), also take a touch at
+ *    any time (USER 2026-12-27, Never block a tap). Before that nothing marks the two, and the ask says to find them,
+ *    so a touch on one is looking, not answering.
  *
  * What the judged face leaves out of the exploration chrome, and why: the search bar (type "gold", get Au: the find or
  * name ask answered), the family filter chips (a free elimination), and the tap-to-open element modal (shells on screen
@@ -207,7 +209,7 @@ const PeriodicTableJudged: React.FC<PeriodicTableProps> = ({ data, className, ru
   useLayoutEffect(() => {
     if (!currentItem || !sessionItem) return;
     const levers = practice ? [] : PERIODIC_LEVERS.declare(sessionItem, leverCtx, shownLevers);
-    const scene: WorkspaceScene = periodicScene(currentItem, tappedName);
+    const scene: WorkspaceScene = periodicScene(currentItem, tappedName, !!ringed);
     workspace.current = {
       ...leverScene(practice ? { ...scene, facts: { ...scene.facts, practice: PRACTICE_NOTE } } : scene, {
         support: practice ? '' : PERIODIC_LEVERS.support(sessionItem, leverCtx),
@@ -233,9 +235,22 @@ const PeriodicTableJudged: React.FC<PeriodicTableProps> = ({ data, className, ru
     };
   });
 
-  // ── The tap IS the commit (find items only; one tap = one checked attempt) ──
+  /** A ringed compare box takes a touch whenever its item is open and not yet credited, the tutor talking included
+   *  (USER 2026-12-27, Never block a tap). Any other box is not an answer to a compare. */
+  const handlePairTap = (item: PeriodicTableItem, element: ChemicalElement) => {
+    if (!ringed?.includes(element.number) || !runner.running || runner.currentSolved || showSummary) return;
+    SoundManager.tap();
+    const correct = element.name === item.answerName;
+    commitGesture(runner, { response: describeCellTap(element.name), correct, cue: () => '',
+      miss: correct ? undefined : 'other_of_pair' });
+    // After the commit: a touch that reopens a wrong-answered item clears the old ring first.
+    setWrongTapNumber(correct ? null : element.number);
+  };
+
+  // ── The tap IS the commit (find items; one tap = one checked attempt) ──
   const handleCellTap = (element: ChemicalElement) => {
     const item = practiceRef.current ?? runner.currentItem;
+    if (item?.kind === 'compare') { handlePairTap(item, element); return; }
     if (!item || item.kind !== 'find' || !item.element) return;
     if (!runner.canAttempt || showSummary) return;
     if (runner.isAwaitingGesture()) return;

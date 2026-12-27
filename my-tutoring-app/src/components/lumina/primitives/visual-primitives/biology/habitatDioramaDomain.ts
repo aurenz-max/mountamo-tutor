@@ -503,6 +503,14 @@ export function habitatSpokenMisses(item: HabitatItem): KnownMiss[] {
     examples: others.slice(0, 2) }] : [];
 }
 
+/** The printed choices of a said item, which the learner may also touch, and which one is right. */
+export function habitatChoicesOf(item: HabitatItem): { cards: Array<{ id: string; text: string }>; correctId: string } | null {
+  if (item.answerKind === 'gesture') return null;
+  if (item.kind === 'defend') return item.correctEvidenceId
+    ? { cards: item.evidenceChoices ?? [], correctId: item.correctEvidenceId } : null;
+  return { cards: item.optionTexts.map(text => ({ id: text, text })), correctId: item.answerText };
+}
+
 // ── The scene ───────────────────────────────────────────────────────────────
 
 export interface HabitatView {
@@ -517,6 +525,8 @@ export interface HabitatView {
 /** The family's never-say rules: a young child hears names, not trophic words, and no living thing is the villain. */
 const NO_JARGON = 'Say each living thing\'s name and what it eats or where it lives; never say producer, consumer, '
   + 'decomposer, herbivore or carnivore.';
+const SAY_OR_TOUCH = 'The learner may say which one out loud or touch it on the screen; either one answers it. The screen '
+  + 'checks a touch; an answer said aloud is not marked until it is credited.';
 const NO_VILLAIN = 'No living thing here is mean or bad; each one is finding its food.';
 
 export function habitatScene(item: HabitatItem, view: HabitatView): WorkspaceScene {
@@ -534,7 +544,8 @@ export function habitatScene(item: HabitatItem, view: HabitatView): WorkspaceSce
   }
   if (item.kind === 'restore') facts.waiting = `${item.organismNames[item.restorationEntityId ?? '']} is off the map, beside six zone buttons: `
     + `${Object.values(ZONE_LABELS).join(', ')}.`;
-  facts.constraints = [view.preReader ? NO_JARGON : '', NO_VILLAIN].filter(Boolean).join(' ');
+  const touchable = habitatChoicesOf(item) ? SAY_OR_TOUCH : '';
+  facts.constraints = [touchable, view.preReader ? NO_JARGON : '', NO_VILLAIN].filter(Boolean).join(' ');
   return { objects: [], facts };
 }
 

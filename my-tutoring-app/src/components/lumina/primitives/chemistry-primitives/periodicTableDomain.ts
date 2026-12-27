@@ -8,7 +8,8 @@
  *
  *   find     the answer is a POSITION  → one tap on a box, checked by the activity   ('explore')
  *   name     the answer is a NAME      → spoken, judged against the key              ('identify')
- *   compare  the answer is 1 of 2      → spoken, a menu key (both names are the ask) ('trend')
+ *   compare  the answer is 1 of 2      → spoken, a menu key (both names are the ask) ('trend'); once the two boxes
+ *                                        are ringed, either may be touched instead (USER 2026-12-27, Never block a tap)
  *   valence  the answer is a COUNT     → spoken, judged against the key              ('trend')
  *
  * CONTENT IS CODE: all 118 elements live in `./constants`; every key is computed from that table, so no model writes
@@ -376,8 +377,9 @@ export const describeCellTap = (name: string) => `Tapped ${name}'s box.`;
 
 // ── The scene ───────────────────────────────────────────────────────────────
 
-/** What is drawn, and this item's "never say" rule as `constraints`. */
-export function periodicScene(item: PeriodicTableItem, tapped: string | null): SceneOf {
+/** What is drawn, and this item's "never say" rule as `constraints`. `pairRinged`: a compare's two boxes are marked,
+ *  so they take a touch. */
+export function periodicScene(item: PeriodicTableItem, tapped: string | null, pairRinged = false): SceneOf {
   const facts: Record<string, string> = {
     kind: item.kind,
     table: 'The full periodic table, group numbers across the top and period numbers down the side: every box shows its '
@@ -389,6 +391,8 @@ export function periodicScene(item: PeriodicTableItem, tapped: string | null): S
   } else {
     facts.constraints = item.kind === 'compare'
       ? 'Never say which of the two is the answer, or the rule that decides it for this pair, before the learner tries.'
+        + (pairRinged ? ' The learner may say which one out loud or touch its ringed box; either one answers it. The screen '
+          + 'checks a touch; an answer said aloud is not marked until it is credited.' : '')
       : 'No box is marked until the answer is credited.';
   }
   return { objects: [], facts };
