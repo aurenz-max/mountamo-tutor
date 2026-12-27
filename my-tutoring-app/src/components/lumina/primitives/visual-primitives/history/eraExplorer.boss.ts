@@ -28,6 +28,7 @@ export const eraExplorerBoss = spokenBoss<EraExplorerData, EraExplorerItem, Spok
   levers: ERA_LEVERS,
   speech: {
     ask: askFor,
+    modeOf: item => item.kind,
     key: eraKey,
     misses: eraSpokenMisses,
     say: eraExplorerHarnessAnswers,

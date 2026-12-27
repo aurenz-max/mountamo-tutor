@@ -5,11 +5,11 @@
  * `compareObjects.boss.ts`). The tutor asks and helps; spoken answers are judged against the key, and the board checks
  * an ordering itself. A mount with no tutor shows the shared "needs the tutor" card (`withWorkspaceOnly`).
  *
- * WHAT THE CHILD DOES, PER MODE.
+ * WHAT THE CHILD DOES, PER MODE. A choice the screen shows takes a touch as well as the spoken word, checked in code
+ * (USER 2026-12-27, Never block a tap).
  *  - identify_attribute (K + 1): the tutor names the objects and the closed menu aloud; the child SAYS what the
- *    picture lets us measure. No attribute chips: the vocabulary K.MD.1 is about has to leave the child's mouth.
- *  - compare_two (K + 1): the child SAYS the name of the object that is longer / heavier / holds more. No object
- *    buttons: a two-button ask is a coin flip.
+ *    picture lets us measure, or touches its choice picture once a lever has put the pictures up.
+ *  - compare_two (K + 1): the child SAYS the name of the object that is longer / heavier / holds more, or touches it.
  *  - order_three (1): the child ARRANGES the three objects by touching them in order. The arrangement IS the answer,
  *    so this mode keeps its hands, and the board checks it once the child stops touching.
  *  - non_standard (1): the child COUNTS the units along the object and SAYS the number. No keypad.
@@ -39,7 +39,7 @@ import {
 } from '../../../evaluation';
 import type { CompareObjectsMetrics } from '../../../evaluation/types';
 import {
-  ATTRIBUTE_CHILD_FORM, compareOrderMiss, describeOrder, orderMatches, workspaceScene,
+  ATTRIBUTE_CHILD_FORM, compareOrderMiss, describeOrder, orderMatches, touchedAnswer, workspaceScene,
   type CompareObjectsItem, type ComparisonWord, type MeasurableAttribute,
 } from './compareObjectsDomain';
 import { compareObjectsBoss, compareObjectsItems } from './compareObjects.boss';
@@ -131,10 +131,24 @@ const ORDER_SETTLE_MS = 4000;
 const ORDER_COMPLETE_SETTLE_MS = 1500;
 
 // ============================================================================
-// Visual Renderers — the page, unchanged. Nothing here is an answer surface.
+// Visual Renderers — the page. On compare_two each named object is also a button (`Picker`).
 // ============================================================================
 
-function renderLengthObject(obj: CompareObject, index: number, maxWidth: number) {
+/** compare_two: touching an object picks it. Absent on every other mode, where the drawing is only looked at. */
+interface Picker { picked: string | null; solved: boolean; onPick: (name: string) => void }
+
+/** The props a drawn object takes when it can be touched: a button's role, keys, hover and picked state. */
+const pickProps = (name: string, picker?: Picker) => (picker ? {
+  role: 'button', tabIndex: 0, 'aria-label': name, 'aria-pressed': picker.picked === name, 'data-object-pick': name,
+  onClick: () => picker.onPick(name),
+  onKeyDown: (e: React.KeyboardEvent) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); picker.onPick(name); } },
+} : {});
+
+const pickClass = (name: string, picker?: Picker) => (!picker ? '' : `cursor-pointer rounded-xl p-1 ring-2 transition-colors ${
+  picker.picked !== name ? 'ring-transparent hover:bg-white/10' : picker.solved ? 'bg-emerald-500/20 ring-emerald-400/60'
+    : 'bg-blue-500/15 ring-blue-400/60'}`);
+
+function renderLengthObject(obj: CompareObject, index: number, maxWidth: number, picker?: Picker) {
   const width = Math.max(30, (obj.visualSize / 100) * maxWidth);
   const colors = [
     'from-blue-400 to-blue-600',
@@ -142,7 +156,7 @@ function renderLengthObject(obj: CompareObject, index: number, maxWidth: number)
     'from-emerald-400 to-emerald-600',
   ];
   return (
-    <div key={index} className="flex items-center gap-3">
+    <div key={index} className={`flex items-center gap-3 ${pickClass(obj.name, picker)}`} {...pickProps(obj.name, picker)}>
       <span className="text-slate-300 text-sm w-24 text-right shrink-0">{obj.name}</span>
       <div
         className={`h-8 rounded-full bg-gradient-to-r ${colors[index % colors.length]} border border-white/20 shadow-lg transition-all duration-500`}
@@ -152,7 +166,7 @@ function renderLengthObject(obj: CompareObject, index: number, maxWidth: number)
   );
 }
 
-function renderHeightObject(obj: CompareObject, index: number, maxHeight: number) {
+function renderHeightObject(obj: CompareObject, index: number, maxHeight: number, picker?: Picker) {
   const height = Math.max(20, (obj.visualSize / 100) * maxHeight);
   const colors = [
     'from-blue-400 to-blue-600',
@@ -160,7 +174,7 @@ function renderHeightObject(obj: CompareObject, index: number, maxHeight: number
     'from-emerald-400 to-emerald-600',
   ];
   return (
-    <div key={index} className="flex flex-col items-center gap-2">
+    <div key={index} className={`flex flex-col items-center gap-2 ${pickClass(obj.name, picker)}`} {...pickProps(obj.name, picker)}>
       <div className="flex-1 flex items-end">
         <div
           className={`w-16 rounded-t-lg bg-gradient-to-t ${colors[index % colors.length]} border border-white/20 border-b-0 shadow-lg transition-all duration-500`}
@@ -173,7 +187,7 @@ function renderHeightObject(obj: CompareObject, index: number, maxHeight: number
   );
 }
 
-function renderWeightObject(objects: CompareObject[]) {
+function renderWeightObject(objects: CompareObject[], picker?: Picker) {
   // Seesaw visualization
   const leftObj = objects[0];
   const rightObj = objects[1];
@@ -192,12 +206,20 @@ function renderWeightObject(objects: CompareObject[]) {
         <polygon points="150,110 135,85 165,85" fill="rgb(100,116,139)" />
         <g transform={`rotate(${tiltDirection * tiltDeg}, 150, 85)`}>
           <rect x="30" y="80" width="240" height="8" rx="4" fill="rgb(148,163,184)" />
+          <g {...pickProps(leftObj.name, picker)} className={picker ? 'cursor-pointer hover:opacity-80' : undefined}>
+          {picker && <rect x="30" y="34" width="70" height="50" rx="8" fill={picker.picked === leftObj.name ? 'rgba(96,165,250,0.2)' : 'transparent'}
+            stroke={picker.picked === leftObj.name ? 'rgb(96,165,250)' : 'none'} />}
           <rect x="40" y="70" width="50" height="12" rx="3" fill="rgb(96,165,250)" opacity="0.8" />
           <text x="65" y="65" textAnchor="middle" fill="rgb(203,213,225)" fontSize="11">{leftObj.name}</text>
           <circle cx="65" cy="55" r={Math.max(8, (leftObj.visualSize / 100) * 18)} fill="rgb(96,165,250)" opacity="0.6" />
+          </g>
+          <g {...pickProps(rightObj.name, picker)} className={picker ? 'cursor-pointer hover:opacity-80' : undefined}>
+          {picker && <rect x="200" y="34" width="70" height="50" rx="8" fill={picker.picked === rightObj.name ? 'rgba(96,165,250,0.2)' : 'transparent'}
+            stroke={picker.picked === rightObj.name ? 'rgb(96,165,250)' : 'none'} />}
           <rect x="210" y="70" width="50" height="12" rx="3" fill="rgb(244,114,182)" opacity="0.8" />
           <text x="235" y="65" textAnchor="middle" fill="rgb(203,213,225)" fontSize="11">{rightObj.name}</text>
           <circle cx="235" cy="55" r={Math.max(8, (rightObj.visualSize / 100) * 18)} fill="rgb(244,114,182)" opacity="0.6" />
+          </g>
         </g>
       </svg>
     </div>
@@ -248,7 +270,7 @@ function renderThreeScaleWeights(objects: CompareObject[], weightUnit: string, s
   );
 }
 
-function renderCapacityObject(obj: CompareObject, index: number) {
+function renderCapacityObject(obj: CompareObject, index: number, picker?: Picker) {
   const fillPercent = Math.max(10, obj.visualSize);
   const colors = [
     'from-blue-400/60 to-blue-500/80',
@@ -256,7 +278,7 @@ function renderCapacityObject(obj: CompareObject, index: number) {
     'from-emerald-400/60 to-emerald-500/80',
   ];
   return (
-    <div key={index} className="flex flex-col items-center gap-2">
+    <div key={index} className={`flex flex-col items-center gap-2 ${pickClass(obj.name, picker)}`} {...pickProps(obj.name, picker)}>
       <div className="relative w-20 h-32 border-2 border-white/30 rounded-b-lg overflow-hidden bg-slate-800/50">
         <div
           className={`absolute bottom-0 left-0 right-0 bg-gradient-to-t ${colors[index % colors.length]} transition-all duration-500`}
@@ -336,14 +358,18 @@ function renderWordModel(attribute: MeasurableAttribute, word: ComparisonWord) {
   );
 }
 
-/** menu_pictures / fewer_choices levers: one picture per spoken choice, in ask order; none marked, one maybe greyed. */
-function renderMenuPictures(options: readonly MeasurableAttribute[], dropped: MeasurableAttribute | null) {
+/** menu_pictures / fewer_choices levers: one picture per spoken choice, in ask order; none marked, one maybe greyed.
+ *  Each is also a button: the learner may touch one instead of saying it. */
+function renderMenuPictures(options: readonly MeasurableAttribute[], dropped: MeasurableAttribute | null,
+  picked: string | null, solved: boolean, onPick: (a: MeasurableAttribute) => void) {
   return (
     <div data-lever="menu-pictures" className="flex justify-center gap-4">
       {options.map(a => (
-        <span key={a} data-option={a} data-dropped={a === dropped} aria-label={ATTRIBUTE_CHILD_FORM[a]}
-          className={`flex h-14 w-14 items-center justify-center rounded-xl border border-white/20 bg-white/5 text-3xl ${
-            a === dropped ? 'opacity-20 grayscale' : ''}`}><LuminaIcon text={MENU_PICTURE[a]} /></span>
+        <button key={a} type="button" data-option={a} data-dropped={a === dropped} aria-label={ATTRIBUTE_CHILD_FORM[a]}
+          aria-pressed={picked === a} disabled={a === dropped} onClick={() => onPick(a)}
+          className={`flex h-14 w-14 items-center justify-center rounded-xl border text-3xl transition-colors ${
+            picked !== a ? 'border-white/20 bg-white/5 hover:bg-white/10' : solved ? 'border-emerald-400/60 bg-emerald-500/20'
+              : 'border-blue-400/60 bg-blue-500/15'} ${a === dropped ? 'opacity-20 grayscale' : ''}`}><LuminaIcon text={MENU_PICTURE[a]} /></button>
       ))}
     </div>
   );
@@ -415,7 +441,11 @@ const CompareObjectsSurface = ({ data, className, runtimePlanItemId }: CompareOb
   const challengeById = useMemo(() => new Map(challenges.map(ch => [ch.id, ch])), [challenges]);
   const challengeFor = (item: CompareObjectsItem | null) => (item ? challengeById.get(item.id.split('~')[0]) ?? null : null);
 
+  /** The object or choice picture the learner touched as the answer. */
+  const [picked, setPicked] = useState<string | null>(null);
+
   const resetStage = useCallback(() => {
+    setPicked(null);
     setPlacedOrder([]);
     pendingOrderRef.current = [];
   }, []);
@@ -470,7 +500,7 @@ const CompareObjectsSurface = ({ data, className, runtimePlanItemId }: CompareOb
       }
     },
     // Try again clears the board for another go.
-    onCorrectionRetry: (item) => { if ((displayItemRef.current ?? item).kind === 'order_three') resetStage(); },
+    onCorrectionRetry: () => resetStage(),
   });
 
   const sessionItem = runner.currentItem;
@@ -525,6 +555,22 @@ const CompareObjectsSurface = ({ data, className, runtimePlanItemId }: CompareOb
     armOrderSettle(next);
   }, [currentItem, runner, placedOrder, armOrderSettle]);
 
+  // ── A touched answer (compare_two, identify_attribute) ────────────────────
+  /** Open while the tutor speaks or listens, and after a wrong answer before it is reopened. */
+  const pickOpen = runner.running && !runner.currentSolved && !runner.practiceSolved;
+  const pickAnswer = (choice: string) => {
+    const item = displayItemRef.current;
+    if (!item || item.answerKind !== 'voice' || !pickOpen) return;
+    const answered = touchedAnswer(item, choice);
+    if (!answered) return;
+    SoundManager.tap();
+    runner.commitGesture({ ...answered, cue: () => '' });
+    // After the commit: a touch that reopens a wrong-answered item clears the old pick first.
+    setPicked(choice);
+  };
+  const picker: Picker | undefined = currentItem?.kind === 'compare_two'
+    ? { picked, solved: !!(runner.currentSolved || runner.practiceSolved), onPick: pickAnswer } : undefined;
+
   // ── The drawing ───────────────────────────────────────────────────────────
   const renderObjectVisuals = () => {
     if (!currentItem) return null;
@@ -541,18 +587,18 @@ const CompareObjectsSurface = ({ data, className, runtimePlanItemId }: CompareOb
           fives: pulledLevers.includes(FIVE_MARKS_LEVER) },
       );
     }
-    if (attribute === 'weight' && objects.length === 2) return renderWeightObject(objects);
+    if (attribute === 'weight' && objects.length === 2) return renderWeightObject(objects, picker);
     if (attribute === 'weight' && objects.length >= 3) {
       return renderThreeScaleWeights(objects, currentChallenge?.weightUnit ?? 'lbs', currentChallenge?.showScaleReadout ?? true);
     }
     switch (attribute) {
       case 'height':
-        return <div className="flex items-end justify-center gap-8">{objects.map((obj, i) => renderHeightObject(obj, i, 160))}</div>;
+        return <div className="flex items-end justify-center gap-8">{objects.map((obj, i) => renderHeightObject(obj, i, 160, picker))}</div>;
       case 'capacity':
-        return <div className="flex items-end justify-center gap-8">{objects.map((obj, i) => renderCapacityObject(obj, i))}</div>;
+        return <div className="flex items-end justify-center gap-8">{objects.map((obj, i) => renderCapacityObject(obj, i, picker))}</div>;
       case 'length':
       default:
-        return <div className="flex flex-col gap-4 w-full">{objects.map((obj, i) => renderLengthObject(obj, i, 280))}</div>;
+        return <div className="flex flex-col gap-4 w-full">{objects.map((obj, i) => renderLengthObject(obj, i, 280, picker))}</div>;
     }
   };
 
@@ -689,9 +735,10 @@ const CompareObjectsSurface = ({ data, className, runtimePlanItemId }: CompareOb
                 && renderWordModel(currentItem.attribute, currentItem.comparisonWord)}
               {kind === 'identify_attribute' && (pulledLevers.includes(MENU_LEVER) || pulledLevers.includes(FEWER_CHOICES_LEVER))
                 && renderMenuPictures(currentItem.attributeOptions,
-                  pulledLevers.includes(FEWER_CHOICES_LEVER) ? droppedChoice(currentItem) : null)}
+                  pulledLevers.includes(FEWER_CHOICES_LEVER) ? droppedChoice(currentItem) : null,
+                  picked, !!(runner.currentSolved || runner.practiceSolved), pickAnswer)}
 
-              {/* The ordering board — the only interactive surface. */}
+              {/* The ordering board. */}
               {kind === 'order_three' && (
                 <div className="flex flex-col items-center gap-3">
                   {/* order_steps lever: wordless bars that grow the way the order goes; they name no object. */}
@@ -754,7 +801,7 @@ const CompareObjectsSurface = ({ data, className, runtimePlanItemId }: CompareOb
               <p className="text-center text-xs text-slate-500">
                 {isGestureItem
                   ? 'Touch them in order — the board checks when you stop.'
-                  : 'Look at the picture, then say your answer out loud.'}
+                  : kind === 'compare_two' ? 'Say its name out loud, or touch it.' : 'Look at the picture, then say your answer out loud.'}
               </p>
             )}
           </>

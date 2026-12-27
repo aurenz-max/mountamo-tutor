@@ -3,8 +3,9 @@
 /**
  * EraExplorer — wired to the live tutor by its boss (`eraExplorer.card.ts` +
  * `eraExplorer.boss.ts`, the spoken preset); it runs only on the shared tutor/JEV
- * teaching workspace. The observer judges each spoken pick and the runtime owns progression. There is
- * no Next or Check button, no mic panel, and no answer on screen before credit. An
+ * teaching workspace. The observer judges each spoken pick and the runtime owns progression. On
+ * era_sort and era_compare the three choices are also buttons, checked in code (USER 2026-12-27,
+ * Never block a tap). There is no Next or Check button, no mic panel, and no answer on screen before credit. An
  * unbound mount shows the shared "needs the tutor" card; the adapter refuses a
  * lesson with no askable challenge.
  *
@@ -16,9 +17,6 @@
  *
  * WHAT THE JUDGED SURFACE DELETES, and why each was the answer rather than
  * chrome:
- *  - the THREE BINS as buttons — the bins ARE the three answers, printed and
- *    clickable, floored at one in three. The menu survives as the spoken ask
- *    (the mats rule); the BUTTON is what goes.
  *  - the CHECK button and the two-strikes REVEAL ladder — the tutor's verdict
  *    is the check, and its correction is the second try.
  *  - the NEXT button and the "Start the Questions" explore gate — the runtime
@@ -52,6 +50,7 @@ import {
   LuminaPrompt,
   LuminaSectionLabel,
   LuminaChallengeCounter,
+  LuminaChip,
   LuminaReadAloud,
   type LuminaAccent,
   LuminaDrawn,
@@ -75,7 +74,9 @@ import {
   correctChoiceOf,
   eraItems,
   eraScene,
+  eraTouchable,
   hearCardRequest,
+  touchedEra,
   type EraExplorerItem,
   type EraKind,
   type EraTier,
@@ -393,6 +394,8 @@ const EraExplorerSurface: React.FC<EraExplorerProps> = ({ data, className, runti
    *  runner fires both in ONE dispatch on the advance path, so clearing there
    *  paints the reveal on the last item and nowhere else. */
   const [reveal, setReveal] = useState<RevealPayload | null>(null);
+  /** The choice button the learner touched on the open item. */
+  const [picked, setPicked] = useState<number | null>(null);
 
   const evaluation = usePrimitiveEvaluation<EraExplorerMetrics>({
     primitiveType: 'era-explorer',
@@ -453,10 +456,11 @@ const EraExplorerSurface: React.FC<EraExplorerProps> = ({ data, className, runti
       // away again, so one tap cannot downgrade the rest of the session.
       setPractice(null);
       setSourceRevealed(false);
+      setPicked(null);
     },
     // A retry keeps a practice item on screen; only the return to the full item removes it.
-    onCorrectionRetry: () => setSourceRevealed(false),
-    onPracticeClosed: () => { setPractice(null); setSourceRevealed(false); },
+    onCorrectionRetry: () => { setSourceRevealed(false); setPicked(null); },
+    onPracticeClosed: () => { setPractice(null); setSourceRevealed(false); setPicked(null); },
     onAffirmed: (item) => {
       const c = correctChoiceOf(item);
       setReveal({ item, line: c.label, note: item.explanation });
@@ -506,6 +510,18 @@ const EraExplorerSurface: React.FC<EraExplorerProps> = ({ data, className, runti
   });
 
   const showReveal = runner.revealHeld && reveal !== null;
+
+  // ── A touched choice (era_sort, era_compare) ──────────────────────────────
+  /** Open while the tutor speaks or listens, and after a wrong answer before it is reopened. */
+  const pickOpen = runner.running && !runner.currentSolved && !runner.practiceSolved;
+  const pickChoice = (index: number) => {
+    const answered = shownItem && pickOpen ? touchedEra(shownItem, index) : null;
+    if (!answered) return;
+    SoundManager.select();
+    runner.commitGesture({ ...answered, cue: () => '' });
+    // After the commit: a touch that reopens a wrong-answered item clears the old pick first.
+    setPicked(index);
+  };
 
   // ── The source read-aloud: a silent host request, never a choice ──────────
   const readLens = (lens: EraLens) => {
@@ -582,9 +598,9 @@ const EraExplorerSurface: React.FC<EraExplorerProps> = ({ data, className, runti
             </div>
 
             {/* THE STATEMENT. The question side, printed for a reader and read
-                aloud for everyone — no bins under it, no captions, no hint, no
-                explanation until the answer is credited. */}
-            {/* Every answer is spoken: Pip outlines the statement as a whole and never a choice. */}
+                aloud for everyone — no captions, no hint, no explanation until
+                the answer is credited. */}
+            {/* Pip outlines the statement as a whole and never a choice. */}
             <PipDock />
             {practice && !showReveal && (
               <div className="text-center text-xs text-amber-300" data-practice>Practice — an easier one first</div>
@@ -595,6 +611,20 @@ const EraExplorerSurface: React.FC<EraExplorerProps> = ({ data, className, runti
                   {staged.statement}
                 </LuminaPrompt>
               </PipWorkspace>
+            )}
+
+            {/* The menu the ask says aloud, the same three in the same order on every item: say one or touch it. */}
+            {staged && eraTouchable(staged) && (
+              <div className="flex flex-wrap justify-center gap-2" data-era-menu>
+                {staged.choices.map((choice, i) => (
+                  <LuminaChip key={choice.label} data-era-choice={i} aria-pressed={picked === i}
+                    disabled={!pickOpen && picked !== i}
+                    state={picked === i ? (runner.currentSolved || runner.practiceSolved ? 'correct' : 'selected') : 'idle'}
+                    onClick={() => pickChoice(i)} className={`px-4 py-2 ${isPreReader ? 'text-lg' : 'text-sm'}`}>
+                    {choice.label}
+                  </LuminaChip>
+                ))}
+              </div>
             )}
 
             {/* The help lever `two_checks`: two EMPTY checks under the detail. Nothing ever ticks them. */}
@@ -652,7 +682,7 @@ const EraExplorerSurface: React.FC<EraExplorerProps> = ({ data, className, runti
             overallScore={practiceScore(runner.practiceSummary) ?? (evaluation.submittedResult?.score ?? runner.teachingResult?.accuracy)}
             durationMs={evaluation.elapsedMs}
             heading="Good History!"
-            celebrationMessage={`You judged ${items.length} things about the past — out loud!`}
+            celebrationMessage={`You judged ${items.length} things about the past!`}
             className="mt-4"
           />
         )}

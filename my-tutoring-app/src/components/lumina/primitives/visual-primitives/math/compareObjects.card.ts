@@ -2,9 +2,9 @@
  * compare-objects' card: how each mode is wired to the live tutor, in the shape every card shares
  * (`components/live-activity/boss.ts`). The catalog reads it; the behavior is `compareObjects.boss.ts`.
  * Three modes are one spoken answer the tutor judges against the key (what the picture measures, an object's name, a
- * count). order_three is answered on the page: the learner touches the objects in order, and the board checks it.
+ * count); the first two also take a touch on a shown choice. order_three is answered on the page: the learner touches the objects in order, and the board checks it.
  */
-import { defineCard, OFF_BY, SPOKEN, SPOKEN_AUDIO } from '../../../components/live-activity/boss';
+import { defineCard, OFF_BY, SAY_OR_SHOW, SPOKEN, SPOKEN_AUDIO } from '../../../components/live-activity/boss';
 
 /** What a wrong ordering shows (`compareOrderMiss`): not every object touched, the whole order reversed, two swapped,
  *  another order. */
@@ -25,8 +25,9 @@ export const compareObjectsCard = defineCard<CompareObjectsMiss>({
   id: 'compare-objects',
   grades: ['Kindergarten', 'Grade 1'],
   modes: {
-    identify_attribute: { ...SPOKEN, misses: COMPARE_MISSES.identify_attribute },
-    compare_two: { ...SPOKEN, misses: COMPARE_MISSES.compare_two },
+    identify_attribute: { ...SAY_OR_SHOW, moves: 'may instead touch a choice picture, when they are on screen',
+      misses: COMPARE_MISSES.identify_attribute },
+    compare_two: { ...SAY_OR_SHOW, moves: 'may instead touch the object', misses: COMPARE_MISSES.compare_two },
     order_three: { answer: 'manipulate', judge: 'activity', flow: 'one-at-a-time',
       moves: 'touches the three objects one at a time in the asked order; the board checks the order once the learner '
         + 'stops touching, whether or not all three are touched',

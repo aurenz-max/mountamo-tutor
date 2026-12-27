@@ -64,6 +64,25 @@ it('the answer appears only after credit; a miss reopens the item', () => {
   expect(revealed()).toBe(correctChoiceOf(item).label);
 });
 
+it.each(['era_sort', 'era_compare'])('%s: touching a wrong choice is a miss, and the right one credits (USER 2026-12-27)', mode => {
+  const h = mount(mode);
+  const item = eraItems(payload(mode))[0];
+  const wrong = item.correctIndex === 0 ? 1 : 0;
+  const choice = (i: number) => document.querySelector(`[data-era-choice="${i}"]`)!;
+  fireEvent.click(choice(wrong));
+  expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: false, source: 'gesture',
+    response: `Touched "${item.choices[wrong].label}".` });
+  expect(h.state().task!.workspace!.attempts.at(-1)!.miss).toMatch(/^said_/);
+  h.dispatch('retry'); h.confirmVisible();
+  fireEvent.click(choice(item.correctIndex));
+  expect(h.state().task!.workspace!.lastResponse?.correct).toBe(true);
+});
+
+it.each(['lens_id', 'cause_of_change'])('%s stays spoken: no choice buttons', mode => {
+  mount(mode);
+  expect(document.querySelector('[data-era-choice]')).toBeNull();
+});
+
 it('the hard tier folds the cards away: the tutor is told, and opening them publishes them', () => {
   const h = mount('lens_id', { lensAccess: 'collapsible' });
   expect(h.state().task!.demand.card1).toBeUndefined();

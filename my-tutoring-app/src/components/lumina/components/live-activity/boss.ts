@@ -246,6 +246,8 @@ export function spokenBoss<D extends { title: string }, I extends { id: string }
     before?: (item: I, ctx: JourneyContext) => DriverInput[];
     /** The item's eval mode. Required when the card has several modes and one of them is SAY_OR_SHOW. */
     modeOf?: (item: I) => string;
+    /** In a SAY_OR_SHOW mode, false on an item that shows nothing to touch, which stays spoken only. */
+    showable?: (item: I) => boolean;
   };
   drive: Drive<I>;
 }): Boss<D, I, M> & Required<Pick<Boss<D, I, M>, 'assignment'>> {
@@ -254,7 +256,7 @@ export function spokenBoss<D extends { title: string }, I extends { id: string }
   const either = new Set(modes.filter(([, m]) => !('steps' in m) && m.judge === 'either').map(([k]) => k));
   if (either.size && modes.length > 1 && !speech.modeOf)
     throw new Error(`${def.card.id}: a SAY_OR_SHOW mode beside other modes needs speech.modeOf`);
-  const orShow = (item: I) => either.has(speech.modeOf?.(item) ?? modes[0][0]);
+  const orShow = (item: I) => either.has(speech.modeOf?.(item) ?? modes[0][0]) && (speech.showable?.(item) ?? true);
   const assignment = (item: I) =>
     bossAssignment(item.id, speech.ask(item), speech.key(item), speech.misses?.(item), orShow(item), speech.ways?.(item));
   return { ...defineBoss<D, I, M>({

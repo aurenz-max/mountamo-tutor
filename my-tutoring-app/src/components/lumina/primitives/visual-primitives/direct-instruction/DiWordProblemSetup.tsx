@@ -11,8 +11,9 @@
  *
  * The Live tutor teaches it on the shared tutor/JEV workspace (workspace rollout C6; the judged runner is
  * gone, one-path ruling 09-23): the placement is checked by the activity (`commitGesture`), the spoken steps
- * are judged by the observer, and the runtime owns progression. An unbound mount shows the shared "needs the
- * tutor" card.
+ * are judged by the observer, and the runtime owns progression. The story kinds and add / subtract are printed
+ * words the child may also touch, checked in code (USER 2026-12-27, Never block a tap). An unbound mount shows the
+ * shared "needs the tutor" card.
  *
  * THE SCREEN ONLY FOLLOWS — AND HERE IT SCRIBES. Every credited step draws itself: the three story parts lock
  * into the family, the sign appears, the answer fills the box, and the bar model grows underneath. Nothing the
@@ -50,8 +51,8 @@ import { leverScene } from '../../../components/live-activity/bossLevers';
 import { SoundManager } from '../../../utils/SoundManager';
 import { SHAPE_WORD, type Quantity } from './diWordProblemPlan';
 import type { DiWordProblemSetupData, WordProblemItem, WordProblemStepKind } from './diWordProblemScript';
-import { boardComplete, bigSlotMatches, describePlacement, wordProblemAssignment, wordProblemItems, wordProblemMiss,
-  wordProblemScene, type FamilyPlacements } from './diWordProblemWorkspace';
+import { boardComplete, bigSlotMatches, describePlacement, wordProblemAssignment, wordProblemChoiceMiss, wordProblemItems,
+  wordProblemMenu, wordProblemMiss, wordProblemScene, type FamilyPlacements } from './diWordProblemWorkspace';
 import { COUNT_DOTS, MODEL_STORY, READ_ALONG, STORY_LINKS, WITHIN_TEN, countDotsFor, modelStoriesFor, storySentences,
   withinTenSteps, WORD_PROBLEM_LEVERS } from './diWordProblemLevers';
 import { familySpoken, numberWord as spokenNumber } from './diWordProblemPlan';
@@ -100,7 +101,10 @@ const DiWordProblemSetupSurface: React.FC<DiWordProblemSetupProps> = ({ data, cl
   const [board, setBoard] = useState<FamilyPlacements>(emptyBoard);
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [dragOver, setDragOver] = useState<FamilySlot | null>(null);
+  /** The menu word the child touched on the open step. */
+  const [pickedWord, setPickedWord] = useState<string | null>(null);
   const resetBoard = () => {
+    setPickedWord(null);
     boardRef.current = emptyBoard(); setBoard(emptyBoard()); setSelectedId(null); setDragOver(null);
   };
 
@@ -218,6 +222,20 @@ const DiWordProblemSetupSurface: React.FC<DiWordProblemSetupProps> = ({ data, cl
     runner.clearStillness();
   };
 
+  /** Touch a printed menu word instead of saying it: open while the tutor speaks or listens, and after a wrong
+   *  answer before it is reopened. The touch is checked against the story's plan. */
+  const menu = current ? wordProblemMenu(current) : null;
+  const menuOpen = runner.running && !runner.currentSolved && !runner.practiceSolved;
+  const pickWord = (id: string) => {
+    if (!current || !menu || !menuOpen) return;
+    const text = menu.choices.find(choice => choice.id === id)?.text ?? id;
+    SoundManager.select();
+    commitGesture(runner, { response: `Touched "${text}".`, correct: id === menu.correctId, cue: () => '',
+      miss: wordProblemChoiceMiss(current, id) });
+    // After the commit: a touch that reopens a wrong-answered step clears the old pick first.
+    setPickedWord(id);
+  };
+
   if (!items.length) {
     return <LuminaCard className={className}><LuminaCardContent className="py-10 text-center">
       <p className="text-sm text-slate-300">No word problems were built for this objective.</p>
@@ -320,6 +338,16 @@ const DiWordProblemSetupSurface: React.FC<DiWordProblemSetupProps> = ({ data, cl
             })() : <p className="text-lg leading-relaxed text-slate-100" aria-label="The story">{plan.story}</p>}
           </div>
           <LuminaPrompt>{current.actionContract.instruction}</LuminaPrompt>
+          {menu && <div className="flex flex-wrap items-center justify-center gap-2" data-word-menu>
+            {menu.choices.map(choice => {
+              const picked = pickedWord === choice.id;
+              return <LuminaChip key={choice.id} data-menu-word={choice.id} aria-pressed={picked} disabled={!menuOpen && !picked}
+                state={picked ? (runner.currentSolved || runner.practiceSolved ? 'correct' : 'selected') : 'idle'}
+                onClick={() => pickWord(choice.id)} className="min-w-[7rem] px-4 py-2 text-base">
+                {choice.text}
+              </LuminaChip>;
+            })}
+          </div>}
           {focusedBigMode ? (
             <div className="rounded-xl border border-white/10 bg-white/[0.03] px-4 py-5" aria-label="Big amount builder">
               <div className="mb-1 text-center text-sm font-semibold text-slate-200">{placedBig ? 'The big amount' : 'Find the big amount'}</div>
