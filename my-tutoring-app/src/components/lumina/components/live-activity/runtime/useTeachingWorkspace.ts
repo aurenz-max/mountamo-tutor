@@ -8,6 +8,7 @@ import { TeachingSession, teachingSummary } from './TeachingSession';
 import { scoreSession } from './itemScoringContract';
 import { OBSERVATION_TIMEOUT_MS, postObservation } from './observationContract';
 import { abstainSpokenMiss, type KnownMiss, type SpokenMissDecision, type SpokenMissRequest } from './spokenMissContract';
+import { abstainSpokenWay, type KnownWay, type SpokenWayDecision, type SpokenWayRequest } from './spokenWayContract';
 import { SoundManager } from '../../../utils/SoundManager';
 import { latestLearnerUtterance } from './learnerUtterance';
 import { lastMiss, nextLever } from './observerLever';
@@ -38,6 +39,11 @@ export interface TeachingItem {
    * attempt's `miss`, as a gesture check does. Never published to the tutor: the patterns state the key.
    */
   misses?: KnownMiss[];
+  /**
+   * A "how did you know?" item's known ways of solving (`spokenWayContract.ts`). The `spoken_way` observer maps the
+   * learner's explanation onto one, and a credited verdict records it as the attempt's `way`. Never published to the tutor.
+   */
+  ways?: KnownWay[];
   /**
    * The closed key the learner's clip is heard blind against (`spoken_hear`: the model picks what was said among
    * options code builds from this key and `misses`, never told the answer); that reading names the miss, and the
@@ -115,6 +121,7 @@ const noSubscription = () => () => {};
 /** No scene yet is not ready; a scene that does not say otherwise is. */
 const isReady = (w: TeachingWorkspace | null | undefined) => !!w && w.readyForResponse !== false;
 const nameSpokenMiss = postObservation<SpokenMissRequest, SpokenMissDecision>('/api/lumina/observe-spoken-miss', abstainSpokenMiss);
+const nameSpokenWay = postObservation<SpokenWayRequest, SpokenWayDecision>('/api/lumina/observe-spoken-way', abstainSpokenWay);
 const hearSpoken = postObservation<SpokenHearRequest, SpokenHearDecision>('/api/lumina/observe-spoken-hear', abstainSpokenHear);
 /** A blind hearing takes 0.5-2 s; one later than this is no help to the verdict it would inform. */
 const HEAR_TIMEOUT_MS = 6000;
@@ -164,7 +171,12 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   /** The miss reading of the pending answer; `miss` is set once it lands, before the tutor's reply. `heard`: the blind
    *  audio reading (`spoken_hear`) settled it, and the transcript reading (median 165 ms) no longer may. */
   const spokenMiss = useRef<{ speechId: string; miss: string | null; abort: AbortController; heard?: SpokenHearDecision } | null>(null);
-  const dropSpokenMiss = () => { const dropped = spokenMiss.current; spokenMiss.current = null; dropped?.abort.abort(); };
+  /** The way reading of the pending explanation on a "how did you know?" item (`spoken_way`); `way` is set once it lands. */
+  const spokenWay = useRef<{ speechId: string; way: string | null; abort: AbortController } | null>(null);
+  const dropSpokenMiss = () => {
+    const dropped = spokenMiss.current; spokenMiss.current = null; dropped?.abort.abort();
+    const droppedWay = spokenWay.current; spokenWay.current = null; droppedWay?.abort.abort();
+  };
   /** The simpler item a simplify lever put on screen; the session holds only its id. */
   const practiceItem = useRef<TeachingItem | null>(null);
   const itemAt = (s: { index: number; practice: string | null }) =>
@@ -314,11 +326,13 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
             if (!speech) return false;
             // Only a reading of THIS answer that has already landed; a late one is dropped, never attached afterwards.
             const miss = d.verdict !== 'correct' && spokenMiss.current?.speechId === speech.id ? spokenMiss.current.miss ?? undefined : undefined;
+            // The way the learner said they solved it, on a credited explanation only, and only once its reading has landed.
+            const way = d.verdict === 'correct' && spokenWay.current?.speechId === speech.id ? spokenWay.current.way ?? undefined : undefined;
             if (d.verdict === 'correct' && spokenMiss.current?.speechId === speech.id) flagCreditedMiss(spokenMiss.current.heard);
             // RP-2: a verdict from the learner's words stands only on a named miss, in a mode whose pilot allows it.
             if (d.fromWords && (!miss || !pinAllowsMissFromWords(options.primitiveId, evalMode))) return false;
             return commit(() => {
-              if (!session.submit(speech.id, speech.text, 'speech', d.verdict === 'correct', true, d.tutor, miss)) return false;
+              if (!session.submit(speech.id, speech.text, 'speech', d.verdict === 'correct', true, d.tutor, miss, undefined, way)) return false;
               pendingSpeech.current = null; dropSpokenMiss();
               const credited = session.getSnapshot();
               if (d.verdict === 'correct' && !credited.practice) latest.current.onSolved?.(credited.index, speech.text);
@@ -469,6 +483,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   const observeSpokenMiss = (speech: { id: string; text: string; priorTutor?: string }) => {
     dropSpokenMiss();
     const i = currentItem(), epoch = runtime?.getSnapshot().sessionEpoch;
+    if (epoch) observeSpokenWay(speech, i, { sessionEpoch: epoch, instanceId: latest.current.instanceId, itemId: i.id });
     if (!i.misses?.length || i.expectedAnswer === undefined || !epoch) return;
     const abort = new AbortController(), entry: NonNullable<typeof spokenMiss.current> = { speechId: speech.id, miss: null, abort };
     spokenMiss.current = entry;
@@ -488,6 +503,22 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
       })
       .finally(() => clearTimeout(timer));
     hearSpokenAnswer(entry, i, request.scope);
+  };
+  /** On a "how did you know?" item: which of its known ways the learner's words describe. Advisory, like the miss reading. */
+  const observeSpokenWay = (speech: { id: string; text: string }, i: TeachingItem, scope: SpokenWayRequest['scope']) => {
+    if (!i.ways?.length) return;
+    const abort = new AbortController(), entry: NonNullable<typeof spokenWay.current> = { speechId: speech.id, way: null, abort };
+    spokenWay.current = entry;
+    const request: SpokenWayRequest = { scope, task: i.task.slice(0, 1500), learner: speech.text.slice(-2000), ways: i.ways };
+    const timer = setTimeout(() => abort.abort(), OBSERVATION_TIMEOUT_MS);
+    void nameSpokenWay(request, abort.signal).catch(() => abstainSpokenWay(abort.signal.aborted ? 'timeout' : 'unavailable'))
+      .then(decision => {
+        if (spokenWay.current !== entry) return;
+        entry.way = decision.way;
+        runtime?.trace.record({ stage: 'spoken_way', status: decision.way ? 'named' : decision.accepted ? 'unnamed' : 'abstained',
+          reason: decision.reason, input: request, result: decision });
+      })
+      .finally(() => clearTimeout(timer));
   };
   /**
    * The primary reading of an item with `hear`: the learner's clip, heard blind by `DECISIONS_HEAR_MODEL`. A pick
