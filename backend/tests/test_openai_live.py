@@ -36,10 +36,10 @@ class Socket:
         return [e["type"] for e in self.sent]
 
 
-def run(scenario, manual=True):
+def run(scenario, manual=True, listen_only=False):
     async def go():
         ws = Socket()
-        s = openai_live.OpenAILiveSession(ws, manual=manual)
+        s = openai_live.OpenAILiveSession(ws, manual=manual, listen_only=listen_only)
         s.reader = asyncio.create_task(s._read())
 
         async def server(*events):
@@ -1094,3 +1094,27 @@ def test_through_the_endpoint_a_new_task_is_said_once_when_a_noise_was_being_ans
                 said.append(m["content"])
     assert said == ["Which colour hides Kitty?"] and "ai_interrupted" not in kinds
     assert [e["response_id"] for e in got if e["type"] == "response.cancel"] == ["theirs"]
+
+
+def test_under_the_lesson_director_the_child_is_heard_and_only_the_apps_lines_are_said(monkeypatch):
+    """Lesson director (2026-12-27): the child's words are written down and passed on, and nothing answers them on its own."""
+    async def manual_turn(s, ws, server):
+        await speak(s)
+        assert ws.kinds() == ["input_audio_buffer.clear", "input_audio_buffer.append", "input_audio_buffer.commit"]
+        await server({"type": "input_audio_buffer.committed", "item_id": "u1"}, heard("the bucket"))
+        assert seen(s) == ["turn_complete", "child:the bucket"]
+        await s.send_realtime_input(text="Say exactly this", alone={"instructions": "x", "text": "Yes, the bucket digs!"})
+        assert ws.kinds()[-1] == "response.create"
+    run(manual_turn, listen_only=True)
+
+    async def server_turns(s, ws, server):
+        await server({"type": "input_audio_buffer.speech_started", "audio_start_ms": 1000})
+        await s.send_realtime_input(text="Say exactly this", alone={"instructions": "x", "text": "Look at the wheels!"})
+        assert ws.kinds()[-1] == "response.create"  # the app's line is not held for a reply OpenAI will never start
+    run(server_turns, manual=False, listen_only=True)
+    for kind in ("semantic_vad", "server_vad"):
+        monkeypatch.setattr(openai_live.settings, "LUMINA_OPENAI_TURNS", kind)
+        heard_only = openai_live.session_config(config(), listen_only=True)["audio"]["input"]["turn_detection"]
+        assert heard_only["type"] == kind and heard_only["create_response"] is False
+    monkeypatch.setattr(openai_live.settings, "LUMINA_OPENAI_TURNS", "")
+    assert openai_live.session_config(config())["audio"]["input"]["turn_detection"]["create_response"] is True
