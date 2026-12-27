@@ -580,6 +580,13 @@ function endMisses(item: RootProximateItem): KnownMiss[] {
   return misses;
 }
 
+/** The miss a touched wrong card shows on a root pick: the same ids the spoken judge names (`endMisses`). */
+export function rootTapMiss(item: RootProximateItem, cardId: string): 'other_end' | 'middle_event' | undefined {
+  if (cardId === correctChoiceOf(item).card.id) return undefined;
+  const otherId = item.ask === 'proximate' ? item.correctOrder[0] : item.correctOrder[item.correctOrder.length - 1];
+  return cardId === otherId ? 'other_end' : 'middle_event';
+}
+
 // ============================================================================
 // The scene and the board
 // ============================================================================
@@ -606,7 +613,8 @@ export function causeEffectScene(item: CauseEffectChainItem, context: string, pl
       + 'Never say whether another event of the story is a cause, or how many of the events are causes.';
   } else if (item.kind === 'root_vs_proximate') {
     facts.events = `Event cards on screen, numbered in the order they sit: ${cardList(item)}`;
-    facts.constraints = `Nothing marks the answer until it is credited. ${neverOrder()}`;
+    facts.constraints = 'The learner may say which event out loud or touch its card; either one answers it. The screen '
+      + `checks a touch; an answer said aloud is not marked until it is credited. ${neverOrder()}`;
   } else {
     facts.events = `Event cards on screen, in shuffled order: ${cardList(item)}`;
     facts.board = describeChain(item, placed);
