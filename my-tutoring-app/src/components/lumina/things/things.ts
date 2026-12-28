@@ -8,6 +8,7 @@
  *  - one thing is one thing: a drawing of a whole orange beside a half never stands for "one orange";
  *  - two things never share a drawing.
  */
+import { partOfName, partPicture, pictureParts } from './partPictures';
 import list from './things-night.json';
 
 interface ThingRow { file: string; w: number; h: number; from: string; words: string[]; emoji: string[]; /** The drawing shows more than one of it. */ group?: boolean }
@@ -18,9 +19,11 @@ const byEmoji = new Map(Object.entries(rows).flatMap(([id, t]) => t.emoji.map(e 
 
 /**
  * The drawing for an emoji, or null. `:dump-truck` names a drawing instead, for a thing no emoji shows. A named one may show
- * several of the thing, since whoever wrote the name chose it.
+ * several of the thing, since whoever wrote the name chose it. `:dump-truck/tailgate` is one part of it (`partPictures.ts`).
  */
 export function drawnThing(emoji: string): DrawnThing | null {
+  const part = emoji.startsWith(':') && emoji.includes('/') ? partOfName(emoji) : null;
+  if (part) return partPicture(part.thing, part.part);
   const named = emoji.startsWith(':'), id = named ? emoji.slice(1) : byEmoji.get(emoji.trim().replace(/\uFE0F/g, '')), t = id && Object.hasOwn(rows, id) ? rows[id] : undefined;
   if (!id || !t || (t.group && !named)) return null;
   // Long things (a snake, a pencil) may be wider than an emoji and square ones a little smaller, so all look the same size.
@@ -46,12 +49,24 @@ firstNames.forEach((id, w) => byWord.set(w, id));
 
 /**
  * The drawing whose name is this whole name ("Fire truck", "owls"), or null. Only the whole name counts: a poison dart frog is
- * not our green frog, and a sea lion is not our lion, so a profile of one asks for its own picture instead.
+ * not our green frog, and a sea lion is not our lion, so a profile of one asks for its own picture instead. "Excavator bucket"
+ * and "elephant's trunk" are that thing's own part.
  */
 export function drawnThingNamed(name: string | undefined): DrawnThing | null {
   const said = plain(name ?? '');
   const id = said && [said, said.replace(/es$/, ''), said.replace(/s$/, '')].map(w => byWord.get(w)).find(Boolean);
-  return id ? drawnThing(`:${id}`) : null;
+  return id ? drawnThing(`:${id}`) : partNamed((name ?? '').toLowerCase().replace(/['’]s\b/g, ''));
+}
+
+/** The part a name spells out as the thing and then its part, both whole ("fire truck ladder"), or null. */
+function partNamed(name: string): DrawnThing | null {
+  const said = plain(name).split(' '), one = (word: string) => word.replace(/s$/, '');
+  for (let n = said.length - 1; n > 0; n--) {
+    const thing = byWord.get(said.slice(0, n).join(' ')), part = said.slice(n).join(' ');
+    const label = thing && pictureParts(thing).find(p => one(plain(p)) === one(part));
+    if (thing && label) return partPicture(thing, label);
+  }
+  return null;
 }
 
 /** The drawings of things shown side by side, by whole name: all of them and no two alike, or null (all or none, as above). */

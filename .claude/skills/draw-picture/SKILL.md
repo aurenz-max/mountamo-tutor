@@ -145,6 +145,10 @@ A spoon has no inside. Export `views` from model.mjs; the fields are at the top 
   something else ("baseball bat") in `OTHER` in `things/views.ts`.
 - To change only the views of a drawing the library has, add `--views`. After `drawing-make.mjs <id> --keep`, run `node scripts/drawing-views.mjs`. A "How it works" lesson about the thing then
   shows the views by itself (`LuminaThreeViews`; `things/views.ts` finds the thing in the topic).
+- After `drawing-views.mjs`, run `node scripts/drawing-parts.mjs`. It makes one picture of every named part, for activities about a part
+  (`:excavator/bucket` goes wherever `:excavator` does; `LuminaPartInPlace` lights the part on the whole thing). It redoes only the drawings that
+  changed. Add `--look` with the ids and check `qa/drawings/previews/<id>-cut.png`: a machine's part is drawn alone, and a body's part, or one too small
+  or plain to know by itself, stays lit in its place.
 
 ## Scenes a child works
 

@@ -1,0 +1,225 @@
+{
+ "source": "eval-test, 2026-12-28: topic \"Excavators\" at kindergarten, and \"Parts of an excavator\" at grade 3, and \"Cats\" at kindergarten",
+ "cards": [
+  {
+   "title": "Tracks",
+   "subheading": "Move over the ground",
+   "definition": "The tracks carry the excavator along the ground.",
+   "originStory": "Tracks help an excavator travel across dirt at a work site.",
+   "conceptElements": [
+    {
+     "label": "Tracks",
+     "detail": "Roll along the ground.",
+     "type": "primary"
+    },
+    {
+     "label": "Dirt",
+     "detail": "The tracks move over it.",
+     "type": "secondary"
+    }
+   ],
+   "timelineContext": "At a building site, the tracks help the excavator move near its digging spot.",
+   "curiosityNote": "Tracks can crawl over bumpy dirt.",
+   "visualPrompt": "An excavator with wide tracks rolling across uneven dirt at a building site.",
+   "themeColor": "#E6A23C",
+   "cardEmoji": ":excavator/tracks",
+   "gradeLevel": "K"
+  },
+  {
+   "title": "Cab",
+   "subheading": "Where the driver sits",
+   "definition": "The driver sits inside the cab to control the excavator.",
+   "originStory": "The cab gives the driver a place to sit while working.",
+   "conceptElements": [
+    {
+     "label": "Cab",
+     "detail": "The driver sits inside.",
+     "type": "primary"
+    },
+    {
+     "label": "Driver",
+     "detail": "Looks out from the cab.",
+     "type": "secondary"
+    }
+   ],
+   "timelineContext": "The driver sits in the cab while the excavator works at a building site.",
+   "curiosityNote": "The driver can see out from the cab.",
+   "visualPrompt": "An excavator at a dirt work site, with its cab clearly visible and a driver sitting inside.",
+   "themeColor": "#4C9A76",
+   "cardEmoji": ":excavator/cab",
+   "gradeLevel": "K"
+  },
+  {
+   "title": "Bucket",
+   "subheading": "Scoops up dirt",
+   "definition": "The bucket scoops dirt and carries it away.",
+   "originStory": "The bucket helps people move dirt from one spot to another.",
+   "conceptElements": [
+    {
+     "label": "Bucket",
+     "detail": "Scoops up the dirt.",
+     "type": "primary"
+    },
+    {
+     "label": "Dirt",
+     "detail": "Fills the bucket.",
+     "type": "secondary"
+    }
+   ],
+   "timelineContext": "At a work site, the bucket moves dirt from a hole to a nearby pile.",
+   "curiosityNote": "A full bucket can carry a big scoop of dirt.",
+   "visualPrompt": "An excavator at a dirt work site, with its bucket scooping dirt from a hole.",
+   "themeColor": "#D86C4A",
+   "cardEmoji": ":excavator/bucket",
+   "gradeLevel": "K"
+  }
+ ],
+ "readerCards": [
+  {
+   "title": "Boom",
+   "subheading": "The part that lifts the arm",
+   "definition": "The boom is the long part that lifts the arm up high or lowers it toward the ground.",
+   "originStory": "When a digging job begins, the boom helps raise or lower the arm so the bucket can reach the right place.",
+   "conceptElements": [
+    {
+     "label": "Main job",
+     "detail": "Lifts the arm up or lowers it down.",
+     "type": "primary"
+    },
+    {
+     "label": "Notice",
+     "detail": "The boom connects the excavator's body to the arm.",
+     "type": "secondary"
+    },
+    {
+     "label": "Try it",
+     "detail": "Move your arm up and down like the boom. Which way would you move it to reach a high pile?",
+     "type": "highlight"
+    }
+   ],
+   "timelineContext": "First, the boom lifts or lowers the arm to help place the bucket where digging should begin.",
+   "curiosityNote": "The boom can reach high above the ground and bring the arm back down to dig.",
+   "visualPrompt": "An excavator with tracks, cab, engine cover, boom, arm, and bucket. The boom is raised, lifting the arm and bucket above a patch of dirt.",
+   "themeColor": "construction yellow",
+   "cardEmoji": ":excavator/boom",
+   "gradeLevel": "3"
+  },
+  {
+   "title": "Arm",
+   "subheading": "The part that reaches out",
+   "definition": "The arm reaches out from the boom and brings the bucket closer to or farther from the excavator.",
+   "originStory": "After the boom helps position the arm, the arm reaches toward the dirt so the bucket can get to the spot that needs digging.",
+   "conceptElements": [
+    {
+     "label": "Main job",
+     "detail": "Reaches out toward the dirt and moves the bucket.",
+     "type": "primary"
+    },
+    {
+     "label": "Notice",
+     "detail": "The arm is between the boom and the bucket.",
+     "type": "secondary"
+    },
+    {
+     "label": "Try it",
+     "detail": "Reach one hand away from you, then bring it closer. How does that help the bucket reach a new spot?",
+     "type": "highlight"
+    }
+   ],
+   "timelineContext": "Once the boom is in position, the arm reaches out or pulls back to guide the bucket.",
+   "curiosityNote": "The arm and boom work together to help the bucket reach different places.",
+   "visualPrompt": "An excavator with tracks, cab, engine cover, boom, arm, and bucket. The arm reaches forward from the boom toward a patch of dirt, with the bucket near the ground.",
+   "themeColor": "earth brown",
+   "cardEmoji": ":excavator/arm",
+   "gradeLevel": "3"
+  },
+  {
+   "title": "Bucket",
+   "subheading": "The part that scoops dirt",
+   "definition": "The bucket is the scoop at the end of the arm. It digs into dirt and lifts it.",
+   "originStory": "When the bucket reaches the dirt, it scoops some up. Then the boom and arm can lift and move it.",
+   "conceptElements": [
+    {
+     "label": "Main job",
+     "detail": "Scoops up dirt.",
+     "type": "primary"
+    },
+    {
+     "label": "Notice",
+     "detail": "The bucket sits at the end of the arm.",
+     "type": "secondary"
+    },
+    {
+     "label": "Try it",
+     "detail": "Pretend your hand is a bucket. Scoop up an imaginary pile of dirt, then lift it.",
+     "type": "highlight"
+    }
+   ],
+   "timelineContext": "The bucket does the scooping after the boom and arm bring it to the dirt.",
+   "curiosityNote": "The bucket can carry a scoop of dirt when it is lifted.",
+   "visualPrompt": "An excavator with tracks, cab, engine cover, boom, arm, and bucket. The bucket at the end of the arm is scooping dirt from the ground.",
+   "themeColor": "sand gold",
+   "cardEmoji": ":excavator/bucket",
+   "gradeLevel": "3"
+  }
+ ],
+ "animalCards": [
+  {
+   "title": "Ear",
+   "subheading": "Finding sounds",
+   "definition": "A cat turns its ear to find a sound.",
+   "originStory": "Listen for a sound, then watch the cat’s ear turn.",
+   "conceptElements": [
+    {
+     "label": "Ear",
+     "detail": "Turns toward sounds.",
+     "type": "primary"
+    }
+   ],
+   "timelineContext": "A cat’s ear can turn when it hears something.",
+   "curiosityNote": "Watch an ear turn when a sound happens.",
+   "visualPrompt": "A cat turns one ear toward a bird chirping nearby.",
+   "themeColor": "#F2B66D",
+   "cardEmoji": ":cat/ear",
+   "gradeLevel": "K"
+  },
+  {
+   "title": "Paws",
+   "subheading": "Hiding claws",
+   "definition": "A cat’s paws can hide its sharp claws.",
+   "originStory": "Look at a resting cat’s paws and notice its claws are tucked away.",
+   "conceptElements": [
+    {
+     "label": "Paws",
+     "detail": "Hide sharp claws.",
+     "type": "primary"
+    }
+   ],
+   "timelineContext": "A cat can keep its claws tucked inside its paws.",
+   "curiosityNote": "A cat’s claws can peek out when it stretches.",
+   "visualPrompt": "A cat stretches on the floor, with its paws and small claws visible.",
+   "themeColor": "#8FC8A8",
+   "cardEmoji": ":cat/paws",
+   "gradeLevel": "K"
+  },
+  {
+   "title": "Tail",
+   "subheading": "Keeping balance",
+   "definition": "A cat uses its tail to help balance.",
+   "originStory": "Watch a cat walk and see its tail move along with it.",
+   "conceptElements": [
+    {
+     "label": "Tail",
+     "detail": "Helps a cat balance.",
+     "type": "primary"
+    }
+   ],
+   "timelineContext": "A cat’s tail can move as it walks along a low fence.",
+   "curiosityNote": "A cat’s tail may sway as it walks.",
+   "visualPrompt": "A cat walks along a low fence with its tail stretched out to the side.",
+   "themeColor": "#9BB7E8",
+   "cardEmoji": ":cat/tail",
+   "gradeLevel": "K"
+  }
+ ]
+}

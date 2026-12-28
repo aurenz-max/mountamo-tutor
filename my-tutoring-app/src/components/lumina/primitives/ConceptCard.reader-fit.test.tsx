@@ -30,6 +30,7 @@ vi.mock('../service/lessonApi', () => ({
 }));
 
 import { ConceptCard } from './ConceptCard';
+import { drawPicture } from '../service/lessonApi';
 import type { ConceptCardData } from '../types';
 import { shownText } from '../components/live-activity/runtime/testing/shownText';
 
@@ -98,5 +99,19 @@ describe('ConceptCard standard (reader grade)', () => {
     expect(readAloud()).toHaveLength(0);
     const flipped = sendText.mock.calls.map((c) => String(c[0])).filter((m) => m.startsWith('[CARD_FLIPPED]'));
     expect(flipped).toHaveLength(1);
+  });
+});
+
+describe('ConceptCard about a part of a thing we have drawn', () => {
+  afterEach(() => cleanup());
+
+  it.each(['K', '3'])('shows the piece on the front and where it belongs on the back (grade %s)', gradeLevel => {
+    vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false })));
+    vi.mocked(drawPicture).mockClear();
+    const { container } = render(<ConceptCard data={makeCard({ title: 'Bucket', cardEmoji: ':excavator/bucket', gradeLevel })} index={0} totalCards={3} sendText={sendText} />);
+    expect(container.querySelector('img[data-thing="excavator/bucket"]')?.getAttribute('src')).toMatch(/^\/part-pictures\/excavator-bucket-/);
+    expect(container.querySelector('[data-part-in-place="excavator/Bucket"]')).toBeTruthy();
+    expect(drawPicture).not.toHaveBeenCalled();
+    vi.unstubAllGlobals();
   });
 });
