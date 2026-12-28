@@ -112,9 +112,15 @@ export const TutorStage: React.FC<{
   onCard: (card: StageCard) => void;
   /** Smaller, beside an activity. */
   compact?: boolean;
+  /** Parts whose names stay on the drawing: the child has labelled them. */
+  named?: string[];
+  /** A small dot on each part, also a button (`data-pip-object`): what can be tapped, and a way in without a mouse. */
+  pins?: { name: string; object: string }[];
+  /** The drawing is only to look at: a tap names nothing (the lit part's name is the question). */
+  silent?: boolean;
   /** The drawing has loaded and its parts are known. */
   onReady?: () => void;
-}> = ({ thing, view, done, cards, onPart, onCard, compact = false, onReady }) => {
+}> = ({ thing, view, done, cards, onPart, onCard, compact = false, onReady, named = [], pins, silent = false }) => {
   const it = viewedThing(thing);
   const whole = it?.views.whole, parts = it?.views.parts;
   const labels = useMemo(() => parts?.labels ?? [], [parts]);
@@ -158,6 +164,7 @@ export const TutorStage: React.FC<{
   }
 
   const tap = (e: React.PointerEvent) => {
+    if (silent) return;
     const outer = outerRef.current?.getBoundingClientRect();
     const pic = pictureRef.current?.getBoundingClientRect();
     if (!outer || !pic) return;
@@ -203,6 +210,16 @@ export const TutorStage: React.FC<{
             data-stage-title={name} className="pointer-events-none absolute rounded-full border border-cyan-300/60 bg-slate-950/80 px-3 py-1 text-base font-semibold text-cyan-50"
             style={{ left: `${at.x}%`, top: `calc(${at.y}% - 44px)` }}>{name}</motion.span>); })}
       </AnimatePresence>
+
+      {!silent && pins?.map(({ name, object }, i) => { const at = spot(name); return at && (
+        <button key={`pin-${name}`} type="button" data-pip-object={object} aria-label={`Part ${i + 1}`} onPointerDown={e => e.stopPropagation()}
+          onClick={() => { SoundManager.select(); setFlash(name); setTimeout(() => setFlash(f => (f === name ? null : f)), 1600); onPart(name); }}
+          className={`absolute h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-slate-950/70 bg-white/90 ${named.includes(name) ? 'opacity-0' : ''}`}
+          style={{ left: `${at.x}%`, top: `${at.y}%` }} />); })}
+      {named.map(name => { const at = spot(name); return at && (
+        <motion.span key={`named-${name}`} initial={{ opacity: 0, scale: 0.6, x: '-50%', y: '-50%' }} animate={{ opacity: 1, scale: 1, x: '-50%', y: '-50%' }} data-stage-named={name}
+          className="pointer-events-none absolute rounded-full border border-emerald-300/70 bg-slate-950/85 px-3 py-1 text-lg font-semibold text-emerald-50"
+          style={{ left: `${at.x}%`, top: `${at.y}%` }}>{name}</motion.span>); })}
 
       {/* The wonder cards: a row along the foot of the drawing, in the order of their parts from left to right, each with a
           line up to its part, so no card covers another (they did when each sat on its part, lab run 12-28). */}

@@ -12,6 +12,7 @@
  * Usage: import './registry/generators/coreGenerators';
  */
 
+import { generatePictureCard } from '../../picture-card/generate-picture-card';
 import { registerContextGenerator } from '../contentRegistry';
 import type { ComponentId } from '../../../types';
 
@@ -425,6 +426,13 @@ registerContextGenerator('vocabulary-explorer', async (ctx) => ({
   type: 'vocabulary-explorer',
   instanceId: ctx.instanceId,
   data: await generateVocabularyExplorer(ctx),
+}));
+
+// Picture Card (a library drawing, a line about it, and a quick "label it"; code-only, no model call)
+registerContextGenerator('picture-card', async (ctx) => ({
+  type: 'picture-card',
+  instanceId: ctx.instanceId,
+  data: generatePictureCard(ctx),
 }));
 
 // Digital Skills Sim (click, drag, type practice for K-1)

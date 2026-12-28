@@ -13,6 +13,7 @@ import { vocabularyExplorerCard } from '../../../primitives/visual-primitives/co
 import { factFileCard } from '../../../primitives/visual-primitives/core/factFile.card';
 import { deepDiveCard } from '../../../primitives/visual-primitives/core/deep-dive/deepDive.card';
 import { wonderWalkCard } from '../../../primitives/visual-primitives/core/wonder-walk/wonderWalk.card';
+import { pictureCardCard } from '../../../primitives/visual-primitives/core/pictureCard.card';
 import { practiceStudioCard } from '../../../primitives/visual-primitives/core/practice-studio/practiceStudio.card';
 import { agentCanvasCard } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvas.card';
 import { timelineExplorerCard } from '../../../primitives/visual-primitives/core/timelineExplorer.card';
@@ -641,6 +642,25 @@ export const CORE_CATALOG: ComponentDefinition[] = [
     // The live wiring is deepDive.card.ts + deepDive.boss.ts; no session receives a catalog tutoring block.
     ...bossEntry(deepDiveCard),
     supportsEvaluation: true,
+  },
+  {
+    id: 'picture-card',
+    description:
+      'One drawing of a real thing from the picture library (a machine, vehicle, animal, plant, tool, place) with a short line about it, and a quick '
+      + '"label it": the child taps the part the tutor names, taps the part that does a job, says the name of a lit part, or taps the right thing '
+      + 'out of two or three. Opens at once. PERFECT for meeting a thing and naming its parts and what each part does.',
+    constraints: 'Preschool to grade 2. Only for a thing in the picture library, which this lesson has. Not for counting, comparing or stories. '
+      + 'The manifest must NOT supply parts or answers: they come from the drawing.',
+    affordances: { representation: 'pictorial', reader: 'none', answers: ['tap', 'spoken'], role: ['introduce', 'apply'], minutes: 2 },
+    evalModes: [
+      { evalMode: 'find_thing', label: 'Which One Is It?', beta: 0.5, scaffoldingMode: 1, challengeTypes: ['find_thing'], description: 'Tap the thing the tutor names, out of two or three drawings.', affordances: { answers: ['tap'] } },
+      { evalMode: 'find_part', label: 'Find the Part', beta: 1.0, scaffoldingMode: 1, challengeTypes: ['find_part'], description: 'Tap the part of the drawing the tutor names.', affordances: { answers: ['tap'] } },
+      { evalMode: 'part_job', label: 'Which Part Does It?', beta: 1.8, scaffoldingMode: 2, challengeTypes: ['part_job'], description: 'Tap the part that does a job: which part scoops up the dirt?', affordances: { answers: ['tap'] } },
+      { evalMode: 'name_part', label: 'Name the Part', beta: 2.2, scaffoldingMode: 3, challengeTypes: ['name_part'], description: 'One part lights up; the child says its name.', affordances: { answers: ['spoken'] } },
+    ],
+    supportsEvaluation: true,
+    // How it is wired to the live tutor: `core/pictureCard.card.ts` (behavior: `pictureCard.boss.ts`).
+    ...bossEntry(pictureCardCard),
   },
   {
     id: 'practice-studio',

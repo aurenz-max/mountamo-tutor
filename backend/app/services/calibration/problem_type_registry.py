@@ -354,6 +354,12 @@ PROBLEM_TYPE_REGISTRY: Dict[str, Dict[str, PriorConfig]] = {
         "plus_two":   PriorConfig(5.0, "Symbolic recall: count on two"),
         "big_facts":  PriorConfig(5.5, "Symbolic recall: remaining facts, addends 3-9"),
     },
+    "picture-card": {
+        "find_thing": PriorConfig(0.5, "Pictorial: tap the named thing out of two or three drawings"),
+        "find_part": PriorConfig(1.0, "Pictorial: tap the named part of a drawing"),
+        "part_job": PriorConfig(1.8, "Pictorial: tap the part that does a job"),
+        "name_part": PriorConfig(2.2, "Spoken: say the name of a lit part"),
+    },
     "dot-cards": {
         "quick_total": PriorConfig(3.0, "Pictorial: conceptual subitizing, two colored groups composed at a glance"),
     },
