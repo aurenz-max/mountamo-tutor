@@ -1,0 +1,74 @@
+{
+  "source": "service/picture-card/generate-picture-card.ts (code-only)",
+  "primitiveId": "picture-card",
+  "evalMode": "find_part",
+  "data": {
+    "title": "Excavator",
+    "description": "An excavator digs with one long, strong arm.",
+    "things": [
+      {
+        "id": "excavator",
+        "name": "Excavator",
+        "says": "An excavator digs with one long, strong arm."
+      }
+    ],
+    "challenges": [
+      {
+        "id": "part-1",
+        "type": "find_part",
+        "thing": "excavator",
+        "answer": "Bucket",
+        "others": [
+          "Tracks",
+          "Cab",
+          "Engine cover",
+          "Boom",
+          "Arm"
+        ],
+        "ask": "Tap the bucket."
+      },
+      {
+        "id": "part-2",
+        "type": "find_part",
+        "thing": "excavator",
+        "answer": "Engine cover",
+        "others": [
+          "Tracks",
+          "Cab",
+          "Boom",
+          "Arm",
+          "Bucket"
+        ],
+        "ask": "Tap the engine cover."
+      },
+      {
+        "id": "part-3",
+        "type": "find_part",
+        "thing": "excavator",
+        "answer": "Tracks",
+        "others": [
+          "Cab",
+          "Engine cover",
+          "Boom",
+          "Arm",
+          "Bucket"
+        ],
+        "ask": "Tap the tracks."
+      },
+      {
+        "id": "part-4",
+        "type": "find_part",
+        "thing": "excavator",
+        "answer": "Cab",
+        "others": [
+          "Tracks",
+          "Engine cover",
+          "Boom",
+          "Arm",
+          "Bucket"
+        ],
+        "ask": "Tap the cab."
+      }
+    ]
+  }
+}

@@ -1,0 +1,43 @@
+{
+  "source": "service/picture-card/generate-picture-card.ts (code-only)",
+  "primitiveId": "picture-card",
+  "evalMode": "find_thing",
+  "data": {
+    "title": "Which one is it?",
+    "description": "Tap the picture.",
+    "things": [
+      {
+        "id": "bulldozer",
+        "name": "Bulldozer",
+        "says": "A bulldozer pushes dirt with a big, wide blade."
+      },
+      {
+        "id": "dump-truck",
+        "name": "Dump truck",
+        "says": "A dump truck carries rocks and dirt, then tips them out."
+      }
+    ],
+    "challenges": [
+      {
+        "id": "thing-1",
+        "type": "find_thing",
+        "ask": "Which one is the bulldozer?",
+        "thing": "bulldozer",
+        "answer": "bulldozer",
+        "others": [
+          "dump-truck"
+        ]
+      },
+      {
+        "id": "thing-2",
+        "type": "find_thing",
+        "ask": "Which one is the dump truck?",
+        "thing": "dump-truck",
+        "answer": "dump-truck",
+        "others": [
+          "bulldozer"
+        ]
+      }
+    ]
+  }
+}

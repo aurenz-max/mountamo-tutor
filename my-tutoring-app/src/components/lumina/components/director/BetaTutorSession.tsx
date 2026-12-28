@@ -193,6 +193,8 @@ export const BetaTutorSession: React.FC<{
     log('lines', { piece: instanceId, ok: Boolean(lines?.result), why: lines?.why ?? null, usd: lines?.usd ?? null, ms: Date.now() - t2 });
     // No lines: the piece still runs, with a plain hand-over and nothing that could describe it wrongly.
     const said: PieceLines = lines?.result ?? { open: '', teach: [], handOver: 'Your turn! Give it a try.', right: 'Yes, you did it!', miss: 'Let\'s look at that one again together.' };
+    // A picture card asks for each part itself; a hand-over that names another one ("Can you find the arm?") sends the child there.
+    if (choice.componentId === 'picture-card') said.handOver = 'Your turn!';
     return { objectiveId: run.objective.id, pick: { ...choice, ...said }, section, item };
   }, [topic, gradeLevel, subject, brief]);
 
@@ -348,6 +350,7 @@ export const BetaTutorSession: React.FC<{
         }
         const { pick, section, item } = piece;
         log('show', { piece: section.instanceId, objective: run.objective.id });
+        remember(`Done in this lesson: ${pick.componentId}/${pick.evalMode}`);
         setRunsBoth(addTry(runsRef.current, run.objective.id, { instanceId: section.instanceId, componentId: pick.componentId, evalMode: pick.evalMode }));
         onPiece(section, item);
         setBuilding(false);

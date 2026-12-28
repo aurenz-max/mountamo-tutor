@@ -1,3 +1,4 @@
+import { pictureCardFor } from '../picture-card/generate-picture-card';
 import { practiceCandidates, findCanvas, isPreschoolCanvas, isPreschoolLesson, PRESCHOOL_LESSON, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
 import { MISCONCEPTIONS } from '../misconceptions/registry';
 import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
@@ -492,7 +493,9 @@ export const generateExhibitManifestStreaming = async (
       canvasOffers = (await practiceCandidates({ topic, gradeLevel, objectives, studentId: promptOptions?.studentId, several: true, misconceptionIds })).canvases;
     }
     const preschool = isPreschoolLesson(gradeLevel, objectives);
-    const lessonCatalog = catalogForGradeLevel(UNIVERSAL_CATALOG, gradeLevel, objectives);
+    const lessonCatalog = catalogForGradeLevel(UNIVERSAL_CATALOG, gradeLevel, objectives)
+      // A picture card needs one of the library's drawings; a lesson with none never sees it.
+      .filter(c => c.id !== 'picture-card' || pictureCardFor(topic, (objectives ?? []).map(o => o.text)));
     const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(lessonCatalog, canvasOffers, objectives, preschool));
 
     // Within-block ordering rule: the Introduce / Visualize / Apply phase ladder.
