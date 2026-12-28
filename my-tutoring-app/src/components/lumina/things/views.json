@@ -364,6 +364,168 @@
    }
   }
  },
+ "backhoe": {
+  "words": [
+   "backhoe",
+   "backhoe loader"
+  ],
+  "width": 977,
+  "height": 555,
+  "views": {
+   "whole": {
+    "file": "backhoe-whole-2f457e6b.webp",
+    "from": "f69268bdc36fe6b3",
+    "says": "A backhoe has two buckets. The front one scoops and the back one digs.",
+    "labels": []
+   },
+   "parts": {
+    "file": "backhoe-parts-3cf7ecec.webp",
+    "from": "a1215b4f7e50b74f",
+    "says": "The front bucket scoops and carries. The arm at the back digs.",
+    "labels": [
+     {
+      "name": "Front bucket",
+      "color": "#c084fc",
+      "x": 18,
+      "y": 84.4,
+      "tells": "It scoops up a big, wide load.",
+      "put": {
+       "x": 3.2,
+       "y": 97.2
+      }
+     },
+     {
+      "name": "Cab",
+      "color": "#60a5fa",
+      "x": 48.4,
+      "y": 34,
+      "tells": "The driver sits in here.",
+      "put": {
+       "x": 34.9,
+       "y": 21
+      }
+     },
+     {
+      "name": "Wheels",
+      "color": "#22d3ee",
+      "x": 42,
+      "y": 74.8,
+      "tells": "They roll it along the road.",
+      "put": {
+       "x": 52.3,
+       "y": 88.1
+      }
+     },
+     {
+      "name": "Stabilizers",
+      "color": "#f472b6",
+      "x": 74.3,
+      "y": 72.4,
+      "tells": "They hold it still while it digs.",
+      "put": {
+       "x": 80.3,
+       "y": 85
+      }
+     },
+     {
+      "name": "Boom",
+      "color": "#fb923c",
+      "x": 69.3,
+      "y": 28.4,
+      "tells": "It lifts the digging arm up high.",
+      "put": {
+       "x": 63.2,
+       "y": 8.8
+      }
+     },
+     {
+      "name": "Arm",
+      "color": "#22d3ee",
+      "x": 79.3,
+      "y": 16.2,
+      "tells": "It reaches out to the dirt.",
+      "put": {
+       "x": 89,
+       "y": 8.8
+      }
+     },
+     {
+      "name": "Back bucket",
+      "color": "#c084fc",
+      "x": 81.9,
+      "y": 38.8,
+      "tells": "It digs deep holes in the ground.",
+      "put": {
+       "x": 93.9,
+       "y": 51.5
+      }
+     }
+    ]
+   },
+   "inside": {
+    "file": "backhoe-inside-6e2b002b.webp",
+    "from": "9f64147d1dc2a8cd",
+    "says": "One engine does two jobs. It turns the wheels, and it pumps oil that moves both buckets.",
+    "labels": [
+     {
+      "name": "Engine",
+      "color": "#fbbf24",
+      "x": 38,
+      "y": 54.8,
+      "tells": "It makes the power.",
+      "put": {
+       "x": 52.3,
+       "y": 75.9
+      }
+     },
+     {
+      "name": "Oil pump",
+      "color": "#c084fc",
+      "x": 52.5,
+      "y": 50.8,
+      "tells": "It pushes the oil along.",
+      "put": {
+       "x": 71.1,
+       "y": 57.6
+      }
+     },
+     {
+      "name": "Hoses",
+      "color": "#22d3ee",
+      "x": 63,
+      "y": 45.2,
+      "tells": "They carry oil to the arms.",
+      "put": {
+       "x": 69.9,
+       "y": 33.2
+      }
+     },
+     {
+      "name": "Ram",
+      "color": "#60a5fa",
+      "x": 57,
+      "y": 40.4,
+      "tells": "It gets longer to push the arms.",
+      "put": {
+       "x": 51.1,
+       "y": 27.1
+      }
+     },
+     {
+      "name": "Axles",
+      "color": "#f472b6",
+      "x": 44.8,
+      "y": 56.4,
+      "tells": "They turn the wheels.",
+      "put": {
+       "x": 37.5,
+       "y": 42.4
+      }
+     }
+    ]
+   }
+  }
+ },
  "backpack": {
   "words": [
    "backpack",

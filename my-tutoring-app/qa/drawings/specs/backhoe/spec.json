@@ -1,0 +1,25 @@
+{
+ "id": "backhoe",
+ "words": [
+  "backhoe",
+  "backhoe loader"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a yellow backhoe loader with a wide bucket in front and a digging arm behind, lifting a bucketful of earth, seen from its front left",
+ "about": "Built like a tractor, on four rubber tyres. It has two buckets: a wide one on two arms in front, and a small toothed one on a long arm at the back. Two legs hold it steady while it digs.",
+ "shows": [
+  "digging",
+  "front and back",
+  "two buckets",
+  "construction site",
+  "machine parts",
+  "wheels and tracks"
+ ],
+ "moves": "its back arm digs up earth and tips it out, then its front bucket lifts, tips and comes down",
+ "lesson": {
+  "category": "vehicle",
+  "clue": "it has a wide bucket in front and a digging arm at the back",
+  "stand_in": "🚜"
+ }
+}
