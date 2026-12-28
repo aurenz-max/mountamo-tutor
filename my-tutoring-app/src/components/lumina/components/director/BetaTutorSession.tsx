@@ -14,7 +14,6 @@
  * it teaches" doc (2026-12-28).
  */
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import { useEvaluationContext } from '../../evaluation';
@@ -37,6 +36,7 @@ import { applyNext, earlierIdeas, plainNext, possibleMoves, type NextChoice, typ
 import { CALM_MS, mayConsiderLeaving, plainLeave, type LeaveChoice } from '../../service/director/beta/leave';
 import { taskLine } from '../live-activity/runtime/contract';
 import { usePipScene } from '../../pip/PipSurfaceContext';
+import { BoardLayers } from './BoardLayers';
 import { WaitingBoard } from './WaitingBoard';
 import { useActivityNotes } from './useActivityNotes';
 import { boardTask } from './readyLines';
@@ -665,20 +665,21 @@ export const BetaTutorSession: React.FC<{
           ))}
         </nav>
         <div className="relative min-h-[70vh] overflow-hidden rounded-3xl border border-white/10 bg-slate-950/40 p-4 backdrop-blur-xl" onPointerMove={() => { handMoved.current = Date.now(); }} onPointerDownCapture={childActed} onKeyDownCapture={childActed} data-board={shown ? 'piece' : building ? 'building' : 'idle'}>
-          {!shown && (
-            <div className="flex min-h-[64vh] flex-col items-center justify-center gap-6 text-center" data-waiting={finished ? 'finished' : board.show}>
-              {finished ? <Check className="h-20 w-20 text-emerald-300" /> : <WaitingBoard board={board} about={about} onTap={onBoardTap} />}
-            </div>
-          )}
-          {/* Every piece stays mounted, so its work survives; only the one Pip is teaching shows. */}
-          {pieces.map((section, i) => (
-            <motion.div key={section.instanceId} initial={false} data-piece={section.instanceId}
-              animate={{ opacity: section.instanceId === shown ? 1 : 0, x: section.instanceId === shown ? 0 : 40 }}
-              transition={{ duration: 0.45, ease: [0.22, 0.9, 0.3, 1] }}
-              style={{ display: section.instanceId === shown ? 'block' : 'none' }}>
-              <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
-            </motion.div>
-          ))}
+          {/* One board that changes in place: the waiting board and each piece slide over one another, and a thing on both flies across. */}
+          <BoardLayers current={shown ?? 'waiting'} layers={[
+            { key: 'waiting', node: (
+              <div className="flex min-h-[64vh] flex-col items-center justify-center gap-6 text-center" data-waiting={finished || !current ? 'finished' : board.show}>
+                {/* Once every idea is done the lesson is closing: the check, never the waiting board's picture again. */}
+                {finished || !current ? <Check className="h-20 w-20 text-emerald-300" /> : <WaitingBoard board={board} about={about} onTap={onBoardTap} />}
+              </div>
+            ) },
+            // Every piece stays mounted, so its work survives; only the one Pip is teaching shows.
+            ...pieces.map((section, i) => ({ key: section.instanceId, keep: true, node: (
+              <div data-piece={section.instanceId}>
+                <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
+              </div>
+            ) })),
+          ]} />
         </div>
       </section>
     </div>

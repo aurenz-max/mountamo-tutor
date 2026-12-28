@@ -59,7 +59,7 @@ export const WaitingBoard: React.FC<{
             onClick={() => { SoundManager.select(); onTap(name); }}
             className={`flex h-72 w-72 items-center justify-center rounded-3xl border-2 p-6 transition-colors ${about === name ? 'border-cyan-300/80 bg-cyan-400/15' : 'border-white/10 bg-slate-900/40 hover:border-cyan-300/40'}`}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={drawn.src} alt={name} draggable={false} className="max-h-full max-w-full select-none" />
+            <img src={drawn.src} alt={name} data-board-thing={drawn.id} draggable={false} className="max-h-full max-w-full select-none" />
           </motion.button>
         ))}
       </div>

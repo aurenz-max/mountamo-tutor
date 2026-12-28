@@ -6,7 +6,7 @@
 import type { ConceptCardGridData } from '../types';
 import { hasText as text, tapBoss } from '../components/live-activity/boss';
 import { conceptCardGridCard } from './conceptCardGrid.card';
-import { cardAsk, cardHarnessTargets, cardItems, openTarget, type CardItem, type CardMiss } from './conceptCardGridWorkspace';
+import { cardAsk, cardItems, cardHarnessTargets, openTarget, type CardItem, type CardMiss } from './conceptCardGridWorkspace';
 
 /** Reject a grid whose clues cannot be asked: 2-4 cards with distinct titles, and a usable clue on at least two. */
 export function validateConceptCardGridData(value: unknown): ConceptCardGridData {
@@ -25,16 +25,18 @@ export const conceptCardGridBoss = tapBoss<ConceptCardGridData & { title: string
   // The cards are opened first (ungraded); then each clue is one tap on a card.
   choice: { ask: cardAsk, play: (right, item, ctx) => {
     const data = ctx.data as ConceptCardGridData;
-    const first = cardItems(data.cards)[0]?.id === item.id;
+    // Open the cards not yet open (the scene names them), so a second try never turns an open card back over.
+    const opened = String(ctx.demand?.opened ?? 'none yet');
+    const toOpen = opened === 'every card' ? [] : data.cards.map((c, i) => ({ c, i })).filter(({ c }) => !opened.split(', ').includes(c.title));
     const { correct, wrong } = cardHarnessTargets(item, data.cards);
     const tap = right ? correct : wrong;
     if (!tap) throw new Error('concept-card-grid: no wrong card to tap');
-    return [...(first ? data.cards.map((_, i) => ({ type: 'touch' as const, target: openTarget(i) })) : []), { type: 'touch' as const, target: tap }];
+    return [...toOpen.map(({ i }) => ({ type: 'touch' as const, target: openTarget(i) })), { type: 'touch' as const, target: tap }];
   } },
   drive: {
     component: 'primitives/ConceptCardGrid.tsx',
     instanceId: 'concept-card-grid',
     defaults: { grade: 'Kindergarten', mode: 'which_card', topic: 'Farm animals' },
-    mounted: '[data-pip-object="card-1"]',
+    mounted: '[data-pip-object="open-1"]',
   },
 });

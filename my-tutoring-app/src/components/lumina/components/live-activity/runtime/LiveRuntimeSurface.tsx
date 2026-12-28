@@ -8,6 +8,7 @@ import { useRuntimeSnapshot } from './LiveRuntimeContext';
 import { usePipScene } from '../../../pip/PipSurfaceContext';
 import type { AssistanceEvent, ContrastPairSupport, CounterSupport, GeneratedImageSupport, StepSequenceSupport, StepTone, SupportArtifact } from './contract';
 import { DemonstrationView } from '../demo/DemonstrationView';
+import { ItemMotion } from './ItemMotion';
 
 // Counters take their colour from the kit tokens, so both shapes move with the theme.
 const COUNTER = `border-2 ${accentBorder.cyan} ${accentSolidBg.cyan}`;
@@ -205,6 +206,7 @@ export function LiveRuntimeSurface({ runtime, children, active = true, learnerPr
   learnerProgress?: LearnerProgressControl;
 }) {
   const state = useRuntimeSnapshot(runtime);
+  const solvedHere = state.task?.workspace?.attempts.filter(a => a.itemId === state.task?.itemId && a.correct).length ?? 0;
   const artifact = active ? state.supportArtifact : null;
   const offers = (type: 'advance' | 'retry') => state.affordances.some(a => a.controller === 'observer' && a.action.type === type);
   const progress = offers('advance') ? 'advance' as const : offers('retry') ? 'retry' as const : null;
@@ -230,7 +232,9 @@ export function LiveRuntimeSurface({ runtime, children, active = true, learnerPr
   }, [runtime, state.revision, active]);
   return <section aria-label="Lesson workspace">
     <div hidden={!!artifact || active && state.status === 'stopped'}>
-      <fieldset disabled={!active || !!artifact || state.status !== 'active'} className="m-0 min-w-0 border-0 p-0">{children}</fieldset>
+      <fieldset disabled={!active || !!artifact || state.status !== 'active'} className="m-0 min-w-0 border-0 p-0">
+        <ItemMotion itemId={state.task?.itemId ?? null} solved={solvedHere}>{children}</ItemMotion>
+      </fieldset>
     </div>
     {artifact && <SupportArtifactCard artifact={artifact} imageSrc={artifact.kind === 'generated-image' ? runtime.getSupportImage(artifact.id) : null} />}
     {active && learnerProgress && progress && !artifact && state.status === 'active' && <div className="mt-4 flex justify-center">
