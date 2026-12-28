@@ -5,7 +5,7 @@
 1. **`DESIGN_PRINCIPLES.md`**: what Lumina is for, the product principles of a tutoring session (S1 to S7), who
    decides what, and how to design a change (D1 to D7). Read it before you design anything a child sees or hears, and
    before you answer feedback from Chris about how a lesson feels.
-2. **`PRINCIPLES.md`**: the ledger of Chris's feedback on single activities, canvases and pictures (principles 1 to 11),
+2. **`PRINCIPLES.md`**: the ledger of Chris's feedback on single activities, canvases and pictures (principles 1 to 12),
    with his words, where each applies, what enforces it and what is still open.
 3. This file: how to work in the repository.
 
@@ -69,6 +69,8 @@ Single activities (`PRINCIPLES.md`):
 9. **Records say what happened:** real activity name, real child, real curriculum link.
 10. **Pip sounds like Cookie for Bear:** upbeat, short, starts at once.
 11. **Teach, check, apply; never narrate:** never read the screen out, narrate transitions or recap.
+12. **Something real on the board at once:** a child never waits at a spinner; show our drawing or things to tap and
+    teach from it while the activity is made.
 
 How to design a change (`DESIGN_PRINCIPLES.md` D1 to D7): solve the class, not the example; answer the experience, not
 the symptom; follow the pedagogy, not the literal words; build on the foundation and never narrow it to fit a new

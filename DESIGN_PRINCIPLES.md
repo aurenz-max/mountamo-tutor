@@ -57,6 +57,9 @@ lesson is material the tutor uses. The child's scrolling never decides what the 
 
 - There is no Next button for the child to find and no scrolling to reach the task.
 - A silence of more than about 8 seconds that the child did not cause is a bug.
+- The child never waits at a spinner while content is made: something of the lesson's own is on the board at once, and
+  Pip teaches from it ("we should be able to pretty quickly get some content up on the screen", 12-28; principle 12 in
+  `PRINCIPLES.md`).
 - Pip says what the director decided. The voice model is only Pip's voice; it does not plan the lesson.
 
 ### S2. Teach like a real teacher

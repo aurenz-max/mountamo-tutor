@@ -253,6 +253,18 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
   primitives (the shared rule already tells Pip to teach in pieces when a cue says read word for word). Chris runs a Live
   lesson (trash trucks) to hear it.
 
+### 12. Something real on the board at once
+
+> "we should be able to pretty quickly get some content up on the screen, why is that not happening?" (12-28)
+
+- **Rule:** while a lesson is being made, the child sees and taps something of the lesson's own (our drawing with its
+  parts, things to count), and Pip teaches from it. Never a bare spinner. Quick pieces first; a slow, model-written
+  one is only built ahead, and a piece that fails is replaced, not waited for.
+- **Applies to:** the beta tutor, and every place a child waits for generated content.
+- **Enforced by:** `service/director/beta/board.test.ts`; `SLOW_TO_BUILD` in `beta/pieces.ts`.
+- **Sweep:** beta tutor done 12-28. Open: today's lesson mode and the interactive session still open on a loading
+  screen (owner: lesson-director work, `components/director/`).
+
 ## How the work runs (process principles)
 
 - **Go wide once a direction is approved.** "i think you are dreaming too small... not just like 4 at a time" (12-24);
