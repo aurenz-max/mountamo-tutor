@@ -92,8 +92,8 @@ const ConceptCardSurface: React.FC<ConceptCardGridProps> = ({ data, instanceId, 
       <PipWorkspace className="w-full">
       <div className="grid w-full max-w-7xl grid-cols-1 justify-items-center gap-8 lg:grid-cols-3" data-concept-surface="open">
         {cards.map((card, i) => (
-          <div key={i} className="flex w-full justify-center" data-pip-object={openTarget(i)}>
-            <ConceptCard data={card} index={i} totalCards={cards.length} sendText={quiet} onFlip={flipped => onFlip(i, flipped)} />
+          <div key={i} className="flex w-full justify-center">
+            <ConceptCard data={card} index={i} totalCards={cards.length} sendText={quiet} onFlip={flipped => onFlip(i, flipped)} pipObject={openTarget(i)} />
           </div>
         ))}
       </div>

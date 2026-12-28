@@ -16,10 +16,12 @@ interface ConceptCardProps {
   sendText?: (message: string, options?: { silent?: boolean }) => void;
   /** Told each time the card turns over or back, so the grid knows which cards the child has opened. */
   onFlip?: (flipped: boolean) => void;
+  /** The workspace target on the part a tap turns over (`data-pip-object`), so a pointer and the harness touch the same thing. */
+  pipObject?: string;
 }
 
 /** One card of the concept card grid. The grid (`ConceptCardGrid.tsx`) owns the tutor, the round and the record. */
-export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, totalCards, sendText: send, onFlip }) => {
+export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, totalCards, sendText: send, onFlip, pipObject }) => {
   const [isFlipped, setIsFlipped] = useState(false);
   const [imageUrl, setImageUrl] = useState<string | null>(null);
   const [imageLoading, setImageLoading] = useState(false);
@@ -133,6 +135,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, total
   return (
     <div
       className="relative w-full max-w-sm h-[550px] perspective-1000 cursor-pointer group"
+      data-pip-object={pipObject}
       onMouseMove={handleMouseMove}
       onMouseLeave={handleMouseLeave}
       onClick={() => {
