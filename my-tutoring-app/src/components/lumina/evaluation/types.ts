@@ -592,6 +592,9 @@ export interface ComparisonPanelMetrics extends BasePrimitiveMetrics {
   // Content engagement
   timeSpentExploring: number;       // ms spent before first gate attempt
   sectionsRevealed: number;         // How many sections unlocked (max = totalGates + 1)
+
+  /** Under the lesson director: each tap on a "which one?" check (or a yes/no on a statement), in order. */
+  frameAnswers?: Array<{ ask: string; answer: string; tapped: string; isCorrect: boolean; attemptNumber: number }>;
 }
 
 /** Flashcard deck: the child answers each card before it turns over (PRINCIPLES.md principle 1). */

@@ -23,6 +23,7 @@ import { lessonStage, stagePart } from '../../service/director/stage';
 import { briefWonders } from '../../primitives/curatorBriefWorkspace';
 import type { IntroBriefingData } from '../../types';
 import { TutorStage, type StageCard } from './TutorStage';
+import { OnBoardProvider } from './onBoard';
 import { plainTiles, type DirectorMove, type LessonPlan, type MapTile } from '../../service/director/plan';
 import type { PartBox } from '../../service/director/partBoxes';
 import { BRIEF_START_EVENT, BRIEF_WONDER_EVENT } from '../../primitives/curatorBriefWorkspace';
@@ -495,7 +496,9 @@ const StageBoard: React.FC<{
         {ready && sections.map((section, i) => (
           <motion.div key={section.instanceId} initial={false} animate={{ opacity: section.instanceId === beside ? 1 : 0, x: section.instanceId === beside ? 0 : 30 }}
             transition={{ duration: 0.45 }} style={{ display: section.instanceId === beside ? 'block' : 'none' }}>
-            <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
+            <OnBoardProvider shown={section.instanceId === beside}>
+              <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
+            </OnBoardProvider>
           </motion.div>
         ))}
       </div>
@@ -519,7 +522,9 @@ const Board: React.FC<{
       {/* Every activity stays mounted, so its work survives coming back; only the one on the board shows. */}
       {sections.map((section, i) => (
         <Lens key={section.instanceId} visible={section.instanceId === visibleId} board={board} instanceId={section.instanceId}>
-          <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
+          <OnBoardProvider shown={section.instanceId === visibleId}>
+            <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
+          </OnBoardProvider>
         </Lens>
       ))}
     </div>

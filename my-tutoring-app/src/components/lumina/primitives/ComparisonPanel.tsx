@@ -11,6 +11,8 @@ import {
   type PrimitiveEvaluationResult,
 } from '../evaluation';
 import { useLuminaAI } from '../hooks/useLuminaAI';
+import { useOptionalLuminaAIContext } from '@/contexts/LuminaAIContext';
+import { ComparisonFrames, type FrameAnswer } from './ComparisonFrames';
 import { SoundManager } from '../utils/SoundManager';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
 import { PreReaderSelfCheck } from './shared/PreReaderSelfCheck';
@@ -77,6 +79,8 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
   // chrome (Option A/B badges, VS badge, "Comprehension Check N of M", the prose
   // synthesis labels) is hidden. Driven by the generator-stamped gradeLevel.
   const preReader = isPreReaderGrade(data.gradeLevel);
+  // Under the lesson director: one frame at a time, Pip's lines written here (the tutor-ready contract).
+  const directed = useOptionalLuminaAIContext()?.directed ?? false;
 
   const resolvedInstanceId = instanceId || `comparison-panel-${Date.now()}`;
 
@@ -119,12 +123,15 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
     allGatesCompleted,
   };
 
-  const { sendText, isAudioPlaying, activePrimitiveId } = useLuminaAI({
+  const { sendText: aiSendText, isAudioPlaying, activePrimitiveId } = useLuminaAI({
     primitiveType: 'comparison-panel',
     instanceId: resolvedInstanceId,
     primitiveData: aiPrimitiveData,
     exhibitId,
   });
+  // Tutor-ready: under the director this activity writes Pip's exact lines, so its old notes are not sent at all
+  // (they would be dropped, or spoken as well where notes become lines).
+  const sendText: typeof aiSendText = (text, options) => { if (!directed || options?.say) aiSendText(text, options); };
 
   // PRE ORIENT: on mount, tell the non-reader to tap each picture. Durable carrier
   // is the catalog [COMPARE_START] directive (survives the lesson one-sentence cap).
@@ -450,6 +457,20 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
 
   const isGateCorrect = gateSubmitted && gateAnswer === currentGate?.correctAnswer;
 
+  const submitFrames = (answers: FrameAnswer[]) => {
+    if (hasSubmittedEvaluation) return;
+    const asks = Array.from(new Set(answers.map(a => a.ask)));
+    const firstRight = asks.filter(ask => answers.find(a => a.ask === ask)?.isCorrect).length;
+    const score = asks.length ? Math.round((firstRight / asks.length) * 100) : 100;
+    const metrics: ComparisonPanelMetrics = {
+      type: 'comparison-panel', item1Explored: true, item2Explored: true, bothItemsExplored: true,
+      totalGates: asks.length, gatesCompleted: asks.length, gateAttempts: answers.length, gateResults: [],
+      firstAttemptSuccessRate: score, overallAccuracy: score, timeSpentExploring: Date.now() - explorationStartTime,
+      sectionsRevealed: asks.length + 1, frameAnswers: answers,
+    };
+    submitResult(score >= 80, score, metrics, { studentWork: { frameAnswers: answers } });
+  };
+
   // ── Pip shared surface ───────────────────────────────────────────
   // A projection of this item's check state, the tutor's speech on it, and
   // the child's touches; Pip points only at the workspace as a whole and never
@@ -461,6 +482,13 @@ export const ComparisonPanel: React.FC<ComparisonPanelProps> = ({ data }) => {
     solved: isGateCorrect,
     tutorSpeaking: isAudioPlaying && activePrimitiveId === (instanceId || 'comparison-panel'),
   });
+
+  if (directed) {
+    return (
+      <ComparisonFrames item1={data.item1} item2={data.item2} image1={image1} image2={image2} gates={gates}
+        say={line => sendText('(the comparison\'s line)', { silent: true, say: line })} onDone={submitFrames} />
+    );
+  }
 
   return (
     <div className="w-full max-w-7xl mx-auto my-20 animate-fade-in">
