@@ -55,9 +55,10 @@ const nameOf = (data: Pick<ComparisonData, 'item1' | 'item2'>, n: 1 | 2) => (n =
 
 /** The ask. A "which" names the feature, never the thing that has it; a statement is said as it is written. */
 export function compareAsk(item: CompareItem, data: Pick<ComparisonData, 'item1' | 'item2'>): string {
+  // "Which one is this: Wide tracks." left a grown-up asking which one to tap (Chris's 12-28 run): the clue comes first, then the question.
   // No quote marks: Pip reads them aloud (Chris's 12-28 run).
   return item.kind === 'which'
-    ? `Which one is this: ${sentence(item.feature)} The ${nameOf(data, 1)} or the ${nameOf(data, 2)}? Tap its picture.`
+    ? `Listen: ${sentence(item.feature)} Is that the ${nameOf(data, 1)} or the ${nameOf(data, 2)}? Tap its picture.`
     : `Is this right? ${statementText(item.statement)} Tap thumbs up for yes, or thumbs down for no.`;
 }
 

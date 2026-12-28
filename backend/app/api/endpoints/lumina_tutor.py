@@ -17,7 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LIVE_SIGN_IN_CODE, LearnerDataNotAllowed, live_allowed
-from ...services.tutor_instructions import OPEN_ACTIVITY, director_voice, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
+from ...services.tutor_instructions import OPEN_ACTIVITY, alone as line_rules, director_voice, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -1075,6 +1075,7 @@ async def lumina_tutor_session(websocket: WebSocket):
         # Step 3: Generic transport rules plus the host's actual capabilities.
         if director:
             system_instruction = director_voice(lesson_context.get("grade_level", ""))
+            ledger.write("voice-rules", session=system_instruction, each_line=line_rules(str(lesson_context.get("grade_level") or "")))
         if sandbox_spec:
             system_instruction += "\n" + activity_instruction(sandbox_spec)
         if runtime_spec and not director:
@@ -1767,6 +1768,9 @@ async def lumina_tutor_session(websocket: WebSocket):
                         end_of_turn=end_of_turn,
                         cue_turn=cue_turn["on"],
                         alone=bool(alone),
+                        # What the model really gets for a line of its own: the wrapper, not only the app's text (Chris, 2026-12-28:
+                        # "what did the agent ask it to say, do we log that?"). The rules beside it are logged once, at the start.
+                        **({"asked": alone["text"]} if alone else {}),
                         chars=len(text),
                         state_attached=primitive_state.attached,
                         # What the gate did to get here: how many cues went

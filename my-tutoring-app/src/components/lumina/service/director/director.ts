@@ -66,6 +66,8 @@ The child just said something. Decide the one next move:
 - go_to: they ask for a different activity of the lesson by what it shows; say one short line.
 When handTask is set, that is what the child has been asked to do with their hands, and only doing it counts. When their words answer it, do not
 say whether they are right: be glad they told you, and invite them to do it ("Ooh, you have an idea! Tap it and let's see!").
+When they ask what to do, or which one to tap, say handTask again in fresh, simpler words, with everything they choose between. Never tell them which
+one it is, and never add the fact that settles it ("Tap the excavator, it has wide tracks" answers it for them), unless handTask itself names what to tap.
 When choices are set, the child is choosing where to go: words that pick one ("the bucket one!", "the second", "trucks") get go_to
 its activityId and one short line that starts on it. Words that pick none get answer, asking again which one.
 When pickedWonder is set, the child did not speak: they tapped an "I wonder" card at the start of the lesson. Answer with go_to the
@@ -187,6 +189,7 @@ export async function nextMove(req: MoveRequest, signal?: AbortSignal): Promise<
     recent: req.recent.slice(-8), ...(req.pickedWonder ? { pickedWonder: req.pickedWonder } : { childSaid: req.said }) });
   const problems = (a: unknown) => [...moveProblems(a, req.activities, !!req.waiting),
     ...(req.handTask && PRAISE.test(String((a as { say?: unknown })?.say ?? '')) ? ['handTask is done by hand: do not say their words are right, invite them to do it'] : []),
+    ...(req.handTask && answersForThem(String((a as { say?: unknown })?.say ?? ''), req.handTask) ? ['say tells the child which one to tap: say handTask again instead, with everything they choose between'] : []),
     ...(req.pickedWonder && (a as { move?: unknown })?.move !== 'go_to' ? ['a picked wonder is answered with go_to the activity that answers it'] : [])];
   const reply = await run<DirectorMove>('DirectorMove', MOVE_RULES, start, MOVE_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 12_000, signal);
@@ -363,6 +366,14 @@ const SENDS_TO = /\b(?:tap|find|touch|pick|choose) the ([a-z]+)/gi;
 const NO_NAME = new Set(['one', 'ones', 'part', 'parts', 'thing', 'things', 'picture', 'pictures', 'machine', 'place', 'spot', 'right', 'other', 'word', 'number', 'shape', 'answer']);
 const givesAway = (said: string, task: string): string | undefined =>
   Array.from(said.matchAll(SENDS_TO), m => m[1].toLowerCase()).find(w => !NO_NAME.has(w) && !new RegExp(`\\b${w}\\b`, 'i').test(task));
+
+/**
+ * A child who asks "which one do I need to tap?" was told "Tap the excavator picture, it has wide tracks" (Chris's run, 12-28): the
+ * answer, for a task that asks which has the tracks. Sending them to a thing is right only when the task does so itself, or to all it offers.
+ */
+export const answersForThem = (said: string, task: string): string | undefined =>
+  Array.from(said.matchAll(/\b(?:tap|find|touch|pick|choose) the ([a-z]+)\b(?! or\b|,? (?:[a-z]+ )?or\b)/gi), m => m[1].toLowerCase())
+    .find(w => !NO_NAME.has(w) && !new RegExp(`\\b(?:tap|find|touch|pick|choose) (?:the |a |an )?${w}\\b`, 'i').test(task));
 
 export function readyProblems(lines: unknown, req: Pick<ReadyRequest, 'task' | 'answer' | 'choices'>): string[] {
   const p = lines as Partial<ReadyLines> | null;
