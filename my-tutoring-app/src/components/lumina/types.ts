@@ -1094,6 +1094,8 @@ export interface IntroBriefingData {
   primitive: 'intro_briefing';
   topic: string;
   subject: string;
+  /** The closest curriculum subject: a typed lesson's `subject` is only "general", and its results are linked to a skill by this. */
+  curriculumSubject?: string;
   gradeLevel: string;
   estimatedTime: string;
   hook: HookData;

@@ -16,6 +16,7 @@ import re
 import uuid
 import os
 from ..core.config import settings
+from ..core.off_loop import LoopSafeLock
 # Module attribute access keeps resolve_scope late-bound for tests.
 from ..services import learning_observations, misconception_receipts
 
@@ -103,7 +104,7 @@ class FirestoreService:
             # (which is where phantom "General"/"Reading" labels leak in).
             self._subskill_loc_cache: Dict[str, Dict[str, Any]] = {}
             self._subskill_loc_refresh: Optional[datetime] = None
-            self._subskill_loc_lock = asyncio.Lock()
+            self._subskill_loc_lock = LoopSafeLock()
 
             logger.info(f"Firestore service initialized for project: {self.project_id}")
 

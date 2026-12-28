@@ -126,6 +126,11 @@ export const generateIntroBriefing = async (
       },
       topic: { type: Type.STRING },
       subject: { type: Type.STRING },
+      curriculumSubject: {
+        type: Type.STRING,
+        enum: ['MATHEMATICS', 'LANGUAGE_ARTS', 'SCIENCE', 'SOCIAL_STUDIES'],
+        description: 'The single closest curriculum subject for this lesson. Pick the best fit even when the topic is cross-cutting.',
+      },
       gradeLevel: { type: Type.STRING },
       estimatedTime: { type: Type.STRING },
 
@@ -322,7 +327,7 @@ export const generateIntroBriefing = async (
       }
     },
     required: [
-      'primitive', 'topic', 'subject', 'gradeLevel', 'estimatedTime',
+      'primitive', 'topic', 'subject', 'curriculumSubject', 'gradeLevel', 'estimatedTime',
       'hook', 'bigIdea', 'objectives', 'prerequisites', 'roadmap', 'connections', 'mindset', 'today', 'wonders'
     ]
   };

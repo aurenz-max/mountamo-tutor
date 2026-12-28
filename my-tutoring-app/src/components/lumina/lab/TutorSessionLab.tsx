@@ -77,7 +77,8 @@ export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: 
     directed: true,
     sessionMode: 'lesson' as const,
     isAudioPlaying: playing,
-    conversation: [],
+    // Her lines, so what shows them (the panel beside Pip) shows them here too.
+    conversation: captions.map((content, i) => ({ role: 'assistant' as const, content, timestamp: i })),
     subscribeActivityNotes,
     updateContext: () => {},
     sendText: (text: string, options?: { say?: string; from?: string; interrupt?: boolean }) => {
@@ -95,7 +96,7 @@ export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: 
     subscribeLearnerWords: (l: (t: string) => void) => { listeners.current.add(l); return () => { listeners.current.delete(l); }; },
     switchPrimitive: (ctx: { instance_id?: string }) => setActive(ctx?.instance_id ?? null),
     activePrimitiveId: active,
-  }), [playing, playNext, active, passNote, subscribeActivityNotes]);
+  }), [playing, captions, playNext, active, passNote, subscribeActivityNotes]);
 
   return (
     <LuminaAIOverride value={value as never}>

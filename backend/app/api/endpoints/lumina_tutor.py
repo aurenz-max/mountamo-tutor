@@ -8,7 +8,7 @@ import os
 import re
 import time
 from dataclasses import dataclass
-from typing import Callable, Dict, Any, Optional, List
+from typing import Callable, Dict, Any, Optional, List, Tuple
 import traceback
 
 from ...services import ai_types as types
@@ -240,6 +240,18 @@ def opens_a_task(batch: List[TextQueueEntry]) -> bool:
     """Whether this batch is one new task's exact line, with nothing else that asks for a reply."""
     asking = [e for e in batch if not e.render]
     return len(asking) == 1 and bool(asking[0].say) and not asking[0].tapped
+
+
+def exact_lines(batch: List[TextQueueEntry]) -> bool:
+    """Whether this batch is nothing but the director's exact lines (a tapped part's name keeps its own path in `reply_alone`)."""
+    return bool(batch) and all(e.say and not e.tapped for e in batch)
+
+
+def next_line(batch: List[TextQueueEntry]) -> Tuple[TextQueueEntry, List[TextQueueEntry]]:
+    """The one of the director's lines to say now, and the ones that wait. Two in one message were read out as the model pleased.
+    An answer's line goes first: the child has moved past what the waiting one was about."""
+    first = next((e for e in batch if e.interrupt), batch[0])
+    return first, [e for e in batch if e is not first]
 
 
 class SessionCounters:
@@ -1285,6 +1297,15 @@ async def lumina_tutor_session(websocket: WebSocket):
         # Serialized WebSocket sender — all outbound messages go through here
         # Fixes race condition from asyncio.create_task(websocket.send_json())
         # ------------------------------------------------------------------
+        async def watch_stalls():
+            """Something blocking on this loop stops the tutor's voice and the child's mic: written down, so a late line has a cause."""
+            while True:
+                before = time.monotonic()
+                await asyncio.sleep(0.25)
+                late = time.monotonic() - before - 0.25
+                if late > 0.4:
+                    ledger.write("loop-stalled", ms=round(late * 1000))
+
         async def ws_sender():
             """Send messages to the client WebSocket serially."""
             try:
@@ -1593,10 +1614,15 @@ async def lumina_tutor_session(websocket: WebSocket):
             # Entries held back from an earlier pass (TextQueueEntry.held).
             # They lead the next batch so FIFO order survives the hold.
             pending: List[TextQueueEntry] = []
+            # The director's lines that came with the one going out now. Each is a turn of its own.
+            carried: List[TextQueueEntry] = []
             try:
                 while True:
                     batch: List[TextQueueEntry] = []
-                    await _collect(batch, None)
+                    if carried:
+                        batch, carried = carried, []
+                    else:
+                        await _collect(batch, None)
                     if pending:
                         batch = pending + batch
                         pending = []
@@ -1639,7 +1665,10 @@ async def lumina_tutor_session(websocket: WebSocket):
 
                         # 2. Trailing settle — bounded, so a steady drip of
                         #    cues still ships instead of being held forever.
-                        settle_deadline = time.monotonic() + FLOOR_SETTLE_MAX_S
+                        #    The director's exact lines are written to be said
+                        #    as they are, one at a time: there is no burst to
+                        #    wait for, and the child is (2026-12-28).
+                        settle_deadline = 0.0 if director and exact_lines(batch) else time.monotonic() + FLOOR_SETTLE_MAX_S
                         while time.monotonic() < settle_deadline:
                             if not await _collect(batch, FLOOR_SETTLE_S):
                                 break
@@ -1651,6 +1680,11 @@ async def lumina_tutor_session(websocket: WebSocket):
                         interrupting = floor.let_in(batch)
                         if wedged or interrupting or not floor.busy:
                             break
+
+                    if director and len(batch) > 1 and exact_lines(batch):
+                        line, carried = next_line(batch)
+                        batch = [line]
+                        interrupting = floor.let_in(batch)
 
                     # 3. Supersede — narrowly. Four taps are one switch.
                     #    Everything else in the batch survives and rides
@@ -1725,7 +1759,7 @@ async def lumina_tutor_session(websocket: WebSocket):
                     cue_turn["through_interrupt"] = cut_in and cue_turn["on"]
                     alone = reply_alone(list(kept.values()), runtime_bridge.state if runtime_bridge else None,
                                         str((lesson_context or {}).get("grade_level") or ""))
-                    await session.send_realtime_input(text=text, **({"alone": alone} if alone else {}))
+                    await session.send_realtime_input(text=text, **({"alone": alone} if alone else {}), **({"cut_in": True} if director and interrupting else {}))
                     logger.info(f"Text sent to the model successfully")
                     ledger.write(
                         "text-to-ai",
@@ -1833,7 +1867,10 @@ async def lumina_tutor_session(websocket: WebSocket):
                         else:
                             # A blip is a click or a bump: the model is not asked to answer it.
                             await session.send_realtime_input(activity_end=types.ActivityEnd(), **({"blip": True} if item["blip"] else {}))
-                            floor.expect_reply(FLOOR_REPLY_EXPECT_S)
+                            # Under the lesson director the model answers nobody by itself: holding the floor for a reply
+                            # that never comes kept the director's answer back for up to three seconds.
+                            if not director:
+                                floor.expect_reply(FLOOR_REPLY_EXPECT_S)
                         logger.info(f"Sent {item['activity']} to the model")
                         ledger.write("activity-signal", signal=item["activity"], blip=item["blip"])
                         continue
@@ -2120,6 +2157,7 @@ async def lumina_tutor_session(websocket: WebSocket):
         client_tasks = [
             asyncio.create_task(handle_client_messages()),
             asyncio.create_task(ws_sender()),
+            asyncio.create_task(watch_stalls()),
         ]
         logger.info(f"Client-facing tasks started (mode={session_mode})")
 

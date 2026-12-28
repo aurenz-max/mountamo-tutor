@@ -6,6 +6,8 @@
 //   node scripts/tutor-talk.mjs <session.jsonl> [--lines]
 //
 // Per activity: seconds of tutor audio, turns, words in the longest turn, turns that end in a question, and child turns.
+// Then how fast she reacts, against the limits in DESIGN_PRINCIPLES.md D7 (director sessions from 2026-12-28 on, which log it): from
+// a tap to her sound, and from the child's last word to her sound. And what held her up: waits on the server, presses nobody answered.
 // --lines also prints every tutor turn with its time and length.
 
 import { readFileSync } from 'node:fs';
@@ -51,6 +53,32 @@ console.log('activity'.padEnd(28) + 'talk s'.padStart(8) + 'turns'.padStart(7) +
 for (const [name, a] of byActivity) {
   console.log(name.padEnd(28) + a.seconds.toFixed(0).padStart(8) + String(a.turns).padStart(7) + String(a.longest).padStart(9)
     + String(a.questions).padStart(6) + String(a.child).padStart(7));
+}
+const TAP_LIMIT = 1000, SPEECH_LIMIT = 2000;
+const voiceOn = rows.filter(r => /^director-(beta-)?voice-on$/.test(r.event)).map(r => r.at_ms);
+if (voiceOn.length) {
+  const report = (what, limit, list) => {
+    const ms = [...list].sort((a, b) => a - b);
+    console.log(ms.length ? `${what}: ${ms.length}, median ${(ms[Math.floor((ms.length - 1) / 2)] / 1000).toFixed(1)} s, worst ${(ms.at(-1) / 1000).toFixed(1)} s, `
+      + `${ms.filter(m => m <= limit).length} within ${limit / 1000} s` : `${what}: none`);
+  };
+  console.log('');
+  report('tap to her voice', TAP_LIMIT, rows.filter(r => /^director-(beta-)?reaction$/.test(r.event)).map(r => r.ms));
+  // A turn with words in it, from its last loud moment to the next time she starts.
+  const spoken = [];
+  rows.forEach((r, i) => {
+    if (r.event !== 'openai-turn-end') return;
+    const heard = rows.slice(i).find(x => x.event === 'openai-turn-words' || x.event === 'openai-turn-end' && x !== r);
+    const over = r.at_ms - (r.quiet_ms ?? 0), next = voiceOn.find(at => at > r.at_ms);
+    if (heard?.words > 0 && next && next - over < 15000) spoken.push(next - over);
+  });
+  report("child's last word to her voice", SPEECH_LIMIT, spoken);
+  const answers = rows.filter(r => /^director-(beta-)?answer$/.test(r.event));
+  console.log(`answers: ${answers.length}, ${answers.filter(r => r.by === 'tutor').length} with the line the tutor wrote ahead`);
+  const mic = rows.filter(r => r.event === 'client-mic' && !r.openai_open && r.ms > 800);
+  if (mic.length) console.log(`mic opened with no turn found: ${mic.length} (loudest ${mic.map(r => r.loudest).join(', ')})`);
+  const stalls = rows.filter(r => r.event === 'loop-stalled');
+  if (stalls.length) console.log(`server stalled ${stalls.length} times, ${(stalls.reduce((s, r) => s + r.ms, 0) / 1000).toFixed(1)} s in all, at ${stalls.map(r => (r.at_ms / 1000).toFixed(0)).join(', ')} s`);
 }
 if (flags.includes('--lines')) {
   for (const t of turns.values()) {

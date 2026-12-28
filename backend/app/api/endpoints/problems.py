@@ -14,6 +14,7 @@ from ...core.middleware import get_user_context
 from ...services.user_profiles import user_profiles_service
 from ...services.engagement_service import engagement_service
 from ...core.decorators import log_engagement_activity
+from ...core.off_loop import off_loop
 from ...models.user_profiles import ActivityLog
 from ...dependencies import get_problem_service, get_competency_service, get_review_service, get_problem_recommender, get_cosmos_db, get_problem_optimizer, get_curriculum_mapping_service, get_firestore_service
 from ...services.problems import ProblemService
@@ -432,6 +433,7 @@ async def generate_problem(
 # ============================================================================
 
 @router.post("/submit")
+@off_loop
 @log_engagement_activity(
     activity_type=_resolve_submission_activity_type,
     metadata_extractor=_extract_submission_metadata
@@ -517,6 +519,7 @@ async def submit_problem(
         raise HTTPException(status_code=500, detail=f"Internal server error: {str(e)}")
 
 @router.post("/submit-batch")
+@off_loop
 @log_engagement_activity(
     activity_type="batch_problems_submitted",
     metadata_extractor=_extract_batch_submission_metadata

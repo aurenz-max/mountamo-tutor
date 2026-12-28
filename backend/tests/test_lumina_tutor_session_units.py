@@ -1063,3 +1063,13 @@ def test_under_the_lesson_director_pip_only_says_her_lines():
     assert "Say the line you are given" in voice
     assert "never judge an answer" in voice and "never describe the screen" in voice
     assert "lesson map" not in voice.lower() and "go_to_activity" not in voice
+
+
+def test_the_directors_lines_go_one_at_a_time_and_an_answers_line_first():
+    """2026-12-28: every line waited half a second for company it did not want, and two together were not said word for word."""
+    from app.api.endpoints.lumina_tutor import exact_lines, next_line
+    task, praise = TextQueueEntry(text="t", say="Tap the bucket."), TextQueueEntry(text="t", say="Yes! The tracks!", interrupt=True)
+    assert exact_lines([task, praise])
+    assert not exact_lines([task, TextQueueEntry(text="The board checked it: right.")]) and not exact_lines([_tap("Boom.")]) and not exact_lines([])
+    assert next_line([task, praise]) == (praise, [task])
+    assert next_line([task, TextQueueEntry(text="t", say="Look!")])[0] is task

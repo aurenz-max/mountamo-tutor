@@ -39,6 +39,7 @@ from ..calibration.problem_type_registry import (
     get_item_discrimination,
     get_prior_beta,
 )
+from ...core.off_loop import LoopSafeLock
 from ..curriculum_scope import grade_key, subject_key
 from ..learner_graph import LearnerGraph, get_learner_graph
 from .engine import (READY_WINDOW, GraphArrays, LearnerEngine, exposure_gate, grade_index, grade_name,
@@ -126,7 +127,7 @@ class LearnerStateService:
         self._graph_source = graph_source or (lambda s: get_learner_graph(firestore_service, s))
         self.background = background
         self._arrays: Dict[Tuple[str, str], Tuple[LearnerGraph, GraphArrays]] = {}
-        self._locks: Dict[Tuple[str, str], asyncio.Lock] = {}
+        self._locks: Dict[Tuple[str, str], LoopSafeLock] = {}
         self._grades: Dict[str, Tuple[float, Optional[str]]] = {}
         self._tasks: set = set()
         # MasteryLifecycleEngine: when set, each answer's readout sets the gates of
@@ -271,7 +272,7 @@ class LearnerStateService:
                 beta = get_prior_beta(primitive_type, eval_mode or "default")
             else:  # standard problem or unregistered primitive: the subskill's typical item
                 a, c, beta = 1.0, 0.0, float(ga.bmed[k])
-            lock = self._locks.setdefault((str(student_id), lg.subject), asyncio.Lock())
+            lock = self._locks.setdefault((str(student_id), lg.subject), LoopSafeLock())
             async with lock:
                 doc = await self.fs.get_learner_state(student_id, lg.subject) or {}
                 state = json.loads(doc["state_json"]) if doc.get("state_json") else None

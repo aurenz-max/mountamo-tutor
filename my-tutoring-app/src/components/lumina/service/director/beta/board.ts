@@ -76,6 +76,8 @@ export function tapLine(board: WaitingBoard, name: string): string | null {
 
 /** Her answer to a tap when she asked for a part. */
 export const foundLine = (find: string): string => `Yes, that's the ${find.toLowerCase()}!`;
+/** She shows a part the child has looked for and not found. */
+export const hereLine = (find: string): string => `Look, here's the ${find.toLowerCase()}!`;
 export const notFoundLine = (name: string, find: string): string => `That's the ${name.toLowerCase()}. Can you tap the ${find.toLowerCase()}?`;
 
 /** The board in words, for the tutor who decides whether the child is done with it. */

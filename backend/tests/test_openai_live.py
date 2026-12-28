@@ -1118,3 +1118,48 @@ def test_under_the_lesson_director_the_child_is_heard_and_only_the_apps_lines_ar
         assert heard_only["type"] == kind and heard_only["create_response"] is False
     monkeypatch.setattr(openai_live.settings, "LUMINA_OPENAI_TURNS", "")
     assert openai_live.session_config(config())["audio"]["input"]["turn_detection"]["create_response"] is True
+
+
+@pytest.mark.parametrize("child, again", [("", True), ("We go.", False)])
+def test_a_director_line_cut_off_by_a_noise_is_said_again_and_by_the_child_is_not(child, again):
+    """Excavator, 2026-12-28: a sound with no words in it cut a line, and nothing told the child what to do."""
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="(the tutor's line)", alone=just_the_line("Tap the bucket.", "K"))
+        await server(created(app=True), words("Tap the"), audio(ms=300))
+        await server({"type": "input_audio_buffer.speech_started", "audio_start_ms": 1000}, done(status="cancelled"),
+                     {"type": "input_audio_buffer.speech_stopped", "audio_end_ms": 1400}, {"type": "input_audio_buffer.committed", "item_id": "u1"},
+                     {"type": "conversation.item.input_audio_transcription.completed", "item_id": "u1", "transcript": child})
+        asked = [e for e in ws.sent if e["type"] == "response.create"]
+        assert len(asked) == (2 if again else 1)
+        assert all("Tap the bucket." in e["response"]["input"][0]["content"][0]["text"] for e in asked)
+    run(scenario, manual=False, listen_only=True)
+
+
+def test_the_director_closes_the_childs_turn_sooner(monkeypatch):
+    monkeypatch.setattr(openai_live.settings, "LUMINA_OPENAI_TURNS", "semantic_vad")
+    assert openai_live.turn_detection(None, listen_only=True)["eagerness"] == "high"
+    assert openai_live.turn_detection(None)["eagerness"] == "auto"
+
+
+def test_a_press_nobody_answered_says_how_loud_it_was():
+    async def scenario(s, ws, server):
+        notes = []
+        s.note = lambda event, **fields: notes.append((event, fields))
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        await s.send_realtime_input(audio=types.Blob(data=(np.ones(1600) * 3000).astype("<i2").tobytes(), mime_type="audio/pcm;rate=16000"))
+        await s.send_realtime_input(activity_end=types.ActivityEnd())
+        assert notes[0][0] == "client-mic" and notes[0][1]["loudest"] > 0.05 and notes[0][1]["openai_open"] is False
+    run(scenario, manual=False, listen_only=True)
+
+
+@pytest.mark.parametrize("cut_in", [True, False])
+def test_an_answers_line_stops_one_that_is_still_playing(cut_in):
+    """A line is made in a second and plays for four: Pip's reply to a tap waited behind the rest of it (2026-12-28)."""
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="(the tutor's line)", alone=just_the_line("The bucket scoops the dirt.", "K"))
+        await server(created(app=True), words("The bucket scoops"), audio(ms=4000), done())
+        seen(s)
+        await s.send_realtime_input(text="(the tutor's line)", alone=just_the_line("Yes! The tracks!", "K"), cut_in=cut_in)
+        assert ("interrupted" in seen(s)) is cut_in
+        assert (s.plays_until < time.monotonic()) is cut_in
+    run(scenario, manual=False, listen_only=True)
