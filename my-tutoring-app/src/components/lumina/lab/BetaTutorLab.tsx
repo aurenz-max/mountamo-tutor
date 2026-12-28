@@ -1,5 +1,6 @@
 'use client';
 
+import type { GradeLevel } from '../components/GradeLevelSelector';
 import React, { useCallback, useEffect, useState } from 'react';
 import { LuminaAIProvider } from '@/contexts/LuminaAIContext';
 import { EvaluationProvider, useEvaluationContext } from '../evaluation/contexts/EvaluationContext';
@@ -21,7 +22,7 @@ export default function BetaTutorLab() {
   const [exhibit, setExhibit] = useState<ExhibitData | null>(null);
   useEffect(() => {
     const topic = new URLSearchParams(window.location.search).get('topic') || 'Counting from 5 to 10';
-    void session.generate({ topic, gradeLevel: 'kindergarten', sessionShape: 'tutor' });
+    void session.generate({ topic, gradeLevel: (new URLSearchParams(window.location.search).get('grade') || 'kindergarten') as GradeLevel, sessionShape: 'tutor' });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
   useEffect(() => { if (session.exhibit) setExhibit(session.exhibit); }, [session.exhibit]);
@@ -39,7 +40,7 @@ export default function BetaTutorLab() {
         <ExhibitProvider objectives={exhibit.introBriefing.objectives || []} manifestItems={exhibit.manifest?.layout || []} sections={exhibit.orderedComponents}>
           <LessonWorkspaceProvider exhibit={exhibit} growing voice={StandInVoice}>
               <BetaTutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel="kindergarten"
-                subject={exhibit.manifest?.subject} brief={exhibit.introBriefing} objectives={exhibit.tutorBeta.objectives} onPiece={addPiece} />
+                subject={exhibit.manifest?.subject} brief={exhibit.introBriefing} objectives={exhibit.tutorBeta.objectives} plan={exhibit.tutorBeta.plan} onPiece={addPiece} />
               <FinishPiece />
               {/* As in the lesson: she is drawn here when an activity has her in its own scene. */}
               <CuratorCompanion barOnly />
@@ -54,7 +55,7 @@ export default function BetaTutorLab() {
 function FinishPiece() {
   const evaluation = useEvaluationContext();
   const finish = (score: number) => {
-    const shown = Array.from(document.querySelectorAll<HTMLElement>('[data-piece]')).find(e => e.style.display !== 'none');
+    const shown = Array.from(document.querySelectorAll<HTMLElement>('[data-piece]')).find(e => !e.closest('[inert]') && e.checkVisibility({ visibilityProperty: true, opacityProperty: false }));
     const instanceId = shown?.dataset.piece;
     if (!instanceId || !evaluation) return;
     void evaluation.submitEvaluation({ instanceId, attemptId: `lab-${instanceId}-${Date.now()}`, primitiveType: 'ten-frame', success: score >= 80, score,

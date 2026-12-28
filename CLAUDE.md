@@ -122,7 +122,8 @@ These are Chris's decisions. Keep them unless he changes them.
 ## Building content
 
 - **The tutor session** (`service/director/`, `components/director/`): the director plans and moves, the runner holds
-  the board, `TutorStage` is the stage, the beta (`service/director/beta/`) builds one piece at a time. A part enters
+  the board, `TutorStage` is the stage, the beta (`service/director/beta/`) picks from the
+  planner's pool of activities, made ahead (`lessonPlan.ts`). A part enters
   the session only through the tutor-ready contract (`DESIGN_PRINCIPLES.md` S4). Labs: `/lumina/lab/tutor-session`,
   `/lumina/lab/tutor-beta` (stand-in voice, no model voice).
 - **Canvas:** `/canvas-backlog` → `/canvas-primitive` → `/canvas-eval`. One spec (`qa/canvas/specs/<id>/`), one gate

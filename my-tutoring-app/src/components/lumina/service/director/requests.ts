@@ -37,7 +37,7 @@ export function validPieceRequest(v: unknown): v is PieceRequest {
     && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600))
     && (r.want === undefined || str(r.want, 300))
     && (r.quick === undefined || typeof r.quick === 'boolean')
-    && (r.avoid === undefined || (Array.isArray(r.avoid) && r.avoid.length <= 10 && r.avoid.every(x => str(x, 80))));
+    && (r.avoid === undefined || (Array.isArray(r.avoid) && r.avoid.length <= 30 && r.avoid.every(x => str(x, 80))));
 }
 
 /** The beta tutor's lines request: Pip's lines for a built piece. */
@@ -91,6 +91,8 @@ export function validNextRequest(v: unknown): v is NextRequest {
     && Array.isArray(r.tries) && r.tries.length >= 1 && r.tries.length <= 10 && r.tries.every(t => t && str(t.title, 300) && str(t.componentId, 80) && str(t.evalMode, 80)
       && ['right', 'miss', 'left'].includes(t.end))
     && Array.isArray(r.moves) && r.moves.length >= 1 && r.moves.length <= 3 && r.moves.every(m => ['again', 'next', 'back'].includes(m))
+    && (r.planned === undefined || [r.planned?.again, r.planned?.next].every(l => Array.isArray(l) && l.length <= 12
+      && l.every(p => p && str(p.id, 80) && str(p.objective, 600) && str(p.title, 300) && str(p.what, 300) && typeof p.ready === 'boolean')))
     && (r.upNext === undefined || str(r.upNext, 600))
     && Array.isArray(r.earlier) && r.earlier.length <= 10 && r.earlier.every(e => e && str(e.id, 200) && str(e.text, 600));
 }
