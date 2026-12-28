@@ -107,18 +107,27 @@ export function parseSpokenPlan(raw: unknown, sources: string[]): SpokenPractice
     const stimulusText = picture ? text(t.stimulusText) : selected?.text ?? '';
     const stimulusEmoji = picture ? text(t.stimulusEmoji) : '';
     const expectedAnswer = normalizeSpokenAnswer(text(t.expectedAnswer));
-    const sourceIndex = sources.findIndex((_, i) => `s${i + 1}` === t.sourceId);
-    const sourceQuote = sources[sourceIndex] ?? '';
+    // The inventory is made of every source, so a token quoted under the wrong source id is still grounded: use the one that has it.
+    const named = sources[sources.findIndex((_, i) => `s${i + 1}` === t.sourceId)] ?? '';
+    const sourceQuote = picture || named.includes(stimulusText) ? named : sources.find(s => s.includes(stimulusText)) ?? named;
     const offered = text(t.alsoAccept).split(',').map(normalizeSpokenAnswer)
       .filter(a => a && a.toLowerCase() !== expectedAnswer.toLowerCase());
     // Explain anchors are tidied here ONCE (redundant wordings dropped, capped)
     // so the stamped set is already in its final form when items carry it.
-    const alternates = task === 'explain_concept' ? normalizeConceptAnchors(expectedAnswer, offered) : offered;
-    if (!stimulusText || !expectedAnswer || !sourceQuote || (picture ? !stimulusEmoji : !sourceQuote.includes(stimulusText))
-      || !deriveResponseClass(answerMode, expectedAnswer, stimulusText)
-      || alternates.some(a => !deriveResponseClass(answerMode, a, stimulusText))) {
-      throw new Error('Ungrounded or unsupported target');
-    }
+    // An extra wording that is too long is only an example lost, so it is dropped before the cap.
+    const alternates = task === 'explain_concept'
+      ? normalizeConceptAnchors(expectedAnswer, offered.filter(a => deriveResponseClass(answerMode, a, stimulusText))) : offered;
+    // The next draft is written from this message, so it names the target and the rule.
+    const problem = !stimulusText ? (picture ? 'a picture needs its label in stimulusText' : 'stimulusId must be a token from the inventory, or "picture"')
+      : !expectedAnswer ? 'expectedAnswer is empty'
+        : !sourceQuote ? 'sourceId must be one of the sources'
+          // An explain hook only names the thing; the items choose their own pictures.
+          : picture && !stimulusEmoji && task !== 'explain_concept' ? 'a picture needs a stimulusEmoji'
+            : !picture && !sourceQuote.includes(stimulusText) ? 'the printed text is not in the sources'
+              : !deriveResponseClass(answerMode, expectedAnswer, stimulusText)
+                ? `"${expectedAnswer}" is too long or not sayable; at most ${task === 'explain_concept' ? CONCEPT_ANCHOR_MAX_WORDS : 3} words`
+                : alternates.some(a => !deriveResponseClass(answerMode, a, stimulusText)) ? 'an alsoAccept answer is too long or not sayable' : null;
+    if (problem) throw new Error(`Ungrounded or unsupported target ${i + 1}: ${problem}`);
     if (task === 'read_aloud' && (stimulusEmoji
       || normalizeSpokenAnswer(stimulusText).toLowerCase() !== expectedAnswer.toLowerCase()
       || alternates.length)) throw new Error('Reading target does not match printed text');
@@ -151,7 +160,8 @@ export function parseSpokenPlan(raw: unknown, sources: string[]): SpokenPractice
   // the judge holds + ≤ 2 more anchors) or OPEN (nothing planned; each instance
   // writes its own rule). The sentence is STRUCTURE-checked here and MEANING-
   // checked by the review below — nothing in the sources grounds a paraphrase.
-  const conceptStatement = task === 'explain_concept' ? text(value.conceptStatement) : '';
+  // An open plan's items each write their own, so a stray one is left out rather than costing the plan.
+  const conceptStatement = task === 'explain_concept' && targets.length ? text(value.conceptStatement) : '';
   if (task === 'explain_concept') {
     if (targets.length > 1) throw new Error('An explain plan names at most one concept');
     if (targets.length === 1) {
@@ -159,11 +169,21 @@ export function parseSpokenPlan(raw: unknown, sources: string[]): SpokenPractice
       if (words < CONCEPT_STATEMENT_MIN_WORDS || words > CONCEPT_STATEMENT_MAX_WORDS) {
         throw new Error(`A named concept needs a ${CONCEPT_STATEMENT_MIN_WORDS}-${CONCEPT_STATEMENT_MAX_WORDS} word conceptStatement`);
       }
-    } else if (conceptStatement) {
-      throw new Error('An open explain plan carries no session-wide conceptStatement');
     }
   }
   return { task, closedSet: value.closedSet, targets, ...(conceptStatement ? { conceptStatement } : {}) };
+}
+
+/**
+ * The review names each anchor that is wrong. The right ones are kept: the shortest wordings are examples for the judge, who
+ * holds the whole conceptStatement, so one bad example must not cost the child the activity. Null when none is left.
+ */
+export function withoutAnchors(plan: SpokenPracticePlan, wrong: readonly string[]): SpokenPracticePlan | null {
+  const target = plan.targets[0];
+  if (plan.task !== 'explain_concept' || !target || !wrong.length) return plan;
+  const bad = new Set(wrong.map(a => normalizeSpokenAnswer(a).toLowerCase()));
+  const [expectedAnswer, ...alternates] = [target.expectedAnswer, ...target.alternates].filter(a => !bad.has(a.toLowerCase()));
+  return expectedAnswer ? { ...plan, targets: [{ ...target, expectedAnswer, alternates }] } : null;
 }
 
 export function modeForSpokenPlan(plan: SpokenPracticePlan): SpokenPracticeMode | null {
@@ -213,7 +233,7 @@ TASKS:
   answer is a short proposition. When the objective names ONE idea to explain — what a symbol means
   (the equal sign, a ten rod), OR how one thing works or why one thing happens (how a skid steer
   turns, why plants need light) — emit ONE target whose stimulusId is the token naming that thing
-  (or "picture" with its emoji), whose expectedAnswer is the shortest correct statement of the idea
+  (or "picture" with its label in stimulusText), whose expectedAnswer is the shortest correct statement of the idea
   (1-${CONCEPT_ANCHOR_MAX_WORDS} words), with alsoAccept holding 1-2 more short wordings, and put the idea as one
   ${CONCEPT_STATEMENT_MIN_WORDS}-${CONCEPT_STATEMENT_MAX_WORDS} word sentence in conceptStatement. One stated idea makes every item the same idea over a
   different instance, so prefer it whenever the objective has one answer. The idea must be TRUE: if
@@ -285,7 +305,7 @@ ${feedback}`,
           // picture hook, passed).
           targets: plan.targets.map(({ stimulusText, stimulusEmoji, ...rest }) => ({
             ...rest,
-            ...(plan.task === 'explain_concept' ? { conceptHook: stimulusEmoji || stimulusText }
+            ...(plan.task === 'explain_concept' ? { conceptHook: stimulusText || stimulusEmoji }
               : stimulusEmoji ? { shownPicture: stimulusEmoji } : { printedText: stimulusText }),
           })),
         };
@@ -303,8 +323,11 @@ required comparison WORDS themselves (the objects each item compares are written
 absence here is correct and is NOT grounds for rejection) — and explain_concept with ONE named
 concept, where the single target only NAMES the concept (a token from the text, or a picture) as a
 grounding hook — the instances the child actually sees are written later, so the hook's glyph or
-picture is NOT grounds for rejection; judge only that conceptStatement is TRUE and grade-appropriate
-and that every anchor MEANS the same thing as it, and reject on any no. A conceptStatement that
+picture is NOT grounds for rejection; judge valid ONLY by whether conceptStatement is TRUE, grade-appropriate and
+the idea the objective asks for. Judge the anchors (expectedAnswer and alternates) one by one, apart from valid: an anchor is
+at most ${CONCEPT_ANCHOR_MAX_WORDS} words, what a young child would really say, so it need not carry every part of the
+statement. List in wrongAnchors each one that is false, or that a child who has NOT got the idea could say ("to grow" for why
+plants need light, when the idea is that they make food with it). A conceptStatement that
 corrects a factually wrong premise in the objective is right, not out of scope. An open explain_concept plan
 (the rule varies per instance) has no targets and no conceptStatement, which is correct. So does
 an explain_concept plan for a why-question about everyday scenes, a reflection whose child turn is a
@@ -321,18 +344,21 @@ incorrect, or a letter-name task was admitted. For naming and reading, check EVE
 (shownPicture or printedText) against its answer; a conceptHook is not a displayed stimulus.
 A named list must be marked closedSet and fully represented, even if another member dominates the topic.
 Reading must decode the printed text; naming a symbol/picture must retrieve its name without printing it.
-Do not approve merely because quotes occur in the input. Return valid and a short reason.`,
+Do not approve merely because quotes occur in the input. Return valid, wrongAnchors (exact wordings; empty for every task but a
+named explain_concept) and a short reason.`,
           config: {
             responseMimeType: 'application/json', maxOutputTokens: 8192, httpOptions: { timeout: 45000 },
             responseSchema: { type: Type.OBJECT, properties: {
-              valid: { type: Type.BOOLEAN }, reason: { type: Type.STRING },
-            }, required: ['valid', 'reason'] },
+              valid: { type: Type.BOOLEAN }, wrongAnchors: { type: Type.ARRAY, items: { type: Type.STRING } }, reason: { type: Type.STRING },
+            }, required: ['valid', 'wrongAnchors', 'reason'] },
           },
         });
         const verdict = record(JSON.parse(review.text || '{}'));
         if (verdict.valid !== true) throw new Error(`Plan review: ${text(verdict.reason)}`);
+        const reviewed = withoutAnchors(plan, Array.isArray(verdict.wrongAnchors) ? verdict.wrongAnchors.map(text).filter(Boolean) : []);
+        if (!reviewed) throw new Error(`Plan review: no anchor says the idea. ${text(verdict.reason)}`);
+        return reviewed;
       }
-      return plan;
     } catch (error) {
       feedback = `Previous plan failed validation: ${error instanceof Error ? error.message : 'invalid output'}`;
       console.warn(`[DiSpokenPractice] plan attempt ${attempt + 1}: ${feedback}`);
