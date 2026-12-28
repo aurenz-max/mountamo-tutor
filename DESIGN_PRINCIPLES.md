@@ -201,6 +201,21 @@ example, then find every other place, and fix them or file them.
   set of three activities.
 - When something can only work for a few activities today, say so, and build the shared step that brings the rest in.
 
+**Wire behaviour once, in the shared layer.** How the session behaves (praise, moving on, help after a miss, judging a
+spoken answer, what Pip says about a tap) is built once, in the boss modes, the tutor and the director, so every
+activity gets it at the same time. An activity describes its content and reports what the child did: its items, its
+targets, its answer key, right or wrong. It does not carry its own copy of the session's behaviour.
+
+> "Every time we can do something where... the boss mode wires it, you get it on all the boss modes. I feel like that's
+> like the goal. Um, but if we have to wire it on every one, it just increases the amount of disjointedness. And then
+> the moment that, oh, it didn't work great on this one lesson, okay, cool, now we got to go and fix it on another 200.
+> It just really doesn't resonate, which is why we want to avoid that design philosophy." (12-28)
+
+The test: if changing how praise or moving on works would mean editing more than one place, the design is wrong. Fix it
+by moving the behaviour into the shared layer and leaving the activities with only their content, not by repeating the
+change in each activity. When a change seems to need per-activity work (a frame, a line, a hook in each primitive),
+first look for the shared contract that would let one change cover them all, and build that.
+
 ### D2. Answer the experience, not the symptom
 
 When Chris describes how a session feels, the fix is usually a change of shape, not a patch. Before you fix the
