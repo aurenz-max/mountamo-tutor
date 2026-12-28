@@ -18,6 +18,7 @@ import { pinAllowsMissFromWords } from '../pinnedModes';
 import type { ExecutableAffordance, RuntimeMount, WorkspaceLever } from './contract';
 import { viewAffordances } from './viewControl';
 import { latestLearnerClip } from '../../../utils/learnerClip';
+import { directedSpokenReply, DIRECTED_REPLY_TIMEOUT_MS } from './directedSpokenAnswer';
 import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
 
 export interface TeachingItem {
@@ -184,6 +185,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   const wasReady = useRef(false);
   const examinedSpeech = useRef(new Set<string>());
   const pendingSpeech = useRef<{ id: string; text: string } | null>(null);
+  const directedReply = useRef<AbortController | null>(null);
   /** The miss reading of the pending answer; `miss` is set once it lands, before the tutor's reply. `heard`: the blind
    *  audio reading (`spoken_hear`) settled it, and the transcript reading (median 165 ms) no longer may. */
   const spokenMiss = useRef<{ speechId: string; miss: string | null; abort: AbortController; heard?: SpokenHearDecision } | null>(null);
@@ -490,6 +492,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
         input: { task: currentItem().task, utterance: speech.text,
           scope: { instanceId: latest.current.instanceId, itemId: currentItem().id } } });
       observeSpokenMiss(speech);
+      if (aiRef.current.directed) answerUnderDirector(speech);
     }
     trackWork();
     changed();
@@ -537,6 +540,22 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     return () => clearTimeout(timer);
   }, [workTick, state.phase, ai.isAudioPlaying, item.id, item.response, item.acceptsGesture]);
 
+  /** Under the lesson director Pip says only written lines: the director writes her reply to this answer, and the
+   *  dialogue observer reads it for the verdict as it reads any tutor reply. A newer answer replaces the request. */
+  const answerUnderDirector = (speech: { id: string; text: string }) => {
+    directedReply.current?.abort();
+    const abort = new AbortController(), i = currentItem();
+    directedReply.current = abort;
+    const timer = setTimeout(() => abort.abort(), DIRECTED_REPLY_TIMEOUT_MS);
+    void directedSpokenReply({ task: i.task, heard: speech.text, ...(i.expectedAnswer !== undefined ? { expectedAnswer: String(i.expectedAnswer) } : {}) }, abort.signal)
+      .then(line => {
+        if (directedReply.current !== abort || abort.signal.aborted || pendingSpeech.current?.id !== speech.id || !mounted.current) return;
+        runtime?.trace.record({ stage: 'learner_response', status: 'context', reason: 'The lesson director wrote the reply; the dialogue observer judges it.',
+          input: { utterance: speech.text, reply: line } });
+        aiRef.current.sendText("(Pip's reply to the child's answer)", { say: line });
+      })
+      .finally(() => clearTimeout(timer));
+  };
   /**
    * Handoff 20 Part B: which of the item's known wrong answers this pending answer is, read from the learner's
    * words in parallel with the tutor's reply. Advisory: it judges no credit and moves nothing; the dialogue

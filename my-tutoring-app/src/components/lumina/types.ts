@@ -1482,6 +1482,11 @@ export interface ExhibitData {
   intro: IntroData; // Legacy simple intro (hook + objectives)
   introBriefing?: IntroBriefingData; // New comprehensive intro briefing
   manifest?: ExhibitManifest; // The manifest used to generate this exhibit
+  /**
+   * The beta tutor session (sessionShape 'tutor'): the lesson opens with only its brief and objectives, and the
+   * tutor builds one piece at a time (`service/director/beta/pieces.ts`).
+   */
+  tutorBeta?: { objectives: Array<{ id: string; text: string; verb: string; subskillId?: string; skillId?: string; grade?: string }> };
   // NEW: Ordered components array preserving manifest layout order
   orderedComponents?: OrderedComponent[];
   specializedExhibits?: SpecializedExhibit[];

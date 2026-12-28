@@ -3,7 +3,7 @@ import type { FunctionDeclaration } from '../aiProvider/aiTypes';
 import { runAsk } from '../agent-kit/askLoop';
 import { aiAllowed } from '../aiProvider/router';
 import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../spend/spendMeter';
-import { lessonPlanProblems, repairPlan, moveProblems, MAX_WORDS, type DirectorActivity, type DirectorMove, type LessonPlan } from './plan';
+import { lessonPlanProblems, lineProblems, repairPlan, moveProblems, MAX_WORDS, type DirectorActivity, type DirectorMove, type LessonPlan } from './plan';
 import type { LessonStage } from './stage';
 
 /**
@@ -184,6 +184,44 @@ export async function nextMove(req: MoveRequest, signal?: AbortSignal): Promise<
     ...(req.pickedWonder && (a as { move?: unknown })?.move !== 'go_to' ? ['a picked wonder is answered with go_to the activity that answers it'] : [])];
   const reply = await run<DirectorMove>('DirectorMove', MOVE_RULES, start, MOVE_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 12_000, signal);
+  if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };
+  return reply;
+}
+
+const SPOKEN_RULES = `A child of about five just answered an activity's question out loud. You write Pip's reply, which Pip (the voice tutor)
+says word for word. The same reply is then read by the app's judge, which records right or wrong from it, as it does for every spoken answer
+in a lesson. So the reply must make the verdict plain in its first words:
+- Right (the child's words give the expected answer, or mean it): start with "Yes" or "That's right", then name the answer back in a few words.
+- Wrong: start with "Not quite" and give one short hint that sends the child back to the picture. Never say the answer.
+- You cannot tell what the child said, or what they said is not an answer to the question (a question, a story, "I like dogs"): no verdict; ask the question again in a few kind words.
+Judge the meaning, not the spelling of the transcript ("for" may be "four"). ${VOICE}`;
+
+const SPOKEN_DECL: FunctionDeclaration = {
+  name: 'reply_to_answer',
+  description: "Pip's reply to the child's spoken answer.",
+  parameters: S('OBJECT', { properties: { line: line("Pip's whole reply, at most 20 words.") }, required: ['line'] }) as FunctionDeclaration['parameters'],
+};
+
+export interface SpokenAnswerRequest {
+  gradeLevel?: string;
+  /** The activity's question, as the item states it. */
+  task: string;
+  /** The answer the item expects, when it has one. */
+  expectedAnswer?: string;
+  /** What the child said (the transcript). */
+  heard: string;
+}
+
+/**
+ * Under the lesson director Pip answers nothing on her own, so a spoken answer would wait for a verdict that never comes.
+ * The director writes her reply instead, and the item's own judge reads it exactly as it reads the free tutor's
+ * (DialogueObserver → apply_tutor_verdict): the boss path is unchanged, only who wrote the words differs.
+ */
+export async function replyToSpokenAnswer(req: SpokenAnswerRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string }>> {
+  const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), question: req.task, ...(req.expectedAnswer !== undefined ? { expectedAnswer: req.expectedAnswer } : {}), childSaid: req.heard });
+  const problems = (a: unknown) => lineProblems((a as { line?: unknown })?.line, 'line', { question: 'any' });
+  const reply = await run<{ line: string }>('DirectorSpoken', SPOKEN_RULES, start, SPOKEN_DECL, problems,
+    process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
   if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };
   return reply;
 }
