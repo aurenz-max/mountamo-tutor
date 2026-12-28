@@ -5,7 +5,9 @@ import { aiAllowed } from '../../aiProvider/router';
 import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../../spend/spendMeter';
 import { DIRECTOR_LABEL, directorDailyUsd, type DirectorReply } from '../director';
 import { MAX_WORDS } from '../plan';
-import { choiceProblems, linesProblems, menuText, pieceMenu, type PieceChoice, type PieceLines, type PieceResult } from './pieces';
+import { CANVAS_LIBRARY } from '../../core/agent-canvas/library';
+import { gradesFor } from '../../core/agent-canvas/canvasCandidates';
+import { SLOW_TO_BUILD, canvasOption, choiceProblems, linesProblems, menuText, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
 
 /**
  * The beta tutor's two model calls for each piece: which piece teaches this objective now (before the build), and what
@@ -19,6 +21,7 @@ Pick from the menu only: a componentId and one of its modes (evalMode "default" 
 Pick an activity whose subject IS the objective (an excavator objective gets an engineering or picture activity about
 excavators, not a counting game with excavator pictures). If nothing on the menu really teaches this objective, call piece
 with componentId "none", evalMode "none", title "none", intent "none": never force an activity onto a topic it does not teach.
+- READY-MADE activities open at once and are checked by hand: when one's activity is this objective, pick it first.
 - First piece for an objective: the easiest piece that is the objective itself, at the low end of its numbers.
 - After a miss: a different piece for the same idea, easier, or the same idea shown another way. Never the piece just missed.
 - intent tells the builder exactly what to show, in one or two sentences: the numbers (a narrow range), the scene or objects,
@@ -76,6 +79,10 @@ export interface PieceRequest {
   tried: { componentId: string; evalMode: string; title: string; result: PieceResult | null }[];
   /** What happened in the lesson so far, in a few short lines. */
   recent: string[];
+  /** The child is waiting: only activities that are ready in seconds. */
+  quick?: boolean;
+  /** Activities not to pick: one already being built for this objective. */
+  avoid?: string[];
 }
 
 export interface LinesRequest {
@@ -111,9 +118,17 @@ async function ask<T>(tag: string, system: string, start: string, decl: Function
   }
 }
 
+/** Everything the tutor may pick: the grade's ready-made canvases, then the catalog, less what the request rules out. */
+export function menuFor(req: Pick<PieceRequest, 'gradeLevel' | 'quick' | 'avoid'>): PieceOption[] {
+  const at = gradesFor(null, req.gradeLevel);
+  const canvases = CANVAS_LIBRARY.filter(c => !at || c.grades.some(g => at.includes(g.toUpperCase()))).map(canvasOption);
+  return [...canvases, ...pieceMenu(req.gradeLevel)]
+    .filter(o => !(req.quick && SLOW_TO_BUILD.has(o.componentId)) && !req.avoid?.includes(o.componentId));
+}
+
 /** Which piece teaches the objective now. */
 export function choosePiece(req: PieceRequest, signal?: AbortSignal): Promise<DirectorReply<PieceChoice>> {
-  const menu = pieceMenu(req.gradeLevel);
+  const menu = menuFor(req);
   const missed = req.tried.filter(t => t.result === 'miss');
   const start = `${JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, otherObjectives: req.others,
     tried: req.tried, recent: req.recent.slice(-8) })}\n\nMenu (componentId: what it is | modes):\n${menuText(menu)}`;
