@@ -5,14 +5,24 @@
  * has no key, gets the gesture assignment, and plays through `show`. The card is `deepDive.card.ts`; this file holds the
  * content check, the items, the ask and key, and the harness play.
  */
-import type { CheckBlockData, DeepDiveData } from './types';
+import type { CheckBlockData, DeepDiveData, WalkStepBlockData } from './types';
+import { viewedThing } from '../../../../things/views';
 import { itemErrors, rightAnswer, surfaceTaps, wrongAnswer } from '../../../../service/agent-kit/surfaces';
 import { spokenBoss, hasText } from '../../../../components/live-activity/boss';
 import type { DriverInput, JourneyContext } from '../../../../components/live-activity/liveJourneySpec';
 import { deepDiveCard, type DeepDiveMiss } from './deepDive.card';
 import {
-  deepDiveAsk, deepDiveHarnessAnswers, deepDiveItems, deepDiveKey, deepDiveSpokenMisses, type DeepDiveItem,
+  deepDiveAsk, deepDiveHarnessAnswers, deepDiveItems, deepDiveKey, deepDiveSpokenMisses, walkObject, type DeepDiveItem,
 } from './deepDiveWorkspace';
+
+/** Why a walk step cannot be shown or judged on our drawings, or null. */
+function walkStepError(w: WalkStepBlockData): string | null {
+  if (!w.things.length || !w.things.every(t => viewedThing(t)?.views.parts)) return 'its drawing is not in the library';
+  if (!hasText(w.ask) || !w.others.length) return 'it has no question or nothing wrong to tap';
+  if (w.step === 'which') return w.things.includes(w.answer) && w.others.every(o => w.things.includes(o)) ? null : 'its answer is not one of the drawings';
+  const parts = viewedThing(w.things[0])?.views.parts?.labels.map(l => l.name) ?? [];
+  return parts.includes(w.answer) && w.others.every(o => parts.includes(o)) && (!w.lit || parts.includes(w.lit)) ? null : 'its part is not on the drawing';
+}
 
 /** Reject a dive the checks cannot run on: no title, no graded block, a repeated id, or a choice whose key is not a choice. */
 export function validateDeepDiveData(value: unknown): DeepDiveData {
@@ -22,6 +32,10 @@ export function validateDeepDiveData(value: unknown): DeepDiveData {
   const items = deepDiveItems(d);
   if (!items.length) throw new Error('A deep dive needs at least one graded check.');
   for (const item of items) {
+    if (item.kind === 'walk-step') {
+      const bad = walkStepError(item.block as WalkStepBlockData);
+      if (bad) throw new Error(`The deep-dive step "${item.label}" cannot run: ${bad}`);
+    }
     if (item.kind === 'check') {
       const bad = itemErrors((item.block as CheckBlockData).item);
       if (bad.length) throw new Error(`The deep-dive check "${item.label}" cannot run: ${bad[0]}`);
@@ -53,6 +67,8 @@ export const deepDiveBoss = spokenBoss<DeepDiveData, DeepDiveItem, DeepDiveMiss>
     show: (right, item) => {
       // A check on a kit surface plays through the kit's own taps (a part, cards, a tray, a board), then Check Answer.
       if (item.kind === 'check') { const it = (item.block as CheckBlockData).item; return surfaceTaps(it, right ? rightAnswer(it) : wrongAnswer(it), 'Check Answer'); }
+      // A walk step: the part (or drawing) itself.
+      if (item.kind === 'walk-step') { const w = item.block as WalkStepBlockData; return [{ type: 'touch', target: walkObject(right ? w.answer : w.others[0]) }]; }
       if (!item.choice) throw new Error(`deep-dive ${item.kind} is not driven at W1 (placed on screen, step by step)`);
       // Tapped by the printed choice (the spoken form is for `say`).
       const c = item.choice;
