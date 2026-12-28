@@ -15,6 +15,8 @@ export const isPreReaderGrade = (grade?: string | null): boolean =>
 
 /** Window event a lesson host listens for: the learner pressed Start on the opening (the K stage advances on it). */
 export const BRIEF_START_EVENT = 'lumina:brief-start';
+/** The learner tapped an "I wonder" card: the lesson director goes to the activity that answers it. */
+export const BRIEF_WONDER_EVENT = 'lumina:brief-wonder';
 
 export type PictureState = 'drawn' | 'drawing' | 'none';
 

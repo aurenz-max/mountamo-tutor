@@ -17,6 +17,7 @@ import { startRunner, step, type RunnerAction, type RunnerEvent } from '../../se
 import type { DirectorMove, LessonPlan } from '../../service/director/plan';
 import type { PartBox } from '../../service/director/partBoxes';
 import { directorGoTo } from './goTo';
+import { BRIEF_START_EVENT, BRIEF_WONDER_EVENT } from '../../primitives/curatorBriefWorkspace';
 
 /** The director runs pre-reader lessons unless switched off: `?director=off` or localStorage `lumina.director=off`. */
 export function directorWanted(): boolean {
@@ -31,6 +32,10 @@ const NO_VOICE_MS = 8000;
 /** Her audio can pause between pieces of one line: she is done when it has been quiet this long. */
 const QUIET_MS = 700;
 const PICTURE_WAIT_MS = 5000;
+/** The page must rest on an activity this long before the lesson follows the child there. */
+const SHOWN_SETTLE_MS = 1200;
+/** After the director moves the page, ignore what the page passes for this long. */
+const MOVE_SETTLE_MS = 2500;
 
 /** The biggest picture in an activity. */
 function pictureOf(activityId: string): HTMLImageElement | null {
@@ -106,6 +111,7 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
   const aiRef = useRef(ai); aiRef.current = ai;
   const stateRef = useRef(startRunner(activities));
   const recentRef = useRef<string[]>([]);
+  const movedAt = useRef(0);
   const [ring, setRing] = useState<Ring | null>(null);
   const speech = useRef({ waiting: false, sentAt: 0, heard: false, quiet: 0 as ReturnType<typeof setTimeout> | 0, noVoice: 0 as ReturnType<typeof setTimeout> | 0 });
 
@@ -139,6 +145,7 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
         return;
       }
       case 'goTo':
+        movedAt.current = Date.now();
         log('go-to', { to: a.activityId });
         directorGoTo(a.activityId);
         return;
@@ -166,9 +173,10 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
         const t0 = Date.now();
         void post<{ result: DirectorMove | null; why?: string; usd?: number }>('/api/lumina/director', {
           kind: 'move', topic, activities, activityId, ...(a.waiting ? { waiting: a.waiting } : {}), recent: recentRef.current, said: a.said,
+          ...(a.pickedWonder ? { pickedWonder: a.pickedWonder } : {}),
         }).then(reply => {
           const move = reply?.result ?? null;
-          log('move', { said: a.said, waiting: a.waiting?.ask ?? null, move: move?.move ?? null, say: move?.say ?? null, to: move && 'activityId' in move ? move.activityId : null,
+          log('move', { said: a.said, picked: a.pickedWonder ?? null, waiting: a.waiting?.ask ?? null, move: move?.move ?? null, say: move?.say ?? null, to: move && 'activityId' in move ? move.activityId : null,
             why: move?.why ?? reply?.why ?? 'no reply', usd: reply?.usd ?? null, ms: Date.now() - t0 });
           dispatchRef.current({ on: 'move', move });
         });
@@ -237,10 +245,17 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
   }, [ai.isAudioPlaying, spoken]);
 
   // The page the child sees.
+  // The scrolling page names every activity it scrolls past, the director's own scroll too: the lesson follows the child
+  // only to an activity the page has settled on, and not while its own move is still scrolling.
   useEffect(() => {
-    if (!ai.activePrimitiveId) return;
-    log('shown', { shown: ai.activePrimitiveId });
-    dispatchRef.current({ on: 'shown', activityId: ai.activePrimitiveId });
+    const id = ai.activePrimitiveId;
+    if (!id) return;
+    const settle = setTimeout(() => {
+      if (Date.now() - movedAt.current < MOVE_SETTLE_MS) return;
+      log('shown', { shown: id });
+      dispatchRef.current({ on: 'shown', activityId: id });
+    }, SHOWN_SETTLE_MS);
+    return () => clearTimeout(settle);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ai.activePrimitiveId]);
 
@@ -256,6 +271,25 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
       }
     }
   }, [evaluation?.finishedResults, sections]);
+
+  // An "I wonder" card tapped, or Start pressed, on the lesson's opening.
+  useEffect(() => {
+    const onWonder = (e: Event) => {
+      const d = (e as CustomEvent<{ instanceId?: string; text?: string }>).detail;
+      if (!d?.instanceId || !d.text) return;
+      remember(`Child tapped the card: ${d.text}`);
+      log('picked', { wonder: d.text });
+      dispatchRef.current({ on: 'picked', activityId: d.instanceId, text: d.text });
+    };
+    const onStart = (e: Event) => {
+      const id = (e as CustomEvent<{ instanceId?: string }>).detail?.instanceId;
+      if (id) dispatchRef.current({ on: 'taskDone', activityId: id });
+    };
+    window.addEventListener(BRIEF_WONDER_EVENT, onWonder);
+    window.addEventListener(BRIEF_START_EVENT, onStart);
+    return () => { window.removeEventListener(BRIEF_WONDER_EVENT, onWonder); window.removeEventListener(BRIEF_START_EVENT, onStart); };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // What the child says.
   useEffect(() => ai.subscribeLearnerWords(text => { remember(`Child: ${text}`); dispatchRef.current({ on: 'said', text }); }), [ai]);

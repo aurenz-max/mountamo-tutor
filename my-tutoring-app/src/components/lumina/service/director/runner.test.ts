@@ -74,4 +74,21 @@ describe('lesson director runner', () => {
     const [, end] = step(r.s, { on: 'move', move: { move: 'next', say: '' } });
     expect(end).toContainEqual({ do: 'say', line: 'Great digging, bye!' });
   });
+
+  it('a tapped wonder asks the director, goes where it says, and comes back for what was skipped', () => {
+    const three: DirectorActivity[] = [{ id: 'brief', kind: 'curator-brief', title: 'Hi', content: 'x', task: true }, ...activities];
+    const p3: LessonPlan = { ...plan, activities: [{ activityId: 'brief', open: 'Pick a card!', points: [], handOver: '' }, ...plan.activities] };
+    let s = startRunner(three);
+    const all: RunnerAction[] = [];
+    const go = (e: RunnerEvent) => { const [n, a] = step(s, e); s = n; all.push(...a); };
+    go({ on: 'plan', plan: p3 }); go({ on: 'spoken' });
+    expect(s.phase).toBe('task');
+    go({ on: 'picked', activityId: 'brief', text: 'How does a truck carry dirt?' });
+    expect(all.at(-1)).toEqual({ do: 'askMove', said: '', pickedWonder: 'How does a truck carry dirt?' });
+    go({ on: 'move', move: { move: 'go_to', activityId: 'game', say: 'A truck carries dirt in its bed.' } });
+    expect(all).toContainEqual({ do: 'say', line: 'A truck carries dirt in its bed. Let us load the truck.' });
+    go({ on: 'spoken' }); go({ on: 'taskDone', activityId: 'game' });
+    // The game was last; the deep dive was skipped, so the lesson goes back to it.
+    expect(all.at(-1)).toEqual({ do: 'say', line: 'Look at this digger.' });
+  });
 });

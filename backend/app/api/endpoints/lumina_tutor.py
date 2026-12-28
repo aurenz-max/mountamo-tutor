@@ -1029,6 +1029,7 @@ async def lumina_tutor_session(websocket: WebSocket):
         ledger.write(
             "session-init",
             mode=session_mode,
+            director=director,
             primitive=primitive_type,
             instance=instance_id,
             client_run_id=client_run_id,
