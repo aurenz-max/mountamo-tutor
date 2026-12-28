@@ -387,14 +387,16 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
           {/* The primary CTA: a topic search in Learn, a Pulse session in Practice */}
           {mode === 'learn' ? (
             <form onSubmit={handleFormSubmit} className="relative group max-w-xl mx-auto">
-              <div className="absolute -inset-1 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-700 bg-gradient-to-r from-blue-600 to-purple-600"></div>
               <div className="relative flex items-center">
+                {/* The glow sits behind the search box only: stretched over the whole form it covered the beta button
+                    below and caught its clicks (Chris, 12-28: "it's not allowing me to click it"). */}
+                <div className="pointer-events-none absolute -inset-1 rounded-full blur opacity-25 group-hover:opacity-50 transition duration-700 bg-gradient-to-r from-blue-600 to-purple-600"></div>
                 <input
                   type="text"
                   value={topic}
                   onChange={(e) => onTopicChange(e.target.value)}
                   placeholder="Type any topic..."
-                  className="w-full px-8 py-5 bg-slate-900/80 backdrop-blur-sm text-white rounded-full border border-slate-700/80 focus:border-blue-400/50 focus:outline-none text-lg shadow-2xl transition-all placeholder:text-slate-500"
+                  className="relative w-full px-8 py-5 bg-slate-900/80 backdrop-blur-sm text-white rounded-full border border-slate-700/80 focus:border-blue-400/50 focus:outline-none text-lg shadow-2xl transition-all placeholder:text-slate-500"
                   autoFocus
                 />
                 <button
