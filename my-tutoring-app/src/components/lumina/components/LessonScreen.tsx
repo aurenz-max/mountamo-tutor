@@ -1,7 +1,7 @@
 'use client';
 
 import React from 'react';
-import { ExhibitData } from '../types';
+import type { ExhibitData, ManifestItem, OrderedComponent } from '../types';
 import type { GradeLevel } from './GradeLevelSelector';
 import type { CurriculumContext } from './CurriculumBrowser';
 import type { LessonBlock } from '@/lib/sessionPlanAPI';
@@ -9,6 +9,7 @@ import type { GenerateOptions } from '../hooks/useExhibitSession';
 import { ManifestOrderRenderer, OrderedSection } from './ManifestOrderRenderer';
 import { KindergartenStage } from './KindergartenStage';
 import { TutorSession, directorWanted } from './director/TutorSession';
+import { BetaTutorSession } from './director/BetaTutorSession';
 import { resolveKindergartenStage, useKindergartenOverride } from '../utils/kindergartenMode';
 import { CuratorCompanion } from './CuratorCompanion';
 import { EvaluationProvider } from '../evaluation';
@@ -94,7 +95,7 @@ interface LessonScreenProps {
 }
 
 export const LessonScreen: React.FC<LessonScreenProps> = ({
-  exhibit,
+  exhibit: launchedExhibit,
   studentId,
   gradeLevel,
   curriculumContext,
@@ -111,10 +112,22 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
 }) => {
   const { showExitModal, confirmExit, cancelExit } = useLessonExitGuard(true, onExitLesson);
 
+  // The beta tutor session grows the lesson while it runs: each piece the tutor builds joins the exhibit, so the
+  // evaluation, workspace and tutor context know it. Every other lesson is the exhibit it launched with.
+  const beta = Boolean(launchedExhibit.tutorBeta);
+  const [grown, setGrown] = React.useState(launchedExhibit);
+  React.useEffect(() => setGrown(launchedExhibit), [launchedExhibit]);
+  const exhibit = beta && grown.topic === launchedExhibit.topic ? grown : launchedExhibit;
+  const addPiece = React.useCallback((section: OrderedComponent, item: ManifestItem) => setGrown(prev => ({
+    ...prev,
+    orderedComponents: [...(prev.orderedComponents ?? []), section],
+    manifest: prev.manifest ? { ...prev.manifest, layout: [...(prev.manifest.layout ?? []), item] } : prev.manifest,
+  })), []);
+
   // One evaluation session per exhibit. Computed once per exhibit instance so
   // EvaluationProvider's sessionId doesn't churn on every render — downstream
   // attribution/memoization keyed on it would otherwise fragment.
-  const sessionId = React.useMemo(() => `exhibit-${Date.now()}`, [exhibit]);
+  const sessionId = React.useMemo(() => `exhibit-${Date.now()}`, [launchedExhibit]);
   const remediationLabels = React.useMemo(
     () => getRemediationLabels(exhibit),
     [exhibit],
@@ -143,7 +156,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
   // The scroll layout renders them inline — assembly already put them last.
   // The lesson director runs every lesson, in either layout, unless switched off (decided once, as the session opens).
   // It used to need the one-at-a-time stage, and the stage was not yet known on the first render, so a lesson ran without it (12-28).
-  const [directed] = React.useState(() => directorWanted());
+  const [directed] = React.useState(() => beta || directorWanted());
   const lessonTailVisible = !(stageActive || directed) || stageFinished;
 
   const parentCards = React.useMemo(
@@ -169,7 +182,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
         manifestItems={exhibit.manifest?.layout || []}
         sections={exhibit.orderedComponents}
       >
-        <LessonWorkspaceProvider key={sessionId} exhibit={exhibit}>
+        <LessonWorkspaceProvider key={sessionId} exhibit={exhibit} growing={beta}>
           <LessonAIBootstrap exhibit={exhibit} gradeLevel={gradeLevel} director={directed} />
           <div className="w-full animate-fade-in-up">
             {/* Stage mode drops the title block: it's adult chrome a pre-reader
@@ -188,7 +201,20 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
               </div>
             )}
 
-            {directed ? (
+            {beta && exhibit.introBriefing ? (
+              // The beta: the tutor builds the lesson a piece at a time as it teaches.
+              <BetaTutorSession
+                sections={exhibit.orderedComponents || []}
+                topic={exhibit.topic || 'Learning Activity'}
+                gradeLevel={gradeLevel}
+                subject={exhibit.manifest?.subject}
+                brief={exhibit.introBriefing}
+                objectives={launchedExhibit.tutorBeta?.objectives ?? []}
+                onPiece={addPiece}
+                onDetailItemClick={onDetailItemClick}
+                onFinished={() => { setStageFinished(true); onStageFinished?.(); }}
+              />
+            ) : directed ? (
               // A sit-down session with Pip: one board that shows what she is talking about, no scrolling page.
               <TutorSession
                 sections={exhibit.orderedComponents || []}
