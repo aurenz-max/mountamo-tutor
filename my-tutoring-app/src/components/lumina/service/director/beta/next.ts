@@ -22,7 +22,7 @@ export type NextMove = 'again' | 'next' | 'back';
 export type PieceEnd = PieceResult | 'left';
 
 /** A planned activity the tutor may bring next (`lessonPlan.ts`). */
-export interface NextOption { id: string; objective: string; title: string; what: string; ready: boolean }
+export interface NextOption { id: string; objective: string; title: string; what: string; ready: boolean; /** The child answers it by saying it. */ aloud?: boolean }
 
 export interface NextRequest {
   topic: string;
@@ -70,6 +70,15 @@ export function possibleMoves(runs: readonly ObjectiveRun[], id: string, planned
   const more = Boolean(run) && pieces(run) < maxTries(runs.length);
   if (more && planned > 0 && !stopped && pieces(run) < piecesWanted(runs.length)) return ['again'];
   return [...(more ? ['again' as const] : []), 'next', ...(earlierIdeas(runs, id).length ? ['back' as const] : [])];
+}
+
+/**
+ * What the tutor may choose from for the same idea. The child answers aloud at least once in a lesson: when this idea holds an
+ * activity for that and is on its last one, only those are offered. `spoke`: they have had one already.
+ */
+export function offered(options: readonly NextOption[], done: number, ideas: number, spoke: boolean): NextOption[] {
+  const aloud = options.filter(o => o.aloud);
+  return !spoke && aloud.length && (done >= piecesWanted(ideas) - 1) ? aloud : options.slice();
 }
 
 /** What is wrong with the tutor's choice. After a miss it never praises. */

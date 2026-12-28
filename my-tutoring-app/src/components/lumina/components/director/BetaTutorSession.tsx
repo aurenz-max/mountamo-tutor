@@ -24,7 +24,7 @@ import { activityWords, directorActivities } from '../../service/director/lesson
 import type { DirectorMove } from '../../service/director/plan';
 import { getPrimitive } from '../../config/primitiveRegistry';
 import {
-  NONE_FITS, PLAIN_LINES, REPORTS_NOTHING, addTry, howItWorks, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
+  NONE_FITS, PLAIN_LINES, REPORTS_NOTHING, addTry, answersAloud, howItWorks, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
   type ObjectiveRun, type PieceChoice, type PieceLines, type PiecePick, type PieceResult,
 } from '../../service/director/beta/pieces';
 import type { LessonObjective } from '../../service/manifest/flattenManifest';
@@ -34,8 +34,8 @@ import { lessonPrimitiveContext } from '../live-activity/lessonWorkspacePlan';
 import { PipCharacter } from '../PipCharacter';
 import { thingsWithParts } from '../../things/lessonThings';
 import { boardLines, boardWords, type BoardLine, foundLine, hereLine, notFoundLine, tapLine, waitingBoard } from '../../service/director/beta/board';
-import { bringNext, buildNext, poolFrom, type PieceState, type PlannedPiece } from '../../service/director/beta/lessonPlan';
-import { applyNext, earlierIdeas, plainNext, possibleMoves, type NextChoice, type NextOption, type PieceEnd } from '../../service/director/beta/next';
+import { bringNext, buildNext, poolFrom, spokenSpare, type PieceState, type PlannedPiece } from '../../service/director/beta/lessonPlan';
+import { applyNext, earlierIdeas, offered, plainNext, possibleMoves, type NextChoice, type NextOption, type PieceEnd } from '../../service/director/beta/next';
 import { CALM_MS, mayConsiderLeaving, plainLeave, type LeaveChoice } from '../../service/director/beta/leave';
 import { taskLine } from '../live-activity/runtime/contract';
 import { usePipScene } from '../../pip/PipSurfaceContext';
@@ -329,6 +329,10 @@ export const BetaTutorSession: React.FC<{
       job.state = piece ? 'ready' : 'failed';
       job.piece = piece ?? undefined;
       log('plan-built', { plan: p.id, objective: p.objectiveId, pick: `${p.componentId}/${p.evalMode}`, ok: Boolean(piece) });
+      if (!piece) {
+        const spare = spokenSpare(pool.current, stateOf, p, thingsWithParts(topic, objectives.map(o => o.text))[0]?.thing);
+        if (spare) { pool.current.push(spare); log('plan-spare', { for: p.id, pick: `${spare.componentId}/${spare.evalMode}` }); }
+      }
       buildAhead();
       return piece;
     });
@@ -445,16 +449,17 @@ export const BetaTutorSession: React.FC<{
     // A child who asked to move on is not given another go at it.
     const left = planLeft(id), upNext = all.find(r => r.status === 'open' && r.objective.id !== id);
     const moves = possibleMoves(all, id, left.length, childAsked || end === 'left').filter(m => !(childAsked && m === 'again'));
-    const options = (pieces: PlannedPiece[], objective: string): NextOption[] => pieces.slice(0, 12).map(p => ({ id: p.id, objective, title: p.title.slice(0, 300), what: p.intent.slice(0, 250), ready: stateOf(p.id) === 'ready' }));
+    const options = (pieces: PlannedPiece[], objective: string): NextOption[] => pieces.slice(0, 12).map(p => ({ id: p.id, objective, title: p.title.slice(0, 300), what: p.intent.slice(0, 250), ready: stateOf(p.id) === 'ready', aloud: answersAloud(p.componentId, p.evalMode) }));
+    const again = offered(options(left, run.objective.text), run.tries.length, all.length, all.some(r => r.tries.some(t => answersAloud(t.componentId, t.evalMode))));
     const reply = await Promise.race([post<{ result: NextChoice | null; usd?: number }>('/api/lumina/director', {
       kind: 'next', topic, gradeLevel, objective: run.objective.text, moves,
       tries: run.tries.map((t, i) => ({ title: title(t.instanceId, t.componentId).slice(0, 300), componentId: t.componentId, evalMode: t.evalMode, end: i === run.tries.length - 1 ? end : t.result ?? 'left' })),
       did: [...did.current, ...(childAsked ? ['asked to move on'] : [])].slice(-20),
       upNext: upNext?.objective.text,
-      planned: { again: options(left, run.objective.text), next: upNext ? options(planLeft(upNext.objective.id), upNext.objective.text) : [] },
+      planned: { again, next: upNext ? options(planLeft(upNext.objective.id), upNext.objective.text) : [] },
       earlier: earlierIdeas(all, id).map(r => ({ id: r.objective.id, text: r.objective.text })), recent: recent.current.slice(-6),
     }), wait(NEXT_MS).then(() => null)]);
-    const choice = reply?.result ?? { ...plainNext(all, id, end, left.length), say: '' };
+    const choice = reply?.result ?? { ...plainNext(all, id, end, left.length), ...(again.length < left.length ? { piece: again[0].id } : {}), say: '' };
     log('next', { objective: id, end, move: choice.move, piece: choice.piece ?? null, how: choice.how ?? null, line: choice.say, why: reply?.result?.why ?? null, by: reply?.result ? 'tutor' : 'code', moves, usd: reply?.usd ?? null, ms: Date.now() - t0 });
     return choice;
   };
