@@ -4,6 +4,7 @@ import { runAsk } from '../agent-kit/askLoop';
 import { aiAllowed } from '../aiProvider/router';
 import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../spend/spendMeter';
 import { lessonPlanProblems, repairPlan, moveProblems, MAX_WORDS, type DirectorActivity, type DirectorMove, type LessonPlan } from './plan';
+import type { LessonStage } from './stage';
 
 /**
  * The lesson director: the part of a Live lesson that decides. It plans the lesson once at the start (what to teach in each
@@ -45,6 +46,12 @@ The lesson is a sit-down session, not a page: Pip says hello, says what is comin
 - mapLine names the parts in one short sentence ("We'll meet the machines, see how the boom digs, and load a truck.");
 - againLine, back on the map after a part, offers the rest.
 The curator-brief activity gets an open line and no points: the map and the cards are its screen.
+When a stage is given, the board is ONE drawing of the lesson's thing that stays for the whole lesson, and its parts are listed:
+- every point's part is one of the stage's parts, by its exact name; teach each part once, in the order a teacher would;
+- every tile has a part: the stage part that part of the lesson is about (each tile a different part). The roadmap is the
+  teaching: mapLine names those parts as each lights up on the drawing ("We'll find the arm, see the bucket scoop, and ride on
+  the tracks."), and a tile's "I wonder" card sits beside its part;
+- an ask never says the part's name (the child finds it by what it does).
 Plan every activity once, in the order given. End by calling plan.`;
 
 const MOVE_RULES = `You run a lesson for one child of about five, through Pip, the voice tutor, who says exactly the line you write.
@@ -73,6 +80,7 @@ const PLAN_DECL: FunctionDeclaration = {
       title: line('The part of the lesson in two to five plain words a child hears, e.g. "How the boom works"'),
       activityIds: S('ARRAY', { items: S('STRING', {}) }),
       wonder: S('INTEGER', { description: 'The "I wonder" card (0-based) that this part answers best, or -1' }),
+      part: line('With a stage: the stage part this part of the lesson is about, by its exact name'),
     } }) }),
     mapLine: line('What is coming: names each part in order, one short sentence. No question'),
     chooseLine: line('Offers the "I wonder" cards: which one first? Tap it or say it. One question'),
@@ -104,7 +112,7 @@ const MOVE_DECL: FunctionDeclaration = {
   } }) as FunctionDeclaration['parameters'],
 };
 
-export interface PrepareRequest { topic: string; gradeLevel: string; activities: DirectorActivity[] }
+export interface PrepareRequest { topic: string; gradeLevel: string; activities: DirectorActivity[]; /** The drawing on the board, when the lesson has one. */ stage?: LessonStage }
 export interface MoveRequest {
   topic: string;
   activities: DirectorActivity[];
@@ -152,15 +160,15 @@ async function run<T>(tag: string, system: string, start: string, decl: Function
 
 /** The plan for the whole lesson, made while the lesson opens. A plan still failing its checks after one fix is not used. */
 export async function prepareLesson(req: PrepareRequest, signal?: AbortSignal): Promise<DirectorReply<LessonPlan>> {
-  const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, activities: req.activities });
-  const reply = await run<LessonPlan>('DirectorPlan', PLAN_RULES, start, PLAN_DECL, a => lessonPlanProblems(a, req.activities),
+  const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, activities: req.activities, ...(req.stage ? { stage: req.stage } : {}) });
+  const reply = await run<LessonPlan>('DirectorPlan', PLAN_RULES, start, PLAN_DECL, a => lessonPlanProblems(a, req.activities, req.stage),
     // The quick model: the excavator lesson took it 6.7 s against 35 s on the reasoning model (12-28), and the child is
     // sitting there waiting; its plan read as well and passed the same checks.
     process.env.LUMINA_DIRECTOR_PLAN_MODEL || 'fast', 60_000, signal);
   if (!reply.result) return reply;
-  const problems = lessonPlanProblems(reply.result, req.activities);
+  const problems = lessonPlanProblems(reply.result, req.activities, req.stage);
   // Still failing after one fix: keep every good line and replace the bad ones, rather than lose the lesson.
-  return problems.length ? { ...reply, result: repairPlan(reply.result, req.activities), repaired: problems.slice(0, 12) } : reply;
+  return problems.length ? { ...reply, result: repairPlan(reply.result, req.activities, req.stage), repaired: problems.slice(0, 12) } : reply;
 }
 
 /** The next move after the child spoke. Fast: the child is waiting. */

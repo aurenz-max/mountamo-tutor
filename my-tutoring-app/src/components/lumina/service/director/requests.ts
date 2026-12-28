@@ -10,7 +10,9 @@ function validActivities(v: unknown): v is DirectorActivity[] {
 
 export function validPrepareRequest(v: unknown): v is PrepareRequest {
   const r = v as Partial<PrepareRequest>;
-  return !!r && str(r.topic, 500) && str(r.gradeLevel, 40) && validActivities(r.activities);
+  return !!r && str(r.topic, 500) && str(r.gradeLevel, 40) && validActivities(r.activities)
+    && (r.stage === undefined || (!!r.stage && str(r.stage.thing, 80) && Array.isArray(r.stage.parts) && r.stage.parts.length <= 12
+      && r.stage.parts.every(x => x && str(x.name, 60) && str(x.tells, 200))));
 }
 
 export function validMoveRequest(v: unknown): v is MoveRequest {

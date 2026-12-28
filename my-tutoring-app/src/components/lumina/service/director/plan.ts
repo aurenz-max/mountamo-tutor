@@ -6,6 +6,7 @@
  * answer is never praised. Why (2026-12-27): in three Live runs the small voice model did not hold a lesson plan written
  * into its prompt: it read the screen out, read its own instructions aloud and praised "Continue, please" as an answer.
  */
+import { partKey, stagePart, type LessonStage } from './stage';
 
 /** One activity of the lesson, as the director reads it. */
 export interface DirectorActivity {
@@ -48,6 +49,8 @@ export interface MapTile {
   activityIds: string[];
   /** The opening's "I wonder" card (0-based) that leads here, or -1. */
   wonder: number;
+  /** On a stage: the part of the drawing this part of the lesson is about. It lights up when Pip names this part. */
+  part?: string;
 }
 
 export interface LessonPlan {
@@ -101,7 +104,7 @@ export function lineProblems(line: unknown, label: string, opts: { question?: 'n
 }
 
 /** Checks a whole lesson plan against the lesson. Empty when it can run. */
-export function lessonPlanProblems(plan: unknown, activities: readonly DirectorActivity[]): string[] {
+export function lessonPlanProblems(plan: unknown, activities: readonly DirectorActivity[], stage?: LessonStage | null): string[] {
   if (!plan || typeof plan !== 'object') return ['send hello, activities and bye'];
   const p = plan as Partial<LessonPlan>;
   const out = [...lineProblems(p.hello, 'hello', { question: 'any' }), ...lineProblems(p.bye, 'bye', { question: 'none' })];
@@ -124,6 +127,8 @@ export function lessonPlanProblems(plan: unknown, activities: readonly DirectorA
       const pt = `${at} point ${j + 1}`;
       if (!t || typeof t !== 'object') { out.push(`${pt} is empty`); return; }
       if (typeof t.part !== 'string' || !t.part.trim() || words(t.part) > 5) out.push(`${pt} part must be a few words naming a thing in the picture`);
+      else if (stage && !stagePart(stage, t.part)) out.push(`${pt} part "${t.part}" is not on the drawing; use one of: ${stage.parts.map(x => x.name).join(', ')}`);
+      if (typeof t.part === 'string' && typeof t.ask === 'string' && namesPart(t.ask, t.part)) out.push(`${pt} ask names "${t.part}", which gives the answer away; ask by what it does`);
       out.push(...lineProblems(t.teach, `${pt} teach`, { question: 'none', praise: false }));
       out.push(...lineProblems(t.ask, `${pt} ask`, { question: 'one', praise: false }));
       out.push(...lineProblems(t.right, `${pt} right`, { question: 'none' }));
@@ -131,7 +136,7 @@ export function lessonPlanProblems(plan: unknown, activities: readonly DirectorA
       if (typeof t.teach === 'string' && typeof t.ask === 'string' && echoes(t.teach, t.ask)) out.push(`${pt} ask only repeats the teach line back; ask something the child works out`);
     });
   });
-  out.push(...tileProblems(p, activities));
+  out.push(...tileProblems(p, activities, stage));
   for (const [key, q] of [['mapLine', 'none'], ['chooseLine', 'one'], ['againLine', 'one']] as const) {
     out.push(...lineProblems((p as Record<string, unknown>)[key], key, { question: q, praise: false }));
   }
@@ -150,7 +155,7 @@ export function lessonPlanProblems(plan: unknown, activities: readonly DirectorA
 export const mappedActivities = (activities: readonly DirectorActivity[]) => activities.filter(a => a.kind !== 'curator-brief');
 
 /** 2 to 4 tiles, each activity on exactly one, in lesson order; each wonder card leads to one tile at most. */
-export function tileProblems(p: Partial<LessonPlan>, activities: readonly DirectorActivity[]): string[] {
+export function tileProblems(p: Partial<LessonPlan>, activities: readonly DirectorActivity[], stage?: LessonStage | null): string[] {
   const mapped = mappedActivities(activities).map(a => a.id);
   if (!mapped.length) return [];
   if (!Array.isArray(p.tiles) || p.tiles.length < Math.min(2, mapped.length) || p.tiles.length > 4) return ['tiles: 2 to 4 parts of the lesson'];
@@ -161,6 +166,12 @@ export function tileProblems(p: Partial<LessonPlan>, activities: readonly Direct
   p.tiles.forEach((t, i) => {
     if (typeof t?.title !== 'string' || !t.title.trim() || words(t.title) > 5) out.push(`tile ${i + 1} title: two to five plain words`);
     if (!Array.isArray(t?.activityIds) || !t.activityIds.length) out.push(`tile ${i + 1} has no activities`);
+    if (stage) {
+      const part = stagePart(stage, t?.part);
+      if (!part) out.push(`tile ${i + 1} part: one of ${stage.parts.map(x => x.name).join(', ')}`);
+      else if (p.tiles!.some((o, j) => j < i && stagePart(stage, o?.part) === part)) out.push(`tile ${i + 1} part "${part}" is another tile's part too`);
+      else if (!taughtIn(p, t, stage).includes(part)) out.push(`tile ${i + 1} part "${part}" is not taught in its activities; give it the part its points teach first`);
+    }
     if (typeof t?.wonder === 'number' && t.wonder >= 0) {
       if (wonders.has(t.wonder)) out.push(`wonder ${t.wonder} leads to two tiles`);
       wonders.add(t.wonder);
@@ -181,14 +192,15 @@ export function plainTiles(activities: readonly DirectorActivity[]): MapTile[] {
  * A plan that still fails its checks, made usable: every line that fails is replaced or dropped, so one bad line costs that
  * line, not the lesson. The first Live plan (12-28) was thrown away whole and the child got "Let's look at <title>." only.
  */
-export function repairPlan(plan: unknown, activities: readonly DirectorActivity[]): LessonPlan {
+export function repairPlan(plan: unknown, activities: readonly DirectorActivity[], stage?: LessonStage | null): LessonPlan {
   const p = (plan && typeof plan === 'object' ? plan : {}) as Partial<LessonPlan>;
   const ok = (line: unknown, opts: Parameters<typeof lineProblems>[2]) => typeof line === 'string' && !lineProblems(line, 'x', opts).length;
   const seen = new Set<string>();
   const given = Array.isArray(p.activities) ? p.activities : [];
-  return {
+  const out: LessonPlan = {
     hello: ok(p.hello, { question: 'any' }) ? p.hello! : '',
-    tiles: tileProblems(p, activities).length ? plainTiles(activities) : p.tiles!,
+    // On a stage, a tile's part is one its activities teach (a card about scooping went to the tracks, lab run 12-28).
+    tiles: !tileProblems(p, activities).length ? p.tiles! : plainTiles(activities),
     mapLine: ok(p.mapLine, { question: 'none', praise: false }) ? p.mapLine! : '',
     chooseLine: ok(p.chooseLine, { question: 'one', praise: false }) ? p.chooseLine! : 'Which one do you want to find out first? Tap it, or tell me!',
     againLine: ok(p.againLine, { question: 'one', praise: false }) ? p.againLine! : 'What should we look at next? Tap it, or tell me!',
@@ -197,6 +209,7 @@ export function repairPlan(plan: unknown, activities: readonly DirectorActivity[
       const a = given.find(x => x && typeof x === 'object' && x.activityId === lesson.id);
       const points = (Array.isArray(a?.points) ? a!.points : []).filter(t => {
         if (!t || typeof t !== 'object' || typeof t.part !== 'string' || !t.part.trim() || words(t.part) > 5) return false;
+        if ((stage && !stagePart(stage, t.part)) || (typeof t.ask === 'string' && namesPart(t.ask, t.part))) return false;
         const key = t.part.toLowerCase().replace(/\b(the|a|an)\b/g, '').trim();
         const good = ok(t.teach, { question: 'none', praise: false }) && ok(t.ask, { question: 'one', praise: false })
           && ok(t.right, { question: 'none' }) && ok(t.miss, { question: 'none', praise: false }) && !echoes(t.teach, t.ask) && !seen.has(key);
@@ -211,6 +224,26 @@ export function repairPlan(plan: unknown, activities: readonly DirectorActivity[
       };
     }),
   };
+  // On a stage, a tile's part is one its kept points teach (a card about scooping went to the tracks, lab run 12-28).
+  out.tiles = out.tiles.map(t => {
+    const taught = taughtIn(out, t, stage), own = stagePart(stage, t.part);
+    return { ...t, part: own && taught.includes(own) ? own : taught[0] };
+  });
+  return out;
+}
+
+/** The stage parts a tile's activities teach, in teaching order. */
+function taughtIn(p: Partial<LessonPlan>, tile: MapTile | undefined, stage?: LessonStage | null): string[] {
+  if (!stage || !tile || !Array.isArray(tile.activityIds)) return [];
+  const plans = Array.isArray(p.activities) ? p.activities : [];
+  return tile.activityIds.flatMap(id => (plans.find(a => a?.activityId === id)?.points ?? []).flatMap(t => { const n = stagePart(stage, t?.part); return n ? [n] : []; }));
+}
+
+/** "Which part is the bucket? Tap it!" names the answer: a child can match the word without knowing what the part does. */
+export function namesPart(ask: string, part: string): boolean {
+  const key = partKey(part);
+  if (!key) return false;
+  return (ask.toLowerCase().match(/[a-z]+/g) ?? []).some(w => partKey(w) === key || (key.includes(' ') && ask.toLowerCase().includes(key)));
 }
 
 /** "The wheels help it move. What do the wheels do?": the ask is the teach line turned into a question. */
