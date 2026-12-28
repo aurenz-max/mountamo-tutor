@@ -42,7 +42,8 @@ export interface ConceptCardData {
   /**
    * Single emoji depicting the concept — the pre-reader card FACE (a non-reader
    * cannot read the title). Flat field / code-attached to dodge the flash-lite
-   * nested-array emoji footgun. Falls back to ⭐ when absent.
+   * nested-array emoji footgun. Falls back to ⭐ when absent. A name with a colon is our drawing instead: ":excavator", or one
+   * of its parts, ":excavator/bucket", which is the card's picture for readers too (`service/concept-cards/cardFaces.ts`).
    */
   cardEmoji?: string;
 }

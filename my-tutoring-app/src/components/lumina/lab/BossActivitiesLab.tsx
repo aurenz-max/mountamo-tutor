@@ -3,12 +3,14 @@
  * Boss activities in a lesson's shared workspace, with a stand-in voice and the runtime's state printed:
  * /lumina/lab/boss-activities?which=comparison-panel, ?which=concept-card-grid or ?which=deep-dive (a pre-reader's walk on the
  * excavator and the backhoe; their saved payloads).
+ * ?which=part-cards (also reader-part-cards, animal-part-cards): concept cards about the parts of a thing we have drawn.
  * ?which=board: the board changing in place, as the beta tutor moves it: the waiting board's excavator, then the
  * picture card, then the comparison (the "Next board" button stands in for the tutor's move).
  */
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import compare from '../components/live-activity/runtime/testing/w1-payloads/comparison-panel.compare.json';
 import cards from '../components/live-activity/runtime/testing/w1-payloads/concept-card-grid.which_card.json';
+import partCards from './partCards.json';
 import { LuminaAIProvider } from '@/contexts/LuminaAIContext';
 import { EvaluationProvider } from '../evaluation/contexts/EvaluationContext';
 import { ExhibitProvider } from '../contexts/ExhibitContext';
@@ -21,7 +23,15 @@ import pictureCard from '../components/live-activity/runtime/testing/w1-payloads
 import { BoardLayers } from '../components/director/BoardLayers';
 import { WaitingBoard } from '../components/director/WaitingBoard';
 
-const PAYLOADS = { 'comparison-panel': compare, 'concept-card-grid': cards, 'deep-dive': walk } as const;
+const conceptCards = (list: unknown[]) => ({ componentId: 'concept-card-grid', p: { data: { cards: list }, evalMode: 'which_card' } });
+const SHOWN = {
+  'comparison-panel': { componentId: 'comparison-panel', p: compare },
+  'concept-card-grid': { componentId: 'concept-card-grid', p: cards },
+  'deep-dive': { componentId: 'deep-dive', p: walk },
+  'part-cards': conceptCards(partCards.cards),
+  'reader-part-cards': conceptCards(partCards.readerCards),
+  'animal-part-cards': conceptCards(partCards.animalCards),
+} as const;
 
 function RuntimeState() {
   const host = useLessonWorkspace();
@@ -61,10 +71,10 @@ function BoardSteps({ sections }: { sections: Array<{ instanceId: string }> }) {
 }
 
 export default function BossActivitiesLab() {
-  const [which, setWhich] = useState<keyof typeof PAYLOADS | 'board' | null>(null);
-  useEffect(() => { setWhich((new URLSearchParams(window.location.search).get('which') as keyof typeof PAYLOADS) || 'comparison-panel'); }, []);
+  const [which, setWhich] = useState<keyof typeof SHOWN | 'board' | null>(null);
+  useEffect(() => { setWhich((new URLSearchParams(window.location.search).get('which') as keyof typeof SHOWN) || 'comparison-panel'); }, []);
   if (!which) return null;
-  const parts = which === 'board' ? BOARD : [{ componentId: which, p: PAYLOADS[which] }];
+  const parts = which === 'board' ? BOARD : [SHOWN[which]];
   const all = parts.map(({ componentId, p }) => ({ componentId, instanceId: `lab-${componentId}`, title: componentId, objectiveIds: ['obj1'], data: { ...p.data, instanceId: `lab-${componentId}` } }));
   const section = all[0];
   const exhibit = { topic: 'Lab', orderedComponents: all, manifest: { layout: parts.map(({ componentId, p }) => ({ componentId, instanceId: `lab-${componentId}`, config: { targetEvalMode: p.evalMode } })) } } as unknown as ExhibitData;

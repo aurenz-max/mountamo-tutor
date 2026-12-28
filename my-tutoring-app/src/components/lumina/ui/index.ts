@@ -26,6 +26,7 @@ export { LuminaButton, type LuminaButtonProps } from './LuminaButton';
 export { LuminaBadge, type LuminaBadgeProps } from './LuminaBadge';
 export { LuminaPanel, type LuminaPanelProps } from './LuminaPanel';
 export { LuminaDrawn, LuminaDrawnSvg, LuminaDrawnText, LuminaIcon, drawnSetAs, emojiIn, type LuminaDrawnProps } from './LuminaDrawn';
+export * from './LuminaPartInPlace';
 export { loadDrawn, paintCar, paintDrawn, standDrawn } from './drawnCanvas';
 export { LuminaBackdrop, LuminaPlace, LuminaSky, LuminaStage, placeFor, storyPlaceFor, type PartOfDay, type PlaceName } from './LuminaPlace';
 export { LuminaChange } from './LuminaChange';
@@ -167,4 +168,5 @@ export {
   type TierStyle,
 } from './tokens';
 export { LuminaLabeledPicture, PictureNames, placeNames, type PictureLabel } from './LuminaLabeledPicture';
+export { LuminaPartInPlace, type LuminaPartInPlaceProps } from './LuminaPartInPlace';
 export { LuminaThreeViews } from './LuminaThreeViews';
