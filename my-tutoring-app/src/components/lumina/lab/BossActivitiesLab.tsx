@@ -1,7 +1,8 @@
 'use client';
 /**
  * Boss activities in a lesson's shared workspace, with a stand-in voice and the runtime's state printed:
- * /lumina/lab/boss-activities?which=comparison-panel or ?which=concept-card-grid (their saved payloads).
+ * /lumina/lab/boss-activities?which=comparison-panel, ?which=concept-card-grid or ?which=deep-dive (a pre-reader's walk on the
+ * excavator and the backhoe; their saved payloads).
  * ?which=board: the board changing in place, as the beta tutor moves it: the waiting board's excavator, then the
  * picture card, then the comparison (the "Next board" button stands in for the tutor's move).
  */
@@ -15,11 +16,12 @@ import { LessonWorkspaceProvider, useLessonWorkspace } from '../components/live-
 import { OrderedSection } from '../components/ManifestOrderRenderer';
 import type { ExhibitData } from '../types';
 import { StandInVoice } from './TutorSessionLab';
+import walk from '../components/live-activity/runtime/testing/w1-payloads/deep-dive.walk.json';
 import pictureCard from '../components/live-activity/runtime/testing/w1-payloads/picture-card.find_part.json';
 import { BoardLayers } from '../components/director/BoardLayers';
 import { WaitingBoard } from '../components/director/WaitingBoard';
 
-const PAYLOADS = { 'comparison-panel': compare, 'concept-card-grid': cards } as const;
+const PAYLOADS = { 'comparison-panel': compare, 'concept-card-grid': cards, 'deep-dive': walk } as const;
 
 function RuntimeState() {
   const host = useLessonWorkspace();

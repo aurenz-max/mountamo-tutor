@@ -1,0 +1,139 @@
+{
+  "source": "service/core/deep-dive-agent/walk.ts (code-only)",
+  "primitiveId": "deep-dive",
+  "evalMode": "recall",
+  "data": {
+    "title": "The excavator and the backhoe",
+    "subtitle": "An excavator digs with one long, strong arm.",
+    "topic": "Excavators and backhoes",
+    "gradeLevel": "grade K student",
+    "layout": "stack",
+    "walk": {
+      "things": [
+        "excavator",
+        "backhoe"
+      ]
+    },
+    "blocks": [
+      {
+        "blockType": "walk-step",
+        "step": "teach",
+        "label": "Tracks",
+        "things": [
+          "excavator"
+        ],
+        "lit": "Tracks",
+        "teach": "These are the tracks. They roll it along the ground.",
+        "ask": "Tap the tracks.",
+        "answer": "Tracks",
+        "others": [
+          "Cab",
+          "Engine cover",
+          "Boom",
+          "Arm",
+          "Bucket"
+        ],
+        "id": "walk-1"
+      },
+      {
+        "blockType": "walk-step",
+        "step": "teach",
+        "label": "Cab",
+        "things": [
+          "excavator"
+        ],
+        "lit": "Cab",
+        "teach": "This is the cab. The driver sits in here.",
+        "ask": "Tap the cab.",
+        "answer": "Cab",
+        "others": [
+          "Tracks",
+          "Engine cover",
+          "Boom",
+          "Arm",
+          "Bucket"
+        ],
+        "id": "walk-2"
+      },
+      {
+        "blockType": "walk-step",
+        "step": "teach",
+        "label": "Wheels",
+        "things": [
+          "backhoe"
+        ],
+        "lit": "Wheels",
+        "teach": "Now the backhoe. These are the wheels. They roll it along the road.",
+        "ask": "Tap the wheels.",
+        "answer": "Wheels",
+        "others": [
+          "Front bucket",
+          "Cab",
+          "Stabilizers",
+          "Boom",
+          "Arm",
+          "Back bucket"
+        ],
+        "id": "walk-3"
+      },
+      {
+        "blockType": "walk-step",
+        "step": "teach",
+        "label": "Front bucket",
+        "things": [
+          "backhoe"
+        ],
+        "lit": "Front bucket",
+        "teach": "This is the front bucket. It scoops up a big, wide load.",
+        "ask": "Tap the front bucket.",
+        "answer": "Front bucket",
+        "others": [
+          "Cab",
+          "Wheels",
+          "Stabilizers",
+          "Boom",
+          "Arm",
+          "Back bucket"
+        ],
+        "id": "walk-4"
+      },
+      {
+        "blockType": "walk-step",
+        "step": "which",
+        "label": "Which one has tracks?",
+        "things": [
+          "excavator",
+          "backhoe"
+        ],
+        "lit": null,
+        "teach": "",
+        "ask": "Which one has tracks? Tap it.",
+        "answer": "excavator",
+        "others": [
+          "backhoe"
+        ],
+        "id": "walk-5"
+      },
+      {
+        "blockType": "walk-step",
+        "step": "job",
+        "label": "Cab",
+        "things": [
+          "excavator"
+        ],
+        "lit": null,
+        "teach": "",
+        "ask": "Which part of the excavator does the driver sit in?",
+        "answer": "Cab",
+        "others": [
+          "Tracks",
+          "Engine cover",
+          "Boom",
+          "Arm",
+          "Bucket"
+        ],
+        "id": "walk-6"
+      }
+    ]
+  }
+}
