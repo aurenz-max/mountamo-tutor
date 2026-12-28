@@ -83,4 +83,12 @@ describe.skipIf(!live)('lesson director (live)', () => {
       show('wanted', want, 'got', reply.result && 'activityId' in reply.result ? reply.result.activityId : null);
     }
   }, 60_000);
+
+  // LUMINA_DIRECTOR_PREPARE=<a saved prepare request (JSON)>: plans that lesson and prints the time and the plan.
+  it.skipIf(!process.env.LUMINA_DIRECTOR_PREPARE)('plans a saved lesson', async () => {
+    const req = JSON.parse(readFileSync(process.env.LUMINA_DIRECTOR_PREPARE!, 'utf8'));
+    const reply = await prepareLesson(req);
+    show('SAVED LESSON', process.env.LUMINA_DIRECTOR_PLAN_MODEL ?? 'smart', reply);
+    expect(reply.result).not.toBeNull();
+  }, 120_000);
 });

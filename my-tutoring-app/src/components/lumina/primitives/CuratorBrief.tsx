@@ -147,7 +147,7 @@ const CuratorBriefSurface: React.FC<CuratorBriefProps> = ({ data, className = ''
     setPicked(i);
     // A pre-reader cannot read what they tapped: the tutor hears it as host facts.
     surface.learnerOpened(`"I wonder" choice ${i + 1}, which says: ${wonders[i].text}`);
-    window.dispatchEvent(new CustomEvent(BRIEF_WONDER_EVENT, { detail: { instanceId, text: wonders[i].text } }));
+    window.dispatchEvent(new CustomEvent(BRIEF_WONDER_EVENT, { detail: { instanceId, index: i, text: wonders[i].text } }));
   };
 
   const start = () => {
