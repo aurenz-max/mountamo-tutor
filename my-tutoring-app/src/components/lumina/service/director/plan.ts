@@ -51,12 +51,13 @@ export interface LessonPlan {
 }
 
 /** What the director decides when the child says something. */
-export type DirectorMove =
+export type DirectorMove = (
   | { move: 'answer'; say: string }
   | { move: 'right'; say: string }
   | { move: 'miss'; say: string }
   | { move: 'next'; say: string }
-  | { move: 'go_to'; activityId: string; say: string };
+  | { move: 'go_to'; activityId: string; say: string }
+) & { /** Why, for the lesson log; never said. */ why?: string };
 
 // ── Line rules ──────────────────────────────────────────────────────────────
 

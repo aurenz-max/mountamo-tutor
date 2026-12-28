@@ -78,6 +78,7 @@ const MOVE_DECL: FunctionDeclaration = {
     move: S('STRING', { enum: ['answer', 'right', 'miss', 'next', 'go_to'] }),
     say: line('What Pip says, exactly'),
     activityId: line('go_to only: the activity id'),
+    why: line('Why this move, in a few words, for the people who read the lesson log (never said aloud)'),
   } }) as FunctionDeclaration['parameters'],
 };
 

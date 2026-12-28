@@ -109,14 +109,18 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
   const [ring, setRing] = useState<Ring | null>(null);
   const speech = useRef({ waiting: false, sentAt: 0, heard: false, quiet: 0 as ReturnType<typeof setTimeout> | 0, noVoice: 0 as ReturnType<typeof setTimeout> | 0 });
 
+  /** One step of the director, into the session log (backend `director-*` events). */
+  const log = (event: string, fields: Record<string, unknown> = {}) =>
+    aiRef.current.sendActivityMessage({ type: 'director_event', event, activityId: currentActivity(), phase: stateRef.current.phase, ...fields });
   const remember = (line: string) => { recentRef.current = [...recentRef.current, line].slice(-8); };
   const currentActivity = () => stateRef.current.plan?.activities[stateRef.current.index]?.activityId ?? null;
 
   const dispatchRef = useRef<(e: RunnerEvent) => void>(() => {});
-  const spoken = useCallback(() => {
+  const spoken = useCallback((how: 'voice' | 'no-voice' = 'voice') => {
     const s = speech.current;
     if (!s.waiting) return;
     s.waiting = false;
+    log('spoken', { how, ms: Date.now() - s.sentAt });
     if (s.noVoice) clearTimeout(s.noVoice);
     dispatchRef.current({ on: 'spoken' });
   }, []);
@@ -129,36 +133,49 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
         const s = speech.current;
         s.waiting = true; s.sentAt = Date.now(); s.heard = false;
         if (s.noVoice) clearTimeout(s.noVoice);
-        s.noVoice = setTimeout(() => { if (!speech.current.heard) spoken(); }, NO_VOICE_MS);
+        s.noVoice = setTimeout(() => { if (!speech.current.heard) spoken('no-voice'); }, NO_VOICE_MS);
+        log('say', { line: a.line });
         aiRef.current.sendText('(the lesson director\'s line)', { say: a.line });
         return;
       }
       case 'goTo':
+        log('go-to', { to: a.activityId });
         directorGoTo(a.activityId);
         return;
       case 'ring':
+        log('ring', { part: a.part?.name ?? null });
         setRing(a.part ? { activityId: currentActivity() ?? '', box: a.part } : null);
         return;
       case 'findParts': {
         void (async () => {
-          const until = Date.now() + PICTURE_WAIT_MS;
+          const t0 = Date.now();
+          const until = t0 + PICTURE_WAIT_MS;
           let img = pictureOf(a.activityId);
           while (!img && Date.now() < until) { await new Promise(r => setTimeout(r, 300)); img = pictureOf(a.activityId); }
           const image = img ? await pictureData(img) : null;
           const reply = image ? await post<{ parts?: PartBox[] }>('/api/lumina/picture-parts', { image, names: a.names }) : null;
-          dispatchRef.current({ on: 'parts', activityId: a.activityId, boxes: reply?.parts ?? [] });
+          const boxes = reply?.parts ?? [];
+          log('parts', { for: a.activityId, asked: a.names, found: boxes.map(b => b.name), picture: Boolean(img), sent: Boolean(image), ms: Date.now() - t0 });
+          dispatchRef.current({ on: 'parts', activityId: a.activityId, boxes });
         })();
         return;
       }
       case 'askMove': {
         const activityId = currentActivity();
         if (!activityId) return;
-        void post<{ result: DirectorMove | null }>('/api/lumina/director', {
+        const t0 = Date.now();
+        void post<{ result: DirectorMove | null; why?: string; usd?: number }>('/api/lumina/director', {
           kind: 'move', topic, activities, activityId, ...(a.waiting ? { waiting: a.waiting } : {}), recent: recentRef.current, said: a.said,
-        }).then(reply => dispatchRef.current({ on: 'move', move: reply?.result ?? null }));
+        }).then(reply => {
+          const move = reply?.result ?? null;
+          log('move', { said: a.said, waiting: a.waiting?.ask ?? null, move: move?.move ?? null, say: move?.say ?? null, to: move && 'activityId' in move ? move.activityId : null,
+            why: move?.why ?? reply?.why ?? 'no reply', usd: reply?.usd ?? null, ms: Date.now() - t0 });
+          dispatchRef.current({ on: 'move', move });
+        });
         return;
       }
       case 'finished':
+        log('finished');
         return;
     }
   }, [activities, spoken, topic]);
@@ -171,13 +188,17 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
 
   // Plan once; a quick hello covers the seconds the plan takes.
   const planRef = useRef<LessonPlan | null>(null);
+  const planLog = useRef<Record<string, unknown> | null>(null);
   const helloSaid = useRef(false);
   const started = useRef(false);
   useEffect(() => {
     let live = true;
-    void post<{ result: LessonPlan | null }>('/api/lumina/director', { kind: 'prepare', topic, gradeLevel, activities }).then(reply => {
+    const t0 = Date.now();
+    void post<{ result: LessonPlan | null; why?: string; usd?: number }>('/api/lumina/director', { kind: 'prepare', topic, gradeLevel, activities }).then(reply => {
       if (!live) return;
       planRef.current = reply?.result ?? plainPlan(activities);
+      planLog.current = { plan: planRef.current, made: reply?.result ? 'director' : `plain (${reply?.why ?? 'no reply'})`, usd: reply?.usd ?? null, ms: Date.now() - t0 };
+      if (aiRef.current.isConnected) log('plan', planLog.current);
       if (aiRef.current.isConnected) begin();
     });
     return () => { live = false; };
@@ -195,6 +216,7 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
   };
   useEffect(() => {
     if (!ai.isConnected) return;
+    if (planLog.current && !started.current) log('plan', planLog.current);
     if (!helloSaid.current && !planRef.current) {
       helloSaid.current = true;
       act({ do: 'say', line: `Hi, I'm Pip! Today we're learning about ${topic}.` });
@@ -215,7 +237,12 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
   }, [ai.isAudioPlaying, spoken]);
 
   // The page the child sees.
-  useEffect(() => { if (ai.activePrimitiveId) dispatchRef.current({ on: 'shown', activityId: ai.activePrimitiveId }); }, [ai.activePrimitiveId]);
+  useEffect(() => {
+    if (!ai.activePrimitiveId) return;
+    log('shown', { shown: ai.activePrimitiveId });
+    dispatchRef.current({ on: 'shown', activityId: ai.activePrimitiveId });
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ai.activePrimitiveId]);
 
   // An activity's own task done.
   const reported = useRef(new Set<string>());
@@ -224,6 +251,7 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
     for (const section of sections) {
       if (!reported.current.has(section.instanceId) && isSectionDone(section, ids)) {
         reported.current.add(section.instanceId);
+        log('task-done', { done: section.instanceId });
         dispatchRef.current({ on: 'taskDone', activityId: section.instanceId });
       }
     }
@@ -243,7 +271,12 @@ export const LessonDirector: React.FC<{ sections: OrderedComponent[]; topic: str
       const x = (e.clientX - r.left) / r.width;
       const y = (e.clientY - r.top) / r.height;
       if (x < 0 || x > 1 || y < 0 || y > 1) return;
+      const before = stateRef.current;
       dispatchRef.current({ on: 'tap', activityId, x, y });
+      const after = stateRef.current;
+      const judged = after !== before && after.phase === 'answer';
+      log('tap', { x: Math.round(x * 100) / 100, y: Math.round(y * 100) / 100, asked: before.plan?.activities[before.index]?.points[before.point]?.part ?? null,
+        judged: judged ? (after.after === 'nextPoint' ? 'right' : 'miss') : 'not asking' });
     };
     document.addEventListener('pointerdown', onTap, true);
     return () => document.removeEventListener('pointerdown', onTap, true);
