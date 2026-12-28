@@ -17,7 +17,8 @@ interface LessonWorkspaceContextValue {
   runtime: LiveLessonRuntime;
   items: Map<string, LessonWorkspaceItem>;
   activeId: string | null;
-  focus: (id: string) => void;
+  /** The section the tutor and the workspace attend to; null when a session has none on the board. */
+  focus: (id: string | null) => void;
   /** The learner's Try again / Next challenge on a checked item, through the lesson's own transport. */
   learnerProgress: (type: 'advance' | 'retry', quiet?: boolean) => void;
   /** LA-15: the lesson facts a demonstration is authored against, per section. Absent = no demonstrations. */
@@ -143,11 +144,14 @@ function LessonWorkspaceBridge({ handler, progress }: {
   const [ready, setReady] = useState(0);
   const [closed, setClosed] = useState(0);
   // Recreate on a focus or connection boundary: late feedback belongs to the old turn.
+  // No section on the board: one that was left must not move itself on, or have its next task said over the lesson.
+  const nothingShown = host.activeId === null && host.items.size > 0;
   useLayoutEffect(() => {
+    if (nothingShown) return;
     const current = new RuntimeTransport(host.runtime, message => aiRef.current.sendActivityMessage(message));
     transport.current = current;
     return () => { current.close(); transport.current = null; };
-  }, [host.runtime, host.activeId, ai.isConnected, ready, closed]);
+  }, [host.runtime, host.activeId, nothingShown, ai.isConnected, ready, closed]);
   useLayoutEffect(() => {
     handler.current = event => {
       const t = transport.current;
