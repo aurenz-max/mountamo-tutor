@@ -28,7 +28,7 @@ def _submit(own_skill):
         setattr(getattr(competency, name), call, movers[name])
     competency.mastery_lifecycle_engine.update_global_pass_rate = AsyncMock()
     movers["competency"] = firestore.apply_competency_eval
-    service = SubmissionService(review_service=None, competency_service=competency, firestore_service=None,
+    service = SubmissionService(review_service=None, competency_service=competency, firestore_service=firestore,
                                 curriculum_mapping_service=mapper)
     submission = ProblemSubmission(
         subject="auto", skill_id="free-form", subskill_id="free-form", canvas_used=False,
@@ -59,3 +59,10 @@ def test_other_free_form_work_is_still_mapped_and_counted():
     mapper.resolve_by_retrieval.assert_awaited_once()
     assert firestore.save_attempt.await_args.kwargs["subskill_id"] == "S-1"
     assert [name for name, m in movers.items() if not m.await_count] == []
+
+
+def test_the_review_is_saved_to_firestore_with_its_attempt():
+    """There is no CosmosDB service here: the save must not depend on it."""
+    _, firestore, _, _ = _submit(own_skill=False)
+    review = firestore.save_problem_review.await_args.kwargs
+    assert review["attempt_id"] and review["attempt_id"] == firestore.save_attempt.await_args.kwargs["attempt_id"]

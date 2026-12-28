@@ -251,7 +251,8 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
 
   // Perched speech is transient: a bubble parked over the card's header forever
   // would just be occlusion. It opens while Pip works, then lingers long enough
-  // to be read. (The dock has room to keep the last line up indefinitely.)
+  // to be read. The dock and a picture's own panel for Pip have room, so her last line stays up there: an empty panel
+  // left the child with nothing between her lines (Chris, 2026-12-28).
   const [speechLive, setSpeechLive] = useState(false);
   useEffect(() => {
     if (isAIResponding || isAudioPlaying || studentTalking) {
@@ -413,7 +414,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
   return (
     <>
       {surface && <LiveSurfaceActor surface={surface} mood={mood}
-        onPoke={handlePoke} speech={speechLive ? bubbleText : null} />}
+        onPoke={handlePoke} speech={speechLive ? bubbleText : isConnected ? lastAssistant ?? null : null} />}
       {/* ── PERCHED: Pip rides the active card's rim ───────────────────────
           The wrapper is anchored at the rim point and its contents grow up and
           to the LEFT (-translate-*-full), so speech fills the empty band above

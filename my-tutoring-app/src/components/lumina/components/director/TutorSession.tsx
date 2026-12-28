@@ -32,6 +32,8 @@ import { taskLine } from '../live-activity/runtime/contract';
 import { lessonPrimitiveContext } from '../live-activity/lessonWorkspacePlan';
 import { PipCharacter } from '../PipCharacter';
 import { useActivityNotes } from './useActivityNotes';
+import { boardTask } from './readyLines';
+import { useReactionLog } from './useReactionLog';
 import { usePipScene } from '../../pip/PipSurfaceContext';
 
 /** The director runs lessons unless switched off: `?director=off` or localStorage `lumina.director=off`. */
@@ -177,6 +179,7 @@ export const TutorSession: React.FC<{
     aiRef.current.sendActivityMessage({ type: 'director_event', event, activityId: currentActivity(), phase: stateRef.current.phase, ...fields });
   const remember = (line: string) => { recentRef.current = [...recentRef.current, line].slice(-8); };
 
+  const reaction = useReactionLog(ai.isAudioPlaying, log);
   // The activity on the board tells the tutor what happens in it, and Pip says it: on the child's turn only, since at any
   // other time the runner has a line of its own going.
   useActivityNotes({
@@ -186,7 +189,9 @@ export const TutorSession: React.FC<{
       return a ? { instanceId: a.id, kind: a.kind, title: a.title } : null;
     },
     hasBoss: id => Boolean(workspace?.items.has(id)),
-    task: id => { const s = workspace?.runtime.getSnapshot(); return s?.instanceId === id && s.task ? taskLine(s.task).say : undefined; },
+    task: id => boardTask(workspace?.runtime.getSnapshot(), id),
+    subscribeTask: workspace?.runtime.subscribe,
+    answered: () => reaction.owed(),
     reopen: () => workspace?.learnerProgress('retry', true),
     gradeLevel, recent: () => recentRef.current, log,
     say: (line, still, answer) => {

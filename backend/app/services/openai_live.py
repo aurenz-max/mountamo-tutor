@@ -99,6 +99,8 @@ DECLINE_WAIT_S = 3.0
 
 # A praise stopped before this much of it, and before half of it, was not heard.
 PRAISE_HEARD_MS = 2500
+# Under the lesson director, a line this much heard before a sound cut it off has been said; less, and it is said again.
+CUT_LINE_HEARD = 0.7
 # OpenAI starts its reply to the child well within this. If it has not, an owed line is asked for here.
 OWED_WAIT_S = 1.5
 
@@ -204,7 +206,12 @@ def turn_detection(realtime_input_config: Any, listen_only: bool = False) -> Opt
     """None when the client brackets each turn itself. LUMINA_OPENAI_TURNS hands every session's turns to OpenAI instead.
     `listen_only`: the child's turn is heard and written down, and nothing answers it on its own (the lesson director answers)."""
     found = _turn_detection(realtime_input_config)
-    return {**found, "create_response": False, "interrupt_response": True} if found and listen_only else found
+    if not found or not listen_only:
+        return found
+    # Nothing answers by itself here, so a turn closed a little early costs nothing, and one closed late is silence: "auto" waited
+    # 5.7 s after a child's last word (2026-12-28). "high" waits two seconds at the most.
+    quick = {"eagerness": settings.LUMINA_OPENAI_DIRECTED_EAGERNESS} if found["type"] == "semantic_vad" else {}
+    return {**found, **quick, "create_response": False, "interrupt_response": True}
 
 
 def _turn_detection(realtime_input_config: Any) -> Optional[Dict[str, Any]]:
@@ -300,6 +307,7 @@ class OpenAILiveSession:
         self.mine = False                      # the running response was asked for here, not started by OpenAI
         self.owed: Optional[Dict[str, str]] = None   # an `alone` line asked for and not heard yet
         self.line: Optional[Dict[str, str]] = None   # the `alone` line of the newest reply, None for a reply of OpenAI's own
+        self.cut_off: Optional[Dict[str, str]] = None  # listen_only: a line the child's sound cut off, until their words are in
         self.replaced = False                  # OpenAI's reply to this turn was already dropped for the owed line
         self.owed_timer: Optional[asyncio.TimerHandle] = None
         self.stopped: set = set()              # responses reported as interrupted; their leftovers are dropped
@@ -416,6 +424,22 @@ class OpenAILiveSession:
                 self.active, self.alone = None, self.owed
                 await self._respond()
 
+    def _line_cut(self) -> None:
+        """Under the director every line is the lesson: one cut off by a noise is said again (`_words_in`). One nearly over is not."""
+        heard = (time.monotonic() - self.item_started) * 1000 if self.item else 0.0
+        if self.listen_only and self.line and (self.active or heard < self.item_ms * CUT_LINE_HEARD):
+            self.cut_off = self.line
+
+    async def _words_in(self, text: str) -> None:
+        cut, self.cut_off = self.cut_off, None
+        if cut and not text and not self.speaking:
+            async with self.lock:
+                if self.active or self.wanted or time.monotonic() < self.plays_until:
+                    return
+                self.note("openai-line-again")
+                self.alone = cut
+                await self._respond()
+
     def _praise_missed(self) -> None:
         """Called when a line is cut off. The copy that is owed has no `praise`, so a child who keeps talking hears it once more at most."""
         heard = (time.monotonic() - self.item_started) * 1000
@@ -494,7 +518,8 @@ class OpenAILiveSession:
         self._deliver(_server(interrupted=True))
 
     async def send_realtime_input(self, *, text: Optional[str] = None, audio: Any = None, activity_start: Any = None, activity_end: Any = None,
-                                  video: Any = None, blip: bool = False, alone: Optional[Dict[str, str]] = None) -> None:
+                                  video: Any = None, blip: bool = False, alone: Optional[Dict[str, str]] = None, cut_in: bool = False) -> None:
+        """`cut_in`: this text's line also stops one that is finished here and still playing there."""
         async with self.lock:
             if video is not None:
                 await self._look(video)
@@ -502,13 +527,20 @@ class OpenAILiveSession:
             if text is not None:
                 if self.active:
                     await self._stop_speaking()
-                self.alone = alone
+                elif cut_in and time.monotonic() < self.plays_until:
+                    await self._stop_playing()
+                self.alone, self.cut_off = alone, None
                 self._remember("user", text)
                 await self._update_notes()
                 await self._message("user", text)
                 await self._respond()
             elif not self.manual and (activity_start is not None or activity_end is not None):
                 # OpenAI finds the turns. The client's detector drives its screen, and has a say in stopping a line (`_talked_over`).
+                if activity_end is not None and self.client_opened is not None:
+                    # Says whether a press nobody answered was the child or the room.
+                    most, loud_ms, _ = self._loud(self.client_opened - 0.5, self.client_opened - 0.5)
+                    self.note("client-mic", ms=round((time.monotonic() - self.client_opened) * 1000), loudest=round(most, 4),
+                              loud_ms=round(loud_ms), openai_open=self.opened is not None)
                 self.client_opened = time.monotonic() if activity_start is not None else None
             elif activity_start is not None:
                 self.speaking, self.turn_ms, self.up, self.levels = True, 0.0, Upsampler(), []
@@ -572,6 +604,7 @@ class OpenAILiveSession:
     async def _stop_playing(self) -> None:
         """The reply is finished here and still playing there: silence the rest, and cut it from the model's memory."""
         self._praise_missed()
+        self._line_cut()
         self.note("openai-talked-over", unplayed_ms=round((self.plays_until - time.monotonic()) * 1000))
         self.plays_until = 0.0
         self._hold_turn(False)
@@ -790,6 +823,7 @@ class OpenAILiveSession:
                 if self.active and self.active not in self.stopped:
                     if self.voiced:
                         self._praise_missed()
+                    self._line_cut()
                     self.stopped.add(self.active)
                     self._interrupted()
                 if not (settings.LUMINA_OPENAI_TALK_OVER and self.plays_until > self.opened):  # else it plays on until `_talked_over`
@@ -828,6 +862,7 @@ class OpenAILiveSession:
                 self._remember("user", text)
                 self._deliver(_server(input_transcription=N(text=text, finished=True)))
                 self._release()
+                await self._words_in(text)
         elif kind == "error":
             await self._error(e.get("error") or {})
 

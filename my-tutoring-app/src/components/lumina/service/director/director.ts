@@ -64,6 +64,8 @@ The child just said something. Decide the one next move:
   nothing: never call those right.
 - next: they want to move on, or the activity is done; say one short line, and the app goes on with the plan.
 - go_to: they ask for a different activity of the lesson by what it shows; say one short line.
+When handTask is set, that is what the child has been asked to do with their hands, and only doing it counts. When their words answer it, do not
+say whether they are right: be glad they told you, and invite them to do it ("Ooh, you have an idea! Tap it and let's see!").
 When choices are set, the child is choosing where to go: words that pick one ("the bucket one!", "the second", "trucks") get go_to
 its activityId and one short line that starts on it. Words that pick none get answer, asking again which one.
 When pickedWonder is set, the child did not speak: they tapped an "I wonder" card at the start of the lesson. Answer with go_to the
@@ -127,6 +129,8 @@ export interface MoveRequest {
   said: string;
   /** The "I wonder" card the child tapped at the start, instead of words: the director goes to the activity that answers it. */
   pickedWonder?: string;
+  /** The activity's own task, done by hand: words never finish it, so they are never called right. */
+  handTask?: string;
   /** What the child can pick right now (the wonder cards, or the parts left on the map): words that pick one go there. */
   choices?: { activityId: string; label: string }[];
 }
@@ -179,9 +183,10 @@ export async function nextMove(req: MoveRequest, signal?: AbortSignal): Promise<
     // A wonder is matched against what each activity teaches, so the director sees the content of each.
     activities: req.activities.map(a => (req.pickedWonder ? { id: a.id, title: a.title, content: a.content.slice(0, 600) } : { id: a.id, title: a.title })),
     onScreen: on ? { id: on.id, title: on.title, content: on.content } : null, waiting: req.waiting ?? null,
-    ...(req.choices?.length ? { choices: req.choices } : {}),
+    ...(req.handTask ? { handTask: req.handTask } : {}), ...(req.choices?.length ? { choices: req.choices } : {}),
     recent: req.recent.slice(-8), ...(req.pickedWonder ? { pickedWonder: req.pickedWonder } : { childSaid: req.said }) });
   const problems = (a: unknown) => [...moveProblems(a, req.activities, !!req.waiting),
+    ...(req.handTask && PRAISE.test(String((a as { say?: unknown })?.say ?? '')) ? ['handTask is done by hand: do not say their words are right, invite them to do it'] : []),
     ...(req.pickedWonder && (a as { move?: unknown })?.move !== 'go_to' ? ['a picked wonder is answered with go_to the activity that answers it'] : [])];
   const reply = await run<DirectorMove>('DirectorMove', MOVE_RULES, start, MOVE_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 12_000, signal);
@@ -307,4 +312,90 @@ export async function sayForNotes(req: NoteRequest, signal?: AbortSignal): Promi
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
   if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };
   return reply;
+}
+
+const READY_MAX_WORDS = 18;
+const READY_RULES = `A child of about five who cannot read has a task in front of them and has not answered yet. You write now what Pip (the voice tutor)
+will say the moment they answer, so she never keeps them waiting. The activity judges the answer; you only word both cases. She says the
+line word for word.
+- right: said when they get it. Start with praise that fits ("Yes! Great job!"), then name what they got right in the task's own idea in a few
+  words ("The bucket scoops the dirt!", never "You picked the right one"). Say only what is surely true from
+  the task, answer and shown (what is on the board). For a true or false one, name the true fact shown gives ("An excavator rolls on tracks!"); when nothing
+  shown settles it, praise how they looked or thought and say nothing about which answer it was.
+- wrong: said when they miss. Start with "Not quite", then one short hint about THIS task that sends them back to look, and invite another try.
+  Never say or give away the answer, never praise. For a true or false one, never speak of its sentence as if it were so ("Look at the wheels" when
+  it has none): send them to the part to look at ("Look under it. What does it roll on?"). When missed is there, it is what they just did: hint from that ("You put one chick. We need two!"),
+  a different way from what recent already said.
+- taps: when there are named things to tap (choices, or what shown lists): for up to six that are surely not the answer, by the exact name, the line for tapping it by mistake: say what it is, with one thing it is
+  for, then the task again in its own words (task "Tap the bucket.": "That's the cab, where the driver sits. Tap the bucket!"; task "Which part
+  scoops the dirt?": "That's the cab, where the driver sits. Which part scoops the dirt?"). Never name the answer the task leaves for them to find. Leave out the answer, and any you are not sure of.
+Each line is one or two short, warm sentences, at most ${READY_MAX_WORDS} words, about the thing itself. No question except the task's own. Never talk about the
+app, the screen, sections, activities or buttons, and never ask for anything the task does not ask. End by calling ready.`;
+
+const READY_DECL: FunctionDeclaration = {
+  name: 'ready',
+  description: "Pip's lines for the child's next answer.",
+  parameters: S('OBJECT', { required: ['right', 'wrong'], properties: {
+    right: line('Said when the answer is right'),
+    wrong: line('Said when it is not'),
+    taps: S('ARRAY', { items: S('OBJECT', { required: ['name', 'line'], properties: { name: line('The thing, by its exact name'), line: line('Said when it is tapped by mistake') } }) }),
+  } }) as FunctionDeclaration['parameters'],
+};
+
+export interface ReadyRequest {
+  gradeLevel?: string;
+  activity: { kind: string; title: string };
+  /** What the child was just asked, as Pip says it, or the activity's note about it. */
+  task: string;
+  answer?: string;
+  /** What there is to tap, by name. */
+  choices?: string[];
+  /** What the child did when they just missed this task. */
+  missed?: string;
+  /** What the activity says is on its board. */
+  shown?: string;
+  recent: string[];
+}
+export interface ReadyLines { right: string; wrong: string; taps?: { name: string; line: string }[] }
+
+/** "Tap the bucket!" after a wrong tap on "Which part scoops the dirt?" is the answer (lab run, 12-28): a line sends the child only to what the task names. */
+const SENDS_TO = /\b(?:tap|find|touch|pick|choose) the ([a-z]+)/gi;
+const NO_NAME = new Set(['one', 'ones', 'part', 'parts', 'thing', 'things', 'picture', 'pictures', 'machine', 'place', 'spot', 'right', 'other', 'word', 'number', 'shape', 'answer']);
+const givesAway = (said: string, task: string): string | undefined =>
+  Array.from(said.matchAll(SENDS_TO), m => m[1].toLowerCase()).find(w => !NO_NAME.has(w) && !new RegExp(`\\b${w}\\b`, 'i').test(task));
+
+export function readyProblems(lines: unknown, req: Pick<ReadyRequest, 'task' | 'answer' | 'choices'>): string[] {
+  const p = lines as Partial<ReadyLines> | null;
+  if (!p || typeof p !== 'object') return ['send the lines'];
+  const out = [...lineProblems(p.right, 'right', { question: 'none', max: READY_MAX_WORDS }), ...lineProblems(p.wrong, 'wrong', { question: 'any', praise: false, max: READY_MAX_WORDS })];
+  if (typeof p.right === 'string' && !PRAISE.test(p.right)) out.push('right must start with praise');
+  const plain = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
+  const answer = plain(req.answer ?? '');
+  // An answer the task already names ("Tap the bucket") is no secret.
+  if (answer.trim() && typeof p.wrong === 'string' && plain(p.wrong).includes(answer) && !plain(req.task).includes(answer)) out.push('wrong gives the answer away');
+  const away = typeof p.wrong === 'string' ? givesAway(p.wrong, req.task) : undefined;
+  if (away) out.push(`wrong sends the child to the ${away}, which the task does not name`);
+  if (p.taps !== undefined && !Array.isArray(p.taps)) out.push('taps must be a list');
+  for (const t of Array.isArray(p.taps) ? p.taps : []) {
+    if (!t || typeof t.name !== 'string' || !t.name.trim() || (req.choices && !req.choices.includes(t.name))) out.push(`taps: name must be one of the things there${req.choices ? `, exactly: ${req.choices.join(', ')}` : ''}`);
+    else if (givesAway(String(t.line ?? ''), req.task)) out.push(`taps ${t.name} gives the answer away: end with the task in its own words`);
+    else out.push(...lineProblems(t.line, `taps ${t.name}`, { question: 'any', praise: false, max: READY_MAX_WORDS }));
+  }
+  return out;
+}
+
+/**
+ * What Pip will say to the child's next answer, written before it (Chris, 2026-12-28: "you may have too tight a requirement that pip
+ * waits to hear from the agent before responding"). Written after the answer, her words took 1.9 seconds. The agent still writes
+ * every word and decides where the lesson goes; it is just not in the path of the reaction.
+ */
+export async function readyLines(req: ReadyRequest, signal?: AbortSignal): Promise<DirectorReply<ReadyLines>> {
+  const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), activity: req.activity, task: req.task, ...(req.answer ? { answer: req.answer } : {}),
+    ...(req.choices?.length ? { choices: req.choices } : {}), ...(req.shown ? { shown: req.shown } : {}), ...(req.missed ? { missed: req.missed } : {}), recent: req.recent.slice(-6) });
+  const reply = await run<ReadyLines>('DirectorReady', READY_RULES, start, READY_DECL, a => readyProblems(a, req), process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
+  if (!reply.result) return reply;
+  // One bad tap line does not cost the child the rest.
+  const { right, wrong, taps } = reply.result;
+  const kept = (Array.isArray(taps) ? taps : []).filter(t => !readyProblems({ right, wrong, taps: [t] }, req).length);
+  return readyProblems({ right, wrong }, req).length ? { result: null, why: 'no answer' } : { ...reply, result: { right, wrong, ...(kept.length ? { taps: kept } : {}) } };
 }

@@ -8,6 +8,7 @@ import type { KnownMiss } from '../../../components/live-activity/runtime/spoken
 import type { SpokenKey } from '../../../components/live-activity/spokenKey';
 import type { PictureCardChallenge, PictureCardData, PictureCardThing } from './PictureCard';
 import type { PictureCardMiss } from './pictureCard.card';
+import { viewedThing } from '../../../things/views';
 
 export const pictureCardMatches = (c: PictureCardChallenge, picked: string) => c.answer === picked;
 
@@ -42,6 +43,7 @@ export function pictureCardScene(data: PictureCardData, c: PictureCardChallenge,
   return { objects: [], facts: {
     kind: c.type,
     drawing: c.type === 'find_thing' ? `Drawings of: ${data.things.map(t => t.name).join(', ')}` : `A drawing of the ${thing.name}`,
+    ...(c.type !== 'name_part' && c.type !== 'find_thing' ? { canTap: (viewedThing(thing.id)?.views.parts?.labels ?? []).map(l => l.name).join(', ') } : {}),
     ...(view.found.length ? { namedSoFar: view.found.join(', ') } : {}),
     ...(c.type === 'name_part' ? { lit: 'One part of the drawing is lit; its name is not on screen.' } : { learnerWork: describePictureCardPick(view.picked) }),
     constraints: c.type === 'name_part' ? 'The learner says the name. Never say the lit part\'s name before they answer.'
