@@ -167,8 +167,11 @@ export class RuntimeTransport {
       this.send({ type: 'text', scripted: false, content: held.content });
   }
   async command(input: unknown): Promise<void> { await this.dispatch(input); }
-  /** Explicit learner recovery uses the same scoped capability and visible receipt. */
-  async learnerProgress(type: 'advance' | 'retry') {
+  /**
+   * Explicit learner recovery uses the same scoped capability and visible receipt. `quiet`: a director session reopens a
+   * missed task itself once Pip has spoken to it, so there is nothing to tell her.
+   */
+  async learnerProgress(type: 'advance' | 'retry', quiet = false) {
     const s = this.runtime.getSnapshot();
     const input = { type, itemId: s.task?.itemId ?? null, phase: s.task?.phase ?? null, revision: s.revision, runtimeStatus: s.status };
     const log = (status: string, reason?: string, result?: unknown) =>
@@ -184,10 +187,10 @@ export class RuntimeTransport {
     const next = this.runtime.getSnapshot();
     const tellsTutor = status === 'visible' && !this.closed && next.status === 'active' && next.task?.phase === 'working';
     log(status ?? 'dropped', receipt?.reason, { itemId: next.task?.itemId ?? null, phase: next.task?.phase ?? null,
-      runtimeStatus: next.status, revision: next.revision, tutorToldNextTask: tellsTutor });
+      runtimeStatus: next.status, revision: next.revision, tutorToldNextTask: tellsTutor && !quiet });
     // The learner pressed the button and is waiting on the new task: the tutor's unfinished sentence is about the old
     // one, so this cuts in (PRINCIPLES.md 3: the button works while the tutor talks).
-    if (tellsTutor) this.send({ type: 'text', scripted: false, interrupt: true, ...(type === 'advance' ? taskLine(next.task) : {}),
+    if (tellsTutor && !quiet) this.send({ type: 'text', scripted: false, interrupt: true, ...(type === 'advance' ? taskLine(next.task) : {}),
       content: type === 'advance' ? `The learner opened the next task. It is on screen. ${poseTask(next.task)}`
         : 'The learner chose to try this task again.' });
   }

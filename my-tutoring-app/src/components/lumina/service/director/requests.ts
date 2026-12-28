@@ -1,5 +1,6 @@
-import type { MoveRequest, PrepareRequest, SpokenAnswerRequest } from './director';
+import type { MoveRequest, NoteRequest, PrepareRequest, SpokenAnswerRequest } from './director';
 import type { DirectorActivity } from './plan';
+import type { LeaveRequest } from './beta/leave';
 import type { LinesRequest, PieceRequest } from './beta/tutorAgent';
 
 const str = (v: unknown, max: number) => typeof v === 'string' && v.length <= max;
@@ -41,7 +42,7 @@ export function validPieceRequest(v: unknown): v is PieceRequest {
 export function validLinesRequest(v: unknown): v is LinesRequest {
   const r = v as Partial<LinesRequest>;
   return !!r && str(r.topic, 500) && str(r.gradeLevel, 40) && !!r.objective && str(r.objective.id, 200) && str(r.objective.text, 600)
-    && !!r.piece && str(r.piece.componentId, 80) && str(r.piece.evalMode, 80) && str(r.piece.title, 200) && str(r.piece.intent, 600)
+    && !!r.piece && str(r.piece.componentId, 80) && str(r.piece.evalMode, 80) && str(r.piece.title, 200) && str(r.piece.intent, 600) && (r.piece.how === undefined || str(r.piece.how, 600))
     && str(r.content, 6000) && (r.afterMiss === undefined || typeof r.afterMiss === 'boolean');
 }
 
@@ -49,4 +50,23 @@ export function validLinesRequest(v: unknown): v is LinesRequest {
 export function validSpokenAnswerRequest(v: unknown): v is SpokenAnswerRequest {
   const r = v as Partial<SpokenAnswerRequest>;
   return !!r && (r.gradeLevel === undefined || str(r.gradeLevel, 80)) && str(r.task, 1500) && str(r.heard, 2000) && (r.expectedAnswer === undefined || str(r.expectedAnswer, 2000));
+}
+
+/** What an activity just told the tutor, to be turned into Pip's line (`sayForNotes`). */
+export function validNoteRequest(v: unknown): v is NoteRequest {
+  const r = v as Partial<NoteRequest>;
+  return !!r && (r.gradeLevel === undefined || str(r.gradeLevel, 80)) && !!r.activity && str(r.activity.kind, 80) && str(r.activity.title, 300)
+    && Array.isArray(r.notes) && r.notes.length >= 1 && r.notes.length <= 6 && r.notes.every(n => str(n, 2000))
+    && (r.task === undefined || str(r.task, 600))
+    && (r.answer === undefined || r.answer === 'right' || r.answer === 'wrong')
+    && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600));
+}
+
+/** Whether to stay on the board or move on (`beta/tutorAgent.ts`, `decideLeave`). */
+export function validLeaveRequest(v: unknown): v is LeaveRequest {
+  const r = v as Partial<LeaveRequest>;
+  const list = (x: unknown, n: number) => Array.isArray(x) && x.length <= n && x.every(i => str(i, 600));
+  return !!r && str(r.topic, 500) && str(r.gradeLevel, 80) && str(r.objective, 600) && str(r.board, 1000) && list(r.did, 30) && list(r.left, 30)
+    && (r.asked === undefined || str(r.asked, 400)) && [r.quietSeconds, r.boardSeconds].every(n => typeof n === 'number' && Number.isFinite(n))
+    && (r.next === undefined || str(r.next, 300)) && list(r.recent, 20);
 }

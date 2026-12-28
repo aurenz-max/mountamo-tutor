@@ -3,8 +3,9 @@ import type { FunctionDeclaration } from '../aiProvider/aiTypes';
 import { runAsk } from '../agent-kit/askLoop';
 import { aiAllowed } from '../aiProvider/router';
 import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../spend/spendMeter';
-import { lessonPlanProblems, lineProblems, repairPlan, moveProblems, MAX_WORDS, type DirectorActivity, type DirectorMove, type LessonPlan } from './plan';
+import { lessonPlanProblems, lineProblems, repairPlan, moveProblems, MAX_WORDS, PRAISE, type DirectorActivity, type DirectorMove, type LessonPlan } from './plan';
 import type { LessonStage } from './stage';
+import { noteVerdict } from './praise';
 
 /**
  * The lesson director: the part of a Live lesson that decides. It plans the lesson once at the start (what to teach in each
@@ -221,6 +222,81 @@ export async function replyToSpokenAnswer(req: SpokenAnswerRequest, signal?: Abo
   const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), question: req.task, ...(req.expectedAnswer !== undefined ? { expectedAnswer: req.expectedAnswer } : {}), childSaid: req.heard });
   const problems = (a: unknown) => lineProblems((a as { line?: unknown })?.line, 'line', { question: 'any' });
   const reply = await run<{ line: string }>('DirectorSpoken', SPOKEN_RULES, start, SPOKEN_DECL, problems,
+    process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
+  if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };
+  return reply;
+}
+
+/** A true-or-false sentence or a question with its choices needs a little more room than one of Pip's own lines. */
+export const NOTE_MAX_WORDS = 42;
+
+const NOTE_RULES = `A child of about five who cannot read is working on an activity, and the activity has just sent notes about what
+happened. The notes were written for a tutor: take the facts from them, and never say their instructions, tags or names. You write
+the one thing Pip (the voice tutor) says now, which she says word for word. Shown as notes, oldest first:
+- A question, check or task has just come up: introduce it in a few words, ask it in full in short plain words that keep its meaning,
+  and say how to answer it ("Here's a true or false one. A backhoe has two buckets. Is that true, or false? Tap one!"). Never hint at the answer.
+  When the child also just tapped something, the question comes first: leave the rest out.
+- The child's answer was right: start with praise that fits ("Yes! Great job!"), then name what they got right in the
+  task's own idea, in a few words ("The excavator has the long arm!", never "You picked the right one").
+  Never say a false thing: when they rightly said no, false or thumbs down, the sentence they judged is NOT true, so say so ("Yes! Great job! A
+  backhoe does not have tracks!").
+- The answer was right AND the next question has come up: both, in one line: two or three words of praise, then the next question asked in full
+  and how to answer it ("Yes! Great job! Next one: a backhoe digs with its front bucket. Thumbs up or thumbs down?").
+- The answer was wrong: start with "Not quite", give one short hint about THIS task that sends the child back to look, and
+  invite another try. task is what they were asked: hint from it and from what the notes say they did (asked for two chicks, put one: "Not quite.
+  Count the chicks. We need two!"). Use its words for things, not the notes'. Never say or
+  give away the answer, even when a note has it. Never praise.
+- The child tapped or opened something to learn about it: teach one real thing about it in one short sentence, naming it. When a note says
+  what to tap next, end by inviting that.
+- The note asks for something to be read aloud: say those words, shortened only if they are too long.
+- The activity has just opened: one short line that tells the child what to do first.
+- The child has stopped partway: one short, kind nudge toward what they are doing.
+- Everything is finished, or a note only reports a setting or a step that needs no words: "" (the lesson goes on by itself).
+At most ${NOTE_MAX_WORDS} words, fewer whenever that is enough: one or two short, warm sentences about the thing itself. Never talk
+about the app, the screen, sections, activities or buttons. Never ask the child to point at, find or say anything the notes do not say they can do
+(a request nobody can answer): a note's own suggestion to ask a pointing question is not for you. recent is what was said just before: never say the same thing twice.
+End by calling say.`;
+
+const NOTE_DECL: FunctionDeclaration = {
+  name: 'say',
+  description: 'What Pip says now.',
+  parameters: S('OBJECT', { properties: { line: line("Pip's whole line, or an empty string when nothing needs saying.") }, required: ['line'] }) as FunctionDeclaration['parameters'],
+};
+
+export interface NoteRequest {
+  gradeLevel?: string;
+  /** The activity on the board. */
+  activity: { kind: string; title: string };
+  /** What it just told the tutor, oldest first. */
+  notes: string[];
+  /** What the child was asked to do, as Pip said it, for an activity with a task on the board. */
+  task?: string;
+  /** How the activity judged the child's answer, when there was one. */
+  answer?: 'right' | 'wrong';
+  recent: string[];
+}
+
+/** What is wrong with a line for these notes. A right answer not praised yet must be praised, and a wrong one never is. */
+export function noteLineProblems(said: unknown, req: Pick<NoteRequest, 'notes' | 'answer'>): string[] {
+  const verdicts = req.notes.map(noteVerdict);
+  const wrong = req.answer === 'wrong' || (!req.answer && verdicts.includes(false)), right = !wrong && (req.answer === 'right' || verdicts.includes(true));
+  if (typeof said !== 'string') return ['line must be a string'];
+  if (!said.trim()) return wrong ? ['the answer was wrong: say so kindly and invite another try'] : right ? ['the answer was right: praise it'] : [];
+  const out = lineProblems(said, 'line', { question: 'any', max: NOTE_MAX_WORDS, ...(wrong ? { praise: false } : {}) });
+  if (right && !PRAISE.test(said)) out.push('the answer was right and nobody has said so yet: start with praise');
+  return out;
+}
+
+/**
+ * Under the lesson director Pip is told nothing and says only exact lines, so an activity's own notes (a question came up,
+ * an answer was right) used to be dropped, and every activity that teaches through them was silent (Chris's comparison panel,
+ * 2026-12-28). The director turns them into Pip's line. The activity has already judged the answer; this only words it.
+ */
+export async function sayForNotes(req: NoteRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string }>> {
+  const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), activity: req.activity, ...(req.task ? { task: req.task } : {}), notes: req.notes,
+    ...(req.answer ? { answer: req.answer } : {}), recent: req.recent.slice(-6) });
+  const problems = (a: unknown) => noteLineProblems((a as { line?: unknown })?.line, req);
+  const reply = await run<{ line: string }>('DirectorNote', NOTE_RULES, start, NOTE_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
   if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };
   return reply;

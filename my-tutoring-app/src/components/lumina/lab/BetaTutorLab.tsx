@@ -37,14 +37,12 @@ export default function BetaTutorLab() {
     <LuminaAIProvider>
       <EvaluationProvider sessionId="lab-beta" exhibitId={exhibit.topic} topic={exhibit.topic} gradeLevel="kindergarten" localOnly>
         <ExhibitProvider objectives={exhibit.introBriefing.objectives || []} manifestItems={exhibit.manifest?.layout || []} sections={exhibit.orderedComponents}>
-          <LessonWorkspaceProvider exhibit={exhibit} growing>
-            <StandInVoice>
+          <LessonWorkspaceProvider exhibit={exhibit} growing voice={StandInVoice}>
               <BetaTutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel="kindergarten"
                 subject={exhibit.manifest?.subject} brief={exhibit.introBriefing} objectives={exhibit.tutorBeta.objectives} onPiece={addPiece} />
               <FinishPiece />
               {/* As in the lesson: she is drawn here when an activity has her in its own scene. */}
               <CuratorCompanion barOnly />
-            </StandInVoice>
           </LessonWorkspaceProvider>
         </ExhibitProvider>
       </EvaluationProvider>
