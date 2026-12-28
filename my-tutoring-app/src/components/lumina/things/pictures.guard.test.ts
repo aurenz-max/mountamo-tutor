@@ -24,6 +24,21 @@ const NO_LIBRARY_STEP: Record<string, string> = {
   'primitives/visual-primitives/literacy/InteractiveBook.tsx': 'a page of a story',
 };
 
+/**
+ * Generators that ask the image model on the server, and why. They were outside this guard until 2026-12-28, when a deep dive
+ * showed a pre-reader an author's drawing that mixed a backhoe and an excavator (Chris: "image library only please").
+ */
+const SERVER_NO_LIBRARY_STEP: Record<string, string> = {
+  'service/biology/generate-compare-contrast-with-images.ts': 'the component shows the library drawing when one fits (CompareContrast.tsx)',
+  'service/biology/generate-species-profile.ts': 'the component shows the library drawing when one fits (SpeciesProfile.tsx)',
+  'service/core/deep-dive-agent/agent-deep-dive.ts': 'readers only: a pre-reader gets the walk on the library drawing (walk.ts) or no painted picture (blocks.ts PRE_READER_NO_MADE_PICTURES). OPEN: a reader\'s lesson on a library thing still paints it',
+  'service/core/generate-deep-dive.ts': 'the staged fallback; pre-readers get no hero image, diagram or figure. OPEN for readers, as the agent',
+  'service/core/wonder-walk/agent-wonder-walk.ts': 'OPEN: a which-one stop\'s scene; the cards on it are library pictures',
+  'service/image-comparison/generate-image-comparison.ts': 'a before and after of one scene, drawn from the same picture',
+  'service/image-panel/generate-image-panel.ts': 'OPEN: as ImagePanel.tsx',
+  'service/live-support/generate-support-image.ts': 'a picture of the help the tutor gives, made in the moment',
+};
+
 const files = (dir: string, out: string[] = []): string[] => {
   for (const name of readdirSync(dir)) {
     const path = join(dir, name);
@@ -40,6 +55,12 @@ describe('activities look in the picture library before asking the image model',
   it('every activity that asks for a picture looks in the library first, or says why it cannot', () => {
     const skipping = askers.filter(f => !LIBRARY.test(readFileSync(f, 'utf8')) && !NO_LIBRARY_STEP[rel(f)]).map(rel);
     expect(skipping, 'Look in the library first (LuminaSubjectPicture, useNamedDrawings, drawnThingNamed), or add the file to NO_LIBRARY_STEP with the reason').toEqual([]);
+  });
+
+  it('every generator that asks for a picture is listed with its reason', () => {
+    const askers = files(join(LUMINA, 'service')).filter(f => !rel(f).startsWith('service/pictures/') && /\bdrawPicture\(/.test(readFileSync(f, 'utf8'))).map(rel);
+    expect(askers.filter(f => !SERVER_NO_LIBRARY_STEP[f]), 'Use the library drawing (things/), or list the generator in SERVER_NO_LIBRARY_STEP with the reason').toEqual([]);
+    expect(Object.keys(SERVER_NO_LIBRARY_STEP).filter(f => !askers.includes(f)), 'listed but no longer asks').toEqual([]);
   });
 
   it('lists no activity that has stopped asking, or now looks in the library', () => {

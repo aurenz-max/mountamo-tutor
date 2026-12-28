@@ -54,7 +54,9 @@ export type BlockType =
   // A picture the author drew (kit display), shown to the student and to the author's screenshot alike
   | 'figure'
   // A check on a kit answer surface: tap a part of a display, pick, sort or order cards, build a set, change a display
-  | 'check';
+  | 'check'
+  // One step of a pre-reader's walk through a library drawing: Pip teaches a part while it is lit, then the child taps
+  | 'walk-step';
 
 // ── Base Block Data ─────────────────────────────────────────────────
 export interface BaseBlockData {
@@ -445,6 +447,30 @@ export interface SeeAlsoLink {
   question: string;
 }
 
+/**
+ * One step of the walk-through a pre-reader gets when the lesson's thing is in the drawing library (Chris, 2026-12-28:
+ * "image library only please", "she is not really walking through deep dive, im just clicking next"). Pip says `line`
+ * (teach, then the question) while `lit` glows on the drawing; the child answers by tapping, and code judges the tap.
+ * Every word and shape comes from the library (`things/views.json`, `things/partQuestions.ts`): no model, no drawing made.
+ */
+export interface WalkStepBlockData extends BaseBlockData {
+  blockType: 'walk-step';
+  /** teach: a part is shown and named, then tapped. job: a part already taught is found by what it does. which: tap the thing that has a part. */
+  step: 'teach' | 'job' | 'which';
+  /** The drawing the step is on (library id). On `which`, every drawing shown. */
+  things: string[];
+  /** The part lit while Pip teaches, or null. */
+  lit: string | null;
+  /** What Pip teaches before the question, in the library's words; empty on a step that only asks. */
+  teach: string;
+  /** The question, a direction a pre-reader can act on ("Tap the bucket."). */
+  ask: string;
+  /** The part's name, or on `which` the thing's id. */
+  answer: string;
+  /** The wrong parts (or things) on screen. */
+  others: string[];
+}
+
 export type DeepDiveBlock =
   | HeroImageBlockData
   | KeyFactsBlockData
@@ -470,12 +496,13 @@ export type DeepDiveBlock =
   | ProcessBlockData
   | MisconceptionBlockData
   | FigureBlockData
-  | CheckBlockData;
+  | CheckBlockData
+  | WalkStepBlockData;
 
 // ── Evaluable block type guard ──────────────────────────────────────
 
-export function isEvaluableBlock(block: DeepDiveBlock): block is MultipleChoiceBlockData | FillInBlankBlockData | DiagramBlockData | MiniSimBlockData | PerspectivesBlockData | HypothesisLabBlockData | WorkedExampleBlockData | CheckBlockData {
-  if (block.blockType === 'multiple-choice' || block.blockType === 'fill-in-blank' || block.blockType === 'check') return true;
+export function isEvaluableBlock(block: DeepDiveBlock): block is MultipleChoiceBlockData | FillInBlankBlockData | DiagramBlockData | MiniSimBlockData | PerspectivesBlockData | HypothesisLabBlockData | WorkedExampleBlockData | CheckBlockData | WalkStepBlockData {
+  if (block.blockType === 'multiple-choice' || block.blockType === 'fill-in-blank' || block.blockType === 'check' || block.blockType === 'walk-step') return true;
   if (block.blockType === 'worked-example') return !!(block as WorkedExampleBlockData).tryStep;
   if (block.blockType === 'diagram') return (block as DiagramBlockData).interactionMode === 'label';
   if (block.blockType === 'mini-sim') return !!(block as MiniSimBlockData).prediction;
@@ -527,6 +554,8 @@ export interface DeepDiveData {
   seeAlso?: SeeAlsoLink[];
   /** Set by the agentic author (service/core/deep-dive-agent); absent on the staged pipeline. */
   agentDebug?: DeepDiveAgentDebug;
+  /** A pre-reader's walk through library drawings (`deep-dive-agent/walk.ts`): every block is a `walk-step`. */
+  walk?: { things: string[] };
 
   // Evaluation props (auto-injected by ManifestOrderRenderer)
   instanceId?: string;
