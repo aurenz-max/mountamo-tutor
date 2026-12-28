@@ -33,7 +33,9 @@ already taught gets no points and goes straight to its task. Only name a part th
 - right: yes, plus one line of why or a small new fact. No question;
 - miss: kind, no praise, and the idea again another way ("That's the cab, where the driver sits. The bucket is the big scoop at the end of the arm."). No question.
 Also: open, one line when the activity arrives ("Now let's meet the dump truck!"); handOver, one line before the child does the
-activity's own task when it has one ("Now you try: put the steps in order!"), else "". hello starts the lesson (one line, may ask
+activity's own task when it has one ("Now you try: put the steps in order!"), else "". A curator-brief with "I wonder" cards
+has the task of tapping the card the child wonders about most: its handOver invites that ("Which one do you wonder about? Tap it!"),
+and the app then goes to the activity that answers it. hello starts the lesson (one line, may ask
 the child's name or nothing); bye ends it in one line.
 ${VOICE}
 Plan every activity once, in the order given. End by calling plan.`;
@@ -47,6 +49,9 @@ The child just said something. Decide the one next move:
   nothing: never call those right.
 - next: they want to move on, or the activity is done; say one short line, and the app goes on with the plan.
 - go_to: they ask for a different activity of the lesson by what it shows; say one short line.
+When pickedWonder is set, the child did not speak: they tapped an "I wonder" card at the start of the lesson. Answer with go_to the
+activity whose content best answers that wonder, and a say that starts on the idea at once in one or two short sentences (what the
+wonder is really about, one real detail) and ends by inviting them to look ("Let's find out!"). No question, no praise.
 ${VOICE}
 End by calling move.`;
 
@@ -94,6 +99,8 @@ export interface MoveRequest {
   recent: string[];
   /** What the child just said. */
   said: string;
+  /** The "I wonder" card the child tapped at the start, instead of words: the director goes to the activity that answers it. */
+  pickedWonder?: string;
 }
 
 export type DirectorReply<T> = { result: T; usd: number; seconds: number } | { result: null; why: 'not allowed' | 'daily limit' | 'failed' | 'no answer' };
@@ -136,11 +143,15 @@ export async function prepareLesson(req: PrepareRequest, signal?: AbortSignal): 
 /** The next move after the child spoke. Fast: the child is waiting. */
 export async function nextMove(req: MoveRequest, signal?: AbortSignal): Promise<DirectorReply<DirectorMove>> {
   const on = req.activities.find(a => a.id === req.activityId);
-  const start = JSON.stringify({ topic: req.topic, activities: req.activities.map(a => ({ id: a.id, title: a.title })),
+  const start = JSON.stringify({ topic: req.topic,
+    // A wonder is matched against what each activity teaches, so the director sees the content of each.
+    activities: req.activities.map(a => (req.pickedWonder ? { id: a.id, title: a.title, content: a.content.slice(0, 600) } : { id: a.id, title: a.title })),
     onScreen: on ? { id: on.id, title: on.title, content: on.content } : null, waiting: req.waiting ?? null,
-    recent: req.recent.slice(-8), childSaid: req.said });
-  const reply = await run<DirectorMove>('DirectorMove', MOVE_RULES, start, MOVE_DECL, a => moveProblems(a, req.activities, !!req.waiting),
+    recent: req.recent.slice(-8), ...(req.pickedWonder ? { pickedWonder: req.pickedWonder } : { childSaid: req.said }) });
+  const problems = (a: unknown) => [...moveProblems(a, req.activities, !!req.waiting),
+    ...(req.pickedWonder && (a as { move?: unknown })?.move !== 'go_to' ? ['a picked wonder is answered with go_to the activity that answers it'] : [])];
+  const reply = await run<DirectorMove>('DirectorMove', MOVE_RULES, start, MOVE_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 12_000, signal);
-  if (reply.result && moveProblems(reply.result, req.activities, !!req.waiting).length) return { result: null, why: 'no answer' };
+  if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };
   return reply;
 }

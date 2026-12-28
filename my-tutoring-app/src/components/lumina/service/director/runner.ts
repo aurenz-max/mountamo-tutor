@@ -17,7 +17,7 @@ export type RunnerAction =
   /** Find the boxes of these parts in this activity's picture. */
   | { do: 'findParts'; activityId: string; names: string[] }
   /** Ask the director what to do about what the child said. */
-  | { do: 'askMove'; said: string; waiting?: { ask: string; teach: string; part: string } }
+  | { do: 'askMove'; said: string; waiting?: { ask: string; teach: string; part: string }; pickedWonder?: string }
   | { do: 'finished' };
 
 export type RunnerEvent =
@@ -28,6 +28,8 @@ export type RunnerEvent =
   | { on: 'spoken' }
   | { on: 'tap'; activityId: string; x: number; y: number }
   | { on: 'said'; text: string }
+  /** The child tapped an "I wonder" card on the lesson's opening: the director goes to the activity that answers it. */
+  | { on: 'picked'; activityId: string; text: string }
   | { on: 'move'; move: DirectorMove | null }
   | { on: 'taskDone'; activityId: string };
 
@@ -54,12 +56,14 @@ export interface RunnerState {
   /** What the child does next after the line being said: move to the next point or ask again. */
   after: 'nextPoint' | 'askAgain' | null;
   done: Set<string>;
+  /** Activities the lesson has been to: after a wonder jumps ahead, the lesson comes back for the ones it skipped. */
+  visited: Set<string>;
   /** The page shows this activity. */
   shown: string | null;
 }
 
 export function startRunner(activities: DirectorActivity[]): RunnerState {
-  return { plan: null, activities, index: 0, point: 0, phase: 'waiting', boxes: {}, after: null, done: new Set(), shown: null };
+  return { plan: null, activities, index: 0, point: 0, phase: 'waiting', boxes: {}, after: null, done: new Set(), visited: new Set(), shown: null };
 }
 
 const activityPlan = (s: RunnerState): ActivityPlan | undefined => s.plan?.activities[s.index];
@@ -76,6 +80,7 @@ function arrive(s: RunnerState, lead = ''): [RunnerState, RunnerAction[]] {
   const plan = activityPlan(s);
   if (!plan) return [{ ...s, phase: 'bye' }, [{ do: 'ring', part: null }, { do: 'say', line: [lead, s.plan?.bye].filter(Boolean).join(' ') }]];
   const actions: RunnerAction[] = [{ do: 'ring', part: null }];
+  s = { ...s, visited: new Set(s.visited).add(plan.activityId) };
   if (s.shown !== plan.activityId) actions.push({ do: 'goTo', activityId: plan.activityId });
   const names = plan.points.map(p => p.part);
   if (names.length && !s.boxes[plan.activityId]) actions.push({ do: 'findParts', activityId: plan.activityId, names });
@@ -109,8 +114,13 @@ function lead(line: string, [s, actions]: [RunnerState, RunnerAction[]]): [Runne
   return [s, actions.map((a, j) => (j === i && a.do === 'say' ? { ...a, line: `${line} ${a.line}` } : a))];
 }
 
+/** The next activity not yet visited after this one, then any skipped earlier; past the end when all are visited. */
 function nextActivity(s: RunnerState, lead = ''): [RunnerState, RunnerAction[]] {
-  return arrive({ ...s, index: s.index + 1 }, lead);
+  const all = s.plan?.activities ?? [];
+  const indices = all.map((_, i) => i);
+  const order = indices.filter(i => i > s.index).concat(indices.filter(i => i < s.index));
+  const index = order.find(i => !s.visited.has(all[i].activityId)) ?? all.length;
+  return arrive({ ...s, index }, lead);
 }
 
 function goToActivity(s: RunnerState, activityId: string, lead = ''): [RunnerState, RunnerAction[]] {
@@ -186,6 +196,11 @@ export function step(s: RunnerState, e: RunnerEvent): [RunnerState, RunnerAction
       const point = pointOf(s);
       const waiting = s.phase === 'ask' && point ? { ask: point.ask, teach: point.teach, part: point.part } : undefined;
       return [s, [{ do: 'askMove', said: e.text, ...(waiting ? { waiting } : {}) }]];
+    }
+    case 'picked': {
+      if (!s.plan) return [s, []];
+      const done = new Set(s.done).add(e.activityId);
+      return [{ ...s, done }, [{ do: 'askMove', said: '', pickedWonder: e.text }]];
     }
     case 'move': {
       const m = e.move;
