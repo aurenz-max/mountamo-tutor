@@ -18,5 +18,6 @@ export function validMoveRequest(v: unknown): v is MoveRequest {
   return !!r && str(r.topic, 500) && validActivities(r.activities) && str(r.activityId, 200) && str(r.said, 1000)
     && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600))
     && (r.pickedWonder === undefined || str(r.pickedWonder, 400))
+    && (r.choices === undefined || (Array.isArray(r.choices) && r.choices.length <= 6 && r.choices.every(c => c && str(c.activityId, 200) && str(c.label, 200))))
     && (r.waiting === undefined || (!!r.waiting && str(r.waiting.ask, 400) && str(r.waiting.teach, 400) && str(r.waiting.part, 80)));
 }

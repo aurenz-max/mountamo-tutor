@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useRef, useState, useCallback, useEffect } from 'react';
+import React, { createContext, useContext, useRef, useState, useCallback, useEffect, useMemo } from 'react';
 import AudioCaptureService from '@/lib/AudioCaptureService';
 import { useAudioPlayback } from '@/lib/hooks/useAudioPlayback';
 import { useExhibitContext } from '@/components/lumina/contexts/ExhibitContext';
@@ -1428,6 +1428,16 @@ export const LuminaAIProvider: React.FC<{
       </LiveRuntimeContext.Provider>
     </LuminaAIContext.Provider>
   );
+};
+
+/**
+ * Dev labs only: the context with some fields replaced, for a stand-in voice (the tutor-session lab shows Pip's lines as
+ * captions and never calls the voice model). Everything not replaced is the real provider's.
+ */
+export const LuminaAIOverride: React.FC<{ value: Partial<LuminaAIContextType>; children: React.ReactNode }> = ({ value, children }) => {
+  const real = useContext(LuminaAIContext);
+  const merged = useMemo(() => (real ? { ...real, ...value } : null), [real, value]);
+  return <LuminaAIContext.Provider value={merged}>{children}</LuminaAIContext.Provider>;
 };
 
 /** The context, or null outside a LuminaAIProvider: for a surface that also runs where no lesson is live (a canvas in the tester). */

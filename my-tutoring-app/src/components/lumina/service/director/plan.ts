@@ -42,9 +42,25 @@ export interface ActivityPlan {
   handOver: string;
 }
 
+/** One part of the lesson on the map: a few activities under one plain title ("How the boom works"). */
+export interface MapTile {
+  title: string;
+  activityIds: string[];
+  /** The opening's "I wonder" card (0-based) that leads here, or -1. */
+  wonder: number;
+}
+
 export interface LessonPlan {
   /** The first line of the lesson. */
   hello: string;
+  /** The parts of the lesson, in teaching order: the map the child sees and chooses from. */
+  tiles: MapTile[];
+  /** What's coming: names each part as its tile lights up. */
+  mapLine: string;
+  /** Offers the opening's wonder cards: "Which one do you want to find out first? Tap it, or tell me!" */
+  chooseLine: string;
+  /** Back on the map after a part: offers what is left. */
+  againLine: string;
   activities: ActivityPlan[];
   /** The last line of the lesson. */
   bye: string;
@@ -98,8 +114,10 @@ export function lessonPlanProblems(plan: unknown, activities: readonly DirectorA
     if (!a || typeof a !== 'object') { out.push(`${at} is empty`); return; }
     out.push(...lineProblems(a.open, `${at} open`, { question: 'none', praise: false }));
     const lesson = activities.find(x => x.id === a.activityId);
-    if (lesson?.task) out.push(...lineProblems(a.handOver, `${at} handOver`, { question: 'none', praise: false }));
-    else if (a.handOver && typeof a.handOver === 'string') out.push(...lineProblems(a.handOver, `${at} handOver`, { question: 'none', praise: false }));
+    // A hand-over may ask one question ("Which one do you wonder about? Tap it!"): the planner was told so and the checker
+    // refused it, and the whole first Live plan was thrown away for it (12-28).
+    if (lesson?.task) out.push(...lineProblems(a.handOver, `${at} handOver`, { praise: false }));
+    else if (a.handOver && typeof a.handOver === 'string') out.push(...lineProblems(a.handOver, `${at} handOver`, { praise: false }));
     if (!Array.isArray(a.points) || a.points.length > 4) { out.push(`${at} needs 0 to 4 points`); return; }
     if (!a.points.length && !lesson?.task) out.push(`${at} has no points and no task of its own: teach at least one idea`);
     a.points.forEach((t, j) => {
@@ -113,6 +131,10 @@ export function lessonPlanProblems(plan: unknown, activities: readonly DirectorA
       if (typeof t.teach === 'string' && typeof t.ask === 'string' && echoes(t.teach, t.ask)) out.push(`${pt} ask only repeats the teach line back; ask something the child works out`);
     });
   });
+  out.push(...tileProblems(p, activities));
+  for (const [key, q] of [['mapLine', 'none'], ['chooseLine', 'one'], ['againLine', 'one']] as const) {
+    out.push(...lineProblems((p as Record<string, unknown>)[key], key, { question: q, praise: false }));
+  }
   // Each idea once in the lesson: the same part taught again in a later activity is the repetition a child tunes out.
   const seen = new Map<string, string>();
   p.activities.forEach(a => (Array.isArray(a?.points) ? a.points : []).forEach(t => {
@@ -122,6 +144,73 @@ export function lessonPlanProblems(plan: unknown, activities: readonly DirectorA
     else seen.set(key, a.activityId);
   }));
   return out;
+}
+
+/** The activities a map covers: all but the opening, which is the map's own screen. */
+export const mappedActivities = (activities: readonly DirectorActivity[]) => activities.filter(a => a.kind !== 'curator-brief');
+
+/** 2 to 4 tiles, each activity on exactly one, in lesson order; each wonder card leads to one tile at most. */
+export function tileProblems(p: Partial<LessonPlan>, activities: readonly DirectorActivity[]): string[] {
+  const mapped = mappedActivities(activities).map(a => a.id);
+  if (!mapped.length) return [];
+  if (!Array.isArray(p.tiles) || p.tiles.length < Math.min(2, mapped.length) || p.tiles.length > 4) return ['tiles: 2 to 4 parts of the lesson'];
+  const out: string[] = [];
+  const order = p.tiles.flatMap(t => (Array.isArray(t?.activityIds) ? t.activityIds : []));
+  if (order.join('|') !== mapped.join('|')) out.push(`tiles must cover these activities once each, in this order: ${mapped.join(', ')}`);
+  const wonders = new Set<number>();
+  p.tiles.forEach((t, i) => {
+    if (typeof t?.title !== 'string' || !t.title.trim() || words(t.title) > 5) out.push(`tile ${i + 1} title: two to five plain words`);
+    if (!Array.isArray(t?.activityIds) || !t.activityIds.length) out.push(`tile ${i + 1} has no activities`);
+    if (typeof t?.wonder === 'number' && t.wonder >= 0) {
+      if (wonders.has(t.wonder)) out.push(`wonder ${t.wonder} leads to two tiles`);
+      wonders.add(t.wonder);
+    }
+  });
+  return out;
+}
+
+/** A map made in code: one tile per activity (at most 4, the rest joined to the last). */
+export function plainTiles(activities: readonly DirectorActivity[]): MapTile[] {
+  const mapped = mappedActivities(activities);
+  const tiles: MapTile[] = mapped.slice(0, 4).map(a => ({ title: a.title.split(/\s+/).slice(0, 5).join(' '), activityIds: [a.id], wonder: -1 }));
+  if (mapped.length > 4) tiles[3].activityIds.push(...mapped.slice(4).map(a => a.id));
+  return tiles;
+}
+
+/**
+ * A plan that still fails its checks, made usable: every line that fails is replaced or dropped, so one bad line costs that
+ * line, not the lesson. The first Live plan (12-28) was thrown away whole and the child got "Let's look at <title>." only.
+ */
+export function repairPlan(plan: unknown, activities: readonly DirectorActivity[]): LessonPlan {
+  const p = (plan && typeof plan === 'object' ? plan : {}) as Partial<LessonPlan>;
+  const ok = (line: unknown, opts: Parameters<typeof lineProblems>[2]) => typeof line === 'string' && !lineProblems(line, 'x', opts).length;
+  const seen = new Set<string>();
+  const given = Array.isArray(p.activities) ? p.activities : [];
+  return {
+    hello: ok(p.hello, { question: 'any' }) ? p.hello! : '',
+    tiles: tileProblems(p, activities).length ? plainTiles(activities) : p.tiles!,
+    mapLine: ok(p.mapLine, { question: 'none', praise: false }) ? p.mapLine! : '',
+    chooseLine: ok(p.chooseLine, { question: 'one', praise: false }) ? p.chooseLine! : 'Which one do you want to find out first? Tap it, or tell me!',
+    againLine: ok(p.againLine, { question: 'one', praise: false }) ? p.againLine! : 'What should we look at next? Tap it, or tell me!',
+    bye: ok(p.bye, { question: 'none' }) ? p.bye! : 'Great work today!',
+    activities: activities.map(lesson => {
+      const a = given.find(x => x && typeof x === 'object' && x.activityId === lesson.id);
+      const points = (Array.isArray(a?.points) ? a!.points : []).filter(t => {
+        if (!t || typeof t !== 'object' || typeof t.part !== 'string' || !t.part.trim() || words(t.part) > 5) return false;
+        const key = t.part.toLowerCase().replace(/\b(the|a|an)\b/g, '').trim();
+        const good = ok(t.teach, { question: 'none', praise: false }) && ok(t.ask, { question: 'one', praise: false })
+          && ok(t.right, { question: 'none' }) && ok(t.miss, { question: 'none', praise: false }) && !echoes(t.teach, t.ask) && !seen.has(key);
+        if (good) seen.add(key);
+        return good;
+      }).slice(0, 4);
+      return {
+        activityId: lesson.id,
+        open: ok(a?.open, { question: 'none', praise: false }) ? a!.open : `Let's look at ${lesson.title}.`,
+        points,
+        handOver: ok(a?.handOver, { praise: false }) ? a!.handOver : lesson.task ? 'Now you try!' : '',
+      };
+    }),
+  };
 }
 
 /** "The wheels help it move. What do the wheels do?": the ask is the teach line turned into a question. */
