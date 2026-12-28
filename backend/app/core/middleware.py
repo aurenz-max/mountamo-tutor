@@ -5,6 +5,7 @@ import logging
 
 from ..api.endpoints.auth import verify_firebase_token
 from ..db.cosmos_db import CosmosDBService
+from .off_loop import off_loop
 
 logger = logging.getLogger(__name__)
 
@@ -26,6 +27,7 @@ async def require_auth(firebase_user: dict = Depends(verify_firebase_token)) -> 
     """Basic authentication - just verify token"""
     return firebase_user
 
+@off_loop
 async def get_user_context(
     firebase_user: dict = Depends(verify_firebase_token),
     x_lumina_child: Optional[int] = Header(default=None),

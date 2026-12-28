@@ -217,12 +217,13 @@ export function linesProblems(lines: unknown): string[] {
   if (!lines || typeof lines !== 'object') return ['send the lines'];
   const p = lines as Partial<PieceLines>;
   const out: string[] = [];
+  // The child hears what to do within seconds of the board changing (Chris, 12-28), so what comes before it is short.
   // The child's turn comes after at most about two sentences (Chris's teach-check-apply design, 12-27): the open line is
   // optional, and the idea is one line.
-  if (p.bring !== undefined) out.push(...lineProblems(p.bring, 'bring', { question: 'none' }));
+  if (p.bring !== undefined) out.push(...lineProblems(p.bring, 'bring', { question: 'none', max: 12 }));
   if (p.open !== '') out.push(...lineProblems(p.open, 'open', { question: 'none', praise: false }));
   if (!Array.isArray(p.teach) || p.teach.length !== 1) out.push('teach: exactly one line');
-  else p.teach.forEach((t, i) => out.push(...lineProblems(t, `teach ${i + 1}`, { question: 'none', praise: false })));
+  else p.teach.forEach((t, i) => out.push(...lineProblems(t, `teach ${i + 1}`, { question: 'none', praise: false, max: 18 })));
   out.push(...lineProblems(p.handOver, 'handOver', { question: 'none', praise: false }));
   // The activity asks its own task. A hand-over that asks for something else sends the child looking for it: "Can you find the
   // parts that match?" over a true-or-false panel, "Find the part that carries the dirt" over four job cards (12-28).

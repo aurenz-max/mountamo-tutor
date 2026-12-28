@@ -281,7 +281,14 @@ A green type check is not proof, and neither is a lab page alone. Before you say
 
 The pass bar for a tutoring session (12-28): Pip talks less than 40% of the time; no turn over 30 words; no praise for a
 non-answer; no instructions spoken aloud; no silence over 8 seconds that the child did not cause; no Next button or
-scrolling needed. Measure with `my-tutoring-app/scripts/tutor-talk.mjs` (free).
+scrolling needed. Pip's voice starts within 1 second of a tap and within 2 seconds of the child's last word; the task is said
+as soon as it is on the board. Measure with `my-tutoring-app/scripts/tutor-talk.mjs` (free).
+
+The speed comes from who waits for whom: **no reaction waits for the agent.** The agent writes Pip's replies when a task comes
+up, the activity judges, Pip answers at once, and the agent decides where to go next while she talks.
+
+> "i think you may have too tight a requirement that pip waits to hear from the agent before responding, it feels
+> unnatural." (12-28)
 
 > "i mean literally i have a lesson typed, its not allowing me to click it?" (12-28): a button that was merged but
 > never clicked in the real app.

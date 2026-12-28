@@ -366,7 +366,7 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
       // TUTOR SHAPE (beta): no manifest and no build. The lesson opens on its brief, and the tutor builds each piece
       // as it teaches (`components/director/BetaTutorSession.tsx`).
       if (options.sessionShape === 'tutor') {
-        const opening = openingManifest({ topic, gradeLevel, subject: generatedBrief.subject, title: topic, objectives });
+        const opening = openingManifest({ topic, gradeLevel, subject: generatedBrief.curriculumSubject ?? generatedBrief.subject, title: topic, objectives });
         const data = assembleExhibitFromContent(opening, generatedBrief, new Map());
         setExhibit({ ...data, tutorBeta: { objectives: objectives.map(o => ({ id: o.id, text: o.text, verb: o.verb,
           subskillId: o.subskillId, skillId: o.skillId, grade: (o as { grade?: string }).grade })) } });

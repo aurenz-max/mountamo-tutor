@@ -705,14 +705,13 @@ class CompetencyService:
         logger.info(f"🔍 COMPETENCY_SERVICE: Student: {student_id}, Subject: {subject}, Skill: {skill_id}, Subskill: {subskill_id}, Limit: {limit}")
         
         try:
-            # Check if cosmos_db is available
-            if not self.cosmos_db:
-                logger.error(f"❌ COMPETENCY_SERVICE: CosmosDB service not initialized")
+            if not self.firestore_service:
+                logger.error(f"❌ COMPETENCY_SERVICE: Firestore service not initialized")
                 return []
                 
-            # Get reviews from cosmos_db
-            logger.info(f"🔍 COMPETENCY_SERVICE: Calling cosmos_db.get_problem_reviews...")
-            reviews = await self.cosmos_db.get_problem_reviews(
+            # Reviews live in Firestore only
+            logger.info(f"🔍 COMPETENCY_SERVICE: Calling firestore_service.get_problem_reviews...")
+            reviews = await self.firestore_service.get_problem_reviews(
                 student_id=student_id,
                 subject=subject,
                 skill_id=skill_id,
@@ -720,7 +719,7 @@ class CompetencyService:
                 limit=limit
             )
             
-            logger.info(f"✅ COMPETENCY_SERVICE: Got {len(reviews)} reviews from cosmos_db")
+            logger.info(f"✅ COMPETENCY_SERVICE: Got {len(reviews)} reviews from Firestore")
             
             # Format the reviews to include the structured components
             formatted_reviews = []

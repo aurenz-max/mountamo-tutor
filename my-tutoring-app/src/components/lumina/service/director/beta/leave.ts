@@ -35,6 +35,9 @@ export interface LeaveChoice {
   why?: string;
 }
 
+/** Her line on leaving: the next activity is up as she says it, so it has to be short. */
+export const GO_WORDS = 16;
+
 /** The hands are still and Pip has finished: the shortest pause in which the child is not in the middle of something. */
 export const CALM_MS = 2500;
 /** With a question of Pip's open, or the pointer still moving, a pause this long is the child having stopped. */
@@ -67,7 +70,7 @@ export function leaveProblems(choice: unknown, left: readonly string[] = [], did
   const untrue = c.move === 'go' && /\byou(?:'ve|’ve)? (?:found|tapped|named|spotted|touched|picked|pointed|showed|labell?ed|saw)\b/i.test(c.say ?? '') ? left.filter(p => new RegExp(`\\b${p}\\b`, 'i').test(c.say!)) : [];
   // "You counted all five!" to a child who had not touched the board.
   if (c.move === 'go' && did && !did.length && /\byou(?:'ve|’ve)? (?:\w+ )?(?:counted|found|tapped|named|spotted|touched|picked|made|put|showed|answered)\b/i.test(c.say ?? '')) unknown.push('the child did nothing here: do not say they did');
-  return [...unknown, ...lineProblems(c.say, 'say', c.move === 'go' ? { question: 'none' } : {}), ...(untrue.length ? [`the child did not find: ${untrue.join(', ')}`] : [])];
+  return [...unknown, ...lineProblems(c.say, 'say', c.move === 'go' ? { question: 'none', max: GO_WORDS } : {}), ...(untrue.length ? [`the child did not find: ${untrue.join(', ')}`] : [])];
 }
 
 /** The tutor did not answer: go only when the child has had a real look or has stopped, and still say so. */

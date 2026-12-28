@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { nextMove, prepareLesson, replyToSpokenAnswer, sayForNotes } from '@/components/lumina/service/director/director';
-import { validLeaveRequest, validLinesRequest, validMoveRequest, validNextRequest, validNoteRequest, validPieceRequest, validPrepareRequest, validSpokenAnswerRequest } from '@/components/lumina/service/director/requests';
+import { nextMove, prepareLesson, readyLines, replyToSpokenAnswer, sayForNotes } from '@/components/lumina/service/director/director';
+import { validLeaveRequest, validLinesRequest, validMoveRequest, validNextRequest, validNoteRequest, validPieceRequest, validPrepareRequest, validReadyRequest, validSpokenAnswerRequest } from '@/components/lumina/service/director/requests';
 import { choosePiece, decideLeave, decideNext, writeLines } from '@/components/lumina/service/director/beta/tutorAgent';
 
 export const maxDuration = 120;
@@ -19,6 +19,8 @@ export async function POST(request: NextRequest) {
   if (kind === 'spoken' && validSpokenAnswerRequest(body)) return NextResponse.json(await replyToSpokenAnswer(body, request.signal));
   // What the activity on the board just told the tutor (a question came up, an answer was right): Pip's line for it.
   if (kind === 'note' && validNoteRequest(body)) return NextResponse.json(await sayForNotes(body, request.signal));
+  // The task on the board has not been answered yet: Pip's lines for a right answer and a wrong one, so she never makes the child wait.
+  if (kind === 'ready' && validReadyRequest(body)) return NextResponse.json(await readyLines(body, request.signal));
   // The beta tutor session: one piece of the lesson, built as it teaches.
   if (kind === 'piece' && validPieceRequest(body)) return NextResponse.json(await choosePiece(body, request.signal));
   if (kind === 'piece-lines' && validLinesRequest(body)) return NextResponse.json(await writeLines(body, request.signal));

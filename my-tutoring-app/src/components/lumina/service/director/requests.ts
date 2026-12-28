@@ -1,4 +1,4 @@
-import type { MoveRequest, NoteRequest, PrepareRequest, SpokenAnswerRequest } from './director';
+import type { MoveRequest, NoteRequest, PrepareRequest, ReadyRequest, SpokenAnswerRequest } from './director';
 import type { DirectorActivity } from './plan';
 import type { LeaveRequest } from './beta/leave';
 import type { NextRequest } from './beta/next';
@@ -22,7 +22,7 @@ export function validMoveRequest(v: unknown): v is MoveRequest {
   const r = v as Partial<MoveRequest>;
   return !!r && str(r.topic, 500) && validActivities(r.activities) && str(r.activityId, 200) && str(r.said, 1000)
     && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600))
-    && (r.pickedWonder === undefined || str(r.pickedWonder, 400))
+    && (r.pickedWonder === undefined || str(r.pickedWonder, 400)) && (r.handTask === undefined || str(r.handTask, 600))
     && (r.choices === undefined || (Array.isArray(r.choices) && r.choices.length <= 6 && r.choices.every(c => c && str(c.activityId, 200) && str(c.label, 200))))
     && (r.waiting === undefined || (!!r.waiting && str(r.waiting.ask, 400) && str(r.waiting.teach, 400) && str(r.waiting.part, 80)));
 }
@@ -62,6 +62,15 @@ export function validNoteRequest(v: unknown): v is NoteRequest {
     && (r.task === undefined || str(r.task, 600))
     && (r.missesInARow === undefined || (typeof r.missesInARow === 'number' && Number.isFinite(r.missesInARow)))
     && (r.answer === undefined || r.answer === 'right' || r.answer === 'wrong')
+    && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600));
+}
+
+/** Pip's lines for the child's next answer (`readyLines`). */
+export function validReadyRequest(v: unknown): v is ReadyRequest {
+  const r = v as Partial<ReadyRequest>;
+  return !!r && (r.gradeLevel === undefined || str(r.gradeLevel, 80)) && !!r.activity && str(r.activity.kind, 80) && str(r.activity.title, 300)
+    && str(r.task, 2000) && !!r.task!.trim() && (r.answer === undefined || str(r.answer, 600)) && (r.missed === undefined || str(r.missed, 2000)) && (r.shown === undefined || str(r.shown, 1500))
+    && (r.choices === undefined || (Array.isArray(r.choices) && r.choices.length <= 8 && r.choices.every(c => str(c, 80))))
     && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600));
 }
 

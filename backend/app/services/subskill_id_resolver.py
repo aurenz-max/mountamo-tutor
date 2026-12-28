@@ -17,6 +17,8 @@ import logging
 from datetime import datetime, timedelta, timezone
 from typing import Dict, List, Optional
 
+from ..core.off_loop import LoopSafeLock
+
 logger = logging.getLogger(__name__)
 
 MAX_CHAIN_DEPTH = 10
@@ -31,7 +33,7 @@ class SubskillIdResolver:
         # old_id → {canonical_id, canonical_ids, operation, level, ...}
         self._cache: Dict[str, dict] = {}
         self._last_refresh: Optional[datetime] = None
-        self._lock = asyncio.Lock()
+        self._lock = LoopSafeLock()
 
     def set_client(self, firestore_client) -> None:
         """Set or replace the Firestore client (for late init)."""

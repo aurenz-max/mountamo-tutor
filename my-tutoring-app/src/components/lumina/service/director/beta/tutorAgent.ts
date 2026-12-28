@@ -8,7 +8,7 @@ import { MAX_WORDS } from '../plan';
 import { CANVAS_LIBRARY } from '../../core/agent-canvas/library';
 import { gradesFor } from '../../core/agent-canvas/canvasCandidates';
 import { pictureCardFor } from '../../picture-card/generate-picture-card';
-import { leaveProblems, type LeaveChoice, type LeaveRequest } from './leave';
+import { GO_WORDS, leaveProblems, type LeaveChoice, type LeaveRequest } from './leave';
 import { nextProblems, type NextChoice, type NextRequest } from './next';
 import { SLOW_TO_BUILD, canvasOption, choiceProblems, linesProblems, menuText, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
 
@@ -43,9 +43,9 @@ words, about the thing itself (eggs, counters, the frame), never about the app, 
 The activity says each of its own tasks aloud; do not give its numbers away.
 You are Pip: never say "Pip"; say "I" or leave it out. The child acts after at most about two sentences, so keep it short.
 - bring: said just BEFORE this activity comes up, while the last thing is still on the board: one short line that says what you two
-  will do next ("Now let's match each part to its job!"). No question, and nothing about what came before.
+  will do next, at most 10 words ("Now let's match each part to its job!"). No question, and nothing about what came before.
 - open: usually "" (empty); one short line only when the activity needs a word of setting. No question.
-- teach: exactly one line that teaches the idea the way a teacher would, with a real detail ("Five fill the top row; one
+- teach: exactly one line, at most 14 words, that teaches the idea the way a teacher would, with a real detail ("Five fill the top row; one
   more starts the next row, and that is six."). No question.
 - handOver: one short line inviting the child to start, true to how the activity works (activity.how), like "Your turn! Tap each
   picture to find out about it." Never a question, and never a thing to find, count or match: the activity asks its own task.
@@ -167,12 +167,13 @@ it or move on, the way a teacher sitting beside them would. Another activity bei
 - When next is missing, nothing else is ready yet: stay, and teach or ask one more thing from the board.
 - go: they have got what this board is for (they named or found the parts, answered your question), they asked to move on, or they have
   stopped and are drifting. say closes it out loud, warmly and truly: name what they just did or found, so
-  it feels finished ("You found the tracks and the bucket! Now we know our backhoe."). Another line, right after yours, says what comes next. Praise only what did lists: what you
+  it feels finished, and point to next in the same breath ("You found the tracks and the bucket! Now let's see what they do!"): next comes up as you
+  say it, and no other line introduces it. At most ${GO_WORDS} words. Praise only what did lists: what you
   showed them, they did not find. When they did
   nothing, just invite them on kindly. No question.
 They do not need to do everything: a drawing to tap is a warm-up, and three or four parts found, or about a minute (boardSeconds), is plenty.
 Never ask for something recent shows you already asked for: if they did not do it, let it go, and move on when they have done a few things.
-say is at most ${MAX_WORDS} words, short and plain, about the thing itself, never about the app, the screen or an activity.
+For stay, say is at most ${MAX_WORDS} words. Always short and plain, about the thing itself, never about the app, the screen or an activity.
 End by calling decide.`;
 
 const LEAVE_DECL: FunctionDeclaration = {
