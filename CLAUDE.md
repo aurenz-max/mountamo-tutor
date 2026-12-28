@@ -52,8 +52,14 @@ The session (`DESIGN_PRINCIPLES.md`):
 - **S5 The tutor builds what the moment needs.** One objective, the smallest piece, teach, check, then decide.
 - **S6 Built for the real child.** Pre-readers learning the mouse; real things, not toys.
 - **S7 What the child does is the record.** Real child, real activity, real curriculum link; the child agent reads it.
+- **The tutor runs the session; the app does the wiring.** The app shows, takes taps and answers, judges and reports;
+  moving on and changing the board are the tutor's moves. A built piece waits for the tutor and never replaces a task
+  the child is in the middle of.
+- **Wire behaviour once, in the shared layer.** Praise, moving on, help and judging live in the boss modes, the tutor
+  and the director; an activity only describes its content and reports what happened. If changing how praise or moving
+  on works means editing more than one place, the design is wrong.
 - **Agent decides, code keeps it honest.** Right or wrong is judged in code or by the boss modes, never by the agent
-  or Pip. Rules that must hold live in code, not prompt text.
+  or Pip. Limits that must always hold live in code, not prompt text; teaching decisions stay with the agent.
 
 Single activities (`PRINCIPLES.md`):
 
