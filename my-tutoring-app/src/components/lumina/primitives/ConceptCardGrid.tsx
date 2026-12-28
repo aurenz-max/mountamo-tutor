@@ -9,6 +9,9 @@ import { useActivityPictures, type PictureWord } from '../utils/pictures';
 import { LuminaAnswerChoice, LuminaButton, LuminaPanel, LuminaPicture, LuminaReadAloud } from '../ui';
 import { usePrimitiveEvaluation, type ConceptCardGridMetrics, type PrimitiveEvaluationResult } from '../evaluation';
 import { cardChoices, whichCardRound, type CardRoundAnswer } from './conceptCardRound';
+import { useOptionalLuminaAIContext } from '@/contexts/LuminaAIContext';
+import { useOnBoard } from '../components/director/onBoard';
+import { fitLine } from '../service/director/tutorReady';
 
 interface ConceptCardGridProps {
   data: ConceptCardGridData;
@@ -41,6 +44,11 @@ const ConceptCardGrid: React.FC<ConceptCardGridProps> = ({ data, instanceId }) =
   const [chosen, setChosen] = useState<number | null>(null);
   const [answers, setAnswers] = useState<CardRoundAnswer[]>([]);
   const advanceTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+
+  // Under the lesson director (the tutor-ready contract): one card at a time, the round runs by itself, and Pip's lines
+  // are written here, since her notes are dropped there and a pre-reader heard no clue at all.
+  const directed = useOptionalLuminaAIContext()?.directed ?? false;
+  const live = useOnBoard();
 
   const clues = useMemo(() => whichCardRound(cards), [cards]);
   const clue = phase === 'round' ? clues[pos] : undefined;
@@ -82,11 +90,14 @@ const ConceptCardGrid: React.FC<ConceptCardGridProps> = ({ data, instanceId }) =
     answeredRight: answered && clue ? chosen === clue.cardIndex : null,
   };
 
-  const { sendText } = useLuminaAI({
+  const { sendText: aiSendText } = useLuminaAI({
     primitiveType: 'concept-card-grid',
     instanceId: resolvedInstanceId,
     primitiveData: aiPrimitiveData,
   });
+  // Tutor-ready: under the director this activity writes Pip's exact lines, so its old notes are not sent at all
+  // (they would be dropped, or spoken as well where notes become lines).
+  const sendText: typeof aiSendText = (text, options) => { if (!directed || options?.say) aiSendText(text, options); };
 
   const askMsg = clue
     ? `[CARD_ROUND_ASK] A pre-reader is choosing a picture. Read this clue aloud, word for word, then ask "Which card is it?": `
@@ -96,19 +107,48 @@ const ConceptCardGrid: React.FC<ConceptCardGridProps> = ({ data, instanceId }) =
     ? `[CARD_ROUND_REVEAL] The child has tapped. Say warmly: "It is ${clue.title}!" then read this aloud, word for word: "${clue.full}".`
     : '';
 
+  const askLine = clue ? `${fitLine(clue.clue)} Which one is it? Tap it!` : '';
+  const say = (line: string) => sendText('(the concept cards\' line)', { silent: true, say: line });
+
+  const asked = useRef(-1);
   // PRE: the tutor reads each clue when it is asked.
   useEffect(() => {
+    if (directed) {
+      if (live && phase === 'round' && clue && !answered && asked.current !== pos) { asked.current = pos; say(askLine); }
+      return;
+    }
     if (!preReader || phase !== 'round' || !clue || answered) return;
     sendText(askMsg, { silent: true });
   // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [pos, phase, preReader]);
+  }, [pos, phase, preReader, live]);
+
+  // Directed: the first card is introduced when the cards come on the board; after the last is opened the round starts.
+  const introduced = useRef(false);
+  useEffect(() => {
+    if (!directed || !live || introduced.current || phase !== 'explore' || !cards[0]) return;
+    introduced.current = true;
+    say(fitLine(`First, the ${cards[0].title.toLowerCase()}.`, 'Tap the card to turn it over!'));
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [directed, live, phase]);
+  useEffect(() => {
+    if (!directed || phase !== 'explore' || !allOpened || clues.length === 0) return;
+    const t = setTimeout(() => { setPos(0); setChosen(null); setAnswers([]); setPhase('round'); }, 4500);
+    return () => clearTimeout(t);
+  }, [directed, phase, allOpened, clues.length]);
 
   useEffect(() => () => { if (advanceTimer.current) clearTimeout(advanceTimer.current); }, []);
 
+  const cardsRef = useRef(cards); cardsRef.current = cards;
   const onFlip = useCallback((index: number, flipped: boolean) => {
     setFocus({ index, flipped });
     if (flipped) setOpened(prev => (prev.has(index) ? prev : new Set(Array.from(prev).concat(index))));
-  }, []);
+    if (directed && flipped) {
+      const card = cardsRef.current[index], next = cardsRef.current[index + 1];
+      sendText('(the concept cards\' line)', { silent: true, say: fitLine(`The ${card.title.toLowerCase()}.`, card.definition) });
+      // The next card comes up by itself once this one has been heard.
+      if (next) setTimeout(() => setFocus(f => (f.index === index ? { index: index + 1, flipped: false } : f)), 5500);
+    }
+  }, [directed, sendText]);
 
   const startRound = () => {
     SoundManager.tap();
@@ -120,7 +160,9 @@ const ConceptCardGrid: React.FC<ConceptCardGridProps> = ({ data, instanceId }) =
 
   const finish = useCallback((all: CardRoundAnswer[]) => {
     setPhase('done');
-    if (preReader) {
+    if (directed) {
+      // The director says what comes next.
+    } else if (preReader) {
       sendText(`[CARD_ROUND_COMPLETE] The pre-reader matched all ${clues.length} clues. Celebrate in 1-2 warm sentences.`, { silent: true });
     }
     if (hasSubmitted || clues.length === 0) return;
@@ -136,7 +178,7 @@ const ConceptCardGrid: React.FC<ConceptCardGridProps> = ({ data, instanceId }) =
       correct,
       answers: all,
     }, { answers: all });
-  }, [cards.length, clues.length, hasSubmitted, opened.size, preReader, sendText, submitResult]);
+  }, [cards.length, clues.length, directed, hasSubmitted, opened.size, preReader, sendText, submitResult]);
 
   const goNext = useCallback(() => {
     if (advanceTimer.current) { clearTimeout(advanceTimer.current); advanceTimer.current = null; }
@@ -152,16 +194,33 @@ const ConceptCardGrid: React.FC<ConceptCardGridProps> = ({ data, instanceId }) =
     const correct = cardIndex === clue.cardIndex;
     setChosen(cardIndex);
     setAnswers(prev => [...prev, { cardIndex: clue.cardIndex, title: clue.title, chosenIndex: cardIndex, correct, clueFrom: clue.source }]);
-    if (preReader) sendText(revealMsg, { silent: true });
+    if (directed) say(correct ? `Yes! It's the ${clue.title.toLowerCase()}.` : `That's the ${cards[cardIndex].title.toLowerCase()}. This one is the ${clue.title.toLowerCase()}.`);
+    else if (preReader) sendText(revealMsg, { silent: true });
     if (correct) {
       SoundManager.playCorrect();
-      advanceTimer.current = setTimeout(() => goNextRef.current(), preReader ? RIGHT_PAUSE_PRE_MS : RIGHT_PAUSE_MS);
+      advanceTimer.current = setTimeout(() => goNextRef.current(), preReader || directed ? RIGHT_PAUSE_PRE_MS : RIGHT_PAUSE_MS);
     } else {
       SoundManager.playIncorrect();
+      // Directed: no Next to find; the next clue comes after the right card has been shown.
+      if (directed) advanceTimer.current = setTimeout(() => goNextRef.current(), 4200);
     }
   };
 
   if (cards.length === 0) return null;
+
+  if (phase === 'explore' && directed) {
+    const i = Math.min(focus.index, cards.length - 1);
+    return (
+      <div className="flex min-h-[60vh] flex-col items-center justify-center gap-6" data-tutor-frame={`card-${i}`}>
+        <div key={i} className="flex w-full max-w-md justify-center animate-fade-in">
+          <ConceptCard data={cards[i]} index={i} totalCards={cards.length} sendText={sendText} onFlip={flipped => onFlip(i, flipped)} />
+        </div>
+        <div className="flex gap-2" aria-hidden="true">
+          {cards.map((_, n) => <span key={n} className={`h-3 w-3 rounded-full ${opened.has(n) ? 'bg-emerald-400' : n === i ? 'bg-cyan-300' : 'bg-slate-600'}`} />)}
+        </div>
+      </div>
+    );
+  }
 
   if (phase === 'explore') {
     return (
@@ -203,7 +262,11 @@ const ConceptCardGrid: React.FC<ConceptCardGridProps> = ({ data, instanceId }) =
               accent="cyan"
               className="scale-150 my-4"
               aria-label="Hear it again"
-              onClick={() => { SoundManager.tap(); sendText(answered ? revealMsg : askMsg, { silent: true }); }}
+              onClick={() => {
+                SoundManager.tap();
+                if (directed) say(answered ? `It's the ${clue.title.toLowerCase()}.` : askLine);
+                else sendText(answered ? revealMsg : askMsg, { silent: true });
+              }}
             />
           ) : (
             <>
@@ -231,7 +294,7 @@ const ConceptCardGrid: React.FC<ConceptCardGridProps> = ({ data, instanceId }) =
           ))}
         </div>
 
-        {missed && (
+        {missed && !directed && (
           <LuminaButton onClick={goNext} tone="primary" aria-label="Next clue" className="h-16 px-8 rounded-full text-lg font-bold flex items-center gap-2">
             {!preReader && 'Next'}
             <ArrowRight size={28} />
