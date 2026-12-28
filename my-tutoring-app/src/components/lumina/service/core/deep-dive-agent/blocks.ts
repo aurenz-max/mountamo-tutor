@@ -75,6 +75,14 @@ export function tierModes(evalMode?: string) {
 
 export const PRE_READER_BLOCKED = new Set<BlockType>(['fill-in-blank', 'data-table', 'timeline', 'compare-contrast', 'perspectives', 'hypothesis-lab', 'chart', 'definition', 'passage', 'misconception']);
 
+/**
+ * Pictures a pre-reader never gets: the image model's paintings and the author's own drawings. A thing in our drawing library
+ * gets the walk instead (`walk.ts`); any other lesson shows only code-drawn displays (Chris, 2026-12-28: "it looks like slop,
+ * image library only please", of an author's drawing that mixed a backhoe and an excavator into one machine).
+ */
+export const PRE_READER_NO_MADE_PICTURES = new Set<BlockType>(['hero-image', 'diagram']);
+const NO_MADE_PICTURES = 'pre-readers see only drawings from our library or code-drawn displays: no painted picture and no drawing of your own';
+
 /** Longest passage the student reads in one block, in words, by grade. */
 export const passageLimit = (grade?: number) => (grade === undefined ? 300 : grade <= 3 ? 120 : grade <= 5 ? 200 : 300);
 
@@ -275,7 +283,7 @@ export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
       intro: S('One sentence above the text: what to read it for. Never the answer to a check.'),
     }, ['format', 'text', 'attribution', 'intro'])],
   ];
-  return all.filter(([type]) => !(ctx.preReader && PRE_READER_BLOCKED.has(type))).map(([, decl]) => decl);
+  return all.filter(([type]) => !(ctx.preReader && (PRE_READER_BLOCKED.has(type) || PRE_READER_NO_MADE_PICTURES.has(type)))).map(([, decl]) => decl);
 }
 
 export const TOOL_TO_BLOCK: Record<string, BlockType> = {
@@ -376,6 +384,8 @@ export function buildBlock(type: BlockType, args: Args, ctx: BlockContext): Deep
   const modes = tierModes(ctx.evalMode);
   const base = { id: '', label: str(args.label) || type, tutoringBrief: str(args.tutoringBrief), transitionCue: str(args.transitionCue), ...placement(args) };
   if (ctx.preReader && PRE_READER_BLOCKED.has(type)) return { error: `${type} needs reading; pre-readers cannot use it` };
+  if (ctx.preReader && PRE_READER_NO_MADE_PICTURES.has(type)) return { error: NO_MADE_PICTURES };
+  if (ctx.preReader && type === 'prose' && str(args.figurePrompt)) return { error: `${NO_MADE_PICTURES}; leave figurePrompt out` };
   const choiceOr = (raw: unknown, seed: string) => buildChoice(obj(raw), seed);
 
   switch (type) {
@@ -486,6 +496,7 @@ export function buildBlock(type: BlockType, args: Args, ctx: BlockContext): Deep
     case 'figure': {
       // A display written by the agent, or its own drawing when no display fits.
       const written = args.display ? readDisplays(args.display)[0] : undefined;
+      if (ctx.preReader && !written) return { error: `${NO_MADE_PICTURES}; give display, or leave the figure out` };
       const display: Display = written ?? { kind: 'svg', svg: str(args.svg) };
       const bad = written ? displayIssues([written], DEEP_DIVE_DISPLAYS) : displayErrors(display);
       if (bad.length) return { error: bad[0] };

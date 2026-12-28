@@ -19,7 +19,7 @@ import { displayWords } from '../../../../service/agent-kit/displays';
 import { surfaceScene } from '../../../../service/agent-kit/surfaceScene';
 import type {
   ChartBlockData, CheckBlockData, CompareContrastBlockData, DataTableBlockData, DeepDiveBlock, DeepDiveData, DiagramBlockData, FigureBlockData, FillInBlankBlockData,
-  MiniSimBlockData, NumberLineBlockData, MultipleChoiceBlockData, PerspectivesBlockData, TimelineBlockData, WorkedExampleBlockData,
+  MiniSimBlockData, NumberLineBlockData, MultipleChoiceBlockData, PerspectivesBlockData, TimelineBlockData, WalkStepBlockData, WorkedExampleBlockData,
 } from './types';
 import type { DeepDiveMiss } from './deepDive.card';
 
@@ -28,7 +28,7 @@ export type { DeepDiveMiss };
 /** Whether a block is graded: a choice, or an on-screen sort, order, labeling or lab. */
 export function isEvaluableBlock(block: DeepDiveBlock): boolean {
   switch (block.blockType) {
-    case 'multiple-choice': case 'fill-in-blank': case 'hypothesis-lab': case 'check': return true;
+    case 'multiple-choice': case 'fill-in-blank': case 'hypothesis-lab': case 'check': case 'walk-step': return true;
     case 'worked-example': return !!(block as WorkedExampleBlockData).tryStep;
     case 'diagram': return (block as DiagramBlockData).interactionMode === 'label';
     case 'mini-sim': return !!(block as MiniSimBlockData).prediction;
@@ -101,6 +101,8 @@ export function deepDiveAsk(item: DeepDiveItem): string {
     }
     case 'diagram': return `Drag each label onto its place in the diagram "${item.label}", then check.`;
     case 'check': return (item.block as CheckBlockData).item.prompt;
+    // Pip says it whole: the part's name and job while it is lit, then the question.
+    case 'walk-step': { const w = item.block as WalkStepBlockData; return `${w.teach} ${w.ask}`.trim(); }
     case 'hypothesis-lab': return 'Sort the factors of this experiment: the one that is changed, the one that is measured, the ones kept the same, and the ones that do not belong. Then check.';
     default: return `Answer the check in "${item.label}".`;
   }
@@ -141,6 +143,7 @@ export function deepDiveMiss(item: DeepDiveItem): DeepDiveMiss {
       const surface = (item.block as CheckBlockData).item.surface;
       return surface === 'order' ? 'out_of_order' : surface === 'categorize' ? 'wrong_side' : surface === 'make' || surface === 'set' ? 'off_goal' : 'wrong_choice';
     }
+    case 'walk-step': return 'wrong_choice';
     case 'timeline': return 'out_of_order';
     case 'compare-contrast': return 'wrong_side';
     case 'diagram': return 'misplaced_label';
@@ -328,4 +331,33 @@ export function deepDiveHarnessAnswers(item: DeepDiveItem): { correct: string; w
   const wrong = c?.options.find((_, i) => i !== c.correctIndex);
   if (!correct || !wrong) throw new Error(`deep-dive ${item.kind}: the item has no choice to answer`);
   return { correct, wrong };
+}
+
+// ── The walk (a pre-reader on a library drawing) ─────────────────────────
+
+/** "Tracks" is the tap's own name; "excavator" is a drawing's. */
+export const walkObject = (name: string) => `part-${name.toLowerCase().replace(/[^a-z]+/g, '-')}`;
+
+export const describeWalkPick = (picked: string | null) => (picked ? `Tapped the ${picked.toLowerCase().replace(/-/g, ' ')}` : 'Nothing tapped yet');
+
+/**
+ * What the tutor reads on a walk step: what is drawn, what is lit and what the learner has done. The step's line is the task,
+ * said whole; the tutor is told never to name the answer's place before the tap.
+ */
+export function walkScene(data: Pick<DeepDiveData, 'title'>, step: WalkStepBlockData, view: { picked: string | null; found: readonly string[] }): SceneOf {
+  const named = step.things.map(t => t.replace(/-/g, ' '));
+  return {
+    objects: [],
+    facts: {
+      deepDive: data.title,
+      kind: step.step === 'which' ? 'tap the drawing that has the part' : 'tap a part of the drawing',
+      drawing: step.step === 'which' ? `Drawings of: ${named.join(', ')}` : `A drawing of the ${named[0]}`,
+      ...(step.lit ? { lit: `The ${step.lit.toLowerCase()} glows while it is taught, then stops glowing for the tap.` } : {}),
+      ...(step.teach ? { teach: step.teach } : {}),
+      ...(view.found.length ? { namedSoFar: view.found.join(', ') } : {}),
+      learnerWork: describeWalkPick(view.picked),
+      reader: 'a pre-reader: the learner cannot read, and hears the lesson only from you',
+      constraints: 'The learner taps the drawing; the activity checks the tap. After a miss, say again what the part does, never where it is.',
+    },
+  };
 }
