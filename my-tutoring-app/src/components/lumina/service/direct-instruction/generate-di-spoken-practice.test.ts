@@ -6,7 +6,7 @@ vi.mock('../aiClient', () => ({ ai: { models: { generateContent } } }));
 import { generateDiSpokenPractice } from './generate-di-spoken-practice';
 import {
   buildPlannedSpokenItems, buildSubjectVerbAgreementItems, hasPlannedCoverage,
-  hasSubjectVerbAgreementCoverage, parseSpokenPlan, spokenSourceTokens,
+  hasSubjectVerbAgreementCoverage, parseSpokenPlan, spokenSourceTokens, withoutAnchors,
 } from './spokenPracticePlan';
 import {
   findAnswerLeaks, findChoiceMenuDefects, findConceptDefects, findUnspokenStimulus,
@@ -489,8 +489,7 @@ describe('explain_concept — the named-concept session (ah5w)', () => {
     expect(() => parseSpokenPlan(namedConceptPlan({
       targets: [{ ...namedConceptPlan().targets[0], expectedAnswer: 'the equal sign means both sides are the same' }],
     }), sources)).toThrow(/Ungrounded or unsupported/);
-    expect(() => parseSpokenPlan({ ...namedConceptPlan(), closedSet: false, targets: [] }, sources))
-      .toThrow(/no session-wide conceptStatement/);
+    expect(parseSpokenPlan({ ...namedConceptPlan(), closedSet: false, targets: [] }, sources).conceptStatement).toBeUndefined();
     expect(parseSpokenPlan(namedConceptPlan(), sources).conceptStatement).toBe(CONCEPT);
   });
 
@@ -625,5 +624,24 @@ describe('explain_concept — the yield levers the first pilot forced (3/6 fresh
       { objectiveText: 'Explain how to solve a two-digit addition problem step by step', targetEvalMode: 'explain_concept' });
     expect(refused.items).toEqual([]);
     expect(generateContent).toHaveBeenCalledTimes(3); // plan, plan, review of the second
+  });
+});
+
+describe('one bad example wording does not cost the child the activity (backhoe lesson, 2026-12-28)', () => {
+  const plan = { task: 'explain_concept' as const, closedSet: false, conceptStatement: 'Plants use light to make their own food.', targets: [{
+    id: 'target-1', stimulusText: 'light', stimulusEmoji: '', expectedAnswer: 'to grow', alternates: ['make food', 'light makes food'], sourceQuote: 'why plants need light' }] };
+  it('drops the wrong wordings and keeps the right ones', () => {
+    expect(withoutAnchors(plan, ['To grow'])?.targets[0]).toMatchObject({ expectedAnswer: 'make food', alternates: ['light makes food'] });
+    expect(withoutAnchors(plan, [])).toBe(plan);
+    expect(withoutAnchors(plan, ['to grow', 'make food', 'light makes food'])).toBeNull();
+  });
+  it('drops a wording that is too long, grounds a token in the source that has it, and needs no emoji for a named thing', () => {
+    const sources = ['Explain why plants need light', 'Backhoes'];
+    const token = spokenSourceTokens(sources).find(t => t.text === 'light')!.id;
+    const raw = (over: object) => ({ task: 'explain_concept', closedSet: false, conceptStatement: plan.conceptStatement, targets: [{
+      stimulusId: token, stimulusText: '', stimulusEmoji: '', expectedAnswer: 'make food', alsoAccept: 'they use the light to make food', sourceId: 's2', ...over }] });
+    expect(parseSpokenPlan(raw({}), sources).targets[0]).toMatchObject({ stimulusText: 'light', alternates: [], sourceQuote: sources[0] });
+    expect(parseSpokenPlan(raw({ stimulusId: 'picture', stimulusText: 'backhoe' }), sources).targets[0].stimulusText).toBe('backhoe');
+    expect(() => parseSpokenPlan(raw({ stimulusId: 'picture' }), sources)).toThrow(/label in stimulusText/);
   });
 });

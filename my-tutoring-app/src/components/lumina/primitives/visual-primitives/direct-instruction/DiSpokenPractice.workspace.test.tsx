@@ -104,6 +104,16 @@ describe('DiSpokenPractice — the screen never names the answer early', () => {
     expect(JSON.stringify(h.state().task!.workspace!.objects)).not.toMatch(/four|\b4\b/);
   });
 
+  it('an explain item shows our drawing of what its scene is about, not the nearest emoji', () => {
+    const drawn = (over: Partial<SpokenPracticeItem>) => {
+      const h = mount(pack([{ ...explain, stimulusKind: 'emoji', stimulusEmoji: '🚜', ...over }]));
+      const id = h.view.container.querySelector('[data-spoken-object] [data-thing]')?.getAttribute('data-thing'); cleanup(); return id;
+    };
+    expect(drawn({ stimulusText: 'A backhoe digs beside a garden.' })).toBe('backhoe');
+    // Something further along in the scene is not what it is about.
+    expect(drawn({ stimulusText: 'Smoke curls up high beside a backhoe.' })).not.toBe('backhoe');
+  });
+
   it('a listen-only riddle prints nothing but the listening cue', () => {
     mount(pack([riddle]));
     expect(screen.getByText('listen')).toBeTruthy();
