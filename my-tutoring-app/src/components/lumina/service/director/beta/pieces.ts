@@ -28,7 +28,20 @@ export interface PieceOption {
   what: string;
   /** The catalog's difficulty prior: lower is easier. */
   beta: number;
+  /** Ready-made (a library canvas): what the agent reads about it, since the catalog does not list it. */
+  about?: string;
 }
+
+/**
+ * Activities a model writes item by item in a tool loop: 25 s to 2 minutes (Chris's first run waited 104 s on a
+ * practice-studio, 2026-12-28). They are built ahead while the child works, never while the child waits.
+ */
+export const SLOW_TO_BUILD: ReadonlySet<string> = new Set(['practice-studio', 'wonder-walk', 'deep-dive', 'annotated-example']);
+
+/** A library canvas on the menu: `canvas:<id>`, as the lesson manifest names one. */
+export const CANVAS_PREFIX = 'canvas:';
+export const canvasOption = (c: { id: string; title: string; summary: string }): PieceOption =>
+  ({ componentId: `${CANVAS_PREFIX}${c.id}`, evalMode: ONLY_MODE, what: c.title, beta: 1, about: c.summary.replace(/\s+/g, ' ').slice(0, 180) });
 
 /** Pre-readers (preschool, K) get no piece that needs a developing reader. */
 const preReader = (grade: string) => /^(k|kindergarten|pre|preschool|toddler|pk)/i.test(grade.trim());
@@ -58,7 +71,8 @@ export function pieceModes(entry: ComponentDefinition | undefined, grade = ''): 
 /** Every piece the beta may build for a grade, easiest first within each activity: the whole catalog, filtered by what
  *  the session can judge (Chris, 12-28: "why did we not generalize?"). */
 export function pieceMenu(grade = '', catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG): PieceOption[] {
-  return catalog.flatMap(entry => pieceModes(entry, grade).sort((a, b) => a.beta - b.beta));
+  // The generic canvas entry names no canvas; the ready-made ones are offered by id (`canvasOption`).
+  return catalog.filter(entry => entry.id !== 'agent-canvas').flatMap(entry => pieceModes(entry, grade).sort((a, b) => a.beta - b.beta));
 }
 
 /** The menu as the agent reads it: one line per activity, its modes after it. */
@@ -66,6 +80,7 @@ export function menuText(menu: readonly PieceOption[], catalog: readonly Compone
   const byComponent = new Map<string, PieceOption[]>();
   menu.forEach(o => byComponent.set(o.componentId, [...(byComponent.get(o.componentId) ?? []), o]));
   return Array.from(byComponent, ([id, opts]) => {
+    if (opts[0].about) return `${id}: READY-MADE "${opts[0].what}". ${opts[0].about} | modes: ${ONLY_MODE}`;
     const desc = (catalog.find(c => c.id === id)?.description ?? '').replace(/\s+/g, ' ').slice(0, 140);
     const modes = opts.map(o => (o.evalMode === ONLY_MODE ? ONLY_MODE : `${o.evalMode} (${o.what.split(':')[0]})`)).join('; ');
     return `${id}: ${desc} | modes: ${modes}`;
@@ -225,13 +240,15 @@ export function pieceManifest(args: {
   topic: string; gradeLevel: string; subject?: string; objective: LessonObjective; pick: PieceChoice; instanceId: string;
 }): ExhibitManifest {
   const { topic, gradeLevel, subject, objective, pick, instanceId } = args;
+  const canvasId = pick.componentId.startsWith(CANVAS_PREFIX) ? pick.componentId.slice(CANVAS_PREFIX.length) : null;
   const manifest: ExhibitManifest = {
     topic, gradeLevel, themeColor: 'blue', ...(subject ? { subject } : {}),
     objectiveBlocks: [{
       objectiveId: objective.id, objectiveText: objective.text, objectiveVerb: objective.verb,
       components: [{
-        componentId: pick.componentId as ManifestItem['componentId'], instanceId, title: pick.title, intent: pick.intent,
-        config: { ...(pick.evalMode === ONLY_MODE ? {} : { targetEvalMode: pick.evalMode }), intent: pick.intent },
+        componentId: (canvasId ? 'agent-canvas' : pick.componentId) as ManifestItem['componentId'], instanceId, title: pick.title, intent: pick.intent,
+        // One piece, not a whole activity: a canvas shows its first three problems.
+        config: { ...(canvasId ? { canvasId, targetEvalMode: 'canvas', maxProblems: 3 } : pick.evalMode === ONLY_MODE ? {} : { targetEvalMode: pick.evalMode }), intent: pick.intent },
       }],
     }],
   };

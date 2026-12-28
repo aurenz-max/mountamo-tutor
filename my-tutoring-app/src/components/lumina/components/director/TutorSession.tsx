@@ -30,6 +30,7 @@ import { OrderedSection } from '../ManifestOrderRenderer';
 import { useLessonWorkspace } from '../live-activity/LessonWorkspace';
 import { lessonPrimitiveContext } from '../live-activity/lessonWorkspacePlan';
 import { PipCharacter } from '../PipCharacter';
+import { usePipScene } from '../../pip/PipSurfaceContext';
 
 /** The director runs lessons unless switched off: `?director=off` or localStorage `lumina.director=off`. */
 export function directorWanted(): boolean {
@@ -139,6 +140,8 @@ export const TutorSession: React.FC<{
   const ai = useLuminaAIContext();
   const evaluation = useEvaluationContext();
   const workspace = useLessonWorkspace();
+  // A picture that moves Pip into its own scene has her there; she is never on screen twice.
+  const inScene = usePipScene().surface !== null;
   const sections = useMemo(
     () => allSections.filter(c => c.audience !== 'caregiver' && Boolean(getPrimitive(c.componentId)?.component)),
     [allSections],
@@ -427,7 +430,7 @@ export const TutorSession: React.FC<{
     <div className="mx-auto flex w-full max-w-7xl gap-6 px-2 pb-10" data-tutor-session>
       {/* Pip sits beside the board and glows while she talks. */}
       <aside className="sticky top-6 hidden h-fit w-44 shrink-0 flex-col items-center gap-3 pt-6 md:flex">
-        <PipCharacter mood={talking ? 'speaking' : 'listening'} talking={talking} size={150} />
+        {!inScene && <PipCharacter mood={talking ? 'speaking' : 'listening'} talking={talking} size={150} />}
       </aside>
 
       <section className="min-w-0 flex-1">
