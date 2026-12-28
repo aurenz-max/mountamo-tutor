@@ -68,6 +68,8 @@ async function ask(batch: Ask[]): Promise<void> {
  */
 export function findPicture(word: PictureWord, activity = ''): Promise<StoredPicture | null> {
   if (word.picture) return Promise.resolve(word.picture);
+  // The set was given our own drawing of one part (":excavator/bucket"): the library's bucket for water is another thing.
+  if (word.emoji?.startsWith(':') && word.emoji.includes('/')) return Promise.resolve(null);
   const key = `${activity}|${keyOf(word)}`;
   let found = known.get(key);
   if (!found) {

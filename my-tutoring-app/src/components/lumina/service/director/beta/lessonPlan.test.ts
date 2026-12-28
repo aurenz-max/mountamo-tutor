@@ -1,8 +1,8 @@
 import { describe, expect, it } from 'vitest';
 import type { ExhibitManifest } from '../../../types';
-import { bringNext, buildNext, poolFrom, type PieceState } from './lessonPlan';
-import { nextProblems, plainNext, possibleMoves } from './next';
-import { PLAIN_LINES, addTry, recordResult, repairLines, startObjectives } from './pieces';
+import { addSpokenPiece, bringNext, buildNext, nameOnDrawing, poolFrom, SPOKEN_PIECE, spokenSpare, type PieceState } from './lessonPlan';
+import { nextProblems, offered, plainNext, possibleMoves } from './next';
+import { PLAIN_LINES, addTry, answersAloud, recordResult, repairLines, startObjectives } from './pieces';
 
 const objectives = [{ id: 'o1', text: 'Name the digging parts', verb: 'identify' }, { id: 'o2', text: 'Compare how they dig', verb: 'compare' }];
 const block = (objectiveId: string, ...components: object[]) => ({ objectiveId, objectiveText: '', objectiveVerb: '', components });
@@ -58,5 +58,44 @@ describe('one bad line does not cost Pip the others', () => {
   it('keeps the good lines and says the plain one for the bad', () => {
     const good = { bring: 'Now let\'s look at two diggers.', open: '', teach: ['A backhoe has a bucket at each end.'], handOver: 'Your turn! Tap the picture.', right: 'Yes, that one has tracks!', miss: 'Tracks go all the way around.' };
     expect(repairLines({ ...good, right: 'Which one has tracks?' })).toEqual({ ...good, right: PLAIN_LINES.right });
+  });
+});
+
+describe('the child answers aloud in every lesson (Chris, 12-28: the spoken boss modes are the foundation)', () => {
+  it('adds spoken practice to a plan worked only by hand, and leaves one that has a spoken activity alone', () => {
+    const hands = manifest(block('o1', item('picture-card', { targetEvalMode: 'find_part' })), block('o2', item('comparison-panel')));
+    expect(addSpokenPiece(hands, objectives)?.objectiveBlocks?.[0].components.map(c => c.componentId)).toEqual([SPOKEN_PIECE]);
+    const pool = poolFrom(hands, objectives, 'preschool');
+    expect(pool.at(-1)).toMatchObject({ componentId: SPOKEN_PIECE, objectiveId: 'o2' });
+    expect(answersAloud(pool.at(-1)!.componentId, pool.at(-1)!.evalMode)).toBe(true);
+    expect(addSpokenPiece(hands, objectives)).toBeNull();
+    expect(addSpokenPiece(manifest(block('o1', item('picture-card', { targetEvalMode: 'name_part' }))), objectives)).toBeNull();
+  });
+  it('names the parts on the library\'s drawing, beside the card that finds them by hand', () => {
+    const hands = manifest(block('o1', item('picture-card', { targetEvalMode: 'find_part' })));
+    const added = addSpokenPiece(hands, objectives)!;
+    (added.objectiveBlocks![0].components[0].config as Record<string, unknown>).targetEvalMode = 'say_answer';
+    nameOnDrawing(added, 'backhoe-loader');
+    expect(poolFrom(hands, objectives, 'preschool').map(p => `${p.componentId}/${p.evalMode}`)).toEqual(['picture-card/find_part', 'picture-card/name_part']);
+  });
+  it('a spoken activity that could not be made is stood in for by the drawing, once', () => {
+    const pool = poolFrom(manifest(block('o1', item('comparison-panel'), item(SPOKEN_PIECE, { targetEvalMode: 'say_answer' }))), objectives, 'preschool');
+    const failed = (id: string): PieceState => (id === pool[1].id ? 'failed' : 'ready');
+    const spare = spokenSpare(pool, failed, pool[1], 'excavator')!;
+    expect(spare).toMatchObject({ id: 'plan-3', componentId: 'picture-card', evalMode: 'name_part', objectiveId: 'o1' });
+    expect(spokenSpare([...pool, spare], () => 'failed', spare, 'excavator')).toBeUndefined();
+    expect(spokenSpare(pool, failed, pool[0], 'excavator')).toBeUndefined();
+    expect(spokenSpare(pool, failed, pool[1], undefined)).toBeUndefined();
+  });
+  it('reads "mixed" as all of an activity\'s ways, the spoken one too', () => {
+    expect(poolFrom(manifest(block('o1', item('picture-card', { targetEvalMode: 'mixed' }))), objectives, 'preschool')[0].evalMode).toContain('name_part');
+  });
+  it('the last activity on an idea is the spoken one when the child has not spoken yet', () => {
+    const o = (id: string, aloud: boolean) => ({ id, objective: '', title: id, what: '', ready: true, aloud });
+    const options = [o('tap', false), o('say', true)];
+    expect(offered(options, 4, 1, false).map(x => x.id)).toEqual(['say']);
+    expect(offered(options, 2, 1, false)).toHaveLength(2);
+    expect(offered(options, 4, 1, true)).toHaveLength(2);
+    expect(offered(options.slice(0, 1), 4, 1, false)).toHaveLength(1);
   });
 });

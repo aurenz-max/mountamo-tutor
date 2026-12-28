@@ -334,6 +334,8 @@ built.
    lesson mode until he retires it.
 4. **Spoken answers everywhere in the session.** Every boss mode works under the director, judged the same way as in a
    normal lesson.
+   Every beta lesson holds at least one activity the child answers aloud (12-28). The planner is asked for it,
+   `addSpokenPiece` adds one when it is missing, and `offered` keeps the lesson from ending without it (`beta/`).
 5. **The evidence loop.** Saved ways, misses and the child agent's notes choose tomorrow's first objective and piece.
 6. **Measure every session.** Each Live run is read against the pass bar in D7, and the numbers go in the reply.
 

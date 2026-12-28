@@ -95,6 +95,17 @@ export function pieceModes(entry: ComponentDefinition | undefined, grade = ''): 
   });
 }
 
+/** Whether every answer in this activity is said aloud and judged by its boss mode. `evalMode` may be a blend ("a|b"). */
+export function answersAloud(componentId: string, evalMode: string | undefined, catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG): boolean {
+  const entry = catalog.find(c => c.id === componentId);
+  if (!entry) return false;
+  const modes = entry.evalModes?.length ? entry.evalModes.filter(m => !evalMode || evalMode === 'mixed' || evalMode.split('|').includes(m.evalMode)) : [undefined];
+  return modes.length > 0 && modes.every(m => {
+    const answers = m?.affordances?.answers ?? entry.affordances?.answers ?? [];
+    return answers.length > 0 && answers.every(a => a === 'spoken');
+  });
+}
+
 /** Every piece the beta may build for a grade, easiest first within each activity: the whole catalog, filtered by what
  *  the session can judge (Chris, 12-28: "why did we not generalize?"). */
 export function pieceMenu(grade = '', catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG): PieceOption[] {
