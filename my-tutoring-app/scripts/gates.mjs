@@ -41,6 +41,7 @@ const steps = [
     'src/components/lumina/service/agent-kit',
     'src/components/lumina/service/director/beta/tutorWiring.test.ts',
     'src/components/lumina/service/director/beta/leave.test.ts',
+    'src/components/lumina/service/director/beta/next.test.ts',
     'src/components/lumina/components/director/useActivityNotes.test.tsx',
     'src/components/lumina/components/live-activity/boss.test.ts',
     'src/components/lumina/service/componentMastery/registry.guard.test.ts',

@@ -27,7 +27,13 @@ export interface LeaveRequest {
   recent: string[];
 }
 
-export interface LeaveChoice { move: 'stay' | 'go'; say: string; why?: string }
+export interface LeaveChoice {
+  move: 'stay' | 'go';
+  say: string;
+  /** The part `say` asks the child to tap, from `left`: the drawing then judges the tap. */
+  find?: string;
+  why?: string;
+}
 
 /** The hands are still and Pip has finished: the shortest pause in which the child is not in the middle of something. */
 export const CALM_MS = 2500;
@@ -53,12 +59,15 @@ export function mayConsiderLeaving(m: BoardMoment): boolean {
 }
 
 /** `left`: parts the child has not touched. She may not say they found one ("You found the tracks!" after she showed them herself). */
-export function leaveProblems(choice: unknown, left: readonly string[] = []): string[] {
+export function leaveProblems(choice: unknown, left: readonly string[] = [], did?: readonly string[]): string[] {
   const c = choice as Partial<LeaveChoice> | null;
   if (!c || (c.move !== 'stay' && c.move !== 'go')) return ['move must be stay or go'];
   if (c.move === 'stay' && c.say === '') return [];
+  const unknown = c.find && !left.some(p => p.toLowerCase() === c.find!.toLowerCase()) ? [`find must be one of left: ${left.join(', ') || '(nothing is left, so leave it out)'}`] : [];
   const untrue = c.move === 'go' && /\byou(?:'ve|’ve)? (?:found|tapped|named|spotted|touched|picked|pointed|showed|labell?ed|saw)\b/i.test(c.say ?? '') ? left.filter(p => new RegExp(`\\b${p}\\b`, 'i').test(c.say!)) : [];
-  return [...lineProblems(c.say, 'say', c.move === 'go' ? { question: 'none' } : {}), ...(untrue.length ? [`the child did not find: ${untrue.join(', ')}`] : [])];
+  // "You counted all five!" to a child who had not touched the board.
+  if (c.move === 'go' && did && !did.length && /\byou(?:'ve|’ve)? (?:\w+ )?(?:counted|found|tapped|named|spotted|touched|picked|made|put|showed|answered)\b/i.test(c.say ?? '')) unknown.push('the child did nothing here: do not say they did');
+  return [...unknown, ...lineProblems(c.say, 'say', c.move === 'go' ? { question: 'none' } : {}), ...(untrue.length ? [`the child did not find: ${untrue.join(', ')}`] : [])];
 }
 
 /** The tutor did not answer: go only when the child has had a real look or has stopped, and still say so. */

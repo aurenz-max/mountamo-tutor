@@ -18,6 +18,10 @@ describe('when the board may change', () => {
     expect(leaveProblems({ move: 'go', say: 'You found the tracks and the boom!' }, ['Tracks'])).toEqual(['the child did not find: Tracks']);
     expect(leaveProblems({ move: 'go', say: 'You spotted the tracks and cab, now the next one.' }, ['Tracks', 'Cab'])).toEqual(['the child did not find: Tracks, Cab']);
     expect(leaveProblems({ move: 'stay', say: '' })).toEqual([]);
+    expect(leaveProblems({ move: 'stay', say: 'Which part scoops the dirt?', find: 'Bucket' }, ['Bucket', 'Boom'])).toEqual([]);
+    expect(leaveProblems({ move: 'stay', say: 'Tap the wheels!', find: 'Wheels' }, ['Bucket'])).not.toEqual([]);
+    expect(leaveProblems({ move: 'go', say: 'You counted all five strawberries!' }, [], [])).not.toEqual([]);
+    expect(leaveProblems({ move: 'go', say: 'You counted all five strawberries!' }, [], ['tapped a strawberry'])).toEqual([]);
     expect(leaveProblems({ move: 'swap', say: 'x' })).not.toEqual([]);
   });
   it('stays by itself when the tutor does not answer, unless the child has had a real look or stopped', () => {

@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { nextMove, prepareLesson, replyToSpokenAnswer, sayForNotes } from '@/components/lumina/service/director/director';
-import { validLeaveRequest, validLinesRequest, validMoveRequest, validNoteRequest, validPieceRequest, validPrepareRequest, validSpokenAnswerRequest } from '@/components/lumina/service/director/requests';
-import { choosePiece, decideLeave, writeLines } from '@/components/lumina/service/director/beta/tutorAgent';
+import { validLeaveRequest, validLinesRequest, validMoveRequest, validNextRequest, validNoteRequest, validPieceRequest, validPrepareRequest, validSpokenAnswerRequest } from '@/components/lumina/service/director/requests';
+import { choosePiece, decideLeave, decideNext, writeLines } from '@/components/lumina/service/director/beta/tutorAgent';
 
 export const maxDuration = 120;
 const MAX_BYTES = 400_000;
@@ -25,5 +25,8 @@ export async function POST(request: NextRequest) {
   // The beta tutor: has the child got what they needed from this board, or do we stay?
   if (kind === 'leave' && validLeaveRequest(body)) { const { topic, gradeLevel, objective, board, did, left, asked, quietSeconds, boardSeconds, next, recent } = body;
     return NextResponse.json(await decideLeave({ topic, gradeLevel, objective, board, did, left, asked, quietSeconds, boardSeconds, next, recent }, request.signal)); }
+  // The beta tutor: a piece has ended; another go, the next idea, or back to an earlier one?
+  if (kind === 'next' && validNextRequest(body)) { const { topic, gradeLevel, objective, tries, did, moves, upNext, earlier, recent } = body;
+    return NextResponse.json(await decideNext({ topic, gradeLevel, objective, tries, did, moves, upNext, earlier, recent }, request.signal)); }
   return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
 }

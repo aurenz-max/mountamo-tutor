@@ -9,12 +9,13 @@ import { CANVAS_LIBRARY } from '../../core/agent-canvas/library';
 import { gradesFor } from '../../core/agent-canvas/canvasCandidates';
 import { pictureCardFor } from '../../picture-card/generate-picture-card';
 import { leaveProblems, type LeaveChoice, type LeaveRequest } from './leave';
+import { nextProblems, type NextChoice, type NextRequest } from './next';
 import { SLOW_TO_BUILD, canvasOption, choiceProblems, linesProblems, menuText, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
 
 /**
- * The beta tutor's two model calls for each piece: which piece teaches this objective now (before the build), and what
- * Pip says about it (after the build, from what it really shows). Which objective, and whether a piece was passed, are
- * decided in code (`pieces.ts`). Both run under the lesson director's spend label and daily cap.
+ * The beta tutor's model calls: which piece teaches this objective now (before the build), what Pip says about it (after the
+ * build, from what it really shows), whether to stay on the board (`leave.ts`), and what comes after a piece (`next.ts`).
+ * Whether a piece was passed is the activity's own judgement, in code. All run under the lesson director's spend label and cap.
  */
 
 const CHOOSE_RULES = `You are the tutor of a child of about five who cannot read yet. The lesson is built one piece at a time: you pick
@@ -29,6 +30,7 @@ with componentId "none", evalMode "none", title "none", intent "none": never for
 - An activity marked LAST RESORT only when nothing else on the menu teaches the objective.
 - First piece for an objective: the easiest piece that is the objective itself, at the low end of its numbers.
 - Never the same activity and mode twice in a lesson (recent lists what is done): a new mode or another activity.
+- want, when it is there, is what you decided this piece must be like: follow it.
 - After a miss: a different piece for the same idea, easier, or the same idea shown another way. Never the piece just missed.
 - intent tells the builder exactly what to show, in one or two sentences: the numbers (a narrow range), the scene or objects,
   where it starts. Keep it small: three to five items.
@@ -89,6 +91,8 @@ export interface PieceRequest {
   tried: { componentId: string; evalMode: string; title: string; result: PieceResult | null }[];
   /** What happened in the lesson so far, in a few short lines. */
   recent: string[];
+  /** What the tutor asked for when it chose another go ("easier: only two and three"). */
+  want?: string;
   /** The child is waiting: only activities that are ready in seconds. */
   quick?: boolean;
   /** Activities not to pick: one already being built for this objective. */
@@ -144,7 +148,7 @@ export function choosePiece(req: PieceRequest, signal?: AbortSignal): Promise<Di
   const menu = menuFor(req);
   const missed = req.tried.filter(t => t.result === 'miss');
   const start = `${JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, otherObjectives: req.others,
-    tried: req.tried, recent: req.recent.slice(-8) })}\n\nMenu (componentId: what it is | modes):\n${menuText(menu)}`;
+    tried: req.tried, ...(req.want ? { want: req.want } : {}), recent: req.recent.slice(-8) })}\n\nMenu (componentId: what it is | modes):\n${menuText(menu)}`;
   return ask<PieceChoice>('TutorPiece', CHOOSE_RULES, start, PIECE_DECL, a => choiceProblems(a, menu, missed), signal);
 }
 
@@ -158,7 +162,9 @@ export function writeLines(req: LinesRequest, signal?: AbortSignal): Promise<Dir
 const LEAVE_RULES = `You are the tutor of a child of about five. The child is busy with what is on the board, and you decide whether to stay on
 it or move on, the way a teacher sitting beside them would. Another activity being ready is NOT a reason to move on.
 - stay: they are still finding things out, just started, answered wrong and have not had another go, or have not yet done anything that shows
-  the idea. say is one short thing to look at or try next, from what is left, or "" to just let them play.
+  the idea. say is one short thing to look at or try next, from what is left, or "" to just let them play. When say asks them to tap one of left, put that one in find, exactly as left has it;
+  you may ask by what it does ("Which part scoops up the dirt?") once they have met it. Pick what helps the objective most, not the order of the list.
+- When next is missing, nothing else is ready yet: stay, and teach or ask one more thing from the board.
 - go: they have got what this board is for (they named or found the parts, answered your question), they asked to move on, or they have
   stopped and are drifting. say closes it out loud, warmly and truly: name what they just did or found, so
   it feels finished ("You found the tracks and the bucket! Now we know our backhoe."). Another line, right after yours, says what comes next. Praise only what did lists: what you
@@ -175,10 +181,41 @@ const LEAVE_DECL: FunctionDeclaration = {
   parameters: S('OBJECT', { required: ['move', 'say'], properties: {
     move: S('STRING', { enum: ['stay', 'go'] }),
     say: line('What Pip says, exactly; may be empty only for stay'),
+    find: line('For stay: the one of left that say asks the child to tap; leave out when it asks for none'),
     why: line('Why, in a few words, for the people who read the lesson log (never said)'),
   } }) as FunctionDeclaration['parameters'],
 };
 
 /** Has the child got what they needed from the board? Asked only at a moment they are not busy (`mayConsiderLeaving`). */
 export const decideLeave = (req: LeaveRequest, signal?: AbortSignal): Promise<DirectorReply<LeaveChoice>> =>
-  ask<LeaveChoice>('TutorLeave', LEAVE_RULES, JSON.stringify(req), LEAVE_DECL, a => leaveProblems(a, req.left), signal);
+  ask<LeaveChoice>('TutorLeave', LEAVE_RULES, JSON.stringify(req), LEAVE_DECL, a => leaveProblems(a, req.left, req.did), signal);
+
+const NEXT_RULES = `You are the tutor of a child of about five. A piece of the lesson has just ended, and you decide what comes next, the way a teacher
+sitting beside them would. tries is every piece on this idea, the last one just ended: end "right" and "miss" are the activity's own
+judgement; "left" means it was stopped before it was finished. did is what the child did on it. Choose one of moves:
+- next: they have got the idea, or they have had enough of it for now. One right piece done with few slips is enough: do not make them prove it again.
+- again: another piece on the same idea. After a miss, when an easier start or another way of showing it could help; after a right piece only when
+  did shows it was mostly guessing or many slips. Not when they are tired of it (they asked to stop, or stopped trying).
+- back: an earlier idea they had trouble with (earlier), now that something since has made it easier. Rarely.
+how, for again and back: what the next piece should be like, for the one who picks it: easier or harder, which numbers or things, or shown how.
+say: Pip closes this piece in one short line, warm and true, about the thing itself. End "right": name what they did or know now. End "miss": no praise,
+no "wrong"; tell the one idea they missed in plain words. End "left": simply close it. recent is what was just said: if the last line already praised
+their last answer, do not praise it again; say something about the whole piece. Another line, right after yours, says what comes next, so do not
+say it. No question. At most ${MAX_WORDS} words.
+End by calling decide.`;
+
+const NEXT_DECL: FunctionDeclaration = {
+  name: 'decide',
+  description: 'What comes after this piece, and what Pip says to close it.',
+  parameters: S('OBJECT', { required: ['move', 'say'], properties: {
+    move: S('STRING', { enum: ['again', 'next', 'back'] }),
+    objectiveId: line('For back only: the id of the earlier idea'),
+    how: line('For again and back: what the next piece should be like'),
+    say: line('What Pip says, exactly. No question'),
+    why: line('Why, in a few words, for the people who read the lesson log (never said)'),
+  } }) as FunctionDeclaration['parameters'],
+};
+
+/** What comes after a piece: another go, the next idea, or back to an earlier one. */
+export const decideNext = (req: NextRequest, signal?: AbortSignal): Promise<DirectorReply<NextChoice>> =>
+  ask<NextChoice>('TutorNext', NEXT_RULES, JSON.stringify(req), NEXT_DECL, a => nextProblems(a, req), signal);
