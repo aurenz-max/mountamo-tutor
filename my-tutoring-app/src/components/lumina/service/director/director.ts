@@ -218,7 +218,7 @@ export interface SpokenAnswerRequest {
  * The director writes her reply instead, and the item's own judge reads it exactly as it reads the free tutor's
  * (DialogueObserver → apply_tutor_verdict): the boss path is unchanged, only who wrote the words differs.
  */
-export async function replyToSpokenAnswer(req: SpokenAnswerRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string }>> {
+export async function replyToSpokenAnswer(req: SpokenAnswerRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string; stop?: boolean }>> {
   const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), question: req.task, ...(req.expectedAnswer !== undefined ? { expectedAnswer: req.expectedAnswer } : {}), childSaid: req.heard });
   const problems = (a: unknown) => lineProblems((a as { line?: unknown })?.line, 'line', { question: 'any' });
   const reply = await run<{ line: string }>('DirectorSpoken', SPOKEN_RULES, start, SPOKEN_DECL, problems,
@@ -246,6 +246,9 @@ the one thing Pip (the voice tutor) says now, which she says word for word. Show
   invite another try. task is what they were asked: hint from it and from what the notes say they did (asked for two chicks, put one: "Not quite.
   Count the chicks. We need two!"). Use its words for things, not the notes'. Never say or
   give away the answer, even when a note has it. Never praise.
+- missesInARow is there: they have missed that many times running, and you decide whether to go on. Set stop to true when more tries here would
+  only wear them out: then the line starts with "Not quite", tells them the one thing that makes it easier to see, and does not invite another
+  try ("Not quite. Two chicks means one, and one more. That was a tricky one!"). Set stop to false when they are getting closer.
 - The child tapped or opened something to learn about it: teach one real thing about it in one short sentence, naming it. When a note says
   what to tap next, end by inviting that.
 - The note asks for something to be read aloud: say those words, shortened only if they are too long.
@@ -260,7 +263,8 @@ End by calling say.`;
 const NOTE_DECL: FunctionDeclaration = {
   name: 'say',
   description: 'What Pip says now.',
-  parameters: S('OBJECT', { properties: { line: line("Pip's whole line, or an empty string when nothing needs saying.") }, required: ['line'] }) as FunctionDeclaration['parameters'],
+  parameters: S('OBJECT', { properties: { line: line("Pip's whole line, or an empty string when nothing needs saying."),
+    stop: S('BOOLEAN', { description: 'Only when missesInARow is given: true ends this activity here, false gives another try' }) }, required: ['line'] }) as FunctionDeclaration['parameters'],
 };
 
 export interface NoteRequest {
@@ -273,16 +277,19 @@ export interface NoteRequest {
   task?: string;
   /** How the activity judged the child's answer, when there was one. */
   answer?: 'right' | 'wrong';
+  /** Given once the child has missed several times running, where the lesson can go on without this activity: the tutor may stop it. */
+  missesInARow?: number;
   recent: string[];
 }
 
 /** What is wrong with a line for these notes. A right answer not praised yet must be praised, and a wrong one never is. */
-export function noteLineProblems(said: unknown, req: Pick<NoteRequest, 'notes' | 'answer'>): string[] {
+export function noteLineProblems(said: unknown, req: Pick<NoteRequest, 'notes' | 'answer'> & { recent?: readonly string[] }): string[] {
   const verdicts = req.notes.map(noteVerdict);
   const wrong = req.answer === 'wrong' || (!req.answer && verdicts.includes(false)), right = !wrong && (req.answer === 'right' || verdicts.includes(true));
   if (typeof said !== 'string') return ['line must be a string'];
   if (!said.trim()) return wrong ? ['the answer was wrong: say so kindly and invite another try'] : right ? ['the answer was right: praise it'] : [];
   const out = lineProblems(said, 'line', { question: 'any', max: NOTE_MAX_WORDS, ...(wrong ? { praise: false } : {}) });
+  if (!right && req.recent?.slice(-6).some(r => r.replace(/^Pip: /, '').trim() === said.trim())) out.push('that was just said word for word: say it another way');
   if (right && !PRAISE.test(said)) out.push('the answer was right and nobody has said so yet: start with praise');
   return out;
 }
@@ -294,9 +301,9 @@ export function noteLineProblems(said: unknown, req: Pick<NoteRequest, 'notes' |
  */
 export async function sayForNotes(req: NoteRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string }>> {
   const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), activity: req.activity, ...(req.task ? { task: req.task } : {}), notes: req.notes,
-    ...(req.answer ? { answer: req.answer } : {}), recent: req.recent.slice(-6) });
+    ...(req.answer ? { answer: req.answer } : {}), ...(req.missesInARow ? { missesInARow: req.missesInARow } : {}), recent: req.recent.slice(-6) });
   const problems = (a: unknown) => noteLineProblems((a as { line?: unknown })?.line, req);
-  const reply = await run<{ line: string }>('DirectorNote', NOTE_RULES, start, NOTE_DECL, problems,
+  const reply = await run<{ line: string; stop?: boolean }>('DirectorNote', NOTE_RULES, start, NOTE_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
   if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };
   return reply;

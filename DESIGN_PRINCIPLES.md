@@ -180,6 +180,8 @@ from a task the child is in the middle of.
 | Whether a spoken answer is right | The boss modes (the live tutor plus the decisions model) | Never local volume thresholds or word matching (principle 6) |
 | Whether the objective is met | Code, from the checks | The agent may ask for one more check; it cannot overrule a miss |
 | When to move on, and what goes on the board next | The tutor agent | Code: a built piece waits for the tutor's move; nothing replaces a task the child is in the middle of |
+| Another go at an idea, the next one, or back to an earlier one | The tutor agent | Code (`beta/next.ts`): an idea counts as got only when a piece was judged right; at most four pieces on one idea |
+| Whether to go on with an activity the child keeps missing | The tutor agent, after the boss modes have shown help and an easier item | Code: asked from the fourth miss running |
 | When to stop | The child, or code at a time limit | |
 
 ---

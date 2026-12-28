@@ -7,12 +7,12 @@ import { PRAISE } from '../../service/director/plan';
 import { SoundManager } from '../../utils/SoundManager';
 import { useActivityNotes } from './useActivityNotes';
 
-let send: (note: ActivityNote) => void, said: string[], replies: (string | null)[], asked: any[], boss: boolean, on: string | null, reopened: string[];
+let send: (note: ActivityNote) => void, said: string[], replies: (string | null)[], asked: any[], boss: boolean, on: string | null, reopened: string[], stopped: string[];
 const Host = () => {
   const [subscribe] = React.useState(() => (l: (note: ActivityNote) => void) => { send = l; return () => {}; });
   useActivityNotes({ subscribe, active: () => (on ? { instanceId: on, kind: 'comparison-panel', title: 'Two diggers' } : null), hasBoss: () => boss,
     gradeLevel: 'Kindergarten', recent: () => [], say: (line, still) => { if (still()) said.push(line); }, log: () => {},
-    task: () => 'Put two chicks in the nest boxes.', reopen: id => { reopened.push(id); } });
+    task: () => 'Put two chicks in the nest boxes.', reopen: id => { reopened.push(id); }, stop: id => { stopped.push(id); } });
   return null;
 };
 let at = Date.now();
@@ -20,11 +20,11 @@ let at = Date.now();
 const settle = () => act(async () => { await vi.advanceTimersByTimeAsync(5000); });
 
 beforeEach(() => {
-  vi.useFakeTimers({ now: at += 60_000 }); said = []; reopened = []; asked = []; replies = []; boss = false; on = 'panel';
+  vi.useFakeTimers({ now: at += 60_000 }); said = []; reopened = []; stopped = []; asked = []; replies = []; boss = false; on = 'panel';
   vi.stubGlobal('fetch', vi.fn(async (_url: string, init: { body: string }) => {
     asked.push(JSON.parse(init.body));
     const line = replies.shift();
-    return { ok: true, json: async () => ({ result: line === null || line === undefined ? null : { line } }) };
+    return { ok: true, json: async () => ({ result: line === null || line === undefined ? null : { line: line.replace(' STOP', ''), stop: line.endsWith(' STOP') } }) };
   }));
   render(<Host />);
 });
@@ -108,4 +108,12 @@ it('opens a missed task for another try once Pip has spoken to it, and gives the
   expect(reopened).toEqual(['panel']);
   send({ text: 'The learner submitted "2 counters on the frame". The board checked it: right.' }); await settle();
   expect(reopened).toEqual(['panel']);
+});
+
+it('asks the tutor whether to go on after several misses running, and stops when it says so', async () => {
+  boss = true; replies = ['Not quite. A STOP', 'Not quite. B', 'Not quite. C', 'Not quite. D STOP'];
+  for (let i = 0; i < 4; i++) { send({ text: 'The learner submitted "1 counter". The board checked it: not right.' }); await settle(); }
+  expect(asked.map(a => a.missesInARow)).toEqual([undefined, undefined, undefined, 4]);
+  expect(reopened).toEqual(['panel', 'panel', 'panel']);
+  expect(stopped).toEqual(['panel']);
 });
