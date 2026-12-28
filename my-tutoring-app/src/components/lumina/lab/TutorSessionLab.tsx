@@ -63,6 +63,8 @@ export function StandInVoice({ children }: { children: React.ReactNode }) {
 
   const value = useMemo(() => ({
     isConnected: true,
+    // The lab stands in for a directed session: activities show their tutor frames.
+    directed: true,
     sessionMode: 'lesson' as const,
     isAudioPlaying: playing,
     sendText: (_text: string, options?: { say?: string }) => {
