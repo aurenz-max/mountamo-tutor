@@ -28,7 +28,7 @@ export async function POST(request: NextRequest) {
   if (kind === 'leave' && validLeaveRequest(body)) { const { topic, gradeLevel, objective, board, did, left, asked, quietSeconds, boardSeconds, next, recent } = body;
     return NextResponse.json(await decideLeave({ topic, gradeLevel, objective, board, did, left, asked, quietSeconds, boardSeconds, next, recent }, request.signal)); }
   // The beta tutor: a piece has ended; another go, the next idea, or back to an earlier one?
-  if (kind === 'next' && validNextRequest(body)) { const { topic, gradeLevel, objective, tries, did, moves, upNext, earlier, recent } = body;
-    return NextResponse.json(await decideNext({ topic, gradeLevel, objective, tries, did, moves, upNext, earlier, recent }, request.signal)); }
+  if (kind === 'next' && validNextRequest(body)) { const { topic, gradeLevel, objective, tries, did, moves, upNext, earlier, planned, recent } = body;
+    return NextResponse.json(await decideNext({ topic, gradeLevel, objective, tries, did, moves, upNext, earlier, planned, recent }, request.signal)); }
   return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
 }

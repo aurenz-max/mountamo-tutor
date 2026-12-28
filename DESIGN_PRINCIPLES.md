@@ -122,7 +122,8 @@ picture-finder boxes, and otherwise there is no tap question on that picture.
 
 The objectives, the curriculum links, the catalog, the generators and the boss modes stay. What changes is the order of
 work: the tutor takes one objective, builds the smallest piece that teaches it, teaches it, checks it, and only then
-decides what to build next. A child who already knows it moves on after one check. A child who misses gets a different
+decides what to build next. A child who gets it meets it in one or two
+more ways and moves on. A child who misses gets a different
 or simpler piece for the same idea, never the same one again.
 
 > "it could be literally better to have the learning objectives. Go and create a couple pieces of content that the tutor
@@ -131,6 +132,14 @@ or simpler piece for the same idea, never the same one again.
 
 This is the beta tutor ("Beta: the tutor builds the lesson as it teaches", 12-28). Today's lesson mode stays the default
 until Chris chooses otherwise.
+
+**A whole plan to choose from** (Chris, 2026-12-28, after a lesson on backhoes and excavators that showed only an
+excavator, in two near-copies of one activity: "merge together the manifest which goes learning objective to primitive
+selection to then go over to the agent driver so we actually get a wider array of content ... 2 activities that happen fast
+should not be the cost of that"). The lesson planner chooses varied activities for every objective while Pip says hello.
+They are made ahead, and the tutor picks from that pool: the order, what to skip, when an idea is done. It is a pool,
+never a playlist. Enforced by `beta/lessonPlan.test.ts`: code sets how many different activities an idea gets at least
+(`piecesWanted`), unless the child asks to move on or stops.
 
 ### S6. Built for the real child
 

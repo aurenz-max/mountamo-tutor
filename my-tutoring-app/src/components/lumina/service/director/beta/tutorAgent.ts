@@ -10,7 +10,7 @@ import { gradesFor } from '../../core/agent-canvas/canvasCandidates';
 import { pictureCardFor } from '../../picture-card/generate-picture-card';
 import { GO_WORDS, leaveProblems, type LeaveChoice, type LeaveRequest } from './leave';
 import { nextProblems, type NextChoice, type NextRequest } from './next';
-import { SLOW_TO_BUILD, canvasOption, choiceProblems, linesProblems, menuText, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
+import { SLOW_TO_BUILD, canvasOption, choiceProblems, linesProblems, menuText, repairLines, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
 
 /**
  * The beta tutor's model calls: which piece teaches this objective now (before the build), what Pip says about it (after the
@@ -110,7 +110,7 @@ export interface LinesRequest {
   afterMiss?: boolean;
 }
 
-async function ask<T>(tag: string, system: string, start: string, decl: FunctionDeclaration, problems: (a: unknown) => string[], signal?: AbortSignal): Promise<DirectorReply<T>> {
+async function ask<T>(tag: string, system: string, start: string, decl: FunctionDeclaration, problems: (a: unknown) => string[], signal?: AbortSignal, repair?: (a: T) => T): Promise<DirectorReply<T>> {
   if (!aiAllowed('learner')) return { result: null, why: 'not allowed' };
   if (spentOnToday(DIRECTOR_LABEL) >= directorDailyUsd()) return { result: null, why: 'daily limit' };
   try {
@@ -124,8 +124,9 @@ async function ask<T>(tag: string, system: string, start: string, decl: Function
       maxTurns: 3, deadlineMs: 30_000, signal,
     }));
     console.log(`[tutor-beta] ${tag}: ${out.turns} turns, ${out.seconds}s, $${out.usd.toFixed(4)}`);
-    if (!out.result || problems(out.result).length) return { result: null, why: 'no answer' };
-    return { result: out.result, usd: out.usd, seconds: out.seconds };
+    const left = out.result ? problems(out.result) : [];
+    if (!out.result || (left.length && !repair)) return { result: null, why: 'no answer' };
+    return { result: left.length ? repair!(out.result) : out.result, ...(left.length ? { repaired: left.slice(0, 5) } : {}), usd: out.usd, seconds: out.seconds };
   } catch (e) {
     console.warn(`[tutor-beta] ${tag} failed`, e instanceof AIBudgetError ? e.message : e instanceof Error ? e.name : 'error');
     return { result: null, why: e instanceof AIBudgetError ? 'daily limit' : 'failed' };
@@ -156,7 +157,7 @@ export function choosePiece(req: PieceRequest, signal?: AbortSignal): Promise<Di
 export function writeLines(req: LinesRequest, signal?: AbortSignal): Promise<DirectorReply<PieceLines>> {
   const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, activity: req.piece,
     activityShows: req.content, ...(req.afterMiss ? { note: 'The child just missed a piece on this idea: teach it another way.' } : {}) });
-  return ask<PieceLines>('TutorLines', LINES_RULES, start, LINES_DECL, linesProblems, signal);
+  return ask<PieceLines>('TutorLines', LINES_RULES, start, LINES_DECL, linesProblems, signal, repairLines);
 }
 
 const LEAVE_RULES = `You are the tutor of a child of about five. The child is busy with what is on the board, and you decide whether to stay on
@@ -165,6 +166,7 @@ it or move on, the way a teacher sitting beside them would. Another activity bei
   the idea. say is one short thing to look at or try next, from what is left, or "" to just let them play. When say asks them to tap one of left, put that one in find, exactly as left has it;
   you may ask by what it does ("Which part scoops up the dirt?") once they have met it. Pick what helps the objective most, not the order of the list.
 - When next is missing, nothing else is ready yet: stay, and teach or ask one more thing from the board.
+- When next is ready and they have let your last two asks go by, go: they are waiting for something new, not for a third ask.
 - go: they have got what this board is for (they named or found the parts, answered your question), they asked to move on, or they have
   stopped and are drifting. say closes it out loud, warmly and truly: name what they just did or found, so
   it feels finished, and point to next in the same breath ("You found the tracks and the bucket! Now let's see what they do!"): next comes up as you
@@ -194,11 +196,14 @@ export const decideLeave = (req: LeaveRequest, signal?: AbortSignal): Promise<Di
 const NEXT_RULES = `You are the tutor of a child of about five. A piece of the lesson has just ended, and you decide what comes next, the way a teacher
 sitting beside them would. tries is every piece on this idea, the last one just ended: end "right" and "miss" are the activity's own
 judgement; "left" means it was stopped before it was finished. did is what the child did on it. Choose one of moves:
-- next: they have got the idea, or they have had enough of it for now. One right piece done with few slips is enough: do not make them prove it again.
-- again: another piece on the same idea. After a miss, when an easier start or another way of showing it could help; after a right piece only when
-  did shows it was mostly guessing or many slips. Not when they are tired of it (they asked to stop, or stopped trying).
+- again: another piece on the same idea. A child gets an idea by meeting it in different ways (see it, compare it, sort it, use it), so after a
+  right piece bring one that does something different with it, never the same act again to prove it. After a miss, an easier one or another way of showing it.
+- next: they have met the idea in two or three different ways and have got it, or they have had enough of it (they asked to stop, or stopped trying).
 - back: an earlier idea they had trouble with (earlier), now that something since has made it easier. Rarely.
-how, for again and back: what the next piece should be like, for the one who picks it: easier or harder, which numbers or things, or shown how.
+planned is the lesson's plan: activities chosen for this idea (again) and the ideas after it (next). It is a pool, not a playlist: pick the one that
+suits this child now, by what they just did, and put its id in piece. ready ones come up at once and the others are still being made, so take a ready one
+unless another is clearly better. Skip what repeats what they have done. Leave piece out only when nothing planned suits, or none is planned.
+how, for back, and for again when you leave piece out: what the next piece should be like, for the one who picks it: easier or harder, which numbers or things, or shown how.
 say: Pip closes this piece in one short line, warm and true, about the thing itself. End "right": name what they did or know now. End "miss": no praise,
 no "wrong"; tell the one idea they missed in plain words. End "left": simply close it. recent is what was just said: if the last line already praised
 their last answer, do not praise it again; say something about the whole piece. Another line, right after yours, says what comes next, so do not
@@ -211,7 +216,8 @@ const NEXT_DECL: FunctionDeclaration = {
   parameters: S('OBJECT', { required: ['move', 'say'], properties: {
     move: S('STRING', { enum: ['again', 'next', 'back'] }),
     objectiveId: line('For back only: the id of the earlier idea'),
-    how: line('For again and back: what the next piece should be like'),
+    piece: line('The id of the planned activity to bring, from planned for that move'),
+    how: line('For back, or again with no piece: what the next piece should be like'),
     say: line('What Pip says, exactly. No question'),
     why: line('Why, in a few words, for the people who read the lesson log (never said)'),
   } }) as FunctionDeclaration['parameters'],

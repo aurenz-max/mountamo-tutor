@@ -1,10 +1,10 @@
 'use client';
 /**
- * The beta tutor session (Chris, 2026-12-28): the tutor builds the lesson as it teaches. The lesson opens with only its
- * objectives; for each one the tutor agent picks the one smallest activity that teaches it (`/api/lumina/director`,
- * kind 'piece'), the lesson build makes just that activity, Pip teaches it, the child works it, and the activity's own
- * result is judged in code. The tutor then decides what comes next (`service/director/beta/next.ts`): another go at the idea,
- * the next one, or back to an earlier one. The next piece is built while the child works.
+ * The beta tutor session (Chris, 2026-12-28): the tutor chooses the lesson as it teaches. The lesson opens on its objectives,
+ * and the lesson planner's varied activities for all of them arrive as a pool (`service/director/beta/lessonPlan.ts`) that
+ * is built ahead, a few at a time. Pip teaches one, the child works it, the activity's own result is judged in code, and the
+ * tutor then decides what comes next (`beta/next.ts`): another activity from the pool on the same idea, the next idea, or
+ * back to an earlier one. With no plan (it failed, or is late) the tutor picks each piece itself (kind 'piece').
  *
  * The board is never a bare spinner (Chris, 2026-12-28): whenever no piece is ready it shows something of the lesson's own
  * to look at and tap (`beta/board.ts`), and Pip teaches from it. While the child waits only quick pieces are asked for, and
@@ -17,13 +17,14 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Check } from 'lucide-react';
 import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import { useEvaluationContext } from '../../evaluation';
-import type { IntroBriefingData, ManifestItem, OrderedComponent } from '../../types';
+import type { ExhibitManifest, IntroBriefingData, ManifestItem, OrderedComponent } from '../../types';
+import type { SignedLearningObservations } from '../../service/studentContext/types';
 import { buildCompleteExhibitFromManifestStreaming } from '../../service/lessonApi';
 import { activityWords, directorActivities } from '../../service/director/lessonActivities';
 import type { DirectorMove } from '../../service/director/plan';
 import { getPrimitive } from '../../config/primitiveRegistry';
 import {
-  NONE_FITS, REPORTS_NOTHING, addTry, howItWorks, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
+  NONE_FITS, PLAIN_LINES, REPORTS_NOTHING, addTry, howItWorks, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
   type ObjectiveRun, type PieceChoice, type PieceLines, type PiecePick, type PieceResult,
 } from '../../service/director/beta/pieces';
 import type { LessonObjective } from '../../service/manifest/flattenManifest';
@@ -31,8 +32,10 @@ import { OrderedSection } from '../ManifestOrderRenderer';
 import { useLessonWorkspace } from '../live-activity/LessonWorkspace';
 import { lessonPrimitiveContext } from '../live-activity/lessonWorkspacePlan';
 import { PipCharacter } from '../PipCharacter';
+import { thingsWithParts } from '../../things/lessonThings';
 import { boardLines, boardWords, type BoardLine, foundLine, hereLine, notFoundLine, tapLine, waitingBoard } from '../../service/director/beta/board';
-import { applyNext, earlierIdeas, plainNext, possibleMoves, type NextChoice, type PieceEnd } from '../../service/director/beta/next';
+import { bringNext, buildNext, poolFrom, type PieceState, type PlannedPiece } from '../../service/director/beta/lessonPlan';
+import { applyNext, earlierIdeas, plainNext, possibleMoves, type NextChoice, type NextOption, type PieceEnd } from '../../service/director/beta/next';
 import { CALM_MS, mayConsiderLeaving, plainLeave, type LeaveChoice } from '../../service/director/beta/leave';
 import { taskLine } from '../live-activity/runtime/contract';
 import { usePipScene } from '../../pip/PipSurfaceContext';
@@ -57,6 +60,12 @@ const SHOW_AFTER = 3;
 
 /** While the child waits, a second quick piece is started when the first has not come after this long. */
 const SECOND_PIECE_MS = 12_000;
+/** The planner's first activity is waited for this long before a quick one is started beside it, while Pip teaches from the board. */
+const PLAN_MS = 30_000;
+/** The same later in the lesson, where one is nearly always ready. */
+const LATE_MS = 6000;
+/** Planned activities made at once, and how many are kept made or on their way ahead of the child. */
+const BUILD_AT_ONCE = 3, KEEP_READY = 4;
 /** No piece after this long: the lesson goes on to the next idea. */
 const GIVE_UP_MS = 45_000;
 /** The same, when only a slow activity teaches the idea. */
@@ -91,11 +100,14 @@ export const BetaTutorSession: React.FC<{
   subject?: string;
   brief: IntroBriefingData;
   objectives: LessonObjective[];
+  /** The planner's activities for the whole lesson, on their way (`service/director/beta/lessonPlan.ts`). */
+  plan?: Promise<ExhibitManifest | null>;
+  learningObservations?: SignedLearningObservations | null;
   /** Adds a built piece to the lesson, so the providers (evaluation, workspace, tutor context) know it. */
   onPiece: (section: OrderedComponent, item: ManifestItem) => void;
   onDetailItemClick?: (item: string) => void;
   onFinished?: () => void;
-}> = ({ sections, topic, gradeLevel, subject, brief, objectives, onPiece, onDetailItemClick, onFinished }) => {
+}> = ({ sections, topic, gradeLevel, subject, brief, objectives, plan, learningObservations, onPiece, onDetailItemClick, onFinished }) => {
   const ai = useLuminaAIContext();
   const evaluation = useEvaluationContext();
   const workspace = useLessonWorkspace();
@@ -250,6 +262,36 @@ export const BetaTutorSession: React.FC<{
   const seq = useRef(0);
   /** What the tutor asked the next piece on an idea to be like, by objective. */
   const wants = useRef(new Map<string, string>());
+  /** Builds an activity and writes Pip's lines for what it really shows. */
+  const buildPiece = useCallback(async (run: ObjectiveRun, choice: PieceChoice & { config?: Record<string, unknown> }): Promise<ReadyPiece | null> => {
+    const instanceId = `beta-${++seq.current}-${choice.componentId.replace(':', '-')}`;
+    const manifest = pieceManifest({ topic, gradeLevel, subject, objective: run.objective, pick: choice, instanceId });
+    let section: OrderedComponent | undefined;
+    try {
+      const t1 = Date.now();
+      const exhibit = await buildCompleteExhibitFromManifestStreaming(manifest, brief, undefined, learningObservations);
+      section = exhibit.orderedComponents?.find(c => c.instanceId === instanceId);
+      log('built', { piece: instanceId, ok: Boolean(section), ms: Date.now() - t1 });
+    } catch (e) {
+      log('built', { piece: instanceId, ok: false, error: e instanceof Error ? e.message : 'error' });
+    }
+    const item = manifest.layout?.find(i => i.instanceId === instanceId);
+    if (!section || !item) return null;
+    // Pip's lines are written from what the piece really shows, so she never describes a frame that is not there.
+    const t2 = Date.now();
+    const lines = await post<{ result: PieceLines | null; why?: string; repaired?: string[]; usd?: number }>('/api/lumina/director', {
+      kind: 'piece-lines', topic, gradeLevel, objective: { id: run.objective.id, text: run.objective.text },
+      piece: { componentId: choice.componentId, evalMode: choice.evalMode, title: choice.title, intent: choice.intent.slice(0, 600), how: howItWorks(choice.componentId) },
+      content: activityWords(section.data, 400), afterMiss: run.tries.some(t => t.result === 'miss'),
+    });
+    log('lines', { piece: instanceId, ok: Boolean(lines?.result), why: lines?.why ?? null, ...(lines?.repaired ? { repaired: lines.repaired } : {}), usd: lines?.usd ?? null, ms: Date.now() - t2 });
+    // No lines: the piece still runs, with a plain hand-over and nothing that could describe it wrongly.
+    const said: PieceLines = lines?.result ? { ...lines.result } : { ...PLAIN_LINES };
+    // A picture card asks for each part itself; a hand-over that names another one ("Can you find the arm?") sends the child there.
+    if (choice.componentId === 'picture-card') said.handOver = 'Your turn!';
+    return { objectiveId: run.objective.id, pick: { ...choice, ...said }, section, item };
+  }, [topic, gradeLevel, subject, brief, learningObservations]);
+
   /** `quick`: the child is waiting. `onPick` is told the pick, so a second piece asked for meanwhile is a different one. */
   const readyPiece = useCallback(async (run: ObjectiveRun, quick: boolean, avoid: string[] = [], onPick?: (componentId: string) => void): Promise<ReadyPiece | 'none' | null> => {
     const t0 = Date.now();
@@ -258,7 +300,8 @@ export const BetaTutorSession: React.FC<{
       objective: { id: run.objective.id, text: run.objective.text },
       others: runsRef.current.filter(r => r.objective.id !== run.objective.id).map(r => r.objective.text),
       tried: run.tries.map(t => ({ componentId: t.componentId, evalMode: t.evalMode, title: sectionsRef.current.find(s => s.instanceId === t.instanceId)?.title ?? t.componentId, result: t.result })),
-      recent: recent.current, quick, avoid, ...(wants.current.has(run.objective.id) ? { want: wants.current.get(run.objective.id) } : {}),
+      // The lesson opened on this drawing with its parts to tap: a card of the same drawing would be the same thing again.
+      recent: recent.current, quick, avoid: thingsWithParts(topic, objectives.map(o => o.text)).length === 1 ? [...avoid, 'picture-card'] : avoid, ...(wants.current.has(run.objective.id) ? { want: wants.current.get(run.objective.id) } : {}),
     };
     type Reply = { result: PieceChoice | null; why?: string; usd?: number };
     let reply = await post<Reply>('/api/lumina/director', ask);
@@ -269,39 +312,65 @@ export const BetaTutorSession: React.FC<{
     if (!choice) return null;
     if (choice.componentId === NONE_FITS) return 'none';
     onPick?.(choice.componentId);
-    const instanceId = `beta-${++seq.current}-${choice.componentId.replace(':', '-')}`;
-    const manifest = pieceManifest({ topic, gradeLevel, subject, objective: run.objective, pick: choice, instanceId });
-    let section: OrderedComponent | undefined;
-    try {
-      const t1 = Date.now();
-      const exhibit = await buildCompleteExhibitFromManifestStreaming(manifest, brief);
-      section = exhibit.orderedComponents?.find(c => c.instanceId === instanceId);
-      log('built', { piece: instanceId, ok: Boolean(section), ms: Date.now() - t1 });
-    } catch (e) {
-      log('built', { piece: instanceId, ok: false, error: e instanceof Error ? e.message : 'error' });
-    }
-    const item = manifest.layout?.find(i => i.instanceId === instanceId);
-    if (!section || !item) return null;
-    // Pip's lines are written from what the piece really shows, so she never describes a frame that is not there.
-    const t2 = Date.now();
-    const lines = await post<{ result: PieceLines | null; why?: string; usd?: number }>('/api/lumina/director', {
-      kind: 'piece-lines', topic, gradeLevel, objective: { id: run.objective.id, text: run.objective.text },
-      piece: { componentId: choice.componentId, evalMode: choice.evalMode, title: choice.title, intent: choice.intent, how: howItWorks(choice.componentId) },
-      content: activityWords(section.data, 400), afterMiss: run.tries.some(t => t.result === 'miss'),
+    return buildPiece(run, choice);
+  }, [topic, gradeLevel, objectives, buildPiece]);
+
+  // ── The lesson's plan: a pool of activities, built ahead ──────────────────
+  const pool = useRef<PlannedPiece[]>([]);
+  const jobs = useRef(new Map<string, { state: PieceState; done: Promise<ReadyPiece | null>; piece?: ReadyPiece }>());
+  const stateOf = (id: string): PieceState => jobs.current.get(id)?.state ?? 'waiting';
+  const planLeft = (objectiveId: string) => pool.current.filter(p => p.objectiveId === objectiveId && !['used', 'failed'].includes(stateOf(p.id)));
+  const startBuild = (p: PlannedPiece) => {
+    const known = jobs.current.get(p.id);
+    if (known) return known.done;
+    const run = runsRef.current.find(r => r.objective.id === p.objectiveId)!;
+    const job: { state: PieceState; done: Promise<ReadyPiece | null>; piece?: ReadyPiece } = { state: 'building', done: Promise.resolve(null) };
+    job.done = buildPiece(run, p).catch(() => null).then(piece => {
+      job.state = piece ? 'ready' : 'failed';
+      job.piece = piece ?? undefined;
+      log('plan-built', { plan: p.id, objective: p.objectiveId, pick: `${p.componentId}/${p.evalMode}`, ok: Boolean(piece) });
+      buildAhead();
+      return piece;
     });
-    log('lines', { piece: instanceId, ok: Boolean(lines?.result), why: lines?.why ?? null, usd: lines?.usd ?? null, ms: Date.now() - t2 });
-    // No lines: the piece still runs, with a plain hand-over and nothing that could describe it wrongly.
-    const said: PieceLines = lines?.result ?? { bring: 'Now let\'s try something new!', open: '', teach: [], handOver: 'Your turn! Give it a try.', right: 'Yes, you did it!', miss: 'Let\'s look at that one again together.' };
-    // A picture card asks for each part itself; a hand-over that names another one ("Can you find the arm?") sends the child there.
-    if (choice.componentId === 'picture-card') said.handOver = 'Your turn!';
-    return { objectiveId: run.objective.id, pick: { ...choice, ...said }, section, item };
-  }, [topic, gradeLevel, subject, brief]);
+    jobs.current.set(p.id, job);
+    return job.done;
+  };
+  /** Keeps a few activities ready while the child works, so what the tutor picks comes up at once. */
+  const buildAhead = () => {
+    while (liveRef.current) {
+      const states = Array.from(jobs.current.values()).map(j => j.state);
+      if (states.filter(s => s === 'building').length >= BUILD_AT_ONCE || states.filter(s => s === 'building' || s === 'ready').length >= KEEP_READY) return;
+      const p = buildNext(pool.current, stateOf, runsRef.current.filter(r => r.status === 'open').map(r => r.objective.id));
+      if (!p) return;
+      void startBuild(p);
+    }
+  };
+  /** Resolves once the plan is in, or has failed (an empty pool: the tutor then picks each piece itself). */
+  const planned = useRef<Promise<void> | null>(null);
+  const loadPlan = () => (planned.current ??= (async () => {
+    const t0 = Date.now(), manifest = await plan;
+    pool.current = manifest ? poolFrom(manifest, objectives, gradeLevel) : [];
+    log('plan', { ms: Date.now() - t0, pieces: pool.current.map(p => `${p.objectiveId}: ${p.componentId}/${p.evalMode} "${p.title}"`) });
+    buildAhead();
+  })().catch(e => { log('plan', { error: e instanceof Error ? e.message : 'error' }); }));
+  /** An activity of the plan for this idea: the tutor's choice if it is ready, else the first that is. Null when the plan has none left. */
+  const fromPlan = async (objectiveId: string, chosen?: string): Promise<ReadyPiece | null> => {
+    await loadPlan();
+    for (;;) {
+      const p = bringNext(pool.current, stateOf, objectiveId, chosen);
+      if (!p) return null;
+      if (stateOf(p.id) === 'ready') return jobs.current.get(p.id)!.piece!;
+      void startBuild(p);
+      // Whichever of this idea's activities is made first ends the wait.
+      await Promise.race(planLeft(objectiveId).flatMap(x => { const j = jobs.current.get(x.id); return j?.state === 'building' ? [j.done] : []; }));
+    }
+  };
 
   /**
    * The piece for an objective while the child waits: the one built ahead if there is one, against a quick one started now
    * (or after a while, when the first is itself quick). The first ready wins; nothing is waited on past `GIVE_UP_MS`.
    */
-  const pieceNow = (run: ObjectiveRun, ahead: Promise<ReadyPiece | 'none' | null> | undefined) => new Promise<ReadyPiece | 'none' | null>(resolve => {
+  const pieceNow = (run: ObjectiveRun, ahead: Promise<ReadyPiece | 'none' | null> | undefined, secondAfter = 300) => new Promise<ReadyPiece | 'none' | null>(resolve => {
     const timers: ReturnType<typeof setTimeout>[] = [];
     let open = 0, nothingFits = false, settled = false, second = false;
     const picked: string[] = [];
@@ -328,14 +397,15 @@ export const BetaTutorSession: React.FC<{
       log('second', { objective: run.objective.id, why, avoid: picked });
       // No quick activity teaches this idea: a slow one is worth the wait, with the board to teach from meanwhile.
       if (nothingFits) { clearTimeout(giveUp); timers.push(setTimeout(() => settle(null, 'gave up'), GIVE_UP_SLOW_MS)); }
-      enter(readyPiece(run, !nothingFits, picked.slice()), 'second');
+      const planned = pool.current.map(p => p.componentId), done = runsRef.current.flatMap(r => r.tries.map(t => t.componentId));
+      enter(readyPiece(run, !nothingFits, Array.from(new Set([...picked, ...planned, ...done])).slice(0, 29)), 'second');
     };
     const giveUp = setTimeout(() => settle(null, 'gave up'), GIVE_UP_MS);
     timers.push(giveUp);
     if (ahead) {
       enter(ahead, 'built ahead');
       // A tick, so a piece that is already built wins without asking for another.
-      timers.push(setTimeout(() => startSecond('the one built ahead is not ready'), 300));
+      timers.push(setTimeout(() => startSecond('the one built ahead is not ready'), secondAfter));
     } else {
       enter(readyPiece(run, true, [], c => picked.push(c)), 'first');
       timers.push(setTimeout(() => startSecond('the first is slow'), SECOND_PIECE_MS));
@@ -369,20 +439,23 @@ export const BetaTutorSession: React.FC<{
     return choice;
   };
   /** The tutor's choice of what comes after a piece; the plain rule when it does not answer in time. */
-  const whatNext = async (id: string, end: PieceEnd, childAsked: boolean): Promise<Pick<NextChoice, 'move' | 'how' | 'objectiveId' | 'say'>> => {
+  const whatNext = async (id: string, end: PieceEnd, childAsked: boolean): Promise<Pick<NextChoice, 'move' | 'how' | 'piece' | 'objectiveId' | 'say'>> => {
     const t0 = Date.now(), all = runsRef.current, run = all.find(r => r.objective.id === id)!;
     const title = (instanceId: string, or: string) => sectionsRef.current.find(s => s.instanceId === instanceId)?.title ?? or;
     // A child who asked to move on is not given another go at it.
-    const moves = possibleMoves(all, id).filter(m => !(childAsked && m === 'again'));
+    const left = planLeft(id), upNext = all.find(r => r.status === 'open' && r.objective.id !== id);
+    const moves = possibleMoves(all, id, left.length, childAsked || end === 'left').filter(m => !(childAsked && m === 'again'));
+    const options = (pieces: PlannedPiece[], objective: string): NextOption[] => pieces.slice(0, 12).map(p => ({ id: p.id, objective, title: p.title.slice(0, 300), what: p.intent.slice(0, 250), ready: stateOf(p.id) === 'ready' }));
     const reply = await Promise.race([post<{ result: NextChoice | null; usd?: number }>('/api/lumina/director', {
       kind: 'next', topic, gradeLevel, objective: run.objective.text, moves,
       tries: run.tries.map((t, i) => ({ title: title(t.instanceId, t.componentId).slice(0, 300), componentId: t.componentId, evalMode: t.evalMode, end: i === run.tries.length - 1 ? end : t.result ?? 'left' })),
       did: [...did.current, ...(childAsked ? ['asked to move on'] : [])].slice(-20),
-      upNext: all.find(r => r.status === 'open' && r.objective.id !== id)?.objective.text,
+      upNext: upNext?.objective.text,
+      planned: { again: options(left, run.objective.text), next: upNext ? options(planLeft(upNext.objective.id), upNext.objective.text) : [] },
       earlier: earlierIdeas(all, id).map(r => ({ id: r.objective.id, text: r.objective.text })), recent: recent.current.slice(-6),
     }), wait(NEXT_MS).then(() => null)]);
-    const choice = reply?.result ?? { ...plainNext(all, id, end), say: '' };
-    log('next', { objective: id, end, move: choice.move, how: choice.how ?? null, line: choice.say, why: reply?.result?.why ?? null, by: reply?.result ? 'tutor' : 'code', moves, usd: reply?.usd ?? null, ms: Date.now() - t0 });
+    const choice = reply?.result ?? { ...plainNext(all, id, end, left.length), say: '' };
+    log('next', { objective: id, end, move: choice.move, piece: choice.piece ?? null, how: choice.how ?? null, line: choice.say, why: reply?.result?.why ?? null, by: reply?.result ? 'tutor' : 'code', moves, usd: reply?.usd ?? null, ms: Date.now() - t0 });
     return choice;
   };
   /**
@@ -521,7 +594,10 @@ export const BetaTutorSession: React.FC<{
       if (!first) return;
       setBuilding(true);
       // The first piece is a quick one, made while Pip says hello.
-      let firstPiece: ReturnType<typeof pieceNow> | null = pieceNow(first, undefined);
+      // The board has something to do on it, so the plan's first activity is worth waiting for; with little on the board a quick one starts sooner.
+      let firstPiece: ReturnType<typeof pieceNow> | null = pieceNow(first, fromPlan(first.objective.id), board.show === 'wonders' ? SECOND_PIECE_MS : PLAN_MS);
+      /** What the tutor chose to bring next: a planned activity, or (null) one made fresh to its own description. */
+      let chosen: string | null | undefined;
       // Pieces built ahead while the child works, by objective.
       const ahead = new Map<string, Promise<ReadyPiece | 'none' | null>>();
       /** What the tutor said on choosing what comes next, for when that is not ready yet. */
@@ -531,8 +607,9 @@ export const BetaTutorSession: React.FC<{
         const run = currentObjective(runsRef.current);
         if (!run) break;
         setBuilding(true);
-        const coming: ReturnType<typeof pieceNow> = firstPiece ?? pieceNow(run, ahead.get(run.objective.id));
+        const coming: ReturnType<typeof pieceNow> = firstPiece ?? pieceNow(run, chosen === null ? undefined : ahead.get(run.objective.id) ?? fromPlan(run.objective.id, chosen), LATE_MS);
         firstPiece = null;
+        chosen = undefined;
         ahead.delete(run.objective.id);
         const piece: ReadyPiece | 'none' | null = await teachWhile(coming, run.objective.text, bridge);
         bridge = '';
@@ -565,8 +642,15 @@ export const BetaTutorSession: React.FC<{
         // While Pip teaches and the child works, the next objective's piece is built, so a right answer does not wait.
         // The very next one is a quick one: a child can finish a piece in half a minute, and a slow one took 104 s. The one
         // after that has a whole piece's time to be made, so it may be any activity.
-        runsRef.current.filter(r => r.status === 'open' && r.objective.id !== run.objective.id).slice(0, 2).forEach((r, i) => {
-          if (!ahead.has(r.objective.id)) ahead.set(r.objective.id, readyPiece(r, i === 0));
+        // The plan's activities are built ahead by themselves; this is for a lesson whose plan failed.
+        const job = Array.from(jobs.current.values()).find(j => j.piece === piece);
+        if (job) job.state = 'used';
+        void loadPlan().then(() => {
+          buildAhead();
+          if (pool.current.length) return;
+          runsRef.current.filter(r => r.status === 'open' && r.objective.id !== run.objective.id).slice(0, 2).forEach((r, i) => {
+            if (!ahead.has(r.objective.id)) ahead.set(r.objective.id, readyPiece(r, i === 0));
+          });
         });
         // One idea first, unless the waiting board has just taught it from the same drawing. A child who starts at once is not
         // talked over: the rest is left out, and they hear what to do.
@@ -618,7 +702,9 @@ export const BetaTutorSession: React.FC<{
         const on = choice.move === 'back' ? choice.objectiveId! : run.objective.id;
         if (choice.move === 'next') wants.current.delete(on);
         else { if (choice.how) wants.current.set(on, choice.how); ahead.delete(on); }
+        chosen = choice.piece ?? (choice.move !== 'next' && choice.how ? null : undefined);
         setRunsBoth(applyNext(runsRef.current, run.objective.id, choice));
+        buildAhead();
       }
       if (!liveRef.current) return;
       setBuilding(false);
