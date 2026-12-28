@@ -565,12 +565,14 @@ export const BetaTutorSession: React.FC<{
     const task = workspaceRef.current?.runtime.getSnapshot().task;
     if (task?.demand?.response === 'speech' && !/\b(next|skip)\b/i.test(text)) return;
     const activities = directorActivities(pieces, kind => Boolean(getPrimitive(kind as OrderedComponent['componentId'])?.supportsEvaluation));
+    const hand = task && taskLine(task).say && task.phase === 'working' && task.demand?.response !== 'speech' ? taskLine(task).say!.slice(0, 600) : null;
     void post<{ result: DirectorMove | null }>('/api/lumina/director', { kind: 'move', topic, activities, activityId: id, recent: recent.current, said: text,
-      ...(task && taskLine(task).say && task.phase === 'working' && task.demand?.response !== 'speech' ? { handTask: taskLine(task).say!.slice(0, 600) } : {}) })
+      ...(hand ? { handTask: hand } : {}) })
       .then(reply => {
         const move = reply?.result;
         log('move', { said: text, move: move?.move ?? null, say: move?.say ?? null });
-        if (!move) return;
+        // A child who spoke is always answered: with no reply from the tutor, the task is said again.
+        if (!move) { if (hand) void say(hand, undefined, true); return; }
         void say(move.say, undefined, true);
         // "Next!" on a piece: the child wants to move on, and the lesson does.
         if (move.move === 'next') skip.current?.();
