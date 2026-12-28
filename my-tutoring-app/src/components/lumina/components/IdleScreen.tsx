@@ -412,10 +412,10 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
                 onClick={() => { if (topic.trim()) onGenerate({ topic, gradeLevel, sessionShape: 'tutor' }); }}
                 disabled={!topic.trim()}
                 data-tutor-beta-start
-                className="mt-3 inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-4 py-1.5 text-sm text-cyan-100 transition-colors hover:bg-cyan-400/20 disabled:opacity-40"
+                className="mt-4 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-cyan-400 to-violet-500 px-6 py-2.5 text-base font-semibold text-white shadow-lg shadow-cyan-500/30 transition-transform hover:scale-105 active:scale-95 disabled:opacity-50 disabled:hover:scale-100"
               >
                 Try the beta tutor
-                <span className="rounded-full bg-cyan-300/20 px-2 text-xs uppercase tracking-wide">beta</span>
+                <span className="rounded-full bg-white/25 px-2 text-xs uppercase tracking-wide">beta</span>
               </button>
             </form>
           ) : (
