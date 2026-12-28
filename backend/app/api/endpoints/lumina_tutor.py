@@ -1502,6 +1502,13 @@ async def lumina_tutor_session(websocket: WebSocket):
                             "instance_id": instance_id,
                         })
 
+                    elif message_type == "director_event" and director:
+                        # The lesson director's own steps (plan, moves and why, lines sent, rings, taps, page moves), so a
+                        # Live run can be read step by step beside what Pip said. Logged only; nothing reaches the model.
+                        fields = {k: v for k, v in message.items() if k not in ("type", "event") and isinstance(k, str)}
+                        record = json.dumps(fields, default=str)
+                        ledger.write("director-" + re.sub(r"[^a-z-]", "", str(message.get("event") or "step"))[:24],
+                                     **(fields if len(record) <= 12000 else {"truncated": record[:12000]}))
                     elif message_type == "text":
                         if sandbox and message.get("content", "").startswith("[ACTIVITY_START]"):
                             # The mount tool response already gives the tutor its opening.

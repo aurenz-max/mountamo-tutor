@@ -13,6 +13,7 @@ const ai = {
   isAudioPlaying: false,
   activePrimitiveId: 'deep' as string | null,
   sendText: vi.fn(),
+  sendActivityMessage: vi.fn(),
   subscribeLearnerWords: (l: (t: string) => void) => { listeners.add(l); return () => { listeners.delete(l); }; },
 };
 const listeners = new Set<(t: string) => void>();
@@ -35,6 +36,7 @@ const calls: Array<{ url: string; body: Record<string, unknown> }> = [];
 
 beforeEach(() => {
   ai.sendText.mockReset();
+  ai.sendActivityMessage.mockReset();
   calls.length = 0;
   vi.stubGlobal('fetch', vi.fn(async (url: string, init: RequestInit) => {
     const body = JSON.parse(String(init.body));
@@ -92,6 +94,15 @@ describe('LessonDirector', () => {
     // The child speaks: the director is asked, with what was said.
     await act(async () => { listeners.forEach(l => l('what is next')); }); await flush();
     expect(calls.find(c => c.body.kind === 'move')?.body).toMatchObject({ said: 'what is next', activityId: 'deep' });
+    // Every step is in the session log: the plan, each line, the ring, each tap and its judgment, the move and why.
+    const logged = ai.sendActivityMessage.mock.calls.map(c => c[0] as Record<string, unknown>);
+    expect(logged.every(e => e.type === 'director_event')).toBe(true);
+    expect(logged.find(e => e.event === 'plan')).toMatchObject({ made: 'director' });
+    expect(logged.filter(e => e.event === 'tap').map(e => e.judged)).toEqual(['miss', 'right']);
+    expect(logged.find(e => e.event === 'ring' && e.part === 'bucket')).toBeTruthy();
+    expect(logged.find(e => e.event === 'parts')).toMatchObject({ asked: ['bucket'], found: ['bucket'] });
+    expect(logged.find(e => e.event === 'say' && e.line === 'Yes, the bucket!')).toBeTruthy();
+    expect(logged.find(e => e.event === 'move')).toMatchObject({ said: 'what is next', move: 'next' });
     vi.useRealTimers();
   });
 });
