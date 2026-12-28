@@ -113,8 +113,8 @@ def test_the_drawn_library_is_whole_and_safe():
     files = {f["file"] for p in pictures for f in p["forms"].values()}
     assert files == {f.name for f in [*folder.glob("*.svg"), *folder.glob("*.webp")]}
     assert all(p["named"] and p["parts"] and "drawing" in p["forms"] for p in pictures)
-    # People are pictures from the image model. Everything else is an SVG of ours.
-    made = {f["file"] for p in pictures if p["source"]["kind"] == "made" for f in p["forms"].values()}
+    # People are pictures from the image model, and a movement too heavy for an SVG is filmed. Everything else is an SVG of ours.
+    made = {f["file"] for p in pictures for form, f in p["forms"].items() if p["source"]["kind"] == "made" or (form == "moving" and f["file"].endswith(".webp"))}
     for name in made:
         assert re.fullmatch(r"[0-9a-f]{16}\.webp", name)
         assert (folder / name).read_bytes()[8:12] == b"WEBP"

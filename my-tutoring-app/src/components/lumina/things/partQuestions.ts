@@ -88,6 +88,18 @@ const ASKS: Readonly<Record<string, Partial<Record<PartView, ViewAsks>>>> = {
       Arms: { ask: 'Which part of the loader lifts the bucket up high?', far: ['Cab', 'Wheels'] },
     } },
   },
+  backhoe: {
+    parts: { parts: ['Front bucket', 'Cab', 'Wheels', 'Stabilizers', 'Back bucket'], asks: {
+      'Front bucket': { ask: 'Which part of the backhoe scoops up a big, wide load at the front?', far: ['Cab', 'Wheels'] },
+      'Back bucket': { ask: 'Which part of the backhoe digs a deep hole with the long arm?', far: ['Cab', 'Wheels'] },
+      Stabilizers: { ask: 'Which part of the backhoe holds it still while it digs?', far: ['Cab', 'Front bucket'] },
+    } },
+    inside: { parts: ['Engine', 'Oil pump', 'Hoses', 'Ram', 'Axles'], asks: {
+      Engine: { ask: 'Look inside the backhoe. Which part burns fuel to give it power?', far: ['Hoses', 'Ram'] },
+      Ram: { ask: 'Look inside the backhoe. Which part gets longer to push the arms?', far: ['Engine', 'Axles'] },
+      Axles: { ask: 'Look inside the backhoe. Which part turns the wheels?', far: ['Hoses', 'Ram'] },
+    } },
+  },
   car: {
     parts: { parts: ['Cabin', 'Wheels', 'Lights', 'Mirror'], asks: {
       Mirror: { ask: 'Which part of the car shows what is behind?', far: ['Wheels', 'Cabin'] },

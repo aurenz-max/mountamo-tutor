@@ -10,8 +10,8 @@ describe('preReaderFaces', () => {
     expect(faces(preReaderFaces(cards(['Excavator', '🏗️'], ['Dump Truck', '🚚']), true))).toEqual([['Excavator', ':excavator'], ['Dump Truck', ':dump-truck']]);
   });
   it('drops a card with no picture of its own while two others remain', () => {
-    expect(faces(preReaderFaces(cards(['Excavator', '🏗️'], ['Backhoe', 'none'], ['Dump Truck', '🚚']), true)).map(f => f[0])).toEqual(['Excavator', 'Dump Truck']);
-    expect(faces(preReaderFaces(cards(['Excavator', '🏗️'], ['Backhoe', 'none']), true))[1]).toEqual(['Backhoe', '⭐']);
+    expect(faces(preReaderFaces(cards(['Excavator', '🏗️'], ['Trencher', 'none'], ['Dump Truck', '🚚']), true)).map(f => f[0])).toEqual(['Excavator', 'Dump Truck']);
+    expect(faces(preReaderFaces(cards(['Excavator', '🏗️'], ['Trencher', 'none']), true))[1]).toEqual(['Trencher', '⭐']);
   });
   it('leaves a reader\'s cards alone', () => {
     const given = cards(['Excavator', '🏗️']);
