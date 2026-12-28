@@ -834,13 +834,13 @@ def test_a_reply_that_turns_the_line_down_is_never_heard_and_the_line_is_asked_f
         assert seen(s) == [] and "response.cancel" in ws.kinds()
         assert {"type": "conversation.item.delete", "item_id": "a1"} in ws.sent
         asks = [e["response"]["input"][0]["content"][0]["text"] for e in ws.sent if e["type"] == "response.create"]
-        assert len(asks) == 2 and "exactly" not in asks[1] and "Two sheep! One fence round them both!" in asks[1]
+        assert len(asks) == 2 and asks[0] != asks[1] and "exactly" not in "".join(asks) and "Two sheep! One fence round them both!" in asks[1]
         await server(created("r2"), audio("r2", item="a2"), words("Two sheep!", "r2"), done("r2"))
         assert [x for x in seen(s) if x != "session_resumption_update"] == ["audio", "tutor:Two sheep!", "turn_complete"]
         assert not any("can't" in t["text"] or "\u2019t" in t["text"] for t in s.history)
         # The next line is asked for the usual way.
         await s.send_realtime_input(text="A task opened.", alone=just_the_line("Three sheep!", "preschool"))
-        assert "Say exactly this" in ws.sent[-1]["response"]["input"][0]["content"][0]["text"]
+        assert ws.sent[-1]["response"]["input"][0]["content"][0]["text"] == just_the_line("Three sheep!", "preschool")["text"]
     run(scenario)
 
 
@@ -857,7 +857,7 @@ def test_a_line_the_model_answers_instead_of_saying_is_never_heard(line):
     async def scenario(s, ws, server):
         await s.send_realtime_input(text="A task opened.", alone=just_the_line(PICK, "preschool"))
         await server(created(app=True), audio(), *(words(w + " ") for w in line.split(" ")), done(status="cancelled"))
-        assert seen(s) == [] and len(asked_lines(ws)) == 2 and "Say exactly" not in asked_lines(ws)[1]
+        assert seen(s) == [] and len(asked_lines(ws)) == 2 and asked_lines(ws)[1] == just_the_line(PICK, "preschool")["again"]
         await server(created("r2", app=True), audio("r2", item="a2"), words(PICK, "r2"), done("r2"))
         assert "audio" in seen(s)
     run(scenario)
@@ -879,7 +879,7 @@ def test_the_openings_of_the_backhoe_lesson():
     assert openai_live.strays(hello, "Okay, fun time! We're learning about big machines, so let's start", False)
     assert openai_live.strays("Tap the part that carries dirt.", "I can't copy that exact phrase as written, but", False)
     assert openai_live.strays("It roll, and tracks crawl along the ground.", "It rolls, and tracks crawl along", False) is False
-    assert openai_live.strays("Yes, that's the front bucket!", "Yes! That's", False) is False
+    assert openai_live.strays("Yes, that's the front bucket!", "Yes! That's ", False) is False
 
 
 def test_a_line_of_the_apps_that_sounds_like_a_refusal_is_still_said():

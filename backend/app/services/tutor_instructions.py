@@ -321,9 +321,10 @@ def just_the_line(line: str, grade_level: str) -> Dict[str, str]:
     """A reply that is one exact line. The words to say when a task opens sat under a page of notes, and three of four first tasks were
     never said: "Start with the boxes on the picture. Tap the letter you want to see" for "Find the letter S" (real screens, 2026-12-23).
     `line`: the words themselves, so the voice relay can tell her saying them from her answering them (`strays`, openai_live.py).
-    `again` asks for the same line when the model turned the first request down: "I can't do it exactly as written" (2026-12-24)."""
-    return {"instructions": alone(grade_level), "line": line, "text": f"Say exactly this to the child, every word of it, and nothing else:\n\"{line}\"",
-            "again": f"It is your turn in the game. These are your words, Pip. Say them to the child:\n\"{line}\""}
+    `again` asks for the same line when the model turned the first request down. "Say exactly this, every word of it, and nothing else" was the
+    first wording, and it set the refusals off: "I can't do it exactly as written" (2026-12-24), "I can't repeat that word-for-word" (2026-12-28)."""
+    return {"instructions": alone(grade_level), "line": line, "text": f"It is your turn in the game. These are your words, Pip. Say them to the child:\n\"{line}\"",
+            "again": f"Pip, tell the child this now, just as it is here:\n\"{line}\""}
 
 
 NOT_YET = ("Uh-oh, not yet! Try again!", "Hmm, not quite! One more try!", "Not yet! Let's have another go!")

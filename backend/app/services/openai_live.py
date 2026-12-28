@@ -908,7 +908,7 @@ class OpenAILiveSession:
         astray = strays(line, said, over) if line else False
         if astray or DECLINES.match(said) and not (line and astray is False and plain_words(line)[:2] == plain_words(said)[:2]):
             again = self.declined < (LINE_ASKS if line else 1)
-            self.note("openai-line-refused", said=said[:200], again=again)
+            self.note("openai-line-refused", said=said[:200], asked=(self.line or {}).get("text"), again=again)
             logger.warning("The tutor turned the request down; %s: %s", "asking again" if again else "ending the turn", said)
             item = next((x["item_id"] for x in self.opening if x.get("item_id")), None)
             self.opening = []
