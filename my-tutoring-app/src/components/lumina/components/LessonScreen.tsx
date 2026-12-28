@@ -210,6 +210,8 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
                 subject={exhibit.manifest?.subject}
                 brief={exhibit.introBriefing}
                 objectives={launchedExhibit.tutorBeta?.objectives ?? []}
+                plan={launchedExhibit.tutorBeta?.plan}
+                learningObservations={launchedExhibit.tutorBeta?.learningObservations}
                 onPiece={addPiece}
                 onDetailItemClick={onDetailItemClick}
                 onFinished={() => { setStageFinished(true); onStageFinished?.(); }}

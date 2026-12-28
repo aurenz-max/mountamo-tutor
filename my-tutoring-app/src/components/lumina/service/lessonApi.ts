@@ -128,13 +128,15 @@ export const generateExhibitManifestWithObjectivesStreaming = async (
   callbacks?: ManifestProgressCallback,
   studentContext?: StudentGenerationContext | null,
   studentId?: string,
+  /** The plan is a pool for the tutor session (`ManifestPromptOptions.tutor`). */
+  tutor?: boolean,
 ): Promise<ExhibitManifest> => {
   const response = await fetch('/api/lumina/manifest-stream', {
     method: 'POST',
     headers: {
       'Content-Type': 'application/json',
     },
-    body: JSON.stringify({ topic, gradeLevel, objectives, studentContext, studentId }),
+    body: JSON.stringify({ topic, gradeLevel, objectives, studentContext, studentId, tutor }),
   });
 
   if (!response.ok) {

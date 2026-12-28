@@ -7,12 +7,22 @@
 import { lineProblems } from '../plan';
 import type { ObjectiveRun, PieceResult } from './pieces';
 
-/** The most pieces on one idea, however the child does. */
+/** The most pieces on one idea, however the child does. A lesson of one idea (every preschool lesson) has room for more. */
 export const MAX_TRIES = 4;
+export const maxTries = (ideas: number): number => (ideas === 1 ? 6 : MAX_TRIES);
+
+/**
+ * How many different activities an idea gets before the lesson may leave it, while the plan still has one: about five in a
+ * lesson. One right answer used to end an idea, and a whole lesson was over in two minutes (Chris, 12-28).
+ */
+export const piecesWanted = (ideas: number): number => Math.max(2, Math.ceil(5 / Math.max(1, ideas)));
 
 export type NextMove = 'again' | 'next' | 'back';
 /** How the piece ended: judged by the activity, or left by the tutor or the child before it was finished. */
 export type PieceEnd = PieceResult | 'left';
+
+/** A planned activity the tutor may bring next (`lessonPlan.ts`). */
+export interface NextOption { id: string; objective: string; title: string; what: string; ready: boolean }
 
 export interface NextRequest {
   topic: string;
@@ -28,6 +38,8 @@ export interface NextRequest {
   upNext?: string;
   /** Earlier ideas the child has not got, by id, for `back`. */
   earlier: { id: string; text: string }[];
+  /** What the plan still holds: for this idea (`again`), and for the ones after it (`next`). */
+  planned?: { again: NextOption[]; next: NextOption[] };
   recent: string[];
 }
 
@@ -37,6 +49,8 @@ export interface NextChoice {
   objectiveId?: string;
   /** For `again` and `back`: what the next piece should be like ("easier: only two and three"). */
   how?: string;
+  /** The planned activity to bring, by id: one of `planned` for the move chosen. */
+  piece?: string;
   /** What Pip says to close this piece. */
   say: string;
   why?: string;
@@ -48,28 +62,34 @@ const at = (runs: readonly ObjectiveRun[], id: string) => runs.findIndex(r => r.
 
 /** Ideas before this one that were left without a right piece, and still have a try. */
 export const earlierIdeas = (runs: readonly ObjectiveRun[], id: string): ObjectiveRun[] =>
-  runs.slice(0, Math.max(0, at(runs, id))).filter(r => r.status === 'moved_on' && pieces(r) < MAX_TRIES);
+  runs.slice(0, Math.max(0, at(runs, id))).filter(r => r.status === 'moved_on' && pieces(r) < maxTries(runs.length));
 
-export function possibleMoves(runs: readonly ObjectiveRun[], id: string): NextMove[] {
+/** `planned`: activities the plan still holds for this idea. `stopped`: the child asked to move on, or the last piece was left. */
+export function possibleMoves(runs: readonly ObjectiveRun[], id: string, planned = 0, stopped = false): NextMove[] {
   const run = runs[at(runs, id)];
-  return [...(run && pieces(run) < MAX_TRIES ? ['again' as const] : []), 'next', ...(earlierIdeas(runs, id).length ? ['back' as const] : [])];
+  const more = Boolean(run) && pieces(run) < maxTries(runs.length);
+  if (more && planned > 0 && !stopped && pieces(run) < piecesWanted(runs.length)) return ['again'];
+  return [...(more ? ['again' as const] : []), 'next', ...(earlierIdeas(runs, id).length ? ['back' as const] : [])];
 }
 
 /** What is wrong with the tutor's choice. After a miss it never praises. */
-export function nextProblems(choice: unknown, req: Pick<NextRequest, 'moves' | 'earlier' | 'tries'>): string[] {
+export function nextProblems(choice: unknown, req: Pick<NextRequest, 'moves' | 'earlier' | 'tries' | 'planned'>): string[] {
   const c = choice as Partial<NextChoice> | null;
   if (!c || !req.moves.includes(c.move as NextMove)) return [`move must be one of: ${req.moves.join(', ')}`];
   const out: string[] = [];
   if (c.move === 'back' && !req.earlier.some(e => e.id === c.objectiveId)) out.push('objectiveId must be the id of one of earlier');
-  if (c.move !== 'next' && !c.how?.trim()) out.push('how is needed: what the next piece should be like');
+  const planned = c.move === 'back' ? [] : req.planned?.[c.move!] ?? [];
+  if (c.piece && !planned.some(p => p.id === c.piece)) out.push(planned.length ? `piece must be one of: ${planned.map(p => p.id).join(', ')}, or left out` : 'leave piece out: nothing is planned for that move');
+  if (c.move !== 'next' && !c.piece && !c.how?.trim()) out.push('name a planned piece, or say how the next piece should be');
   if ((c.how?.length ?? 0) > 300) out.push('how is too long');
   const end = req.tries.at(-1)?.end;
   return [...out, ...lineProblems(c.say, 'say', { question: 'none', ...(end === 'miss' ? { praise: false } : {}) })];
 }
 
 /** When the tutor does not answer: the plain rule the beta started with. A miss gets one more piece, then the lesson goes on. */
-export function plainNext(runs: readonly ObjectiveRun[], id: string, end: PieceEnd): Pick<NextChoice, 'move' | 'how'> {
+export function plainNext(runs: readonly ObjectiveRun[], id: string, end: PieceEnd, planned = 0): Pick<NextChoice, 'move' | 'how'> {
   const run = runs[at(runs, id)], misses = run?.tries.filter(t => t.result === 'miss').length ?? 0;
+  if (!possibleMoves(runs, id, planned).includes('next')) return { move: 'again' };
   return end === 'miss' && misses < 2 && possibleMoves(runs, id).includes('again') ? { move: 'again', how: 'easier, or the same idea shown another way' } : { move: 'next' };
 }
 

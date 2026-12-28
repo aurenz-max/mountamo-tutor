@@ -23,9 +23,13 @@ function spelled(topic: string, objectives: readonly string[]): string {
   return topic.replace(/[a-z]{6,}/gi, w => (viewedThingIn(w) ? w : known.find(k => nearly(w.toLowerCase(), k)) ?? w));
 }
 
-/** The lesson's thing with a parts view. The topic decides; else the objectives, where a thing that is itself a part of
+type Parted = { thing: string; parts: string[] };
+/** The lesson's thing with a parts view: the first of `thingsWithParts`. */
+export const thingWithParts = (topic: string, objectives: readonly string[]): Parted | null => thingsWithParts(topic, objectives)[0] ?? null;
+
+/** Every thing with a parts view the lesson is about ("excavators and dump trucks" is about two). The topic decides; else the objectives, where a thing that is itself a part of
  *  another one found (an excavator's bucket) gives way to it. */
-export function thingWithParts(topic: string, objectives: readonly string[]): { thing: string; parts: string[] } | null {
+export function thingsWithParts(topic: string, objectives: readonly string[]): Parted[] {
   const found = (texts: readonly string[]) => Array.from(new Set(texts
     // "Excavators and backhoes" names one we have in parts and one we do not: read each side of an "and" or a comma too.
     .flatMap(text => [text, ...text.split(/,|\band\b|&|\bor\b|\bvs\.?\b/i)]).map(viewedThingIn)))
@@ -34,9 +38,10 @@ export function thingWithParts(topic: string, objectives: readonly string[]): { 
       return thing && parts.length >= 3 ? [{ thing, parts }] : [];
     });
   const inTopic = found([spelled(topic, objectives)]);
-  if (inTopic.length) return inTopic[0];
+  if (inTopic.length) return inTopic.filter((t, i) => inTopic.findIndex(o => o.thing === t.thing) === i);
   const things = found(objectives);
-  return things.find(t => !things.some(o => o !== t && o.parts.some(p => p.toLowerCase() === t.thing.replace(/-/g, ' ')))) ?? things[0] ?? null;
+  const one = things.find(t => !things.some(o => o !== t && o.parts.some(p => p.toLowerCase() === t.thing.replace(/-/g, ' ')))) ?? things[0];
+  return one ? [one] : [];
 }
 
 /** Drawings of the things a text names, in its order: longest name first, so "fire truck" is not read as "truck". */

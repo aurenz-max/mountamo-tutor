@@ -363,12 +363,14 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
         }
       }
 
-      // TUTOR SHAPE (beta): no manifest and no build. The lesson opens on its brief, and the tutor builds each piece
-      // as it teaches (`components/director/BetaTutorSession.tsx`).
+      // TUTOR SHAPE (beta): the lesson opens on its brief at once. The planner's activities for every objective come while
+      // Pip says hello, and are built ahead as she teaches: a pool the tutor chooses from (`components/director/BetaTutorSession.tsx`).
       if (options.sessionShape === 'tutor') {
         const opening = openingManifest({ topic, gradeLevel, subject: generatedBrief.curriculumSubject ?? generatedBrief.subject, title: topic, objectives });
         const data = assembleExhibitFromContent(opening, generatedBrief, new Map());
-        setExhibit({ ...data, tutorBeta: { objectives: objectives.map(o => ({ id: o.id, text: o.text, verb: o.verb,
+        const plan = generateExhibitManifestWithObjectivesStreaming(topic, gradeLevel, objectives, undefined, studentContext, studentId, true)
+          .catch(e => { console.error('The lesson plan failed; the tutor picks each piece itself', e); return null; });
+        setExhibit({ ...data, tutorBeta: { plan, learningObservations: studentContext?.learningObservations ?? null, objectives: objectives.map(o => ({ id: o.id, text: o.text, verb: o.verb,
           subskillId: o.subskillId, skillId: o.skillId, grade: (o as { grade?: string }).grade })) } });
         setPhase(GameState.PLAYING);
         return;

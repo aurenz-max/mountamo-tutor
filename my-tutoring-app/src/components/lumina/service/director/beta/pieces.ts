@@ -238,6 +238,19 @@ export function linesProblems(lines: unknown): string[] {
   return out;
 }
 
+/** What Pip says for a piece when she has no line of her own: a plain hand-over, and nothing that could describe it wrongly. */
+export const PLAIN_LINES: PieceLines = {
+  bring: 'Now let\'s try something new!', open: '', teach: [], handOver: 'Your turn! Give it a try.',
+  right: 'Yes, you did it!', miss: 'Let\'s look at that one again together.',
+};
+
+/** Keeps every line that passes the checks and puts the plain one in place of each that does not: one long line must not cost the rest. */
+export function repairLines(lines: Partial<PieceLines>): PieceLines {
+  const good = { ...PLAIN_LINES, teach: ['It is ready.'] };
+  const ok = <K extends keyof PieceLines>(key: K) => lines[key] !== undefined && !linesProblems({ ...good, [key]: lines[key] }).length;
+  return Object.fromEntries((Object.keys(PLAIN_LINES) as (keyof PieceLines)[]).map(k => [k, ok(k) ? lines[k] : PLAIN_LINES[k]])) as unknown as PieceLines;
+}
+
 /** Both checks, for a whole pick. */
 export const pickProblems = (pick: unknown, menu: readonly PieceOption[], missed: readonly Pick<PieceTry, 'componentId' | 'evalMode'>[] = []): string[] =>
   [...choiceProblems(pick, menu, missed), ...linesProblems(pick)];
@@ -246,7 +259,7 @@ export const pickProblems = (pick: unknown, menu: readonly PieceOption[], missed
 
 /** The one-item manifest a piece is built from, stamped with its objective exactly as a lesson's items are. */
 export function pieceManifest(args: {
-  topic: string; gradeLevel: string; subject?: string; objective: LessonObjective; pick: PieceChoice; instanceId: string;
+  topic: string; gradeLevel: string; subject?: string; objective: LessonObjective; pick: PieceChoice & { /** The planner's own settings for it (`lessonPlan.ts`). */ config?: Record<string, unknown> }; instanceId: string;
 }): ExhibitManifest {
   const { topic, gradeLevel, subject, objective, pick, instanceId } = args;
   const canvasId = pick.componentId.startsWith(CANVAS_PREFIX) ? pick.componentId.slice(CANVAS_PREFIX.length) : null;
@@ -257,7 +270,7 @@ export function pieceManifest(args: {
       components: [{
         componentId: (canvasId ? 'agent-canvas' : pick.componentId) as ManifestItem['componentId'], instanceId, title: pick.title, intent: pick.intent,
         // One piece, not a whole activity: a canvas shows its first three problems.
-        config: { ...(canvasId ? { canvasId, targetEvalMode: 'canvas', maxProblems: 3 } : pick.evalMode === ONLY_MODE ? {} : { targetEvalMode: pick.evalMode }), intent: pick.intent },
+        config: { ...pick.config, ...(canvasId ? { canvasId, targetEvalMode: 'canvas', maxProblems: 3 } : pick.evalMode === ONLY_MODE ? {} : { targetEvalMode: pick.evalMode }), intent: pick.intent },
       }],
     }],
   };

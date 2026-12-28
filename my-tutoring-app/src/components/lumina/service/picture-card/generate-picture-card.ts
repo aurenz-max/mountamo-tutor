@@ -4,7 +4,7 @@
  */
 import type { GenerationContext } from '../generation/generationContext';
 import type { PictureCardChallenge, PictureCardData, PictureCardThing, PictureCardType } from '../../primitives/visual-primitives/core/PictureCard';
-import { thingWithParts, thingsNamed } from '../../things/lessonThings';
+import { thingsNamed, thingsWithParts } from '../../things/lessonThings';
 import { partQuestions } from '../../things/partQuestions';
 import { viewedThing } from '../../things/views';
 
@@ -27,8 +27,10 @@ function about(id: string, hide = true): PictureCardThing {
 }
 
 /** What a picture card can show for a lesson: the thing with parts, and the things to tell apart. Null: no drawing fits. */
-export function pictureCardFor(topic: string, texts: readonly string[]): { thing: { thing: string; parts: string[] } | null; things: string[]; modes: PictureCardType[] } | null {
-  const thing = thingWithParts(topic, texts);
+/** `about`: the card's own title and intent. A lesson about two things makes a card for the one it names. */
+export function pictureCardFor(topic: string, texts: readonly string[], about = ''): { thing: { thing: string; parts: string[] } | null; things: string[]; modes: PictureCardType[] } | null {
+  const parted = thingsWithParts(topic, texts), named = ` ${about.toLowerCase()} `;
+  const thing = parted.find(t => named.includes(` ${t.thing.replace(/-/g, ' ')}`)) ?? parted[0] ?? null;
   const things = thingsNamed([topic, ...texts], 3).map(t => t.drawn.id).filter(id => viewedThing(id));
   const modes: PictureCardType[] = [
     ...(things.length >= 2 ? ['find_thing' as const] : []),
@@ -42,7 +44,7 @@ const jobsOf = (thing: string) => partQuestions(thing).filter(q => q.view === 'p
 
 export function generatePictureCard(ctx: Pick<GenerationContext, 'topic' | 'title' | 'intent' | 'objective' | 'targetEvalMode'>): PictureCardData {
   const texts = [ctx.objective?.text, ctx.intent, ctx.title].filter((t): t is string => !!t);
-  const can = pictureCardFor(ctx.topic, texts);
+  const can = pictureCardFor(ctx.topic, texts, ctx.title) ?? null;
   if (!can) throw new Error(`picture-card: no drawing in the library for "${ctx.topic}"`);
   const wanted = TYPES.find(t => ctx.targetEvalMode === t);
   const type = wanted && can.modes.includes(wanted) ? wanted : can.modes.includes('find_part') ? 'find_part' : can.modes[0];
