@@ -235,6 +235,7 @@ export type {
   AdditionFactStrategiesMetrics,
   ShapeComposerMetrics,
   DotCardsMetrics,
+  PictureCardMetrics,
   NetFolderMetrics,
   DeepDiveMetrics,
   WonderWalkMetrics,

@@ -1,0 +1,74 @@
+{
+  "source": "service/picture-card/generate-picture-card.ts (code-only)",
+  "primitiveId": "picture-card",
+  "evalMode": "name_part",
+  "data": {
+    "title": "Excavator",
+    "description": "",
+    "things": [
+      {
+        "id": "excavator",
+        "name": "Excavator",
+        "says": ""
+      }
+    ],
+    "challenges": [
+      {
+        "id": "part-1",
+        "type": "name_part",
+        "thing": "excavator",
+        "answer": "Arm",
+        "others": [
+          "Tracks",
+          "Cab",
+          "Engine cover",
+          "Boom",
+          "Bucket"
+        ],
+        "ask": "What is the lit part called?"
+      },
+      {
+        "id": "part-2",
+        "type": "name_part",
+        "thing": "excavator",
+        "answer": "Tracks",
+        "others": [
+          "Cab",
+          "Engine cover",
+          "Boom",
+          "Arm",
+          "Bucket"
+        ],
+        "ask": "What is the lit part called?"
+      },
+      {
+        "id": "part-3",
+        "type": "name_part",
+        "thing": "excavator",
+        "answer": "Boom",
+        "others": [
+          "Tracks",
+          "Cab",
+          "Engine cover",
+          "Arm",
+          "Bucket"
+        ],
+        "ask": "What is the lit part called?"
+      },
+      {
+        "id": "part-4",
+        "type": "name_part",
+        "thing": "excavator",
+        "answer": "Bucket",
+        "others": [
+          "Tracks",
+          "Cab",
+          "Engine cover",
+          "Boom",
+          "Arm"
+        ],
+        "ask": "What is the lit part called?"
+      }
+    ]
+  }
+}

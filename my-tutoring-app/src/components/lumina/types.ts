@@ -1593,6 +1593,7 @@ export type ComponentId =
   | 'distribution-explorer' // Live workbench for probability distributions: explore parameters, identify family, compute probabilities
   | 'math-fact-fluency'  // Interactive math fact fluency practice
   | 'addition-fact-strategies' // Addition fact strategy practice
+  | 'picture-card' // A library drawing, a short line about it, and a quick "label it" by tap or voice (PK-2)
   | 'dot-cards' // Quick-look two-color dot cards: see the parts, say the total (K-1)
   | 'ratio-table'        // Table showing equivalent ratios
   | 'percent-bar'        // Horizontal bar model with percentage markings
