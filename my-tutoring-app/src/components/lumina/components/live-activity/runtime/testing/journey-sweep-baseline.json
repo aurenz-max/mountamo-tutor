@@ -468,5 +468,8 @@
   },
   "wonder-walk.rhyme-respond": {
     "J12-item-miss-answered": "saved before authored levers (agent kit, 2026-11-07): the payload carries no levers; a regeneration clears it"
+  },
+  "comparison-panel.compare": {
+    "J14-sayable-is-spoken": "queued VB-5 (qa/workspace-rollout/ROLLOUT.md): a which item can be said ('the excavator') and a statement answered 'yes' or 'no'; tap only until then"
   }
 }

@@ -74,6 +74,7 @@ export {
   type LuminaAnswerChoiceProps,
   type AnswerChoiceState,
 } from './LuminaAnswerChoice';
+export { LuminaYesNo, type LuminaYesNoProps } from './LuminaYesNo';
 export {
   LuminaActionButton,
   type LuminaActionButtonProps,

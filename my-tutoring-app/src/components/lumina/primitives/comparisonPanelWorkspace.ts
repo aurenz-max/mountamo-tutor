@@ -55,10 +55,20 @@ const nameOf = (data: Pick<ComparisonData, 'item1' | 'item2'>, n: 1 | 2) => (n =
 
 /** The ask. A "which" names the feature, never the thing that has it; a statement is said as it is written. */
 export function compareAsk(item: CompareItem, data: Pick<ComparisonData, 'item1' | 'item2'>): string {
+  // No quote marks: Pip reads them aloud (Chris's 12-28 run).
   return item.kind === 'which'
-    ? `"${item.feature}": which one is that, the ${nameOf(data, 1)} or the ${nameOf(data, 2)}? Tap its picture.`
-    : `Is this right? "${item.statement}" Tap thumbs up for yes or thumbs down for no.`;
+    ? `Which one is this: ${sentence(item.feature)} The ${nameOf(data, 1)} or the ${nameOf(data, 2)}? Tap its picture.`
+    : `Is this right? ${statementText(item.statement)} Tap thumbs up for yes, or thumbs down for no.`;
 }
+
+/** A line as one plain sentence: no quote marks, ending in a stop. */
+const sentence = (text: string) => {
+  const plain = text.replace(/["“”]/g, '').trim();
+  return /[.!?]$/.test(plain) ? plain : `${plain}.`;
+};
+
+/** The statement as said and shown: the generator often ends it with its own "True or false?", which the ask already is. */
+export const statementText = (statement: string) => sentence(statement.replace(/["“”]/g, '').replace(/\s*(true or false|is (this|that) (true|right))\??\s*$/i, ''));
 
 /** The activity's own check. */
 export const compareMatches = (item: CompareItem, choice: CompareChoice) => choice === item.answer;

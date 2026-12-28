@@ -2,6 +2,8 @@
 /**
  * Boss activities in a lesson's shared workspace, with a stand-in voice and the runtime's state printed:
  * /lumina/lab/boss-activities?which=comparison-panel or ?which=concept-card-grid (their saved payloads).
+ * ?which=board: the board changing in place, as the beta tutor moves it: the waiting board's excavator, then the
+ * picture card, then the comparison (the "Next board" button stands in for the tutor's move).
  */
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import compare from '../components/live-activity/runtime/testing/w1-payloads/comparison-panel.compare.json';
@@ -13,6 +15,9 @@ import { LessonWorkspaceProvider, useLessonWorkspace } from '../components/live-
 import { OrderedSection } from '../components/ManifestOrderRenderer';
 import type { ExhibitData } from '../types';
 import { StandInVoice } from './TutorSessionLab';
+import pictureCard from '../components/live-activity/runtime/testing/w1-payloads/picture-card.find_part.json';
+import { BoardLayers } from '../components/director/BoardLayers';
+import { WaitingBoard } from '../components/director/WaitingBoard';
 
 const PAYLOADS = { 'comparison-panel': compare, 'concept-card-grid': cards } as const;
 
@@ -29,20 +34,46 @@ function RuntimeState() {
   );
 }
 
+const BOARD = [
+  { componentId: 'picture-card', p: pictureCard },
+  { componentId: 'comparison-panel', p: compare },
+] as const;
+
+/** The board as the beta shows it: one layer at a time, moved on by the button. */
+function BoardSteps({ sections }: { sections: Array<{ instanceId: string }> }) {
+  const host = useLessonWorkspace();
+  const [step, setStep] = useState(0);
+  const current = step === 0 ? 'waiting' : sections[step - 1]?.instanceId ?? 'waiting';
+  useEffect(() => { host?.focus(step === 0 ? null : current); }, [host, step, current]);
+  return (
+    <div className="mx-auto max-w-6xl p-6">
+      <button type="button" data-lab-next className="mb-3 rounded-full border border-cyan-300/50 px-4 py-2 text-cyan-100" onClick={() => setStep(s => (s + 1) % (sections.length + 1))}>Next board</button>
+      <div className="relative min-h-[70vh] overflow-hidden rounded-3xl border border-white/10 bg-slate-950/40 p-4">
+        <BoardLayers current={current} layers={[
+          { key: 'waiting', node: <WaitingBoard board={{ show: 'parts', thing: 'excavator', parts: [] }} about={null} onTap={() => {}} /> },
+          ...sections.map((section, i) => ({ key: section.instanceId, keep: true, node: <OrderedSection item={section as never} index={i} hideChrome /> })),
+        ]} />
+      </div>
+    </div>
+  );
+}
+
 export default function BossActivitiesLab() {
-  const [which, setWhich] = useState<keyof typeof PAYLOADS | null>(null);
+  const [which, setWhich] = useState<keyof typeof PAYLOADS | 'board' | null>(null);
   useEffect(() => { setWhich((new URLSearchParams(window.location.search).get('which') as keyof typeof PAYLOADS) || 'comparison-panel'); }, []);
   if (!which) return null;
-  const p = PAYLOADS[which];
-  const section = { componentId: which, instanceId: `lab-${which}`, title: which, objectiveIds: ['obj1'], data: { ...p.data, instanceId: `lab-${which}` } };
-  const exhibit = { topic: 'Lab', orderedComponents: [section], manifest: { layout: [{ componentId: which, instanceId: section.instanceId, config: { targetEvalMode: p.evalMode } }] } } as unknown as ExhibitData;
+  const parts = which === 'board' ? BOARD : [{ componentId: which, p: PAYLOADS[which] }];
+  const all = parts.map(({ componentId, p }) => ({ componentId, instanceId: `lab-${componentId}`, title: componentId, objectiveIds: ['obj1'], data: { ...p.data, instanceId: `lab-${componentId}` } }));
+  const section = all[0];
+  const exhibit = { topic: 'Lab', orderedComponents: all, manifest: { layout: parts.map(({ componentId, p }) => ({ componentId, instanceId: `lab-${componentId}`, config: { targetEvalMode: p.evalMode } })) } } as unknown as ExhibitData;
   return (
     <LuminaAIProvider>
       <EvaluationProvider sessionId="lab" exhibitId="lab" topic="Lab" gradeLevel="kindergarten" localOnly>
         <ExhibitProvider objectives={[]} manifestItems={exhibit.manifest!.layout as never} sections={exhibit.orderedComponents}>
           <LessonWorkspaceProvider exhibit={exhibit}>
             <StandInVoice>
-              <div className="mx-auto max-w-5xl p-6"><OrderedSection item={section as never} index={0} hideChrome /></div>
+              {which === 'board' ? <BoardSteps sections={all} />
+                : <div className="mx-auto max-w-5xl p-6"><OrderedSection item={section as never} index={0} hideChrome /></div>}
               <RuntimeState />
             </StandInVoice>
           </LessonWorkspaceProvider>
