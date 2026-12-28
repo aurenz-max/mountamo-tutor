@@ -19,6 +19,9 @@ export const NET_MS = 2500;
 
 /** An answer this recent is the one that finished the activity. */
 const JUST_NOW_MS = 6000;
+/** From this many misses running the tutor is asked whether to go on with the activity at all. The boss shows help after the second and
+ *  an easier item after the third, so the child has had both. */
+export const WEARING_MISSES = 4;
 
 export interface ActivityNotesOptions {
   subscribe: ((listener: (note: ActivityNote) => void) => () => void) | undefined;
@@ -37,6 +40,10 @@ export interface ActivityNotesOptions {
   task?: (instanceId: string) => string | undefined;
   /** Pip has spoken to a wrong answer: the task opens for another try, so the child's next tap counts. */
   reopen?: (instanceId: string) => void;
+  /** The activity judged an answer, before anything is said about it. */
+  answered?: (right: boolean, what: string) => void;
+  /** The tutor stops an activity that is wearing the child out; Pip has said so. Without it the tutor is not asked. */
+  stop?: (instanceId: string) => void;
   log: (event: string, fields: Record<string, unknown>) => void;
 }
 
@@ -49,6 +56,7 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
     if (!subscribe) return;
     let notes: string[] = [], correct: boolean | null = null, spoke = false;
     let timer: ReturnType<typeof setTimeout> | null = null, moment = 0, live = true;
+    let misses = { on: '', n: 0 };
     let asking = false, next: (() => void) | null = null;
     const arm = () => { timer ??= setTimeout(flush, BURST_MS); };
     const flush = () => {
@@ -63,6 +71,9 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
       if (!on || (own && !batch.length)) return;
       // An activity that only plays the sound: the tutor is told what it means.
       if (!batch.length) batch.push(verdict ? 'The child just got an answer right.' : 'The child just got an answer wrong and can try again.');
+      if (misses.on !== on.instanceId) misses = { on: on.instanceId, n: 0 };
+      if (verdict !== null) { misses.n = verdict ? 0 : misses.n + 1; o.answered?.(verdict, batch[judged.findIndex(j => j === verdict)] ?? batch[0]); }
+      const missesInARow = verdict === false && o.stop && misses.n >= WEARING_MISSES ? misses.n : undefined;
       const mine = ++moment, task = o.task?.(on.instanceId)?.slice(0, 600);
       // An answer is always spoken to while its activity is up; anything else only until the next thing happens.
       const still = () => live && latest.current.active()?.instanceId === on.instanceId && (verdict !== null || mine === moment);
@@ -74,7 +85,7 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
         asking = true;
         const t0 = Date.now();
         // The net: an answer is never met with silence, however slow the tutor is.
-        let netted = false;
+        let netted = false, stopping = false;
         const told: (void | Promise<void>)[] = [];
         const net = (why: string) => {
           if (netted || verdict === null || !still()) return;
@@ -85,17 +96,19 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
         };
         const slow = setTimeout(() => net('slow'), NET_MS);
         const write = (about: string[], answer: boolean | null) => writeLine({ gradeLevel: o.gradeLevel, activity: { kind: on.kind, title: on.title },
-          notes: about.map(n => n.slice(0, 2000)), ...(task ? { task } : {}), ...(answer === null ? {} : { answer: answer ? 'right' : 'wrong' }), recent: latest.current.recent().slice(-6) });
+          notes: about.map(n => n.slice(0, 2000)), ...(task ? { task } : {}), ...(missesInARow && answer === false ? { missesInARow } : {}), ...(answer === null ? {} : { answer: answer ? 'right' : 'wrong' }), recent: latest.current.recent().slice(-6) });
         // What came with the answer (the next question) must be said even when the net has spoken for the answer itself.
         const rest = verdict === null ? [] : batch.filter((_, i) => judged[i] === null && judged.some(j => j !== null));
-        const said = write(batch, verdict).then(async line => {
+        const said = write(batch, verdict).then(async ({ line, stop }) => {
+          stopping = Boolean(stop && missesInARow && !netted);
           clearTimeout(slow);
-          latest.current.log('note', { notes: batch.map(n => n.slice(0, 160)), verdict, line, late: netted, ms: Date.now() - t0 });
+          latest.current.log('note', { notes: batch.map(n => n.slice(0, 160)), verdict, line, ...(missesInARow ? { missesInARow, stop: stopping } : {}), late: netted, ms: Date.now() - t0 });
           if (line === null) net('no answer');
           if (line && !netted) told.push(latest.current.say(line, still, verdict !== null));
-          else if (netted && rest.length && still()) { const more = await write(rest, null); if (more) told.push(latest.current.say(more, still, false)); }
+          else if (netted && rest.length && still()) { const { line: more } = await write(rest, null); if (more) told.push(latest.current.say(more, still, false)); }
         }).finally(done).then(() => Promise.all(told))
-          .then(() => { if (verdict === false && still()) latest.current.reopen?.(on.instanceId); });
+          .then(() => { if (verdict !== false || !still()) return;
+            if (stopping && misses.n >= WEARING_MISSES) { misses.n = 0; latest.current.stop?.(on.instanceId); } else latest.current.reopen?.(on.instanceId); });
         if (verdict !== null) lastAnswer.current = { at: t0, said };
       };
       const done = () => { asking = false; const n = next; next = null; n?.(); };
@@ -128,10 +141,10 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
   }).current;
 }
 
-async function writeLine(body: Record<string, unknown>): Promise<string | null> {
+async function writeLine(body: Record<string, unknown>): Promise<{ line: string | null; stop?: boolean }> {
   try {
     const res = await fetch('/api/lumina/director', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'note', ...body }) });
-    const line = res.ok ? ((await res.json()) as { result?: { line?: unknown } | null }).result?.line : null;
-    return typeof line === 'string' ? line.trim() : null;
-  } catch { return null; }
+    const result = res.ok ? ((await res.json()) as { result?: { line?: unknown; stop?: unknown } | null }).result : null;
+    return { line: typeof result?.line === 'string' ? result.line.trim() : null, stop: result?.stop === true };
+  } catch { return { line: null }; }
 }

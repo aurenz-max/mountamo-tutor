@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  addTry, choiceProblems, currentObjective, pickProblems, pieceManifest, pieceMenu, recordResult, resultOf, startObjectives, type PiecePick,
+  choiceProblems, pickProblems, pieceManifest, pieceMenu, resultOf, type PiecePick,
 } from './pieces';
 
 const objectives = [
@@ -59,30 +59,7 @@ describe('a pick', () => {
   });
 });
 
-describe('deciding after a piece', () => {
-  it('a right piece closes the objective and goes to the next', () => {
-    let runs = addTry(startObjectives(objectives), 'o1', { instanceId: 'p1', componentId: 'ten-frame', evalMode: 'build' });
-    const [after, decision] = recordResult(runs, 'p1', 'right');
-    runs = after;
-    expect(runs[0].status).toBe('got');
-    expect(decision).toEqual({ next: 'objective', objectiveId: 'o2', because: 'got' });
-  });
-  it('a miss stays on the objective; the second miss moves on', () => {
-    let runs = addTry(startObjectives(objectives), 'o1', { instanceId: 'p1', componentId: 'ten-frame', evalMode: 'build' });
-    let decision;
-    [runs, decision] = recordResult(runs, 'p1', 'miss');
-    expect(decision).toEqual({ next: 'again', objectiveId: 'o1' });
-    expect(currentObjective(runs)?.objective.id).toBe('o1');
-    runs = addTry(runs, 'o1', { instanceId: 'p2', componentId: 'counting-board', evalMode: 'give_me_n' });
-    [runs, decision] = recordResult(runs, 'p2', 'miss');
-    expect(runs[0].status).toBe('moved_on');
-    expect(decision).toEqual({ next: 'objective', objectiveId: 'o2', because: 'moved_on' });
-  });
-  it('the last objective done ends the lesson', () => {
-    let runs = startObjectives(objectives.slice(0, 1));
-    runs = addTry(runs, 'o1', { instanceId: 'p1', componentId: 'ten-frame', evalMode: 'build' });
-    expect(recordResult(runs, 'p1', 'right')[1]).toEqual({ next: 'done' });
-  });
+describe('a piece\'s result', () => {
   it('reads the activity\'s score (0-100): most items right is a pass', () => {
     expect(resultOf({ success: true, score: 100 })).toBe('right');
     expect(resultOf({ success: true, score: 60 })).toBe('miss');

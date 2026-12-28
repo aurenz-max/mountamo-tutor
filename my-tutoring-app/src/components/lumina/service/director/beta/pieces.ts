@@ -122,7 +122,7 @@ export interface PieceTry {
   instanceId: string;
   componentId: string;
   evalMode: string;
-  /** Null while the child is still working on it. */
+  /** Null while the child is still working on it, and for one left before it was finished. */
   result: PieceResult | null;
 }
 
@@ -131,9 +131,6 @@ export interface ObjectiveRun {
   tries: PieceTry[];
   status: 'open' | 'got' | 'moved_on';
 }
-
-/** After this many missed pieces on one objective, the lesson moves on: a child is not ground down on one idea. */
-export const MAX_MISSES = 2;
 
 export const startObjectives = (objectives: LessonObjective[]): ObjectiveRun[] =>
   objectives.map(objective => ({ objective, tries: [], status: 'open' }));
@@ -151,31 +148,9 @@ export function resultOf(evaluation: { success?: boolean; score?: number } | und
   return evaluation.success ? 'right' : 'miss';
 }
 
-export type Decision =
-  | { next: 'objective'; objectiveId: string; because: 'got' | 'moved_on' }
-  | { next: 'again'; objectiveId: string }
-  | { next: 'done' };
-
-/**
- * Records a piece's result and decides what comes next. Code decides, never the agent: a right piece closes the
- * objective, a miss tries the same objective again with a different piece, and the second miss moves on.
- */
-export function recordResult(runs: ObjectiveRun[], instanceId: string, result: PieceResult): [ObjectiveRun[], Decision] {
-  const next = runs.map(r => ({ ...r, tries: r.tries.map(t => (t.instanceId === instanceId ? { ...t, result } : t)) }));
-  const run = next.find(r => r.tries.some(t => t.instanceId === instanceId));
-  if (!run) return [next, nextObjective(next)];
-  const misses = run.tries.filter(t => t.result === 'miss').length;
-  if (result === 'right') run.status = 'got';
-  else if (misses >= MAX_MISSES) run.status = 'moved_on';
-  else return [next, { next: 'again', objectiveId: run.objective.id }];
-  const after = nextObjective(next);
-  return [next, after.next === 'objective' ? { ...after, because: run.status === 'got' ? 'got' : 'moved_on' } : after];
-}
-
-function nextObjective(runs: readonly ObjectiveRun[]): Decision {
-  const open = currentObjective(runs);
-  return open ? { next: 'objective', objectiveId: open.objective.id, because: 'got' } : { next: 'done' };
-}
+/** Records what the activity judged. What happens next is the tutor's choice (`next.ts`). */
+export const recordResult = (runs: readonly ObjectiveRun[], instanceId: string, result: PieceResult): ObjectiveRun[] =>
+  runs.map(r => ({ ...r, tries: r.tries.map(t => (t.instanceId === instanceId ? { ...t, result } : t)) }));
 
 export function addTry(runs: ObjectiveRun[], objectiveId: string, t: Omit<PieceTry, 'result'>): ObjectiveRun[] {
   return runs.map(r => (r.objective.id === objectiveId ? { ...r, tries: [...r.tries, { ...t, result: null }] } : r));
