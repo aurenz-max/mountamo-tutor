@@ -6,6 +6,7 @@ import { EvaluationProvider, useEvaluationContext } from '../evaluation/contexts
 import { ExhibitProvider } from '../contexts/ExhibitContext';
 import { LessonWorkspaceProvider } from '../components/live-activity/LessonWorkspace';
 import { BetaTutorSession } from '../components/director/BetaTutorSession';
+import { CuratorCompanion } from '../components/CuratorCompanion';
 import { useExhibitSession } from '../hooks/useExhibitSession';
 import { GameState, type ExhibitData, type ManifestItem, type OrderedComponent } from '../types';
 import { StandInVoice } from './TutorSessionLab';
@@ -41,6 +42,8 @@ export default function BetaTutorLab() {
               <BetaTutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel="kindergarten"
                 subject={exhibit.manifest?.subject} brief={exhibit.introBriefing} objectives={exhibit.tutorBeta.objectives} onPiece={addPiece} />
               <FinishPiece />
+              {/* As in the lesson: she is drawn here when an activity has her in its own scene. */}
+              <CuratorCompanion barOnly />
             </StandInVoice>
           </LessonWorkspaceProvider>
         </ExhibitProvider>
