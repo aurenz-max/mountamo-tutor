@@ -115,4 +115,4 @@ Pip Lab and `/lumina/pip-surface` demo the actor; they do not verify a primitive
 
 ## Finish
 
-Report the supported primitives and modes with where Pip points and never points, how to try them in the helper, test and gate results, drive results, and limitations. Add the primitive to the table in `pip/README.md`. If the work belongs to a queued item, close it in its queue and `WORKSTREAMS.md` (`/pm`).
+Report the supported primitives and modes with where Pip points and never points, how to try them in the helper, test and gate results, drive results, and limitations. Add the primitive to the table in `pip/README.md`. If the work belongs to a queued item, close it in its queue.

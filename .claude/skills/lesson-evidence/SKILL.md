@@ -215,7 +215,7 @@ that look is the user's.
 ## Phase 4: record and hand off
 
 - `my-tutoring-app/qa/evidence-spec/QUEUE.md`: a paragraph for what was built with the numbers, and rows for what
-  is owed. `WORKSTREAMS.md` row 17 gets one status line. Traces and renders under `qa/topic-traces/<bench>/`.
+  is owed. Traces and renders under `qa/topic-traces/<bench>/`.
 - Hand the user, with the question each answers:
   - the component on the workspace at phone width (bubble, board, no Check, the levers);
   - for a spoken surface, ONE `--audio` session:
