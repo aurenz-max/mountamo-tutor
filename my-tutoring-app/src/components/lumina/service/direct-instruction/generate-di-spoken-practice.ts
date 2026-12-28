@@ -405,8 +405,10 @@ export const reviewConceptItems = async (
   // over wording, so the item review checks only what the items add: the instance and the ask.
   const conceptCheck = planned
     ? `The concept sentence and anchors were ALREADY checked against the objective and are shared by every
-item; do not re-judge them. For EACH item: does THIS instance show that idea, and does the ask give the
-idea away? Reject the ITEM (by id) on a no.`
+item; do not re-judge them. For EACH item: is THIS instance a case the idea is true of? It only sets the
+scene, and the child explains the idea, so a scene that stops before the idea ("a truck pulls up beside a full
+bin") is right and must not be rejected for not showing it. Reject the ITEM (by id) only when the idea is not
+true of its instance, or when the instance or the ask says the idea.`
     : `For EACH item: is conceptStatement a TRUE, grade-appropriate statement of what the objective asks the
 child to explain, for THIS instance? Does every anchor mean the same thing as the concept sentence?
 Would a child who says only an anchor have shown the understanding the objective names? Does the ask

@@ -17,6 +17,7 @@
 
 import { LuminaDrawn } from '../../../ui';
 import { drawnSet, namesColour } from '../../../things/things';
+import { thingsNamed } from '../../../things/lessonThings';
 import React, { useMemo, useState } from 'react';
 import type { DiSpokenPracticeMetrics, PrimitiveEvaluationResult } from '../../../evaluation/types';
 import { SoundManager } from '../../../utils/SoundManager';
@@ -71,8 +72,19 @@ const COPY = {
 /** Pictures shown together are all drawn or all emoji; `words` are what is said about them, and a colour among them keeps the emoji. */
 const artFor = (emoji: string[], words: (string | undefined)[] = []) => namesColour(words) ? null : drawnSet(emoji);
 
-const picture = (emoji: string, label: string, art: ReturnType<typeof artFor>) =>
-  <div className="text-center text-7xl leading-none" role="img" aria-label={label}><LuminaDrawn set={art} emoji={emoji} grow={1.25} /></div>;
+const picture = (emoji: string, label: string, art: ReturnType<typeof artFor>, grow = 1.25) =>
+  <div className="text-center text-7xl leading-none" role="img" aria-label={label}><LuminaDrawn set={art} emoji={emoji} grow={grow} /></div>;
+
+/**
+ * An explain item's sentence sets a scene the tutor says ("A backhoe digs beside a garden"), and its answer is an idea, so
+ * our drawing of what the sentence is about can be shown: the writer's emoji is only the nearest there is (a tractor for a
+ * backhoe), or none. Only the subject counts, not the window the smoke comes from.
+ */
+const subjectOf = (item: SpokenPracticeItem): string | null => {
+  if (item.mode !== 'explain_concept') return null;
+  const named = thingsNamed([item.stimulusText.split(/\s+/).slice(0, 4).join(' ')], 1)[0];
+  return named ? `:${named.drawn.id}` : null;
+};
 
 /** The stimulus alone (a pair's pictures carry their names for a screen reader: the tutor says them
  *  anyway, and the answer is the comparison word). A tutor mark outlines the whole panel, never one picture of a pair or a count. */
@@ -127,12 +139,14 @@ function Stimulus({ item, marks, view, items, spares }: { item: SpokenPracticeIt
       </span>)}
     </p>;
   };
+  const subject = subjectOf(item);
   const said = [item.ask, item.expectedAnswer, item.stimulusText, item.stimulusText2];
   const body = (() => {
     switch (item.stimulusKind) {
       case 'text':
-        return printed(item.stimulusText);
+        return subject ? <div className="space-y-4">{picture(subject, 'picture clue', null, 2.2)}{printed(item.stimulusText)}</div> : printed(item.stimulusText);
       case 'emoji':
+        if (subject) return picture(subject, 'picture clue', null, 2.2);
         return picture(item.stimulusEmoji, 'picture clue', artFor([item.stimulusEmoji], said));
       case 'pair':
         return <div className="flex items-center justify-center gap-6">
