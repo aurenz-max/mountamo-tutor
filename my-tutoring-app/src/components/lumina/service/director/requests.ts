@@ -1,5 +1,6 @@
 import type { MoveRequest, PrepareRequest } from './director';
 import type { DirectorActivity } from './plan';
+import type { LinesRequest, PieceRequest } from './beta/tutorAgent';
 
 const str = (v: unknown, max: number) => typeof v === 'string' && v.length <= max;
 
@@ -22,4 +23,22 @@ export function validMoveRequest(v: unknown): v is MoveRequest {
     && (r.pickedWonder === undefined || str(r.pickedWonder, 400))
     && (r.choices === undefined || (Array.isArray(r.choices) && r.choices.length <= 6 && r.choices.every(c => c && str(c.activityId, 200) && str(c.label, 200))))
     && (r.waiting === undefined || (!!r.waiting && str(r.waiting.ask, 400) && str(r.waiting.teach, 400) && str(r.waiting.part, 80)));
+}
+
+/** The beta tutor's piece request (`beta/tutorAgent.ts`). */
+export function validPieceRequest(v: unknown): v is PieceRequest {
+  const r = v as Partial<PieceRequest>;
+  return !!r && str(r.topic, 500) && str(r.gradeLevel, 40) && !!r.objective && str(r.objective.id, 200) && str(r.objective.text, 600)
+    && Array.isArray(r.others) && r.others.length <= 10 && r.others.every(o => str(o, 600))
+    && Array.isArray(r.tried) && r.tried.length <= 10 && r.tried.every(t => t && str(t.componentId, 80) && str(t.evalMode, 80) && str(t.title, 200)
+      && (t.result === null || t.result === 'right' || t.result === 'miss'))
+    && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600));
+}
+
+/** The beta tutor's lines request: Pip's lines for a built piece. */
+export function validLinesRequest(v: unknown): v is LinesRequest {
+  const r = v as Partial<LinesRequest>;
+  return !!r && str(r.topic, 500) && str(r.gradeLevel, 40) && !!r.objective && str(r.objective.id, 200) && str(r.objective.text, 600)
+    && !!r.piece && str(r.piece.componentId, 80) && str(r.piece.evalMode, 80) && str(r.piece.title, 200) && str(r.piece.intent, 600)
+    && str(r.content, 6000) && (r.afterMiss === undefined || typeof r.afterMiss === 'boolean');
 }

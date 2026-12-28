@@ -19,6 +19,8 @@ import { askForCard } from '../service/childAgent/askForCard';
 import { builtGames } from '../service/childAgent/cardPacket';
 import { planPlayDay } from '../service/manifest/preschool-play/playSets';
 import { exhibitFromPackage, type LessonPackage } from '../service/qa/lessonBench/lessonPackage';
+import { assembleExhibitFromContent } from '../service/exhibitAssembly';
+import { openingManifest } from '../service/director/beta/pieces';
 import { setActiveLessonPackage } from '../service/qa/lessonBench/lessonBenchSession';
 
 export interface ComponentStatus {
@@ -71,8 +73,11 @@ export interface GenerateOptions {
    * preBuiltObjectives, launched fast. Measurement, not instruction.
    * 'play' is a preschool play day (`playDayId`): three hand-picked canvases,
    * built in code the same way, with no model call for the brief or manifest.
+   * 'tutor' is the beta tutor session: the brief and objectives as in a lesson,
+   * then no manifest and no build; the tutor builds one piece at a time
+   * (`service/director/beta/pieces.ts`).
    */
-  sessionShape?: 'lesson' | 'pulse' | 'play';
+  sessionShape?: 'lesson' | 'pulse' | 'play' | 'tutor';
   /** The play day, or one canvas (`oneCanvasPlayId`), to launch with sessionShape 'play' (`preschool-play/playDays.ts`). */
   playDayId?: string;
   /**
@@ -356,6 +361,17 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
             setBrief(generatedBrief);
           }
         }
+      }
+
+      // TUTOR SHAPE (beta): no manifest and no build. The lesson opens on its brief, and the tutor builds each piece
+      // as it teaches (`components/director/BetaTutorSession.tsx`).
+      if (options.sessionShape === 'tutor') {
+        const opening = openingManifest({ topic, gradeLevel, subject: generatedBrief.subject, title: topic, objectives });
+        const data = assembleExhibitFromContent(opening, generatedBrief, new Map());
+        setExhibit({ ...data, tutorBeta: { objectives: objectives.map(o => ({ id: o.id, text: o.text, verb: o.verb,
+          subskillId: o.subskillId, skillId: o.skillId, grade: (o as { grade?: string }).grade })) } });
+        setPhase(GameState.PLAYING);
+        return;
       }
 
       // STEP 2: Manifest generation with streaming

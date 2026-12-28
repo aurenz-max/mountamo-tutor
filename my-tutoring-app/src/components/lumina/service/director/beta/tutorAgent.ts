@@ -1,0 +1,125 @@
+import 'server-only';
+import type { FunctionDeclaration } from '../../aiProvider/aiTypes';
+import { runAsk } from '../../agent-kit/askLoop';
+import { aiAllowed } from '../../aiProvider/router';
+import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../../spend/spendMeter';
+import { DIRECTOR_LABEL, directorDailyUsd, type DirectorReply } from '../director';
+import { MAX_WORDS } from '../plan';
+import { choiceProblems, linesProblems, pieceMenu, type PieceChoice, type PieceLines, type PieceResult } from './pieces';
+
+/**
+ * The beta tutor's two model calls for each piece: which piece teaches this objective now (before the build), and what
+ * Pip says about it (after the build, from what it really shows). Which objective, and whether a piece was passed, are
+ * decided in code (`pieces.ts`). Both run under the lesson director's spend label and daily cap.
+ */
+
+const CHOOSE_RULES = `You are the tutor of a child of about five who cannot read yet. The lesson is built one piece at a time: you pick
+the ONE smallest activity that teaches the objective now, an app builds it, and the activity itself checks the child's work.
+Pick from the menu only (a componentId and evalMode pair).
+- First piece for an objective: the easiest piece that is the objective itself, at the low end of its numbers.
+- After a miss: a different piece for the same idea, easier, or the same idea shown another way. Never the piece just missed.
+- intent tells the builder exactly what to show, in one or two sentences: the numbers (a narrow range), the scene or objects,
+  where it starts. Keep it small: three to five items.
+End by calling piece.`;
+
+const LINES_RULES = `You write what Pip, the voice tutor, says about one activity a child of about five is about to do. The child
+cannot read yet. You are given what the activity shows. Say only what is true of it: never describe objects, numbers or a
+starting state the activity does not show. Each line at most ${MAX_WORDS} words, short plain sentences, warm, in Pip's own
+words, about the thing itself (eggs, counters, the frame), never about the app, the screen, buttons or what you are about to do.
+The activity says each of its own tasks aloud; do not give its numbers away.
+You are Pip: never say "Pip"; say "I" or leave it out. The child acts after at most about two sentences, so keep it short.
+- open: usually "" (empty); one short line only when the activity needs a word of setting. No question.
+- teach: exactly one line that teaches the idea the way a teacher would, with a real detail ("Five fill the top row; one
+  more starts the next row, and that is six."). No question.
+- handOver: one short line inviting the child to try.
+- right: yes, and one line of why. No question.
+- miss: kind, no praise, the idea again another way. No question.
+End by calling lines.`;
+
+const S = (type: string, more: Record<string, unknown> = {}) => ({ type, ...more });
+const line = (description: string) => S('STRING', { description });
+
+const PIECE_DECL: FunctionDeclaration = {
+  name: 'piece',
+  description: 'The one piece to build now. Code checks it; a pick with problems comes back once.',
+  parameters: S('OBJECT', { required: ['componentId', 'evalMode', 'title', 'intent'], properties: {
+    componentId: line('From the menu'),
+    evalMode: line('From the menu, with that componentId'),
+    title: line('Two to six plain words'),
+    intent: line('What the piece must show, for the builder'),
+    why: line('Why this piece, for the people who read the lesson log (never said)'),
+  } }) as FunctionDeclaration['parameters'],
+};
+
+const LINES_DECL: FunctionDeclaration = {
+  name: 'lines',
+  description: 'Pip\'s lines for the activity. Code checks them; lines with problems come back once.',
+  parameters: S('OBJECT', { required: ['open', 'teach', 'handOver', 'right', 'miss'], properties: {
+    open: line('Usually empty; one short line only when needed. No question'),
+    teach: S('ARRAY', { items: line('The one teaching line. No question') }),
+    handOver: line('One line inviting the child to try'),
+    right: line('Yes, and why'),
+    miss: line('Kind, no praise, the idea another way'),
+  } }) as FunctionDeclaration['parameters'],
+};
+
+export interface PieceRequest {
+  topic: string;
+  gradeLevel: string;
+  objective: { id: string; text: string };
+  /** The lesson's other objectives, so the piece stays on this one. */
+  others: string[];
+  /** Pieces already tried on this objective, oldest first. */
+  tried: { componentId: string; evalMode: string; title: string; result: PieceResult | null }[];
+  /** What happened in the lesson so far, in a few short lines. */
+  recent: string[];
+}
+
+export interface LinesRequest {
+  topic: string;
+  gradeLevel: string;
+  objective: { id: string; text: string };
+  piece: { componentId: string; evalMode: string; title: string; intent: string };
+  /** What the built activity shows, in words, without its answer key (`activityWords`). */
+  content: string;
+  /** Set when the child just missed a piece on this objective: teach it another way. */
+  afterMiss?: boolean;
+}
+
+async function ask<T>(tag: string, system: string, start: string, decl: FunctionDeclaration, problems: (a: unknown) => string[], signal?: AbortSignal): Promise<DirectorReply<T>> {
+  if (!aiAllowed('learner')) return { result: null, why: 'not allowed' };
+  if (spentOnToday(DIRECTOR_LABEL) >= directorDailyUsd()) return { result: null, why: 'daily limit' };
+  try {
+    const out = await withSpendSource(currentSource().source, DIRECTOR_LABEL, () => runAsk<T>({
+      tag, model: process.env.LUMINA_DIRECTOR_PLAN_MODEL || 'fast', system, start,
+      nudge: `Call ${decl.name} now.`, tools: [],
+      finish: { decl, take: (args, last) => {
+        const found = problems(args);
+        return !found.length || last ? { done: args as unknown as T } : { again: { problems: found.slice(0, 20), fix: `Fix these and call ${decl.name} again.` } };
+      } },
+      maxTurns: 3, deadlineMs: 30_000, signal,
+    }));
+    console.log(`[tutor-beta] ${tag}: ${out.turns} turns, ${out.seconds}s, $${out.usd.toFixed(4)}`);
+    if (!out.result || problems(out.result).length) return { result: null, why: 'no answer' };
+    return { result: out.result, usd: out.usd, seconds: out.seconds };
+  } catch (e) {
+    console.warn(`[tutor-beta] ${tag} failed`, e instanceof AIBudgetError ? e.message : e instanceof Error ? e.name : 'error');
+    return { result: null, why: e instanceof AIBudgetError ? 'daily limit' : 'failed' };
+  }
+}
+
+/** Which piece teaches the objective now. */
+export function choosePiece(req: PieceRequest, signal?: AbortSignal): Promise<DirectorReply<PieceChoice>> {
+  const menu = pieceMenu();
+  const missed = req.tried.filter(t => t.result === 'miss');
+  const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, otherObjectives: req.others,
+    tried: req.tried, recent: req.recent.slice(-8), menu: menu.map(o => ({ componentId: o.componentId, evalMode: o.evalMode, what: o.what })) });
+  return ask<PieceChoice>('TutorPiece', CHOOSE_RULES, start, PIECE_DECL, a => choiceProblems(a, menu, missed), signal);
+}
+
+/** Pip's lines for a built piece. */
+export function writeLines(req: LinesRequest, signal?: AbortSignal): Promise<DirectorReply<PieceLines>> {
+  const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, activity: req.piece,
+    activityShows: req.content, ...(req.afterMiss ? { note: 'The child just missed a piece on this idea: teach it another way.' } : {}) });
+  return ask<PieceLines>('TutorLines', LINES_RULES, start, LINES_DECL, linesProblems, signal);
+}
