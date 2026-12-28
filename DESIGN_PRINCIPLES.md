@@ -1,0 +1,278 @@
+# Lumina design principles
+
+This is the "why" and "what" of Lumina for the next phase of work. Read it before you design anything a child will see
+or hear, and before you answer any feedback from Chris about how a lesson feels.
+
+Three documents work together:
+
+| Document | What it holds |
+|---|---|
+| `DESIGN_PRINCIPLES.md` (this file) | What we are building, the product principles of a tutoring session, and how to design a change |
+| `PRINCIPLES.md` | The ledger of Chris's feedback on single activities, canvases and pictures: his words, where each rule applies, what enforces it, and how far each sweep has got |
+| `CLAUDE.md` | How to work in this repository: rulings, commands, gates, verification |
+
+Every principle below comes from something Chris said more than once. His words are quoted with the date, so you can
+tell what he meant and not only what we wrote down.
+
+---
+
+## 1. What Lumina is for
+
+**A young child sits down with a tutor.** The tutor says hello and what they will learn today. The screen shows what the
+tutor is talking about. The child chooses where to go, by tapping or by saying it. The tutor teaches one idea at a time
+on a picture the child can touch, checks it, and decides what comes next from what the child just did.
+
+> "I don't want to just be able to scroll down. I want there to be you sit down with a tutor. Hey, here's what we're
+> going to learn today... On the screen, we have 3 different directions we can go... The student can click on one or say
+> one, and then the screen itself... shows what's happening. We're trying to move from a scrolling experience to an
+> interactive tutoring session." (12-28)
+
+**Ages 3 to 5 come first.** These are the ages of Chris's children, and they are the real testers. A three-year-old who
+cannot read and is still learning the mouse is the hardest user and the most honest one. If a session works for them,
+it works.
+
+> "I just really want to make sure we're doing great things for 3-year-olds, 4-year-olds, and 5-year-olds. That's the
+> horizon I feel like we're honing in on right now. That's the ages of my kids." (12-22)
+
+**Lumina uses today's models, not yesterday's harness.** Much of the platform (the manifest that assembles seven
+activities up front, schema-filled primitives, scripted tutoring) was the best design for the models we had then. It is
+still a good foundation. The forefront now is an agent that decides what to teach next and causes the content on the
+page.
+
+> "it could just be the technology has progressed to the point where the agent can be the one causing the content on the
+> page... There so clearly is good stuff about what we've developed, but maybe the forefront here is a little bit
+> different." (12-28)
+
+---
+
+## 2. The session: product principles
+
+### S1. The tutor drives the lesson
+
+The tutor (the lesson director plus Pip) decides what to teach, when to move on, what to show and what to ask. The
+lesson is material the tutor uses. The child's scrolling never decides what the tutor talks about.
+
+> "the student drives the page up and down, the tutor gets new context... the lesson drives the tutor, not the tutor
+> driving the lesson, so this is why she feels fake right?" (12-27)
+
+- There is no Next button for the child to find and no scrolling to reach the task.
+- A silence of more than about 8 seconds that the child did not cause is a bug.
+- The child never waits at a spinner while content is made: something of the lesson's own is on the board at once, and
+  Pip teaches from it ("we should be able to pretty quickly get some content up on the screen", 12-28; principle 12 in
+  `PRINCIPLES.md`).
+- Pip says what the director decided. The voice model is only Pip's voice; it does not plan the lesson.
+
+### S2. Teach like a real teacher
+
+For a child who cannot read, teaching the content is the lesson. Pip teaches the real idea, in her own words, while
+pointing at the picture. "Frame, then ask" alone is too thin.
+
+> "a student who cant read 'read the content' is clearly part of the pedagogy and not just 'frame then ask' if the
+> content itself is important... we're getting to the heart of how a real teacher would teach content" (12-27)
+
+One cycle for every idea:
+
+1. **Hook:** one line that makes the child want to look.
+2. **I do:** teach one key idea, with a real detail, naming the part of the picture while it lights up.
+3. **We do:** right away, one question the child answers by looking, tapping or a word or two. Right gets one line of
+   why. A miss gets the idea taught again another way, with no praise.
+4. **You do:** the activity's own task. This is where the child shows mastery. Pip stays quiet unless the child is stuck.
+5. **Close:** one line.
+
+Never more than about two short sentences before the child's turn. Never read the screen out, narrate transitions,
+name activities or recap. The detailed rules for Pip's lines are principle 11 in `PRINCIPLES.md`.
+
+### S3. One stage that changes in place
+
+A session has one main picture (the stage) that stays on the screen from the first word to the last. It changes in
+place to show what Pip is saying: parts light up, it zooms in, the moving drawing moves. Activities grow out of the part
+they are about and shrink back when they are done. The board never hops from card to map to card.
+
+> "why didn't we just stay on the first card? Why didn't the first card just transform and kind of visually show what
+> we're trying to accomplish?" (12-28)
+
+- The roadmap at the start is the teaching ("we'll find the arm, see the bucket scoop"), shown on the picture, not a
+  list of activity titles.
+- The picture with its check marks is the "what's next" map.
+
+### S4. Everything Pip asks for is real
+
+If Pip asks the child to tap the bucket, the bucket is a real target with an exact shape, the tap shows at once, and
+code knows what was hit. An activity that cannot give the session real targets and its own verdict is not ready for the
+session yet. Do not fake it with a crop of a scrolling page or a guess from a picture finder.
+
+> "the picture itself is not clickable. It's not designed for what we want it to be designed for... It should be a
+> schema that allows the person to actually click on the thing, but we haven't actually solved that problem." (12-28)
+
+This is the **tutor-ready contract** ("Tutor-ready activities: a contract", 12-28). An activity in a tutor session gives:
+
+1. **Frames:** one thing at a time, built for the board (a picture, one question, one sorting row, the result).
+2. **Targets:** the parts a child can tap, each with a name and an exact shape; no big overlaps; finger-sized.
+3. **Every tap shows:** a mark where the finger landed, the part's name, right or wrong; a "nothing there" pulse on
+   empty space; taps work while Pip talks.
+4. **The activity judges and reports:** "tapped the bucket, right", "step 2 done", "finished". The director decides
+   what Pip says next.
+
+Shapes come from the picture library's parts views first (drawn from 3D models with named parts), then from checked
+picture-finder boxes, and otherwise there is no tap question on that picture.
+
+### S5. The tutor builds what the moment needs
+
+The objectives, the curriculum links, the catalog, the generators and the boss modes stay. What changes is the order of
+work: the tutor takes one objective, builds the smallest piece that teaches it, teaches it, checks it, and only then
+decides what to build next. A child who already knows it moves on after one check. A child who misses gets a different
+or simpler piece for the same idea, never the same one again.
+
+> "it could be literally better to have the learning objectives. Go and create a couple pieces of content that the tutor
+> can say, okay, here's a 10 frame. We are going to learn to count, from 5 to 10... assemble just the minimum scaffolding
+> required to teach that concept. And then teach it. Then move to the second phase." (12-28)
+
+This is the beta tutor ("Beta: the tutor builds the lesson as it teaches", 12-28). Today's lesson mode stays the default
+until Chris chooses otherwise.
+
+### S6. Built for the real child
+
+Design for a 3, 4 or 5 year old who cannot read and is still learning the mouse or the tablet. Print only words an
+earlier day taught. Every word that matters is heard or drawn. Big targets. One new idea and one new hand skill at a
+time. Real machines and animals are drawn as the real thing, never as toys. Bedtime Bear is the bar for day 1. The
+detailed rules are principles 4, 5 and 7 in `PRINCIPLES.md`.
+
+The best evidence is a real session: Chris's son opening the curtain on his own (12-23) taught us more than any bench.
+Read the session log before you guess.
+
+### S7. What the child does is the record
+
+Every tap, spoken answer, miss and "how did you know?" is saved under the real child, the real activity and the real
+curriculum link (principle 9). The child agent reads those records to answer "how is she doing with...?" and, next, to
+choose what to teach tomorrow. A feature that produces nothing the next lesson can use should say why it is worth it.
+
+---
+
+## 3. Who decides what
+
+The agent makes the teaching choices. Code keeps it honest. Rules written only into a prompt have not held on the voice
+model (three Live runs on 12-27 and 12-28), so anything that must always be true lives in code.
+
+| Decision | Who decides | Held by |
+|---|---|---|
+| What to teach next, which piece, what it shows | The tutor agent (director) | Code: only the lesson's objectives; only tutor-ready activities; the generator's own checks |
+| What Pip says | The tutor agent | Code: line checks (length, no screen talk, no praise after a miss, never speak a teaching direction) |
+| Whether a tap or build is right | The activity, in code | Never the agent, never Pip |
+| Whether a spoken answer is right | The boss modes (the live tutor plus the decisions model) | Never local volume thresholds or word matching (principle 6) |
+| Whether the objective is met | Code, from the checks | The agent may ask for one more check; it cannot overrule a miss |
+| When to stop | The child, or code at a time limit | |
+
+---
+
+## 4. How to design a change
+
+These are the lessons Chris has had to repeat most often. Each is a rule for every change, not only for the example that
+prompted it.
+
+### D1. Solve the class, not the example
+
+When Chris gives feedback on one activity, canvas, picture or lesson, it is a principle for everything it fits. Fix the
+example, then find every other place, and fix them or file them.
+
+> "it takes it one single direction but does not generalize" (12-26); "make sure you arent solving 1 at a time" (12-27);
+> "generalize harder" (12-27); "wait why did we not generalize? only those 3 primitives work?" (12-28)
+
+- A new surface (the tutor session, the beta) works with the whole catalog through a shared path, not with a hand-picked
+  set of three activities.
+- When something can only work for a few activities today, say so, and build the shared step that brings the rest in.
+
+### D2. Answer the experience, not the symptom
+
+When Chris describes how a session feels, the fix is usually a change of shape, not a patch. Before you fix the
+mechanism he named, ask what experience he is describing and whether the current design can ever give it.
+
+> "I feel like you're hearing what I say. You're adding a couple lines of code. I'm really trying to push the envelope on
+> these lessons." (12-28); "I know you're going to read this and think, oh, cool, let me go back and we'll fix the mouse
+> detection. But it doesn't resolve the underlying conflict" (12-28)
+
+### D3. Follow the pedagogy, not the literal words
+
+Chris's examples describe the experience he wants. Build what a good teacher would do, not a literal copy of the
+example.
+
+> "It's like I've given you the roadmap, and we literally like went exactly on the roadmap that I described, but it
+> wasn't the pedagogical roadmap that we actually needed." (12-28)
+
+### D4. Build on the foundation; never narrow it
+
+Objectives, the curriculum, the manifest, the catalog and its eval modes, the boss modes, spoken answers, the picture
+library and the records are the foundation. A new surface uses all of it. Never drop eval modes, answer kinds or catalog
+entries to make a new surface easier to build. Never remove the old path while the new one is a beta.
+
+> "why would you remove the foundation of my spoken boss modes? this is not a new concept?" (12-28)
+
+### D5. Put structure in code, not in prompts
+
+If something must always happen (Pip moves on, never reads her instructions aloud, never praises "Continue, please",
+only asks about parts that exist), make code enforce it. A prompt can ask for style; it cannot guarantee behaviour.
+
+### D6. Pedagogy or garnish?
+
+Every feature must change what the child learns or what we know about the child. If it does neither, it is garnish.
+
+> "is this good pedagogy or garnish?" (12-27)
+
+Example: the first "how did you know?" step asked every child the same question at a fixed rhythm and nothing read the
+answer. It became real only when the way the child named chose the next item.
+
+### D7. Prove it the way Chris will see it
+
+A green type check is not proof, and neither is a lab page alone. Before you say something is ready:
+
+- drive it in the running app (the lab with the stand-in voice is fine for flow);
+- if the change is for the desktop app, rebuild it and say the version number;
+- for a Live change, hand Chris the exact thing to try and the pass bar, then read his session log
+  (`%APPDATA%\com.lumina.desktop\logs\lumina-sessions\`) before you answer.
+
+The pass bar for a tutoring session (12-28): Pip talks less than 40% of the time; no turn over 30 words; no praise for a
+non-answer; no instructions spoken aloud; no silence over 8 seconds that the child did not cause; no Next button or
+scrolling needed. Measure with `my-tutoring-app/scripts/tutor-talk.mjs` (free).
+
+> "i mean literally i have a lesson typed, its not allowing me to click it?" (12-28): a button that was merged but
+> never clicked in the real app.
+
+---
+
+## 5. How the work runs
+
+- **Decide what you can.** Ask Chris only about his goals and about steps that cannot be undone. "Did you need to ask
+  me that, or can you just handle these types of questions?" (12-12)
+- **Go wide once a direction is right.** Pilot one, show Chris, then sweep everything it fits in parallel. "We're not
+  really cooking as much as I'd like." (12-12)
+- **Keep his app current.** Whatever merges into main also goes into the branch his tutor folder uses, and the desktop
+  app is rebuilt when a change is for him to try. Tell him the version.
+- **Cheapest model that does the job.** Opus 5.5 by default; Opus 5.6 only where drawing or animation is the work.
+- **Paid runs are his.** Agents never run Live sessions or tutor replays (CLAUDE.md, ruling of 2026-10-17). Automated
+  spend stops at the daily cap.
+- **Protect his PC.** Every browser launch uses the shared safe flags, so tests do not knock his speaker off the USB bus.
+
+---
+
+## 6. The next phase
+
+The direction as of 2026-12-28. This list is the work, in order; the README's status section says what is already
+built.
+
+1. **Every activity tutor-ready.** Give the whole catalog frames, targets and reports (S4), through shared kit pieces,
+   not one activity at a time. An activity that cannot meet the contract yet is skipped by the session or shown whole
+   with Pip quiet.
+2. **A stage for every topic.** The session needs one picture with named parts. Grow the picture library's parts views
+   (278 things today) toward the topics lessons ask for, and fall back cleanly when there is none.
+3. **One session path.** Lesson mode with the director (S1 to S4) and the beta tutor that builds pieces (S5) share the
+   runner, the board and the contract. Bring them together into one path once Chris has run both, and keep scrolling
+   lesson mode until he retires it.
+4. **Spoken answers everywhere in the session.** Every boss mode works under the director, judged the same way as in a
+   normal lesson.
+5. **The evidence loop.** Saved ways, misses and the child agent's notes choose tomorrow's first objective and piece.
+6. **Measure every session.** Each Live run is read against the pass bar in D7, and the numbers go in the reply.
+
+Open questions for Chris:
+
+- Do play days (the preschool canvases, three sessions a day) move into the tutor session, or stay their own surface?
+- When does the beta replace today's lesson mode as the default?
+- May the child agent save its own notes, or only suggest them?

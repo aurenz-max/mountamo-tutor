@@ -1,0 +1,60 @@
+{
+  "source": "service/picture-card/generate-picture-card.ts (code-only)",
+  "primitiveId": "picture-card",
+  "evalMode": "part_job",
+  "data": {
+    "title": "Excavator",
+    "description": "",
+    "things": [
+      {
+        "id": "excavator",
+        "name": "Excavator",
+        "says": ""
+      }
+    ],
+    "challenges": [
+      {
+        "id": "job-1",
+        "type": "part_job",
+        "ask": "Which part of the excavator rolls it along the ground?",
+        "thing": "excavator",
+        "answer": "Tracks",
+        "others": [
+          "Cab",
+          "Engine cover",
+          "Boom",
+          "Arm",
+          "Bucket"
+        ]
+      },
+      {
+        "id": "job-2",
+        "type": "part_job",
+        "ask": "Which part of the excavator does the driver sit in?",
+        "thing": "excavator",
+        "answer": "Cab",
+        "others": [
+          "Tracks",
+          "Engine cover",
+          "Boom",
+          "Arm",
+          "Bucket"
+        ]
+      },
+      {
+        "id": "job-3",
+        "type": "part_job",
+        "ask": "Which part of the excavator scoops up the dirt?",
+        "thing": "excavator",
+        "answer": "Bucket",
+        "others": [
+          "Tracks",
+          "Cab",
+          "Engine cover",
+          "Boom",
+          "Arm"
+        ]
+      }
+    ]
+  }
+}

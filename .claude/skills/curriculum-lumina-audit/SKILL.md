@@ -174,8 +174,8 @@ Level 1 is not coverage. Break the count down by unit and by route.
 5. Modes to add, repairs, ambiguous curriculum: one line each with subskill IDs.
 6. What was not verified (no generation run, no play, voice path untested).
 
-File the audit as one row in `WORKSTREAMS.md`, and queue each convergence target, `add-mode` and `repair` with its
-executor skill (`/pm`). Finish with the report path and the top of each list.
+Queue each convergence target, `add-mode` and `repair` with its
+executor skill. Finish with the report path and the top of each list.
 
 ## The two K atlases
 

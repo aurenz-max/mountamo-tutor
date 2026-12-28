@@ -7,6 +7,7 @@ import { DIRECTOR_LABEL, directorDailyUsd, type DirectorReply } from '../directo
 import { MAX_WORDS } from '../plan';
 import { CANVAS_LIBRARY } from '../../core/agent-canvas/library';
 import { gradesFor } from '../../core/agent-canvas/canvasCandidates';
+import { pictureCardFor } from '../../picture-card/generate-picture-card';
 import { SLOW_TO_BUILD, canvasOption, choiceProblems, linesProblems, menuText, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
 
 /**
@@ -21,8 +22,11 @@ Pick from the menu only: a componentId and one of its modes (evalMode "default" 
 Pick an activity whose subject IS the objective (an excavator objective gets an engineering or picture activity about
 excavators, not a counting game with excavator pictures). If nothing on the menu really teaches this objective, call piece
 with componentId "none", evalMode "none", title "none", intent "none": never force an activity onto a topic it does not teach.
+- picture-card opens at once with our own drawing of the lesson's thing: pick it first when the objective is that thing, its
+  parts or what they do. After it, name_part or part_job checks the same idea one step harder.
 - READY-MADE activities open at once and are checked by hand: when one's activity is this objective, pick it first.
 - First piece for an objective: the easiest piece that is the objective itself, at the low end of its numbers.
+- Never the same activity and mode twice in a lesson (recent lists what is done): a new mode or another activity.
 - After a miss: a different piece for the same idea, easier, or the same idea shown another way. Never the piece just missed.
 - intent tells the builder exactly what to show, in one or two sentences: the numbers (a narrow range), the scene or objects,
   where it starts. Keep it small: three to five items.
@@ -37,7 +41,7 @@ You are Pip: never say "Pip"; say "I" or leave it out. The child acts after at m
 - open: usually "" (empty); one short line only when the activity needs a word of setting. No question.
 - teach: exactly one line that teaches the idea the way a teacher would, with a real detail ("Five fill the top row; one
   more starts the next row, and that is six."). No question.
-- handOver: one short line inviting the child to try.
+- handOver: one short line inviting the child to try. Never name a thing to find, tap or count: the activity asks that itself.
 - right: yes, and one line of why. No question.
 - miss: kind, no praise, the idea again another way. No question.
 End by calling lines.`;
@@ -119,10 +123,13 @@ async function ask<T>(tag: string, system: string, start: string, decl: Function
 }
 
 /** Everything the tutor may pick: the grade's ready-made canvases, then the catalog, less what the request rules out. */
-export function menuFor(req: Pick<PieceRequest, 'gradeLevel' | 'quick' | 'avoid'>): PieceOption[] {
+export function menuFor(req: Pick<PieceRequest, 'gradeLevel' | 'quick' | 'avoid' | 'topic' | 'objective'>): PieceOption[] {
   const at = gradesFor(null, req.gradeLevel);
   const canvases = CANVAS_LIBRARY.filter(c => !at || c.grades.some(g => at.includes(g.toUpperCase()))).map(canvasOption);
-  return [...canvases, ...pieceMenu(req.gradeLevel)]
+  // The picture card: ready at once when the library has the lesson's thing, and not on the menu when it does not.
+  const card = pictureCardFor(req.topic, [req.objective.text]);
+  const catalog = pieceMenu(req.gradeLevel).filter(o => o.componentId !== 'picture-card' || card?.modes.some(m => m === o.evalMode));
+  return [...canvases, ...catalog]
     .filter(o => !(req.quick && SLOW_TO_BUILD.has(o.componentId)) && !req.avoid?.includes(o.componentId));
 }
 

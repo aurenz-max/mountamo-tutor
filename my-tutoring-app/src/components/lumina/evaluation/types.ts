@@ -3774,6 +3774,18 @@ export interface DotCardsMetrics extends BasePrimitiveMetrics {
   averageAttemptsPerChallenge: number;
 }
 
+export interface PictureCardMetrics extends BasePrimitiveMetrics {
+  type: 'picture-card';
+  challengeType: 'find_thing' | 'find_part' | 'part_job' | 'name_part';
+  things: string[];                 // the drawings' ids in the library
+  totalChallenges: number;
+  correctCount: number;
+  attemptsCount: number;
+  firstTryCount: number;
+  overallAccuracy: number;          // 0-100, mean per-item score (100 / 50 / 25 by tries)
+  averageAttemptsPerChallenge: number;
+}
+
 export interface ShapeComposerMetrics extends BasePrimitiveMetrics {
   type: 'shape-composer';
   accuracy: number;
@@ -4378,6 +4390,7 @@ export type PrimitiveMetrics =
   | AdditionFactStrategiesMetrics
   | ShapeComposerMetrics
   | DotCardsMetrics
+  | PictureCardMetrics
   | NetFolderMetrics
   | DeepDiveMetrics
   | WonderWalkMetrics
