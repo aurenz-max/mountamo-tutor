@@ -5,7 +5,7 @@ import { aiAllowed } from '../../aiProvider/router';
 import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../../spend/spendMeter';
 import { DIRECTOR_LABEL, directorDailyUsd, type DirectorReply } from '../director';
 import { MAX_WORDS } from '../plan';
-import { choiceProblems, linesProblems, pieceMenu, type PieceChoice, type PieceLines, type PieceResult } from './pieces';
+import { choiceProblems, linesProblems, menuText, pieceMenu, type PieceChoice, type PieceLines, type PieceResult } from './pieces';
 
 /**
  * The beta tutor's two model calls for each piece: which piece teaches this objective now (before the build), and what
@@ -15,7 +15,10 @@ import { choiceProblems, linesProblems, pieceMenu, type PieceChoice, type PieceL
 
 const CHOOSE_RULES = `You are the tutor of a child of about five who cannot read yet. The lesson is built one piece at a time: you pick
 the ONE smallest activity that teaches the objective now, an app builds it, and the activity itself checks the child's work.
-Pick from the menu only (a componentId and evalMode pair).
+Pick from the menu only: a componentId and one of its modes (evalMode "default" for an activity listed with no modes).
+Pick an activity whose subject IS the objective (an excavator objective gets an engineering or picture activity about
+excavators, not a counting game with excavator pictures). If nothing on the menu really teaches this objective, call piece
+with componentId "none", evalMode "none", title "none", intent "none": never force an activity onto a topic it does not teach.
 - First piece for an objective: the easiest piece that is the objective itself, at the low end of its numbers.
 - After a miss: a different piece for the same idea, easier, or the same idea shown another way. Never the piece just missed.
 - intent tells the builder exactly what to show, in one or two sentences: the numbers (a narrow range), the scene or objects,
@@ -110,10 +113,10 @@ async function ask<T>(tag: string, system: string, start: string, decl: Function
 
 /** Which piece teaches the objective now. */
 export function choosePiece(req: PieceRequest, signal?: AbortSignal): Promise<DirectorReply<PieceChoice>> {
-  const menu = pieceMenu();
+  const menu = pieceMenu(req.gradeLevel);
   const missed = req.tried.filter(t => t.result === 'miss');
-  const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, otherObjectives: req.others,
-    tried: req.tried, recent: req.recent.slice(-8), menu: menu.map(o => ({ componentId: o.componentId, evalMode: o.evalMode, what: o.what })) });
+  const start = `${JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, otherObjectives: req.others,
+    tried: req.tried, recent: req.recent.slice(-8) })}\n\nMenu (componentId: what it is | modes):\n${menuText(menu)}`;
   return ask<PieceChoice>('TutorPiece', CHOOSE_RULES, start, PIECE_DECL, a => choiceProblems(a, menu, missed), signal);
 }
 

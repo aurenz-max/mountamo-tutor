@@ -1,4 +1,4 @@
-import type { MoveRequest, PrepareRequest } from './director';
+import type { MoveRequest, PrepareRequest, SpokenAnswerRequest } from './director';
 import type { DirectorActivity } from './plan';
 import type { LinesRequest, PieceRequest } from './beta/tutorAgent';
 
@@ -41,4 +41,10 @@ export function validLinesRequest(v: unknown): v is LinesRequest {
   return !!r && str(r.topic, 500) && str(r.gradeLevel, 40) && !!r.objective && str(r.objective.id, 200) && str(r.objective.text, 600)
     && !!r.piece && str(r.piece.componentId, 80) && str(r.piece.evalMode, 80) && str(r.piece.title, 200) && str(r.piece.intent, 600)
     && str(r.content, 6000) && (r.afterMiss === undefined || typeof r.afterMiss === 'boolean');
+}
+
+/** A spoken answer under the lesson director (`replyToSpokenAnswer`). */
+export function validSpokenAnswerRequest(v: unknown): v is SpokenAnswerRequest {
+  const r = v as Partial<SpokenAnswerRequest>;
+  return !!r && (r.gradeLevel === undefined || str(r.gradeLevel, 80)) && str(r.task, 1500) && str(r.heard, 2000) && (r.expectedAnswer === undefined || str(r.expectedAnswer, 2000));
 }

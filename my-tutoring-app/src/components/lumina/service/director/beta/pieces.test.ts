@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-  addTry, currentObjective, pickProblems, pieceManifest, pieceMenu, recordResult, resultOf, startObjectives, type PiecePick,
+  addTry, choiceProblems, currentObjective, pickProblems, pieceManifest, pieceMenu, recordResult, resultOf, startObjectives, type PiecePick,
 } from './pieces';
 
 const objectives = [
@@ -20,13 +20,20 @@ const pick = (more: Partial<PiecePick> = {}): PiecePick => ({
 });
 
 describe('the beta tutor menu', () => {
-  it('offers only modes the activity judges from the child\'s hands', () => {
-    const menu = pieceMenu();
+  it('offers every mode a lesson can judge, spoken boss modes included', () => {
+    const menu = pieceMenu('Kindergarten');
     expect(menu.some(o => o.componentId === 'ten-frame' && o.evalMode === 'build')).toBe(true);
-    // Spoken modes need the Live tutor's own judging, which Pip does not do in the tutor session.
-    expect(menu.some(o => o.componentId === 'ten-frame' && o.evalMode === 'subitize')).toBe(false);
-    expect(menu.some(o => o.componentId === 'counting-board' && o.evalMode === 'count')).toBe(false);
-    expect(menu.length).toBeGreaterThan(3);
+    // Spoken answers go through the item's own boss path (Chris, 12-28): the director writes Pip's reply, the observer judges it.
+    expect(menu.some(o => o.componentId === 'ten-frame' && o.evalMode === 'subitize')).toBe(true);
+    expect(menu.some(o => o.componentId === 'counting-board' && o.evalMode === 'count')).toBe(true);
+    // A pre-reader gets no 3D camera to steer and nothing to type.
+    expect(menu.some(o => o.componentId === 'construction-site-diorama')).toBe(false);
+    expect(pieceMenu('Grade 3').some(o => o.componentId === 'construction-site-diorama')).toBe(true);
+    // The whole catalog, not a hand-picked few: an excavator lesson has its own activities.
+    expect(pieceMenu('Grade 3').some(o => o.componentId === 'excavator-arm-simulator')).toBe(true);
+    expect(menu.some(o => o.componentId === 'foundation-explorer')).toBe(true);
+    expect(new Set(menu.map(o => o.componentId)).size).toBeGreaterThan(100);
+    expect(new Set(pieceMenu('Grade 3').map(o => o.componentId)).size).toBeGreaterThan(new Set(menu.map(o => o.componentId)).size);
   });
 });
 
@@ -46,6 +53,9 @@ describe('a pick', () => {
     expect(pickProblems(pick({ handOver: 'Find the number Pip asks for.' }), menu).join(' ')).toMatch(/names Pip/);
     expect(pickProblems(pick({ teach: ['Five fill the top row.', 'One more starts the next row.'] }), menu).join(' ')).toMatch(/exactly one/);
     expect(pickProblems(pick({ open: '' }), menu)).toEqual([]);
+  });
+  it('lets the tutor say nothing on the menu teaches the objective', () => {
+    expect(choiceProblems({ componentId: 'none', evalMode: 'none', title: 'none', intent: 'none' }, menu)).toEqual([]);
   });
 });
 

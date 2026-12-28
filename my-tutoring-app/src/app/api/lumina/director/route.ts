@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { nextMove, prepareLesson } from '@/components/lumina/service/director/director';
-import { validLinesRequest, validMoveRequest, validPieceRequest, validPrepareRequest } from '@/components/lumina/service/director/requests';
+import { nextMove, prepareLesson, replyToSpokenAnswer } from '@/components/lumina/service/director/director';
+import { validLinesRequest, validMoveRequest, validPieceRequest, validPrepareRequest, validSpokenAnswerRequest } from '@/components/lumina/service/director/requests';
 import { choosePiece, writeLines } from '@/components/lumina/service/director/beta/tutorAgent';
 
 export const maxDuration = 120;
@@ -15,6 +15,8 @@ export async function POST(request: NextRequest) {
   const kind = (body as { kind?: unknown })?.kind;
   if (kind === 'prepare' && validPrepareRequest(body)) return NextResponse.json(await prepareLesson(body, request.signal));
   if (kind === 'move' && validMoveRequest(body)) return NextResponse.json(await nextMove(body, request.signal));
+  // A spoken answer to an activity's question: Pip's reply, which the item's own judge then reads.
+  if (kind === 'spoken' && validSpokenAnswerRequest(body)) return NextResponse.json(await replyToSpokenAnswer(body, request.signal));
   // The beta tutor session: one piece of the lesson, built as it teaches.
   if (kind === 'piece' && validPieceRequest(body)) return NextResponse.json(await choosePiece(body, request.signal));
   if (kind === 'piece-lines' && validLinesRequest(body)) return NextResponse.json(await writeLines(body, request.signal));
