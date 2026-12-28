@@ -28,7 +28,8 @@ const STAND_INS: Record<string, string[]> = {
 };
 const thingFor = (set: LuminaDrawnProps['set'], emoji: string, word = '') => {
   const name = word.trim().toLowerCase(), own = set && STAND_INS[name]?.includes(emoji) ? drawnThing(`:${name}`) : null;
-  return own ?? set?.get(emoji);
+  // A drawing asked for by name (":excavator") has no emoji to fall back to: it is drawn even where the set as a whole is not.
+  return own ?? set?.get(emoji) ?? (emoji.startsWith(':') ? drawnThing(emoji) : undefined);
 };
 
 /**

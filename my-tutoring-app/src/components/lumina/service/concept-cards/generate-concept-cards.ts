@@ -10,6 +10,7 @@
  * face + read-aloud-on-flip at kindergarten.
  */
 
+import { preReaderFaces } from './cardFaces';
 import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ConceptCardData } from "../../types";
@@ -63,7 +64,7 @@ Every element should help the student ${objectiveVerb || 'understand'} the conce
 
 PRE-READER MODE (kindergarten — the child CANNOT read; the card FACE is a big emoji and a tutor reads the back aloud on flip):
 - title: 1-3 words, a CONCRETE thing a 5-year-old can picture.
-- cardEmoji: REQUIRED — a SINGLE emoji that clearly depicts the concept (this is the card face the child sees). One distinct emoji per card.
+- cardEmoji: REQUIRED — a SINGLE emoji that clearly depicts the concept (this is the card face the child sees). One distinct emoji per card. It must BE that thing, never a different one (a crane is not an excavator, a tractor is not a backhoe): when no emoji is that exact thing, write "none".
 - definition: ONE short spoken sentence, MAX 12 words, concrete.
 - curiosityNote: ONE short spoken sentence, MAX 12 words, a fun observable detail.
 - conceptElements: at most 2, each label 1-2 words with a very short concrete detail.
@@ -135,13 +136,11 @@ ${preReaderRules}`,
 
   // Stamp the resolved grade key + ensure a card-face emoji so the component can
   // band-gate to the PRE (pre-reader) treatment without re-parsing prose.
-  const cards: ConceptCardData[] = (Array.isArray(data.cards) ? data.cards : []).map((c: ConceptCardData) => ({
+  const cards: ConceptCardData[] = preReaderFaces((Array.isArray(data.cards) ? data.cards : []).map((c: ConceptCardData) => ({
     ...c,
     ...(gradeKey ? { gradeLevel: gradeKey } : {}),
-    ...(isPreReader
-      ? { cardEmoji: (typeof c.cardEmoji === 'string' && c.cardEmoji.trim()) ? c.cardEmoji.trim() : '⭐' }
-      : (c.cardEmoji ? { cardEmoji: c.cardEmoji } : {})),
-  }));
+    ...(!isPreReader && c.cardEmoji ? { cardEmoji: c.cardEmoji } : {}),
+  })), isPreReader);
 
   console.log('📇 Concept Cards Generated from dedicated service:', {
     topic,

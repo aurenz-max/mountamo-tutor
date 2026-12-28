@@ -337,7 +337,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
               LessonAIBootstrap; surfaces primitive-aware next-step buttons.
               CuratorCompanion is the K-5-native embodied face (Pip); CuratorConsole
               remains the chat-panel variant for reference/older-grade fallback. */}
-          <CuratorCompanion />
+          <CuratorCompanion barOnly={directed} />
         </LessonWorkspaceProvider>
       </ExhibitProvider>
     </EvaluationProvider>

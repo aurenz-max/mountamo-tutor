@@ -183,9 +183,14 @@ const MicLevelRing: React.FC = () => {
 
 interface CuratorCompanionProps {
   defaultExpanded?: boolean;
+  /**
+   * Only the mic, the settings and "Wake Pip up". A tutor session has its own Pip beside the board, so a second one here,
+   * with a "We are working on: Curator Brief" card over it, was two Pips on one screen (Chris, 2026-12-28).
+   */
+  barOnly?: boolean;
 }
 
-export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpanded = true }) => {
+export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpanded = true, barOnly = false }) => {
   const {
     isConnected,
     isAIResponding,
@@ -219,7 +224,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
   const { surface } = usePipScene();
 
   // Where Pip is standing. Null ⇒ nothing worth sitting on; use the corner dock.
-  const perch = usePerchAnchor(activePrimitiveId, expanded && isConnected && !surface);
+  const perch = usePerchAnchor(activePrimitiveId, expanded && isConnected && !surface && !barOnly);
   const perched = perch !== null;
   const inScene = surface !== null;
 
@@ -368,7 +373,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
         ? "I'm listening…"
         // Before Pip's first words on an activity, thinking dots: a filler line ("Let's look at the How It Works!") read as Pip
         // naming the activity and then going quiet (Chris, 2026-12-27).
-        : lastAssistant ?? (focusName ? null : 'Tap a bubble and I can help!');
+        : lastAssistant ?? (focusName || barOnly ? null : 'Tap a bubble and I can help!');
 
   const thinkingDots = (
     <div className="flex items-center gap-1.5 py-1">
@@ -457,17 +462,17 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
       {/* ── DOCKED: speech (when not perched), the choice tray, mic, typing ── */}
       {/* The column itself lets a tap through to the picture; only what is in it can be pressed. */}
       <div className={`pointer-events-none fixed bottom-5 ${slim ? 'right-1' : 'right-5'} z-40 flex w-[22rem] flex-col items-end gap-3 [&>*]:pointer-events-auto`}>
-        <button
+        {!barOnly && <button
           onClick={() => setExpanded(false)}
           aria-label="Hide Pip"
           className="rounded-full border border-white/10 bg-slate-800/80 p-1.5 text-slate-400 backdrop-blur-md transition-colors hover:text-slate-200"
         >
           <X className="h-3.5 w-3.5" />
-        </button>
+        </button>}
 
-        {!slim && <SectionTracker activeId={activePrimitiveId} fallbackName={focusName} />}
+        {!slim && !barOnly && <SectionTracker activeId={activePrimitiveId} fallbackName={focusName} />}
 
-        {!perched && (!inScene || tutorOff || (sessionEnded && !isConnected)) && (
+        {!perched && (!(inScene || barOnly) || tutorOff || (sessionEnded && !isConnected)) && (
           <AnimatePresence mode="wait">
             <motion.div
               key={bubbleText ?? 'thinking'}
@@ -501,7 +506,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
 
         {/* Big emoji choice bubbles — the centerpiece. Docked in both placements:
             three targets this size would cover the card Pip is sitting on. */}
-        {isConnected && (
+        {isConnected && !barOnly && (
           <div className="flex w-full flex-col gap-2">
             <AnimatePresence mode="popLayout">
               {prompts.map((p, i) => (
@@ -527,7 +532,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
         )}
 
         {/* Pip, only when it has nowhere to perch */}
-        {!perched && !inScene && (
+        {!perched && !inScene && !barOnly && (
           <div className="self-start">
             <LivePipCharacter mood={mood} size={!isConnected ? 152 : 124} onPoke={handlePoke} />
           </div>
@@ -536,7 +541,7 @@ export const CuratorCompanion: React.FC<CuratorCompanionProps> = ({ defaultExpan
         {/* Settings sheet: labelled switches. Opens above the mic bar. */}
         {isConnected && showSettings && (
           <div className="flex w-full flex-col gap-2 rounded-2xl border border-white/10 bg-slate-900/95 p-2 shadow-xl backdrop-blur-xl">
-            {slim && <SectionTracker activeId={activePrimitiveId} fallbackName={focusName} />}
+            {slim && !barOnly && <SectionTracker activeId={activePrimitiveId} fallbackName={focusName} />}
             <DockSwitch
               label="Microphone"
               detail="Pip can hear you talk"
