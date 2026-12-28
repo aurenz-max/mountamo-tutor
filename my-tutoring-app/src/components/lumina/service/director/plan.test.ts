@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { lessonPlanProblems, lineProblems, moveProblems, type DirectorActivity, type LessonPlan } from './plan';
+import { lessonPlanProblems, lineProblems, repairPlan, moveProblems, type DirectorActivity, type LessonPlan } from './plan';
 import { partAt, validBoxes } from './partBoxes';
 
 const ACTS: DirectorActivity[] = [
@@ -8,7 +8,10 @@ const ACTS: DirectorActivity[] = [
 ];
 const point = (part: string) => ({ part, teach: `The ${part} scoops up dirt with sharp teeth.`, ask: 'Which part digs into the ground? Tap it!',
   right: 'Yes! Its teeth bite into the dirt.', miss: `That's the cab. The ${part} is the scoop at the end of the arm.` });
-const good = (): LessonPlan => ({ hello: 'Hi! Ready to dig?', bye: 'Bye, little builder!', activities: [
+const good = (): LessonPlan => ({ hello: 'Hi! Ready to dig?', bye: 'Bye, little builder!',
+  tiles: [{ title: 'Two big machines', activityIds: ['dive'], wonder: 0 }, { title: 'The parts', activityIds: ['cards'], wonder: -1 }],
+  mapLine: "We'll meet two big machines, then their parts.", chooseLine: 'Which one do you wonder about? Tap it!', againLine: 'What next? Tap it!',
+  activities: [
   { activityId: 'dive', open: 'Look at these two big machines!', points: [point('bucket')], handOver: 'Now you match the parts!' },
   { activityId: 'cards', open: 'Here are the parts up close!', points: [], handOver: 'Now pick the right card!' },
 ] });
@@ -58,5 +61,17 @@ describe('picture parts', () => {
     expect(partAt(boxes, 0.45, 0.6)?.name).toBe('bucket');
     expect(partAt(boxes, 0.3, 0.2)?.name).toBe('arm');
     expect(partAt(boxes, 0.9, 0.9)).toBeNull();
+  });
+
+  it('checks the map, and a repair keeps every good line instead of losing the plan', () => {
+    const bad = good();
+    bad.tiles = [{ title: 'Everything', activityIds: ['cards', 'dive'], wonder: 0 }];
+    bad.activities[0].open = 'Click the button on the screen.';
+    expect(lessonPlanProblems(bad, ACTS).join()).toMatch(/tiles/);
+    const fixed = repairPlan(bad, ACTS);
+    expect(lessonPlanProblems(fixed, ACTS)).toEqual([]);
+    expect(fixed.activities[0].points).toHaveLength(1);
+    expect(fixed.activities[0].open).toBe("Let's look at Two Machines.");
+    expect(fixed.tiles.map(t => t.activityIds)).toEqual([['dive'], ['cards']]);
   });
 });

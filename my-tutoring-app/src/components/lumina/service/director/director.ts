@@ -3,7 +3,7 @@ import type { FunctionDeclaration } from '../aiProvider/aiTypes';
 import { runAsk } from '../agent-kit/askLoop';
 import { aiAllowed } from '../aiProvider/router';
 import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../spend/spendMeter';
-import { lessonPlanProblems, moveProblems, MAX_WORDS, type DirectorActivity, type DirectorMove, type LessonPlan } from './plan';
+import { lessonPlanProblems, repairPlan, moveProblems, MAX_WORDS, type DirectorActivity, type DirectorMove, type LessonPlan } from './plan';
 
 /**
  * The lesson director: the part of a Live lesson that decides. It plans the lesson once at the start (what to teach in each
@@ -28,7 +28,7 @@ teaches only what is new in it (a step, a new part, how two things work together
 already taught gets no points and goes straight to its task. Only name a part the activity's own picture shows. For each idea write:
 - part: the thing in the picture, in two or three plain words, as you would name it to find it in the picture;
 - teach: the idea in one or two short sentences that name the part and give a real detail (what it does, why it matters). No question;
-- ask: one question the child answers by tapping that part ("Which part scoops up the dirt? Tap it!"). Make them think: ask by what
+- ask: one question the child answers by tapping that same part (never a question about another part) ("Which part scoops up the dirt? Tap it!"). Make them think: ask by what
   it does or what it is for, not by repeating the name you just said, and never ask back the teach line;
 - right: yes, plus one line of why or a small new fact. No question;
 - miss: kind, no praise, and the idea again another way ("That's the cab, where the driver sits. The bucket is the big scoop at the end of the arm."). No question.
@@ -38,6 +38,13 @@ has the task of tapping the card the child wonders about most: its handOver invi
 and the app then goes to the activity that answers it. hello starts the lesson (one line, may ask
 the child's name or nothing); bye ends it in one line.
 ${VOICE}
+The lesson is a sit-down session, not a page: Pip says hello, says what is coming while the map of the lesson's parts lights up
+(mapLine), then offers the opening's "I wonder" cards (chooseLine); the child picks one and the lesson goes to that part. So:
+- tiles: group every activity except the curator-brief into 2 to 4 parts, in lesson order, each with a plain title (use the brief's
+  roadmap words when they fit) and the "I wonder" card it answers best (each card to one part at most, -1 when none fits);
+- mapLine names the parts in one short sentence ("We'll meet the machines, see how the boom digs, and load a truck.");
+- againLine, back on the map after a part, offers the rest.
+The curator-brief activity gets an open line and no points: the map and the cards are its screen.
 Plan every activity once, in the order given. End by calling plan.`;
 
 const MOVE_RULES = `You run a lesson for one child of about five, through Pip, the voice tutor, who says exactly the line you write.
@@ -49,6 +56,8 @@ The child just said something. Decide the one next move:
   nothing: never call those right.
 - next: they want to move on, or the activity is done; say one short line, and the app goes on with the plan.
 - go_to: they ask for a different activity of the lesson by what it shows; say one short line.
+When choices are set, the child is choosing where to go: words that pick one ("the bucket one!", "the second", "trucks") get go_to
+its activityId and one short line that starts on it. Words that pick none get answer, asking again which one.
 When pickedWonder is set, the child did not speak: they tapped an "I wonder" card at the start of the lesson. Answer with go_to the
 activity whose content best answers that wonder, and a say that starts on the idea at once in one or two short sentences (what the
 wonder is really about, one real detail) and ends by inviting them to look ("Let's find out!"). No question, no praise.
@@ -58,8 +67,16 @@ End by calling move.`;
 const PLAN_DECL: FunctionDeclaration = {
   name: 'plan',
   description: 'The whole lesson plan. Code checks every line; a plan with problems comes back once with them.',
-  parameters: S('OBJECT', { required: ['hello', 'activities', 'bye'], properties: {
+  parameters: S('OBJECT', { required: ['hello', 'tiles', 'mapLine', 'chooseLine', 'againLine', 'activities', 'bye'], properties: {
     hello: line('The first line of the lesson'),
+    tiles: S('ARRAY', { items: S('OBJECT', { required: ['title', 'activityIds', 'wonder'], properties: {
+      title: line('The part of the lesson in two to five plain words a child hears, e.g. "How the boom works"'),
+      activityIds: S('ARRAY', { items: S('STRING', {}) }),
+      wonder: S('INTEGER', { description: 'The "I wonder" card (0-based) that this part answers best, or -1' }),
+    } }) }),
+    mapLine: line('What is coming: names each part in order, one short sentence. No question'),
+    chooseLine: line('Offers the "I wonder" cards: which one first? Tap it or say it. One question'),
+    againLine: line('Back on the map after a part: what next? One question'),
     activities: S('ARRAY', { items: S('OBJECT', { required: ['activityId', 'open', 'points', 'handOver'], properties: {
       activityId: line('The activity id, exactly as given'),
       open: line('One line when the activity arrives. No question'),
@@ -101,9 +118,11 @@ export interface MoveRequest {
   said: string;
   /** The "I wonder" card the child tapped at the start, instead of words: the director goes to the activity that answers it. */
   pickedWonder?: string;
+  /** What the child can pick right now (the wonder cards, or the parts left on the map): words that pick one go there. */
+  choices?: { activityId: string; label: string }[];
 }
 
-export type DirectorReply<T> = { result: T; usd: number; seconds: number } | { result: null; why: 'not allowed' | 'daily limit' | 'failed' | 'no answer' };
+export type DirectorReply<T> = { result: T; usd: number; seconds: number; /** Problems a repair took out of the plan. */ repaired?: string[] } | { result: null; why: 'not allowed' | 'daily limit' | 'failed' | 'no answer' };
 
 async function run<T>(tag: string, system: string, start: string, decl: FunctionDeclaration, take: (args: Record<string, unknown>) => string[],
   model: string, deadlineMs: number, signal?: AbortSignal): Promise<DirectorReply<T>> {
@@ -135,9 +154,13 @@ async function run<T>(tag: string, system: string, start: string, decl: Function
 export async function prepareLesson(req: PrepareRequest, signal?: AbortSignal): Promise<DirectorReply<LessonPlan>> {
   const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, activities: req.activities });
   const reply = await run<LessonPlan>('DirectorPlan', PLAN_RULES, start, PLAN_DECL, a => lessonPlanProblems(a, req.activities),
-    process.env.LUMINA_DIRECTOR_PLAN_MODEL || 'smart', 90_000, signal);
-  if (reply.result && lessonPlanProblems(reply.result, req.activities).length) return { result: null, why: 'no answer' };
-  return reply;
+    // The quick model: the excavator lesson took it 6.7 s against 35 s on the reasoning model (12-28), and the child is
+    // sitting there waiting; its plan read as well and passed the same checks.
+    process.env.LUMINA_DIRECTOR_PLAN_MODEL || 'fast', 60_000, signal);
+  if (!reply.result) return reply;
+  const problems = lessonPlanProblems(reply.result, req.activities);
+  // Still failing after one fix: keep every good line and replace the bad ones, rather than lose the lesson.
+  return problems.length ? { ...reply, result: repairPlan(reply.result, req.activities), repaired: problems.slice(0, 12) } : reply;
 }
 
 /** The next move after the child spoke. Fast: the child is waiting. */
@@ -147,6 +170,7 @@ export async function nextMove(req: MoveRequest, signal?: AbortSignal): Promise<
     // A wonder is matched against what each activity teaches, so the director sees the content of each.
     activities: req.activities.map(a => (req.pickedWonder ? { id: a.id, title: a.title, content: a.content.slice(0, 600) } : { id: a.id, title: a.title })),
     onScreen: on ? { id: on.id, title: on.title, content: on.content } : null, waiting: req.waiting ?? null,
+    ...(req.choices?.length ? { choices: req.choices } : {}),
     recent: req.recent.slice(-8), ...(req.pickedWonder ? { pickedWonder: req.pickedWonder } : { childSaid: req.said }) });
   const problems = (a: unknown) => [...moveProblems(a, req.activities, !!req.waiting),
     ...(req.pickedWonder && (a as { move?: unknown })?.move !== 'go_to' ? ['a picked wonder is answered with go_to the activity that answers it'] : [])];

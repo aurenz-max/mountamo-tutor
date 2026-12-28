@@ -8,7 +8,7 @@ import type { LessonBlock } from '@/lib/sessionPlanAPI';
 import type { GenerateOptions } from '../hooks/useExhibitSession';
 import { ManifestOrderRenderer, OrderedSection } from './ManifestOrderRenderer';
 import { KindergartenStage } from './KindergartenStage';
-import { LessonDirector, directorWanted } from './director/LessonDirector';
+import { TutorSession, directorWanted } from './director/TutorSession';
 import { resolveKindergartenStage, useKindergartenOverride } from '../utils/kindergartenMode';
 import { CuratorCompanion } from './CuratorCompanion';
 import { EvaluationProvider } from '../evaluation';
@@ -137,13 +137,14 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
   // End-of-lesson chrome (summary / footer / related topics) stays hidden in
   // stage mode until the student rides the rails past the final section.
   const [stageFinished, setStageFinished] = React.useState(false);
-  const lessonTailVisible = !stageActive || stageFinished;
+
   // Parent cards (caregiver blocks, item 12) ride BEHIND the rails on the K
   // stage: the stage skips them and they appear here once the child finishes.
   // The scroll layout renders them inline — assembly already put them last.
   // The lesson director runs every lesson, in either layout, unless switched off (decided once, as the session opens).
   // It used to need the one-at-a-time stage, and the stage was not yet known on the first render, so a lesson ran without it (12-28).
   const [directed] = React.useState(() => directorWanted());
+  const lessonTailVisible = !(stageActive || directed) || stageFinished;
 
   const parentCards = React.useMemo(
     () => (exhibit.orderedComponents || []).filter((c) => c.audience === 'caregiver'),
@@ -170,11 +171,10 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
       >
         <LessonWorkspaceProvider key={sessionId} exhibit={exhibit}>
           <LessonAIBootstrap exhibit={exhibit} gradeLevel={gradeLevel} director={directed} />
-          {directed && <LessonDirector sections={exhibit.orderedComponents || []} topic={exhibit.topic || 'Learning Activity'} gradeLevel={gradeLevel} />}
           <div className="w-full animate-fade-in-up">
             {/* Stage mode drops the title block: it's adult chrome a pre-reader
                 can't decode — the tutor greeting carries the orientation. */}
-            {!stageActive && (
+            {!stageActive && !directed && (
               <div className="mb-8 text-center">
                 <h2 className="text-5xl font-bold text-white tracking-tight">{exhibit.topic}</h2>
                 {remediationLabels.length > 0 && (
@@ -188,7 +188,16 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
               </div>
             )}
 
-            {stageActive ? (
+            {directed ? (
+              // A sit-down session with Pip: one board that shows what she is talking about, no scrolling page.
+              <TutorSession
+                sections={exhibit.orderedComponents || []}
+                topic={exhibit.topic || 'Learning Activity'}
+                gradeLevel={gradeLevel}
+                onDetailItemClick={onDetailItemClick}
+                onFinished={() => { setStageFinished(true); onStageFinished?.(); }}
+              />
+            ) : stageActive ? (
               <KindergartenStage
                 orderedComponents={exhibit.orderedComponents || []}
                 onDetailItemClick={onDetailItemClick}
@@ -203,16 +212,16 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
               />
             )}
 
-            {!stageActive && <EvaluationResultsIndicator />}
+            {!stageActive && !directed && <EvaluationResultsIndicator />}
 
             {/* A daily-session block ends on ExhibitCompleteFooter instead, which has its own way on. */}
-            {stageActive && stageFinished && !(sessionReturn === 'daily-session' && sessionCurrentBlock) && (
+            {(stageActive || directed) && stageFinished && !(sessionReturn === 'daily-session' && sessionCurrentBlock) && (
               <LessonEnding onwardLabel={sessionReturn ? 'Go back' : 'Pick something new'} onOnward={onExitLesson} />
             )}
 
-            {stageActive && stageFinished && stageEnd}
+            {(stageActive || directed) && stageFinished && stageEnd}
 
-            {stageActive && stageFinished && parentCards.length > 0 && (
+            {(stageActive || directed) && stageFinished && parentCards.length > 0 && (
               <div className="mt-12">
                 {parentCards.map((item, i) => (
                   <OrderedSection

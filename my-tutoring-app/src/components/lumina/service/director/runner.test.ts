@@ -3,92 +3,116 @@ import { startRunner, step, type RunnerAction, type RunnerEvent, type RunnerStat
 import type { DirectorActivity, LessonPlan } from './plan';
 
 const activities: DirectorActivity[] = [
+  { id: 'brief', kind: 'curator-brief', title: 'Meet the machines', content: 'x', task: true },
   { id: 'deep', kind: 'deep-dive', title: 'Two Machines', content: 'x', task: true },
+  { id: 'steps', kind: 'how-it-works', title: 'How dirt moves', content: 'x', task: true },
   { id: 'game', kind: 'construction-site-diorama', title: 'Load the Truck', content: 'x', task: true },
 ];
 const plan: LessonPlan = {
   hello: 'Hi! Today: diggers.',
+  tiles: [
+    { title: 'Meet the digger', activityIds: ['deep'], wonder: 0 },
+    { title: 'Move the dirt', activityIds: ['steps', 'game'], wonder: 2 },
+  ],
+  mapLine: "We'll meet the digger, then move some dirt.",
+  chooseLine: 'Which one do you wonder about? Tap it!',
+  againLine: 'What next? Tap it!',
   activities: [
-    { activityId: 'deep', open: 'Look at this digger.', handOver: 'Now you try the cards.', points: [
+    { activityId: 'brief', open: 'Here we go.', points: [], handOver: '' },
+    { activityId: 'deep', open: 'Look at this digger.', handOver: 'Now you try.', points: [
       { part: 'the bucket', teach: 'The bucket scoops dirt.', ask: 'Can you tap the bucket?', right: 'Yes, the bucket!', miss: 'Not quite. It has teeth.' },
       { part: 'tracks', teach: 'Tracks roll on mud.', ask: 'Tap the tracks!', right: 'Yes!', miss: 'Look at the bottom.' },
     ] },
-    { activityId: 'game', open: 'Let us load the truck.', handOver: '', points: [] },
+    { activityId: 'steps', open: 'Here is how dirt moves.', points: [], handOver: '' },
+    { activityId: 'game', open: 'Let us load the truck.', points: [], handOver: '' },
   ],
   bye: 'Great digging, bye!',
 };
-
-function run(events: RunnerEvent[]): { s: RunnerState; said: string[]; all: RunnerAction[] } {
-  let s = startRunner(activities);
-  const all: RunnerAction[] = [];
-  for (const e of events) { const [n, a] = step(s, e); s = n; all.push(...a); }
-  return { s, all, said: all.flatMap(a => (a.do === 'say' ? [a.line] : [])) };
-}
-
 const bucket = { name: 'bucket', x: 0.1, y: 0.1, w: 0.2, h: 0.2 };
 
-describe('lesson director runner', () => {
-  it('opens, finds parts, teaches with a ring, judges taps in code, hands over and moves on', () => {
-    const { s, said, all } = run([
-      { on: 'plan', plan },
-      { on: 'shown', activityId: 'deep' },
-      { on: 'spoken' },
-      { on: 'parts', activityId: 'deep', boxes: [bucket] },
-      { on: 'spoken' },
-      { on: 'tap', activityId: 'deep', x: 0.9, y: 0.9 },
-      { on: 'spoken' },
-      { on: 'tap', activityId: 'deep', x: 0.2, y: 0.2 },
-      { on: 'spoken' },
-      { on: 'spoken' }, // tracks: no box, taught without a check
-      { on: 'spoken' }, // hand over
-      { on: 'taskDone', activityId: 'deep' },
-      { on: 'spoken' }, // the game's open line; it has no points, so the child plays it
-    ]);
-    expect(said).toEqual([
-      'Hi! Today: diggers. Look at this digger.',
-      'The bucket scoops dirt. Can you tap the bucket?',
-      'Not quite. It has teeth. Can you tap the bucket?',
-      'Yes, the bucket!',
-      'Tracks roll on mud.',
-      'Now you try the cards.',
-      'Let us load the truck.',
-    ]);
-    expect(all).toContainEqual({ do: 'findParts', activityId: 'deep', names: ['the bucket', 'tracks'] });
-    expect(all).toContainEqual({ do: 'ring', part: bucket });
-    expect(all).toContainEqual({ do: 'goTo', activityId: 'game' });
-    expect(s.phase).toBe('task');
+function runner() {
+  let s: RunnerState = startRunner(activities);
+  const all: RunnerAction[] = [];
+  const go = (...events: RunnerEvent[]) => { for (const e of events) { const [n, a] = step(s, e); s = n; all.push(...a); } };
+  const said = () => all.flatMap(a => (a.do === 'say' ? [a.line] : []));
+  const boards = () => all.flatMap(a => (a.do === 'say' && a.board ? [a.board] : a.do === 'board' ? [a.view] : []));
+  return { go, said, boards, all, get s() { return s; } };
+}
+
+describe('tutor session runner', () => {
+  it('hello on the picture, what is coming on the map, then the wonder cards', () => {
+    const r = runner();
+    r.go({ on: 'plan', plan }, { on: 'spoken' }, { on: 'spoken' });
+    expect(r.said()).toEqual(['Hi! Today: diggers.', "We'll meet the digger, then move some dirt.", 'Which one do you wonder about? Tap it!']);
+    expect(r.boards()).toEqual([{ show: 'opening', focus: 'picture' }, { show: 'map', lit: null }, { show: 'opening', focus: 'wonders' }]);
+    expect(r.s.phase).toBe('choose');
   });
 
-  it('a "next" from the child is never praised: it moves on, and speech while asking is sent with the question', () => {
-    let r = run([{ on: 'plan', plan }, { on: 'spoken' }, { on: 'parts', activityId: 'deep', boxes: [bucket] }, { on: 'spoken' }, { on: 'said', text: 'continue please' }]);
-    expect(r.all.at(-1)).toEqual({ do: 'askMove', said: 'continue please', waiting: { ask: 'Can you tap the bucket?', teach: 'The bucket scoops dirt.', part: 'the bucket' } });
-    const [, actions] = step(r.s, { on: 'move', move: { move: 'next', say: 'Okay!' } });
-    expect(actions).toContainEqual({ do: 'say', line: 'Okay! Tracks roll on mud.' });
-    r = run([{ on: 'plan', plan }, { on: 'spoken' }, { on: 'parts', activityId: 'deep', boxes: [bucket] }, { on: 'spoken' }]);
-    expect(step(r.s, { on: 'move', move: { move: 'miss', say: 'Hmm, not the wheels.' } })[1]).toContainEqual({ do: 'say', line: 'Hmm, not the wheels. Can you tap the bucket?' });
+  it('a tapped card goes straight to its part: the board slides over, zooms to each part as it is taught, and a tap is judged in code', () => {
+    const r = runner();
+    r.go({ on: 'plan', plan }, { on: 'spoken' }, { on: 'spoken' }, { on: 'spoken' });
+    r.go({ on: 'picked', activityId: 'brief', index: 0, text: 'How does it dig?' });
+    expect(r.said().at(-1)).toBe('Look at this digger.');
+    expect(r.boards().at(-1)).toEqual({ show: 'activity', id: 'deep', zoom: null });
+    expect(r.all).toContainEqual({ do: 'findParts', activityId: 'deep', names: ['the bucket', 'tracks'] });
+    r.go({ on: 'spoken' }, { on: 'parts', activityId: 'deep', boxes: [bucket] });
+    expect(r.said().at(-1)).toBe('The bucket scoops dirt.');
+    expect(r.boards().at(-1)).toEqual({ show: 'activity', id: 'deep', zoom: bucket });
+    // A tap while she teaches it is no answer: the part is ringed.
+    r.go({ on: 'tap', activityId: 'deep', x: 0.2, y: 0.2 });
+    expect(r.said().at(-1)).toBe('The bucket scoops dirt.');
+    r.go({ on: 'spoken' });
+    // The question: the ring is off and the board steps back, so the child finds the part themselves.
+    expect(r.said().at(-1)).toBe('Can you tap the bucket?');
+    expect(r.boards().at(-1)).toEqual({ show: 'activity', id: 'deep', zoom: null });
+    r.go({ on: 'tap', activityId: 'deep', x: 0.9, y: 0.9 });
+    expect(r.said().at(-1)).toBe('Not quite. It has teeth. Can you tap the bucket?');
+    r.go({ on: 'spoken' }, { on: 'tap', activityId: 'deep', x: 0.2, y: 0.2 });
+    expect(r.said().at(-1)).toBe('Yes, the bucket!');
+    r.go({ on: 'spoken' }); // tracks: no box, taught without a check
+    expect(r.said().at(-1)).toBe('Tracks roll on mud.');
+    r.go({ on: 'spoken' }, { on: 'spoken' }, { on: 'taskDone', activityId: 'deep' });
+    // Part one done, one part left: no question, the lesson goes there.
+    expect(r.said().at(-1)).toBe('Here is how dirt moves.');
+    r.go({ on: 'spoken' }, { on: 'taskDone', activityId: 'steps' });
+    expect(r.said().at(-1)).toBe('Let us load the truck.');
+    r.go({ on: 'spoken' }, { on: 'taskDone', activityId: 'game' });
+    expect(r.said().at(-1)).toBe('Great digging, bye!');
   });
 
-  it('follows the child when they move the page, and says bye at the end', () => {
-    const r = run([{ on: 'plan', plan }, { on: 'shown', activityId: 'game' }]);
-    expect(r.said.at(-1)).toBe('Let us load the truck.');
-    const [, end] = step(r.s, { on: 'move', move: { move: 'next', say: '' } });
-    expect(end).toContainEqual({ do: 'say', line: 'Great digging, bye!' });
+  it('back on the map, the rest is offered; a tile tap or spoken choice goes there', () => {
+    const three: LessonPlan = { ...plan, tiles: [...plan.tiles.slice(0, 1), { title: 'Move the dirt', activityIds: ['steps'], wonder: 2 }, { title: 'Load it', activityIds: ['game'], wonder: -1 }] };
+    const r = runner();
+    r.go({ on: 'plan', plan: three }, { on: 'spoken' }, { on: 'spoken' }, { on: 'spoken' }, { on: 'picked', activityId: 'brief', index: 2, text: 'Where does dirt go?' });
+    expect(r.said().at(-1)).toBe('Here is how dirt moves.');
+    r.go({ on: 'spoken' }, { on: 'taskDone', activityId: 'steps' });
+    expect(r.said().at(-1)).toBe('What next? Tap it!');
+    expect(r.boards().at(-1)).toEqual({ show: 'map', lit: null });
+    r.go({ on: 'said', text: 'the truck one' });
+    expect(r.all.at(-1)).toMatchObject({ do: 'askMove', said: 'the truck one', choices: [{ activityId: 'deep', label: 'Meet the digger' }, { activityId: 'game', label: 'Load it' }] });
+    r.go({ on: 'move', move: { move: 'go_to', activityId: 'game', say: 'Trucks it is!' } });
+    expect(r.said().at(-1)).toBe('Trucks it is! Let us load the truck.');
+    r.go({ on: 'spoken' }, { on: 'taskDone', activityId: 'game' }, { on: 'tile', index: 0 });
+    expect(r.said().at(-1)).toBe('Look at this digger.');
   });
 
-  it('a tapped wonder asks the director, goes where it says, and comes back for what was skipped', () => {
-    const three: DirectorActivity[] = [{ id: 'brief', kind: 'curator-brief', title: 'Hi', content: 'x', task: true }, ...activities];
-    const p3: LessonPlan = { ...plan, activities: [{ activityId: 'brief', open: 'Pick a card!', points: [], handOver: '' }, ...plan.activities] };
-    let s = startRunner(three);
-    const all: RunnerAction[] = [];
-    const go = (e: RunnerEvent) => { const [n, a] = step(s, e); s = n; all.push(...a); };
-    go({ on: 'plan', plan: p3 }); go({ on: 'spoken' });
-    expect(s.phase).toBe('task');
-    go({ on: 'picked', activityId: 'brief', text: 'How does a truck carry dirt?' });
-    expect(all.at(-1)).toEqual({ do: 'askMove', said: '', pickedWonder: 'How does a truck carry dirt?' });
-    go({ on: 'move', move: { move: 'go_to', activityId: 'game', say: 'A truck carries dirt in its bed.' } });
-    expect(all).toContainEqual({ do: 'say', line: 'A truck carries dirt in its bed. Let us load the truck.' });
-    go({ on: 'spoken' }); go({ on: 'taskDone', activityId: 'game' });
-    // The game was last; the deep dive was skipped, so the lesson goes back to it.
-    expect(all.at(-1)).toEqual({ do: 'say', line: 'Look at this digger.' });
+  it('a card tapped before the plan is acted on at once, and the plan picks up there', () => {
+    const r = runner();
+    r.go({ on: 'picked', activityId: 'brief', index: 1, text: 'What makes a backhoe different?' });
+    expect(r.all.at(-1)).toEqual({ do: 'askMove', said: '', pickedWonder: 'What makes a backhoe different?' });
+    r.go({ on: 'move', move: { move: 'go_to', activityId: 'deep', say: 'A backhoe digs with an arm at the back.' } });
+    expect(r.said().at(-1)).toBe('A backhoe digs with an arm at the back.');
+    expect(r.boards().at(-1)).toEqual({ show: 'activity', id: 'deep', zoom: null });
+    r.go({ on: 'spoken' }, { on: 'plan', plan });
+    expect(r.said().at(-1)).toBe('Look at this digger.');
+  });
+
+  it('"next" is never praised: it moves on', () => {
+    const r = runner();
+    r.go({ on: 'plan', plan }, { on: 'spoken' }, { on: 'spoken' }, { on: 'spoken' }, { on: 'picked', activityId: 'brief', index: 0, text: 'x' },
+      { on: 'spoken' }, { on: 'parts', activityId: 'deep', boxes: [bucket] }, { on: 'spoken' }, { on: 'spoken' }, { on: 'said', text: 'continue please' });
+    expect(r.all.at(-1)).toMatchObject({ do: 'askMove', waiting: { ask: 'Can you tap the bucket?' } });
+    r.go({ on: 'move', move: { move: 'next', say: 'Okay!' } });
+    expect(r.said().at(-1)).toBe('Okay! Tracks roll on mud.');
   });
 });
