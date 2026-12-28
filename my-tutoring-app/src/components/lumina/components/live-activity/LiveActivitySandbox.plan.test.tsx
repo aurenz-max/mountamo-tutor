@@ -39,12 +39,12 @@ const pkg = { benchVersion: 1, id: 'pkg-sub', provenance: { generatedAt: '2026-0
     objectiveBlocks: [
       { objectiveId: 'obj1', objectiveText: 'Act out take-away stories', objectiveVerb: 'apply', components: [
         { componentId: 'ten-frame', instanceId: 'tf', title: 'Take away on a frame', intent: 'Remove counters', config: { targetEvalMode: 'operate' } },
-        { componentId: 'concept-card-grid', instanceId: 'cards', title: 'Cards', intent: 'Define words' }] },
+        { componentId: 'generative-table', instanceId: 'cards', title: 'Cards', intent: 'Define words' }] },
       { objectiveId: 'obj2', objectiveText: 'Subtract by hopping left', objectiveVerb: 'explain', components: [
         { componentId: 'number-line', instanceId: 'nl', title: 'Hop back', intent: 'Hop left to subtract', config: { targetEvalMode: 'jump' } }] },
     ] },
   components: [{ instanceId: 'tf', componentId: 'ten-frame', data: frame }, { instanceId: 'nl', componentId: 'number-line', data: line },
-    { instanceId: 'cards', componentId: 'concept-card-grid', data: {} }],
+    { instanceId: 'cards', componentId: 'generative-table', data: {} }],
 };
 
 let frames: FrameRequestCallback[];
@@ -65,7 +65,7 @@ it('runs a loaded package as a planned lesson: in order, prepared content, one c
   Object.defineProperty(file, 'text', { value: async () => JSON.stringify(pkg) });
   await act(async () => { fireEvent.change(screen.getByLabelText('Lesson package'), { target: { files: [file] } }); });
   await screen.findByText(/Take-away stories · Grade 1 · 2 live activities/);
-  expect(screen.getByText(/concept-card-grid: no live adapter/)).toBeTruthy();
+  expect(screen.getByText(/generative-table: no live adapter/)).toBeTruthy();
 
   fireEvent.click(screen.getByText('Start lesson'));
   await waitFor(() => expect(mocks.ai.connectLesson).toHaveBeenCalledTimes(1));

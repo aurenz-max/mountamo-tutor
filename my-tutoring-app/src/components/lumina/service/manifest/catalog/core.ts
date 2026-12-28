@@ -18,6 +18,8 @@ import { practiceStudioCard } from '../../../primitives/visual-primitives/core/p
 import { agentCanvasCard } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvas.card';
 import { timelineExplorerCard } from '../../../primitives/visual-primitives/core/timelineExplorer.card';
 import { howItWorksCard } from '../../../primitives/visual-primitives/core/howItWorks.card';
+import { comparisonPanelCard } from '../../../primitives/comparisonPanel.card';
+import { conceptCardGridCard } from '../../../primitives/conceptCardGrid.card';
 import { digitalSkillsSimCard } from '../../../primitives/visual-primitives/core/digitalSkillsSim.card';
 
 export const CORE_CATALOG: ComponentDefinition[] = [
@@ -40,158 +42,23 @@ export const CORE_CATALOG: ComponentDefinition[] = [
     // path stays wordless (the tutor reads the clue, the child taps a picture).
     affordances: { representation: 'pictorial', reader: 'none', answers: ['tap'], role: 'introduce', minutes: 4 },
     supportsEvaluation: true,
-    tutoring: {
-      taskDescription:
-        'Guide the student through a set of concept cards, then a "which card?" round. Phase: {{phase}}. '
-        + 'While exploring, each card has a front (picture + title) and a back (definition, component breakdown, curiosity note); '
-        + 'the student flips cards by clicking. Current card: "{{title}}", card {{cardIndex}} of {{totalCards}}; opened {{cardsOpened}}. '
-        + 'In the round, the student sees (or hears) a clue with the card name taken out and taps the card it belongs to. '
-        + 'Clue {{clueIndex}} of {{totalClues}}: "{{clue}}". Answered: {{answered}}. Right: {{answeredRight}}.',
-      contextKeys: [
-        'phase', 'title', 'definition', 'conceptElementLabels',
-        'curiosityNote', 'timelineContext',
-        'cardIndex', 'totalCards', 'isFlipped', 'cardsOpened',
-        'clue', 'clueIndex', 'totalClues', 'answered', 'answeredRight',
-      ],
-      scaffoldingLevels: {
-        level1:
-          '"Read the clue again. Which card talked about something like that?"',
-        level2:
-          '"Think about each card in turn: could this clue be about it? Rule out the ones that cannot be."',
-        level3:
-          '"Let us test one card together. Does the clue fit it? If not, try the next. A wrong tap is fine: '
-          + 'you will see the right card and move on."',
-      },
-      commonStruggles: [
-        { pattern: 'Student flips cards quickly without reading the back content', response: 'Slow down and read the definition: the round after the cards asks which card each clue belongs to.' },
-        { pattern: 'Student only explores one card and ignores the others', response: 'Open every card. The round starts once all of them have been opened.' },
-        { pattern: 'Student taps a card in the round without reading the clue', response: 'Read the whole clue first, then look at each card name.' },
-        { pattern: 'A pre-reader cannot read the clue or the card names', response: 'Never ask them to read. Read the clue aloud and let them tap the picture.' },
-      ],
-      aiDirectives: [
-        {
-          title: 'NEVER GIVE THE ANSWER BEFORE THE TAP',
-          instruction:
-            'In the round, before the child has tapped a card for this clue ({{answered}} is false), never say which card '
-            + 'the clue belongs to, never say the card name, and never name or point at the right picture. Hints may only '
-            + 'help them think (what the clue describes, what each card was about in general).',
-        },
-        {
-          title: 'PRE-READER READ-ALOUD (kindergarten)',
-          instruction:
-            'For a pre-reader (kindergarten) the child CANNOT read the card — the face is just a picture and the back is text they cannot decode. '
-            + 'When you receive [CARD_READ_ALOUD], READ ALOUD, word for word, exactly what the message gives you: '
-            + 'the concept name, then its definition, then the curiosity note — warmly and simply. '
-            + 'Reading this aloud IS your turn — this OVERRIDES any instruction to keep it to one sentence or to be brief; read all of it. '
-            + 'Then invite them to tap the card again to close it, or tap another picture card if there are more. '
-            + 'When you receive [CARD_ROUND_ASK], READ ALOUD the clue the message gives you, word for word, then ask "Which card is it?" '
-            + 'without saying the name or any picture. When you receive [CARD_ROUND_REVEAL] (after their tap), say the line it gives you, '
-            + 'then read the clue aloud word for word. When you receive [CARD_ROUND_COMPLETE], celebrate in 1-2 warm sentences. '
-            + 'Do not ask them to read anything themselves.',
-        },
-        {
-          title: 'CARD EXPLORATION',
-          instruction:
-            'When you receive [CARD_FLIPPED], introduce the concept on the card the student just flipped. '
-            + 'Mention the title and briefly highlight what to look for in the definition and component breakdown. '
-            + 'No welcome or greeting, even on the first card: start with the card (principle 10). '
-            + 'Keep it to 1-2 conversational sentences.',
-        },
-        {
-          title: 'CARD RETURNED',
-          instruction:
-            'When you receive [CARD_RETURNED], briefly ask the student what they learned or found interesting. '
-            + 'Encourage them to open the next card if there are more; once every card is open, the "which card?" round begins. '
-            + 'Keep it to 1 sentence.',
-        },
-      ],
-    },
+    evalModes: [
+      { evalMode: 'which_card', label: 'Which card?', beta: 1.5, scaffoldingMode: 1, challengeTypes: ['which_card'],
+        description: 'Open each card, then tap the card a clue (the card\'s own words, its name taken out) is about.' },
+    ],
+    // How it is wired to the live tutor: `conceptCardGrid.card.ts` (behavior: `conceptCardGrid.boss.ts`).
+    ...bossEntry(conceptCardGridCard),
   },
   {
     id: 'comparison-panel',
     affordances: { representation: ['pictorial', 'symbolic'], reader: 'none', answers: ['tap'], role: ['introduce', 'visualize'], minutes: 4 },
     description: 'Side-by-side comparison of two entities. Use when distinct "A vs B" analysis aids understanding.',
-    tutoring: {
-      taskDescription:
-        'Guide the student through a side-by-side comparison of "{{item1Name}}" vs "{{item2Name}}". '
-        + 'Topic: {{title}}. The student taps each card, then answers true/false '
-        + 'comprehension gates to unlock the synthesis section. '
-        + 'Exploration status: Item 1 explored={{item1Explored}}, Item 2 explored={{item2Explored}}. '
-        + 'Gates: {{currentGateIndex}} of {{totalGates}} completed.',
-      contextKeys: [
-        'title', 'item1Name', 'item2Name',
-        'item1Explored', 'item2Explored',
-        'currentGateIndex', 'totalGates',
-        'currentGateQuestion', 'allGatesCompleted',
-      ],
-      scaffoldingLevels: {
-        level1:
-          '"Take a look at both options. What stands out to you about each one?"',
-        level2:
-          '"Compare the key features of {{item1Name}} and {{item2Name}}. '
-          + 'What is different? What do they have in common?"',
-        level3:
-          '"Let\'s look again. Point to {{item1Name}}. Now point to {{item2Name}}. What is one thing only this one does?"',
-      },
-      commonStruggles: [
-        { pattern: 'Student only clicks one card and does not explore the other', response: 'Tap the other picture too!' },
-        { pattern: 'Student selects wrong answer on true/false gate', response: 'Point to each picture again and ask which one does what the sentence says. Never say which.' },
-        { pattern: 'Student rushes through without looking at the cards', response: 'Ask one quick pointing question about the two pictures before they go on.' },
-        { pattern: 'Student struggles with synthesis concepts', response: 'Think about what makes each option unique, and what they share. The differences and similarities are the key takeaways.' },
-      ],
-      aiDirectives: [
-        {
-          title: 'PRE-READER READ-ALOUD (kindergarten)',
-          instruction:
-            'For a pre-reader (kindergarten) the child CANNOT read the cards, the true/false statement, or any label. '
-            + 'When you receive [COMPARE_START], warmly tell the child to tap each of the two pictures to hear about it — keep it to one friendly sentence. '
-            + 'When you receive [ITEM_READ_ALOUD], never read the card out: teach its name and key ideas in your own short words while '
-            + 'naming the picture, ask one pointing question about it, then invite them to tap the other picture. After the second, '
-            + 'ask the TEACH, CHECK, APPLY question below. '
-            + 'When you receive [GATE_READ_ALOUD], say the true/false statement (it is the question), then say: '
-            + 'tap the thumbs up if it is right, or the thumbs down if it is wrong. Nothing more. '
-            + 'Never say or hint whether the statement is true or false. '
-            + 'When you receive [GATE_RETRY], give ONE warm spoken hint that points them back to what they can SEE on the two cards, without revealing the answer, and invite them to tap again.',
-        },
-        {
-          title: 'TEACH, CHECK, APPLY',
-          instruction:
-            'When you receive [ITEM_EXPLORED] for a card, teach its key ideas in your own short words, naming the picture '
-            + '(never read its points out), and ask one pointing question about it; after the first card, invite them to tap the '
-            + 'other. When both cards are explored, ask ONE '
-            + 'question the child answers by pointing at a side or with a word or two, that makes them tell the two apart '
-            + '("Which side makes the toys?"), and wait. Then say yes with one short line of why, or send them back to look at '
-            + 'both pictures. Never ask the true/false statement itself, and never recap both cards.',
-        },
-        {
-          title: 'GATE QUESTION PRESENTATION',
-          instruction:
-            'When you receive [GATE_OPENED], ask the true/false question in your own short words, then stop. '
-            + 'Do NOT hint at the correct answer.',
-        },
-        {
-          title: 'GATE ANSWER FEEDBACK',
-          instruction:
-            'When you receive [GATE_CORRECT], briefly celebrate and acknowledge the correct answer. '
-            + 'When you receive [GATE_INCORRECT], encourage the student to re-read the material and try again. '
-            + 'Do NOT reveal the answer on incorrect attempts. Keep feedback to 1-2 sentences.',
-        },
-        {
-          title: 'SYNTHESIS WALKTHROUGH',
-          instruction:
-            'When you receive [SYNTHESIS_UNLOCKED], congratulate the student on completing all gates. '
-            + 'Walk them through the synthesis section: mention the main insight, then briefly highlight '
-            + 'the key differences and similarities. Keep it engaging and conversational, 3-4 sentences.',
-        },
-        {
-          title: 'FINAL CARDS WALKTHROUGH',
-          instruction:
-            'When you receive [FINAL_CARDS], speak about the "When to Use Each" and/or '
-            + '"Common Misconception" sections. Help the student understand when each option '
-            + 'is appropriate and clear up the misconception. Keep it to 2-3 sentences.',
-        },
-      ],
-    },
+    evalModes: [
+      { evalMode: 'compare', label: 'Tell the two apart', beta: 1.5, scaffoldingMode: 1, challengeTypes: ['which', 'statement'],
+        description: 'Tap the thing a feature belongs to, then thumbs up or down on true/false sentences about the two.' },
+    ],
+    // How it is wired to the live tutor: `comparisonPanel.card.ts` (behavior: `comparisonPanel.boss.ts`).
+    ...bossEntry(comparisonPanelCard),
     supportsEvaluation: true,
   },
   {

@@ -1,0 +1,75 @@
+{
+ "source": "qa/lesson-coverage/replicate-2026-09-05/phonics-1--kindergarten-phonics-1-letter-sound-group-1-s-a-t-i-p-n-20260905174653-chst.json",
+ "primitiveId": "concept-card-grid",
+ "evalMode": "which_card",
+ "data": {
+  "cards": [
+   {
+    "title": "Sun and Apple",
+    "subheading": "Sounds /s/ and /a/",
+    "definition": "Letter S says /s/ and letter A says /\u0103/.",
+    "conceptElements": [
+     {
+      "label": "Letter S",
+      "type": "primary"
+     },
+     {
+      "label": "Letter A",
+      "type": "secondary"
+     }
+    ],
+    "timelineContext": "Our very first letters to learn.",
+    "originStory": "Letter S curves like a sunny snake, and letter A looks like a round apple with a stem.",
+    "curiosityNote": "Your mouth opens wide when you say /\u0103/!",
+    "visualPrompt": "A bright yellow smiling sun and a shiny red apple beside cheerful lower-case letters s and a, colorful preschool picture book illustration.",
+    "themeColor": "#F59E0B",
+    "cardEmoji": "\u2600\ufe0f",
+    "gradeLevel": "K"
+   },
+   {
+    "title": "Tent and Igloo",
+    "subheading": "Sounds /t/ and /i/",
+    "definition": "Letter T says /t/ and letter I says /\u012d/.",
+    "conceptElements": [
+     {
+      "label": "Letter T",
+      "type": "primary"
+     },
+     {
+      "label": "Letter I",
+      "type": "secondary"
+     }
+    ],
+    "timelineContext": "The middle pair of sound group one.",
+    "originStory": "Letter T stands straight like a tall tent pole, while letter I has a cool igloo dot on top.",
+    "curiosityNote": "A quick /t/ sounds just like a ticking clock!",
+    "visualPrompt": "A cozy green camping tent next to a friendly snowy igloo with bold colorful letters t and i, inviting kindergarten storybook style.",
+    "themeColor": "#3B82F6",
+    "cardEmoji": "\u26fa",
+    "gradeLevel": "K"
+   },
+   {
+    "title": "Pan and Net",
+    "subheading": "Sounds /p/ and /n/",
+    "definition": "Letter P says /p/ and letter N says /n/.",
+    "conceptElements": [
+     {
+      "label": "Letter P",
+      "type": "primary"
+     },
+     {
+      "label": "Letter N",
+      "type": "secondary"
+     }
+    ],
+    "timelineContext": "The final pair of our first set.",
+    "originStory": "Letter P pops like a pancake in a pan, and letter N arches like an insect net.",
+    "curiosityNote": "Saying /n/ tickles your nose when you hum it!",
+    "visualPrompt": "A shiny cooking pan and a bright butterfly net sitting beside friendly lowercase letters p and n, playful preschool art style.",
+    "themeColor": "#10B981",
+    "cardEmoji": "\ud83c\udf73",
+    "gradeLevel": "K"
+   }
+  ]
+ }
+}
