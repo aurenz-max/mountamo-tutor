@@ -32,7 +32,9 @@ export function validPieceRequest(v: unknown): v is PieceRequest {
     && Array.isArray(r.others) && r.others.length <= 10 && r.others.every(o => str(o, 600))
     && Array.isArray(r.tried) && r.tried.length <= 10 && r.tried.every(t => t && str(t.componentId, 80) && str(t.evalMode, 80) && str(t.title, 200)
       && (t.result === null || t.result === 'right' || t.result === 'miss'))
-    && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600));
+    && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600))
+    && (r.quick === undefined || typeof r.quick === 'boolean')
+    && (r.avoid === undefined || (Array.isArray(r.avoid) && r.avoid.length <= 10 && r.avoid.every(x => str(x, 80))));
 }
 
 /** The beta tutor's lines request: Pip's lines for a built piece. */
