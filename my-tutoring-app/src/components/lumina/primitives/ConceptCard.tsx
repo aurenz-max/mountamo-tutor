@@ -3,7 +3,8 @@ import { ConceptCardData } from '../types';
 import { drawPicture } from '../service/lessonApi';
 import { SoundManager } from '../utils/SoundManager';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
-import { LuminaPanel, LuminaBadge, LuminaCallout, LuminaReadAloud, LuminaDrawn } from '../ui';
+import { LuminaPanel, LuminaBadge, LuminaCallout, LuminaReadAloud, LuminaDrawn, LuminaPartInPlace } from '../ui';
+import { partOfName } from '../things/partPictures';
 import { drawnSet } from '../things/things';
 
 interface ConceptCardProps {
@@ -40,6 +41,8 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, total
   // "Return to Artifact") is hidden. Driven by the generator-stamped gradeLevel.
   const preReader = isPreReaderGrade(data.gradeLevel);
   const cardEmoji = data.cardEmoji || '⭐';
+  // A part of something we have drawn: the piece itself on the front, and where it belongs on the back.
+  const part = partOfName(cardEmoji);
 
   const sendText = (message: string, options?: { silent?: boolean }) => send?.(message, options);
 
@@ -91,7 +94,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, total
 
   // Image Generation Logic — skipped for pre-readers (the face is the emoji).
   useEffect(() => {
-    if (preReader) return;
+    if (preReader || part) return;
     let mounted = true;
     const fetchImage = async () => {
       if (imageUrl || imageLoading) return;
@@ -177,14 +180,16 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, total
             {preReader ? (
               /* Pre-reader FACE: a big emoji + the title (voiced by the tutor). */
               <div className="relative z-10 flex-grow my-6 flex flex-col items-center justify-center gap-6 text-center">
-                <span className="text-[7rem] leading-none" aria-hidden><LuminaDrawn set={drawnSet([cardEmoji])} emoji={cardEmoji} grow={1.2} moves={!isFlipped && 'by-itself'} /></span>
+                <span className="text-[7rem] leading-none" aria-hidden><LuminaDrawn set={drawnSet([cardEmoji])} emoji={cardEmoji} grow={part ? 1.5 : 1.2} moves={!isFlipped && 'by-itself'} /></span>
                 <h3 className="text-3xl font-bold text-white">{data.title}</h3>
                 <span className="text-3xl animate-bounce" aria-hidden title="Tap the card">👆</span>
               </div>
             ) : (
               /* Generative Image Frame */
               <div className="relative flex-grow my-6 rounded-xl overflow-hidden bg-black/40 border border-white/5 flex items-center justify-center group-hover:scale-[1.02] transition-transform duration-500 shadow-inner">
-                {imageUrl ? (
+                {part ? (
+                    <span className="text-[10rem] leading-none"><LuminaDrawn set={null} emoji={cardEmoji} /></span>
+                ) : imageUrl ? (
                     <>
                         <img src={imageUrl} alt={data.title} className="w-full h-full object-cover opacity-90" />
                         <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent" />
@@ -235,7 +240,7 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, total
             {preReader ? (
               /* Pre-reader BACK: emoji + name + a 🔊 replay, then the definition and
                  curiosity note big (the tutor voices them; no section-label chrome). */
-              <div className="flex-grow flex flex-col gap-5 overflow-y-auto custom-scrollbar pr-2">
+              <div className={`flex-grow flex flex-col ${part ? 'gap-4' : 'gap-5'} overflow-y-auto custom-scrollbar pr-2`}>
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center gap-3">
                     <span className="text-4xl" aria-hidden><LuminaDrawn set={drawnSet([cardEmoji])} emoji={cardEmoji} grow={1.2} /></span>
@@ -254,14 +259,19 @@ export const ConceptCard: React.FC<ConceptCardProps> = ({ data, index = 0, total
                     }}
                   />
                 </div>
+                {part && <LuminaPartInPlace {...part} className="mx-auto h-40 shrink-0" />}
                 <p className="text-xl text-white leading-relaxed font-light">{data.definition}</p>
-                <LuminaCallout accent="emerald" label="✨">
-                  <span className="text-lg">{data.curiosityNote}</span>
-                </LuminaCallout>
+                {/* The picture takes the callout's room, so both sentences still fit on the card. */}
+                {part ? <p className="text-lg leading-snug text-emerald-200">✨ {data.curiosityNote}</p> : (
+                  <LuminaCallout accent="emerald" label="✨">
+                    <span className="text-lg">{data.curiosityNote}</span>
+                  </LuminaCallout>
+                )}
               </div>
             ) : (
               <div className="space-y-6 overflow-y-auto custom-scrollbar pr-2">
 
+                {part && <LuminaPartInPlace {...part} className="mx-auto block h-44" />}
                 {/* Definition Block */}
                 <div>
                   <h3 className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2 flex items-center gap-2">

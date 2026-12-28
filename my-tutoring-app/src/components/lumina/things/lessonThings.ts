@@ -54,7 +54,8 @@ export function thingsNamed(texts: readonly string[], most: number): { name: str
         if (i + n > words.length) continue;
         const name = words.slice(i, i + n).join(' ');
         const drawn = n === 1 && (NOT_THINGS.has(name) || name.length < 3) ? null : drawnThingNamed(name);
-        if (!drawn) continue;
+        // In a sentence, "the elephant heads home" is not the elephant's head.
+        if (!drawn || drawn.id.includes('/')) continue;
         if (!found.some(f => f.drawn.id === drawn.id)) found.push({ name, drawn });
         i += n - 1;
         break;

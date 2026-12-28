@@ -10,7 +10,9 @@
  * face + read-aloud-on-flip at kindergarten.
  */
 
-import { preReaderFaces } from './cardFaces';
+import { preReaderFaces, readerFaces } from './cardFaces';
+import { thingsWithParts } from '../../things/lessonThings';
+import { viewedThing } from '../../things/views';
 import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ConceptCardData } from "../../types";
@@ -50,6 +52,12 @@ export const generateConceptCards = async (
 
   const itemCount = config?.itemCount || 3;
   const objectiveText = ctx.objective.text;
+  // The things this lesson is about that we have drawn in parts, so a card about a part names a real one and shows it.
+  const things = thingsWithParts(topic, [objectiveText ?? '', ctx.intent ?? '']);
+  const partRules = things.length ? `
+
+OUR DRAWINGS: ${things.map(({ thing }) => `we have drawn the ${thing.replace(/-/g, ' ')} with these parts: ${viewedThing(thing)?.views.parts?.labels.map(l => (l.tells ? `${l.name} (${l.tells})` : l.name)).join(', ')}`).join('; ')}.
+When a card is about a part of it, title the card with exactly that part's name, and only the parts listed exist (an excavator with tracks has no wheels).` : '';
   const objectiveVerb = ctx.objective.verb;
   const objectiveContext = objectiveText
     ? `\n\n🎯 LEARNING OBJECTIVE: "${objectiveText}"
@@ -124,7 +132,7 @@ ${objectiveContext}
 
 Generate ${itemCount} key concepts with definitions, visual prompts, and pedagogical elements.
 ${objectiveContext ? 'Focus on concepts that directly support the learning objective above.' : ''}
-${preReaderRules}`,
+${preReaderRules}${partRules}`,
     config: {
       responseMimeType: "application/json",
       responseSchema: schema,
@@ -136,11 +144,12 @@ ${preReaderRules}`,
 
   // Stamp the resolved grade key + ensure a card-face emoji so the component can
   // band-gate to the PRE (pre-reader) treatment without re-parsing prose.
-  const cards: ConceptCardData[] = preReaderFaces((Array.isArray(data.cards) ? data.cards : []).map((c: ConceptCardData) => ({
+  const drawn = things.map(t => t.thing), written: ConceptCardData[] = (Array.isArray(data.cards) ? data.cards : []).map((c: ConceptCardData) => ({
     ...c,
     ...(gradeKey ? { gradeLevel: gradeKey } : {}),
     ...(!isPreReader && c.cardEmoji ? { cardEmoji: c.cardEmoji } : {}),
-  })), isPreReader);
+  }));
+  const cards = isPreReader ? preReaderFaces(written, true, drawn) : readerFaces(written, drawn);
 
   console.log('📇 Concept Cards Generated from dedicated service:', {
     topic,

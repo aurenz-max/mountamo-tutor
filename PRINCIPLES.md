@@ -187,11 +187,15 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
 
 > "custom assets well-integrated into lumina are massively better than default emoji images" (12-23); "make both
 > canvas + primitives use this content" (12-23); "Find other primitives that benefit from the media library?" (12-26);
+> "it grabbed our picture library for arm and wheel, but i think we actually would like the capability to extract a piece
+> from our excavator instead?" (12-28);
 > "deep dive - migrate away from this, it looks like slop, image library only please" (12-28, of an author's drawing that
 > mixed a backhoe and an excavator)
 
 - **Rule:** any activity that shows a thing shows the library's drawing of it, moving where movement helps and still
   where the child is counting or choosing. A generated image is made only when no drawing fits, and is kept.
+  A part of a thing is shown with that thing's own part (the excavator's bucket, not a water bucket), and with where it
+  belongs on the whole thing when the child has looked at it.
 - **Applies to:** every native primitive with pictures, knowledge check, media player, profiles, sorters, food webs.
 - **Enforced by:** `things.test.ts` for canvases; `things/pictures.guard.test.ts` (in `npm run gates`): an activity
   that asks the image model must look in the library first, or be listed there with its reason, and since 12-28 every
@@ -199,6 +203,8 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
   (`deep-dive-agent/blocks.ts` `PRE_READER_NO_MADE_PICTURES`, `walk.test.ts`). Measured by
   `principles-scan.mjs` (principle 8). The library step for a named thing is `LuminaSubjectPicture` (one thing) or
   `useNamedDrawings` (things shown together, all or none), matched by the drawing's whole name (`drawnThingNamed`).
+  Parts: `things/partPictures.test.ts` holds a picture for every named part, made from the drawing as it is now;
+  `cardFaces.test.ts` holds that a card about a part shows it.
 - **Sweep:** done 12-28: deep dive for pre-readers (Pip's walk on the library drawing, `deep-dive-agent/walk.ts`; no
   painted picture or drawing of the author's own otherwise). Open: a reader's deep dive on a library thing still paints
   it; wonder walk's which-one scenes. Done before: canvases, media player (PR 221), knowledge check part questions for 29 things (machines, animals,
@@ -206,7 +212,9 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
   Contrast, Comparison Panel, Classification Sorter and Food Web Builder (12-26). Open: Image Panel places labels on a
   made picture; the library views carry part positions, so a thing with views can use them (`/primitive`). Food webs
   and sorters show drawings only when every living thing has one: grass, hawk, berries and bacteria are the common
-  gaps (`/draw-picture`). The other 9 activities in the guard's list make scenes, not one thing.
+  gaps (`/draw-picture`). Parts (12-28): concept cards take them from the lesson's thing; every activity that asks by name
+  shows one for "excavator bucket". Open: a sorter, comparison or picture card whose names leave the thing out ("Bucket",
+  "Arm") still looks up the bare word; pass it the lesson's things, as `cardFaces.ts` does (`/primitive`). The other 9 activities in the guard's list make scenes, not one thing.
 
 ### 9. Records say what really happened
 
