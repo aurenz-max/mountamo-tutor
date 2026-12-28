@@ -146,6 +146,9 @@ export interface LessonConnectionInfo {
   director?: boolean;
 }
 
+/** What an activity told the tutor: its text, and the activity it came from when that is known. */
+export interface ActivityNote { text: string; from?: string; /** The activity sent its own exact line for this moment, so nothing needs writing. */ said?: boolean }
+
 interface LuminaAIContextType {
   sendActivityMessage: (message: Record<string, unknown>) => void;
   // Connection
@@ -186,7 +189,7 @@ interface LuminaAIContextType {
   // AI interaction
   requestHint: (level: 1 | 2 | 3, currentState?: any) => void;
   sendVoice: (audioData: string) => void;
-  sendText: (text: string, options?: { silent?: boolean; interrupt?: boolean; scripted?: boolean; author?: 'learner' | 'host'; say?: string; tapped?: boolean }) => void;
+  sendText: (text: string, options?: { silent?: boolean; interrupt?: boolean; scripted?: boolean; author?: 'learner' | 'host'; say?: string; tapped?: boolean; from?: string }) => void;
   updateContext: (newState: any, progress?: any) => void;
 
   // State
@@ -226,6 +229,9 @@ interface LuminaAIContextType {
   subscribeLearnerWords: (listener: (text: string) => void) => () => void;
   /** True while the lesson director runs the connected lesson. */
   directed: boolean;
+  /** Under the lesson director Pip speaks only exact lines, so a note an activity wrote for the tutor (a question came up,
+   *  an answer was right) goes to the session instead, which turns it into a line (`components/lumina/components/director/useActivityNotes.ts`). */
+  subscribeActivityNotes: (listener: (note: ActivityNote) => void) => () => void;
   /** Current mic RMS, readable synchronously without subscribing or rendering. */
   micLevelRef: React.MutableRefObject<number>;
   /** How often the mic level updates, in ms — one audio-capture frame.
@@ -384,6 +390,17 @@ export const LuminaAIProvider: React.FC<{
     return () => { learnerWordsListenersRef.current.delete(listener); };
   }, []);
   const [directed, setDirected] = useState(false);
+  const directedRef = useRef(false);
+  const activityNoteListenersRef = useRef(new Set<(note: ActivityNote) => void>());
+  const subscribeActivityNotes = useCallback((listener: (note: ActivityNote) => void) => {
+    activityNoteListenersRef.current.add(listener);
+    return () => { activityNoteListenersRef.current.delete(listener); };
+  }, []);
+  /** An activity's note with no exact line, to whoever runs the directed lesson. */
+  const passNote = useCallback((text: unknown, from?: string, said = false) => {
+    if (!directedRef.current || typeof text !== 'string' || !text.trim()) return;
+    activityNoteListenersRef.current.forEach(listener => { try { listener({ text, ...(from ? { from } : {}), ...(said ? { said } : {}) }); } catch (error) { console.error('Lumina activity-note listener threw:', error); } });
+  }, []);
 
   // Unexpected-end tracking. sessionEnded flips true on a server/the model close or
   // network drop (NOT on a user-initiated disconnect), so the UI can offer a
@@ -999,6 +1016,7 @@ export const LuminaAIProvider: React.FC<{
 
           setIsConnected(true);
           setSessionMode('lesson');
+          directedRef.current = info.director === true;
           setDirected(info.director === true);
           activePrimitiveIdRef.current = info.firstPrimitive.instance_id;
           setActivePrimitiveId(info.firstPrimitive.instance_id);
@@ -1215,7 +1233,7 @@ export const LuminaAIProvider: React.FC<{
   // `author: 'host'` marks a non-silent message the app wrote itself (the facts
   // sent after a checked gesture). The live runtime sees a new exchange begin but
   // never receives the text as learner words or counts it as a learner turn.
-  const sendText = useCallback((text: string, options?: { silent?: boolean; interrupt?: boolean; scripted?: boolean; author?: 'learner' | 'host'; say?: string; tapped?: boolean }) => {
+  const sendText = useCallback((text: string, options?: { silent?: boolean; interrupt?: boolean; scripted?: boolean; author?: 'learner' | 'host'; say?: string; tapped?: boolean; from?: string }) => {
     if (!socketRef.current || socketRef.current.readyState !== WebSocket.OPEN) {
       console.warn('Cannot send text: not connected');
       return;
@@ -1235,6 +1253,8 @@ export const LuminaAIProvider: React.FC<{
       return;
     }
     lastCueRef.current = { text, at: now };
+    if (!options?.say) passNote(text, options?.from);
+    else if (options.from) passNote(options.say, options.from, true);
 
     if (!options?.silent) {
       if (runtimeEnabledRef.current) activityEventRef.current?.(options?.author === 'host'
@@ -1364,6 +1384,7 @@ export const LuminaAIProvider: React.FC<{
   const sendActivityMessage = useCallback((message: Record<string, unknown>) => {
     const socket = socketRef.current;
     if (!socket || socket.readyState !== WebSocket.OPEN) return;
+    if (message.type === 'text' && !message.say) passNote(message.content);
     if (message.type === 'activity_result' && message.status === 'mounted') {
       const context: PrimitiveContext = {
         primitive_type: typeof message.primitiveId === 'string' ? message.primitiveId : 'number-line', instance_id: String(message.instanceId),
@@ -1411,6 +1432,7 @@ export const LuminaAIProvider: React.FC<{
     subscribeMicLevel,
     subscribeLearnerWords,
     directed,
+    subscribeActivityNotes,
     micLevelRef,
     micFramePeriodMs,
     sendActivityStart,

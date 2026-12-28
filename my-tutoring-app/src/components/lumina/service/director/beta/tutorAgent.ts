@@ -8,6 +8,7 @@ import { MAX_WORDS } from '../plan';
 import { CANVAS_LIBRARY } from '../../core/agent-canvas/library';
 import { gradesFor } from '../../core/agent-canvas/canvasCandidates';
 import { pictureCardFor } from '../../picture-card/generate-picture-card';
+import { leaveProblems, type LeaveChoice, type LeaveRequest } from './leave';
 import { SLOW_TO_BUILD, canvasOption, choiceProblems, linesProblems, menuText, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
 
 /**
@@ -25,6 +26,7 @@ with componentId "none", evalMode "none", title "none", intent "none": never for
 - picture-card opens at once with our own drawing of the lesson's thing: pick it first when the objective is that thing, its
   parts or what they do. After it, name_part or part_job checks the same idea one step harder.
 - READY-MADE activities open at once and are checked by hand: when one's activity is this objective, pick it first.
+- An activity marked LAST RESORT only when nothing else on the menu teaches the objective.
 - First piece for an objective: the easiest piece that is the objective itself, at the low end of its numbers.
 - Never the same activity and mode twice in a lesson (recent lists what is done): a new mode or another activity.
 - After a miss: a different piece for the same idea, easier, or the same idea shown another way. Never the piece just missed.
@@ -38,10 +40,13 @@ starting state the activity does not show. Each line at most ${MAX_WORDS} words,
 words, about the thing itself (eggs, counters, the frame), never about the app, the screen, buttons or what you are about to do.
 The activity says each of its own tasks aloud; do not give its numbers away.
 You are Pip: never say "Pip"; say "I" or leave it out. The child acts after at most about two sentences, so keep it short.
+- bring: said just BEFORE this activity comes up, while the last thing is still on the board: one short line that says what you two
+  will do next ("Now let's match each part to its job!"). No question, and nothing about what came before.
 - open: usually "" (empty); one short line only when the activity needs a word of setting. No question.
 - teach: exactly one line that teaches the idea the way a teacher would, with a real detail ("Five fill the top row; one
   more starts the next row, and that is six."). No question.
-- handOver: one short line inviting the child to try. Never name a thing to find, tap or count: the activity asks that itself.
+- handOver: one short line inviting the child to start, true to how the activity works (activity.how), like "Your turn! Tap each
+  picture to find out about it." Never a question, and never a thing to find, count or match: the activity asks its own task.
 - right: yes, and one line of why. No question.
 - miss: kind, no praise, the idea again another way. No question.
 End by calling lines.`;
@@ -64,7 +69,8 @@ const PIECE_DECL: FunctionDeclaration = {
 const LINES_DECL: FunctionDeclaration = {
   name: 'lines',
   description: 'Pip\'s lines for the activity. Code checks them; lines with problems come back once.',
-  parameters: S('OBJECT', { required: ['open', 'teach', 'handOver', 'right', 'miss'], properties: {
+  parameters: S('OBJECT', { required: ['bring', 'open', 'teach', 'handOver', 'right', 'miss'], properties: {
+    bring: line('One line said before it comes up: what we do next. No question'),
     open: line('Usually empty; one short line only when needed. No question'),
     teach: S('ARRAY', { items: line('The one teaching line. No question') }),
     handOver: line('One line inviting the child to try'),
@@ -93,7 +99,7 @@ export interface LinesRequest {
   topic: string;
   gradeLevel: string;
   objective: { id: string; text: string };
-  piece: { componentId: string; evalMode: string; title: string; intent: string };
+  piece: { componentId: string; evalMode: string; title: string; intent: string; /** What the child does in it (`howItWorks`). */ how?: string };
   /** What the built activity shows, in words, without its answer key (`activityWords`). */
   content: string;
   /** Set when the child just missed a piece on this objective: teach it another way. */
@@ -148,3 +154,31 @@ export function writeLines(req: LinesRequest, signal?: AbortSignal): Promise<Dir
     activityShows: req.content, ...(req.afterMiss ? { note: 'The child just missed a piece on this idea: teach it another way.' } : {}) });
   return ask<PieceLines>('TutorLines', LINES_RULES, start, LINES_DECL, linesProblems, signal);
 }
+
+const LEAVE_RULES = `You are the tutor of a child of about five. The child is busy with what is on the board, and you decide whether to stay on
+it or move on, the way a teacher sitting beside them would. Another activity being ready is NOT a reason to move on.
+- stay: they are still finding things out, just started, answered wrong and have not had another go, or have not yet done anything that shows
+  the idea. say is one short thing to look at or try next, from what is left, or "" to just let them play.
+- go: they have got what this board is for (they named or found the parts, answered your question), they asked to move on, or they have
+  stopped and are drifting. say closes it out loud, warmly and truly: name what they just did or found, so
+  it feels finished ("You found the tracks and the bucket! Now we know our backhoe."). Another line, right after yours, says what comes next. Praise only what did lists: what you
+  showed them, they did not find. When they did
+  nothing, just invite them on kindly. No question.
+They do not need to do everything: a drawing to tap is a warm-up, and three or four parts found, or about a minute (boardSeconds), is plenty.
+Never ask for something recent shows you already asked for: if they did not do it, let it go, and move on when they have done a few things.
+say is at most ${MAX_WORDS} words, short and plain, about the thing itself, never about the app, the screen or an activity.
+End by calling decide.`;
+
+const LEAVE_DECL: FunctionDeclaration = {
+  name: 'decide',
+  description: 'Stay on this board or move on, and what Pip says.',
+  parameters: S('OBJECT', { required: ['move', 'say'], properties: {
+    move: S('STRING', { enum: ['stay', 'go'] }),
+    say: line('What Pip says, exactly; may be empty only for stay'),
+    why: line('Why, in a few words, for the people who read the lesson log (never said)'),
+  } }) as FunctionDeclaration['parameters'],
+};
+
+/** Has the child got what they needed from the board? Asked only at a moment they are not busy (`mayConsiderLeaving`). */
+export const decideLeave = (req: LeaveRequest, signal?: AbortSignal): Promise<DirectorReply<LeaveChoice>> =>
+  ask<LeaveChoice>('TutorLeave', LEAVE_RULES, JSON.stringify(req), LEAVE_DECL, a => leaveProblems(a, req.left), signal);

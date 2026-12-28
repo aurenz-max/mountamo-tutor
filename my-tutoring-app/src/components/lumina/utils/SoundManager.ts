@@ -503,10 +503,19 @@ class SoundManagerImpl {
   tick() { this.play(SPECS_BY_ID.tick); }
   invalid() { this.play(SPECS_BY_ID.invalid); }
 
-  playCorrect() { this.play(SPECS_BY_ID.correct); }
-  playIncorrect() { this.play(SPECS_BY_ID.incorrect); }
-  playStreak() { this.play(SPECS_BY_ID.streak); }
-  playPerfect() { this.play(SPECS_BY_ID.perfect); }
+  playCorrect() { this.play(SPECS_BY_ID.correct); this.answered(true); }
+  playIncorrect() { this.play(SPECS_BY_ID.incorrect); this.answered(false); }
+
+  /** Every activity marks a checked answer with one of these sounds (playStreak and playPerfect for a bigger win), so they are where a lesson hears "right" or
+   *  "not right" from an activity that tells the tutor nothing else. They fire with the sound off too. */
+  private answerListeners = new Set<(correct: boolean) => void>();
+  private answered(correct: boolean) { this.answerListeners.forEach(l => { try { l(correct); } catch { /* a listener never stops a sound */ } }); }
+  onAnswer(listener: (correct: boolean) => void): () => void {
+    this.answerListeners.add(listener);
+    return () => { this.answerListeners.delete(listener); };
+  }
+  playStreak() { this.play(SPECS_BY_ID.streak); this.answered(true); }
+  playPerfect() { this.play(SPECS_BY_ID.perfect); this.answered(true); }
 
   // ── Sustained "thinking" loop (the one non-one-shot sound) ──
   // Fills judged waits (AI evaluation in flight) so silence never reads as

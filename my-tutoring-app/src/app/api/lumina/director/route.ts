@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
-import { nextMove, prepareLesson, replyToSpokenAnswer } from '@/components/lumina/service/director/director';
-import { validLinesRequest, validMoveRequest, validPieceRequest, validPrepareRequest, validSpokenAnswerRequest } from '@/components/lumina/service/director/requests';
-import { choosePiece, writeLines } from '@/components/lumina/service/director/beta/tutorAgent';
+import { nextMove, prepareLesson, replyToSpokenAnswer, sayForNotes } from '@/components/lumina/service/director/director';
+import { validLeaveRequest, validLinesRequest, validMoveRequest, validNoteRequest, validPieceRequest, validPrepareRequest, validSpokenAnswerRequest } from '@/components/lumina/service/director/requests';
+import { choosePiece, decideLeave, writeLines } from '@/components/lumina/service/director/beta/tutorAgent';
 
 export const maxDuration = 120;
 const MAX_BYTES = 400_000;
@@ -17,8 +17,13 @@ export async function POST(request: NextRequest) {
   if (kind === 'move' && validMoveRequest(body)) return NextResponse.json(await nextMove(body, request.signal));
   // A spoken answer to an activity's question: Pip's reply, which the item's own judge then reads.
   if (kind === 'spoken' && validSpokenAnswerRequest(body)) return NextResponse.json(await replyToSpokenAnswer(body, request.signal));
+  // What the activity on the board just told the tutor (a question came up, an answer was right): Pip's line for it.
+  if (kind === 'note' && validNoteRequest(body)) return NextResponse.json(await sayForNotes(body, request.signal));
   // The beta tutor session: one piece of the lesson, built as it teaches.
   if (kind === 'piece' && validPieceRequest(body)) return NextResponse.json(await choosePiece(body, request.signal));
   if (kind === 'piece-lines' && validLinesRequest(body)) return NextResponse.json(await writeLines(body, request.signal));
+  // The beta tutor: has the child got what they needed from this board, or do we stay?
+  if (kind === 'leave' && validLeaveRequest(body)) { const { topic, gradeLevel, objective, board, did, left, asked, quietSeconds, boardSeconds, next, recent } = body;
+    return NextResponse.json(await decideLeave({ topic, gradeLevel, objective, board, did, left, asked, quietSeconds, boardSeconds, next, recent }, request.signal)); }
   return NextResponse.json({ error: 'Invalid request' }, { status: 400 });
 }

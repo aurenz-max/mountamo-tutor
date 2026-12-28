@@ -77,3 +77,11 @@ export function tapLine(board: WaitingBoard, name: string): string | null {
 /** Her answer to a tap when she asked for a part. */
 export const foundLine = (find: string): string => `Yes, that's the ${find.toLowerCase()}!`;
 export const notFoundLine = (name: string, find: string): string => `That's the ${name.toLowerCase()}. Can you tap the ${find.toLowerCase()}?`;
+
+/** The board in words, for the tutor who decides whether the child is done with it. */
+export function boardWords(board: WaitingBoard): string {
+  if (board.show === 'parts') return `A drawing of ${aThing(board.thing)} with parts to tap: ${board.parts.join(', ')}.`;
+  if (board.show === 'count') return `${board.count} ${board.many} to tap and count out loud.`;
+  if (board.show === 'things') return `Drawings to tap: ${board.things.map(t => t.name).join(', ')}.`;
+  return `Things to wonder about: ${board.wonders.map(w => w.text).join(' | ')}`.slice(0, 900);
+}
