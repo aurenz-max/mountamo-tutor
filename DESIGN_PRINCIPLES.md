@@ -61,6 +61,8 @@ lesson is material the tutor uses. The child's scrolling never decides what the 
   Pip teaches from it ("we should be able to pretty quickly get some content up on the screen", 12-28; principle 12 in
   `PRINCIPLES.md`).
 - Pip says what the director decided. The voice model is only Pip's voice; it does not plan the lesson.
+- The app never moves the lesson on by itself. A finished build, a timer or a loaded piece is information for the
+  tutor, not a move (§3).
 
 ### S2. Teach like a real teacher
 
@@ -153,6 +155,23 @@ choose what to teach tomorrow. A feature that produces nothing the next lesson c
 The agent makes the teaching choices. Code keeps it honest. Rules written only into a prompt have not held on the voice
 model (three Live runs on 12-27 and 12-28), so anything that must always be true lives in code.
 
+**The tutor runs the session; the app does the wiring.** The app shows what is on the screen, takes the child's taps
+and answers, judges them, updates the screen, and reports what happened. It does not decide that the lesson moves on.
+Moving to the next piece, changing what is on the board and ending a task are the tutor's moves, made because the tutor
+judged that the child got what they needed from this piece.
+
+> "If we trust our agent, it should be the one kind of controlling the experience. Our app is all about wiring... The
+> app should show what's on the screen. It should control the wiring. It should control the questions... and the screen
+> will update accordingly. Those are, I feel like, what the app needs to do. But I think there's a principle here where
+> when we're in this new beta mode, it should really be coming from the tutor, and we should try to really empower the
+> tutor to do a good job." (12-28)
+
+The example: in the beta tutor, Chris was labelling the parts of a backhoe drawing when a canvas replaced it, because
+app code showed the next piece as soon as it had finished building. "I was in the middle of doing that item, and it got
+undone. It felt more like the app instead of... the agent saying, 'Hey, okay, good, we got what we needed out of this.
+Now it's time to move on.'" (12-28) A piece that is ready waits until the tutor calls for it; it never takes the board
+from a task the child is in the middle of.
+
 | Decision | Who decides | Held by |
 |---|---|---|
 | What to teach next, which piece, what it shows | The tutor agent (director) | Code: only the lesson's objectives; only tutor-ready activities; the generator's own checks |
@@ -160,6 +179,7 @@ model (three Live runs on 12-27 and 12-28), so anything that must always be true
 | Whether a tap or build is right | The activity, in code | Never the agent, never Pip |
 | Whether a spoken answer is right | The boss modes (the live tutor plus the decisions model) | Never local volume thresholds or word matching (principle 6) |
 | Whether the objective is met | Code, from the checks | The agent may ask for one more check; it cannot overrule a miss |
+| When to move on, and what goes on the board next | The tutor agent | Code: a built piece waits for the tutor's move; nothing replaces a task the child is in the middle of |
 | When to stop | The child, or code at a time limit | |
 
 ---
@@ -208,8 +228,16 @@ entries to make a new surface easier to build. Never remove the old path while t
 
 ### D5. Put structure in code, not in prompts
 
-If something must always happen (Pip moves on, never reads her instructions aloud, never praises "Continue, please",
-only asks about parts that exist), make code enforce it. A prompt can ask for style; it cannot guarantee behaviour.
+If something must always happen (Pip never reads her instructions aloud, never praises "Continue, please", only asks
+about parts that exist, the session never stalls in silence), make code enforce it. A prompt can ask for style; it cannot
+guarantee behaviour.
+
+This is about guarantees, not about who teaches. Code holds the limits and the judging: what may never happen, and
+whether an answer is right. Teaching decisions (what to teach, when the child has got it, when to move on, what to show
+next) stay with the tutor agent, which code gives good information and checks. Do not move a teaching decision into app
+code because it is easier to make reliable there; make the agent's move reliable instead (give it the events it needs,
+check what it returns, and fall back only when it fails to answer). Code that shows the next piece the moment it is
+built, or moves on after a timer, takes the lesson away from the tutor (see "The tutor runs the session" in §3).
 
 ### D6. Pedagogy or garnish?
 
