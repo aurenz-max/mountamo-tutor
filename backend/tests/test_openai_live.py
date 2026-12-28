@@ -844,6 +844,53 @@ def test_a_reply_that_turns_the_line_down_is_never_heard_and_the_line_is_asked_f
     run(scenario)
 
 
+PICK = "Which one digs the hole? Tap the excavator."
+
+
+@pytest.mark.parametrize("line", [
+    "I can't repeat that word-for-word. But I can say something like, choose the correct vehicle and tap it.",
+    "Sure! I'll say the line now and then stop.", "Okay, here is what I would tell the child about it.", "I don't have the words for this one, friend.",
+    "Hmm, let me think about how to put this nicely.",
+])
+def test_a_line_the_model_answers_instead_of_saying_is_never_heard(line):
+    """The backhoe lesson, 2026-12-28. The refusal had hyphens the list of refusals did not, so the words are held to the line itself."""
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line(PICK, "preschool"))
+        await server(created(app=True), audio(), *(words(w + " ") for w in line.split(" ")), done(status="cancelled"))
+        assert seen(s) == [] and len(asked_lines(ws)) == 2 and "Say exactly" not in asked_lines(ws)[1]
+        await server(created("r2", app=True), audio("r2", item="a2"), words(PICK, "r2"), done("r2"))
+        assert "audio" in seen(s)
+    run(scenario)
+
+
+@pytest.mark.parametrize("said", [PICK, "Ooh! Which one digs the hole? Tap the excavator!", "Which machine digs the hole? Tap the excavator.", "Which"])
+def test_a_line_said_nearly_as_written_is_heard_at_once(said):
+    async def scenario(s, ws, server):
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line(PICK, "preschool"))
+        await server(created(app=True), audio(), *(words(w + " ") for w in said.split(" ")), done())
+        got = seen(s)
+        assert "".join(x[6:] for x in got if x.startswith("tutor:")).split() == said.split() and len(asked_lines(ws)) == 1
+    run(scenario)
+
+
+def test_the_openings_of_the_backhoe_lesson():
+    """The first line of the same run: a greeting of the model's own, without Pip's name or the hello."""
+    hello = "Hi, I'm Pip! Today we're learning about backhoes and excavators. Let's get started!"
+    assert openai_live.strays(hello, "Okay, fun time! We're learning about big machines, so let's start", False)
+    assert openai_live.strays("Tap the part that carries dirt.", "I can't copy that exact phrase as written, but", False)
+    assert openai_live.strays("It roll, and tracks crawl along the ground.", "It rolls, and tracks crawl along", False) is False
+    assert openai_live.strays("Yes, that's the front bucket!", "Yes! That's", False) is False
+
+
+def test_a_line_of_the_apps_that_sounds_like_a_refusal_is_still_said():
+    async def scenario(s, ws, server):
+        line = "I can't do that, but I can roll! What am I?"
+        await s.send_realtime_input(text="A task opened.", alone=just_the_line(line, "preschool"))
+        await server(created(app=True), audio(), words(line), done())
+        assert "audio" in seen(s) and len(asked_lines(ws)) == 1
+    run(scenario)
+
+
 def test_turned_down_twice_the_turn_ends_in_silence():
     async def scenario(s, ws, server):
         await s.send_realtime_input(text="Hello")
