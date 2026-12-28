@@ -93,6 +93,34 @@ DECLINES = re.compile(rf"\W*(?:(?:{_SORRY})?{_CANT} (?:(?:do|say|read|repeat|fol
                       rf"{_SORRY}{_CANT} (?:do|say|repeat|continue with) (?:that|this|it)(?:[.,!]| but\b)|as an ai\b)", re.I)
 # A reply may still turn into one of those while its words so far fit this.
 MAY_DECLINE = re.compile(rf"\W*(?:i|i'm|i am|i can|as|as an?|(?:i'm|i am) (?:not|unable|really|so|sorry)\b.*|(?:sorry|unfortunately)\b.*|{_CANT}\b.*)\W*", re.I)
+
+def plain_words(text: str) -> List[str]:
+    return re.findall(r"[a-z0-9]+(?:'[a-z]+)?", text.lower().replace("\u2019", "'"))
+
+
+# How often one line is asked for again when the model answers it instead of saying it.
+LINE_ASKS = 2
+STRAY_WORDS = 5
+
+
+def strays(line: str, said: str, over: bool) -> Optional[bool]:
+    """Is the model answering the line instead of saying it? None while too little has been said to tell.
+    Asked for one exact line, it said "I can't repeat that word-for-word. But I can say something like, ..." (Chris's run, 2026-12-28).
+    A list of the ways it refuses is always one short, and here the right words are known, so they are what it is held to. A changed
+    word or a cheer in front of the line is still the line."""
+    want, got = plain_words(line), plain_words(said if over or not said or said[-1] in " .,!?" else said.rsplit(" ", 1)[0] if " " in said else "")
+    if not want:
+        return False
+    if len(got) >= min(2, len(want)) and got[:2] == want[:len(got[:2])]:
+        return False
+    if not over and len(got) < STRAY_WORDS:
+        return None
+    if not got:
+        return False
+    near = want[:len(got) + 4]
+    return sum(w in near for w in got[:STRAY_WORDS + 3]) * 2 < min(len(got), STRAY_WORDS + 3)
+
+
 # A reply is weighed over this many words at most, and its sound waits no longer than this.
 DECLINE_WORDS = 9
 DECLINE_WAIT_S = 3.0
@@ -324,7 +352,7 @@ class OpenAILiveSession:
         self.owes_line = False                 # this turn's only words so far were a dropped lead-in
         self.weighed = False                   # the running reply's first words are known not to turn the request down
         self.opening: List[Dict[str, Any]] = []  # its sound and words, waiting until that is known
-        self.declined = False                  # the last reply turned the request down, and its line has been asked for once more
+        self.declined = 0                      # how often in a row the last request was turned down, and asked for again
         self.asked_again = False               # the last reply was only a lead-in, and its line has been asked for once more
         # Calls with no result yet, and the timer of a turn that waits for one before it ends.
         self.open_calls: Dict[str, str] = {}
@@ -510,7 +538,7 @@ class OpenAILiveSession:
 
     def _interrupted(self) -> None:
         self._hold_turn(False)
-        self.plays_until, self.kept, self.opening, self.declined = 0.0, [], [], False
+        self.plays_until, self.kept, self.opening, self.declined = 0.0, [], [], 0
         # Her words still waiting for the last transcript belong to the turn that just ended.
         self.waiting = [m for m in self.waiting if m.server_content is None]
         self._remember("assistant", self.said)
@@ -876,8 +904,11 @@ class OpenAILiveSession:
         if self.weighed or not self.opening:
             return False
         said = "".join(x["delta"] for x in self.opening if x["type"].endswith("transcript.delta")).replace("\u2019", "'")
-        if DECLINES.match(said):
-            again = not self.declined
+        line = (self.line or {}).get("line") if self.mine else None
+        astray = strays(line, said, over) if line else False
+        if astray or DECLINES.match(said) and not (line and astray is False and plain_words(line)[:2] == plain_words(said)[:2]):
+            again = self.declined < (LINE_ASKS if line else 1)
+            self.note("openai-line-refused", said=said[:200], asked=(self.line or {}).get("text"), again=again)
             logger.warning("The tutor turned the request down; %s: %s", "asking again" if again else "ending the turn", said)
             item = next((x["item_id"] for x in self.opening if x.get("item_id")), None)
             self.opening = []
@@ -887,16 +918,16 @@ class OpenAILiveSession:
                     await self._send("response.cancel")
                 if item:
                     await self._forget(item)
-                self.declined = again
+                self.declined = self.declined + 1 if again else 0
                 if again:
                     self.wanted = True
                 else:
                     self._deliver(_server(turn_complete=True))
             return True
         sound = sum(len(x["delta"]) for x in self.opening if x["type"] == "response.output_audio.delta") * 3 / 4 / (OUT_RATE * 2)
-        if not over and sound < DECLINE_WAIT_S and len(said.split()) < DECLINE_WORDS and (not said.strip() or MAY_DECLINE.fullmatch(said)):
+        if not over and sound < DECLINE_WAIT_S and len(said.split()) < DECLINE_WORDS and (not said.strip() or astray is None or MAY_DECLINE.fullmatch(said)):
             return False
-        self.weighed, self.declined = True, False
+        self.weighed, self.declined = True, 0
         events, self.opening = self.opening, []
         for e in events:
             await self._on(e)

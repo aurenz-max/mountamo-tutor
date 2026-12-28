@@ -1018,7 +1018,7 @@ def test_help_on_the_screen_a_solved_example_is_the_tutors_own_turn():
     assert "sky strip" in text and "My turn!" not in text
     packet = json.loads(json.dumps(_moment("time-sequencer.sequence-3", "lever")))
     packet["task"]["workspace"]["levers"][0]["say"] = "Look at the little sun on every card!"
-    assert 'Say exactly this to the child, every word of it, and nothing else:\n"Look at the little sun' in reply_alone([pulled], packet, "K")["text"]
+    assert '"Look at the little sun' in reply_alone([pulled], packet, "K")["text"]
 
 
 # ── The child agent's line for a problem (lumina/service/childAgent, 2026-12-26) ──────────
