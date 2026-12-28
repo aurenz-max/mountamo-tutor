@@ -75,3 +75,26 @@ describe('picture parts', () => {
     expect(fixed.tiles.map(t => t.activityIds)).toEqual([['dive'], ['cards']]);
   });
 });
+
+describe('a plan on a stage (one drawing with named parts)', () => {
+  const stage = { thing: 'excavator', parts: [{ name: 'Bucket', tells: '' }, { name: 'Tracks', tells: '' }, { name: 'Cab', tells: '' }] };
+  const staged = (): LessonPlan => { const p = good(); p.tiles[0].part = 'Bucket'; p.tiles[1].part = 'Tracks'; p.activities[1].points = [{ ...point('tracks'), ask: 'Which part rolls it along? Tap it!' }]; return p; };
+
+  it('passes when every point and tile names a drawn part its activities teach', () => {
+    expect(lessonPlanProblems(staged(), ACTS, stage)).toEqual([]);
+  });
+
+  it('refuses a part the drawing lacks, an ask that names its answer, and a tile whose part its activities never teach', () => {
+    const p = staged();
+    p.activities[0].points = [{ ...point('bucket'), ask: 'Can you tap the bucket?' }];
+    p.activities[1].points = [point('boom')];
+    p.tiles[1].part = 'Cab';
+    const problems = lessonPlanProblems(p, ACTS, stage).join(' | ');
+    expect(problems).toMatch(/ask names "bucket"/);
+    expect(problems).toMatch(/"boom" is not on the drawing/);
+    expect(problems).toMatch(/tile 2 part "Cab" is not taught/);
+    const fixed = repairPlan(p, ACTS, stage);
+    expect(fixed.activities[0].points).toEqual([]);
+    expect(fixed.tiles.map(t => t.part)).toEqual([undefined, undefined]);
+  });
+});
