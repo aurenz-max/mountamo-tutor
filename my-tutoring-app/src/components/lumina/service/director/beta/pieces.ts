@@ -8,19 +8,18 @@
  * and the one-item manifest a piece is built from.
  */
 import type { ComponentDefinition, ExhibitManifest, ManifestItem } from '../../../types';
-import { getComponentById } from '../../manifest/catalog';
+import { UNIVERSAL_CATALOG } from '../../manifest/catalog';
+import { recordsAct } from '../../manifest/catalog/affordances';
 import { flattenManifestToLayout, type LessonObjective } from '../../manifest/flattenManifest';
 import { lineProblems } from '../plan';
 
-/**
- * Activities the beta may build. Each must work with Pip speaking only the tutor's lines: the activity says its own
- * items' task lines (the runtime's `taskLine`) and judges the child's hands itself. Widen this list as activities meet
- * the tutor-ready contract ("Tutor-ready activities: a contract", 2026-12-28).
- */
-export const BETA_COMPONENTS = ['ten-frame', 'counting-board', 'number-line'] as const;
+/** Answers a piece may ask for. Hands and typing are judged by the activity itself; a spoken answer by the item's own
+ *  boss path (Pip's reply, read by the dialogue observer), with the director writing that reply (`directedSpokenAnswer.ts`).
+ *  Chris, 12-28: "why would you remove the foundation of my spoken boss modes?" */
+const ANSWERS = new Set(['build', 'tap', 'manipulate', 'spoken', 'type']);
 
-/** Answers the activity judges from the child's hands. A spoken or typed answer needs the Live tutor's own judging. */
-const HANDS = new Set(['build', 'tap', 'manipulate']);
+/** The evalMode of a piece built from a primitive with no eval modes. */
+export const ONLY_MODE = 'default';
 
 export interface PieceOption {
   componentId: string;
@@ -31,20 +30,46 @@ export interface PieceOption {
   beta: number;
 }
 
-/** One catalog entry's modes the beta can use: those answered with the hands only. */
-export function handsOnlyModes(entry: ComponentDefinition | undefined): PieceOption[] {
-  if (!entry?.evalModes?.length) return [];
-  const base = entry.affordances?.answers;
-  return entry.evalModes.flatMap(m => {
-    const answers = (m.affordances?.answers ?? base ?? []) as string[];
-    if (!answers.length || !answers.every(a => HANDS.has(a))) return [];
-    return [{ componentId: entry.id, evalMode: m.evalMode, what: `${m.label}: ${m.description}`.slice(0, 300), beta: m.beta }];
+/** Pre-readers (preschool, K) get no piece that needs a developing reader. */
+const preReader = (grade: string) => /^(k|kindergarten|pre|preschool|toddler|pk)/i.test(grade.trim());
+
+/**
+ * One catalog entry's pieces the beta can use: every mode whose answers a lesson can judge (hands, typing, speech), in an
+ * activity that records what the child does (so code can read a result and decide). An entry with no modes is one piece.
+ */
+export function pieceModes(entry: ComponentDefinition | undefined, grade = ''): PieceOption[] {
+  if (!entry || !recordsAct(entry) || entry.affordances?.audience === 'caregiver') return [];
+  // A 3D camera to orbit or steer is beyond a pre-reader's hands (as `catalogForGradeLevel` drops it from preschool lessons).
+  if (preReader(grade) && entry.scene3d) return [];
+  const base = entry.affordances;
+  const desc = entry.description.replace(/\s+/g, ' ');
+  const modes = entry.evalModes?.length
+    ? entry.evalModes.map(m => ({ evalMode: m.evalMode, answers: m.affordances?.answers ?? base?.answers, reader: m.affordances?.reader ?? base?.reader,
+        what: `${m.label}: ${m.description}`, beta: m.beta }))
+    : [{ evalMode: ONLY_MODE, answers: base?.answers, reader: base?.reader, what: desc, beta: 5 }];
+  return modes.flatMap(m => {
+    const answers = (m.answers ?? []) as string[];
+    if (!answers.length || !answers.every(a => ANSWERS.has(a))) return [];
+    if (preReader(grade) && (m.reader === 'developing' || answers.includes('type'))) return [];
+    return [{ componentId: entry.id, evalMode: m.evalMode, what: m.what.replace(/\s+/g, ' ').slice(0, 160), beta: m.beta }];
   });
 }
 
-/** Every piece the beta may build, easiest first within each activity. */
-export function pieceMenu(components: readonly string[] = BETA_COMPONENTS): PieceOption[] {
-  return components.flatMap(id => handsOnlyModes(getComponentById(id)).sort((a, b) => a.beta - b.beta));
+/** Every piece the beta may build for a grade, easiest first within each activity: the whole catalog, filtered by what
+ *  the session can judge (Chris, 12-28: "why did we not generalize?"). */
+export function pieceMenu(grade = '', catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG): PieceOption[] {
+  return catalog.flatMap(entry => pieceModes(entry, grade).sort((a, b) => a.beta - b.beta));
+}
+
+/** The menu as the agent reads it: one line per activity, its modes after it. */
+export function menuText(menu: readonly PieceOption[], catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG): string {
+  const byComponent = new Map<string, PieceOption[]>();
+  menu.forEach(o => byComponent.set(o.componentId, [...(byComponent.get(o.componentId) ?? []), o]));
+  return Array.from(byComponent, ([id, opts]) => {
+    const desc = (catalog.find(c => c.id === id)?.description ?? '').replace(/\s+/g, ' ').slice(0, 140);
+    const modes = opts.map(o => (o.evalMode === ONLY_MODE ? ONLY_MODE : `${o.evalMode} (${o.what.split(':')[0]})`)).join('; ');
+    return `${id}: ${desc} | modes: ${modes}`;
+  }).join('\n');
 }
 
 // ── The lesson's state ─────────────────────────────────────────────────────
@@ -147,10 +172,15 @@ export interface PieceLines {
 
 export type PiecePick = PieceChoice & PieceLines;
 
+/** The agent's answer when no piece on the menu teaches the objective. */
+export const NONE_FITS = 'none';
+
 /** Every way a choice breaks the rules. Empty when it can be built. `missed`: pieces already missed on this objective. */
 export function choiceProblems(pick: unknown, menu: readonly PieceOption[], missed: readonly Pick<PieceTry, 'componentId' | 'evalMode'>[] = []): string[] {
   if (!pick || typeof pick !== 'object') return ['send the piece'];
   const p = pick as Partial<PieceChoice>;
+  // Nothing on the menu teaches this objective: say so, never force an activity onto a topic it does not teach.
+  if (p.componentId === NONE_FITS) return [];
   const out: string[] = [];
   if (!menu.some(o => o.componentId === p.componentId && o.evalMode === p.evalMode)) {
     out.push(`componentId and evalMode must be one pair from the menu: ${menu.map(o => `${o.componentId}/${o.evalMode}`).join(', ')}`);
@@ -201,7 +231,7 @@ export function pieceManifest(args: {
       objectiveId: objective.id, objectiveText: objective.text, objectiveVerb: objective.verb,
       components: [{
         componentId: pick.componentId as ManifestItem['componentId'], instanceId, title: pick.title, intent: pick.intent,
-        config: { targetEvalMode: pick.evalMode, intent: pick.intent },
+        config: { ...(pick.evalMode === ONLY_MODE ? {} : { targetEvalMode: pick.evalMode }), intent: pick.intent },
       }],
     }],
   };

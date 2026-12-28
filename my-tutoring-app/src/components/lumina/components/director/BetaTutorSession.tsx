@@ -20,7 +20,7 @@ import { activityWords, directorActivities } from '../../service/director/lesson
 import type { DirectorMove } from '../../service/director/plan';
 import { getPrimitive } from '../../config/primitiveRegistry';
 import {
-  addTry, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
+  NONE_FITS, addTry, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
   type ObjectiveRun, type PieceChoice, type PieceLines, type PiecePick, type PieceResult,
 } from '../../service/director/beta/pieces';
 import type { LessonObjective } from '../../service/manifest/flattenManifest';
@@ -133,7 +133,7 @@ export const BetaTutorSession: React.FC<{
 
   // ── Asking for and building a piece ──────────────────────────────────────
   const seq = useRef(0);
-  const readyPiece = useCallback(async (run: ObjectiveRun): Promise<ReadyPiece | null> => {
+  const readyPiece = useCallback(async (run: ObjectiveRun): Promise<ReadyPiece | 'none' | null> => {
     const t0 = Date.now();
     const reply = await post<{ result: PieceChoice | null; why?: string; usd?: number }>('/api/lumina/director', {
       kind: 'piece', topic, gradeLevel,
@@ -145,6 +145,7 @@ export const BetaTutorSession: React.FC<{
     const choice = reply?.result ?? null;
     log('pick', { objective: run.objective.id, pick: choice ? `${choice.componentId}/${choice.evalMode}` : null, why: choice?.why ?? reply?.why ?? 'no reply', usd: reply?.usd ?? null, ms: Date.now() - t0 });
     if (!choice) return null;
+    if (choice.componentId === NONE_FITS) return 'none';
     const instanceId = `beta-${++seq.current}-${choice.componentId}`;
     const manifest = pieceManifest({ topic, gradeLevel, subject, objective: run.objective, pick: choice, instanceId });
     let section: OrderedComponent | undefined;
@@ -178,6 +179,10 @@ export const BetaTutorSession: React.FC<{
     const id = shownRef.current;
     const pieces = sectionsRef.current.filter(s => s.componentId !== 'curator-brief');
     if (!id || !pieces.length) return;
+    // An answer to the piece's own spoken question belongs to the item's boss path (the workspace writes Pip's reply and
+    // the dialogue observer judges it); a second reply from here would talk over it. Only "next" still moves on.
+    const task = workspaceRef.current?.runtime.getSnapshot().task;
+    if (task?.demand?.response === 'speech' && !/\b(next|skip)\b/i.test(text)) return;
     const activities = directorActivities(pieces, kind => Boolean(getPrimitive(kind as OrderedComponent['componentId'])?.supportsEvaluation));
     void post<{ result: DirectorMove | null }>('/api/lumina/director', { kind: 'move', topic, activities, activityId: id, recent: recent.current, said: text })
       .then(reply => {
@@ -207,7 +212,7 @@ export const BetaTutorSession: React.FC<{
       if (!first) return;
       setBuilding(true);
       // Pieces built ahead, by objective: the first one while Pip says hello, the next while the child works.
-      const ahead = new Map<string, Promise<ReadyPiece | null>>([[first.objective.id, readyPiece(first)]]);
+      const ahead = new Map<string, Promise<ReadyPiece | 'none' | null>>([[first.objective.id, readyPiece(first)]]);
       await say(`Hi, I'm Pip! Today we're learning about ${topic}. Let's get started!`);
       while (liveRef.current) {
         const run = currentObjective(runsRef.current);
@@ -218,8 +223,8 @@ export const BetaTutorSession: React.FC<{
         // Nothing built ahead (a miss stays on this objective), or the build failed: ask now, once.
         const piece = (built ? await built : null) ?? await readyPiece(run);
         if (!liveRef.current) return;
-        if (!piece) {
-          log('no-piece', { objective: run.objective.id });
+        if (!piece || piece === 'none') {
+          log('no-piece', { objective: run.objective.id, why: piece === 'none' ? 'nothing on the menu teaches it' : 'pick or build failed' });
           setRunsBoth(runsRef.current.map(r => (r.objective.id === run.objective.id ? { ...r, status: 'moved_on' } : r)));
           continue;
         }
@@ -256,7 +261,12 @@ export const BetaTutorSession: React.FC<{
       setBuilding(false);
       shownRef.current = null;
       setShown(null);
-      await say('You did it! Great work today.');
+      // No piece at all (a topic the beta's activities do not teach yet): say so plainly, never "You did it!".
+      // "You did it" only when the child got one right; otherwise thanks for trying.
+      const taught = runsRef.current.some(r => r.tries.length > 0);
+      const gotOne = runsRef.current.some(r => r.status === 'got');
+      await say(gotOne ? 'You did it! Great work today.' : taught ? 'Thanks for playing with me! We can try these again soon.'
+        : 'I don\'t have a game for this one yet. Let\'s pick another topic!');
       setFinished(true);
       log('finished', { runs: runsRef.current.map(r => ({ id: r.objective.id, status: r.status, tries: r.tries.map(t => t.result) })) });
       onFinished?.();
