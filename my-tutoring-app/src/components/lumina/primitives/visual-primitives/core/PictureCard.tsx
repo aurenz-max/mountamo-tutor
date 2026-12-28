@@ -156,7 +156,7 @@ function PictureCardSurface({ data, className, runtimePlanItemId }: PictureCardP
                   <button key={t.id} type="button" data-pip-object={partObject(t.id)} aria-label={`Picture ${n + 1}`} disabled={!open || solved} onClick={() => pick(t.id)}
                     className={`flex h-64 w-64 flex-col items-center justify-center gap-3 rounded-3xl border-2 p-5 transition-colors ${
                       right ? 'border-emerald-300/80 bg-emerald-400/10' : picked === t.id ? 'border-rose-300/60 bg-rose-400/10' : 'border-white/10 bg-slate-900/40 hover:border-cyan-300/50'}`}>
-                    {drawn && <img src={drawn.src} alt="" draggable={false} className="max-h-44 max-w-full select-none" />}
+                    {drawn && <img src={drawn.src} alt="" data-board-thing={t.id} draggable={false} className="max-h-44 max-w-full select-none" />}
                     {right && <span className="text-xl font-semibold text-emerald-100">{t.name}</span>}
                   </button>
                 );

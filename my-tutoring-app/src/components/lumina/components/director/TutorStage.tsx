@@ -189,7 +189,7 @@ export const TutorStage: React.FC<{
       style={{ aspectRatio: frame.ratio, background: 'radial-gradient(110% 100% at 50% 45%,#0e1830,#0b1224 70%)' }}>
       <div className="absolute inset-0 cursor-pointer select-none" onPointerDown={tap}
         style={{ transform, transformOrigin: '0 0', transition: 'transform 0.9s cubic-bezier(0.22, 0.9, 0.3, 1)' }}>
-        <img ref={pictureRef} src={`/views/${whole.file}`} alt={whole.says} draggable={false} className="absolute" style={frame.box} />
+        <img ref={pictureRef} data-board-thing={thing} src={`/views/${whole.file}`} alt={whole.says} draggable={false} className="absolute" style={frame.box} />
         {/* Lit parts: the part's own shape, glowing over the drawing. */}
         {map && labels.map((l, k) => (
           <div key={l.name} aria-hidden="true" data-stage-lit={lit.has(l.name) ? l.name : undefined}
