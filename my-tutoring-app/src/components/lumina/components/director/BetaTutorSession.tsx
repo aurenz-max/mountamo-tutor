@@ -355,6 +355,8 @@ export const BetaTutorSession: React.FC<{
   const boardAt = useRef(Date.now());
   const handMoved = useRef(0);
   const words = useRef<string | null>(null);
+  /** Her line on leaving the drawing, while she says it: the board changes with it. */
+  const leaving = useRef<Promise<void> | null>(null);
   /** The tutor agent's stay-or-go for the board as it is now; a plain rule when it does not answer. */
   const stayOrGo = async (objective: string, about: string, left: string[], quietMs: number, asked?: string, next?: string): Promise<LeaveChoice> => {
     const t0 = Date.now();
@@ -397,7 +399,7 @@ export const BetaTutorSession: React.FC<{
     if (shownRef.current) { await say(bridge || 'Let\'s look at this together!'); shownRef.current = null; setShown(null); }
     did.current = [];
     boardAt.current = Date.now();
-    let actAt = Date.now(), askedAt = 0, unspoken = '';
+    let actAt = Date.now(), askedAt = 0;
     const partsLeft = () => (board.show === 'parts' ? board.parts.filter(p => !did.current.some(d => d.includes(p))) : []);
     const partNamed = (name?: string) => (name && board.show === 'parts' ? board.parts.find(p => p.toLowerCase() === name.toLowerCase()) ?? null : null);
     const pause = async (ms: number) => {
@@ -434,7 +436,7 @@ export const BetaTutorSession: React.FC<{
         const choice = await stayOrGo(objective, boardWords(board), partsLeft(), 0, find ? `tap the ${find}` : undefined, ripe?.piece && ripe.piece !== 'none' ? ripe.piece.pick.title : undefined);
         actAt = Date.now();
         if (tapped.current) continue;
-        if (choice.move === 'go' && ripe) { await say(choice.say, undefined, true); unspoken = tapped.current ?? ''; break; }
+        if (choice.move === 'go' && ripe) { leaving.current = say(choice.say, undefined, true); break; }
         if (choice.say) { finding.current = partNamed(choice.find) ?? finding.current; await say(choice.say, undefined, true); actAt = Date.now(); }
         continue;
       }
@@ -446,7 +448,7 @@ export const BetaTutorSession: React.FC<{
         askedAt = Date.now();
         // The child did something meanwhile: that comes first, and the question is asked again after it.
         if (!choice || tapped.current || words.current) { askedAt = 0; continue; }
-        if (choice.move === 'go') { await say(choice.say); unspoken = tapped.current ?? ''; break; }
+        if (choice.move === 'go') { leaving.current = say(choice.say); break; }
         if (choice.say) { finding.current = partNamed(choice.find); await say(choice.say); actAt = Date.now(); await pause(EXPLORE_MS); continue; }
       }
       // While it is being made, or while the tutor stays: Pip's next line from the board, once the child is not busy.
@@ -469,8 +471,6 @@ export const BetaTutorSession: React.FC<{
         await pause(next.about ? 300 : EXPLORE_MS);
       } else await pause(700);
     }
-    // A tap during her closing line is still answered before the board changes.
-    if (unspoken) { tapped.current = null; await say(tapLine(board, unspoken) ?? undefined); }
     setAbout(null);
     finding.current = null;
     return piece;
@@ -538,14 +538,18 @@ export const BetaTutorSession: React.FC<{
         bridge = '';
         if (!liveRef.current) return;
         if (!piece || piece === 'none') {
+          leaving.current = null;
           log('no-piece', { objective: run.objective.id, why: piece === 'none' ? 'nothing on the menu teaches it' : 'pick or build failed' });
           setRunsBoth(runsRef.current.map(r => (r.objective.id === run.objective.id ? { ...r, status: 'moved_on' } : r)));
           continue;
         }
         const { pick, section, item } = piece;
         // The board changes as Pip says what comes next: said over the old one, the child looked at a finished thing for five seconds.
-        const brought = say(pick.bring);
-        for (const t = Date.now(); pick.bring && !aiRef.current.isAudioPlaying && Date.now() - t < VOICE_ON_MS;) await wait(40);
+        // Leaving the drawing, her closing line is that line: a second one after it kept the child waiting six seconds (lab, 12-28).
+        const brought = leaving.current ?? say(pick.bring);
+        const voiced = Boolean(leaving.current || pick.bring);
+        leaving.current = null;
+        for (const t = Date.now(); voiced && !aiRef.current.isAudioPlaying && Date.now() - t < VOICE_ON_MS;) await wait(40);
         if (!liveRef.current) return;
         log('show', { piece: section.instanceId, objective: run.objective.id });
         remember(`Done in this lesson: ${pick.componentId}/${pick.evalMode}`);
