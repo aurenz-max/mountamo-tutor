@@ -87,13 +87,14 @@ const questions = (line: string) => (line.match(/\?/g) ?? []).length;
 /** Words for the app, the screen or the plan itself: said aloud, they are the "instructions read out" failure. */
 const STAGE = /\b(activity|section|screen|click|scroll|instruction|liveRuntime|howToTeach|task says|the app|tool)\b|\[|\]|_/i;
 /** Praise in a miss line, or a verdict in a teaching line. */
-const PRAISE = /\b(great job|good job|well done|you got it|that's right|correct|yes|perfect|exactly)\b/i;
+export const PRAISE = /\b(great job|good job|well done|you got it|that's right|correct|yes|perfect|exactly)\b/i;
 
 /** Every way a line breaks the rules, in plain words. Empty when it is fine. */
-export function lineProblems(line: unknown, label: string, opts: { question?: 'none' | 'one' | 'any'; praise?: boolean } = {}): string[] {
+export function lineProblems(line: unknown, label: string, opts: { question?: 'none' | 'one' | 'any'; praise?: boolean; max?: number } = {}): string[] {
+  const max = opts.max ?? MAX_WORDS;
   if (typeof line !== 'string' || !line.trim()) return [`${label} is empty`];
   const out: string[] = [];
-  if (words(line) > MAX_WORDS) out.push(`${label} has ${words(line)} words; at most ${MAX_WORDS}`);
+  if (words(line) > max) out.push(`${label} has ${words(line)} words; at most ${max}`);
   const q = questions(line);
   if (opts.question === 'none' && q) out.push(`${label} must not ask a question`);
   if (opts.question === 'one' && q !== 1) out.push(`${label} must end with exactly one question`);

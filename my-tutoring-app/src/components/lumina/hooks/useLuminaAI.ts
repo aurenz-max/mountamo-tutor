@@ -259,7 +259,7 @@ export function useLuminaAI({
     // A real help-button tap may hide its protocol cue from chat while still
     // claiming focus. Background lifecycle messages must leave activate unset.
     if (!options?.silent || options.activate) ensureActive();
-    contextRef.current.sendText(text, options);
+    contextRef.current.sendText(text, { ...options, from: stableInstanceIdRef.current });
   }, [ensureActive]);
 
   // Wrapped requestHint with implicit activation
