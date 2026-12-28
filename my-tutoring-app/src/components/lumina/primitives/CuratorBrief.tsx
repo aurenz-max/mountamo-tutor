@@ -26,7 +26,7 @@ import type { PictureRequest } from '../service/pictures/look';
 import { PipDock, PipWorkspace, useRunnerPip } from '../pip/WorkspacePip';
 import { withWorkspaceOnly } from '../components/live-activity/runtime/withTeachingWorkspace';
 import { useTeachingSurface } from '../components/live-activity/runtime/useTeachingSurface';
-import { BRIEF_START_EVENT, briefCaptions, briefSteps, briefWonders, isPreReaderGrade, teachingScene, WONDER_ACCENTS, type PictureState }
+import { BRIEF_START_EVENT, BRIEF_WONDER_EVENT, briefCaptions, briefSteps, briefWonders, isPreReaderGrade, teachingScene, WONDER_ACCENTS, type PictureState }
   from './curatorBriefWorkspace';
 import {
   LuminaBadge, LuminaButton, LuminaCard, LuminaPanel,
@@ -147,6 +147,7 @@ const CuratorBriefSurface: React.FC<CuratorBriefProps> = ({ data, className = ''
     setPicked(i);
     // A pre-reader cannot read what they tapped: the tutor hears it as host facts.
     surface.learnerOpened(`"I wonder" choice ${i + 1}, which says: ${wonders[i].text}`);
+    window.dispatchEvent(new CustomEvent(BRIEF_WONDER_EVENT, { detail: { instanceId, text: wonders[i].text } }));
   };
 
   const start = () => {

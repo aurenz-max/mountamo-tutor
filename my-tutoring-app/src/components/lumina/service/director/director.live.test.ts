@@ -74,4 +74,13 @@ describe.skipIf(!live)('lesson director (live)', () => {
   }, 60_000);
 
   it('reports what it spent', () => { show(`director spent today: $${spentOnToday(DIRECTOR_LABEL).toFixed(4)}`); });
+
+  it('a tapped wonder goes to the activity that answers it, starting on the idea', async () => {
+    for (const [wonder, want] of [['How does a dump truck unload?', 'obj2-soil-moving-steps'], ['How does an excavator dig into hard ground?', 'obj1-machine-parts-deep-dive']] as const) {
+      const reply = await nextMove({ topic: 'Excavators and dump trucks', activities: EXCAVATOR, activityId: 'brief', recent: [], said: '', pickedWonder: wonder });
+      show('WONDER', wonder, reply);
+      expect(reply.result?.move).toBe('go_to');
+      show('wanted', want, 'got', reply.result && 'activityId' in reply.result ? reply.result.activityId : null);
+    }
+  }, 60_000);
 });

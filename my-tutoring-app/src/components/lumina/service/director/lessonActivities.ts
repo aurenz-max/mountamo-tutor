@@ -38,6 +38,8 @@ export function directorActivities(sections: LessonSection[], hasTask: (kind: st
   return sections.map(s => {
     const data = (s.data ?? {}) as Record<string, unknown>;
     const title = String(s.title || data.title || s.componentId);
-    return { id: s.instanceId, kind: s.componentId, title, content: activityWords(data), task: hasTask(s.componentId) };
+    // The opening's "I wonder" cards are its task: the child taps the one they wonder about, and the lesson goes there.
+    const wonders = s.componentId === 'curator-brief' && Array.isArray(data.wonders) && data.wonders.length > 0;
+    return { id: s.instanceId, kind: s.componentId, title, content: activityWords(data), task: wonders || hasTask(s.componentId) };
   });
 }

@@ -141,8 +141,9 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
   // Parent cards (caregiver blocks, item 12) ride BEHIND the rails on the K
   // stage: the stage skips them and they appear here once the child finishes.
   // The scroll layout renders them inline — assembly already put them last.
-  // The lesson director runs the one-at-a-time stage (pre-readers), decided once when the lesson opens.
-  const [directed] = React.useState(() => stageActive && directorWanted());
+  // The lesson director runs every lesson, in either layout, unless switched off (decided once, as the session opens).
+  // It used to need the one-at-a-time stage, and the stage was not yet known on the first render, so a lesson ran without it (12-28).
+  const [directed] = React.useState(() => directorWanted());
 
   const parentCards = React.useMemo(
     () => (exhibit.orderedComponents || []).filter((c) => c.audience === 'caregiver'),
