@@ -18,7 +18,11 @@ import { getPrimitive } from '../../config/primitiveRegistry';
 import type { OrderedComponent } from '../../types';
 import { isSectionDone } from '../../utils/sectionDone';
 import { directorActivities } from '../../service/director/lessonActivities';
-import { startRunner, step, type BoardView, type RunnerAction, type RunnerEvent } from '../../service/director/runner';
+import { startRunner, step, type BoardView, type RunnerAction, type RunnerEvent, type StageView } from '../../service/director/runner';
+import { lessonStage, stagePart } from '../../service/director/stage';
+import { briefWonders } from '../../primitives/curatorBriefWorkspace';
+import type { IntroBriefingData } from '../../types';
+import { TutorStage, type StageCard } from './TutorStage';
 import { plainTiles, type DirectorMove, type LessonPlan, type MapTile } from '../../service/director/plan';
 import type { PartBox } from '../../service/director/partBoxes';
 import { BRIEF_START_EVENT, BRIEF_WONDER_EVENT } from '../../primitives/curatorBriefWorkspace';
@@ -144,12 +148,15 @@ export const TutorSession: React.FC<{
     [sections],
   );
   const opening = activities.find(a => a.kind === 'curator-brief');
+  // One drawing of the lesson's thing that stays on the board, when the library has one with parts (Chris, 12-28).
+  const stage = useMemo(() => (stageWanted() ? lessonStage(topic) : null), [topic]);
 
   const aiRef = useRef(ai); aiRef.current = ai;
-  const stateRef = useRef(startRunner(activities));
+  const stateRef = useRef(startRunner(activities, stage));
   const recentRef = useRef<string[]>([]);
   const [ring, setRing] = useState<Ring | null>(null);
-  const [board, setBoard] = useState<BoardView>(opening ? { show: 'opening', focus: 'picture' } : { show: 'map', lit: null });
+  const [board, setBoard] = useState<BoardView>(stage ? { show: 'stage', focus: null, glow: [], roadmap: false, cards: false, activity: null }
+    : opening ? { show: 'opening', focus: 'picture' } : { show: 'map', lit: null });
   const [tiles, setTiles] = useState<MapTile[]>([]);
   const [progress, setProgress] = useState<{ tile: number; done: number[] }>({ tile: -1, done: [] });
   const [talking, setTalking] = useState(false);
@@ -276,7 +283,7 @@ export const TutorSession: React.FC<{
   useEffect(() => {
     let live = true;
     const t0 = Date.now();
-    void post<{ result: LessonPlan | null; why?: string; usd?: number; repaired?: string[] }>('/api/lumina/director', { kind: 'prepare', topic, gradeLevel, activities }).then(reply => {
+    void post<{ result: LessonPlan | null; why?: string; usd?: number; repaired?: string[] }>('/api/lumina/director', { kind: 'prepare', topic, gradeLevel, activities, ...(stage ? { stage } : {}) }).then(reply => {
       if (!live) return;
       planRef.current = reply?.result ?? plainPlan(activities);
       planLog.current = { plan: planRef.current, made: reply?.result ? (reply.repaired ? 'director, repaired' : 'director') : `plain (${reply?.why ?? 'no reply'})`,
@@ -313,7 +320,8 @@ export const TutorSession: React.FC<{
   }, [ai.isAudioPlaying, showBoard, spoken]);
 
   // The activity on the board is the one the tutor context and the workspace attend to.
-  const boardActivity = board.show === 'activity' ? board.id : board.show === 'opening' ? opening?.id ?? null : null;
+  const boardActivity = board.show === 'activity' ? board.id : board.show === 'opening' ? opening?.id ?? null
+    : board.show === 'stage' ? board.activity ?? (stateRef.current.index >= 0 ? currentActivity() : opening?.id ?? null) : null;
   const { sessionMode, isConnected, switchPrimitive } = ai;
   useLayoutEffect(() => {
     if (!boardActivity) return;
@@ -367,6 +375,8 @@ export const TutorSession: React.FC<{
   // Taps on the picture: judged in code, never blocked (the activity gets the same tap).
   useEffect(() => {
     const onTap = (e: PointerEvent) => {
+      // A stage judges its own taps, by the part under the finger; an activity's own task keeps its taps.
+      if (stage) return;
       const activityId = currentActivity();
       if (!activityId) return;
       const img = pictureOf(activityId);
@@ -391,6 +401,28 @@ export const TutorSession: React.FC<{
   const tapTile = (index: number) => { log('tile-tapped', { index }); dispatchRef.current({ on: 'tile', index }); };
   const shownTiles = tiles.length ? tiles : [];
 
+  // The stage's words: each stop's title by its part, done stops, and the wonder cards beside their parts.
+  const stagePart_ = (name?: string) => stagePart(stage, name);
+  const doneParts = progress.done.flatMap(i => { const p = stagePart_(shownTiles[i]?.part); return p ? [p] : []; });
+  const briefSection = sections.find(sec => sec.componentId === 'curator-brief');
+  const cards: StageCard[] = briefSection ? briefWonders((briefSection.data ?? {}) as IntroBriefingData).map((w, index) => ({
+    index, text: w.text, part: stagePart_(shownTiles.find(t => t.wonder === index)?.part) })) : [];
+  const onStagePart = (name: string | null) => {
+    const before = stateRef.current;
+    dispatchRef.current({ on: 'part', name });
+    const after = stateRef.current;
+    const asked = stagePart_(before.plan?.activities[before.index]?.points[before.point]?.part);
+    const asking = before.phase === 'ask' || (before.phase === 'answer' && before.after === 'askAgain');
+    log('tap', { part: name, asked: asking ? asked : null,
+      judged: asking && after !== before ? (after.after === 'nextPoint' ? 'right' : 'miss') : after !== before ? 'chose' : 'not asking' });
+  };
+  const onStageCard = (card: StageCard) => {
+    if (!briefSection) return;
+    remember(`Child tapped the card: ${card.text}`);
+    log('picked', { wonder: card.text, index: card.index });
+    dispatchRef.current({ on: 'picked', activityId: briefSection.instanceId, index: card.index, text: card.text });
+  };
+
   return (
     <div className="mx-auto flex w-full max-w-7xl gap-6 px-2 pb-10" data-tutor-session>
       {/* Pip sits beside the board and glows while she talks. */}
@@ -400,7 +432,7 @@ export const TutorSession: React.FC<{
 
       <section className="min-w-0 flex-1">
         {/* The map of the lesson, always in view: where we are, what is done, and a way to go anywhere. */}
-        {shownTiles.length > 1 && board.show !== 'map' && (
+        {shownTiles.length > 1 && board.show !== 'map' && board.show !== 'stage' && (
           <nav className="mb-4 flex flex-wrap gap-2" aria-label="Lesson map">
             {shownTiles.map((t, i) => (
               <button key={i} type="button" onClick={() => tapTile(i)}
@@ -413,9 +445,57 @@ export const TutorSession: React.FC<{
           </nav>
         )}
 
-        <Board board={board} sections={sections} tiles={shownTiles} progress={progress} onTile={tapTile} onDetailItemClick={onDetailItemClick} />
+        {board.show === 'stage' && stage ? (
+          <StageBoard board={board} thing={stage.thing} sections={sections} done={doneParts} cards={cards}
+            onPart={onStagePart} onCard={onStageCard} onDetailItemClick={onDetailItemClick} />
+        ) : (
+          <Board board={board} sections={sections} tiles={shownTiles} progress={progress} onTile={tapTile} onDetailItemClick={onDetailItemClick} />
+        )}
       </section>
       {ring && <PartRing ring={ring} />}
+    </div>
+  );
+};
+
+/** The stage can be switched off to compare: `?stage=off`. */
+function stageWanted(): boolean {
+  if (typeof window === 'undefined') return true;
+  return new URLSearchParams(window.location.search).get('stage') !== 'off';
+}
+
+/**
+ * The board with a stage: the drawing, always; an activity comes in beside it for its own task and goes again when it is
+ * done. The activity shows whole and still (no zoom hops between its pieces), and keeps every tap for itself.
+ */
+const StageBoard: React.FC<{
+  board: StageView;
+  thing: string;
+  sections: OrderedComponent[];
+  done: string[];
+  cards: StageCard[];
+  onPart: (name: string | null) => void;
+  onCard: (card: StageCard) => void;
+  onDetailItemClick?: (item: string) => void;
+}> = ({ board, thing, sections, done, cards, onPart, onCard, onDetailItemClick }) => {
+  const beside = board.activity;
+  // The activities mount once the drawing is up: their pictures are made on first show and hold the browser's few
+  // connections, and the drawing waited behind them for a minute in the lab (12-28).
+  const [ready, setReady] = useState(false);
+  useEffect(() => { const t = setTimeout(() => setReady(true), 6000); return () => clearTimeout(t); }, []);
+  return (
+    <div className="relative flex min-h-[70vh] flex-col gap-4 rounded-3xl border border-white/10 bg-slate-950/40 p-4 backdrop-blur-xl lg:flex-row lg:items-start" data-board="stage">
+      <motion.div layout transition={{ duration: 0.6, ease: [0.22, 0.9, 0.3, 1] }} className={beside ? 'w-full lg:w-2/5' : 'w-full'}>
+        <TutorStage thing={thing} view={board} done={done} cards={cards} onPart={onPart} onCard={onCard} compact={Boolean(beside)} onReady={() => setReady(true)} />
+      </motion.div>
+      {/* Every activity stays mounted, so its work survives; only the one beside the drawing shows. */}
+      <div className={beside ? 'max-h-[75vh] w-full overflow-y-auto lg:w-3/5' : 'hidden'} data-stage-activity={beside ?? ''}>
+        {ready && sections.map((section, i) => (
+          <motion.div key={section.instanceId} initial={false} animate={{ opacity: section.instanceId === beside ? 1 : 0, x: section.instanceId === beside ? 0 : 30 }}
+            transition={{ duration: 0.45 }} style={{ display: section.instanceId === beside ? 'block' : 'none' }}>
+            <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
+          </motion.div>
+        ))}
+      </div>
     </div>
   );
 };

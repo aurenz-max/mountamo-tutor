@@ -116,3 +116,49 @@ describe('tutor session runner', () => {
     expect(r.said().at(-1)).toBe('Okay! Tracks roll on mud.');
   });
 });
+
+describe('tutor session on a stage (one drawing that stays)', () => {
+  const stage = { parts: [{ name: 'Bucket' }, { name: 'Tracks' }, { name: 'Arm' }, { name: 'Cab' }] };
+  const staged: LessonPlan = { ...plan, tiles: [{ ...plan.tiles[0], part: 'Bucket' }, { ...plan.tiles[1], part: 'Arm' }] };
+  const go = () => {
+    let s: RunnerState = startRunner(activities, stage);
+    const all: RunnerAction[] = [];
+    const run = (...events: RunnerEvent[]) => { for (const e of events) { const [n, a] = step(s, e); s = n; all.push(...a); } };
+    return { run, all, get s() { return s; }, said: () => all.flatMap(a => (a.do === 'say' ? [a.line] : [])),
+      boards: () => all.flatMap(a => (a.do === 'say' && a.board ? [a.board] : a.do === 'board' ? [a.view] : [])) };
+  };
+
+  it('never leaves the drawing: the roadmap lights the stops, the cards sit by them, teaching zooms, the ask steps back', () => {
+    const r = go();
+    r.run({ on: 'plan', plan: staged }, { on: 'spoken' }, { on: 'spoken' });
+    expect(r.boards().every(b => b.show === 'stage')).toBe(true);
+    expect(r.boards()[1]).toMatchObject({ glow: ['Bucket', 'Arm'], roadmap: true });
+    expect(r.boards()[2]).toMatchObject({ glow: ['Bucket', 'Arm'], cards: true });
+    r.run({ on: 'part', name: 'Bucket' });
+    expect(r.s.tile).toBe(0);
+    expect(r.all.some(a => a.do === 'findParts')).toBe(false);
+    r.run({ on: 'spoken' });
+    expect(r.boards().at(-1)).toMatchObject({ show: 'stage', focus: 'Bucket', glow: ['Bucket'] });
+    r.run({ on: 'part', name: 'Bucket' });
+    expect(r.s.phase).toBe('teach');
+    r.run({ on: 'spoken' });
+    expect(r.boards().at(-1)).toMatchObject({ show: 'stage', focus: null, glow: [] });
+    expect(r.s.phase).toBe('ask');
+  });
+
+  it('judges by the part under the finger: another part is a miss, the asked part is right, then the activity comes in beside', () => {
+    const r = go();
+    r.run({ on: 'plan', plan: staged }, { on: 'spoken' }, { on: 'spoken' }, { on: 'part', name: 'Bucket' }, { on: 'spoken' }, { on: 'spoken' });
+    r.run({ on: 'part', name: null });
+    expect(r.s.phase).toBe('ask');
+    r.run({ on: 'part', name: 'Cab' });
+    expect(r.said().at(-1)).toBe('Not quite. It has teeth. Can you tap the bucket?');
+    r.run({ on: 'spoken' }, { on: 'part', name: 'Bucket' });
+    expect(r.said().at(-1)).toBe('Yes, the bucket!');
+    r.run({ on: 'spoken' }, { on: 'spoken' }, { on: 'spoken' }, { on: 'part', name: 'Tracks' }, { on: 'spoken' });
+    expect(r.said().at(-1)).toBe('Now you try.');
+    expect(r.boards().at(-1)).toMatchObject({ show: 'stage', activity: 'deep' });
+    r.run({ on: 'spoken' });
+    expect(r.s.phase).toBe('task');
+  });
+});

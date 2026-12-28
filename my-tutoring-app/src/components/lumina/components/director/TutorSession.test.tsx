@@ -85,7 +85,7 @@ afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); });
 const said = () => ai.sendText.mock.calls.map(c => (c[1] as { say: string }).say);
 const boards = () => ai.sendActivityMessage.mock.calls.map(c => c[0] as Record<string, unknown>).filter(e => e.event === 'board').map(e => e.view);
 const flush = async () => { for (let i = 0; i < 6; i++) await act(async () => { await Promise.resolve(); }); };
-const ui = () => <TutorSession sections={sections} topic="Excavators" gradeLevel="K" />;
+const ui = () => <TutorSession sections={sections} topic="Digging work" gradeLevel="K" />;
 async function pipSpeaks(rerender: () => void) {
   ai.isAudioPlaying = true; rerender(); await flush();
   ai.isAudioPlaying = false; rerender();
@@ -101,7 +101,7 @@ describe('TutorSession', () => {
     const { rerender, container } = render(ui());
     const again = () => rerender(ui());
     await flush();
-    expect(said()[0]).toBe("Hi, I'm Pip! Today we're learning about Excavators.");
+    expect(said()[0]).toBe("Hi, I'm Pip! Today we're learning about Digging work.");
     await pipSpeaks(again);
     expect(said()[1]).toBe("We'll meet the digger, then load a truck.");
     await pipSpeaks(again);
