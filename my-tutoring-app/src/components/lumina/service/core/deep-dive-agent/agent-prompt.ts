@@ -60,7 +60,7 @@ ${bounds.sections[0]}-${bounds.sections[1]} sections of ${bounds.perSection[0]}-
 ## Lesson shape
 Code drew these shapes for this run. Choose the one that best fits the topic and the job, and build the arc it describes. If none fits, choose "own" and describe your arc in plan_lesson.
 ${input.shapes.map((s) => `- ${s.id}: ${s.move} Fits: ${s.fits}. Opens with: ${s.opens.join(' or ')}.`).join('\n')}
-The shape sets how the lesson opens and moves; the outline sets what it covers. Code checks that the first block, or the block right after a hero image, is one the chosen shape opens with. Start with a hero image (write_hero_image) whenever the topic is something a student can picture: an animal, a plant, a place, a machine, a person, an event. Leave it out only when there is nothing to picture, such as an abstract math rule.
+The shape sets how the lesson opens and moves; the outline sets what it covers. Code checks that the first block, or the block right after a hero image, is one the chosen shape opens with. ${input.preReader ? 'This student cannot read, and sees no painted pictures and no drawings of your own: there is no hero image, no diagram, no figurePrompt and no svg. Show with the code-drawn displays and embedded displays only.' : 'Start with a hero image (write_hero_image) whenever the topic is something a student can picture: an animal, a plant, a place, a machine, a person, an event. Leave it out only when there is nothing to picture, such as an abstract math rule.'}
 ${input.templateHint ? `\n${input.templateHint}\n` : ''}
 ## Pictures
 A lesson that only tells is weaker than one that shows. Wherever seeing something would teach an idea, show it, and pick the kind of picture that shows it best:

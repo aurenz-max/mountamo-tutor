@@ -114,7 +114,7 @@ export function isPreReaderAudience(gradeLevel: string): boolean {
 function getPreReaderGuidance(): string {
   return `## AUDIENCE: PRE-READER (Kindergarten)
 These students CANNOT READ YET. The AI tutor reads everything aloud; pictures carry the meaning.
-- ONLY use these block types: hero-image, key-facts, prose, pull-quote, multiple-choice, diagram (explore), mini-sim.
+- ONLY use these block types: key-facts, prose, pull-quote, multiple-choice, mini-sim. No hero-image or diagram: a pre-reader sees no painted pictures.
 - NEVER use: fill-in-blank, data-table, timeline, compare-contrast, perspectives, hypothesis-lab. These demand reading.
 - 4-6 blocks total. Layout: stack.
 - key-facts: each fact ONE short sentence; the emoji icon must visually depict the fact.
@@ -612,7 +612,8 @@ async function generateProse(
   layout?: 'flow' | 'masonry' | 'columns';
   reveal?: boolean;
 }> {
-  const wantsFigure = /figure|image|illustration|picture|visual/i.test(brief);
+  // A pre-reader gets no painted figure: only our library drawings (Chris, 2026-12-28: "image library only please").
+  const wantsFigure = !isPreReaderAudience(gradeLevel) && /figure|image|illustration|picture|visual/i.test(brief);
   const wantsMasonry = /masonry/i.test(brief);
   const wantsColumns = /columns?\s+layout/i.test(brief);
   const wantsReveal = /reveal\s+anim/i.test(brief);
@@ -1833,7 +1834,8 @@ export async function generateDeepDive(
   // text-gated block types the components cannot render for a non-reader —
   // whether the orchestrator slipped or a template slotted them in.
   if (isPreReaderAudience(gradeLevel)) {
-    const PRE_READER_BLOCKED = new Set(['fill-in-blank', 'data-table', 'timeline', 'compare-contrast', 'perspectives', 'hypothesis-lab']);
+    // hero-image and diagram are the image model's paintings: a pre-reader sees only our library drawings (Chris, 2026-12-28).
+    const PRE_READER_BLOCKED = new Set(['fill-in-blank', 'data-table', 'timeline', 'compare-contrast', 'perspectives', 'hypothesis-lab', 'hero-image', 'diagram']);
     const before = plan.blocks.length;
     plan.blocks = plan.blocks.filter((b) => !PRE_READER_BLOCKED.has(b.blockType));
     if (plan.blocks.length < before) {
@@ -1930,7 +1932,7 @@ export type DeepDiveFollowUpResult =
 
 /** Blocks a follow-up may use: explanation and display first, at most one self-check. */
 const FOLLOW_UP_TYPES = ['key-facts', 'prose', 'diagram', 'data-table', 'compare-contrast', 'timeline', 'mini-sim', 'multiple-choice', 'drawer'] as const;
-const PRE_READER_FOLLOW_UP_TYPES = new Set<string>(['key-facts', 'prose', 'diagram', 'mini-sim', 'multiple-choice']);
+const PRE_READER_FOLLOW_UP_TYPES = new Set<string>(['key-facts', 'prose', 'mini-sim', 'multiple-choice']);
 
 interface FollowUpPlan {
   onTopic: boolean;
@@ -1987,7 +1989,7 @@ Plan new sections that answer this question for this student.
 - Do not repeat a section already on screen; build on it.
 - Every brief must stand alone: name the topic, the grade, and what to show.
 - reply: one sentence the tutor says as the new sections appear, naming what they will look at ("Good question - let us look at what happens inside a leaf in autumn."). It never gives the answer: the sections teach it, and a self-check may ask it. Never state the answer to an unanswered check.
-${preReader ? '- The student CANNOT READ. Use only key-facts, prose, diagram, mini-sim, multiple-choice; keep every text very short.\n'
+${preReader ? '- The student CANNOT READ. Use only key-facts, prose, mini-sim, multiple-choice; keep every text very short.\n'
     : `- A "drawer" block is an interactive display from the lesson catalog; set drawerId and say in brief what it must show. Use one when the question has that display's shape:\n${drawerMenu(false).map((d) => `  - ${drawerMenuLine(d)}`).join('\n')}\n`}`;
 }
 

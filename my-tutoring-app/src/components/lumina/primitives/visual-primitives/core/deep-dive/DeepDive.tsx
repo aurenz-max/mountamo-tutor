@@ -24,6 +24,7 @@ import type { TeachingEvaluationResult } from '../../../../components/live-activ
 import { withWorkspaceOnly } from '../../../../components/live-activity/runtime/withTeachingWorkspace';
 import { useWorkspaceProgressFor } from '../../../../components/live-activity/runtime/useWorkspaceProgress';
 import { deepDiveBoss } from './deepDive.boss';
+import { DeepDiveWalk, isWalk } from './DeepDiveWalk';
 import { POSE_TASK, poseTask } from '../../../../components/live-activity/runtime/contract';
 import { deepDiveItems, deepDiveSectionAsk, isEvaluableBlock, sectionScene, sectionsLeft, workspaceScene, choiceOf, deepDiveMiss, type DeepDiveView } from './deepDiveWorkspace';
 
@@ -646,6 +647,9 @@ const DeepDiveSurface: React.FC<DeepDiveProps> = ({ data, className, runtimePlan
   );
 };
 
-const DeepDive = withWorkspaceOnly<DeepDiveProps>('deep-dive', DeepDiveSurface, props => props.data.title);
+/** A pre-reader's walk on a library drawing, or the lesson of sections and checks. */
+const DeepDiveChosen: React.FC<DeepDiveProps> = props => (isWalk(props.data) ? <DeepDiveWalk {...props} /> : <DeepDiveSurface {...props} />);
+
+const DeepDive = withWorkspaceOnly<DeepDiveProps>('deep-dive', DeepDiveChosen, props => props.data.title);
 
 export default DeepDive;
