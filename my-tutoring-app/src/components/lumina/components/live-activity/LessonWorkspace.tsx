@@ -40,10 +40,20 @@ const Context = createContext<LessonWorkspaceContextValue | null>(null);
 export const useLessonWorkspace = () => useContext(Context);
 
 /** Normal lesson entry. Primitives submit through the existing evaluation provider. */
-export function LessonWorkspaceProvider({ exhibit, children }: { exhibit: ExhibitData; children: React.ReactNode }) {
+export function LessonWorkspaceProvider({ exhibit, growing = false, children }: {
+  exhibit: ExhibitData;
+  /** The lesson grows while it runs (the beta tutor session adds a piece at a time): one runtime serves it all. */
+  growing?: boolean;
+  children: React.ReactNode;
+}) {
   const items = useMemo(() => lessonWorkspaceItems(exhibit), [exhibit]);
-  const demonstrationContext = useMemo(() => lessonDemonstrationContext(exhibit), [exhibit]);
-  return <WorkspaceHostProvider scope="lesson" items={items} demonstrationContext={demonstrationContext}
+  const exhibitRef = useRef(exhibit); exhibitRef.current = exhibit;
+  const demonstrationContext = useMemo(
+    () => (growing ? (instanceId: string) => lessonDemonstrationContext(exhibitRef.current)(instanceId) : lessonDemonstrationContext(exhibit)),
+    // A growing lesson keeps one reader of the newest exhibit, so the runtime is not rebuilt as pieces arrive.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [growing ? null : exhibit, growing]);
+  return <WorkspaceHostProvider scope="lesson" items={items} demonstrationContext={demonstrationContext} stable={growing}
     initialActiveId={exhibit.orderedComponents?.find(s => s.audience !== 'caregiver')?.instanceId ?? null}>{children}</WorkspaceHostProvider>;
 }
 
@@ -52,13 +62,17 @@ export function LessonWorkspaceProvider({ exhibit, children }: { exhibit: Exhibi
  * binds; Pulse passes its one current item and remounts the scope per item. With no bound
  * item the provider carries no runtime, so every primitive keeps its ordinary path.
  */
-export function WorkspaceHostProvider({ scope, items, initialActiveId, demonstrationContext, children }: {
+export function WorkspaceHostProvider({ scope, items, initialActiveId, demonstrationContext, stable = false, children }: {
   scope: string; items: Map<string, LessonWorkspaceItem>; initialActiveId: string | null;
-  demonstrationContext?: (instanceId: string) => DemonstrationContext | null; children: React.ReactNode;
+  demonstrationContext?: (instanceId: string) => DemonstrationContext | null;
+  /** Items are added while the session runs: keep one runtime, and serve it from the start even with none yet. */
+  stable?: boolean;
+  children: React.ReactNode;
 }) {
   const runtime = useMemo(() => new LiveLessonRuntime(`${scope}-${crypto.randomUUID()}`,
     { maxSupportLevel: 3, allowAnswerExposure: true, allowSupportArtifacts: false, allowDemonstrations: !!demonstrationContext }),
-    [scope, items, demonstrationContext]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    stable ? [scope, demonstrationContext] : [scope, items, demonstrationContext]);
   const [activeId, setActiveId] = useState<string | null>(initialActiveId);
   const handler = useRef<(event: Record<string, any>) => void>(() => {});
   const onEvent = useCallback((event: Record<string, any>) => handler.current(event), []);
@@ -67,7 +81,7 @@ export function WorkspaceHostProvider({ scope, items, initialActiveId, demonstra
   const value = useMemo(() => ({ runtime, items, activeId, focus: setActiveId, learnerProgress, demonstrationContext }),
     [runtime, items, activeId, learnerProgress, demonstrationContext]);
   return <Context.Provider value={value}>
-    <LuminaAIProvider liveLessonRuntime={items.size ? runtime : undefined} onActivityEvent={onEvent}>
+    <LuminaAIProvider liveLessonRuntime={items.size || stable ? runtime : undefined} onActivityEvent={onEvent}>
       <LessonWorkspaceBridge handler={handler} progress={progress} />{children}
     </LuminaAIProvider>
   </Context.Provider>;

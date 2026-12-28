@@ -40,7 +40,7 @@ export default function TutorSessionLab() {
 }
 
 /** Pip's voice, stood in: each line shows as a caption and plays for about a third of a second a word. */
-function StandInVoice({ children }: { children: React.ReactNode }) {
+export function StandInVoice({ children }: { children: React.ReactNode }) {
   const [playing, setPlaying] = useState(false);
   const [captions, setCaptions] = useState<string[]>([]);
   const [active, setActive] = useState<string | null>(null);

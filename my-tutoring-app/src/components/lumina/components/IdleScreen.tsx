@@ -406,6 +406,17 @@ export const IdleScreen: React.FC<IdleScreenProps> = ({
                   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path></svg>
                 </button>
               </div>
+              {/* The beta tutor session: the tutor builds the lesson a piece at a time as it teaches (sessionShape 'tutor'). */}
+              <button
+                type="button"
+                onClick={() => { if (topic.trim()) onGenerate({ topic, gradeLevel, sessionShape: 'tutor' }); }}
+                disabled={!topic.trim()}
+                data-tutor-beta-start
+                className="mt-3 inline-flex items-center gap-2 rounded-full border border-cyan-300/30 bg-cyan-400/10 px-4 py-1.5 text-sm text-cyan-100 transition-colors hover:bg-cyan-400/20 disabled:opacity-40"
+              >
+                Try the beta tutor
+                <span className="rounded-full bg-cyan-300/20 px-2 text-xs uppercase tracking-wide">beta</span>
+              </button>
             </form>
           ) : (
             <button
