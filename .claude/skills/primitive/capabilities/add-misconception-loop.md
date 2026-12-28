@@ -61,7 +61,7 @@ tier and explicit anchors — never the meaning of an observation.
 | Store and delivery limits | `backend/app/services/learning_observations.py` |
 | Worked consumer to copy | `service/math/areaModelRemediation.ts`, `primitives/visual-primitives/math/areaModelEvidence.ts`, `service/math/generate-area-model.ts` |
 | Identity and resolution policy | `docs/PRD_MISCONCEPTION_LOOP.md` |
-| Current status and residual work | `my-tutoring-app/qa/di/BACKLOG.md` item 18, `WORKSTREAMS.md` |
+| Current status and residual work | `my-tutoring-app/qa/di/BACKLOG.md` item 18 |
 
 ## When to use
 
@@ -87,7 +87,7 @@ implementation status, real-probe status, residual. Build one representative
 per new interaction family and verify it before repeating the pattern
 ([[worked-primitives-self-select]]). Continue independent items when one lacks a
 legal move. Do not spawn subagents unless the user asks; route unfinished
-items to the owning queue with this skill named (`/pm`). Missing evidence or a
+items to the owning queue with this skill named. Missing evidence or a
 missing move is additional work, never a reason to ship a nominal adaptation.
 Preserve unrelated working-tree changes.
 
@@ -299,7 +299,7 @@ attempts, competencies or calibration.
 1. Dated report in `my-tutoring-app/qa/misconception/<id>-<date>.md`: what was broken,
    what was built, verification tables, failed runs and what each showed, rates,
    limits, residual, and the production/test/probe line ratio.
-2. `qa/di/BACKLOG.md` item 18 entry and the `WORKSTREAMS.md` row, same slice
+2. `qa/di/BACKLOG.md` item 18 entry, same slice
    ([[pm-function]]); findings outside this skill go to `qa/EVAL_TRACKER.md` with
    their executor.
 3. `qa/HUMAN-CHECKS.md` row for browser/microphone acceptance and teaching

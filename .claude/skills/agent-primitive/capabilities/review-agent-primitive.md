@@ -128,7 +128,7 @@ Give each item a verdict: **PASS**, **CHANGE** (state the edit: file, what goes,
 
 One table per primitive: `# | item | verdict | change`. Then:
 - **Next executor:** `/agent-primitive <id>` for the build, `/add-live-tutor-tools <id>` for tutor mechanics, `/eval-test eval-fix`
-  for content. If the user asked for the fix in the same request, run the executor yourself; otherwise queue it (`/pm`).
+  for content. If the user asked for the fix in the same request, run the executor yourself; otherwise queue it.
 - **Framework gaps:** a lesson that lives only in one primitive, or only as a sentence in a skill. **A lesson is closed
   when it is a kit stage or a guard** (USER 2026-11-08). Name the stage or guard it should become.
 

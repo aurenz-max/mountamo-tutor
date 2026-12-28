@@ -250,7 +250,6 @@ As of 2026-12-28. Pull requests are on GitHub; the next phase is in [`DESIGN_PRI
 | [`PRINCIPLES.md`](PRINCIPLES.md) | Chris's feedback on single activities as rules, with where each applies and what is still open |
 | [`CLAUDE.md`](CLAUDE.md) | How to work in this repository: rulings, commands, gates, verification |
 | [`my-tutoring-app/src/components/lumina/CLAUDE.md`](my-tutoring-app/src/components/lumina/CLAUDE.md) | UI kit rules |
-| [`WORKSTREAMS.md`](WORKSTREAMS.md) | The older work queues |
 
 ## License
 

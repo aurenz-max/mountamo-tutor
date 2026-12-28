@@ -219,8 +219,8 @@ in a `/loop`:
   `/curriculum-lumina-audit`).
 - **Principle sweeps:** the "Sweep" line of each principle in `PRINCIPLES.md`; measure with
   `my-tutoring-app/scripts/principles-scan.mjs` (free).
-- **Everything else:** `WORKSTREAMS.md` indexes the older queues; `/pm` reconciles it. Queues are authority over that
-  file, and that file over memory.
+- **Everything else:** the owning queue under `my-tutoring-app/qa/<lane>/` is the authority for its lane, over memory.
+  `WORKSTREAMS.md` and `/pm` were retired on 2026-12-28; `git log -- WORKSTREAMS.md` holds the old index.
 
 A new finding goes into the owning backlog or queue with its executor skill named. Fix it inline only when it is the
 active task.

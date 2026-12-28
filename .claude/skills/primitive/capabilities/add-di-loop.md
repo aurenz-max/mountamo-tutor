@@ -426,7 +426,7 @@ Add a focused `<primitive>Modes.test.ts` (or the shared migration suite while sw
 
 ## Step 8 — close the slice (PM discipline)
 
-Dated block in `qa/di/BACKLOG.md` — **item 16 for literacy, item 18 for math** (files, deletions, findings, gates, probe words). **HUMAN-CHECKS row** with per-mode wrong answers to say — *re-grep the register immediately before filing; concurrent sessions in this lane are normal and IDs move.* Update the WORKSTREAMS row. Report honestly: the machine gates prove the pack, the headless drive proves the judge's SEMANTICS, and **only a mic run proves the LOOP a child is actually in** — "shipped, semantics green on N items, mic row #N" — and never mark the port verified yourself. A drive that answers everything correctly does not advance anything: the criteria say answer WRONG on purpose, which is why step 7.4 does it by construction.
+Dated block in `qa/di/BACKLOG.md` — **item 16 for literacy, item 18 for math** (files, deletions, findings, gates, probe words). **HUMAN-CHECKS row** with per-mode wrong answers to say — *re-grep the register immediately before filing; concurrent sessions in this lane are normal and IDs move.* Report honestly: the machine gates prove the pack, the headless drive proves the judge's SEMANTICS, and **only a mic run proves the LOOP a child is actually in** — "shipped, semantics green on N items, mic row #N" — and never mark the port verified yourself. A drive that answers everything correctly does not advance anything: the criteria say answer WRONG on purpose, which is why step 7.4 does it by construction.
 
 ## Standing doctrine (ruled; carry, don't re-derive)
 
