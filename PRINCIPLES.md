@@ -4,8 +4,10 @@ Chris gives feedback on one activity, canvas, picture or lesson at a time. Each 
 applies to every activity, canvas, native primitive, picture, play day and tutor behaviour it fits, not only the
 example he named (USER 2026-12-26: "it takes it one single direction but does not generalize").
 
-This file is the one list. `CLAUDE.md` carries one line per principle; this file holds his words, where each applies,
-how it is enforced and how far the sweep has got. Skills link here instead of restating a principle.
+This file is the one list for single activities, canvases, pictures and Pip's lines. `CLAUDE.md` carries one line per
+principle; this file holds his words, where each applies, how it is enforced and how far the sweep has got. Skills link
+here instead of restating a principle. The session as a whole (the tutor drives, one stage, real taps, building piece
+by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
 
 ## How to use this file
 

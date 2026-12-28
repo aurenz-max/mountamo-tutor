@@ -174,7 +174,7 @@ the 14b and 14f edits safe. The wishlist was the part manufacturing backlog.
 
 **If a derivation surfaces genuine unmet demand** (a WRONG-PRIMITIVE verdict naming
 this primitive as the near-fit, a band the curriculum demands but the primitive floors
-out), that is a **`/pm` discovery-routing decision, not a contract artifact**: it goes
+out), that is a **queue-routing decision, not a contract artifact**: it goes
 to the owning queue only if it clears the demand gate (routes in a census, or is a
 rule-#1 violation, or is field-reported) and is otherwise archived. Recording it here
 puts it in a doc no queue owns, where it accrues silently.
@@ -213,10 +213,10 @@ Write the check report to `qa/primitive-contracts/<id>-check-<YYYY-MM-DD>.md`.
 ### Phase 5 — Register & close the loop
 
 New/updated contract → row in `qa/primitive-contracts/BACKLOG.md` moves to Done with
-date + evidence. Whoever closes a `--check` also updates the contract changelog. `/pm`
-treats `derived_at` older than the newest census as staleness. Consolidation (merging
+date + evidence. Whoever closes a `--check` also updates the contract changelog. A
+`derived_at` older than the newest census means the contract is stale. Consolidation (merging
 band-gates back together, retiring variants with no consumers in the authored map or
-calibration data) is a deliberate scheduled pass proposed through `/pm`, never a
+calibration data) is a deliberate scheduled pass proposed to Chris, never a
 side effect of an edit.
 
 ## Contract doc template
@@ -269,7 +269,7 @@ side effect of an edit.
 - **Contracts are derived, not authored wishes.** Never write an R-requirement no
   consumer demands. Every line traces to evidence, and a contract records only what
   must stay true — **not** what the primitive should become. Improvement ideas belong
-  to a queue that owns them (via `/pm` discovery routing, subject to the demand gate),
+  to a queue that owns them (subject to the demand gate),
   never to this doc; see the removed Phase 2b for why.
 - **Never feed contracts forward into curriculum data.** The reverse index is edit-time
   tooling. Writing primitive hints into subskills recreates the maintenance treadmill

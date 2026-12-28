@@ -89,7 +89,7 @@ Give each item a verdict: **PASS**, **CHANGE** (state the edit: file, what goes,
 One table per primitive: `# | item | verdict | change`. Then:
 - **Next executor:** `/add-live-tutor-tools <id>` for wiring, `/add-support-tiers <id>` for levers, `/eval-test eval-fix` for
   content. If the user asked for the fix in the same request, run the executor yourself; otherwise queue it in the
-  owning register (`/pm`).
+  owning register.
 - **Framework gaps:** a check that should be in `boss.test.ts` and is not, or a preset or lever type that two
   families need. Fix these in the framework, not in a primitive (USER 09-29: close findings at their class).
 

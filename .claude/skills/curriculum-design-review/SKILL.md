@@ -112,8 +112,8 @@ level 1 as coverage.
 ## 6. Report and queue
 
 Write `REPORT.md`: the score, one row per subskill (ID, action in six words, route, primitive or canvas id, level),
-what the user plays next, and model spend. File the panel as one row in `WORKSTREAMS.md` and queue each `add-mode`
-or `native` route with its executor skill (`/pm`).
+what the user plays next, and model spend. Queue each `add-mode`
+or `native` route with its executor skill.
 
 ## Anti-patterns
 

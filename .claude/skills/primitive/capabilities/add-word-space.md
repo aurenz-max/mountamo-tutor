@@ -213,7 +213,7 @@ Follow `generatePhonemeExplorer`:
 - Contract: a requirement for the word-space path, and a changelog line with the before/after numbers.
   Narrow any requirement the change breaks (phoneme-explorer R4 "the tier never changes the content" now
   holds on the model path only).
-- The primitive's REPORT under `qa/word-space-lab/<date>/<primitive>/` and its WORKSTREAMS Phase 8 row.
+- The primitive's REPORT under `qa/word-space-lab/<date>/<primitive>/`.
 
 ### 6. Final report (in the reply)
 End with a per-mode table of real items from `after.txt` (Mode | Easy | Medium | Hard), one line on what the
