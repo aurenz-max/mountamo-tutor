@@ -88,6 +88,7 @@ guidance says the learner may say or tap it; workspace test + one verdict-probe 
 | VB-2 | 3-5 math: `multiplication-explorer`, `equation-builder`, `bar-model`, `array-grid`, `area-model`, `fraction-circles`, `polygon-area-builder`, `angle-workshop`, `circle-explorer`, `double-number-line`, `ratio-table`, `percent-bar`, `shape-composer`, `strategy-picker`, `net-folder`, `histogram` | queued |
 | VB-3 | 6+: `coordinate-graph`, `slope-triangle`, `matrix-display`, `two-way-table`, `distribution-explorer`, `formula-lab`, `parameter-explorer`, `function-sketch` | queued |
 | VB-4 | science/literacy: `habitat-diorama`, `molecule-constructor`, `poetry-lab`, `story-bridge`, `letter-sound-link`, `knowledge-check` (check: options may be rendered math) | queued |
+| VB-5 | `comparison-panel` (12-28): "which one?" said as the thing's name, true/false said as yes or no. Chris spoke during the true/false in his 12-28 beta run and nothing could credit it. Baseline entry: J14 on `comparison-panel.compare` | queued |
 | — | `letter-spotter`, `periodic-table`: gesture by design (the item names the target) | not converted |
 
 ## Hear the answer (HA, user 2026-11-13)

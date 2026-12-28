@@ -144,27 +144,6 @@ Evaluate the student's work holistically, considering both correctness and under
                 "accuracy_percentage": structured_review.get("evaluation", {}).get("score", 0) * 10  # Convert to percentage
             })
             
-            # Save to both CosmosDB and Firestore (dual write for migration)
-            cosmos_success = False
-            firestore_success = False
-            
-            # Save to CosmosDB
-            if self.cosmos_db: 
-                try:
-                    await self.cosmos_db.save_problem_review(
-                        student_id=student_id,
-                        subject=subject,
-                        skill_id=skill_id,
-                        subskill_id=subskill_id or problem.get("metadata", {}).get("subskill", {}).get("id", ""),
-                        problem_id=problem_id,
-                        review_data=structured_review,
-                        problem_content=problem
-                    )
-                    cosmos_success = True
-                    logger.info(f"Successfully saved review to CosmosDB for problem {problem_id}")
-                except Exception as e:
-                    logger.error(f"Failed to save review to CosmosDB: {str(e)}")
-            
             # Save to Firestore
             if self.firestore_service:
                 try:
@@ -177,20 +156,9 @@ Evaluate the student's work holistically, considering both correctness and under
                         review_data=structured_review,
                         problem_content=problem
                     )
-                    firestore_success = True
                     logger.info(f"Successfully saved review to Firestore for problem {problem_id}")
                 except Exception as e:
                     logger.error(f"Failed to save review to Firestore: {str(e)}")
-            
-            # Log dual write results
-            if cosmos_success and firestore_success:
-                logger.info(f"Dual write successful for review {problem_id}")
-            elif cosmos_success:
-                logger.warning(f"Only CosmosDB write successful for review {problem_id}")
-            elif firestore_success:
-                logger.warning(f"Only Firestore write successful for review {problem_id}")
-            else:
-                logger.error(f"Both writes failed for review {problem_id}")
             
             return structured_review
 

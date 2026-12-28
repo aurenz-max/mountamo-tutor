@@ -33,7 +33,7 @@ vi.mock('../../utils/SoundManager', () => ({ SoundManager: { playCorrect: vi.fn(
   tap: vi.fn(), invalid: vi.fn(), playStreak: vi.fn(), isEnabled: () => true, getVolume: () => 1 } }));
 vi.mock('../JudgedMicPanel', () => ({ default: () => null }));
 // Animation is unrelated to ownership; keep the actual stage navigation and surfaces.
-vi.mock('framer-motion', () => ({ AnimatePresence: ({ children }: any) => children,
+vi.mock('framer-motion', () => ({ useReducedMotion: () => true, AnimatePresence: ({ children }: any) => children,
   motion: { div: ({ children, ...props }: any) => <div>{children}</div>,
     button: ({ children, onClick, 'aria-label': label }: any) => <button onClick={onClick} aria-label={label}>{children}</button> } }));
 

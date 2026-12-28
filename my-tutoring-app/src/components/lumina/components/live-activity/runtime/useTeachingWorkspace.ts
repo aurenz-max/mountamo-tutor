@@ -552,7 +552,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
         if (directedReply.current !== abort || abort.signal.aborted || pendingSpeech.current?.id !== speech.id || !mounted.current) return;
         runtime?.trace.record({ stage: 'learner_response', status: 'context', reason: 'The lesson director wrote the reply; the dialogue observer judges it.',
           input: { utterance: speech.text, reply: line } });
-        aiRef.current.sendText("(Pip's reply to the child's answer)", { say: line });
+        aiRef.current.sendText("(Pip's reply to the child's answer)", { say: line, interrupt: true });
       })
       .finally(() => clearTimeout(timer));
   };

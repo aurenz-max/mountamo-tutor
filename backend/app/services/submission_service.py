@@ -255,19 +255,18 @@ class SubmissionService:
                 elif evaluation.score < 8:
                     logger.info(f"⚠️ [MISCONCEPTION_ENGINE] Score too low ({evaluation.score}) - could track misconception in future")
 
-            # STEP 6: Save to CosmosDB (with remediation metadata)
-            if self.cosmos_db:
-                # Add remediation metadata to review before saving
-                review['metadata'] = review.get('metadata', {})
-                if remediation_successful:
-                    review['metadata']['remediation_successful'] = True
-                if misconception_created:
-                    review['metadata']['misconception_created'] = True
+            # STEP 6: Save the review (with remediation metadata)
+            # Add remediation metadata to review before saving
+            review['metadata'] = review.get('metadata', {})
+            if remediation_successful:
+                review['metadata']['remediation_successful'] = True
+            if misconception_created:
+                review['metadata']['misconception_created'] = True
 
-                await self._save_review(
-                    submission, user_context, review, standard_question.dict(),
-                    attempt_id=attempt_id,
-                )
+            await self._save_review(
+                submission, user_context, review, standard_question.dict(),
+                attempt_id=attempt_id,
+            )
 
             # STEP 7: Return standardized result
             return SubmissionResult(
@@ -749,16 +748,15 @@ class SubmissionService:
             review["metadata"]["remediation_successful"] = True
 
         # Save the review (the attempt was persisted by the competency update above)
-        if self.cosmos_db:
-            await self._save_review(
-                submission, user_context, review,
-                {
-                    "primitive_type": primitive_type,
-                    "metrics": metrics,
-                    "student_work": primitive_response.get('student_work'),
-                },
-                attempt_id=attempt_id,
-            )
+        await self._save_review(
+            submission, user_context, review,
+            {
+                "primitive_type": primitive_type,
+                "metrics": metrics,
+                "student_work": primitive_response.get('student_work'),
+            },
+            attempt_id=attempt_id,
+        )
 
         logger.info(f"[LUMINA_PRIMITIVE] Submission processed — score: {backend_score}, correct: {is_correct}, eval_mode: {eval_mode}")
 
@@ -826,12 +824,11 @@ class SubmissionService:
             attempt_id=attempt_id,
         )
 
-        # Save both attempt and review to CosmosDB
-        if self.cosmos_db:
-            await self._save_review(
-                submission, user_context, review, problem_data,
-                attempt_id=attempt_id,
-            )
+        # Save the review (the attempt was saved by the competency update)
+        await self._save_review(
+            submission, user_context, review, problem_data,
+            attempt_id=attempt_id,
+        )
         
         return SubmissionResult(
             review=review, 
@@ -981,16 +978,9 @@ class SubmissionService:
                 firebase_uid=firebase_uid,
             )
 
-            if self.cosmos_db:
-                try:
-                    await self.cosmos_db.save_problem_review(**review_kwargs)
-                    logger.info(f"Saved review to CosmosDB for student {student_id}")
-                except Exception as e:
-                    logger.error(f"Error saving review to CosmosDB: {str(e)}")
-
             if self.firestore_service:
                 try:
-                    # attempt_id goes to Firestore only — it's the join key to the
+                    # attempt_id is the join key to the
                     # attempt doc written by CompetencyService in this same request.
                     await self.firestore_service.save_problem_review(
                         **review_kwargs, attempt_id=attempt_id
@@ -1000,5 +990,5 @@ class SubmissionService:
                     logger.error(f"Error saving review to Firestore: {str(e)}")
 
         except Exception as e:
-            logger.error(f"Error saving review to databases: {str(e)}")
+            logger.error(f"Error saving review: {str(e)}")
             # Don't raise - submission should continue even if DB save fails

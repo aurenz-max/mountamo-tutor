@@ -180,6 +180,8 @@ from a task the child is in the middle of.
 | Whether a spoken answer is right | The boss modes (the live tutor plus the decisions model) | Never local volume thresholds or word matching (principle 6) |
 | Whether the objective is met | Code, from the checks | The agent may ask for one more check; it cannot overrule a miss |
 | When to move on, and what goes on the board next | The tutor agent | Code: a built piece waits for the tutor's move; nothing replaces a task the child is in the middle of |
+| Another go at an idea, the next one, or back to an earlier one | The tutor agent | Code (`beta/next.ts`): an idea counts as got only when a piece was judged right; at most four pieces on one idea |
+| Whether to go on with an activity the child keeps missing | The tutor agent, after the boss modes have shown help and an easier item | Code: asked from the fourth miss running |
 | When to stop | The child, or code at a time limit | |
 
 ---
@@ -279,7 +281,14 @@ A green type check is not proof, and neither is a lab page alone. Before you say
 
 The pass bar for a tutoring session (12-28): Pip talks less than 40% of the time; no turn over 30 words; no praise for a
 non-answer; no instructions spoken aloud; no silence over 8 seconds that the child did not cause; no Next button or
-scrolling needed. Measure with `my-tutoring-app/scripts/tutor-talk.mjs` (free).
+scrolling needed. Pip's voice starts within 1 second of a tap and within 2 seconds of the child's last word; the task is said
+as soon as it is on the board. Measure with `my-tutoring-app/scripts/tutor-talk.mjs` (free).
+
+The speed comes from who waits for whom: **no reaction waits for the agent.** The agent writes Pip's replies when a task comes
+up, the activity judges, Pip answers at once, and the agent decides where to go next while she talks.
+
+> "i think you may have too tight a requirement that pip waits to hear from the agent before responding, it feels
+> unnatural." (12-28)
 
 > "i mean literally i have a lesson typed, its not allowing me to click it?" (12-28): a button that was merged but
 > never clicked in the real app.

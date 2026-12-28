@@ -22,6 +22,7 @@ import { startRunner, step, type BoardView, type RunnerAction, type RunnerEvent,
 import { lessonStage, stagePart } from '../../service/director/stage';
 import { briefWonders } from '../../primitives/curatorBriefWorkspace';
 import type { IntroBriefingData } from '../../types';
+import { BoardLayers } from './BoardLayers';
 import { TutorStage, type StageCard } from './TutorStage';
 import { plainTiles, type DirectorMove, type LessonPlan, type MapTile } from '../../service/director/plan';
 import type { PartBox } from '../../service/director/partBoxes';
@@ -32,6 +33,8 @@ import { taskLine } from '../live-activity/runtime/contract';
 import { lessonPrimitiveContext } from '../live-activity/lessonWorkspacePlan';
 import { PipCharacter } from '../PipCharacter';
 import { useActivityNotes } from './useActivityNotes';
+import { boardTask } from './readyLines';
+import { useReactionLog } from './useReactionLog';
 import { usePipScene } from '../../pip/PipSurfaceContext';
 
 /** The director runs lessons unless switched off: `?director=off` or localStorage `lumina.director=off`. */
@@ -177,6 +180,7 @@ export const TutorSession: React.FC<{
     aiRef.current.sendActivityMessage({ type: 'director_event', event, activityId: currentActivity(), phase: stateRef.current.phase, ...fields });
   const remember = (line: string) => { recentRef.current = [...recentRef.current, line].slice(-8); };
 
+  const reaction = useReactionLog(ai.isAudioPlaying, log);
   // The activity on the board tells the tutor what happens in it, and Pip says it: on the child's turn only, since at any
   // other time the runner has a line of its own going.
   useActivityNotes({
@@ -186,7 +190,9 @@ export const TutorSession: React.FC<{
       return a ? { instanceId: a.id, kind: a.kind, title: a.title } : null;
     },
     hasBoss: id => Boolean(workspace?.items.has(id)),
-    task: id => { const s = workspace?.runtime.getSnapshot(); return s?.instanceId === id && s.task ? taskLine(s.task).say : undefined; },
+    task: id => boardTask(workspace?.runtime.getSnapshot(), id),
+    subscribeTask: workspace?.runtime.subscribe,
+    answered: () => reaction.owed(),
     reopen: () => workspace?.learnerProgress('retry', true),
     gradeLevel, recent: () => recentRef.current, log,
     say: (line, still, answer) => {
@@ -514,12 +520,9 @@ const StageBoard: React.FC<{
       </motion.div>
       {/* Every activity stays mounted, so its work survives; only the one beside the drawing shows. */}
       <div className={beside ? 'max-h-[75vh] w-full overflow-y-auto lg:w-3/5' : 'hidden'} data-stage-activity={beside ?? ''}>
-        {ready && sections.map((section, i) => (
-          <motion.div key={section.instanceId} initial={false} animate={{ opacity: section.instanceId === beside ? 1 : 0, x: section.instanceId === beside ? 0 : 30 }}
-            transition={{ duration: 0.45 }} style={{ display: section.instanceId === beside ? 'block' : 'none' }}>
-            <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
-          </motion.div>
-        ))}
+        {ready && <BoardLayers current={beside ?? null} layers={sections.map((section, i) => ({ key: section.instanceId, keep: true, node: (
+          <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
+        ) }))} />}
       </div>
     </div>
   );
@@ -537,13 +540,15 @@ const Board: React.FC<{
   const visibleId = board.show === 'activity' ? board.id : board.show === 'opening' ? sections.find(s => s.componentId === 'curator-brief')?.instanceId ?? null : null;
   return (
     <div className="relative min-h-[70vh] overflow-hidden rounded-3xl border border-white/10 bg-slate-950/40 p-4 backdrop-blur-xl" data-board={board.show}>
-      {board.show === 'map' && <MapBoard tiles={tiles} lit={board.lit} progress={progress} onTile={onTile} />}
-      {/* Every activity stays mounted, so its work survives coming back; only the one on the board shows. */}
-      {sections.map((section, i) => (
-        <Lens key={section.instanceId} visible={section.instanceId === visibleId} board={board} instanceId={section.instanceId}>
-          <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
-        </Lens>
-      ))}
+      {/* One board that changes in place. Every activity stays mounted, so its work survives coming back; only the one on the board shows. */}
+      <BoardLayers current={board.show === 'map' ? 'map' : visibleId} layers={[
+        { key: 'map', node: <MapBoard tiles={tiles} lit={board.show === 'map' ? board.lit : null} progress={progress} onTile={onTile} /> },
+        ...sections.map((section, i) => ({ key: section.instanceId, keep: true, node: (
+          <Lens visible={section.instanceId === visibleId} board={board} instanceId={section.instanceId}>
+            <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
+          </Lens>
+        ) })),
+      ]} />
     </div>
   );
 };
@@ -576,13 +581,11 @@ const Lens: React.FC<{ visible: boolean; board: BoardView; instanceId: string; c
   }, [visible, board, instanceId]);
 
   return (
-    <motion.div ref={frameRef} initial={false} animate={{ opacity: visible ? 1 : 0, x: visible ? 0 : 40 }}
-      transition={{ duration: 0.45, ease: [0.22, 0.9, 0.3, 1] }} style={{ display: visible ? 'block' : 'none' }}
-      data-lens={instanceId} className="relative overflow-hidden">
+    <div ref={frameRef} data-lens={instanceId} className="relative overflow-hidden">
       <div ref={innerRef} style={{ transform: `translate(${view.x}px, ${view.y}px) scale(${view.k})`, transformOrigin: '0 0', transition: 'transform 0.9s cubic-bezier(0.22, 0.9, 0.3, 1)' }}>
         {children}
       </div>
-    </motion.div>
+    </div>
   );
 };
 

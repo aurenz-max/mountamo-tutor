@@ -1,6 +1,7 @@
-import type { MoveRequest, NoteRequest, PrepareRequest, SpokenAnswerRequest } from './director';
+import type { MoveRequest, NoteRequest, PrepareRequest, ReadyRequest, SpokenAnswerRequest } from './director';
 import type { DirectorActivity } from './plan';
 import type { LeaveRequest } from './beta/leave';
+import type { NextRequest } from './beta/next';
 import type { LinesRequest, PieceRequest } from './beta/tutorAgent';
 
 const str = (v: unknown, max: number) => typeof v === 'string' && v.length <= max;
@@ -21,7 +22,7 @@ export function validMoveRequest(v: unknown): v is MoveRequest {
   const r = v as Partial<MoveRequest>;
   return !!r && str(r.topic, 500) && validActivities(r.activities) && str(r.activityId, 200) && str(r.said, 1000)
     && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600))
-    && (r.pickedWonder === undefined || str(r.pickedWonder, 400))
+    && (r.pickedWonder === undefined || str(r.pickedWonder, 400)) && (r.handTask === undefined || str(r.handTask, 600))
     && (r.choices === undefined || (Array.isArray(r.choices) && r.choices.length <= 6 && r.choices.every(c => c && str(c.activityId, 200) && str(c.label, 200))))
     && (r.waiting === undefined || (!!r.waiting && str(r.waiting.ask, 400) && str(r.waiting.teach, 400) && str(r.waiting.part, 80)));
 }
@@ -34,6 +35,7 @@ export function validPieceRequest(v: unknown): v is PieceRequest {
     && Array.isArray(r.tried) && r.tried.length <= 10 && r.tried.every(t => t && str(t.componentId, 80) && str(t.evalMode, 80) && str(t.title, 200)
       && (t.result === null || t.result === 'right' || t.result === 'miss'))
     && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600))
+    && (r.want === undefined || str(r.want, 300))
     && (r.quick === undefined || typeof r.quick === 'boolean')
     && (r.avoid === undefined || (Array.isArray(r.avoid) && r.avoid.length <= 10 && r.avoid.every(x => str(x, 80))));
 }
@@ -58,7 +60,17 @@ export function validNoteRequest(v: unknown): v is NoteRequest {
   return !!r && (r.gradeLevel === undefined || str(r.gradeLevel, 80)) && !!r.activity && str(r.activity.kind, 80) && str(r.activity.title, 300)
     && Array.isArray(r.notes) && r.notes.length >= 1 && r.notes.length <= 6 && r.notes.every(n => str(n, 2000))
     && (r.task === undefined || str(r.task, 600))
+    && (r.missesInARow === undefined || (typeof r.missesInARow === 'number' && Number.isFinite(r.missesInARow)))
     && (r.answer === undefined || r.answer === 'right' || r.answer === 'wrong')
+    && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600));
+}
+
+/** Pip's lines for the child's next answer (`readyLines`). */
+export function validReadyRequest(v: unknown): v is ReadyRequest {
+  const r = v as Partial<ReadyRequest>;
+  return !!r && (r.gradeLevel === undefined || str(r.gradeLevel, 80)) && !!r.activity && str(r.activity.kind, 80) && str(r.activity.title, 300)
+    && str(r.task, 2000) && !!r.task!.trim() && (r.answer === undefined || str(r.answer, 600)) && (r.missed === undefined || str(r.missed, 2000)) && (r.shown === undefined || str(r.shown, 1500))
+    && (r.choices === undefined || (Array.isArray(r.choices) && r.choices.length <= 8 && r.choices.every(c => str(c, 80))))
     && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600));
 }
 
@@ -69,4 +81,16 @@ export function validLeaveRequest(v: unknown): v is LeaveRequest {
   return !!r && str(r.topic, 500) && str(r.gradeLevel, 80) && str(r.objective, 600) && str(r.board, 1000) && list(r.did, 30) && list(r.left, 30)
     && (r.asked === undefined || str(r.asked, 400)) && [r.quietSeconds, r.boardSeconds].every(n => typeof n === 'number' && Number.isFinite(n))
     && (r.next === undefined || str(r.next, 300)) && list(r.recent, 20);
+}
+
+/** What comes after a piece (`beta/tutorAgent.ts`, `decideNext`). */
+export function validNextRequest(v: unknown): v is NextRequest {
+  const r = v as Partial<NextRequest>;
+  const list = (x: unknown, n: number) => Array.isArray(x) && x.length <= n && x.every(i => str(i, 600));
+  return !!r && str(r.topic, 500) && str(r.gradeLevel, 80) && str(r.objective, 600) && list(r.did, 30) && list(r.recent, 20)
+    && Array.isArray(r.tries) && r.tries.length >= 1 && r.tries.length <= 10 && r.tries.every(t => t && str(t.title, 300) && str(t.componentId, 80) && str(t.evalMode, 80)
+      && ['right', 'miss', 'left'].includes(t.end))
+    && Array.isArray(r.moves) && r.moves.length >= 1 && r.moves.length <= 3 && r.moves.every(m => ['again', 'next', 'back'].includes(m))
+    && (r.upNext === undefined || str(r.upNext, 600))
+    && Array.isArray(r.earlier) && r.earlier.length <= 10 && r.earlier.every(e => e && str(e.id, 200) && str(e.text, 600));
 }

@@ -5,20 +5,28 @@
  * activity is heard, whether or not it has a boss:
  * what happened goes to the tutor agent (`/api/lumina/director` kind `note`), which decides what Pip says about it, or that
  * nothing needs saying (Chris, 12-28: "it should really be coming from the tutor"). The activity has already judged the answer.
- * The app is only the net: an answer the tutor has not spoken to in `NET_MS` gets a short plain line of ours, logged as `net`.
+ * An answer is never kept waiting for the agent (Chris, 12-28, "it feels unnatural"): the agent writes Pip's replies when the task
+ * comes up (`readyLines.ts`), and Pip says the one that fits the moment the activity has judged. The app is only the net: a child who
+ * answers before the lines are there gets a short plain one of ours, logged `by: code`.
  */
-import { useEffect, useRef } from 'react';
+import { useCallback, useEffect, useRef } from 'react';
 import type { ActivityNote } from '@/contexts/LuminaAIContext';
 import { exactWords, noteVerdict, praiseLine, tryAgainLine } from '../../service/director/praise';
 import { SoundManager } from '../../utils/SoundManager';
+import { readyLine, ReadyReplies, type BoardTask, type Ready } from './readyLines';
 
 /** Notes and sounds this close together are one moment: a tap that also brings up a question. */
 const BURST_MS = 120;
-/** How long an answer waits for the tutor's words before the app says something short itself. */
+/** How long an answer waits for a prepared line that is still on its way. */
+const GRACE_MS = 250;
+/** How long the tutor has, after several misses, to say whether to go on before the app says something short itself. */
 export const NET_MS = 2500;
 
-/** An answer this recent is the one that finished the activity. */
-const JUST_NOW_MS = 6000;
+/** An answer this recent is the one that finished the activity: its result can take several seconds to come (12-28: 7 to 15). */
+const JUST_NOW_MS = 20_000;
+/** From this many misses running the tutor is asked whether to go on with the activity at all. The boss shows help after the second and
+ *  an easier item after the third, so the child has had both. */
+export const WEARING_MISSES = 4;
 
 export interface ActivityNotesOptions {
   subscribe: ((listener: (note: ActivityNote) => void) => () => void) | undefined;
@@ -33,10 +41,16 @@ export interface ActivityNotesOptions {
   /** Pip says it; `still` is asked just before, so a line whose moment has passed is not said. An answer's line cuts in on whatever
    *  she is saying: the child has already moved past it. */
   say: (line: string, still: () => boolean, answer: boolean) => void | Promise<void>;
-  /** The task on the board as Pip says it, so what the tutor says about an answer is about that task. */
-  task?: (instanceId: string) => string | undefined;
+  /** The task on the board, so the tutor can write the replies to its answer ahead (`boardTask`). */
+  task?: (instanceId: string) => (BoardTask & { open: boolean }) | undefined;
+  /** Calls back when the task may have changed: the lesson workspace's runtime. */
+  subscribeTask?: (listener: () => void) => () => void;
   /** Pip has spoken to a wrong answer: the task opens for another try, so the child's next tap counts. */
   reopen?: (instanceId: string) => void;
+  /** The activity judged an answer, before anything is said about it. */
+  answered?: (right: boolean, what: string) => void;
+  /** The tutor stops an activity that is wearing the child out; Pip has said so. Without it the tutor is not asked. */
+  stop?: (instanceId: string) => void;
   log: (event: string, fields: Record<string, unknown>) => void;
 }
 
@@ -44,74 +58,119 @@ export interface ActivityNotesOptions {
 export function useActivityNotes(options: ActivityNotesOptions): { answered: () => Promise<boolean> } {
   const lastAnswer = useRef<{ at: number; said: Promise<unknown> } | null>(null);
   const latest = useRef(options); latest.current = options;
-  const { subscribe } = options;
+  const { subscribe, subscribeTask } = options;
+  const ready = useRef<ReadyReplies | null>(null);
+  ready.current ??= new ReadyReplies((event, fields) => latest.current.log(event, fields));
+
+  // The task on the board has changed: the tutor writes the replies to its answer now, while the child is still looking.
+  useEffect(() => {
+    const look = () => {
+      const o = latest.current, on = o.active(), task = on ? o.task?.(on.instanceId) : undefined;
+      if (on && task?.open && ready.current!.now?.about.key !== task.key)
+        ready.current!.prepare({ ...task, task: task.say, kind: on.kind, title: on.title, gradeLevel: o.gradeLevel, recent: o.recent() });
+    };
+    look();
+    return subscribeTask?.(look);
+  }, [subscribeTask]);
+
   useEffect(() => {
     if (!subscribe) return;
     let notes: string[] = [], correct: boolean | null = null, spoke = false;
     let timer: ReturnType<typeof setTimeout> | null = null, moment = 0, live = true;
-    let asking = false, next: (() => void) | null = null;
-    const arm = () => { timer ??= setTimeout(flush, BURST_MS); };
+    let misses = { on: '', n: 0 };
+    let asking = false, next: (() => void) | null = null, answers = 0;
+    let held: Ready | null | undefined;
+    const hold = () => { if (held === undefined) held = ready.current!.now; };
+    const arm = (ms = BURST_MS) => { if (timer && ms < BURST_MS) { clearTimeout(timer); timer = null; } timer ??= setTimeout(flush, ms); };
     const flush = () => {
       timer = null;
       const o = latest.current, on = o.active();
       const batch = notes.slice(-6), judged = batch.map(noteVerdict);
       const verdict = correct === false || judged.includes(false) ? false : correct === true || judged.includes(true) ? true : null;
       if (on && verdict === null && notes.length && o.opening?.()) { arm(); return; }
-      const own = spoke;
-      notes = []; correct = null; spoke = false;
+      const own = spoke, lines = held ?? null;
+      notes = []; correct = null; spoke = false; held = undefined;
       // An activity that says its own line for this moment needs nothing added.
       if (!on || (own && !batch.length)) return;
       // An activity that only plays the sound: the tutor is told what it means.
       if (!batch.length) batch.push(verdict ? 'The child just got an answer right.' : 'The child just got an answer wrong and can try again.');
-      const mine = ++moment, task = o.task?.(on.instanceId)?.slice(0, 600);
+      if (misses.on !== on.instanceId) misses = { on: on.instanceId, n: 0 };
+      const mine = ++moment, task = o.task?.(on.instanceId);
       // An answer is always spoken to while its activity is up; anything else only until the next thing happens.
       const still = () => live && latest.current.active()?.instanceId === on.instanceId && (verdict !== null || mine === moment);
       // A scripted activity writes the exact words itself: they are said as they are.
       const script = batch.map(exactWords).filter(Boolean).pop();
+      const write = (about: string[], answer: boolean | null, missesInARow?: number) => writeLine({ gradeLevel: o.gradeLevel, activity: { kind: on.kind, title: on.title },
+        notes: about.map(n => n.slice(0, 2000)), ...(task ? { task: task.say.slice(0, 600) } : {}), ...(missesInARow ? { missesInARow } : {}), ...(answer === null ? {} : { answer: answer ? 'right' : 'wrong' }), recent: latest.current.recent().slice(-6) });
+
+      /** An activity with no boss tells of its question only in its notes: the replies to its answer are written from the question as asked. */
+      const asked = (line: string | null, about: string[]) => {
+        if (!task && line?.includes('?')) ready.current!.prepare({ key: `${on.instanceId}#${mine}`, kind: on.kind, title: on.title, task: `${line}\n${about.join('\n')}`, gradeLevel: o.gradeLevel, recent: o.recent() });
+      };
+
+      if (verdict !== null) {
+        misses.n = verdict ? 0 : misses.n + 1;
+        const what = batch[judged.findIndex(j => j === verdict)] ?? batch[0];
+        o.answered?.(verdict, what);
+        if (script) { o.log('note', { notes: batch.map(n => n.slice(0, 160)), verdict, line: script, wrote: false }); void o.say(script, still, false); return; }
+        lastAnswer.current = { at: Date.now(), said: answer(verdict, what) };
+        return;
+      }
       if (script) { o.log('note', { notes: batch.map(n => n.slice(0, 160)), verdict, line: script, wrote: false }); void o.say(script, still, false); return; }
       const ask = () => {
         if (!still()) { done(); return; }
         asking = true;
         const t0 = Date.now();
-        // The net: an answer is never met with silence, however slow the tutor is.
-        let netted = false;
-        const told: (void | Promise<void>)[] = [];
-        const net = (why: string) => {
-          if (netted || verdict === null || !still()) return;
-          netted = true;
-          const line = verdict ? praiseLine() : tryAgainLine();
-          latest.current.log('net', { why, verdict, line, ms: Date.now() - t0 });
-          told.push(latest.current.say(line, still, true));
-        };
-        const slow = setTimeout(() => net('slow'), NET_MS);
-        const write = (about: string[], answer: boolean | null) => writeLine({ gradeLevel: o.gradeLevel, activity: { kind: on.kind, title: on.title },
-          notes: about.map(n => n.slice(0, 2000)), ...(task ? { task } : {}), ...(answer === null ? {} : { answer: answer ? 'right' : 'wrong' }), recent: latest.current.recent().slice(-6) });
-        // What came with the answer (the next question) must be said even when the net has spoken for the answer itself.
-        const rest = verdict === null ? [] : batch.filter((_, i) => judged[i] === null && judged.some(j => j !== null));
-        const said = write(batch, verdict).then(async line => {
-          clearTimeout(slow);
-          latest.current.log('note', { notes: batch.map(n => n.slice(0, 160)), verdict, line, late: netted, ms: Date.now() - t0 });
-          if (line === null) net('no answer');
-          if (line && !netted) told.push(latest.current.say(line, still, verdict !== null));
-          else if (netted && rest.length && still()) { const more = await write(rest, null); if (more) told.push(latest.current.say(more, still, false)); }
-        }).finally(done).then(() => Promise.all(told))
-          .then(() => { if (verdict === false && still()) latest.current.reopen?.(on.instanceId); });
-        if (verdict !== null) lastAnswer.current = { at: t0, said };
+        void write(batch, null).then(({ line }) => {
+          asked(line, batch);
+          latest.current.log('note', { notes: batch.map(n => n.slice(0, 160)), verdict, line, ms: Date.now() - t0 });
+          if (line) return latest.current.say(line, still, false);
+        }).finally(done);
       };
       const done = () => { asking = false; const n = next; next = null; n?.(); };
-      // One at a time; what waits behind it is the newest, except that an answer is not dropped for a tap.
-      if (!asking) ask(); else if (verdict !== null || !next) next = ask;
+      // One at a time; what waits behind it is the newest.
+      if (!asking) ask(); else next = ask;
+
+      /** The child has answered. Pip says the line that was written for this, at once; the tutor's part comes after it. */
+      async function answer(right: boolean, what: string): Promise<void> {
+        const at = Date.now(), mineOf = ++answers, told: (void | Promise<void>)[] = [];
+        // After this many misses the tutor chooses whether to go on at all, and its line says so.
+        const wearing = !right && latest.current.stop && misses.n >= WEARING_MISSES;
+        let stopping = false, line: string | null;
+        if (wearing) {
+          const wrote = await Promise.race([write(batch, false, misses.n), new Promise<null>(r => setTimeout(() => r(null), NET_MS))]);
+          line = wrote?.line ?? null; stopping = Boolean(line && wrote?.stop);
+        } else line = await readyLine(lines, right, what, GRACE_MS);
+        const own = !line;
+        line ??= right ? praiseLine() : tryAgainLine();
+        latest.current.log('answer', { notes: batch.map(n => n.slice(0, 160)), verdict: right, line, by: own ? 'code' : 'tutor', ...(wearing ? { missesInARow: misses.n, stop: stopping } : {}), ms: Date.now() - at });
+        told.push(latest.current.say(line, still, true));
+        ready.current!.spoken(lines, right, what, latest.current.recent());
+        // The next question came up with the answer: it is asked after the reply.
+        const rest = batch.filter((_, i) => judged[i] === null && judged.some(j => j !== null));
+        if (rest.length && still()) {
+          const { line: more } = await write(rest, null);
+          asked(more, rest);
+          if (more) told.push(latest.current.say(more, still, false));
+        }
+        await Promise.all(told);
+        // A newer answer has come while she spoke: opening the task again would undo it.
+        if (right || !still() || mineOf !== answers) return;
+        if (stopping && misses.n >= WEARING_MISSES) { misses.n = 0; latest.current.stop?.(on!.instanceId); } else latest.current.reopen?.(on!.instanceId);
+      }
     };
     const offNotes = subscribe(note => {
       const on = latest.current.active();
       if (!on || (note.from && note.from !== on.instanceId)) return;
-      if (note.said) spoke = true; else notes.push(note.text);
-      arm();
+      if (note.said) spoke = true; else { notes.push(note.text); if (noteVerdict(note.text) !== null) hold(); }
+      // A boss tells of an answer in one note, so there is nothing more to gather.
+      arm(held !== undefined && latest.current.hasBoss(on.instanceId) ? 0 : BURST_MS);
     });
     const offAnswers = SoundManager.onAnswer(right => {
       const on = latest.current.active();
       if (!on || latest.current.hasBoss(on.instanceId)) return;
       correct = right;
+      hold();
       arm();
     });
     return () => { live = false; next = null; if (timer) clearTimeout(timer); offNotes(); offAnswers(); };
@@ -128,10 +187,10 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
   }).current;
 }
 
-async function writeLine(body: Record<string, unknown>): Promise<string | null> {
+async function writeLine(body: Record<string, unknown>): Promise<{ line: string | null; stop?: boolean }> {
   try {
     const res = await fetch('/api/lumina/director', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'note', ...body }) });
-    const line = res.ok ? ((await res.json()) as { result?: { line?: unknown } | null }).result?.line : null;
-    return typeof line === 'string' ? line.trim() : null;
-  } catch { return null; }
+    const result = res.ok ? ((await res.json()) as { result?: { line?: unknown; stop?: unknown } | null }).result : null;
+    return { line: typeof result?.line === 'string' ? result.line.trim() : null, stop: result?.stop === true };
+  } catch { return { line: null }; }
 }

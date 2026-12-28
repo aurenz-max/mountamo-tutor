@@ -58,7 +58,7 @@ vi.mock('../utils/SoundManager', () => ({ SoundManager: { playCorrect: vi.fn(), 
   snap: vi.fn(), invalid: vi.fn(), playStreak: vi.fn(), isEnabled: () => true, getVolume: () => 1 } }));
 vi.mock('../components/JudgedMicPanel', () => ({ default: () => null }));
 vi.mock('../components/DiActionPanel', () => ({ default: () => null }));
-vi.mock('framer-motion', () => ({ AnimatePresence: ({ children }: any) => children,
+vi.mock('framer-motion', () => ({ useReducedMotion: () => true, AnimatePresence: ({ children }: any) => children,
   motion: { div: ({ children }: any) => <div>{children}</div>,
     button: ({ children, onClick, 'aria-label': label }: any) => <button onClick={onClick} aria-label={label}>{children}</button> } }));
 import { PulseActivityRenderer } from './PulseActivityRenderer';
