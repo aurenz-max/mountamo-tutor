@@ -321,7 +321,7 @@ export const PRIMITIVE_REGISTRY: Record<ComponentId, PrimitiveConfig> = {
     // The grid records its "which card?" round (PRINCIPLES.md principle 1).
     supportsEvaluation: true,
     allowMultiple: true,
-    containerClassName: 'grid grid-cols-1 lg:grid-cols-3 gap-8 justify-items-center max-w-7xl mx-auto mb-20',
+    containerClassName: 'max-w-7xl mx-auto mb-20',
   },
 
   'fact-file': {

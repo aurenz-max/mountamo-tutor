@@ -26,7 +26,7 @@ const NARRATION: Array<[RegExp, string]> = [
  * Entries still reading card text out on a tap, to move to frame-then-ask in the sweep after Chris hears the pilot.
  * This list only shrinks.
  */
-const NOT_YET_SWEPT = new Set(['concept-card-grid', 'media-player']);
+const NOT_YET_SWEPT = new Set(['media-player']);
 
 describe('the tutor teaches, checks, then the child applies (no narration)', () => {
   it('the shared doctrine teaches in pieces and asks, not reads', () => {

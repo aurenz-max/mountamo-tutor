@@ -29,7 +29,6 @@ import {
 } from '../../service/director/beta/pieces';
 import type { LessonObjective } from '../../service/manifest/flattenManifest';
 import { OrderedSection } from '../ManifestOrderRenderer';
-import { OnBoardProvider } from './onBoard';
 import { useLessonWorkspace } from '../live-activity/LessonWorkspace';
 import { lessonPrimitiveContext } from '../live-activity/lessonWorkspacePlan';
 import { PipCharacter } from '../PipCharacter';
@@ -445,9 +444,7 @@ export const BetaTutorSession: React.FC<{
               animate={{ opacity: section.instanceId === shown ? 1 : 0, x: section.instanceId === shown ? 0 : 40 }}
               transition={{ duration: 0.45, ease: [0.22, 0.9, 0.3, 1] }}
               style={{ display: section.instanceId === shown ? 'block' : 'none' }}>
-              <OnBoardProvider shown={section.instanceId === shown}>
-                <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
-              </OnBoardProvider>
+              <OrderedSection item={section} index={i} onDetailItemClick={onDetailItemClick} onTermClick={onDetailItemClick} hideChrome />
             </motion.div>
           ))}
         </div>
