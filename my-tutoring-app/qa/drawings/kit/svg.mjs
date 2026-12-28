@@ -583,16 +583,18 @@ function film({ seconds, frames, build, turn = 9, slip = 2.2, once = false, even
     if (!times.has(k)) { const n = `w${times.size}`, wrap = a > b; times.set(k, n); rules.push(`@keyframes ${n}{0%${v(shown([a, b], 0))}${pct(Math.min(a, b), 1)}%${v(!wrap)}${b === 2 ? `100%${v(true)}` : `${pct(Math.max(a, b), 1)}%${v(wrap)}100%${v(wrap)}`}}.${n}{animation:${n} ${seconds}s step-end infinite${shown([a, b], 0) ? '' : ';visibility:hidden'}}`); }
     return times.get(k);
   };
-  const still = [], groups = new Map(), looped = new Map(), reachOf = [];
+  const still = [], groups = [], looped = new Map(), reachOf = [];
   first.forEach((s, i) => {
     const v = vertsOf(s), where = (o) => carry(basis(v, pose(s)), basis(vertsOf(o), s.mark)), key = (list) => list.map(o => (s.hose ? vertsOf(o).flat() : where(o)).map(x => x.toFixed(4)).join()).join(';');
     if (s.loop) { const k = `${s.loop}:${key(Array.from({ length: steps + 1 }, (_, j) => loopAt(s.loop, j)[i]))}`; looped.has(k) ? looped.get(k).push(i) : looped.set(k, [i]); still.push(s); return; }
     const moves = at.some(l => vertsOf(l[i]).some((p, j) => Math.hypot(...sub(p, v[j])) > 1e-4));
     if (!moves && s.when) { s.cls = shownIn(s.when); still.push(s); return; }
     if (!moves) { if (s.blink !== undefined) s.cls = `b${s.blink}`; still.push(s); return; }
-    const k = `${s.when ?? ''}:${key(at.map(l => l[i]))}`;
     if (s.when) s.when.forEach(x => cuts.add(Math.round(x * frames)));
-    groups.has(k) ? groups.get(k).push(i) : groups.set(k, [i]);
+    // The same way within half a millimetre is one group: rounding must not part a bucket from its teeth.
+    const way = at.flatMap(l => (s.hose ? vertsOf(l[i]).flat() : where(l[i]))), when = `${s.when ?? ''}${s.hose ? 'hose' : ''}`;
+    const same = groups.find(g => g.when === when && g.way.length === way.length && g.way.every((x, q) => Math.abs(x - way[q]) < 5e-4));
+    same ? same.list.push(i) : groups.push({ when, way, list: [i] });
   });
 
   const angle = (a, b) => Math.acos(Math.max(-1, Math.min(1, (dot(a.x, b.x) + dot(a.y, b.y) + dot(a.z, b.z) - 1) / 2))) * 180 / Math.PI;
@@ -612,7 +614,7 @@ function film({ seconds, frames, build, turn = 9, slip = 2.2, once = false, even
     for (const i of list) first[i].turned = { ...last[i], cls: `${cls}e`, stands: last, before: first[i], outline: undefined };
   }
 
-  const teams = [...groups.values()].map(list => ({ list, pts: at.map(l => some(list.flatMap(i => vertsOf(l[i]))).map(P)), way: at.map(l => basis(vertsOf(l[list[0]]), pose(first[list[0]]))) }));
+  const teams = groups.map(({ list }) => ({ list, pts: at.map(l => some(list.flatMap(i => vertsOf(l[i]))).map(P)), way: at.map(l => basis(vertsOf(l[list[0]]), pose(first[list[0]]))) }));
   teams.forEach(t => t.pts.forEach(p => reachOf.push(...p)));
   // A blade seen from its edge has no width to stretch, so while it opens it is only slid along until it is drawn afresh.
   const carried = (a, b) => {

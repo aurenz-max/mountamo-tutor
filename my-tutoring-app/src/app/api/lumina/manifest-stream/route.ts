@@ -6,7 +6,7 @@ import { generateExhibitManifestStreaming } from '@/components/lumina/service/ma
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { topic, gradeLevel, objectives, studentContext, studentId } = body;
+    const { topic, gradeLevel, objectives, studentContext, studentId, tutor } = body;
 
     // Create a TransformStream for streaming the response
     const encoder = new TextEncoder();
@@ -58,7 +58,7 @@ export async function POST(request: NextRequest) {
             onPartialManifest: (partial) => safeWrite({ type: 'partial', manifest: partial }),
           },
           // The student decides only whether pilot canvases are offered (agent-canvas/pilotVotes.ts).
-          { studentId: typeof studentId === 'string' || typeof studentId === 'number' ? String(studentId) : null },
+          { studentId: typeof studentId === 'string' || typeof studentId === 'number' ? String(studentId) : null, tutor: tutor === true },
         ));
         await safeWrite({ type: 'complete', manifest: { ...manifest, learnerFree } });
       } catch (error: any) {

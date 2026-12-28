@@ -42,6 +42,7 @@ const steps = [
     'src/components/lumina/service/director/beta/tutorWiring.test.ts',
     'src/components/lumina/service/director/beta/leave.test.ts',
     'src/components/lumina/service/director/beta/next.test.ts',
+    'src/components/lumina/service/director/beta/lessonPlan.test.ts',
     'src/components/lumina/components/director/useActivityNotes.test.tsx',
     'src/components/lumina/components/director/readyLines.test.ts',
     'src/components/lumina/components/live-activity/boss.test.ts',

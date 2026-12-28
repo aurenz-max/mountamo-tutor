@@ -8,6 +8,7 @@ import type { AffixBuildItem } from './primitives/visual-primitives/literacy/aff
 import type { EvidenceSpec } from './service/agent-kit/evidence';
 import type { PictureView } from './service/pictures/look';
 import type { FilmShot } from './things/film';
+import type { SignedLearningObservations } from './service/studentContext/types';
 
 export enum GameState {
   IDLE = 'IDLE',
@@ -1488,7 +1489,10 @@ export interface ExhibitData {
    * The beta tutor session (sessionShape 'tutor'): the lesson opens with only its brief and objectives, and the
    * tutor builds one piece at a time (`service/director/beta/pieces.ts`).
    */
-  tutorBeta?: { objectives: Array<{ id: string; text: string; verb: string; subskillId?: string; skillId?: string; grade?: string }> };
+  tutorBeta?: { objectives: Array<{ id: string; text: string; verb: string; subskillId?: string; skillId?: string; grade?: string }>;
+    /** The lesson planner's activities for every objective, on their way: the tutor's pool (`beta/lessonPlan.ts`). Null when planning failed. */
+    plan?: Promise<ExhibitManifest | null>;
+    learningObservations?: SignedLearningObservations | null };
   // NEW: Ordered components array preserving manifest layout order
   orderedComponents?: OrderedComponent[];
   specializedExhibits?: SpecializedExhibit[];

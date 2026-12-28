@@ -1,4 +1,6 @@
 import { pictureCardFor } from '../picture-card/generate-picture-card';
+import { pieceModes } from '../director/beta/pieces';
+import { thingsWithParts } from '../../things/lessonThings';
 import { practiceCandidates, findCanvas, isPreschoolCanvas, isPreschoolLesson, PRESCHOOL_LESSON, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
 import { MISCONCEPTIONS } from '../misconceptions/registry';
 import { Type, Schema, ThinkingLevel } from "../aiProvider/aiTypes";
@@ -326,7 +328,25 @@ export interface ManifestPromptOptions {
   studentId?: string | null;
   /** Canvas offers to use instead of retrieval (a bench arm; `[]` turns canvases off). */
   canvasOffers?: CanvasOffer[];
+  /**
+   * The plan is for the tutor session (`service/director/beta/lessonPlan.ts`): a pool the tutor picks from as the child goes, one
+   * activity on the board at a time. Only what that session can judge and this child can work is offered.
+   */
+  tutor?: boolean;
 }
+
+/** What the planner is told when the tutor, not a page, runs the lesson. */
+const tutorBlock = (objectives: number): string => `## THIS LESSON IS TAUGHT LIVE, ONE ACTIVITY AT A TIME
+
+A tutor sits with the child and brings these activities to one board, one after another, choosing the order and which to skip as the child goes. Plan the set it chooses from:
+- ${objectives === 1 ? '5 or 6 activities for the one objective' : '3 or 4 activities for each objective'}: this replaces "2-4 components" everywhere.
+- Every activity is a different one: never the same component twice in the lesson, and no two that ask for the same act (tapping named parts twice is one act). Mix them: look and find, compare, sort, build or move, tell.
+- When the topic names two or more things ("backhoes and excavators"), every one of them is really met, and at least one activity puts them side by side. A lesson about two things that only shows one has failed.
+- An activity earns its place by what it will show about THIS topic. Leave out one whose projects, scenes or cards come from somewhere else (blocks to build a farmer's truck in a lesson about diggers), one that swaps the objective for an idea it does not name (balancing a lever when the child is naming parts), and one that would stand for real things with small stand-in pictures: a sort of two machines is only worth it when each card shows the machine or its real part.
+- The child works each activity by hand or by voice; the tutor says everything aloud.
+- No finalAssessment: the tutor checks as it goes.
+
+`;
 
 /**
  * The catalog a lesson at this level may choose from. A toddler or preschool lesson loses every `scene3d` primitive
@@ -495,7 +515,17 @@ export const generateExhibitManifestStreaming = async (
     const preschool = isPreschoolLesson(gradeLevel, objectives);
     const lessonCatalog = catalogForGradeLevel(UNIVERSAL_CATALOG, gradeLevel, objectives)
       // A picture card needs one of the library's drawings; a lesson with none never sees it.
-      .filter(c => c.id !== 'picture-card' || pictureCardFor(topic, (objectives ?? []).map(o => o.text)));
+      .flatMap(c => {
+        if (promptOptions?.tutor && c.id !== 'agent-canvas' && !pieceModes(c, gradeLevel).length) return [];
+        if (c.id !== 'picture-card') return [c];
+        const texts = (objectives ?? []).map(o => o.text);
+        // The tutor session opens on the first drawing with its parts to tap: a card of the same one is the same activity again.
+        const drawings = thingsWithParts(topic, texts).map(t => t.thing.replace(/-/g, ' ')).slice(promptOptions?.tutor ? 1 : 0);
+        const card = pictureCardFor(topic, texts);
+        if (!card || (promptOptions?.tutor && !drawings.length)) return [];
+        // Without this the planner wrote a "Point to the Backhoe Parts" card, and the child got a second excavator (12-28).
+        return drawings.length ? [{ ...c, constraints: `${c.constraints ?? ''} The library's drawings for this lesson: ${drawings.join(', ')}. One card for each at most, its title naming that drawing; never a card for anything else.`.trim() }] : [c];
+      });
     const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(lessonCatalog, canvasOffers, objectives, preschool));
 
     // Within-block ordering rule: the Introduce / Visualize / Apply phase ladder.
@@ -569,13 +599,13 @@ STRUCTURE:
 2. objectiveBlocks: Array where EACH objective has its own dedicated components
 3. finalAssessment: Optional quiz/flashcards covering ALL objectives (at the end)
 
-## DEEP-DIVE: THE DEFAULT FOR INTRODUCING
+${promptOptions?.tutor ? tutorBlock(objectives?.length ?? 1) : ''}${!lessonCatalog.some(c => c.id === 'deep-dive') ? '' : `## DEEP-DIVE: THE DEFAULT FOR INTRODUCING
 
 It is written for this lesson by an author agent and is among the strongest content in the catalog. Consider it first for this job:
 
 'deep-dive' (Introduce) — a full illustrated article with graded questions through it. Use it, usually once per lesson, on the objective that introduces the topic or builds background knowledge, including when a fact card, profile or explainer exists for the topic ('machine-profile', 'species-profile', 'how-it-works', 'fast-fact', 'feature-exhibit', 'generative-table'): it does what they do and also checks understanding. Do not use it where the student must move something to learn the idea ('fraction-circles', 'slope-triangle', 'lever-lab'); those stay the Visualize step.
 
-${canvasBlock}The final assessment stays 'knowledge-check' or 'flashcard-deck'.
+`}${canvasBlock}The final assessment stays 'knowledge-check' or 'flashcard-deck'.
 
 ## SUPPORT TIER (config.difficulty)
 
