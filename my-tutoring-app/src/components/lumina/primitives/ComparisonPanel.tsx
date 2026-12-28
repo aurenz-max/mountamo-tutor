@@ -6,10 +6,9 @@
  * surface sends no line and never advances by itself.
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { ThumbsDown, ThumbsUp } from 'lucide-react';
-import { LuminaAnswerChoice } from '../ui';
+import { LuminaAnswerChoice, LuminaYesNo } from '../ui';
 import { SoundManager } from '../utils/SoundManager';
-import { drawnThingsNamed } from '../things/things';
+import { drawnThingNamed, drawnThingsNamed } from '../things/things';
 import { drawPicture } from '../service/lessonApi';
 import { isPreReaderGrade } from '../utils/kindergartenMode';
 import { usePrimitiveEvaluation, type ComparisonPanelMetrics } from '../evaluation';
@@ -20,7 +19,7 @@ import { useWorkspaceProgressFor } from '../components/live-activity/runtime/use
 import { withWorkspaceOnly } from '../components/live-activity/runtime/withTeachingWorkspace';
 import { PipDock, PipWorkspace } from '../pip/WorkspacePip';
 import { comparisonPanelBoss, compareBossItems } from './comparisonPanel.boss';
-import { choiceTarget, compareMatches, compareMiss, describeCompare, workspaceScene, type CompareChoice } from './comparisonPanelWorkspace';
+import { choiceTarget, compareMatches, compareMiss, describeCompare, statementText, workspaceScene, type CompareChoice } from './comparisonPanelWorkspace';
 
 const useCompareProgress = useWorkspaceProgressFor('comparison-panel');
 
@@ -101,7 +100,7 @@ const ComparisonSurface: React.FC<ComparisonPanelProps> = ({ data, runtimePlanIt
     return (
       <div className="flex w-full flex-col items-center gap-3">
         <div className="relative aspect-square w-full overflow-hidden rounded-3xl border border-white/10 bg-slate-900/60">
-          {src ? <img src={src} alt={it.name} draggable={false} className="h-full w-full object-contain" />
+          {src ? <img src={src} alt={it.name} data-board-thing={drawnThingNamed(it.name)?.id ?? it.name.toLowerCase()} draggable={false} className="h-full w-full object-contain" />
             : <div className="h-full w-full animate-pulse bg-slate-800/60" aria-label={`Drawing the ${it.name}`} />}
         </div>
         <span className="text-xl font-semibold text-slate-100">{it.name}</span>
@@ -117,7 +116,7 @@ const ComparisonSurface: React.FC<ComparisonPanelProps> = ({ data, runtimePlanIt
     <div className={`mx-auto flex w-full max-w-4xl flex-col items-center gap-6 p-4 ${className}`} data-comparison-surface={item?.id ?? 'done'}>
       {!preReader && item && (
         <p className="text-center text-lg text-slate-200" data-compare-ask>
-          {item.kind === 'which' ? `"${item.feature}": which one is that?` : `Is this right? "${item.statement}"`}
+          {item.kind === 'which' ? `Which one is this: ${item.feature.replace(/["“”]/g, '')}?` : `Is this right? ${statementText(item.statement)}`}
         </p>
       )}
       <PipDock />
@@ -132,16 +131,7 @@ const ComparisonSurface: React.FC<ComparisonPanelProps> = ({ data, runtimePlanIt
           ) : <div key={n} data-pip-object={choiceTarget(n)} className="w-full p-3">{picture(n)}</div>
         ))}
       </div>
-      {item?.kind === 'statement' && (
-        <div className="flex gap-8" role="group" aria-label="Yes or no">
-          {[true, false].map(v => (
-            <LuminaAnswerChoice key={String(v)} data-pip-object={choiceTarget(v)} className="flex h-24 w-32 items-center justify-center"
-              state={stateOf(v)} disabled={!open} onClick={() => answer(v)} aria-label={v ? 'Yes' : 'No'}>
-              {v ? <ThumbsUp className="h-12 w-12 text-emerald-300" /> : <ThumbsDown className="h-12 w-12 text-rose-300" />}
-            </LuminaAnswerChoice>
-          ))}
-        </div>
-      )}
+      {item?.kind === 'statement' && <LuminaYesNo stateOf={v => stateOf(v)} onAnswer={v => answer(v)} disabled={!open} />}
       </PipWorkspace>
     </div>
   );

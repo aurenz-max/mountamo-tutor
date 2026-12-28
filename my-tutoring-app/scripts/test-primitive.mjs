@@ -45,9 +45,10 @@ let status = 0;
 // names need not carry the id; a boss migration moves the ratchets and the Pip list).
 status ||= vitest([...own, `${LA}/lessonWorkspacePlan.test.ts`, 'src/components/lumina/service/manifest/catalog/misses.test.ts',
   `${LA}/boss.test.ts`, `${LA}/activityContract.test.ts`, 'src/components/lumina/pip/WorkspacePip.surface.test.tsx']);
-// 2. Shared contract and dry journey, only this primitive's saved payloads.
+// 2. Shared contract and dry journey, only this primitive's saved payloads. Runs even when step 1 failed: a failure
+// already on main in step 1 must not hide this primitive's own journey (PR 271 merged with a sweep that never ran).
 const filter = ids.map((id) => id.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')).join('|');
-status ||= vitest([`${LA}/runtime/workspaceContract.test.tsx`, `${LA}/runtime/journeySweep.test.tsx`], ['-t', filter]);
+status = vitest([`${LA}/runtime/workspaceContract.test.tsx`, `${LA}/runtime/journeySweep.test.tsx`], ['-t', filter]) || status;
 
 console.log(`\ntest:primitive ${ids.join(', ')}: ${status ? 'FAILED' : 'passed'} in ${Math.round((Date.now() - started) / 1000)} s`
   + ` (own files: ${own.length}). Also run: npm run typecheck:lumina`);
