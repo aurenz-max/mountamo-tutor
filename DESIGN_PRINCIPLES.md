@@ -216,6 +216,11 @@ by moving the behaviour into the shared layer and leaving the activities with on
 change in each activity. When a change seems to need per-activity work (a frame, a line, a hook in each primitive),
 first look for the shared contract that would let one change cover them all, and build that.
 
+Enforced by (in the gate): `service/director/beta/tutorWiring.test.ts` lists every activity the beta tutor offers that has
+no boss, reports no result, or gives no sign of a right answer. The lists are exact and only shrink.
+`components/director/useActivityNotes.test.tsx` holds that Pip speaks to every answer and that a missed task opens again;
+`service/director/beta/leave.test.ts` holds that a ready piece waits while the child is working.
+
 ### D2. Answer the experience, not the symptom
 
 When Chris describes how a session feels, the fix is usually a change of shape, not a patch. Before you fix the

@@ -24,7 +24,7 @@ import { activityWords, directorActivities } from '../../service/director/lesson
 import type { DirectorMove } from '../../service/director/plan';
 import { getPrimitive } from '../../config/primitiveRegistry';
 import {
-  NONE_FITS, addTry, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
+  NONE_FITS, REPORTS_NOTHING, addTry, howItWorks, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
   type ObjectiveRun, type PieceChoice, type PieceLines, type PiecePick, type PieceResult,
 } from '../../service/director/beta/pieces';
 import type { LessonObjective } from '../../service/manifest/flattenManifest';
@@ -32,10 +32,12 @@ import { OrderedSection } from '../ManifestOrderRenderer';
 import { useLessonWorkspace } from '../live-activity/LessonWorkspace';
 import { lessonPrimitiveContext } from '../live-activity/lessonWorkspacePlan';
 import { PipCharacter } from '../PipCharacter';
-import { boardLines, foundLine, notFoundLine, tapLine, waitingBoard } from '../../service/director/beta/board';
+import { boardLines, boardWords, foundLine, notFoundLine, tapLine, waitingBoard } from '../../service/director/beta/board';
+import { CALM_MS, mayConsiderLeaving, plainLeave, type LeaveChoice } from '../../service/director/beta/leave';
 import { taskLine } from '../live-activity/runtime/contract';
 import { usePipScene } from '../../pip/PipSurfaceContext';
 import { WaitingBoard } from './WaitingBoard';
+import { useActivityNotes } from './useActivityNotes';
 
 /** If Pip's voice never starts for a line, the lesson goes on after this long. */
 const NO_VOICE_MS = 8000;
@@ -50,6 +52,10 @@ const GIVE_UP_MS = 45_000;
 const GIVE_UP_SLOW_MS = 100_000;
 /** After her lines on the waiting board, Pip leaves the child this long before the next one. */
 const EXPLORE_MS = 6000;
+/** The child has stopped for this long on a piece: Pip asks again what to do. */
+const QUIET_NUDGE_MS = 30_000;
+/** A piece with no result to report is over when the child has played with it and stopped for this long. */
+const EXPLORED_MS = 12_000;
 const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 
 /** A piece made ready: the agent's pick and the built activity. */
@@ -106,8 +112,7 @@ export const BetaTutorSession: React.FC<{
     const r = s.resolve; s.resolve = null;
     r?.();
   }, []);
-  const say = useCallback((line: string | undefined): Promise<void> => {
-    if (!line?.trim()) return Promise.resolve();
+  const speakNow = useCallback((line: string, cutIn = false): Promise<void> => {
     remember(`Pip: ${line}`);
     log('say', { line });
     finishLine();
@@ -115,10 +120,19 @@ export const BetaTutorSession: React.FC<{
       const s = speech.current;
       s.resolve = resolve; s.heard = false;
       s.noVoice = setTimeout(() => { if (!speech.current.heard) finishLine(); }, NO_VOICE_MS);
-      aiRef.current.sendText('(the tutor\'s line)', { say: line });
+      aiRef.current.sendText('(the tutor\'s line)', { say: line, ...(cutIn ? { interrupt: true } : {}) });
     });
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [finishLine]);
+  /** One line at a time: the lesson's, the activity's and her answers wait for each other. `still` drops a line whose moment passed. */
+  const lineQueue = useRef<Promise<void>>(Promise.resolve());
+  const say = useCallback((line: string | undefined, still?: () => boolean, cutIn = false): Promise<void> => {
+    if (!line?.trim()) return Promise.resolve();
+    // Her line about the child's answer does not wait for a sentence the child has already moved past.
+    if (cutIn) finishLine();
+    lineQueue.current = lineQueue.current.then(() => (still && !still() ? undefined : speakNow(line, cutIn)));
+    return lineQueue.current;
+  }, [speakNow, finishLine]);
   useEffect(() => {
     const s = speech.current;
     setTalking(ai.isAudioPlaying);
@@ -129,6 +143,68 @@ export const BetaTutorSession: React.FC<{
     }
     if (s.resolve && s.heard) s.quiet = setTimeout(() => { s.quiet = 0; finishLine(); }, QUIET_MS);
   }, [ai.isAudioPlaying, finishLine]);
+
+  // ── What the piece on the board tells the tutor: a right answer, a question that came up ──
+  /** What the child did on the board that is up, for the tutor's stay-or-go. */
+  const did = useRef<string[]>([]);
+  /** When the child last did something on the piece, and whether they have done anything on it at all. */
+  const child = useRef({ at: 0, acted: false });
+  const childActed = () => { if (shownRef.current && (!child.current.acted || Date.now() - child.current.at > 4000)) did.current.push('worked on it'); child.current = { at: Date.now(), acted: true }; };
+  /** Pip is still saying the piece's opening lines. */
+  const openingPiece = useRef(false);
+  const finishedPiece = useRef<string | null>(null);
+  const activityNotes = useActivityNotes({
+    subscribe: ai.subscribeActivityNotes,
+    active: () => {
+      const s = shownRef.current ? sectionsRef.current.find(x => x.instanceId === shownRef.current) : undefined;
+      return s ? { instanceId: s.instanceId, kind: s.componentId, title: s.title ?? s.componentId } : null;
+    },
+    opening: () => openingPiece.current && !child.current.acted,
+    hasBoss: id => Boolean(workspaceRef.current?.items.has(id)),
+    task: id => { const s = workspaceRef.current?.runtime.getSnapshot(); return s?.instanceId === id && s.task ? taskLine(s.task).say : undefined; },
+    // A missed task used to wait for its Try again button: a four-year-old told to try again tapped the board and nothing moved.
+    reopen: () => workspaceRef.current?.learnerProgress('retry', true),
+    gradeLevel, recent: () => recent.current, log,
+    // Once the piece is finished only the answer that finished it is still spoken to; its closing notes are not the lesson's.
+    say: (line, still, answer) => say(line, () => still() && (answer || finishedPiece.current !== shownRef.current), answer),
+  });
+  /**
+   * No piece can leave the child sitting in silence (Chris's comparison panel hid its last question and never finished: two
+   * minutes of nothing, 2026-12-28). When the child has stopped, the tutor decides: another nudge, or on to the next idea,
+   * said out loud. A piece that reports nothing is asked about as soon as the child has played with it and paused.
+   */
+  const quietEnd = (piece: OrderedComponent, objective: string, over: () => boolean) => new Promise<'moved'>(resolve => {
+    const boss = () => Boolean(workspaceRef.current?.items.has(piece.instanceId));
+    child.current = { at: Date.now(), acted: false };
+    did.current = [];
+    boardAt.current = Date.now();
+    let nudges = 0, asking = false;
+    const offRuntime = workspaceRef.current?.runtime.subscribe(() => { if (boss()) childActed(); });
+    const timer = setInterval(() => {
+      if (over() || !liveRef.current) { clearInterval(timer); offRuntime?.(); return; }
+      if (asking) return;
+      if (aiRef.current.isAudioPlaying) { child.current.at = Date.now(); return; }
+      const { at, acted } = child.current, quiet = Date.now() - at;
+      if (quiet < (REPORTS_NOTHING.has(piece.componentId) && acted ? EXPLORED_MS : QUIET_NUDGE_MS)) return;
+      asking = true;
+      void (async () => {
+        const snap = workspaceRef.current?.runtime.getSnapshot();
+        const task = snap?.instanceId === piece.instanceId && snap.task?.phase === 'working' ? taskLine(snap.task).say : undefined;
+        // The first pause on a piece with a task to say is a moment to say it again, not to leave.
+        if (task && !nudges) await say(task, () => !over());
+        else {
+          const choice = await stayOrGo(objective, `${piece.title ?? piece.componentId}: ${activityWords(piece.data, 90)}`.slice(0, 1000), [], quiet, task?.slice(0, 400));
+          // The child went on meanwhile: nothing is said or changed.
+          if (!over() && child.current.at === at) {
+            await say(choice.say, () => !over());
+            if (choice.move === 'go' && !over()) { clearInterval(timer); offRuntime?.(); resolve('moved'); return; }
+          }
+        }
+        nudges++;
+        child.current.at = Date.now();
+      })().finally(() => { asking = false; });
+    }, 1000);
+  });
 
   // ── A piece's result: the activity's own evaluation ─────────────────────
   const waiting = useRef<{ instanceId: string; resolve: (r: PieceResult | 'skip') => void } | null>(null);
@@ -187,12 +263,12 @@ export const BetaTutorSession: React.FC<{
     const t2 = Date.now();
     const lines = await post<{ result: PieceLines | null; why?: string; usd?: number }>('/api/lumina/director', {
       kind: 'piece-lines', topic, gradeLevel, objective: { id: run.objective.id, text: run.objective.text },
-      piece: { componentId: choice.componentId, evalMode: choice.evalMode, title: choice.title, intent: choice.intent },
+      piece: { componentId: choice.componentId, evalMode: choice.evalMode, title: choice.title, intent: choice.intent, how: howItWorks(choice.componentId) },
       content: activityWords(section.data, 400), afterMiss: run.tries.some(t => t.result === 'miss'),
     });
     log('lines', { piece: instanceId, ok: Boolean(lines?.result), why: lines?.why ?? null, usd: lines?.usd ?? null, ms: Date.now() - t2 });
     // No lines: the piece still runs, with a plain hand-over and nothing that could describe it wrongly.
-    const said: PieceLines = lines?.result ?? { open: '', teach: [], handOver: 'Your turn! Give it a try.', right: 'Yes, you did it!', miss: 'Let\'s look at that one again together.' };
+    const said: PieceLines = lines?.result ?? { bring: 'Now let\'s try something new!', open: '', teach: [], handOver: 'Your turn! Give it a try.', right: 'Yes, you did it!', miss: 'Let\'s look at that one again together.' };
     // A picture card asks for each part itself; a hand-over that names another one ("Can you find the arm?") sends the child there.
     if (choice.componentId === 'picture-card') said.handOver = 'Your turn!';
     return { objectiveId: run.objective.id, pick: { ...choice, ...said }, section, item };
@@ -252,39 +328,81 @@ export const BetaTutorSession: React.FC<{
   const tapped = useRef<string | null>(null);
   const wake = useRef<(() => void) | null>(null);
   const onBoardTap = (name: string) => { tapped.current = name; log('tap', { name }); wake.current?.(); };
-  /** Pip teaches from the board until the piece is ready: her next line, or what the child just tapped. She finishes her sentence. */
-  const teachWhile = async <T,>(piece: Promise<T>): Promise<T> => {
-    let ready = false;
-    void piece.then(() => { ready = true; wake.current?.(); });
-    const done = () => ready || !liveRef.current;
-    // Already built: straight to it.
+  const boardAt = useRef(Date.now());
+  const handMoved = useRef(0);
+  const words = useRef<string | null>(null);
+  /** The tutor agent's stay-or-go for the board as it is now; a plain rule when it does not answer. */
+  const stayOrGo = async (objective: string, about: string, left: string[], quietMs: number, asked?: string, next?: string): Promise<LeaveChoice> => {
+    const t0 = Date.now();
+    const reply = await post<{ result: LeaveChoice | null; usd?: number }>('/api/lumina/director', {
+      kind: 'leave', topic, gradeLevel, objective, board: about, did: did.current.slice(-20), left, ...(asked ? { asked } : {}),
+      quietSeconds: Math.round(quietMs / 1000), boardSeconds: Math.round((Date.now() - boardAt.current) / 1000), ...(next ? { next } : {}), recent: recent.current.slice(-6),
+    });
+    const choice = reply?.result ?? plainLeave(did.current, quietMs);
+    log('leave', { move: choice.move, line: choice.say, why: choice.why ?? null, by: reply?.result ? 'tutor' : 'code', did: did.current.slice(-20), quietMs, usd: reply?.usd ?? null, ms: Date.now() - t0 });
+    return choice;
+  };
+  /**
+   * Pip teaches from the board while the next piece is made, and until the child is done with it. A piece being ready never
+   * takes the board away: the tutor is asked once the child is not in the middle of something, and says so before leaving.
+   */
+  const teachWhile = async (piece: Promise<ReadyPiece | 'none' | null>, objective: string): Promise<ReadyPiece | 'none' | null> => {
+    let got: { piece: ReadyPiece | 'none' | null } | null = null;
+    void piece.then(p => { got = { piece: p }; wake.current?.(); });
+    const ready = () => got as { piece: ReadyPiece | 'none' | null } | null;
     await Promise.race([piece, wait(400)]);
-    // Not ready: the finished piece makes way for the waiting board.
-    if (!done()) { shownRef.current = null; setShown(null); }
-    while (!done()) {
-      const name = tapped.current; tapped.current = null;
+    // The child finished the last piece and Pip has closed it: a ready one follows it straight away.
+    if (ready() && shownRef.current) return piece;
+    if (shownRef.current) { await say('Let\'s look at this together!'); shownRef.current = null; setShown(null); }
+    did.current = [];
+    boardAt.current = Date.now();
+    let actAt = Date.now(), askedAt = 0, unspoken = '';
+    const pause = async (ms: number) => {
+      if (tapped.current || words.current) return;
+      await Promise.race([new Promise<void>(r => { wake.current = r; }), wait(ms)]);
+      wake.current = null;
+    };
+    while (liveRef.current) {
+      const ripe = ready();
+      // Nothing to move on to: the lesson goes to its next idea with this same board up.
+      if (ripe && (!ripe.piece || ripe.piece === 'none')) break;
+      const name = tapped.current, heard = words.current; tapped.current = null; words.current = null;
       const find = finding.current;
-      if (name && find) {
-        const got = name === find;
-        log('find', { asked: find, tapped: name, right: got });
-        if (got) finding.current = null;
-        setAbout(got ? name : null);
-        await say(got ? foundLine(find) : notFoundLine(name, find));
-        if (!got && !done() && !tapped.current) { await Promise.race([new Promise<void>(r => { wake.current = r; }), wait(EXPLORE_MS)]); wake.current = null; }
+      if (name) {
+        // Every tap gets its answer, whatever else is ready.
+        const line = find ? (name === find ? foundLine(find) : notFoundLine(name, find)) : tapLine(board, name);
+        did.current.push(find ? `was asked for the ${find} and tapped the ${name}${name === find ? ': right' : ''}` : `tapped the ${name}`);
+        if (find) log('find', { asked: find, tapped: name, right: name === find });
+        if (name === find) finding.current = null;
+        setAbout(!find || name === find ? name : null);
+        await say(line ?? undefined);
+        actAt = Date.now(); askedAt = 0;
         continue;
       }
-      const next = name ? { say: tapLine(board, name), about: name, find: undefined } : linesLeft.current.shift();
-      finding.current = next?.find ?? null;
+      if (heard) { did.current.push(`said: ${heard}`); actAt = Date.now() - CALM_MS; askedAt = 0; }
+      const now = Date.now();
+      if (ripe && ripe.piece !== 'none' && ripe.piece && now - askedAt > EXPLORE_MS && mayConsiderLeaving({
+        sinceAct: now - actAt, sinceMove: heard ? CALM_MS : now - handMoved.current, asking: Boolean(find) && !heard, unanswered: false })) {
+        const left = board.show === 'parts' ? board.parts.filter(p => !did.current.some(d => d.includes(p))) : [];
+        const choice = await stayOrGo(objective, boardWords(board), left, now - actAt, find ? `tap the ${find}` : undefined, ripe.piece.pick.title);
+        askedAt = Date.now();
+        // The child did something meanwhile: that comes first, and the question is asked again after it.
+        if (tapped.current || words.current) { askedAt = 0; continue; }
+        if (choice.move === 'go') { await say(choice.say); unspoken = tapped.current ?? ''; break; }
+        if (choice.say) { await say(choice.say); actAt = Date.now(); await pause(EXPLORE_MS); continue; }
+      }
+      // While it is being made, or while the tutor stays: Pip's next line from the board, once the child is not busy.
+      const next = !find && now - actAt >= (did.current.length ? CALM_MS : 0) ? linesLeft.current.shift() : undefined;
       if (next?.say) {
+        finding.current = next.find ?? null;
         setAbout(next.about);
         await say(next.say);
-      }
-      // The child's turn: to look and tap. A tap or the piece ends it at once.
-      if (!done() && !tapped.current) {
-        await Promise.race([new Promise<void>(r => { wake.current = r; }), wait(next?.about && !name ? 300 : EXPLORE_MS)]);
-        wake.current = null;
-      }
+        actAt = Date.now();
+        await pause(next.about ? 300 : EXPLORE_MS);
+      } else await pause(700);
     }
+    // A tap during her closing line is still answered before the board changes.
+    if (unspoken) { tapped.current = null; await say(tapLine(board, unspoken) ?? undefined); }
     setAbout(null);
     finding.current = null;
     return piece;
@@ -293,10 +411,13 @@ export const BetaTutorSession: React.FC<{
   // ── What the child says: the director answers ────────────────────────────
   const skip = useRef<(() => void) | null>(null);
   useEffect(() => ai.subscribeLearnerWords(text => {
+    child.current.at = Date.now();
     remember(`Child: ${text}`);
     const id = shownRef.current;
     const pieces = sectionsRef.current.filter(s => s.componentId !== 'curator-brief');
-    if (!id || !pieces.length) return;
+    // On the waiting board her words go to the tutor's stay-or-go, which answers them.
+    if (!id) { words.current = text; wake.current?.(); return; }
+    if (!pieces.length) return;
     // An answer to the piece's own spoken question belongs to the item's boss path (the workspace writes Pip's reply and
     // the dialogue observer judges it); a second reply from here would talk over it. Only "next" still moves on.
     const task = workspaceRef.current?.runtime.getSnapshot().task;
@@ -341,7 +462,7 @@ export const BetaTutorSession: React.FC<{
         const coming: ReturnType<typeof pieceNow> = firstPiece ?? pieceNow(run, ahead.get(run.objective.id));
         firstPiece = null;
         ahead.delete(run.objective.id);
-        const piece: ReadyPiece | 'none' | null = await teachWhile(coming);
+        const piece: ReadyPiece | 'none' | null = await teachWhile(coming, run.objective.text);
         if (!liveRef.current) return;
         if (!piece || piece === 'none') {
           log('no-piece', { objective: run.objective.id, why: piece === 'none' ? 'nothing on the menu teaches it' : 'pick or build failed' });
@@ -349,11 +470,16 @@ export const BetaTutorSession: React.FC<{
           continue;
         }
         const { pick, section, item } = piece;
+        // Pip says what comes next while the last thing is still up; then the board changes.
+        await say(pick.bring);
+        if (!liveRef.current) return;
         log('show', { piece: section.instanceId, objective: run.objective.id });
         remember(`Done in this lesson: ${pick.componentId}/${pick.evalMode}`);
         setRunsBoth(addTry(runsRef.current, run.objective.id, { instanceId: section.instanceId, componentId: pick.componentId, evalMode: pick.evalMode }));
         onPiece(section, item);
         setBuilding(false);
+        child.current = { at: Date.now(), acted: false };
+        openingPiece.current = true;
         shownRef.current = section.instanceId;
         setShown(section.instanceId);
         // While Pip teaches and the child works, the next objective's piece is built, so a right answer does not wait.
@@ -369,12 +495,17 @@ export const BetaTutorSession: React.FC<{
         const task = workspaceRef.current?.runtime.getSnapshot();
         if (task?.instanceId === section.instanceId && task.task?.phase === 'working') await say(taskLine(task.task).say);
 
-        const result = await Promise.race([resultFor(section.instanceId), new Promise<'skip'>(r => { skip.current = () => r('skip'); })]);
+        openingPiece.current = false;
+        let over = false;
+        const result = await Promise.race([resultFor(section.instanceId), new Promise<'skip'>(r => { skip.current = () => r('skip'); }),
+          quietEnd(section, run.objective.text, () => over)]);
+        over = true;
         skip.current = null;
         waiting.current = null;
         if (!liveRef.current) return;
-        if (result === 'skip') {
-          log('skipped', { piece: section.instanceId });
+        if (result !== 'right' && result !== 'miss') {
+          if (result === 'skip') log('skipped', { piece: section.instanceId });
+          // Otherwise the tutor moved on, and has said so (`quietEnd`).
           setRunsBoth(runsRef.current.map(r => (r.objective.id === run.objective.id ? { ...r, status: 'moved_on' } : r)));
           continue;
         }
@@ -382,7 +513,10 @@ export const BetaTutorSession: React.FC<{
         setRunsBoth(nextRuns);
         log('decision', { piece: section.instanceId, result, decision });
         // A miss stays on this objective ('again'): the loop asks for a different piece, and the one built ahead waits its turn.
-        await say(result === 'right' ? pick.right : pick.miss);
+        finishedPiece.current = section.instanceId;
+        // The tutor has just spoken to the answer that finished it; the line written beforehand is for a piece where nobody did.
+        const spoken = await activityNotes.answered();
+        if (result === 'miss' || !spoken) await say(result === 'right' ? pick.right : pick.miss);
       }
       if (!liveRef.current) return;
       setBuilding(false);
@@ -432,7 +566,7 @@ export const BetaTutorSession: React.FC<{
             </span>
           ))}
         </nav>
-        <div className="relative min-h-[70vh] overflow-hidden rounded-3xl border border-white/10 bg-slate-950/40 p-4 backdrop-blur-xl" data-board={shown ? 'piece' : building ? 'building' : 'idle'}>
+        <div className="relative min-h-[70vh] overflow-hidden rounded-3xl border border-white/10 bg-slate-950/40 p-4 backdrop-blur-xl" onPointerMove={() => { handMoved.current = Date.now(); }} onPointerDownCapture={childActed} onKeyDownCapture={childActed} data-board={shown ? 'piece' : building ? 'building' : 'idle'}>
           {!shown && (
             <div className="flex min-h-[64vh] flex-col items-center justify-center gap-6 text-center" data-waiting={finished ? 'finished' : board.show}>
               {finished ? <Check className="h-20 w-20 text-emerald-300" /> : <WaitingBoard board={board} about={about} onTap={onBoardTap} />}

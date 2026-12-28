@@ -1,7 +1,7 @@
 'use client';
 
-import React, { useCallback, useMemo, useRef, useState } from 'react';
-import { LuminaAIOverride, LuminaAIProvider } from '@/contexts/LuminaAIContext';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { LuminaAIOverride, LuminaAIProvider, type ActivityNote } from '@/contexts/LuminaAIContext';
 import { EvaluationProvider } from '../evaluation/contexts/EvaluationContext';
 import { ExhibitProvider } from '../contexts/ExhibitContext';
 import { LessonWorkspaceProvider } from '../components/live-activity/LessonWorkspace';
@@ -28,10 +28,8 @@ export default function TutorSessionLab() {
     <LuminaAIProvider>
       <EvaluationProvider sessionId="lab" exhibitId={exhibit.topic} topic={exhibit.topic} gradeLevel="kindergarten" localOnly>
         <ExhibitProvider objectives={exhibit.introBriefing?.objectives || []} manifestItems={exhibit.manifest?.layout || []} sections={exhibit.orderedComponents}>
-          <LessonWorkspaceProvider exhibit={exhibit}>
-            <StandInVoice>
-              <TutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel="kindergarten" />
-            </StandInVoice>
+          <LessonWorkspaceProvider exhibit={exhibit} voice={StandInVoice}>
+            <TutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel="kindergarten" />
           </LessonWorkspaceProvider>
         </ExhibitProvider>
       </EvaluationProvider>
@@ -40,13 +38,21 @@ export default function TutorSessionLab() {
 }
 
 /** Pip's voice, stood in: each line shows as a caption and plays for about a third of a second a word. */
-export function StandInVoice({ children }: { children: React.ReactNode }) {
+export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: (event: Record<string, unknown>) => void; children: React.ReactNode }) {
+  // The runtime's transport hears a line begin and end, as it does from the Live session.
+  const heard = useRef(onActivityEvent); heard.current = onActivityEvent;
+  useEffect(() => { heard.current?.({ type: 'session_ready' }); }, []);
   const [playing, setPlaying] = useState(false);
   const [captions, setCaptions] = useState<string[]>([]);
   const [active, setActive] = useState<string | null>(null);
   const queue = useRef<string[]>([]);
   const busy = useRef(false);
+  const cut = useRef<(() => void) | null>(null);
   const listeners = useRef(new Set<(t: string) => void>());
+  // Activities' notes reach the session as in the app: a line with its own words is said, anything else is a note.
+  const noteListeners = useRef(new Set<(n: ActivityNote) => void>());
+  const subscribeActivityNotes = useCallback((l: (n: ActivityNote) => void) => { noteListeners.current.add(l); return () => { noteListeners.current.delete(l); }; }, []);
+  const passNote = useCallback((n: ActivityNote) => noteListeners.current.forEach(l => l(n)), []);
   const [typed, setTyped] = useState('');
 
   const playNext = useCallback(() => {
@@ -55,9 +61,13 @@ export function StandInVoice({ children }: { children: React.ReactNode }) {
     busy.current = true;
     setTimeout(() => {
       setPlaying(true);
+      heard.current?.({ type: 'runtime_turn_output', text: line });
       setCaptions(c => [...c, line].slice(-12));
       const ms = Math.max(1200, line.split(/\s+/).length * 330);
-      setTimeout(() => { setPlaying(false); setTimeout(playNext, 300); }, ms);
+      let ended = false;
+      const end = () => { if (ended) return; ended = true; cut.current = null; setPlaying(false); heard.current?.({ type: 'runtime_turn_end', audioPending: false }); setTimeout(playNext, 300); };
+      cut.current = end;
+      setTimeout(end, ms);
     }, 400);
   }, []);
 
@@ -67,16 +77,25 @@ export function StandInVoice({ children }: { children: React.ReactNode }) {
     directed: true,
     sessionMode: 'lesson' as const,
     isAudioPlaying: playing,
-    sendText: (_text: string, options?: { say?: string }) => {
-      if (!options?.say) return;
+    conversation: [],
+    subscribeActivityNotes,
+    updateContext: () => {},
+    sendText: (text: string, options?: { say?: string; from?: string; interrupt?: boolean }) => {
+      if (!options?.say) { passNote({ text, from: options?.from }); return; }
+      if (options.from) passNote({ text: options.say, from: options.from, said: true });
+      // A line that cuts in drops what is waiting and ends the one being said.
+      if (options.interrupt) { queue.current = []; cut.current?.(); }
       queue.current.push(options.say);
       if (!busy.current) playNext();
     },
-    sendActivityMessage: (m: Record<string, unknown>) => { if (m.type === 'director_event') console.log('[director]', JSON.stringify(m)); },
+    sendActivityMessage: (m: Record<string, unknown>) => {
+      if (m.type === 'text' && typeof m.content === 'string') { if (typeof m.say === 'string') { if (m.interrupt) { queue.current = []; cut.current?.(); } console.log('[director]', JSON.stringify({ event: 'beta-say', line: m.say, from: 'runtime' })); queue.current.push(m.say); if (!busy.current) playNext(); } else passNote({ text: m.content }); }
+      if (m.type === 'director_event') console.log('[director]', JSON.stringify(m));
+    },
     subscribeLearnerWords: (l: (t: string) => void) => { listeners.current.add(l); return () => { listeners.current.delete(l); }; },
     switchPrimitive: (ctx: { instance_id?: string }) => setActive(ctx?.instance_id ?? null),
     activePrimitiveId: active,
-  }), [playing, playNext, active]);
+  }), [playing, playNext, active, passNote, subscribeActivityNotes]);
 
   return (
     <LuminaAIOverride value={value as never}>

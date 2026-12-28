@@ -38,6 +38,33 @@ export interface PieceOption {
  */
 export const SLOW_TO_BUILD: ReadonlySet<string> = new Set(['practice-studio', 'wonder-walk', 'deep-dive', 'annotated-example']);
 
+/**
+ * Activities a child explores that send no result, found by `tutorWiring.test.ts` (which keeps this list exact). They stay on
+ * the menu: the lesson ends one itself when the child has played with it and stopped, and counts it as neither right nor missed.
+ */
+export const REPORTS_NOTHING: ReadonlySet<string> = new Set(['dot-plot', 'pulley-system-builder', 'wheel-axle-explorer', 'molecule-viewer', 'scale-comparator']);
+
+/**
+ * Activities with no boss that tell the tutor nothing when an answer is right (no note, no "correct" sound), kept exact by the same
+ * test. Pip cannot answer each answer there, so the tutor is told to pick them only when nothing else teaches the idea. The
+ * way off this list is the standard boss (`/add-live-tutor-tools`), never a patch inside the activity.
+ */
+export const SILENT_ON_A_RIGHT_ANSWER: ReadonlySet<string> = new Set([
+  'blueprint-canvas', 'bridge-builder', 'character-web', 'evolution-timeline', 'molecule-viewer', 'moon-phases-lab',
+  'pulley-system-builder', 'scale-comparator', 'shape-strength-tester', 'story-talk', 'wheel-axle-explorer',
+]);
+
+/** The menu's mark for those: the tutor cannot follow the child's work in them. */
+const UNHEARD = 'LAST RESORT (you cannot hear the child\'s answers in it). ';
+
+/** What the child does in an activity, from its catalog entry, so Pip's hand-over fits it. */
+export function howItWorks(componentId: string, catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG): string {
+  const entry = catalog.find(c => c.id === componentId);
+  const task = (entry?.tutoring as { taskDescription?: string } | undefined)?.taskDescription ?? entry?.description ?? '';
+  // The template's live values ("{{currentGateIndex}} of {{totalGates}}") say nothing before the activity runs.
+  return task.split(/(?<=[.!?])\s+/).filter(s => !s.includes('{{')).join(' ').replace(/\s+/g, ' ').slice(0, 400);
+}
+
 /** A library canvas on the menu: `canvas:<id>`, as the lesson manifest names one. */
 export const CANVAS_PREFIX = 'canvas:';
 export const canvasOption = (c: { id: string; title: string; summary: string }): PieceOption =>
@@ -83,7 +110,7 @@ export function menuText(menu: readonly PieceOption[], catalog: readonly Compone
     if (opts[0].about) return `${id}: READY-MADE "${opts[0].what}". ${opts[0].about} | modes: ${ONLY_MODE}`;
     const desc = (catalog.find(c => c.id === id)?.description ?? '').replace(/\s+/g, ' ').slice(0, 140);
     const modes = opts.map(o => (o.evalMode === ONLY_MODE ? ONLY_MODE : `${o.evalMode} (${o.what.split(':')[0]})`)).join('; ');
-    return `${id}: ${desc} | modes: ${modes}`;
+    return `${id}: ${SILENT_ON_A_RIGHT_ANSWER.has(id) || REPORTS_NOTHING.has(id) ? UNHEARD : ''}${desc} | modes: ${modes}`;
   }).join('\n');
 }
 
@@ -173,6 +200,8 @@ export interface PieceChoice {
  * "five red counters in the top row" over an empty frame (lab run, 2026-12-28).
  */
 export interface PieceLines {
+  /** Said before the activity comes up, while the last thing is still on the board: what we do next. */
+  bring?: string;
   /** When the piece arrives: one line, no question, or '' (most pieces need none). */
   open: string;
   /** The idea, taught before the child works: one line, no question. */
@@ -215,10 +244,14 @@ export function linesProblems(lines: unknown): string[] {
   const out: string[] = [];
   // The child's turn comes after at most about two sentences (Chris's teach-check-apply design, 12-27): the open line is
   // optional, and the idea is one line.
+  if (p.bring !== undefined) out.push(...lineProblems(p.bring, 'bring', { question: 'none' }));
   if (p.open !== '') out.push(...lineProblems(p.open, 'open', { question: 'none', praise: false }));
   if (!Array.isArray(p.teach) || p.teach.length !== 1) out.push('teach: exactly one line');
   else p.teach.forEach((t, i) => out.push(...lineProblems(t, `teach ${i + 1}`, { question: 'none', praise: false })));
-  out.push(...lineProblems(p.handOver, 'handOver', { praise: false }));
+  out.push(...lineProblems(p.handOver, 'handOver', { question: 'none', praise: false }));
+  // The activity asks its own task. A hand-over that asks for something else sends the child looking for it: "Can you find the
+  // parts that match?" over a true-or-false panel, "Find the part that carries the dirt" over four job cards (12-28).
+  if (typeof p.handOver === 'string' && /\b(find|which|where|count|how many|point to|show me)\b/i.test(p.handOver)) out.push('handOver gives a task of its own; the activity asks its own, so only invite the child to start, the way how says it works');
   out.push(...lineProblems(p.right, 'right', { question: 'none' }));
   out.push(...lineProblems(p.miss, 'miss', { question: 'none', praise: false }));
   // Pip says these lines herself: "Find the number Pip asks for" (lab run, 12-28) is her talking about herself.

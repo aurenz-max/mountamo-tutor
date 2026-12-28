@@ -19,7 +19,7 @@ interface LessonWorkspaceContextValue {
   activeId: string | null;
   focus: (id: string) => void;
   /** The learner's Try again / Next challenge on a checked item, through the lesson's own transport. */
-  learnerProgress: (type: 'advance' | 'retry') => void;
+  learnerProgress: (type: 'advance' | 'retry', quiet?: boolean) => void;
   /** LA-15: the lesson facts a demonstration is authored against, per section. Absent = no demonstrations. */
   demonstrationContext?: (instanceId: string) => DemonstrationContext | null;
 }
@@ -36,14 +36,18 @@ export function lessonDemonstrationContext(exhibit: ExhibitData) {
     return objectiveText && grade ? { topic: exhibit.topic, gradeLevel: exhibit.manifest?.gradeLevel ?? 'elementary', grade, objectiveText } : null;
   };
 }
+/** Dev labs only: a stand-in for the Live session, around the runtime's transport too, so tasks and replies take the app's path. */
+export type VoiceStandIn = React.ComponentType<{ onActivityEvent: (event: Record<string, unknown>) => void; children: React.ReactNode }>;
+
 const Context = createContext<LessonWorkspaceContextValue | null>(null);
 export const useLessonWorkspace = () => useContext(Context);
 
 /** Normal lesson entry. Primitives submit through the existing evaluation provider. */
-export function LessonWorkspaceProvider({ exhibit, growing = false, children }: {
+export function LessonWorkspaceProvider({ exhibit, growing = false, voice, children }: {
   exhibit: ExhibitData;
   /** The lesson grows while it runs (the beta tutor session adds a piece at a time): one runtime serves it all. */
   growing?: boolean;
+  voice?: VoiceStandIn;
   children: React.ReactNode;
 }) {
   const items = useMemo(() => lessonWorkspaceItems(exhibit), [exhibit]);
@@ -53,7 +57,7 @@ export function LessonWorkspaceProvider({ exhibit, growing = false, children }: 
     // A growing lesson keeps one reader of the newest exhibit, so the runtime is not rebuilt as pieces arrive.
     // eslint-disable-next-line react-hooks/exhaustive-deps
     [growing ? null : exhibit, growing]);
-  return <WorkspaceHostProvider scope="lesson" items={items} demonstrationContext={demonstrationContext} stable={growing}
+  return <WorkspaceHostProvider scope="lesson" items={items} demonstrationContext={demonstrationContext} stable={growing} voice={voice}
     initialActiveId={exhibit.orderedComponents?.find(s => s.audience !== 'caregiver')?.instanceId ?? null}>{children}</WorkspaceHostProvider>;
 }
 
@@ -62,11 +66,12 @@ export function LessonWorkspaceProvider({ exhibit, growing = false, children }: 
  * binds; Pulse passes its one current item and remounts the scope per item. With no bound
  * item the provider carries no runtime, so every primitive keeps its ordinary path.
  */
-export function WorkspaceHostProvider({ scope, items, initialActiveId, demonstrationContext, stable = false, children }: {
+export function WorkspaceHostProvider({ scope, items, initialActiveId, demonstrationContext, stable = false, voice: Voice, children }: {
   scope: string; items: Map<string, LessonWorkspaceItem>; initialActiveId: string | null;
   demonstrationContext?: (instanceId: string) => DemonstrationContext | null;
   /** Items are added while the session runs: keep one runtime, and serve it from the start even with none yet. */
   stable?: boolean;
+  voice?: VoiceStandIn;
   children: React.ReactNode;
 }) {
   const runtime = useMemo(() => new LiveLessonRuntime(`${scope}-${crypto.randomUUID()}`,
@@ -76,13 +81,14 @@ export function WorkspaceHostProvider({ scope, items, initialActiveId, demonstra
   const [activeId, setActiveId] = useState<string | null>(initialActiveId);
   const handler = useRef<(event: Record<string, any>) => void>(() => {});
   const onEvent = useCallback((event: Record<string, any>) => handler.current(event), []);
-  const progress = useRef<(type: 'advance' | 'retry') => void>(() => {});
-  const learnerProgress = useCallback((type: 'advance' | 'retry') => progress.current(type), []);
+  const progress = useRef<(type: 'advance' | 'retry', quiet?: boolean) => void>(() => {});
+  const learnerProgress = useCallback((type: 'advance' | 'retry', quiet?: boolean) => progress.current(type, quiet), []);
   const value = useMemo(() => ({ runtime, items, activeId, focus: setActiveId, learnerProgress, demonstrationContext }),
     [runtime, items, activeId, learnerProgress, demonstrationContext]);
+  const inside = <><LessonWorkspaceBridge handler={handler} progress={progress} />{children}</>;
   return <Context.Provider value={value}>
     <LuminaAIProvider liveLessonRuntime={items.size || stable ? runtime : undefined} onActivityEvent={onEvent}>
-      <LessonWorkspaceBridge handler={handler} progress={progress} />{children}
+      {Voice ? <Voice onActivityEvent={onEvent}>{inside}</Voice> : inside}
     </LuminaAIProvider>
   </Context.Provider>;
 }
@@ -127,7 +133,7 @@ async function composeLessonDemonstration(host: LessonWorkspaceContextValue, nee
 
 function LessonWorkspaceBridge({ handler, progress }: {
   handler: React.MutableRefObject<(event: Record<string, any>) => void>;
-  progress: React.MutableRefObject<(type: 'advance' | 'retry') => void>;
+  progress: React.MutableRefObject<(type: 'advance' | 'retry', quiet?: boolean) => void>;
 }) {
   const host = useLessonWorkspace()!;
   const hostRef = useRef(host); hostRef.current = host;
@@ -162,8 +168,8 @@ function LessonWorkspaceBridge({ handler, progress }: {
         case 'activity_session_closed': t?.close(); setClosed(n => n + 1); break;
       }
     };
-    progress.current = type => {
-      if (transport.current) void transport.current.learnerProgress(type);
+    progress.current = (type, quiet) => {
+      if (transport.current) void transport.current.learnerProgress(type, quiet);
       else hostRef.current.runtime.trace.record({ stage: 'learner_progress', status: 'refused', reason: 'No transport: the Live session is not connected.', input: { type } });
     };
     return () => { handler.current = () => {}; progress.current = () => {}; };
