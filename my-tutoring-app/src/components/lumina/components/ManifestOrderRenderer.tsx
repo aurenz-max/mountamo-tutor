@@ -120,28 +120,10 @@ export const OrderedSection: React.FC<OrderedSectionProps> = ({
   const HeaderComponent =
     config.dividerStyle === 'center' ? CenteredSectionHeader : SectionHeader;
 
-  // Special handling for concept-card-grid: no section header; the grid lays out its own cards and runs its
-  // "which card?" round, so it gets the whole block (cards plus evaluation props) as one data prop.
-  if (componentId === 'concept-card-grid') {
-    const cards = Array.isArray(data?.cards) ? data.cards : [];
-    if (cards.length === 0) {
-      console.warn(`[ManifestOrderRenderer] concept-card-grid has no cards:`, data);
-      return null;
-    }
-    return (
-      <div
-        className={hideChrome ? 'relative' : 'relative mb-20'}
-        data-primitive-instance-id={instanceId}
-        data-primitive-component-id={componentId}
-      >
-        {!hideChrome && objectives.length > 0 && (
-          <div className="mb-4">
-            <ObjectiveBadge objectives={objectives} compact={true} />
-          </div>
-        )}
-        <Component data={{ ...data, cards, ...additionalProps }} index={index} instanceId={instanceId} />
-      </div>
-    );
+  // Concept cards with no cards have nothing to show (the generator failed); everything else about them is ordinary.
+  if (componentId === 'concept-card-grid' && !(Array.isArray(data?.cards) && data.cards.length)) {
+    console.warn(`[ManifestOrderRenderer] concept-card-grid has no cards:`, data);
+    return null;
   }
 
   // Caregiver blocks (catalog `affordances.audience === 'caregiver'`) are placed
@@ -215,7 +197,6 @@ export const OrderedSection: React.FC<OrderedSectionProps> = ({
  * All component lookups go through the primitive registry - no manual imports needed.
  * The only special handling is for:
  * - curator-brief: Skipped here (rendered in title section of App.tsx)
- * - concept-card-grid: Data is an array, needs grid layout wrapper
  *
  * Kindergarten lessons render through KindergartenStage instead (one section
  * at a time, no scroll); the per-section body is shared via OrderedSection.

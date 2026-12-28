@@ -1,0 +1,58 @@
+{
+ "source": "qa/director/excavator-package.json (obj2-compare-digging)",
+ "primitiveId": "comparison-panel",
+ "evalMode": "compare",
+ "data": {
+  "title": "Digging Machines",
+  "intro": "Look at how each machine scoops, lifts, and drops dirt.",
+  "item1": {
+   "name": "Excavator",
+   "description": "Its long arm reaches out and moves the bucket.",
+   "visualPrompt": "An excavator sits on tracks beside a pile of dirt. Its long hinged arm reaches down, its bucket scoops dirt, then lifts and tips dirt onto a nearby pile.",
+   "points": [
+    "Long arm",
+    "Moves on tracks"
+   ]
+  },
+  "item2": {
+   "name": "Backhoe",
+   "description": "Its back arm moves the bucket to scoop dirt.",
+   "visualPrompt": "A backhoe with wheels has a front loader bucket and a digging arm at the back. The back arm reaches down, its bucket scoops dirt, then lifts and tips dirt onto a nearby pile.",
+   "points": [
+    "Wheels on ground",
+    "Digging arm at back"
+   ]
+  },
+  "synthesis": {
+   "mainInsight": "Both machines use an arm to move a bucket of dirt.",
+   "keyDifferences": [
+    "An excavator moves on tracks; a backhoe has wheels.",
+    "The excavator's digging arm is on its body; the backhoe's digging arm is at the back."
+   ],
+   "keySimilarities": [
+    "Each has a digging arm and bucket.",
+    "Each bucket scoops and lifts dirt, then tips it out."
+   ],
+   "whenToUse": {
+    "item1Context": "Use an excavator to reach and dig with its long arm.",
+    "item2Context": "Use a backhoe when a wheeled machine with a back digging arm is helpful."
+   },
+   "commonMisconception": "The arm moves the bucket; the bucket scoops the dirt."
+  },
+  "gates": [
+   {
+    "question": "An excavator moves on tracks. A backhoe has wheels.",
+    "correctAnswer": true,
+    "rationale": "The excavator in the picture has tracks under its body. The backhoe has wheels and its digging arm is at the back.",
+    "unlocks": "synthesis"
+   },
+   {
+    "question": "The bucket scoops dirt, and the arm moves it.",
+    "correctAnswer": true,
+    "rationale": "Both machines use a bucket to scoop dirt. Their arms lift and move the buckets so the dirt can be tipped somewhere else.",
+    "unlocks": "complete"
+   }
+  ],
+  "gradeLevel": "K"
+ }
+}
