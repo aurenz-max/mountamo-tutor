@@ -4,6 +4,7 @@
  * Contains components for audio-visual content, flashcards, and image-based learning.
  */
 
+import { mediaPlayerCard } from '../../../primitives/mediaPlayer.card';
 import { ComponentDefinition } from '../../../types';
 import { bossEntry } from '../../../components/live-activity/boss';
 import { flashcardDeckCard } from '../../../primitives/flashcardDeck.card';
@@ -12,12 +13,12 @@ export const MEDIA_CATALOG: ComponentDefinition[] = [
   {
     id: 'media-player',
     description: 'Narrated listening-comprehension walkthrough. The live tutor VOICES a multi-segment story or explanation (3-4 segments), and after each segment the student answers a comprehension check about what they just HEARD — listen, then show you understood. Presentation adapts by reading band: kindergarteners get picture-answer checks with everything read aloud; readers get text checks. Each segment plays as a short animated film that follows the voice of the tutor: animals, vehicles, people and everyday things that move in painted places, close-ups, a look inside a machine or a body at work, or a change such as a seed growing. ESSENTIAL for oral comprehension, listen-and-answer objectives, narrated stories, holiday/history narratives, and any "listen to a passage and answer questions" task from K up.',
-    constraints: 'Best when LISTENING is the channel: oral comprehension, listen-for-details, narrated story or process walkthroughs. 3-4 segments, one check per segment; students progress sequentially (3 attempts then reveal for readers; tap-until-correct pictures at K). BAND MAP: Kindergarten = listen_and_look (picture-primary check, fully voiced); Grade 1 = listen_for_details (short-text options, voiced); Grade 2+ = story_analysis (why/how/evidence/sequence questions). NOT for reading-a-text-with-evidence (interactive-passage), student read-aloud production (read-aloud-studio), or decoding practice (decodable-reader).',
+    constraints: 'Best when LISTENING is the channel: oral comprehension, listen-for-details, narrated story or process walkthroughs. 3-4 segments, one check per segment; each part is told while its film plays, then its question is tapped and judged in code; the tutor decides when to move on. BAND MAP: Kindergarten = listen_and_look (picture-primary check, fully voiced); Grade 1 = listen_for_details (short-text options, voiced); Grade 2+ = story_analysis (why/how/evidence/sequence questions). NOT for reading-a-text-with-evidence (interactive-passage), student read-aloud production (read-aloud-studio), or decoding practice (decodable-reader).',
     // Tag conservatively per docs/contracts/media-player.md — no reader-fit VERDICT file
     // exists yet (reimagining B1 landed the band split; B5 live confirmation is still
     // outstanding), so `reader` is deliberately omitted rather than inferred from the
     // tutor narration alone.
-    affordances: { representation: ['pictorial', 'symbolic'], answers: ['tap'], role: 'apply', minutes: 6 },
+    affordances: { representation: ['pictorial', 'symbolic'], answers: ['tap', 'spoken'], role: 'apply', minutes: 6 },
     supportsEvaluation: true,
     evalModes: [
       {
@@ -27,7 +28,7 @@ export const MEDIA_CATALOG: ComponentDefinition[] = [
         beta: -1.5,
         scaffoldingMode: 1,
         challengeTypes: ['listen_and_look'],
-        description: 'Pre-reader (K): tutor voices each segment script + question + picture options in one beat; child taps the emoji picture for the main idea or key detail. Eliminate-until-correct.',
+        description: 'Pre-reader (K): tutor voices each segment script + question + picture options in one beat; child taps the picture for the main idea or key detail, judged in code; the tutor decides when to move on.',
       },
       {
         evalMode: 'listen_for_details',
@@ -36,7 +37,7 @@ export const MEDIA_CATALOG: ComponentDefinition[] = [
         beta: -0.5,
         scaffoldingMode: 2,
         challengeTypes: ['listen_for_details'],
-        description: 'Emerging reader (grade 1): identify a SPECIFIC detail heard in the narrated segment. Short (1-4 word) options, also read aloud. 3 attempts then reveal.',
+        description: 'Emerging reader (grade 1): identify a SPECIFIC detail heard in the narrated segment. Short (1-4 word) options, tapped and judged in code.',
       },
       {
         evalMode: 'story_analysis',
@@ -48,92 +49,7 @@ export const MEDIA_CATALOG: ComponentDefinition[] = [
         description: 'Established reader (grade 2+): reason about the narration — why/how, which detail supports an idea, what order events happened. Full-sentence options.',
       },
     ],
-    tutoring: {
-      taskDescription:
-        'You are narrating an interactive multimedia lesson called "{{title}}". ' +
-        'The student is on segment {{currentSegmentIndex}} of {{totalSegments}}: "{{currentSegmentTitle}}". ' +
-        'Your primary role is to READ ALOUD the lesson content as each segment begins, ' +
-        'and to READ the knowledge check questions and answer options when they appear. ' +
-        'Speak naturally and engagingly as if you are the narrator of this lesson.',
-      contextKeys: [
-        'title',
-        'currentSegmentIndex',
-        'totalSegments',
-        'currentSegmentTitle',
-        'currentSegmentScript',
-        'segmentPhase',
-        'hasKnowledgeCheck',
-        'knowledgeCheckQuestion',
-        'knowledgeCheckOptions',
-      ],
-      scaffoldingLevels: {
-        level1:
-          '"Ask the student to think about what they just heard. ' +
-          'For example: What stood out to you in that section?"',
-        level2:
-          '"Reread a key sentence from the segment script and ask the student to connect it ' +
-          'to the knowledge check question. Reference {{currentSegmentTitle}} specifically."',
-        level3:
-          '"Walk through the segment content step by step, highlighting the key fact that ' +
-          'answers the knowledge check. Point to specific details from the narration without ' +
-          'directly giving the answer."',
-      },
-      commonStruggles: [
-        {
-          pattern: 'Student submits wrong answer on first attempt',
-          response:
-            'Encourage them to press Watch again and listen once more. ' +
-            'Highlight which part of the narration relates to the question.',
-        },
-        {
-          pattern: 'Student submits wrong answer on second attempt',
-          response:
-            'Narrow it down to two choices. Restate the relevant part of the script ' +
-            'and ask them which option matches.',
-        },
-        {
-          pattern: 'Student reaches max attempts without correct answer',
-          response:
-            'Read the correct answer aloud with the explanation. Reassure them that ' +
-            'learning from mistakes is part of the process.',
-        },
-        {
-          pattern: 'Student asks to hear the segment again',
-          response:
-            'Re-read the segment script naturally — never summarize it away. ' +
-            'The narration contains the information the knowledge check asks about.',
-        },
-      ],
-      aiDirectives: [
-        {
-          title: 'READ ALOUD MODE',
-          instruction:
-            'When you receive [READ_ALOUD], you MUST read the provided segment content ' +
-            'aloud in a clear, engaging, narrator-style voice. Read the FULL text naturally. ' +
-            'Do NOT summarize or paraphrase — read the actual script content provided. ' +
-            'A film on the screen follows your words sentence by sentence, so begin with the first word of the text, ' +
-            'add nothing before, between or after the sentences, and stop when the text ends. ' +
-            'This OVERRIDES any instruction to keep it to one sentence or to be brief.',
-        },
-        {
-          title: 'KNOWLEDGE CHECK NARRATION',
-          instruction:
-            'When you receive [READ_KNOWLEDGE_CHECK], read the question aloud clearly, ' +
-            'then read each answer option prefixed by its letter (A, B, C, D). ' +
-            'Do NOT hint at which answer is correct. Keep your tone neutral and encouraging.',
-        },
-        {
-          title: 'PRE-READER READ-ALOUD (kindergarten)',
-          instruction:
-            'For a pre-reader (kindergarten) the child CANNOT read the question or the options. ' +
-            'When you receive [MEDIA_CHECK_READ_ALOUD], READ ALOUD, word for word, exactly what the message gives you: ' +
-            'the question, then EVERY option slowly with its letter, then ask which picture they want to tap. ' +
-            'Reading this aloud IS your turn — this OVERRIDES any instruction to keep it to one sentence or to be brief; read all of it. ' +
-            'Never say or hint which option is correct. ' +
-            'When you receive [MEDIA_CHECK_RETRY], give ONE warm spoken hint that narrows it down without revealing the answer, and invite them to tap another picture.',
-        },
-      ],
-    },
+    ...bossEntry(mediaPlayerCard),
   },
   {
     id: 'flashcard-deck',
