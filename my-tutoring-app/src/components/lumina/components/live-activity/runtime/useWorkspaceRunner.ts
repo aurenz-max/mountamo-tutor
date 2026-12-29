@@ -99,8 +99,8 @@ export interface WorkspaceRun<Item extends WorkspaceRunItem> {
   teachingResult: TeachingEvaluationResult | null;
   start: () => Promise<void>;
   isAwaitingGesture: () => boolean;
-  /** A hands turn closing on stillness, as the runner's `armStillness`. */
-  armStillness: (commit: () => void, ms?: number) => void;
+  /** A hands turn closing on stillness. `right`: the placement is the answer as it stands, so it is checked sooner (`stillnessFor`). */
+  armStillness: (commit: () => void, ms?: number, right?: boolean) => void;
   clearStillness: () => void;
   commitGesture: (gesture: GestureCommit) => void;
   presentStimulus: () => boolean;
@@ -129,7 +129,7 @@ export interface LiveRun<Item> {
   summary: JudgedRunSummary | null;
   start: () => Promise<void>;
   isAwaitingGesture: () => boolean;
-  armStillness: (commit: () => void, ms?: number) => void;
+  armStillness: (commit: () => void, ms?: number, right?: boolean) => void;
   clearStillness: () => void;
   submitGestureAttempt: (cue: string) => void;
   micState: 'idle' | 'opening' | 'armed';
@@ -155,6 +155,15 @@ export function commitGesture(run: { commitGesture?: (g: GestureCommit) => void;
 }
 
 const DEFAULT_STILLNESS_MS = 3000;
+/** A finished placement is answered within about a second (DESIGN_PRINCIPLES D7). */
+const RIGHT_STILLNESS_MS = 900;
+/**
+ * How long a placement stays still before it is checked. One that is right already is checked soon: three seconds of nothing after the
+ * last apple read as Pip not noticing (2026-12-29). But never sooner than the child's own pace allows, so one who is still going past
+ * the number is not credited on the way. One that is not right yet keeps the whole window, to go on or fix it, and is then checked.
+ */
+export const stillnessFor = (ms: number, right: boolean, longestGap: number): number =>
+  right ? Math.min(ms, Math.max(RIGHT_STILLNESS_MS, longestGap * 1.5)) : ms;
 
 export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: WorkspaceRunOptions<Item>): WorkspaceRun<Item> {
   const latest = useRef(options); latest.current = options;
@@ -172,6 +181,8 @@ export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: Works
     stillness.current = null;
   }, []);
   useEffect(() => clearStillness, [clearStillness]);
+  /** The child's pace on this placement: when they last changed it, and the longest they took between two changes. */
+  const pace = useRef({ at: 0, longest: 0 });
   /** The activity's own verdict on the placement being submitted, read by `checkResponse`. */
   const checked = useRef<{ itemId: string; correct: boolean } | null>(null);
   const opened = useRef<string | null>(null);
@@ -189,7 +200,7 @@ export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: Works
       checkResponse: () => checked.current?.itemId === item.id ? checked.current.correct : null })),
     onItemOpened: (index, returned) => {
       const item = itemsNow()[index], o = latest.current;
-      clearStillness(); checked.current = null;
+      clearStillness(); checked.current = null; pace.current = { at: 0, longest: 0 };
       const retry = opened.current === item.id;
       opened.current = item.id;
       if (retry && returned && o.onPracticeClosed) o.onPracticeClosed(item, index);
@@ -249,13 +260,16 @@ export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: Works
     cuedItemId: item.id, summary: null, practiceSummary: lesson.summary, teachingResult,
     lastMiss: lastMiss(state.attempts, item.id),
     start: async () => {}, isAwaitingGesture: lesson.isBlocked,
-    armStillness: (commit, ms = DEFAULT_STILLNESS_MS) => {
+    armStillness: (commit, ms = DEFAULT_STILLNESS_MS, right = false) => {
       clearStillness();
-      stillness.current = setTimeout(() => { stillness.current = null; commit(); }, ms);
+      const now = Date.now(), { at, longest } = pace.current;
+      pace.current = { at: now, longest: at ? Math.max(longest, now - at) : longest };
+      stillness.current = setTimeout(() => { stillness.current = null; commit(); }, stillnessFor(ms, right, pace.current.longest));
     },
     clearStillness,
     commitGesture: ({ response, correct, miss, missedFirst }) => {
       clearStillness();
+      pace.current = { at: 0, longest: 0 };
       checked.current = { itemId: lesson.currentItemId(), correct };
       lesson.submitGestureResponse(response, miss, missedFirst);
     },

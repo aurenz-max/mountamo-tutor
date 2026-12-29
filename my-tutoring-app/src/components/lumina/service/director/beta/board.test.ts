@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardLines, tapLine, waitingBoard } from './board';
+import { boardLeft, boardLines, countOpen, tapLine, waitingBoard } from './board';
 
 describe('the board while an activity is made', () => {
   it('shows the lesson\'s thing with its parts, also when the topic names two things or is misspelled', () => {
@@ -36,5 +36,15 @@ describe('a letter lesson', () => {
     expect(boardLines(board)[0].say).toBe('This is the letter S. It says /s/, like sun!');
     expect(tapLine(board, 'S')).toBe('S says /s/.');
     expect(tapLine(board, 'sun')).toBe('Sun! Sun starts with /s/.');
+  });
+});
+
+describe('a count the child has begun', () => {
+  const board = waitingBoard('Counting from 5 to 10', []);
+  it('is open until they have counted them all', () => {
+    expect(countOpen(board, [])).toBeUndefined();
+    expect(boardLeft(board, ['counted 1', 'counted 2'])).toEqual(['chick number three', 'chick number four', 'chick number five']);
+    expect(countOpen(board, ['counted 1', 'counted 2'])).toBe('tap and count all five chicks');
+    expect(countOpen(board, ['counted 4', 'counted 5', 'counted 1'])).toBeUndefined();
   });
 });

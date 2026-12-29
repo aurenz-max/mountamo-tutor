@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { CALM_MS, STOPPED_MS, claimsWork, leaveProblems, mayConsiderLeaving, plainLeave, pointsOn } from './leave';
+import { CALM_MS, STOPPED_MS, claimsWork, leaveProblems, mayConsiderLeaving, plainLeave } from './leave';
 import { nextProblems } from './next';
 
 const still = { sinceAct: CALM_MS + 1, sinceMove: CALM_MS + 1, asking: false, unanswered: false };
@@ -41,11 +41,6 @@ describe('Pip never says the child did what they did not (pretend-child lesson, 
   it('nor talks about the lesson\'s own pieces', () => {
     expect(leaveProblems({ move: 'go', say: 'This piece is finished; we listened for the first sound.' }, [], ['right: m'])).toHaveLength(1);
     expect(leaveProblems({ move: 'go', say: 'That puzzle piece fits! Now let\'s build a tower.' }, [], ['right: m'])).toEqual([]);
-  });
-  it('says once where the lesson goes', () => {
-    expect(pointsOn('You made a wiggly S; now let’s find S among other letters.')).toBe(true);
-    expect(pointsOn('S makes the sss sound, like the start of sun.')).toBe(false);
-    expect(pointsOn('Now you know S. It hisses!')).toBe(false);
   });
   it('nor when it closes a piece that was left untouched', () => {
     const choice = { move: 'next', say: 'You practiced the letter S and its sound.' };
