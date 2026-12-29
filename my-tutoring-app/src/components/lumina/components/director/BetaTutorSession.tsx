@@ -20,7 +20,7 @@ import { useEvaluationContext } from '../../evaluation';
 import type { ExhibitManifest, IntroBriefingData, ManifestItem, OrderedComponent } from '../../types';
 import type { SignedLearningObservations } from '../../service/studentContext/types';
 import { buildCompleteExhibitFromManifestStreaming } from '../../service/lessonApi';
-import { activityWords, directorActivities, findables, pieceTasks } from '../../service/director/lessonActivities';
+import { activityWords, directorActivities, findables, onePiece, pieceTasks } from '../../service/director/lessonActivities';
 import type { DirectorMove } from '../../service/director/plan';
 import { getPrimitive } from '../../config/primitiveRegistry';
 import {
@@ -288,8 +288,11 @@ export const BetaTutorSession: React.FC<{
     const item = manifest.layout?.find(i => i.instanceId === instanceId);
     if (!section || !item) return null;
     // Its boss refused what was made (one item it cannot ask is enough): on the board Pip would hand it over and never hear an answer.
-    if (isLivePrimitive(section.componentId) && !workspaceBinding({ instanceId, primitiveId: section.componentId, pin: item.config?.targetEvalMode,
-      objectiveIds: section.objectiveIds ?? item.objectiveIds ?? [], data: section.data })) { log('unheard', { piece: instanceId }); return null; }
+    const made = section, binds = (data: unknown) => Boolean(workspaceBinding({ instanceId, primitiveId: made.componentId, pin: item.config?.targetEvalMode,
+      objectiveIds: made.objectiveIds ?? item.objectiveIds ?? [], data }));
+    const cut = onePiece(section.data);
+    if (cut !== section.data && isLivePrimitive(section.componentId) && binds(cut)) section = { ...section, data: cut };
+    if (isLivePrimitive(section.componentId) && !binds(section.data)) { log('unheard', { piece: instanceId }); return null; }
     // Pip's lines are written from what the piece really shows, so she never describes a frame that is not there.
     const t2 = Date.now();
     // Read beside the lines, so it adds no wait: an activity on another letter or number than the lesson's never reaches the child.
@@ -522,7 +525,7 @@ export const BetaTutorSession: React.FC<{
         // Still not found: she shows it, rather than ask a fourth time.
         const show = Boolean(find) && misses >= SHOW_AFTER;
         const line = find ? (name === find ? foundLine(find) : show ? hereLine(find) : notFoundLine(name, find)) : tapLine(board, name);
-        did.current.push(find ? `was asked for the ${find} and tapped the ${name}${name === find ? ': right' : ''}` : `tapped the ${name}`);
+        did.current.push(find ? `was asked for the ${find} and tapped the ${name}${name === find ? ': right' : ''}` : board.show === 'count' ? `counted ${name}` : `tapped the ${name}`);
         if (find) log('find', { asked: find, tapped: name, right: name === find });
         if (name === find || show) { finding.current = null; misses = 0; }
         setAbout(show ? find : !find || name === find ? name : null);

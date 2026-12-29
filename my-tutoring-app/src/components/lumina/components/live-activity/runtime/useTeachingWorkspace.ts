@@ -568,6 +568,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   };
   /** The next item opens, or the activity ends, and Pip asks what is on screen. */
   const stepOn = (credited: boolean) => {
+    const before = { task: currentItem().task };
     const applied = commit(() => {
       const practising = !!session.getSnapshot().practice;
       if (!(credited ? session.advance() : session.moveOn())) return false;
@@ -580,7 +581,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     setTimeout(() => {
       if (mounted.current && session.getSnapshot().phase === 'completed') { runtime?.requestCompletion(); return; }
       const task = runtime?.getSnapshot().task;
-      if (mounted.current && activeRef.current && task?.phase === 'working') aiRef.current.sendText('(the next task)', { ...taskLine(task), author: 'host' });
+      if (mounted.current && activeRef.current && task?.phase === 'working') aiRef.current.sendText('(the next task)', { ...taskLine(task, before), author: 'host' });
     }, 0);
   };
   /**

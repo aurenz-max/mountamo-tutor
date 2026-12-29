@@ -177,7 +177,7 @@ export class DialogueObserver {
           const next = this.snapshot();
           if (next.status === 'active' && next.task?.phase === 'working' && next.instanceId === request.scope.instanceId
               && next.task.itemId !== request.scope.itemId)
-            this.report({ type: 'text', scripted: false, source: 'dialogue_progression', ...taskLine(next.task),
+            this.report({ type: 'text', scripted: false, source: 'dialogue_progression', ...taskLine(next.task, state.task),
               content: `The next task is on screen. ${poseTask(next.task)}` });
         }
       }

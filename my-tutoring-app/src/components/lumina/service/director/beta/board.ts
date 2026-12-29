@@ -8,6 +8,7 @@ import { thingWithParts, thingsNamed } from '../../../things/lessonThings';
 import type { DrawnThing } from '../../../things/things';
 import { partLine } from '../../../things/views';
 import { LETTER_KEYWORDS } from '../../../primitives/visual-primitives/literacy/letterSoundLinkDomain';
+import { spokenNumber } from '../../../components/live-activity/runtime/spokenMissContract';
 import { lessonLetters } from '../../literacy/letterGroups';
 import { sceneForTopic, TEN_FRAME_SCENES } from '../../math/mathScenes';
 
@@ -81,12 +82,17 @@ export function boardLines(board: WaitingBoard): BoardLine[] {
 /** What Pip says when the child taps a part: its name and one short fact. */
 export const tellPart = (thing: string, part: string): string => partLine(thing, part, 'parts') ?? `${part}.`;
 
-/** What Pip says when the child taps something on the board, or null where the board answers by itself (counting). */
+/** What Pip says when the child taps something on the board, or null when it is nothing the board knows. */
 export function tapLine(board: WaitingBoard, name: string): string | null {
   if (board.show === 'parts') return tellPart(board.thing, name);
   if (board.show === 'letters') {
     const l = board.letters.find(x => x.word === name) ?? board.letters.find(x => x.letter.toUpperCase() === name);
     return !l ? null : l.word === name ? `${name[0].toUpperCase()}${name.slice(1)}! ${name[0].toUpperCase()}${name.slice(1)} starts with /${l.letter}/.` : `${name} says /${l.letter}/.`;
+  }
+  // She counts with them: asked to count out loud with her, a child tapped four chicks and heard nothing (2026-12-29).
+  if (board.show === 'count') {
+    const n = Number(name), word = spokenNumber(n);
+    return !Number.isInteger(n) || n < 1 ? null : `${word[0].toUpperCase()}${word.slice(1)}!${n === board.count ? ` You counted ${word} ${board.many}!` : ''}`;
   }
   if (board.show === 'things') return `That's ${aThing(name.replace(/s$/, ''))}!`;
   return board.show === 'wonders' ? name : null;

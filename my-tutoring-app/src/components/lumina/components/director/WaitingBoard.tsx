@@ -14,7 +14,7 @@ import { SoundManager } from '../../utils/SoundManager';
 import { TutorStage } from './TutorStage';
 
 /** Things to count: each tap gives the next number, and the same thing is never counted twice. */
-const CountBoard: React.FC<{ board: Extract<Board, { show: 'count' }> }> = ({ board }) => {
+const CountBoard: React.FC<{ board: Extract<Board, { show: 'count' }>; onTap: (number: string) => void }> = ({ board, onTap }) => {
   const [counted, setCounted] = useState<number[]>([]);
   const set = useMemo(() => drawnSet([board.emoji]), [board.emoji]);
   const all = counted.length === board.count;
@@ -26,7 +26,7 @@ const CountBoard: React.FC<{ board: Extract<Board, { show: 'count' }> }> = ({ bo
         const at = counted.indexOf(i);
         return (
           <button key={i} type="button" aria-label={at >= 0 ? `${board.one}, number ${at + 1}` : board.one} data-waiting-thing={i}
-            onClick={() => { if (at >= 0) return; SoundManager.select(); setCounted(c => (c.includes(i) ? c : [...c, i])); }}
+            onClick={() => { SoundManager.select(); onTap(String((at >= 0 ? at : counted.length) + 1)); if (at < 0) setCounted(c => (c.includes(i) ? c : [...c, i])); }}
             className={`relative flex h-40 w-40 items-center justify-center rounded-3xl border-2 text-[6rem] transition-all ${
               at >= 0 ? 'border-cyan-300/80 bg-cyan-400/15' : 'border-white/10 bg-slate-900/40 hover:border-cyan-300/40'}`}>
             <LuminaDrawn set={set} emoji={board.emoji} lift />
@@ -78,7 +78,7 @@ export const WaitingBoard: React.FC<{
       </div>
     );
   }
-  if (board.show === 'count') return <CountBoard board={board} />;
+  if (board.show === 'count') return <CountBoard board={board} onTap={onTap} />;
   if (board.show === 'things') {
     return (
       <div className="flex min-h-[64vh] flex-wrap items-center justify-center gap-8">
