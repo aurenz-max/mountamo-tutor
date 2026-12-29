@@ -9,17 +9,29 @@ import { sayableSounds } from '../primitives/visual-primitives/literacy/letterSo
 import { hearLine } from '../service/director/praise';
 import { TutorSession } from '../components/director/TutorSession';
 import type { ExhibitData } from '../types';
+import { buildCompleteExhibitFromManifestStreaming } from '../service/lessonApi';
+import { buildPlayDayBrief, buildPlayDayManifest } from '../service/manifest/preschool-play/play-day-manifest';
+import { getPlayDay } from '../service/manifest/preschool-play/playDays';
 
 /**
  * Dev-only lab for the tutor session: a saved lesson in the real session screen, with the real lesson director and
  * picture finder, and a stand-in for Pip's voice. Her lines show as captions and "play" for as long as she would take
  * to say them; nothing reaches the voice model. A box stands in for the child's voice.
- * `?lesson=excavator` loads qa/director/excavator-package.json through /api/lumina/lab/lesson.
+ * `?lesson=excavator` loads qa/director/excavator-package.json through /api/lumina/lab/lesson. `?day=play-lost-hat` builds that
+ * preschool play day as the app does (its canvases are written already, so no model is called for them).
  */
 export default function TutorSessionLab() {
   const [exhibit, setExhibit] = useState<ExhibitData | null>(null);
   const [status, setStatus] = useState('');
+  const [grade, setGrade] = useState('kindergarten');
   React.useEffect(() => {
+    const day = getPlayDay(new URLSearchParams(window.location.search).get('day') ?? undefined);
+    if (day) {
+      setGrade('preschool');
+      const brief = buildPlayDayBrief(day, []);
+      buildCompleteExhibitFromManifestStreaming(buildPlayDayManifest(day, { held: [] }), brief).then(setExhibit, e => setStatus(String(e)));
+      return;
+    }
     const name = new URLSearchParams(window.location.search).get('lesson') || 'excavator';
     fetch(`/api/lumina/lab/lesson?name=${encodeURIComponent(name)}`).then(r => r.json()).then(r => {
       if (r.exhibit) setExhibit(r.exhibit); else setStatus(r.error ?? 'No lesson');
@@ -28,10 +40,10 @@ export default function TutorSessionLab() {
   if (!exhibit) return <p className="p-8 text-slate-300">{status || 'Loading the lesson…'}</p>;
   return (
     <LuminaAIProvider>
-      <EvaluationProvider sessionId="lab" exhibitId={exhibit.topic} topic={exhibit.topic} gradeLevel="kindergarten" localOnly>
+      <EvaluationProvider sessionId="lab" exhibitId={exhibit.topic} topic={exhibit.topic} gradeLevel={grade} localOnly>
         <ExhibitProvider topic={exhibit.topic} objectives={exhibit.introBriefing?.objectives || []} manifestItems={exhibit.manifest?.layout || []} sections={exhibit.orderedComponents}>
           <LessonWorkspaceProvider exhibit={exhibit} voice={StandInVoice}>
-            <TutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel="kindergarten" />
+            <TutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel={grade} />
           </LessonWorkspaceProvider>
         </ExhibitProvider>
       </EvaluationProvider>

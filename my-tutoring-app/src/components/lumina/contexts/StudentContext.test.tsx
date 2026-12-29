@@ -66,5 +66,19 @@ it('adds a child with a name and a start level and switches to them; a failed sa
   api.post.mockResolvedValue({ student_id: 1011, name: 'Cy', play_start: 'ready-for-k', own: false });
   fireEvent.click(screen.getByText('Save'));
   await waitFor(() => expect(who()).toBe('1011 ready-for-k 1'));
-  expect(api.post).toHaveBeenLastCalledWith('/api/children', { name: 'Cy', play_start: 'ready-for-k' });
+  expect(api.post).toHaveBeenLastCalledWith('/api/children', { name: 'Cy', play_start: 'ready-for-k', reads: null });
+});
+
+it('a grown-up sets what the child reads, and the form opens on what was saved', async () => {
+  api.put.mockResolvedValue({ ...OWN, reads: 'letters' });
+  mount();
+  await waitFor(() => screen.getByLabelText('Change Ada'));
+  fireEvent.click(screen.getByLabelText('Change Ada'));
+  expect(screen.getByText('Let Lumina tell').getAttribute('aria-pressed')).toBe('true');
+  fireEvent.click(screen.getByText('Some letters'));
+  fireEvent.click(screen.getByText('Save'));
+  await waitFor(() => expect(api.put).toHaveBeenCalledWith('/api/children/1004', { name: 'Ada', play_start: 'age-3', reads: 'letters' }));
+  await waitFor(() => screen.getByLabelText('Change Ada'));
+  fireEvent.click(screen.getByLabelText('Change Ada'));
+  expect(screen.getByText('Some letters').getAttribute('aria-pressed')).toBe('true');
 });

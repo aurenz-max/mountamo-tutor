@@ -278,7 +278,7 @@ class CosmosDBService:
         """One of this login's children, or None when the student is not theirs."""
         return next((c for c in await self.list_child_mappings(firebase_uid) if c["student_id"] == student_id), None)
 
-    async def create_child_mapping(self, firebase_uid: str, name: str, play_start: Optional[str]) -> Dict[str, Any]:
+    async def create_child_mapping(self, firebase_uid: str, name: str, play_start: Optional[str], reads: Optional[str] = None) -> Dict[str, Any]:
         """Give this login another child, with a new student record."""
         student_id = await self._generate_unique_numeric_student_id()
         timestamp = datetime.utcnow().isoformat()
@@ -291,14 +291,15 @@ class CosmosDBService:
             "email": f"child-{student_id}",
             "display_name": name,
             "play_start": play_start,
+            "reads": reads,
             "created_at": timestamp,
             "updated_at": timestamp,
             "active": True,
         })
 
-    async def update_child_mapping(self, child: Dict[str, Any], name: str, play_start: Optional[str]) -> Dict[str, Any]:
+    async def update_child_mapping(self, child: Dict[str, Any], name: str, play_start: Optional[str], reads: Optional[str] = None) -> Dict[str, Any]:
         return self.student_mappings.upsert_item(body={
-            **child, "display_name": name, "play_start": play_start, "updated_at": datetime.utcnow().isoformat(),
+            **child, "display_name": name, "play_start": play_start, "reads": reads, "updated_at": datetime.utcnow().isoformat(),
         })
 
     async def _generate_unique_numeric_student_id(self) -> int:

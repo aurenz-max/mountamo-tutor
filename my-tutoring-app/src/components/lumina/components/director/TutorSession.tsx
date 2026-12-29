@@ -35,7 +35,9 @@ import { lessonPrimitiveContext } from '../live-activity/lessonWorkspacePlan';
 import { PipCharacter } from '../PipCharacter';
 import { bossAnswers } from '../live-activity/runtime/sessionLines';
 import { useActivityNotes } from './useActivityNotes';
-import { boardTask } from './readyLines';
+import { asksForHelp, boardTask } from './readyLines';
+import { useQuietNudges } from './useQuietNudges';
+import { isPreReaderGrade } from '../../utils/kindergartenMode';
 import { useReactionLog } from './useReactionLog';
 import { askDirector, logDirectorAsks } from './askDirector';
 import { usePipScene } from '../../pip/PipSurfaceContext';
@@ -187,9 +189,27 @@ export const TutorSession: React.FC<{
   useEffect(() => logDirectorAsks(log), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const reaction = useReactionLog(ai.isAudioPlaying, log);
+  /** Pip says a line of the child's turn (an activity's note, a nudge, help): never over a line of the runner's. */
+  const sayOnTask = (line: string, still: () => boolean, answer: boolean) => {
+    if (!still() || speech.current.waiting) return;
+    remember(`Pip: ${line}`);
+    log('say', { line, board: null });
+    aiRef.current.sendText('(what the activity told Pip)', { say: line, ...(answer ? { interrupt: true } : {}) });
+  };
+  // The child's turn starting is a change of task too: the tutor writes Pip's replies to it then, not at the child's first tap (a play
+  // day's first task was only prepared after Pip's nudge, 12-29).
+  const turnListeners = useRef(new Set<() => void>());
+  const runtimeSubscribe = workspace?.runtime.subscribe;
+  const subscribeTask = useCallback((listener: () => void) => {
+    turnListeners.current.add(listener);
+    const off = runtimeSubscribe?.(listener);
+    return () => { turnListeners.current.delete(listener); off?.(); };
+  }, [runtimeSubscribe]);
+  /** The activity the child is working on, when it is their turn. */
+  const onTask = () => (stateRef.current.phase === 'task' ? currentActivity() : null);
   // The activity on the board tells the tutor what happens in it, and Pip says it: on the child's turn only, since at any
   // other time the runner has a line of its own going.
-  useActivityNotes({
+  const notes = useActivityNotes({
     subscribe: ai.subscribeActivityNotes,
     active: () => {
       const a = stateRef.current.phase === 'task' ? activities.find(x => x.id === currentActivity()) : undefined;
@@ -197,16 +217,22 @@ export const TutorSession: React.FC<{
     },
     hasBoss: id => Boolean(workspace?.items.has(id)),
     task: id => boardTask(workspace?.runtime.getSnapshot(), id),
-    subscribeTask: workspace?.runtime.subscribe,
-    answered: () => reaction.owed(),
+    subscribeTask,
+    answered: () => { reaction.owed(); nudges.acted(); },
     reopen: () => workspace?.learnerProgress('retry', true),
     gradeLevel, recent: () => recentRef.current, log,
-    say: (line, still, answer) => {
-      if (!still() || speech.current.waiting) return;
-      remember(`Pip: ${line}`);
-      log('say', { line, board: null });
-      aiRef.current.sendText('(what the activity told Pip)', { say: line, ...(answer ? { interrupt: true } : {}) });
-    },
+    say: sayOnTask,
+  });
+  // A child who has gone quiet on the task hears it again, then the tutor's help line; the planned order stays (the beta's way, 12-29).
+  const nudges = useQuietNudges({
+    active: onTask,
+    task: id => { const snap = workspaceRef.current?.runtime.getSnapshot(); return snap?.instanceId === id ? snap.task ?? null : null; },
+    board: id => boardTask(workspaceRef.current?.runtime.getSnapshot(), id),
+    busy: () => speech.current.waiting || aiRef.current.isAudioPlaying || Boolean(aiRef.current.sharedVoiceTurns?.isVoiceActive()),
+    preReader: isPreReaderGrade(gradeLevel),
+    help: key => notes.help(key),
+    say: line => sayOnTask(line, () => onTask() !== null, false),
+    log,
   });
 
   const showBoard = useCallback((view: BoardView) => {
@@ -293,7 +319,9 @@ export const TutorSession: React.FC<{
 
   dispatchRef.current = (e: RunnerEvent) => {
     const [next, actions] = step(stateRef.current, e);
+    const turned = next.phase !== stateRef.current.phase && next.phase === 'task';
     stateRef.current = next;
+    if (turned) turnListeners.current.forEach(l => l());
     setProgress(prev => {
       const done = Array.from(next.tilesDone).sort();
       return prev.tile === next.tile && prev.done.join() === done.join() ? prev : { tile: next.tile, done };
@@ -409,7 +437,13 @@ export const TutorSession: React.FC<{
   // What the child says.
   useEffect(() => ai.subscribeLearnerWords(text => {
     remember(`Child: ${text}`);
-    if (stateRef.current.phase === 'task' && bossAnswers(workspaceRef.current?.runtime.getSnapshot())) return;
+    nudges.acted();
+    const snap = workspaceRef.current?.runtime.getSnapshot();
+    if (stateRef.current.phase === 'task' && bossAnswers(snap)) return;
+    // "I don't know" on a hand task: the tutor's prepared help line, once a task, at once; it judges nothing (the beta's way).
+    const on = onTask(), asked = on ? boardTask(snap, on) : undefined;
+    const help = asked?.open && asksForHelp(text) ? notes.help(asked.key) : null;
+    if (help) { log('help', { said: text, say: help }); sayOnTask(help, () => onTask() === on, true); return; }
     dispatchRef.current({ on: 'said', text });
   }), [ai]);
 

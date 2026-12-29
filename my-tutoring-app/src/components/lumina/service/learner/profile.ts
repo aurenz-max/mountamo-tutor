@@ -10,7 +10,7 @@
  *                aloud) set the level when the child has any; otherwise curriculum mastery of the phonics and reading foundations
  *                units can lift the level to "letters", never higher: a skill marked mastered may be the learner model's
  *                inference from related skills, not proof the child reads.
- *   parent       a grown-up's setting for this child wins over both (room for it here; no screen sets it yet).
+ *   parent       a grown-up's setting for this child wins over both (the child's form under "Who's playing?", saved with the child).
  * What may be printed comes from the letter tallies alone, by the page's own rule (`cellState`): a letter is printable when the
  * page shows it green. A letter with fewer than three reads counted is "seen": not known yet, whatever its score.
  *
@@ -33,7 +33,7 @@ export interface LearnerProfile {
   because: string[];
 }
 
-/** A grown-up's setting for this child. Room for the per-child switch; nothing sets it yet. */
+/** A grown-up's setting for this child (`Child.reads`, set in the child's form). */
 export interface ParentSetting { reads?: Reads }
 
 export interface LearnerInputs {
