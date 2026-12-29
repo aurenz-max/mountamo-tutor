@@ -109,6 +109,10 @@ describe('every boss on disk', () => {
       const source = readFileSync(join(LUMINA, boss.drive.component), 'utf8');
       for (const hand of ['useWorkspacePipSurface(', 'usePipSurface(', 'useStimulusPipSurface(', 'useLuminaAIContext('])
         expect(source.includes(hand), `${boss.card.id}: ${hand} wires Pip by hand; render <PipDock /> and <PipWorkspace> (pip/WorkspacePip.tsx)`).toBe(false);
+      // Saying a teaching part's line and moving on are the boss runtime's (Chris, 2026-12-29: "boss modes are designed to entirely
+      // control the wiring"). An activity gives the part a `teachLine` and a `nextSection`; it never times its moves on Pip's voice.
+      for (const own of ['useTutorSayingOn(', 'speakSessionLines(', 'sessionLines('])
+        expect(source.includes(own), `${boss.card.id}: ${own} speaks or moves on by itself; give the teaching part a teachLine (useTeachingWorkspace)`).toBe(false);
       // DiTeachingStage is the spoken stage; it publishes Pip itself, once for every pack.
       if (!/<DiTeachingStage[<\s]/.test(source))
         expect(/<PipDock[\s/>]/.test(source) && /<PipWorkspace[\s>]/.test(source), `${boss.card.id}: mark <PipDock /> and <PipWorkspace>`).toBe(true);

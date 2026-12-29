@@ -48,7 +48,7 @@ import { useActivityNotes } from './useActivityNotes';
 import { asksForHelp, boardTask } from './readyLines';
 import { useReactionLog } from './useReactionLog';
 import { askDirector, logDirectorAsks } from './askDirector';
-import { speakLeadLines } from './leadLine';
+import { speakSessionLines } from '../live-activity/runtime/sessionLines';
 import { newAttempts, spokenDid, type Attempt } from '../../service/director/beta/did';
 import { SpokenPrompts } from '../../ui/spokenPrompts';
 import { isPreReaderGrade } from '../../utils/kindergartenMode';
@@ -213,9 +213,9 @@ export const BetaTutorSession: React.FC<{
   });
   /** Pip's answer to something the child said, on its way: an activity's own teaching waits for it. */
   const answering = useRef<Promise<unknown>>(Promise.resolve());
-  /** The activity that teaches aloud by itself, from its first line on. */
+  /** The activity whose teaching part the boss runtime is saying a line for (`TeachingWorkspace.teachLine`), from its first line on. */
   const leadsOn = useRef<string | null>(null);
-  useEffect(() => speakLeadLines(async (instanceId, line) => {
+  useEffect(() => speakSessionLines(async (instanceId, line) => {
     leadsOn.current = instanceId;
     const up = () => liveRef.current && shownRef.current === instanceId;
     const answered = async () => { for (let on: Promise<unknown> | null = null; on !== answering.current;) { on = answering.current; await Promise.race([on, wait(MOST_ANSWER_MS)]); } };
