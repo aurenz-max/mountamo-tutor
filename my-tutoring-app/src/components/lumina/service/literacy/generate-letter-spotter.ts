@@ -5,6 +5,7 @@ import type { GenerationContext } from "../generation/generationContext";
 import { LetterSpotterData } from "../../primitives/visual-primitives/literacy/LetterSpotter";
 import {
   isSayableSentence,
+  itemFromChallenge,
   isSayableWord,
   opensWithSentinel,
   startsWithADigraph,
@@ -1029,7 +1030,9 @@ CUMULATIVE LETTERS (the ONLY letters allowed): [${cumulativeLetters.map(l => `"$
         }
 
         return ch;
-      }).filter((ch): ch is NonNullable<typeof ch> => ch !== null);
+      }).filter((ch): ch is NonNullable<typeof ch> => ch !== null)
+        // One item the activity cannot ask ("x-ray" for x) made it refuse all eight, so the tutor never heard the child (2026-12-29).
+        .filter(ch => ch.mode !== 'name-it' || itemFromChallenge(ch) !== null);
 
       // Fallback: ensure at least one challenge exists
       if (result.challenges.length === 0) {

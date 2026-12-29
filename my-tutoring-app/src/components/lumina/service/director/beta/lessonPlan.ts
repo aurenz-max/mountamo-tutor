@@ -8,7 +8,7 @@
 import type { ComponentDefinition, ExhibitManifest } from '../../../types';
 import { UNIVERSAL_CATALOG } from '../../manifest/catalog';
 import type { LessonObjective } from '../../manifest/flattenManifest';
-import { answersAloud, CANVAS_PREFIX, ONLY_MODE, pieceModes, type PieceChoice } from './pieces';
+import { answersAloud, CANVAS_PREFIX, heardFirst, ONLY_MODE, pieceModes, type PieceChoice } from './pieces';
 
 /** One activity the planner chose, waiting for the tutor. */
 export interface PlannedPiece extends PieceChoice {
@@ -112,8 +112,8 @@ export function buildNext(pool: readonly PlannedPiece[], state: (id: string) => 
  * else the choice or the first one planned, which is then waited for. The first activity on an idea is one worked by hand when the
  * plan has one: being asked to say S's sound came before meeting S, because that activity was made first (12-29).
  */
-export function bringNext(pool: readonly PlannedPiece[], state: (id: string) => PieceState, objectiveId: string, chosen?: string, first = false): PlannedPiece | undefined {
-  const all = pool.filter(p => p.objectiveId === objectiveId && !['used', 'failed'].includes(state(p.id)));
+export function bringNext(pool: readonly PlannedPiece[], state: (id: string) => PieceState, objectiveId: string, chosen?: string, first = false, grade = ''): PlannedPiece | undefined {
+  const all = heardFirst(pool.filter(p => p.objectiveId === objectiveId && !['used', 'failed'].includes(state(p.id))), grade);
   const byHand = first ? all.filter(p => !answersAloud(p.componentId, p.evalMode)) : [];
   const left = byHand.length ? byHand : all;
   const pick = left.find(p => p.id === chosen);

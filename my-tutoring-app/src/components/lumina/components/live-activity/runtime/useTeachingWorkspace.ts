@@ -382,6 +382,10 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
             // utterance does not override a newer answer still waiting for feedback.
             const speech = d.responseId === pending.id ? pending
               : d.verdict === 'correct' && d.responseText !== undefined ? { id: d.responseId, text: d.responseText } : null;
+            // The corrected try still goes in the record: a child who tried again quickly had it lost (letter S lesson, 2026-12-29).
+            // The newer answer keeps waiting for its own verdict, and nothing on the board changes.
+            if (!speech && d.responseText !== undefined && !d.fromWords && !s.explain) return commit(() =>
+              session.submit(d.responseId, d.responseText!, 'speech', false, true, d.tutor) && session.retry());
             if (!speech) return false;
             // Only a reading of THIS answer that has already landed; a late one is dropped, never attached afterwards.
             const miss = d.verdict !== 'correct' && spokenMiss.current?.speechId === speech.id ? spokenMiss.current.miss ?? undefined : undefined;

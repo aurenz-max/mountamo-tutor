@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join, normalize } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { LIVE_ADAPTERS } from '../../../components/live-activity/activityContract';
-import { REPORTS_NOTHING, SILENT_ON_A_RIGHT_ANSWER, pieceMenu } from './pieces';
+import { REPORTS_NOTHING, SILENT_ON_A_RIGHT_ANSWER, onBoss, pieceMenu } from './pieces';
 import { noteVerdict } from '../praise';
 
 const LUMINA = join(__dirname, '../../..');
@@ -51,6 +51,8 @@ const noBoss = offered.filter(id => !(id in LIVE_ADAPTERS)).sort();
 describe('every activity the beta tutor offers is wired to the lesson', () => {
   it('has a boss, or is on the shrinking list of those that do not', () => {
     expect(noBoss).toEqual([...NO_BOSS].sort());
+    // What the lesson reads from the catalog to put these last for a pre-reader is the same list.
+    expect(offered.filter(id => !onBoss(id)).sort()).toEqual(noBoss);
   });
 
   it('reports a result, or the lesson knows to end it itself', () => {
