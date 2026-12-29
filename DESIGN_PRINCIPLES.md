@@ -131,7 +131,7 @@ or simpler piece for the same idea, never the same one again.
 > required to teach that concept. And then teach it. Then move to the second phase." (12-28)
 
 Every question the child is asked needs the lesson's idea: "Red skin. Is that the apple or the toy block?" does not belong in a lesson on
-weight (Chris named it as still open, 12-29). The beta reads each question as the child hears it (`beta/fits.ts`); code takes a stray one out, or
+weight (Chris raised it, 12-29). The beta reads each question as the child hears it (`beta/fits.ts`); code takes a stray one out, or
 refuses the activity when too few are left (`onIdea`, `lessonWorkspacePlan.ts`). Enforced by `fits.test.ts`. Open: today's lesson mode
 does not run this check.
 
