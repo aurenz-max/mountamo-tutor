@@ -270,6 +270,8 @@ export interface LiveJourney {
   prompts: Record<string, string>;
   /** How this primitive performs an intent. Returning [] means the intent does not apply. */
   inputsFor: (intent: LearnerIntent, ctx: JourneyContext) => DriverInput[];
+  /** The same right or wrong answer by hand, where the item takes it shown as well as said; null when it is said only. */
+  byHandFor?: (intent: 'correct' | 'wrong', ctx: JourneyContext) => DriverInput[] | null;
   /**
    * Did the drawn example teach the relationship it claims? Return null for yes, or
    * the reason it did not. This is pedagogy, so it stays beside the primitive — an
@@ -316,6 +318,10 @@ const bossJourney = (boss: Boss): LiveJourney => (boss.card.ungraded ? {
     if (!item) throw new Error(`${boss.card.id}: no current item ${ctx.itemId}`);
     return boss.drive.play(intent === 'correct', item, ctx);
   },
+  ...(boss.drive.byHand ? { byHandFor: (intent: 'correct' | 'wrong', ctx: JourneyContext) => {
+    const item = boss.drive.current ? boss.drive.current(ctx) : boss.items(ctx.data).find((i: { id?: string }) => i.id === ctx.itemId);
+    return item ? boss.drive.byHand!(intent === 'correct', item, ctx) : null;
+  } } : {}),
   probes: { mounted: { selector: boss.drive.mounted }, ...boss.drive.probes },
   ...(boss.drive.replayKeys ? { replayKeys: boss.drive.replayKeys } : {}),
 });
