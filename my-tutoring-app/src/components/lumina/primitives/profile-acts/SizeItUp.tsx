@@ -28,7 +28,19 @@ export interface SizeItUpProps {
   say?: (message: string) => void;
   /** Spoken with the result for a pre-reader instead of a number ("as tall as a door"). */
   comparison?: string | null;
+  /**
+   * On the tutor's runtime: false while the child may not answer. There a miss does not show the real size (Try again
+   * remounts this act), and the speaker asks the tutor through `onHear` instead of `say`.
+   */
+  open?: boolean;
+  onHear?: () => void;
 }
+
+/** The track's tap spots, every 2 points of 100: Pip can point at one, and the harness taps one. A tap goes through to the track. */
+export const SIZE_SPOTS = Array.from({ length: 51 }, (_, i) => i * 2);
+export const sizeSpotTarget = (n: number) => `size-${n}`;
+/** The spot nearest a size. */
+export const sizeSpotFor = (metres: number) => Math.round(trackOf(metres) * 50) * 2;
 
 // The scene is a 600 by 300 box, in units, drawn with percentages so it fits any width.
 const BOX_W = 600, BOX_H = 300, GROUND = 270, LEFT = 30, GAP = 40, TOP_ROOM = 240, RIGHT_ROOM = 20;
@@ -45,7 +57,7 @@ function boxOf(metres: number, dimension: TrueSize['dimension'], aspect: number)
  * range says nothing about the answer. On release the real size slides into place and the guess stays as an outline.
  * The handle never locks while the tutor talks; it locks only once the child has let go.
  */
-export const SizeItUp: React.FC<SizeItUpProps> = ({ name, size, drawing, preReader, onDone, say, comparison }) => {
+export const SizeItUp: React.FC<SizeItUpProps> = ({ name, size, drawing, preReader, onDone, say, comparison, open = true, onHear }) => {
   const [guess, setGuess] = useState(CHILD_METRES);
   const [result, setResult] = useState<SizeResult | null>(null);
   const [dragging, setDragging] = useState(false);
@@ -56,7 +68,7 @@ export const SizeItUp: React.FC<SizeItUpProps> = ({ name, size, drawing, preRead
   const word = size.dimension === 'height' ? 'tall' : 'long';
 
   const commit = useCallback((metres: number) => {
-    if (result) return;
+    if (result || !open) return;
     const judged = judgeSize(metres, size.metres);
     const r: SizeResult = { ...judged, guessMetres: metres, trueMetres: size.metres };
     setResult(r);
@@ -67,7 +79,7 @@ export const SizeItUp: React.FC<SizeItUpProps> = ({ name, size, drawing, preRead
         + `Say that in one short happy sentence${comparison ? `, then say "${comparison}"` : ''}. Never say a number.`);
     }
     onDone(r);
-  }, [result, size.metres, preReader, say, name, comparison, onDone]);
+  }, [result, open, size.metres, preReader, say, name, comparison, onDone]);
 
   const fromPointer = (clientX: number): number | null => {
     const rect = trackRef.current?.getBoundingClientRect();
@@ -76,7 +88,7 @@ export const SizeItUp: React.FC<SizeItUpProps> = ({ name, size, drawing, preRead
   };
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (result) return;
+    if (result || !open) return;
     (e.currentTarget as HTMLElement).setPointerCapture?.(e.pointerId);
     setDragging(true);
     const m = fromPointer(e.clientX);
@@ -100,9 +112,11 @@ export const SizeItUp: React.FC<SizeItUpProps> = ({ name, size, drawing, preRead
     else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); commit(guess); }
   };
 
-  // The view fits the child figure, the thing as shown, and the kept guess.
-  const shownBox = boxOf(result ? result.trueMetres : guess, size.dimension, aspect);
-  const ghostBox = result ? boxOf(result.guessMetres, size.dimension, aspect) : null;
+  // The view fits the child figure, the thing as shown, and the kept guess. On the runtime a miss keeps the guess
+  // and hides the real size, so Try again is a real try.
+  const revealed = !!result && (result.withinTolerance || !onHear);
+  const shownBox = boxOf(result ? (revealed ? result.trueMetres : result.guessMetres) : guess, size.dimension, aspect);
+  const ghostBox = result && revealed ? boxOf(result.guessMetres, size.dimension, aspect) : null;
   const tallest = Math.max(childBox.h, shownBox.h, ghostBox?.h ?? 0);
   const widest = Math.max(shownBox.w, ghostBox?.w ?? 0);
   // Units per metre: as large as fits, so a 2 cm bug and a 70 m jet both fill the scene beside the child.
@@ -126,7 +140,10 @@ export const SizeItUp: React.FC<SizeItUpProps> = ({ name, size, drawing, preRead
       <div className="flex items-center gap-2">
         <Ruler className="w-5 h-5 text-amber-300" />
         {!preReader && <span className="font-bold text-amber-200">Size it up</span>}
-        {preReader && say && (
+        {preReader && onHear && (
+          <LuminaReadAloud iconOnly size="sm" accent="cyan" aria-label="Hear the question again" onClick={() => { SoundManager.tap(); onHear(); }} />
+        )}
+        {preReader && say && !onHear && (
           <LuminaReadAloud iconOnly size="sm" accent="cyan" aria-label="Hear the question again"
             onClick={() => { SoundManager.tap(); say(`[SIZE_ASK] Ask the child again, in one short sentence: "How big is the ${name}? Drag to make it as big as you think." Never say how big it really is.`); }} />
         )}
@@ -167,6 +184,10 @@ export const SizeItUp: React.FC<SizeItUpProps> = ({ name, size, drawing, preRead
           className={`relative h-14 rounded-full bg-white/5 border border-white/15 touch-none select-none ${result ? 'opacity-50' : 'cursor-pointer'}`}
         >
           <div className="absolute inset-y-0 left-0 rounded-full bg-amber-400/20" style={{ width: `${trackOf(guess) * 100}%` }} />
+          {SIZE_SPOTS.map(n => (
+            <span key={n} data-pip-object={sizeSpotTarget(n)} onClick={() => commit(sizeAt(n / 100))} aria-hidden="true"
+              className="pointer-events-none absolute inset-y-0 w-[2%] -translate-x-1/2" style={{ left: `${n}%` }} />
+          ))}
           <div
             className={`absolute top-1/2 -translate-y-1/2 -translate-x-1/2 h-12 w-12 rounded-full bg-amber-300 border-4 border-amber-100 shadow-lg ${dragging ? 'scale-110' : ''}`}
             style={{ left: `${trackOf(result ? result.guessMetres : guess) * 100}%` }}
@@ -182,7 +203,7 @@ export const SizeItUp: React.FC<SizeItUpProps> = ({ name, size, drawing, preRead
           {preReader
             ? result.withinTolerance && <CheckCircle2 className="mx-auto h-10 w-10 text-emerald-300" aria-label="Close" />
             : <p className={`text-lg font-bold ${result.withinTolerance ? 'text-emerald-300' : 'text-amber-200'}`}>{verdict}</p>}
-          {!preReader && (
+          {!preReader && revealed && (
             <p className="text-slate-300 text-sm">
               You made it about {formatMetres(result.guessMetres)}. The real {name}: {size.text}
               {size.source === 'measure' ? '' : ` (about ${formatMetres(size.metres)})`}.
