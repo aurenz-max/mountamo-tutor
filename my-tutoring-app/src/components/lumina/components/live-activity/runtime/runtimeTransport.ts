@@ -190,7 +190,7 @@ export class RuntimeTransport {
       runtimeStatus: next.status, revision: next.revision, tutorToldNextTask: tellsTutor && !quiet });
     // The learner pressed the button and is waiting on the new task: the tutor's unfinished sentence is about the old
     // one, so this cuts in (PRINCIPLES.md 3: the button works while the tutor talks).
-    if (tellsTutor && !quiet) this.send({ type: 'text', scripted: false, interrupt: true, ...(type === 'advance' ? taskLine(next.task) : {}),
+    if (tellsTutor && !quiet) this.send({ type: 'text', scripted: false, interrupt: true, ...(type === 'advance' ? taskLine(next.task, s.task) : {}),
       content: type === 'advance' ? `The learner opened the next task. It is on screen. ${poseTask(next.task)}`
         : 'The learner chose to try this task again.' });
   }
@@ -233,7 +233,7 @@ export class RuntimeTransport {
     if (this.solved === solved) { solved.refused = true; this.solvedTimer ??= setTimeout(() => { void this.moveOnWhenSolved(); }, 1000); return; }
     const next = this.runtime.getSnapshot();
     if (status === 'visible' && next.status === 'active' && next.task?.phase === 'working')
-      this.send({ type: 'text', scripted: false, ...taskLine(next.task), content: `The next task is on screen. ${poseTask(next.task)}` });
+      this.send({ type: 'text', scripted: false, ...taskLine(next.task, s.task), content: `The next task is on screen. ${poseTask(next.task)}` });
   }
   /**
    * A newly committed wrong attempt on a session item is a rung of the ladder (`leverTrigger`): the second

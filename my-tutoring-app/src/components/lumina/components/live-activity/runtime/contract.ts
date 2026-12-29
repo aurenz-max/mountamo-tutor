@@ -244,8 +244,12 @@ export const poseTask = (task: { task?: string; workspace?: { progression?: stri
 /** The same task as the exact line to speak, for the message's `say`: the reply then gets this line and nothing else.
  *  Never on a teaching stretch: its task is a direction to the tutor, and as a say-line Pip spoke it aloud ("Teach At the
  *  Worksite from the picture, one key idea at a time, as facts dot howToTeach says", excavator lesson, 2026-12-27). */
-export const taskLine = (task: { task?: string; workspace?: { progression?: string; teaching?: boolean } } | null | undefined): { say?: string } =>
-  task?.task && task.workspace?.progression === 'observer' && !task.workspace.teaching ? { say: task.task } : {};
+export const taskLine = (task: { task?: string; workspace?: { progression?: string; teaching?: boolean } } | null | undefined,
+  /** The task before it, when this one follows it at once: asked in the same words, only its question is said again ("How many
+   *  stars?"). A counting board said "Count the stars. Your turn. How many stars?" seven times in a row (2026-12-29). */
+  before?: { task?: string } | null): { say?: string } =>
+  task?.task && task.workspace?.progression === 'observer' && !task.workspace.teaching
+    ? { say: before?.task === task.task ? task.task.match(/[^.!?]+\?["'”’)]*\s*$/)?.[0].trim() || task.task : task.task } : {};
 
 export const SUPPORT_PURPOSE: Record<SupportArtifact['kind'], string> = {
   'counter-example': 'Worked example',

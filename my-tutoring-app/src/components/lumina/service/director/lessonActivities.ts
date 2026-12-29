@@ -47,6 +47,19 @@ export function pieceTasks(data: unknown, max = 3000): string {
   return JSON.stringify(clean(data ?? {}, 0)).slice(0, max);
 }
 
+/** Problems in one activity of the beta: it is one piece of a lesson, not a whole practice set. */
+export const PIECE_ITEMS = 5;
+/**
+ * An activity's own problems, cut to a piece: the first, the last and an even spread between them, so a set that climbs from 5 to 10 still
+ * does. Seven boards of stars to count, one after another, was most of a five-minute lesson (2026-12-29).
+ */
+export function onePiece<T>(data: T): T {
+  const all = (data as { challenges?: unknown } | null)?.challenges;
+  if (!Array.isArray(all) || all.length <= PIECE_ITEMS) return data;
+  const step = (all.length - 1) / (PIECE_ITEMS - 1);
+  return { ...data, challenges: Array.from({ length: PIECE_ITEMS }, (_, i) => all[Math.round(i * step)]) };
+}
+
 const NAMES_A_THING = /^(name|word|label|text|options?|choices?|pics?|pictures?|cards?|items?|words|answer|target|correct\w*)$/i;
 /**
  * The things an activity asks the child to find or choose, by name: its short words that its own asks do not say. A teaching line that
