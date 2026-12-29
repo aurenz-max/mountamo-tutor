@@ -43,8 +43,8 @@ class _Firestore:
     async def get_play_child(self, sid):
         return self.child.get(sid, {})
 
-    async def set_play_child(self, sid, name, play_start):
-        self.child[sid] = {"name": name, "play_start": play_start}
+    async def set_play_child(self, sid, name, play_start, reads=None):
+        self.child[sid] = {"name": name, "play_start": play_start, "reads": reads}
 
     async def set_student_grade_level(self, sid, grade):
         self.grades[sid] = grade
@@ -78,7 +78,7 @@ def world(monkeypatch):
 def test_a_child_gets_a_record_of_their_own_and_the_header_answers_as_them(world):
     c = world.client
     own = c.get("/me").json()["student_id"]
-    assert c.get("/api/children").json()["children"] == [{"student_id": own, "name": None, "play_start": None, "own": True}]
+    assert c.get("/api/children").json()["children"] == [{"student_id": own, "name": None, "play_start": None, "reads": None, "own": True}]
     ben = c.post("/api/children", json={"name": "  Ben  B ", "play_start": "age-4"}).json()
     cy = c.post("/api/children", json={"name": "Cy"}).json()
     assert ben["name"] == "Ben B" and len({own, ben["student_id"], cy["student_id"]}) == 3
@@ -112,9 +112,24 @@ def test_a_child_can_be_renamed_and_moved_to_another_start(world):
     c.put(f"/api/children/{ben}", json={"name": "Benny", "play_start": "ready-for-k"})
     c.put(f"/api/children/{own}", json={"name": "Ada", "play_start": "age-3"})
     assert c.get("/api/children").json()["children"] == [
-        {"student_id": own, "name": "Ada", "play_start": "age-3", "own": True},
-        {"student_id": ben, "name": "Benny", "play_start": "ready-for-k", "own": False},
+        {"student_id": own, "name": "Ada", "play_start": "age-3", "reads": None, "own": True},
+        {"student_id": ben, "name": "Benny", "play_start": "ready-for-k", "reads": None, "own": False},
     ]
+
+
+def test_a_grown_up_sets_what_a_child_reads(world):
+    c = world.client
+    own = c.get("/me").json()["student_id"]
+    ben = c.post("/api/children", json={"name": "Ben", "reads": "letters"}).json()
+    assert ben["reads"] == "letters"
+    c.put(f"/api/children/{ben['student_id']}", json={"name": "Ben", "reads": "some words"})
+    c.put(f"/api/children/{own}", json={"name": "Ada", "reads": "not yet"})
+    got = {x["student_id"]: x["reads"] for x in c.get("/api/children").json()["children"]}
+    assert got == {own: "not yet", ben["student_id"]: "some words"}
+    # Back to "let Lumina work it out".
+    c.put(f"/api/children/{own}", json={"name": "Ada", "reads": None})
+    assert c.get("/api/children").json()["children"][0]["reads"] is None
+    assert c.post("/api/children", json={"name": "Cy", "reads": "fluent"}).status_code == 422
 
 
 def test_bad_children_and_too_many_are_refused(world):

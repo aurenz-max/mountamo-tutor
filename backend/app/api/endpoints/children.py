@@ -26,6 +26,9 @@ class ChildDetails(BaseModel):
     name: str = Field(..., max_length=40)
     # The level the play days start from (`PlayTier` in lumina/service/manifest/preschool-play/playCanvases.ts).
     play_start: Optional[Literal["age-3", "age-4", "ready-for-k", "kindergarten"]] = None
+    # What print a grown-up says this child can read (`Reads` in lumina/service/learner/profile.ts). It wins over the grade
+    # and the child's records. None: Lumina works it out from those.
+    reads: Optional[Literal["not yet", "letters", "some words", "reads"]] = None
 
     @field_validator("name")
     @classmethod
@@ -37,7 +40,7 @@ class ChildDetails(BaseModel):
 
 
 def _child(mapping: Dict[str, Any]) -> Dict[str, Any]:
-    return {"student_id": mapping["student_id"], "name": mapping["display_name"], "play_start": mapping.get("play_start"), "own": False}
+    return {"student_id": mapping["student_id"], "name": mapping["display_name"], "play_start": mapping.get("play_start"), "reads": mapping.get("reads"), "own": False}
 
 
 @router.get("")
@@ -55,7 +58,7 @@ async def list_children(
         logger.error(f"Error listing children: {e}")
         raise HTTPException(status_code=500, detail="Could not load the children")
     return {"children": [
-        {"student_id": own_id, "name": own.get("name"), "play_start": own.get("play_start"), "own": True},
+        {"student_id": own_id, "name": own.get("name"), "play_start": own.get("play_start"), "reads": own.get("reads"), "own": True},
         *map(_child, added),
     ]}
 
@@ -72,7 +75,7 @@ async def add_child(
         # The login's own child counts too.
         if len(await cosmos.list_child_mappings(uid)) + 1 >= MAX_CHILDREN:
             raise HTTPException(status_code=409, detail=f"One login can hold {MAX_CHILDREN} children")
-        child = await cosmos.create_child_mapping(uid, body.name, body.play_start)
+        child = await cosmos.create_child_mapping(uid, body.name, body.play_start, body.reads)
     except HTTPException:
         raise
     except Exception as e:
@@ -93,12 +96,12 @@ async def update_child(
 ):
     try:
         if student_id == user_context["own_student_id"]:
-            await firestore.set_play_child(student_id, body.name, body.play_start)
-            return {"student_id": student_id, "name": body.name, "play_start": body.play_start, "own": True}
+            await firestore.set_play_child(student_id, body.name, body.play_start, body.reads)
+            return {"student_id": student_id, "name": body.name, "play_start": body.play_start, "reads": body.reads, "own": True}
         child = await cosmos.get_child_mapping(user_context["firebase_uid"], student_id)
         if not child:
             raise HTTPException(status_code=403, detail=f"Access denied to student {student_id}")
-        return _child(await cosmos.update_child_mapping(child, body.name, body.play_start))
+        return _child(await cosmos.update_child_mapping(child, body.name, body.play_start, body.reads))
     except HTTPException:
         raise
     except Exception as e:
