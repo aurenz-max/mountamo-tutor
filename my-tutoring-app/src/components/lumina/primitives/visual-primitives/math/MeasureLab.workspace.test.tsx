@@ -38,8 +38,8 @@ const CHALLENGES: Record<string, MeasureLabChallenge> = {
 };
 /** The right taps for each item, through the real controls. */
 const RIGHT: Record<string, string[]> = {
-  balance_predict: ['book', 'Put book on', 'Put feather on'],
-  capacity_predict: ['bowl', 'Pour cups into both'],
+  balance_predict: ['feather', 'Put book on', 'Put feather on', 'book'],
+  capacity_predict: ['vase', 'Pour cups into both', 'bowl'],
   pour_count: [...Array(5).fill('Pour one in'), '5'],
   order_capacity: ['jar 2', 'jar 3', 'jar 1'],
   fill_level: ['right jug'],
@@ -76,18 +76,20 @@ it.each(Object.keys(CHALLENGES))('%s mounts under tutor ownership with no script
   h.close();
 });
 
-it('balance: a lighter guess commits picked_lighter after the beam tips, stays closed, and Try again clears the bench', () => {
+it('balance: a guess is never judged; the lighter one tapped after the test is picked_lighter, stays closed, and Try again clears the bench', () => {
   seam.evaluationContext = { lesson: 'test' };
   const h = mount('balance_predict', [CHALLENGES.balance_predict, { ...CHALLENGES.balance_predict, id: 'b2' }]);
   h.press('feather'); h.press('Put book on');
   expect(h.state().task!.workspace!.attempts ?? []).toHaveLength(0);
   h.press('Put feather on');
-  // The verdict waits for the beam to settle.
-  expect(h.state().task!.evidence.correctness).not.toBe('incorrect');
   h.settle(1000);
+  // The guess was wrong, and the test says so by itself: nothing is judged yet.
+  expect(h.state().task!.evidence.correctness).not.toBe('incorrect');
+  expect(h.state().task!.workspace!.attempts ?? []).toHaveLength(0);
+  h.press('feather');
   expect(h.state().task!.evidence.correctness).toBe('incorrect');
   expect(h.state().task!.workspace!.attempts.at(-1)).toMatchObject({ correct: false, miss: 'picked_lighter' });
-  expect(demand(h)).toMatchObject({ scale: 'both on; the left pan went down', learnerWork: 'Guessed the feather is heavier; put both on the scale' });
+  expect(demand(h)).toMatchObject({ scale: 'both on; the left pan went down', learnerWork: 'Guessed the feather is heavier; put both on the scale, then answered that the feather is heavier' });
   const [facts, options] = seam.send.mock.calls.at(-1)!;
   expect(options).toMatchObject({ author: 'host' });
   expect(facts).not.toContain('book');
@@ -111,11 +113,13 @@ it('balance: a lighter guess commits picked_lighter after the beam tips, stays c
   h.close();
 });
 
-it('capacity: guessing the tall one that holds less is tall_means_more; the cups each took are a fact only after the pour', () => {
+it('capacity: the tall one that holds less, tapped after the pour, is tall_means_more; the cups each took are a fact only after the pour', () => {
   const h = mount('capacity_predict', [CHALLENGES.capacity_predict]);
   h.press('vase');
   expect(demand(h).afterPouring).toBeUndefined();
   h.press('Pour cups into both'); h.settle(1000);
+  expect(h.state().task!.workspace!.attempts ?? []).toHaveLength(0);
+  h.press('vase');
   expect(h.state().task!.workspace!.attempts.at(-1)).toMatchObject({ correct: false, miss: 'tall_means_more' });
   expect(demand(h).afterPouring).toBe('the left one took 3 cups, the right one took 7 cups');
   h.dispatch('retry');
@@ -149,11 +153,11 @@ it('order_capacity: most to least is most_to_least; Try again clears the taps', 
 
 it('measureMiss names each type\'s signature error', () => {
   const v = EMPTY_VIEW;
-  expect(measureMiss(CHALLENGES.balance_predict, { ...v, prediction: 'r' })).toBe('picked_lighter');
-  expect(measureMiss(CHALLENGES.balance_predict, { ...v, prediction: 'l' })).toBeUndefined();
-  expect(measureMiss(CHALLENGES.capacity_predict, { ...v, prediction: 'a' })).toBe('tall_means_more');
+  expect(measureMiss(CHALLENGES.balance_predict, { ...v, answer: 'r' })).toBe('picked_lighter');
+  expect(measureMiss(CHALLENGES.balance_predict, { ...v, answer: 'l' })).toBeUndefined();
+  expect(measureMiss(CHALLENGES.capacity_predict, { ...v, answer: 'a' })).toBe('tall_means_more');
   const wideLess = { ...CHALLENGES.capacity_predict, expectedChoice: 'a', containerA: { ...CHALLENGES.capacity_predict.containerA!, capacity: 9 } };
-  expect(measureMiss(wideLess, { ...v, prediction: 'w' })).toBe('picked_less');
+  expect(measureMiss(wideLess, { ...v, answer: 'w' })).toBe('picked_less');
   expect(measureMiss(CHALLENGES.pour_count, { ...v, chosenCount: 6 })).toBe('one_over');
   expect(measureMiss(CHALLENGES.pour_count, { ...v, chosenCount: 7 })).toBe('too_many');
   expect(measureMiss(CHALLENGES.pour_count, { ...v, chosenCount: 3 })).toBe('too_few');

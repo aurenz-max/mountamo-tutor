@@ -36,16 +36,14 @@ const CHALLENGE_TYPE_DOCS: Record<string, ChallengeTypeDoc> = {
   classify: {
     promptDoc:
       `"classify": Sort multiple preloaded shapes into categories. `
-      + `Set classificationCategories to EXACTLY ["Triangles", "Quadrilaterals", "Pentagons & More"]. `
+      + `Write ONE classify challenge: the child sorts every shape in it. Code writes its ask, the categories and each shape's correctCategory from the corners you draw. `
       + `Include 4-6 preloaded shapes spread across the grid — a mix of 3-sided, 4-sided, and 5+-sided shapes. `
-      + `CRITICAL: Each preloadedShape MUST have a "correctCategory" field: `
-      + `"Triangles" for 3-vertex shapes, "Quadrilaterals" for 4-vertex shapes, "Pentagons & More" for 5+ vertices. `
       + `Pictorial with reduced prompts — identify shape properties to sort.`,
     schemaDescription: "'classify' (identify shape properties)",
   },
   classify_by_lines: {
     promptDoc:
-      `"classify_by_lines": Sort preloaded shapes by parallel/perpendicular line relationships (CCSS 4.G.1, 4.G.2 — Grade 4). `
+      `"classify_by_lines": Sort preloaded shapes by parallel/perpendicular line relationships (CCSS 4.G.1, 4.G.2 — Grade 4). Write ONE such challenge: the child sorts every shape in it. `
       + `Set classificationCategories to EXACTLY ["Has Parallel Sides", "Has Perpendicular Sides", "Has Both", "Has Neither"]. `
       + `Include 4-6 preloaded shapes spread across the grid that cover ALL four categories: `
       + `trapezoid / parallelogram (parallel only, no right angles), right triangle (perpendicular only, no parallel sides), `
@@ -298,7 +296,7 @@ const shapeBuilderSchema: Schema = {
           },
           correctCategory: {
             type: Type.STRING,
-            description: "For classify modes: the category this shape belongs to. For 'classify' (by vertex count): 'Triangles' (3 sides), 'Quadrilaterals' (4 sides), or 'Pentagons & More' (5+ sides). For 'classify_by_lines' (by line geometry): 'Has Parallel Sides', 'Has Perpendicular Sides', 'Has Both', or 'Has Neither'. MUST match one of classificationCategories."
+            description: "For classify modes: the category this shape belongs to. For 'classify' code writes it from the corners. For 'classify_by_lines' (by line geometry): 'Has Parallel Sides', 'Has Perpendicular Sides', 'Has Both', or 'Has Neither'. MUST match one of classificationCategories."
           }
         },
         required: ["id", "vertices", "name", "locked"]
@@ -406,7 +404,7 @@ const shapeBuilderSchema: Schema = {
       items: {
         type: Type.STRING,
       },
-      description: "Categories for classify modes. For 'classify' (by vertex count): EXACTLY ['Triangles', 'Quadrilaterals', 'Pentagons & More']. For 'classify_by_lines' (by line geometry): EXACTLY ['Has Parallel Sides', 'Has Perpendicular Sides', 'Has Both', 'Has Neither']."
+      description: "Categories for classify modes. For 'classify' code writes them. For 'classify_by_lines' (by line geometry): EXACTLY ['Has Parallel Sides', 'Has Perpendicular Sides', 'Has Both', 'Has Neither']."
     },
     patternBlocks: {
       type: Type.OBJECT,
@@ -553,7 +551,7 @@ REQUIREMENTS:
 3. Use warm, encouraging instruction text appropriate for the grade band
 4. For K-2: keep instructions simple, use "sides" and "corners" instead of "edges" and "vertices"
 5. For 3-5: use proper geometric vocabulary (parallel, perpendicular, congruent)
-6. For classify mode: include 4-6 preloaded shapes spread across the grid, set classificationCategories
+6. For classify mode: include 4-6 preloaded shapes spread across the grid
 7. For find_symmetry: include a preloaded shape with ALL vertices at EVEN coordinates (2,4,6,8 — never odd) and set targetProperties.linesOfSymmetry
 8. For compose mode: enable patternBlocks with appropriate shapes
 9. For build challenges: always set targetProperties with at least the number of sides
@@ -664,8 +662,8 @@ Return the complete shape builder configuration.
       },
       classify: {
         type: 'classify',
-        instruction: 'Sort these shapes into groups: triangles and quadrilaterals.',
-        hint: 'Count the sides — 3 sides = triangle, 4 sides = quadrilateral.',
+        instruction: 'Sort these shapes by how many sides they have.',
+        hint: 'Touch each side as you count it.',
         narration: "Let's sort these shapes by counting their sides!",
       },
       classify_by_lines: {
@@ -761,7 +759,9 @@ Return the complete shape builder configuration.
   );
 
   // Canonical classify categories per classify variant
-  const CANONICAL_CATEGORIES_BY_SIDES = ['Triangles', 'Quadrilaterals', 'Pentagons & More'];
+  // A young child sorts by what they can count. "Quadrilaterals" under an ask for "4-sided shapes" asked for a word instead (2026-12-29).
+  const young = data.gradeBand !== '3-5';
+  const CANONICAL_CATEGORIES_BY_SIDES = young ? ['3 sides', '4 sides', '5 or more sides'] : ['Triangles', 'Quadrilaterals', 'Pentagons & More'];
   const CANONICAL_CATEGORIES_BY_LINES = ['Has Parallel Sides', 'Has Perpendicular Sides', 'Has Both', 'Has Neither'];
 
   // Ensure classificationCategories is an array
@@ -776,13 +776,28 @@ Return the complete shape builder configuration.
     (c: { type: string }) => c.type === 'classify_by_lines'
   );
 
+  // A sort is one task on all the shapes there are, so there is one, and code words it: three asks ("the 3-sided shapes", "the
+  // 4-sided shapes"...) each wanted the same five shapes sorted all over again (2026-12-29).
+  const sortAsk = hasClassifyChallenge
+    ? young ? 'Count the sides of each shape. Does it have 3 sides, 4 sides, or 5 or more?' : 'Sort every shape: triangles, quadrilaterals, or pentagons and more.'
+    : 'Sort every shape: does it have parallel sides, perpendicular sides, both, or neither?';
+  let sorts = 0;
+  data.challenges = (data.challenges as Array<{ type: string; instruction?: string; hint?: string; narration?: string }>).filter(c => {
+    if (c.type !== 'classify' && c.type !== 'classify_by_lines') return true;
+    if (sorts++) return false;
+    c.instruction = sortAsk;
+    c.narration = "Let's sort these shapes!";
+    if (hasClassifyChallenge) c.hint = 'Touch each side as you count it.';
+    return true;
+  });
+
   // For classify mode: force canonical side-count categories and derive correctCategory from vertex count
   if (hasClassifyChallenge) {
     data.classificationCategories = CANONICAL_CATEGORIES_BY_SIDES;
     for (const shape of data.preloadedShapes as Array<{ correctCategory?: string; vertices: Array<{ x: number; y: number }>; name: string }>) {
       // The drawn corners decide the group, whatever the model wrote.
       const sides = shape.vertices.length;
-      const category = sides === 3 ? 'Triangles' : sides === 4 ? 'Quadrilaterals' : 'Pentagons & More';
+      const category = CANONICAL_CATEGORIES_BY_SIDES[Math.min(Math.max(sides, 3), 5) - 3];
       if (shape.correctCategory !== category) {
         console.warn(`[ShapeBuilder] "${shape.name}" has ${sides} corners: keyed "${category}", not "${shape.correctCategory ?? '(none)'}"`);
         shape.correctCategory = category;
@@ -820,7 +835,7 @@ Return the complete shape builder configuration.
     if (config.grid !== undefined) data.grid = { ...data.grid, ...config.grid };
     if (config.targetShape !== undefined) data.targetShape = config.targetShape;
     if (config.tools !== undefined) data.tools = { ...data.tools, ...config.tools };
-    if (config.classificationCategories !== undefined) data.classificationCategories = config.classificationCategories;
+    if (config.classificationCategories !== undefined && !hasClassifyChallenge && !hasClassifyByLinesChallenge) data.classificationCategories = config.classificationCategories;
     if (config.patternBlocks !== undefined) data.patternBlocks = config.patternBlocks;
   }
 

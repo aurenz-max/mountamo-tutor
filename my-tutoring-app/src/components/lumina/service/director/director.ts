@@ -365,6 +365,8 @@ line word for word.
 - taps: when there are named things to tap (choices, or what shown lists): for up to six that are surely not the answer, by the exact name, the line for tapping it by mistake: say what it is, with one thing it is
   for, then the task again in its own words (task "Tap the bucket.": "That's the cab, where the driver sits. Tap the bucket!"; task "Which part
   scoops the dirt?": "That's the cab, where the driver sits. Which part scoops the dirt?"). Never name the answer the task leaves for them to find. Leave out the answer, and any you are not sure of.
+- help: said when the child says they don't know, or asks what to do, before any answer. One easy first step on THIS task, as a teacher beside them would
+  say it ("Let's touch each side and count. How many sides does it have?"), never the answer, never which one to tap, no praise.
 Each line is one or two short, warm sentences, at most ${READY_MAX_WORDS} words, about the thing itself. No question except the task's own. Never talk about the
 app, the screen, sections, activities or buttons, and never ask for anything the task does not ask. End by calling ready.`;
 
@@ -374,6 +376,7 @@ const READY_DECL: FunctionDeclaration = {
   parameters: S('OBJECT', { required: ['right', 'wrong'], properties: {
     right: line('Said when the answer is right'),
     wrong: line('Said when it is not'),
+    help: line('Said when the child does not know what to do'),
     taps: S('ARRAY', { items: S('OBJECT', { required: ['name', 'line'], properties: { name: line('The thing, by its exact name'), line: line('Said when it is tapped by mistake') } }) }),
   } }) as FunctionDeclaration['parameters'],
 };
@@ -392,7 +395,7 @@ export interface ReadyRequest {
   shown?: string;
   recent: string[];
 }
-export interface ReadyLines { right: string; wrong: string; taps?: { name: string; line: string }[] }
+export interface ReadyLines { right: string; wrong: string; help?: string; taps?: { name: string; line: string }[] }
 
 /** "Tap the bucket!" after a wrong tap on "Which part scoops the dirt?" is the answer (lab run, 12-28): a line sends the child only to what the task names. */
 const SENDS_TO = /\b(?:tap|find|touch|pick|choose) the ([a-z]+)/gi;
@@ -408,6 +411,15 @@ export const answersForThem = (said: string, task: string): string | undefined =
   Array.from(said.matchAll(/\b(?:tap|find|touch|pick|choose) the ([a-z]+)\b(?! or\b|,? (?:[a-z]+ )?or\b)/gi), m => m[1].toLowerCase())
     .find(w => !NO_NAME.has(w) && !new RegExp(`\\b(?:tap|find|touch|pick|choose) (?:the |a |an )?${w}\\b`, 'i').test(task));
 
+function helpProblems(help: unknown, req: Pick<ReadyRequest, 'task' | 'answer'>): string[] {
+  const out = lineProblems(help, 'help', { question: 'any', praise: false, max: READY_MAX_WORDS });
+  if (typeof help !== 'string') return out;
+  const plain = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `, answer = plain(req.answer ?? '');
+  if (answer.trim() && plain(help).includes(answer) && !plain(req.task).includes(answer)) out.push('help gives the answer away');
+  if (answersForThem(help, req.task)) out.push('help tells the child which one to tap');
+  return out;
+}
+
 export function readyProblems(lines: unknown, req: Pick<ReadyRequest, 'task' | 'answer' | 'choices'>): string[] {
   const p = lines as Partial<ReadyLines> | null;
   if (!p || typeof p !== 'object') return ['send the lines'];
@@ -419,6 +431,7 @@ export function readyProblems(lines: unknown, req: Pick<ReadyRequest, 'task' | '
   if (answer.trim() && typeof p.wrong === 'string' && plain(p.wrong).includes(answer) && !plain(req.task).includes(answer)) out.push('wrong gives the answer away');
   const away = typeof p.wrong === 'string' ? givesAway(p.wrong, req.task) : undefined;
   if (away) out.push(`wrong sends the child to the ${away}, which the task does not name`);
+  if (p.help !== undefined) out.push(...helpProblems(p.help, req));
   if (p.taps !== undefined && !Array.isArray(p.taps)) out.push('taps must be a list');
   for (const t of Array.isArray(p.taps) ? p.taps : []) {
     if (!t || typeof t.name !== 'string' || !t.name.trim() || (req.choices && !req.choices.includes(t.name))) out.push(`taps: name must be one of the things there${req.choices ? `, exactly: ${req.choices.join(', ')}` : ''}`);
@@ -439,7 +452,7 @@ export async function readyLines(req: ReadyRequest, signal?: AbortSignal): Promi
   const reply = await run<ReadyLines>('DirectorReady', READY_RULES, start, READY_DECL, a => readyProblems(a, req), process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
   if (!reply.result) return reply;
   // One bad tap line does not cost the child the rest.
-  const { right, wrong, taps } = reply.result;
+  const { right, wrong, help, taps } = reply.result;
   const kept = (Array.isArray(taps) ? taps : []).filter(t => !readyProblems({ right, wrong, taps: [t] }, req).length);
-  return readyProblems({ right, wrong }, req).length ? { result: null, why: 'no answer' } : { ...reply, result: { right, wrong, ...(kept.length ? { taps: kept } : {}) } };
+  return readyProblems({ right, wrong }, req).length ? { result: null, why: 'no answer' } : { ...reply, result: { right, wrong, ...(help && !helpProblems(help, req).length ? { help } : {}), ...(kept.length ? { taps: kept } : {}) } };
 }

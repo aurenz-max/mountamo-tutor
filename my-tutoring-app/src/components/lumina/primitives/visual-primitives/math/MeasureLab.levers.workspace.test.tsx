@@ -47,7 +47,7 @@ const demand = (h: WorkspaceHarness) => h.state().task!.demand as Record<string,
 it('balance: the model balance shows in the same commit, names no object; a repeat pull changes nothing; the next attempt records it', () => {
   const h = mount('balance_predict', [C.balance_predict]);
   expect(levers(h)).toEqual([['down_model', false], ['far_pair', false]]);
-  tap(h, ['sock', 'Put book on', 'Put sock on']);
+  tap(h, ['sock', 'Put book on', 'Put sock on', 'sock']);
   expect(attempts(h).at(-1)).toMatchObject({ correct: false, miss: 'picked_lighter' });
   expect(nextLever(h.state().task!.workspace!.levers!, 'picked_lighter')).toBe('down_model');
   expect(q(h, '[data-lever="down-model"]')).toHaveLength(0);
@@ -61,27 +61,27 @@ it('balance: the model balance shows in the same commit, names no object; a repe
   expect({ demand: JSON.stringify(h.state().task!.demand), levers: levers(h), attempts: attempts(h).length, html: h.view.container.innerHTML }).toEqual(before);
   h.dispatch('retry');
   expect(q(h, '[data-lever="down-model"]')).toHaveLength(1);
-  tap(h, ['book', 'Put book on', 'Put sock on']);
+  tap(h, ['book', 'Put book on', 'Put sock on', 'book']);
   expect(attempts(h).at(-1)).toMatchObject({ itemId: 'b', correct: true, levers: ['down_model'] });
   h.close();
 });
 
 it('balance: the easier pair is ungraded practice; the full item comes back blank and is credited after it', () => {
   const h = mount('balance_predict', [C.balance_predict]);
-  tap(h, ['sock', 'Put book on', 'Put sock on']);
+  tap(h, ['sock', 'Put book on', 'Put sock on', 'sock']);
   const receipt = h.dispatch('pull_lever', { lever: 'far_pair' });
   expect(receipt.status).toBe('committed');
   expect(receipt.state.task!.itemId).toBe('b~smaller');
   expect(receipt.state.task!.workspace!.practice).toEqual({ returnsTo: 'b' });
   expect(h.view.container.textContent).toMatch(/Practice/);
   expect(h.view.container.textContent).not.toMatch(/book|sock/);
-  tap(h, ['brick', 'Put feather on', 'Put brick on']);
+  tap(h, ['brick', 'Put feather on', 'Put brick on', 'brick']);
   expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true });
   h.dispatch('advance');
   expect(h.state().task!.itemId).toBe('b');
   expect(demand(h)).toMatchObject({ learnerWork: 'No guess yet', scale: 'empty and level' });
   expect(h.view.container.textContent).not.toMatch(/Practice/);
-  tap(h, ['book', 'Put book on', 'Put sock on']);
+  tap(h, ['book', 'Put book on', 'Put sock on', 'book']);
   expect(attempts(h).map(a => [a.itemId, a.correct, !!(a as { practice?: boolean }).practice])).toEqual([
     ['b', false, false], ['b~smaller', true, true], ['b', true, false]]);
   expect(attempts(h).at(-1)).toMatchObject({ levers: ['far_pair'] });
@@ -97,7 +97,7 @@ it('capacity: the shelves appear empty, and hold one cup per cup only once the t
   expect(q(h, '[data-lever="shelf-cup"]')).toHaveLength(0);
   h.press('mug');
   expect(q(h, '[data-lever="shelf-cup"]')).toHaveLength(0);
-  h.press('Pour cups into both'); h.settle(1000);
+  h.press('Pour cups into both'); h.press('mug'); h.settle(1000);
   expect(attempts(h).at(-1)).toMatchObject({ correct: false, miss: 'tall_means_more', levers: ['cup_lines'] });
   expect(q(h, '[data-container="a"] [data-lever="shelf-cup"]')).toHaveLength(3);
   expect(q(h, '[data-container="w"] [data-lever="shelf-cup"]')).toHaveLength(7);
@@ -108,12 +108,12 @@ it('capacity: the shelves appear empty, and hold one cup per cup only once the t
 
 it('capacity: the easier pair draws one container much larger and is practice of the same mode', () => {
   const h = mount('capacity_predict', [C.capacity_predict]);
-  tap(h, ['mug', 'Pour cups into both']);
+  tap(h, ['mug', 'Pour cups into both', 'mug']);
   const receipt = h.dispatch('pull_lever', { lever: 'easy_pair' });
   expect(receipt.state.task!.itemId).toBe('c~smaller');
   expect(String(receipt.state.task!.demand.containers)).toMatch(/drawn small.*drawn large/);
   expect(receipt.state.task!.demand.kind).toBe('capacity_predict');
-  tap(h, ['tub', 'Pour cups into both']);
+  tap(h, ['tub', 'Pour cups into both', 'tub']);
   expect(h.state().task!.workspace!.lastResponse).toMatchObject({ correct: true });
   h.dispatch('advance');
   expect(h.state().task!.itemId).toBe('c');

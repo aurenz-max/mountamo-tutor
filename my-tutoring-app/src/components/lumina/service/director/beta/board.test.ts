@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardLeft, boardLines, countOpen, tapLine, waitingBoard } from './board';
+import { boardDone, boardLeft, boardLines, countOpen, tapLine, waitingBoard } from './board';
 
 describe('the board while an activity is made', () => {
   it('shows the lesson\'s thing with its parts, also when the topic names two things or is misspelled', () => {
@@ -46,5 +46,25 @@ describe('a count the child has begun', () => {
     expect(boardLeft(board, ['counted 1', 'counted 2'])).toEqual(['chick number three', 'chick number four', 'chick number five']);
     expect(countOpen(board, ['counted 1', 'counted 2'])).toBe('tap and count all five chicks');
     expect(countOpen(board, ['counted 4', 'counted 5', 'counted 1'])).toBeUndefined();
+  });
+});
+
+describe('a board with nothing to teach on it', () => {
+  it('does not take half of a hyphened word for a thing', () => {
+    expect(waitingBoard('Comparing weight', ['Compare two weights through hands-on activities']).show).toBe('wonders');
+    expect(waitingBoard('Clean hands', ['Wash your hands'])).not.toMatchObject({ show: 'wonders' });
+  });
+  it('says a wonder once, and is done when one is picked', () => {
+    const wonders = [{ emoji: '⚖️', text: 'I wonder what fair means' }, { emoji: '🍪', text: 'I wonder who gets the last cookie' }];
+    const board = waitingBoard('Fairness', [], { wonders }), [{ text }] = wonders;
+    expect(tapLine(board, text)).toBe(text);
+    expect(tapLine(board, text, [text])).not.toContain(text);
+    expect(boardDone(board, [])).toBe(false);
+    expect(boardDone(board, [`tapped the ${text}`])).toBe(true);
+    expect(boardDone(waitingBoard('excavators', []), ['tapped the Bucket'])).toBe(false);
+  });
+  it('asks the child to do something with a single drawing', () => {
+    const board = waitingBoard('Clean hands', ['Wash your hands']);
+    expect(board.show === 'things' ? boardLines(board)[0].say : 'Can you tap').toContain('Can you tap');
   });
 });

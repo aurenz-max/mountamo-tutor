@@ -20,7 +20,8 @@
     "11-29 judge: the word cards light once the ringed things are placed, whatever their relation (they lit only when a word was true, so in p3 the lit row gave away between); a word that is not true is a wrong try at Check.",
     "11-29 judge: p3 ask is about all three things (where the cat is with the bed and box), 18 words, not saying how.",
     "11-29 judge: while a thing is picked up, the free floor spots show faint dashed outlines, as the on/under/in places already do.",
-    "2026-12-24: redrawn in Lumina's look: a lit room at night with a real bed, chair and open box, and library drawings for the small things. Only the drawing changed; the task, sizes and touch areas are the same."
+    "2026-12-24: redrawn in Lumina's look: a lit room at night with a real bed, chair and open box, and library drawings for the small things. Only the drawing changed; the task, sizes and touch areas are the same.",
+    "2026-12-29: the asks said near, which is not one of the words to choose, and ringed things, which no child says; they now ask where the cat is, in the words on the cards."
   ],
   "problems": [
     {
@@ -39,7 +40,7 @@
         "support": "shown",
         "case": "familiar"
       },
-      "ask": "Put the cat near the bed. Then tap the word for how the ringed things sit.",
+      "ask": "Put the cat with the bed. Then tap the word that tells where the cat is.",
       "goal": "The word tapped is how the cat sits by the bed in the child's own room.",
       "proof": [
         {
@@ -121,7 +122,7 @@
         "support": "shown",
         "case": "tempting"
       },
-      "ask": "Put the ball near the box. Then tap the word for how the ringed things sit.",
+      "ask": "Put the ball with the box. Then tap the word that tells where the ball is.",
       "goal": "The word tapped is how the ball sits by the box in the child's own room.",
       "proof": [
         {
@@ -448,6 +449,6 @@
       "choose"
     ],
     "mechanism": "a position word must be true",
-    "summary": "The learner furnishes a room and taps the position word (in, on, under, beside, between) for how two ringed things sit in it, then moves things until printed sentences about the room are true, which shows understanding and using position words."
+    "summary": "The learner furnishes a room and taps the position word (in, on, under, beside, between) for how two things sit in it, then moves things until printed sentences about the room are true, which shows understanding and using position words."
   }
 }

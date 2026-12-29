@@ -445,6 +445,8 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
   const leverOn = (id: string) => !practice && pulledLevers.includes(id);
   const activeMode = currentChallenge?.type || mode;
   const isClassifyChallenge = activeMode === 'classify' || activeMode === 'classify_by_lines';
+  /** A shape in a sort goes by a letter: its own name ("Triangle A", "Square") was printed on it and answered the sort (2026-12-29). */
+  const sortName = (id: string) => `Shape ${String.fromCharCode(65 + Math.max(0, preloadedShapes.findIndex(s => s.id === id)))}`;
 
   // -------------------------------------------------------------------------
   // Support tier (construction scaffolds) — display-only, set by the generator
@@ -562,7 +564,7 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
         if (clickedShape) {
           SoundManager.select();
           setSelectedShapeId(clickedShape.id);
-          setFeedback(`Selected: ${clickedShape.name}. Now choose a category.`);
+          setFeedback(`${sortName(clickedShape.id)}. Which group does it go in?`);
           setFeedbackType('info');
         }
         return;
@@ -686,11 +688,11 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
       if (isCorrect) {
         SoundManager.playCorrect();
         setClassificationsCorrect((prev) => prev + 1);
-        setFeedback(`Correct! ${shape.name} belongs in "${category}".`);
+        setFeedback(`Yes! ${sortName(shape.id)}: ${category}.`);
         setFeedbackType('success');
       } else {
         SoundManager.playIncorrect();
-        setFeedback(`Not quite. Look at the properties of ${shape.name} again.`);
+        setFeedback(`Not quite. Look at ${sortName(shape.id)} again.`);
         setFeedbackType('error');
       }
       setClassificationsTotal((prev) => prev + 1);
@@ -732,8 +734,8 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
   const shapeView = (): ShapeView => ({
     points: placedVertices, closed: isShapeClosed,
     classifications: Object.fromEntries(Object.entries(classifications)
-      .map(([id, cat]) => [preloadedShapes.find(sh => sh.id === id)?.name ?? id, cat])),
-    shapeNames: preloadedShapes.map(sh => sh.name), categories: classificationCategories,
+      .map(([id, cat]) => [sortName(id), cat])),
+    shapeNames: preloadedShapes.map(sh => isClassifyChallenge ? sortName(sh.id) : sh.name), categories: classificationCategories,
     linesFound: validSymmetryLines,
     toolsOn: [showSideLengths && 'ruler', showAngles && 'protractor', showParallel && 'parallel marker']
       .filter((t): t is string => !!t),
@@ -1491,7 +1493,7 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
                 const classified = classifications[shape.id];
                 const isSelected = selectedShapeId === shape.id;
                 const color = classified
-                  ? 'rgb(16,185,129)'
+                  ? classified === shape.correctCategory ? 'rgb(16,185,129)' : 'rgb(251,146,60)'
                   : isSelected
                     ? 'rgb(234,179,8)'
                     : 'rgb(139,92,246)';
@@ -1509,7 +1511,7 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
                       if (hasSubmittedEvaluation || learnerBlocked()) return;
                       SoundManager.select();
                       setSelectedShapeId(shape.id);
-                      setFeedback(`Selected: ${shape.name}. Now choose a category.`);
+                      setFeedback(`${sortName(shape.id)}. Which group does it go in?`);
                       setFeedbackType('info');
                     }}>
                     {renderShapeSvg(shape.vertices, color, true, `${shape.id}-`)}
@@ -1523,7 +1525,7 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
                       fontWeight="bold"
                       className="pointer-events-none"
                     >
-                      {classified ? `✓ ${classified}` : shape.name}
+                      {classified ? `${classified === shape.correctCategory ? '✓ ' : ''}${classified}` : sortName(shape.id)}
                     </text>
                   </g>
                 );
@@ -1732,13 +1734,13 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
         {/* Classify Categories */}
         {isClassifyChallenge && classificationCategories.length > 0 && !allChallengesComplete && (
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-slate-500 text-xs">Categories:</span>
+            <span className="text-slate-500 text-xs">Groups:</span>
             {classificationCategories.map((cat) => (
               <Button
                 key={cat}
                 variant="ghost"
                 size="sm"
-                className={`text-xs h-7 capitalize ${
+                className={`text-sm h-10 px-4 ${
                   selectedShapeId
                     ? 'bg-violet-500/10 border border-violet-400/30 hover:bg-violet-500/20 text-violet-300'
                     : 'bg-white/5 border border-white/20 text-slate-500'

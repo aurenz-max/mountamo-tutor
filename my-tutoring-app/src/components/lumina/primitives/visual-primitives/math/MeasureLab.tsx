@@ -11,16 +11,17 @@
  * never printed, so the only way to know is to test it.
  *
  * The four things a five-year-old does here:
- *   balance_predict  — say which is heavier, then put both on the scale and watch
- *   capacity_predict — say which holds more, then pour both full and count
+ *   balance_predict  — guess which is heavier, put both on the scale, then tap the heavier one
+ *   capacity_predict — guess which holds more, fill them both, then tap the one that holds more
  *   pour_count       — fill one container with cups and say how many it took
  *   order_capacity   — put three identical jars in order, least to most
  *   fill_level       — look at the water drawn inside: empty or full, and which of two identical containers has
  *                      more (or less); code sets every level, nothing on screen names the answer
  *
  * PREDICTION BEFORE TEST is the pedagogy, so it is also the mechanic: the
- * prediction modes will not run the test until the child has committed, and the
- * score is the prediction, never the pouring.
+ * prediction modes will not run the test until the child has guessed. A guess is
+ * never right or wrong: what is scored is the answer the child gives after
+ * seeing the test (a wrong guess used to be marked wrong, 2026-12-29).
  *
  * Taught only on the shared teaching workspace (the boss is `measureLab.boss.ts`):
  * `measureLabWorkspace.ts` holds the scene, the learner's work in words and the
@@ -393,6 +394,8 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
   // ── Per-challenge interaction state ───────────────────────────────────────
   /** The prediction the child committed BEFORE testing (id), or null. */
   const [prediction, setPrediction] = useState<string | null>(null);
+  /** What the child answered after the test (the prediction modes). */
+  const [answer, setAnswer] = useState<string | null>(null);
   /** Objects placed on the balance pans, by side. */
   const [placed, setPlaced] = useState<{ left: boolean; right: boolean }>({ left: false, right: false });
   /** Units poured, per container id. */
@@ -404,17 +407,11 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
   const [feedback, setFeedback] = useState<'correct' | 'incorrect' | null>(null);
   const [showHint, setShowHint] = useState(false);
   const recordedRef = useRef(false);
-  /**
-   * The beam-settling delay, owned by a ref rather than by an effect: a delay that any unrelated re-render can
-   * cancel would swallow the verdict on a slower machine. The capacity pour uses the same timer.
-   */
-  const verdictTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
-  /** Always the latest `submit`, so the timer never fires a stale closure. */
-  const submitRef = useRef<(correct: boolean, work?: Partial<MeasureView>) => void>(() => {});
 
   /** The bench blank: a fresh challenge or Try again. */
   const clearWork = useCallback(() => {
     setPrediction(null);
+    setAnswer(null);
     setPlaced({ left: false, right: false });
     setPoured({});
     setOrder([]);
@@ -422,7 +419,6 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
     setFeedback(null);
     setShowHint(false);
     recordedRef.current = false;
-    if (verdictTimerRef.current) { clearTimeout(verdictTimerRef.current); verdictTimerRef.current = null; }
   }, []);
   // A fresh item (or the full item back after a practice item) drops the practice; Try again keeps it.
   openItem.current = (retry) => { clearWork(); if (!retry) setPractice(null); };
@@ -433,12 +429,8 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
     clearWork();
   }, [currentChallenge?.id, clearWork]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  useEffect(() => () => {
-    if (verdictTimerRef.current) clearTimeout(verdictTimerRef.current);
-  }, []);
-
   /** The learner's work as the check reads it, as of the last render. */
-  const view: MeasureView = { prediction, placed, poured, order, chosenCount };
+  const view: MeasureView = { prediction, answer, placed, poured, order, chosenCount };
   const viewRef = useRef(view);
   viewRef.current = view;
 
@@ -459,8 +451,6 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
     SoundManager.playCorrect();
     recordedRef.current = true;
   }, [currentChallenge]);
-
-  submitRef.current = submit;
 
   // A spoken fill_level answer the observer credited: the credited choice shown as a correct tap shows it. A tap has
   // already recorded itself, so nothing happens twice.
@@ -512,20 +502,15 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
     if (!currentChallenge || prediction === null || feedback !== null || learnerBlocked()) return;
     if (placed[side]) return;
     SoundManager.tick();
-    const next = { ...placed, [side]: true };
-    setPlaced(next);
+    setPlaced({ ...placed, [side]: true });
+  };
 
-    // The balance settling IS the verdict, and what it grades is the prediction
-    // the child already committed to. The wait lets the beam finish tipping, so
-    // the child sees the evidence before the words.
-    if (next.left && next.right && !recordedRef.current) {
-      const expected = currentChallenge.expectedChoice;
-      if (verdictTimerRef.current) clearTimeout(verdictTimerRef.current);
-      verdictTimerRef.current = setTimeout(() => {
-        verdictTimerRef.current = null;
-        submitRef.current(prediction === expected);
-      }, 900);
-    }
+  /** After the test: the thing the child now says is heavier, or holds more. */
+  const handleAnswer = (id: string) => {
+    if (!currentChallenge || feedback !== null || learnerBlocked()) return;
+    SoundManager.select();
+    setAnswer(id);
+    submit(id === currentChallenge.expectedChoice, { answer: id });
   };
 
   const handlePour = (containerId: string, capacity: number) => {
@@ -541,14 +526,8 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
     if (prediction === null || feedback !== null || learnerBlocked()) return;
     const a = currentChallenge.containerA;
     const b = currentChallenge.containerB;
-    const expected = currentChallenge.expectedChoice;
+    SoundManager.tick();
     setPoured({ [a.id]: a.capacity, [b.id]: b.capacity });
-    // The balance's ref-owned settle: the child sees both levels before the verdict.
-    if (verdictTimerRef.current) clearTimeout(verdictTimerRef.current);
-    verdictTimerRef.current = setTimeout(() => {
-      verdictTimerRef.current = null;
-      submitRef.current(prediction === expected);
-    }, 900);
   };
 
   const handleOrderTap = (containerId: string) => {
@@ -626,6 +605,7 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
   const ch = currentChallenge;
   const unitEmoji = ch?.unitEmoji || '🥤';
   const unitName = ch?.unitName || 'cups';
+  const filledBoth = ch?.type === 'capacity_predict' && [ch.containerA, ch.containerB].every(c => c && poured[c.id] !== undefined);
   const objects = ch?.left && ch.right ? drawnSet([ch.left.emoji, ch.right.emoji]) : null;
 
   return (
@@ -672,11 +652,11 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
               {/* ── balance_predict ───────────────────────────────────────── */}
               {ch.type === 'balance_predict' && ch.left && ch.right ? (
                 <div className="space-y-4">
-                  {prediction === null ? (
+                  {prediction === null || bothPlaced ? (
                     <div className="space-y-2">
                       <div className="text-center">
                         <LuminaSectionLabel accent="amber" size="sm">
-                          First — which one do you think is heavier?
+                          {bothPlaced ? 'Which one is heavier? Tap it' : 'First, guess: which one is heavier?'}
                         </LuminaSectionLabel>
                       </div>
                       <div className="flex justify-center gap-4">
@@ -685,8 +665,8 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
                             key={obj.id}
                             type="button"
                             aria-label={obj.name}
-                            onClick={() => handlePredict(obj.id)}
-                            className={`flex flex-col items-center gap-1 rounded-2xl border px-6 py-4 transition ${answerStateClass('idle')}`}
+                            onClick={() => (bothPlaced ? handleAnswer(obj.id) : handlePredict(obj.id))}
+                            className={`flex flex-col items-center gap-1 rounded-2xl border px-6 py-4 transition ${answerStateClass(answer === obj.id && feedback ? feedback : 'idle')}`}
                           >
                             <span className="text-4xl leading-none"><LuminaDrawn set={objects} emoji={obj.emoji} grow={1.5} lift /></span>
                             <span className="text-sm text-slate-200">{obj.name}</span>
@@ -774,8 +754,8 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
                   <div className="text-center">
                     <LuminaSectionLabel accent="cyan" size="sm">
                       {prediction === null
-                        ? 'First — which one do you think holds more?'
-                        : `Now fill them both with ${unitName} and see`}
+                        ? 'First, guess: which one holds more?'
+                        : filledBoth ? 'Which one holds more? Tap it' : `Now fill them both with ${unitName} and see`}
                     </LuminaSectionLabel>
                   </div>
                   <div className="flex flex-wrap justify-center items-end gap-4 sm:gap-8">
@@ -785,9 +765,9 @@ const MeasureLabSurface = ({ data, className, runtimePlanItemId }: MeasureLabPro
                           container={c}
                           poured={poured[c.id] ?? 0}
                           capacity={c.capacity}
-                          state={prediction === c.id ? 'selected' : 'idle'}
+                          state={filledBoth ? (answer === c.id && feedback ? feedback : 'idle') : prediction === c.id ? 'selected' : 'idle'}
                           badge={poured[c.id] ? `${poured[c.id]} ${unitName}` : undefined}
-                          onClick={prediction === null && feedback === null ? () => handlePredict(c.id) : undefined}
+                          onClick={feedback !== null ? undefined : prediction === null ? () => handlePredict(c.id) : filledBoth ? () => handleAnswer(c.id) : undefined}
                         />
                         {leverOn(CUP_LINES_LEVER)
                           ? <CupShelf id={c.id} cups={shelfCups(ch, view)[c.id] ?? 0} emoji={unitEmoji} /> : null}

@@ -56,8 +56,9 @@ export interface ActivityNotesOptions {
   log: (event: string, fields: Record<string, unknown>) => void;
 }
 
-/** Returns `answered`: resolves once Pip has said her line for an answer just given, and tells whether there was one. */
-export function useActivityNotes(options: ActivityNotesOptions): { answered: () => Promise<boolean> } {
+/** Returns `answered`: resolves once Pip has said her line for an answer just given, and tells whether there was one; and `help`: the
+ *  tutor's prepared line for a child who does not know what to do, once a task. */
+export function useActivityNotes(options: ActivityNotesOptions): { answered: () => Promise<boolean>; help: (taskKey: string) => string | null } {
   const lastAnswer = useRef<{ at: number; said: Promise<unknown> } | null>(null);
   const latest = useRef(options); latest.current = options;
   const { subscribe, subscribeTask } = options;
@@ -184,6 +185,7 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
     return () => { live = false; next = null; if (timer) clearTimeout(timer); offNotes(); offAnswers(); };
   }, [subscribe]);
   return useRef({
+    help: (key: string) => ready.current?.help(key) ?? null,
     answered: async () => {
       // The moment is still being gathered when the activity finishes in the same breath.
       await new Promise(r => setTimeout(r, BURST_MS * 2));

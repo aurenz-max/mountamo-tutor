@@ -48,12 +48,15 @@ export function thingsWithParts(topic: string, objectives: readonly string[]): P
 export function thingsNamed(texts: readonly string[], most: number): { name: string; drawn: DrawnThing }[] {
   const found: { name: string; drawn: DrawnThing }[] = [];
   for (const text of texts) {
-    const words = text.toLowerCase().replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+    const plain = text.toLowerCase();
+    const words = plain.replace(/[^a-z\s]/g, ' ').split(/\s+/).filter(Boolean);
+    // "Hands-on activities" shows no hands: half of a hyphened word is not a thing the text names (2026-12-29).
+    const halves = new Set((plain.match(/[a-z]+(?:-[a-z]+)+/g) ?? []).flatMap(w => w.split('-')).filter(w => !new RegExp(`(?<![a-z-])${w}(?![a-z-])`).test(plain)));
     for (let i = 0; i < words.length; i++) {
       for (let n = 3; n >= 1; n--) {
         if (i + n > words.length) continue;
         const name = words.slice(i, i + n).join(' ');
-        const drawn = n === 1 && (NOT_THINGS.has(name) || name.length < 3) ? null : drawnThingNamed(name);
+        const drawn = n === 1 && (NOT_THINGS.has(name) || halves.has(name) || name.length < 3) ? null : drawnThingNamed(name);
         // In a sentence, "the elephant heads home" is not the elephant's head.
         if (!drawn || drawn.id.includes('/')) continue;
         if (!found.some(f => f.drawn.id === drawn.id)) found.push({ name, drawn });

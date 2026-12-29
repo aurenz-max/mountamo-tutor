@@ -254,6 +254,14 @@ describe('difficulty from structure (I6) and the tutor scene', () => {
   });
 });
 
+describe('where-is', () => {
+  it('blocks a narration that places the thing before asking where it is', () => {
+    const r = row('where-is');
+    expect(blocking({ ...r, narration: 'Look at the cat on the big box.' })).toMatch(/says where something is/);
+    expect(blocking({ ...r, narration: 'Here is a cat, and here is a box.' })).toBe('');
+  });
+});
+
 describe('the walk (I7)', () => {
   const scope: WordScope = { openModes: ['rhyme', 'first-sound'] };
   it('every stop the same mode is blocked when two are open', () => {
