@@ -48,6 +48,8 @@ import { useActivityNotes } from './useActivityNotes';
 import { asksForHelp, boardTask } from './readyLines';
 import { useReactionLog } from './useReactionLog';
 import { askDirector, logDirectorAsks } from './askDirector';
+import { speakLeadLines } from './leadLine';
+import { newAttempts, spokenDid, type Attempt } from '../../service/director/beta/did';
 import { SpokenPrompts } from '../../ui/spokenPrompts';
 import { isPreReaderGrade } from '../../utils/kindergartenMode';
 
@@ -55,6 +57,8 @@ import { isPreReaderGrade } from '../../utils/kindergartenMode';
 const NO_VOICE_MS = 8000;
 /** Her audio can pause between pieces of one line: she is done when it has been quiet this long. */
 const QUIET_MS = 350;
+/** An activity's own teaching waits this long at most for her answer to the child. */
+const MOST_ANSWER_MS = 12_000;
 /** The board changes with her first word about what comes next, or after this long without one. */
 const VOICE_ON_MS = 900;
 /** A press during her opening may be an answer: this long until the activity has judged it. */
@@ -153,10 +157,12 @@ export const BetaTutorSession: React.FC<{
   }, [finishLine]);
   /** One line at a time: the lesson's, the activity's and her answers wait for each other. `still` drops a line whose moment passed. */
   const lineQueue = useRef<Promise<void>>(Promise.resolve());
+  /** How many of her lines were cut short by an answer to the child. */
+  const cuts = useRef(0);
   const say = useCallback((line: string | undefined, still?: () => boolean, cutIn = false): Promise<void> => {
     if (!line?.trim()) return Promise.resolve();
     // Her line about the child's answer does not wait for a sentence the child has already moved past.
-    if (cutIn) finishLine();
+    if (cutIn) { if (speech.current.resolve) cuts.current++; finishLine(); }
     lineQueue.current = lineQueue.current.then(() => (still && !still() ? undefined : speakNow(line, cutIn)));
     return lineQueue.current;
   }, [speakNow, finishLine]);
@@ -205,6 +211,40 @@ export const BetaTutorSession: React.FC<{
     // Once the piece is finished only the answer that finished it is still spoken to; its closing notes are not the lesson's.
     say: (line, still, answer) => say(line, () => still() && (answer || finishedPiece.current !== shownRef.current), answer),
   });
+  /** Pip's answer to something the child said, on its way: an activity's own teaching waits for it. */
+  const answering = useRef<Promise<unknown>>(Promise.resolve());
+  /** The activity that teaches aloud by itself, from its first line on. */
+  const leadsOn = useRef<string | null>(null);
+  useEffect(() => speakLeadLines(async (instanceId, line) => {
+    leadsOn.current = instanceId;
+    const up = () => liveRef.current && shownRef.current === instanceId;
+    const answered = async () => { for (let on: Promise<unknown> | null = null; on !== answering.current;) { on = answering.current; await Promise.race([on, wait(MOST_ANSWER_MS)]); } };
+    // Pip opens the activity first; then its own teaching goes on.
+    while (up() && openingPiece.current) await wait(50);
+    // A line cut short by her answer to the child is taught once more; the activity moves on only after that answer.
+    for (let go = 0; go < 2 && up(); go++) {
+      await answered();
+      const before = cuts.current;
+      await say(line, up);
+      const cut = cuts.current !== before;
+      await answered();
+      if (!cut) break;
+    }
+    return up();
+  }), [say]);
+  // An answer said out loud is judged on the boss path and sends no note: the tutor reads it from the record (`did.ts`).
+  const seen = useRef<{ on: string | null; attempts: Attempt[]; tasks: Record<string, string> }>({ on: null, attempts: [], tasks: {} });
+  useEffect(() => workspace?.runtime.subscribe(() => {
+    const snap = workspace.runtime.getSnapshot(), now = snap.task?.workspace?.attempts;
+    if (!now || !snap.instanceId || snap.instanceId !== shownRef.current) return;
+    if (seen.current.on !== snap.instanceId) seen.current = { on: snap.instanceId, attempts: [], tasks: {} };
+    // A right answer often reaches the record as the next task comes up, so each task is kept by its item.
+    if (snap.task?.itemId && snap.task.task) seen.current.tasks[snap.task.itemId] = snap.task.task;
+    const fresh = newAttempts(seen.current.attempts, now);
+    if (!fresh.length) return;
+    seen.current.attempts = now.slice();
+    for (const a of fresh) { const line = spokenDid(a, seen.current.tasks[a.itemId]); if (line) did.current.push(line); }
+  }), [workspace]);
   /**
    * No piece can leave the child sitting in silence (Chris's comparison panel hid its last question and never finished: two
    * minutes of nothing, 2026-12-28). When the child has stopped, the tutor decides: another nudge, or on to the next idea,
@@ -614,17 +654,19 @@ export const BetaTutorSession: React.FC<{
     // "I don't know" is answered at once, with the line written when the task came up; asking the tutor then took up to 4.6 s (2026-12-29).
     const help = hand && asked && asksForHelp(text) ? activityNotes.help(asked.key) : null;
     if (help) { log('help', { said: text, say: help }); void say(help, stillOn, true); return; }
-    void askDirector<{ result: DirectorMove | null }>({ kind: 'move', topic, activities, activityId: id, recent: recent.current, said: text,
+    const said = askDirector<{ result: DirectorMove | null }>({ kind: 'move', topic, activities, activityId: id, recent: recent.current, said: text,
       ...(hand ? { handTask: hand } : {}) })
       .then(reply => {
         const move = reply?.result;
         log('move', { said: text, move: move?.move ?? null, say: move?.say ?? null });
         // A child who spoke is always answered: with no reply from the tutor, the task is said again.
-        if (!move) { if (hand) void say(hand, stillOn, true); return; }
-        void say(move.say, move.move === 'next' ? undefined : stillOn, true);
+        if (!move) return hand ? say(hand, stillOn, true) : undefined;
+        const answer = say(move.say, move.move === 'next' ? undefined : stillOn, true);
         // "Next!" on a piece: the child wants to move on, and the lesson does.
         if (move.move === 'next') skip.current?.();
+        return answer;
       });
+    answering.current = said.catch(() => undefined);
   }), [ai, topic, say, finishLine]);
 
   // ── The lesson ───────────────────────────────────────────────────────────
@@ -718,11 +760,13 @@ export const BetaTutorSession: React.FC<{
         if (child.current.acted) await wait(JUDGE_MS);
         // The activity's own first task, said in full: under the director nobody else says it, and a pre-reader cannot read it.
         const taskNow = () => boardTask(workspaceRef.current?.runtime.getSnapshot(), section.instanceId);
-        for (const t = Date.now(); !taskNow() && workspaceRef.current?.items.has(section.instanceId) && Date.now() - t < TASK_UP_MS;) await wait(50);
+        // It opens by teaching aloud itself: there is nothing for the child to do yet, so no "Your turn!".
+        const leads = () => leadsOn.current === section.instanceId;
+        for (const t = Date.now(); !taskNow() && !leads() && workspaceRef.current?.items.has(section.instanceId) && Date.now() - t < TASK_UP_MS;) await wait(50);
         const task = taskNow();
         // Got right already: the next task is on its way, with its own words.
         const solved = () => did.current.some(d => d.startsWith('right:'));
-        await say(task ? /\byour turn\b/i.test(task.say) ? task.say : `Your turn! ${task.say}` : pick.handOver, () => !solved(), !talked);
+        if (task || !leads()) await say(task ? /\byour turn\b/i.test(task.say) ? task.say : `Your turn! ${task.say}` : pick.handOver, () => !solved(), !talked);
 
         openingPiece.current = false;
         // The tutor chooses what comes next as soon as the last task is solved: the activity's own result comes seconds later, and
