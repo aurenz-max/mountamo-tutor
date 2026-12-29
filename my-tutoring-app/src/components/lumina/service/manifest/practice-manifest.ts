@@ -206,7 +206,7 @@ export interface PracticeManifestOptions {
   band?: string;
   /** Cross-session primitive history from the backend. Used to avoid serving the same primitives repeatedly. */
   recentPrimitives?: Array<{ primitive_type: string; eval_mode: string; score: number; subskill_id: string }>;
-  /** Pulse: the student. A pilot student is also offered unpromoted canvases (`agent-canvas/pilotVotes.ts`). */
+  /** Pulse: the student. A pilot student is asked to vote on an unvoted canvas (`agent-canvas/pilotVotes.ts`). */
   studentId?: string | null;
   /** Pulse: canvas offers to use instead of retrieval (tests; `{canvases: []}` turns them off). */
   practiceOffers?: PracticeOffers;

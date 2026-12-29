@@ -24,7 +24,7 @@ const ID = /^[a-z0-9][a-z0-9-]{0,60}$/;
 const libDir = resolve(root, 'src/components/lumina/service/core/agent-canvas/library');
 const pilotDir = resolve(libDir, 'pilot');
 const LIB_WHAT = 'every canvas a lesson can be served. Each entry passed the check (every problem played\n * both ways in a browser) and was approved by the user (a play in the tester, or a thumbs up in a lesson).';
-const PILOT_WHAT = 'canvases that passed the check and wait for the user\'s vote. Offered only to the pilot\n * student (`canvasCandidates.ts`); a thumbs up runs --promote, which moves the entry to the library.';
+const PILOT_WHAT = 'canvases that passed the check and have no vote yet. They reach every lesson\n * (`canvasCandidates.ts`, USER 2026-12-29); a thumbs up runs --promote, which moves the entry to the library.';
 const PILOT_IMPORT = "import type { CanvasLibraryEntry } from '../index';\n\n";
 
 // The tags selection reads beside the summary. They are facts about the canvas (what the child does in it and the idea
