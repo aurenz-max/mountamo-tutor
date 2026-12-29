@@ -1,6 +1,7 @@
 import type { ExhibitData, OrderedComponent } from '../../types';
 import { LIVE_ADAPTERS, isLivePrimitive, type LiveActivityAdapter, type LivePrimitiveId } from './activityContract';
 import { pinBindsWorkspace } from './pinnedModes';
+import type { LearnerProfile } from '../../service/learner/profile';
 
 export interface LessonWorkspaceItem {
   instanceId: string;
@@ -45,6 +46,16 @@ export function workspaceBinding({ instanceId, primitiveId, pin, objectiveIds, d
     if (!(Number(opening.totalChallenges ?? opening.totalSteps) > 0)) return null;
   } catch { return null; }
   return { instanceId, primitiveId, evalMode: mode, objectiveId: objectiveIds[0], planItemId: instanceId, guidance: adapter.guidance };
+}
+
+/**
+ * What this child cannot do in one built activity (`service/learner/printCheck.ts`): a sentence per item, empty when it fits them
+ * or the activity has no boss to say. Content the activity's own check refuses says nothing here; `workspaceBinding` refuses it.
+ */
+export function printProblemsOf(primitiveId: string, data: unknown, learner: LearnerProfile): string[] {
+  if (!isLivePrimitive(primitiveId)) return [];
+  const adapter = LIVE_ADAPTERS[primitiveId] as LiveActivityAdapter;
+  try { return adapter.printCheck?.(adapter.validate(data), learner) ?? []; } catch { return []; }
 }
 
 /** Which sections of an ordinary lesson reach the shared teaching workspace. */

@@ -18,6 +18,8 @@ import { bossInteraction, wiringsOf, type Boss } from '../boss';
 import type { LeverType } from '../bossLevers';
 import { getComponentById } from '../../../service/manifest/catalog';
 import { UNGRADED_MODE } from '../pinnedModes';
+import { activityPrintProblems } from '../../../service/learner/printCheck';
+import type { LearnerProfile } from '../../../service/learner/profile';
 
 export interface LiveActivityAdapter<T = any> {
   /** Explicit null opts out of legacy catalog speech protocols in this host. */
@@ -53,6 +55,8 @@ export interface LiveActivityAdapter<T = any> {
    * LA-04 live adoption with no workspace binding, which keeps its lesson path.
    */
   bindsTeachingWorkspace?: true;
+  /** What a child with this profile cannot do in this content (`service/learner/printCheck.ts`), one sentence per item. Set on every boss. */
+  printCheck?: (data: T, learner: LearnerProfile) => string[];
 }
 
 /** A generated pool every spoken pack shares the envelope of: titled, 1-12 uniquely-keyed askable items. */
@@ -303,5 +307,6 @@ export function bossAdapter<D extends { title: string }>(boss: Boss<D>): LiveAct
   } });
   const types = new Set(boss.levers?.specs.map(s => s.type) ?? []);
   const typed = Object.entries(LEVER_TYPE_DOCTRINE).filter(([type]) => types.has(type as LeverType)).map(([, line]) => line);
-  return typed.length ? { ...adapter, guidance: `${adapter.guidance} ${typed.join(' ')}` } : adapter;
+  const printCheck = (data: D, learner: LearnerProfile) => activityPrintProblems(learner, boss, data);
+  return { ...adapter, printCheck, ...(typed.length ? { guidance: `${adapter.guidance} ${typed.join(' ')}` } : {}) };
 }

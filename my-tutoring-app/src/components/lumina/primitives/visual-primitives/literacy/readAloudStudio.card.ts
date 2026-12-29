@@ -20,6 +20,8 @@ export const READ_ALOUD_MISSES = {
 
 export const readAloudStudioCard = defineCard<ReadAloudMiss>({
   id: 'read-aloud-studio',
+  // Reading print is the task here: the print check leaves its asks alone.
+  readingTask: true,
   grades: ['Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5', 'Grade 6'],
   modes: {
     // `unanswered` is the levers' own pinned list (`readAloudStudioLevers.test.ts`); expression's reads are answered.

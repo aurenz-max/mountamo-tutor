@@ -11,6 +11,8 @@ const READ = ['word_skip', 'word_swap'] as const;
 
 export const diSentenceReadingCard = defineCard<SpokenSentenceMiss>({
   id: 'di-sentence-reading',
+  // Reading print is the task here: the print check leaves its asks alone.
+  readingTask: true,
   grades: ['Kindergarten', 'Grade 1'],
   modes: {
     decodable_sentence: { ...SPOKEN, misses: READ },

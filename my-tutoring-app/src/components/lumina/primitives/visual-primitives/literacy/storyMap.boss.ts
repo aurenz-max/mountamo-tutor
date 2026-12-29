@@ -9,7 +9,7 @@ import { bossAssignment, defineBoss, hasText } from '../../../components/live-ac
 import { storyMapCard, type StoryMapMiss } from './storyMap.card';
 import { STORY_MAP_LEVERS, practiceItem, practicePhase } from './storyMapLevers';
 import {
-  CONFLICT_LABELS, arcLabels, eventBank, settingChoices, storyMapAsk, storyMapItems, type StoryMapItem,
+  CONFLICT_LABELS, arcLabels, characterChoices, eventBank, settingChoices, storyMapAsk, storyMapItems, type StoryMapItem,
 } from './storyMapWorkspace';
 
 const STRUCTURES = ['bme', 'story-mountain', 'plot-diagram', 'heros-journey'];
@@ -44,6 +44,15 @@ export const storyMapBoss = defineBoss<StoryMapData, StoryMapItem, StoryMapMiss>
   assignment: item => bossAssignment(item.id, storyMapAsk(item), null),
   levers: STORY_MAP_LEVERS,
   stepOf: item => item.phase,
+  // What the learner reads to answer. A child who cannot read hears the story and the choices in the ask (`heardStory`); the
+  // arc's parts are named in every sequence ask. The event cards and the conflict choices are print alone.
+  printed: (item, data) => {
+    const d = item.story ?? data, heard = Boolean(item.aloud);
+    if (item.phase === 'identify') return [{ text: d.passage?.text ?? '', heard },
+      ...characterChoices(d).map(c => ({ text: c.name, heard })), ...settingChoices(d).map(s => ({ text: s.text, heard }))];
+    if (item.phase === 'sequence') return [...arcLabels(d).map(z => ({ text: z.label, heard: true })), ...d.events.map(e => ({ text: e.text }))];
+    return Object.values(CONFLICT_LABELS).map(text => ({ text }));
+  },
   drive: {
     component: 'primitives/visual-primitives/literacy/StoryMap.tsx',
     instanceId: 'storymap',

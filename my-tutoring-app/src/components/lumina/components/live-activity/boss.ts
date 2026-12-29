@@ -30,6 +30,7 @@ import type { KnownMiss, OffByMiss } from './runtime/spokenMissContract';
 import { explainOf, type BossExplain } from './bossExplain';
 import type { LeverSet } from './bossLevers';
 import { askLeaks, keyAnswers, spokenKeyText, type SpokenKey } from './spokenKey';
+import type { Printed } from '../../service/learner/printCheck';
 
 // ── The card ────────────────────────────────────────────────────────────────
 
@@ -70,6 +71,12 @@ export interface Card<M extends string = string> {
    * `words.special` how to cover this content. `TEACHING_ROTATION` and `TEACHING_DOCTRINE` write its guidance.
    */
   ungraded?: true;
+  /**
+   * Reading print is what this activity teaches (a word to read aloud, a decodable line): its asks say "read" on purpose, and
+   * the print check (`service/learner/printCheck.ts`) leaves them alone. Principle 11: Pip reads words out only when the child
+   * asks or reading is the task.
+   */
+  readingTask?: true;
 }
 
 export const defineCard = <M extends string>(card: Card<M>): Card<M> => card;
@@ -162,6 +169,12 @@ export interface Boss<D extends { title: string } = any, I = any, M extends stri
   spoken?: BossSpeech<I>;
   /** "How did you know?" after some solved items (`bossExplain.ts`). Its card says `explains` (boss.test.ts). */
   explain?: BossExplain<I>;
+  /**
+   * Every word the learner must read to answer one item (a printed choice, a card, a passage), and whether it is also said or
+   * drawn. The print check (`service/learner/printCheck.ts`) holds it against the child's profile: a child who cannot read yet
+   * never has to read print to do the task. Absent: only the ask is checked.
+   */
+  printed?: (item: I, data: D) => readonly Printed[];
   drive: BossDrive<I>;
 }
 

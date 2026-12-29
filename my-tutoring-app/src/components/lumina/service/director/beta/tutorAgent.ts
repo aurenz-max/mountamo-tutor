@@ -11,6 +11,7 @@ import { pictureCardFor } from '../../picture-card/generate-picture-card';
 import { GO_WORDS, leaveProblems, type LeaveChoice, type LeaveRequest } from './leave';
 import { nextProblems, type NextChoice, type NextRequest } from './next';
 import { SLOW_TO_BUILD, canvasOption, choiceProblems, givenAway, linesProblems, menuText, repairLines, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
+import { readLineProblems, type ChildReading } from '../../learner/printCheck';
 
 /**
  * The beta tutor's model calls: which piece teaches this objective now (before the build), what Pip says about it (after the
@@ -95,6 +96,8 @@ export interface PieceRequest {
   quick?: boolean;
   /** Activities not to pick: one already being built for this objective. */
   avoid?: string[];
+  /** How well this child reads, from their records (`service/learner/profile.ts`). */
+  child?: ChildReading;
 }
 
 export interface LinesRequest {
@@ -108,6 +111,8 @@ export interface LinesRequest {
   finds?: string[];
   /** Set when the child just missed a piece on this objective: teach it another way. */
   afterMiss?: boolean;
+  /** How well this child reads: no line may tell a child who cannot read to read. */
+  child?: ChildReading;
 }
 
 async function ask<T>(tag: string, system: string, start: string, decl: FunctionDeclaration, problems: (a: unknown) => string[], signal?: AbortSignal, repair?: (a: T) => T): Promise<DirectorReply<T>> {
@@ -148,16 +153,16 @@ export function menuFor(req: Pick<PieceRequest, 'gradeLevel' | 'quick' | 'avoid'
 export function choosePiece(req: PieceRequest, signal?: AbortSignal): Promise<DirectorReply<PieceChoice>> {
   const menu = menuFor(req);
   const missed = req.tried.filter(t => t.result === 'miss');
-  const start = `${JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, otherObjectives: req.others,
+  const start = `${JSON.stringify({ topic: req.topic, grade: req.gradeLevel, ...(req.child ? { child: req.child.says } : {}), objective: req.objective.text, otherObjectives: req.others,
     tried: req.tried, ...(req.want ? { want: req.want } : {}), recent: req.recent.slice(-8) })}\n\nMenu (componentId: what it is | modes):\n${menuText(menu, undefined, req.gradeLevel)}`;
   return ask<PieceChoice>('TutorPiece', CHOOSE_RULES, start, PIECE_DECL, a => choiceProblems(a, menu, missed), signal);
 }
 
 /** Pip's lines for a built piece. */
 export function writeLines(req: LinesRequest, signal?: AbortSignal): Promise<DirectorReply<PieceLines>> {
-  const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, activity: req.piece,
+  const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, ...(req.child ? { child: req.child.says } : {}), objective: req.objective.text, activity: req.piece,
     activityShows: req.content, ...(req.finds?.length ? { finds: req.finds } : {}), ...(req.afterMiss ? { note: 'The child just missed a piece on this idea: teach it another way.' } : {}) });
-  return ask<PieceLines>('TutorLines', LINES_RULES, start, LINES_DECL, a => [...linesProblems(a), ...givenAway((a as Partial<PieceLines> | null)?.teach, req.finds)], signal, repairLines);
+  return ask<PieceLines>('TutorLines', LINES_RULES, start, LINES_DECL, a => [...linesProblems(a), ...givenAway((a as Partial<PieceLines> | null)?.teach, req.finds), ...readLineProblems(a, req.child)], signal, repairLines);
 }
 
 const LEAVE_RULES = `You are the tutor of a child of about five. The child is busy with what is on the board, and you decide whether to stay on

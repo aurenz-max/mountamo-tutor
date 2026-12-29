@@ -1493,7 +1493,9 @@ export interface ExhibitData {
   tutorBeta?: { objectives: Array<{ id: string; text: string; verb: string; subskillId?: string; skillId?: string; grade?: string }>;
     /** The lesson planner's activities for every objective, on their way: the tutor's pool (`beta/lessonPlan.ts`). Null when planning failed. */
     plan?: Promise<ExhibitManifest | null>;
-    learningObservations?: SignedLearningObservations | null };
+    learningObservations?: SignedLearningObservations | null;
+    /** What this child can do, from their records (`service/learner/profile.ts`), on its way. */
+    learner?: Promise<import('./service/learner/profile').LearnerProfile> };
   // NEW: Ordered components array preserving manifest layout order
   orderedComponents?: OrderedComponent[];
   specializedExhibits?: SpecializedExhibit[];
