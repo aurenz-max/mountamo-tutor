@@ -15,7 +15,7 @@ import { lastMiss, nextLever } from './observerLever';
 import { useWorkspacePin } from './workspacePin';
 import { useReportPracticeCredit } from './practiceCredit';
 import { pinAllowsMissFromWords } from '../pinnedModes';
-import { sessionLines } from './sessionLines';
+import { sessionLines, sessionMoveOn } from './sessionLines';
 import { taskLine, type ExecutableAffordance, type RuntimeMount, type WorkspaceLever } from './contract';
 import { viewAffordances } from './viewControl';
 import { latestLearnerClip } from '../../../utils/learnerClip';
@@ -667,14 +667,23 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     const listened = speech && spokenMiss.current?.speechId === speech.id ? spokenMiss.current : null;
     void Promise.race([listened?.hearing, new Promise(r => setTimeout(r, listened?.hearing ? HEARD_WAIT_MS : 0))])
       .then(() => directedSpokenReply({ task: i.task, heard: speech ? withHearing(speech.text, listened?.heard) : '', last, how, ...(i.expectedAnswer !== undefined ? { expectedAnswer: String(i.expectedAnswer) } : {}) }, abort.signal))
-      .then(async line => {
+      .then(async ({ line, moveOn }) => {
         // A reply that took too long still comes here, as the line that asks to hear it again: one slow reply left a question nobody could
         // answer, asked every half minute until the lesson was stopped (2026-12-29).
         if (directedReply.current !== abort || !here() || (!last && pendingSpeech.current?.id !== speech?.id)) return;
         runtime?.trace.record({ stage: 'learner_response', status: 'context', reason: 'The lesson director wrote the reply; the dialogue observer judges it.',
           input: { utterance: speech?.text ?? null, reply: line, tries: on.tries, last } });
+        // Asking to go on answers nothing: it is not judged, and nothing is recorded as wrong.
+        if (moveOn) { pendingSpeech.current = null; on.closing = true; }
         aiRef.current.sendText("(Pip's reply to the child's answer)", { say: line, interrupt: true, author: 'host' });
         await saidLine();
+        if (moveOn) {
+          if (!here()) return;
+          runtime?.trace.record({ stage: 'learner_response', status: 'moved_on', reason: 'The child asked to go on.', input: { itemId: i.id } });
+          const leave = sessionMoveOn();
+          if (leave) leave(latest.current.instanceId); else stepOn(false);
+          return;
+        }
         on.replied = true;
         const until = Date.now() + JUDGE_WAIT_MS;
         while (here() && Date.now() < until) await new Promise(r => setTimeout(r, 100));

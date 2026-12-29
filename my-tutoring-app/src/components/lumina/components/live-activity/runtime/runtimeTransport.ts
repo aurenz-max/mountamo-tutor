@@ -78,7 +78,7 @@ export class RuntimeTransport {
   readonly learnerObserver: LearnerObserver;
 
   constructor(private runtime: LiveLessonRuntime, private send: (message: Record<string, unknown>) => void, classify: DialogueClassifier = classifyDialogue,
-      classifyLearner: LearnerIntentClassifier = classifyLearnerIntent) {
+      classifyLearner: LearnerIntentClassifier = classifyLearnerIntent, directed: () => boolean = () => false) {
     this.learnerObserver = new LearnerObserver(runtime.getSnapshot, classifyLearner, report => {
       runtime.trace.record({ stage: 'learner_intent', status: report.status, reason: report.decision?.reason,
         input: report.request, result: report.decision ? { ...report.decision, flags: report.flags } : undefined });
@@ -91,7 +91,7 @@ export class RuntimeTransport {
       if (message.type === 'dialogue_observation') runtime.trace.record({ stage: 'dialogue', status: String(message.status),
         reason: String(message.reason), input: message.input, result: message });
       send(message);
-    }, runtime.acceptsMissFromWords);
+    }, runtime.acceptsMissFromWords, directed);
     this.unsubscribe = runtime.subscribe(() => { this.publish(); this.dialogue.stateChanged(); this.wrongCommitted(); this.watchSolved(); });
     // A reconnect builds a new transport, and the success may already be on screen.
     this.watchSolved();

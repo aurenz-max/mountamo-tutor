@@ -10,6 +10,7 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { useTeachingWorkspace, type TeachingItem, type TeachingWorkspace } from './useTeachingWorkspace';
 import { LiveRuntimeContext } from './LiveRuntimeContext';
 import { LiveLessonRuntime } from './LiveLessonRuntime';
+import { speakSessionLines } from './sessionLines';
 import { WorkspacePin } from './workspacePin';
 import { DIRECTED_REPLY_FALLBACK, DIRECTED_REPLY_TIMEOUT_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
 
@@ -28,7 +29,7 @@ beforeEach(() => {
     if (body.kind !== 'spoken') return new Response('{}', { status: 500 });
     asks.push(body);
     if (slow) return new Promise<Response>((_r, no) => init.signal.addEventListener('abort', () => no(new Error('aborted'))));
-    return new Response(JSON.stringify({ result: { line: reply(body) } }), { status: 200 });
+    return new Response(JSON.stringify({ result: { line: reply(body), ...(/skip/.test(body.heard) ? { moveOn: true } : {}) } }), { status: 200 });
   }));
 });
 afterEach(() => { cleanup(); vi.useRealTimers(); vi.unstubAllGlobals(); });
@@ -171,5 +172,21 @@ it('closes a question left silent after a slow reply', async () => {
   const h = mount([spoken('bees'), spoken('ants')]);
   await h.say('four');
   await h.pass(DIRECTED_REPLY_TIMEOUT_MS + 7000 + SPOKEN_ASK_AGAIN_MS + SPOKEN_SILENCE_MS + DIRECTED_REPLY_TIMEOUT_MS + 16_000);
+  expect(h.task().itemId).toBe('ants');
+});
+
+it('a child who asks to go on leaves the activity once, with nothing recorded as wrong', async () => {
+  const left: string[] = [], stop = speakSessionLines(async () => true, id => left.push(id));
+  const h = mount([spoken('bees'), spoken('ants')]);
+  await h.say('Can we skip this one?');
+  await h.pass(9000);
+  expect(left).toEqual(['b']);
+  expect(h.task().workspace!.attempts).toEqual([]);
+  stop();
+});
+it('with no session to leave it, the question ends and the next one comes', async () => {
+  const h = mount([spoken('bees'), spoken('ants')]);
+  await h.say('skip');
+  await h.pass(9000);
   expect(h.task().itemId).toBe('ants');
 });

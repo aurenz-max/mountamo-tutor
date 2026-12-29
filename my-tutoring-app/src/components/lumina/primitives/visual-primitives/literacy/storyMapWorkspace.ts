@@ -11,6 +11,7 @@
 import type { SceneOf } from '../../../components/live-activity/bossLevers';
 import { textFacts } from '../../../components/live-activity/runtime/sceneFacts';
 import { stableShuffle } from '../../../utils/choiceOrder';
+import { isPreReaderGrade } from '../../../utils/kindergartenMode';
 import type { StoryMapData } from './StoryMap';
 import type { StoryMapMiss } from './storyMap.card';
 
@@ -32,6 +33,8 @@ export interface StoryMapItem {
   phase: StoryPhase;
   structureType: StoryMapData['structureType'];
   story?: PracticeStory;
+  /** A child who cannot read: the ask tells the story and names what is printed to choose from. */
+  aloud?: { story: string; names: string[]; places: string[] };
 }
 
 export const ARC_LABELS_BME: { key: ArcPosition; label: string }[] = [
@@ -70,7 +73,24 @@ export function asksConflict(data: Pick<StoryMapData, 'gradeLevel' | 'elements'>
 
 export function storyMapItems(data: Pick<StoryMapData, 'gradeLevel' | 'elements' | 'structureType'>): StoryMapItem[] {
   const phases: StoryPhase[] = ['identify', 'sequence', ...(asksConflict(data) ? ['analyze' as const] : [])];
-  return phases.map(phase => ({ id: phase, phase, structureType: data.structureType }));
+  return phases.map(phase => ({ id: phase, phase, structureType: data.structureType, ...(phase === 'identify' ? heardStory(data) : {}) }));
+}
+
+/** The story and its printed choices, for a child who cannot read them; nothing for one who can. "Read the story" was all a kindergartner
+ *  was told (2026-12-29). */
+export function heardStory(data: Pick<StoryMapData, 'gradeLevel' | 'elements' | 'structureType'> & Partial<StoryMapData>): Pick<StoryMapItem, 'aloud'> {
+  if (!isPreReaderGrade(data.gradeLevel) || !data.passage?.text || !data.events) return {};
+  const d = data as StoryMapData;
+  return { aloud: { story: d.passage.text.trim(), names: characterChoices(d).map(c => c.name), places: settingChoices(d).map(s => s.text.split(' - ')[0].trim()) } };
+}
+const orList = (xs: readonly string[]) => (xs.length < 2 ? xs.join('') : `${xs.slice(0, -1).join(', ')} or ${xs[xs.length - 1]}`);
+const lower = (s: string) => s.replace(/^(An?|The)\b/, w => w.toLowerCase());
+
+/** What is so once a step is right, for the lines the lesson director writes ahead. Pip is never sent it. */
+export function storyMapWhenRight(item: Pick<StoryMapItem, 'phase'>, data: StoryMapData): string | undefined {
+  if (item.phase === 'identify') return `The story is about ${data.elements.characters.map(c => c.name).join(' and ')}. It happens here: ${data.elements.setting.place}, ${data.elements.setting.time}.`;
+  if (item.phase === 'sequence') return arcLabels(data).map(z => `${z.label}: ${[...data.events].sort((a, b) => a.order - b.order).filter(e => e.arcPosition === z.key).map(e => e.text).join(' ')}`).join(' ');
+  return data.elements.conflict ? `The conflict is ${CONFLICT_LABELS[data.elements.conflict.type]}.` : undefined;
 }
 
 const seedOf = (data: StoryMapData) => `${data.passage?.title ?? ''}|${data.events.map(e => e.id).join('|')}`;
@@ -127,7 +147,9 @@ export function eventBank(data: StoryMapData): StoryMapData['events'] {
 /** What the learner is asked on one step; a practice story says it is one. */
 export function storyMapAsk(item: StoryMapItem): string {
   const ask = item.phase === 'identify'
-    ? 'Read the story. Pick every character in it, and pick where and when it takes place.'
+    ? item.aloud
+      ? `Listen to the story. ${item.aloud.story} Who is in the story: ${orList(item.aloud.names)}? Tap everyone who is in it. Then tap where it happens: ${orList(item.aloud.places.map(lower))}.`
+      : 'Read the story. Pick every character in it, and pick where and when it takes place.'
     : item.phase === 'sequence'
       ? `Put each event card in its part of the story: ${arcLabels(item).map(z => z.label).join(', ')}.`
       : 'What kind of conflict does the main character face? Pick one.';

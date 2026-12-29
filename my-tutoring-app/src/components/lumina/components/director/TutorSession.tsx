@@ -33,6 +33,7 @@ import { useLessonWorkspace } from '../live-activity/LessonWorkspace';
 import { taskLine } from '../live-activity/runtime/contract';
 import { lessonPrimitiveContext } from '../live-activity/lessonWorkspacePlan';
 import { PipCharacter } from '../PipCharacter';
+import { bossAnswers } from '../live-activity/runtime/sessionLines';
 import { useActivityNotes } from './useActivityNotes';
 import { boardTask } from './readyLines';
 import { useReactionLog } from './useReactionLog';
@@ -147,6 +148,7 @@ export const TutorSession: React.FC<{
   const ai = useLuminaAIContext();
   const evaluation = useEvaluationContext();
   const workspace = useLessonWorkspace();
+  const workspaceRef = useRef(workspace); workspaceRef.current = workspace;
   // A picture that moves Pip into its own scene has her there; she is never on screen twice.
   const inScene = usePipScene().surface !== null;
   const sections = useMemo(
@@ -405,7 +407,11 @@ export const TutorSession: React.FC<{
   }, []);
 
   // What the child says.
-  useEffect(() => ai.subscribeLearnerWords(text => { remember(`Child: ${text}`); dispatchRef.current({ on: 'said', text }); }), [ai]);
+  useEffect(() => ai.subscribeLearnerWords(text => {
+    remember(`Child: ${text}`);
+    if (stateRef.current.phase === 'task' && bossAnswers(workspaceRef.current?.runtime.getSnapshot())) return;
+    dispatchRef.current({ on: 'said', text });
+  }), [ai]);
 
   // Taps on the picture: judged in code, never blocked (the activity gets the same tap).
   useEffect(() => {
