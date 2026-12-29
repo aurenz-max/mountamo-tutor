@@ -5,7 +5,8 @@
  */
 import type { FoundationConcept, FoundationExplorerData } from '../types';
 import type { WorkspaceScene } from '../components/live-activity/runtime/useTeachingWorkspace';
-import { askLeaks, containsPhrase, type SpokenKey } from '../components/live-activity/spokenKey';
+import type { SpokenKey } from '../components/live-activity/spokenKey';
+import { choiceKey, choiceSpokenMisses } from '../components/live-activity/choiceKey';
 import type { KnownMiss } from '../components/live-activity/runtime/spokenMissContract';
 
 export interface FoundationItem {
@@ -44,19 +45,10 @@ export const optionOrder = (concept: FoundationConcept): number[] =>
 /** Each choice's workspace target, by its place in the generator's list (never its place on screen). */
 export const choiceTarget = (original: number) => `choice-${original + 1}`;
 
-/** A choice the learner can say: a word or a short phrase. */
-const SAYABLE = /^[A-Za-z0-9À-ÿ][A-Za-z0-9À-ÿ '.,:%()+=/-]*$/;
-const sayable = (o: string) => SAYABLE.test(o.trim()) && o.trim().length <= 30 && o.trim().split(/\s+/).length <= 4;
-
 /** The spoken key, or null when a choice cannot be said (then it is answered only by a tap). */
 export function foundationKey(item: FoundationItem): SpokenKey | null {
   const { prompt, options, correctIndex } = item.concept.selfCheck;
-  if (!options.every(sayable)) return null;
-  const answer = options[correctIndex].trim();
-  const menu = options.map(o => o.trim());
-  if (menu.every(o => containsPhrase(prompt, o))) return { answer, alsoAccept: [], menu };
-  const key: SpokenKey = { answer, alsoAccept: [], signatureError: 'Naming two choices, or hedging between them, is not an answer.' };
-  return askLeaks(prompt, key).length ? null : key;
+  return choiceKey(prompt, options, correctIndex);
 }
 
 /** What a wrong answer shows. */
@@ -64,10 +56,8 @@ export type FoundationMiss = 'wrong_choice';
 export const foundationMiss = (): FoundationMiss => 'wrong_choice';
 
 export function foundationSpokenMisses(item: FoundationItem): KnownMiss[] {
-  if (!foundationKey(item)) return [];
-  const { options, correctIndex } = item.concept.selfCheck;
-  const others = options.filter((_, i) => i !== correctIndex).map(o => o.trim());
-  return others.length ? [{ id: 'wrong_choice', pattern: `The learner's answer is another of the choices: ${others.join(', ')}.`, examples: others.slice(0, 3) }] : [];
+  const { prompt, options, correctIndex } = item.concept.selfCheck;
+  return choiceSpokenMisses(prompt, options, correctIndex);
 }
 
 /** The learner's pick in words, never the key. */

@@ -34,13 +34,13 @@ describe('the lesson plan is a pool the tutor picks from', () => {
   });
   // "A, hissing snake; B, Big S; C, little s", read to a child who cannot read, then 33 seconds of nothing, three times (2026-12-29).
   it('brings a pre-reader an activity Pip cannot hear only when no other is left', () => {
-    const both = poolFrom(manifest(block('o1', item('media-player'), item('ten-frame', { targetEvalMode: 'build' }))), objectives, 'preschool');
-    expect(both.map(p => p.componentId)).toEqual(['media-player', 'ten-frame']);
+    const both = poolFrom(manifest(block('o1', item('annotated-example'), item('ten-frame', { targetEvalMode: 'build' }))), objectives, 'preschool');
+    expect(both.map(p => p.componentId)).toEqual(['annotated-example', 'ten-frame']);
     expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'building' }), 'o1', 'plan-1', false, 'preschool')?.componentId).toBe('ten-frame');
-    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'failed' }), 'o1', undefined, true, 'preschool')?.componentId).toBe('media-player');
+    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'failed' }), 'o1', undefined, true, 'preschool')?.componentId).toBe('annotated-example');
     // The idea has had an activity: one she cannot hear never follows it, not even as the tutor's choice.
     expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'used' }), 'o1', 'plan-1', false, 'preschool')).toBeUndefined();
-    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'building' }), 'o1', undefined, false, 'Grade 3')?.componentId).toBe('media-player');
+    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'building' }), 'o1', undefined, false, 'Grade 3')?.componentId).toBe('annotated-example');
   });
 });
 

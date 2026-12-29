@@ -1,0 +1,79 @@
+{
+ "source": "qa/lesson-bench/packages/kindergarten-shapes-20260905194513-99mt.json (saved generation, no new model call)",
+ "primitiveId": "media-player",
+ "evalMode": "listen_and_look",
+ "data": {
+  "title": "Secret Shapes All Around Us",
+  "description": "A 3-part narrated walkthrough with a check after each part.",
+  "segments": [
+   {
+    "title": "Spotting a Round Clock",
+    "script": "Benny Bear looks up at the kitchen wall and spots a ticking clock. Its border curves all the way around with no corners at all. That round clock is shaped just like a circle!",
+    "imagePrompt": "A friendly cartoon bear named Benny standing in a bright kitchen, happily pointing up to a round wall clock. The circular rim of the clock glows with a soft yellow outline. Storybook illustration style with clean lines and warm pastel colors.",
+    "knowledgeCheck": {
+     "question": "What shape is hiding in Benny's wall clock?",
+     "options": [
+      "Circle",
+      "Triangle",
+      "Square"
+     ],
+     "correctOptionIndex": 0,
+     "explanation": "The clock curves all the way around with no corners, so it is a circle.",
+     "optionEmojis": [
+      "\ud83d\udd34",
+      "\ud83d\udd3a",
+      "\ud83d\udfe9"
+     ]
+    },
+    "audioBase64": null,
+    "imageUrl": null
+   },
+   {
+    "title": "Finding a Square Window",
+    "script": "Next, Benny looks at the sunny playroom window. It has four straight sides that are all the exact same size, with four matching corners. The window is shaped just like a square!",
+    "imagePrompt": "Benny Bear looking happily at a bright square window in a cozy playroom. Outside the window, a green garden is visible. The four equal sides of the square window frame are highlighted with a soft, cheerful glow. Friendly children's book art style.",
+    "knowledgeCheck": {
+     "question": "What shape did Benny find in the window?",
+     "options": [
+      "Triangle",
+      "Square",
+      "Circle"
+     ],
+     "correctOptionIndex": 1,
+     "explanation": "The window has four straight sides of the exact same size, so it is a square.",
+     "optionEmojis": [
+      "\ud83d\udd3a",
+      "\ud83d\udfe9",
+      "\ud83d\udd34"
+     ]
+    },
+    "audioBase64": null,
+    "imageUrl": null
+   },
+   {
+    "title": "Snacking on Triangle Pizza",
+    "script": "Time for lunch, so Benny picks up a warm slice of pizza. He counts three straight sides and three pointy corners at the crust and tip. That yummy pizza slice is shaped like a triangle!",
+    "imagePrompt": "Benny Bear sitting at a small wooden table holding up a single triangular slice of cheese pizza. The three straight sides and three pointed corners of the slice are highlighted with gentle sparkle lines. Fun, vibrant storybook illustration for young children.",
+    "knowledgeCheck": {
+     "question": "What shape is Benny's yummy slice of pizza?",
+     "options": [
+      "Square",
+      "Circle",
+      "Triangle"
+     ],
+     "correctOptionIndex": 2,
+     "explanation": "The pizza slice has three straight sides and three pointy corners, making it a triangle.",
+     "optionEmojis": [
+      "\ud83d\udfe9",
+      "\ud83d\udd34",
+      "\ud83d\udd3a"
+     ]
+    },
+    "audioBase64": null,
+    "imageUrl": null
+   }
+  ],
+  "gradeLevel": "K",
+  "evalMode": "listen_and_look"
+ }
+}
