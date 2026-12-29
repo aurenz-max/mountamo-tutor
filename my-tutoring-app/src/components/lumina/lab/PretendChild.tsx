@@ -35,7 +35,7 @@ const scope = (instanceId: string | null): ParentNode => {
 const words = (b: Element) => { const c = b.cloneNode(true) as Element; c.querySelectorAll('[role="img"], [aria-hidden="true"]').forEach(n => n.remove()); return (c.textContent ?? '').trim(); };
 
 /** One journey input as real events on this page. Returns the words to say for a spoken answer. */
-function perform(root: ParentNode, a: DriverInput, taps: Array<{ x: number; y: number }>): { said?: string; skipped?: string } {
+function perform(root: ParentNode, a: DriverInput, taps: Array<{ x: number; y: number }>): { said?: string; skipped?: string; strokes?: Array<Array<{ x: number; y: number }>> } {
   const buttons = () => Array.from(root.querySelectorAll('button')).filter(shown);
   // The driver clicks with the real mouse at this point, so whatever covers the target on screen gets the tap, as for a child.
   const click = (el: HTMLElement | SVGElement) => {
@@ -72,8 +72,25 @@ function perform(root: ParentNode, a: DriverInput, taps: Array<{ x: number; y: n
     input.dispatchEvent(new Event('change', { bubbles: true }));
     return {};
   }
+  if (a.type === 'draw') {
+    // Strokes go to the driver in screen points, drawn with the real mouse: on an SVG (the letter workshop's paper) from its
+    // viewBox, on a canvas from its pixels.
+    if (a.target) {
+      const svg = Array.from(root.querySelectorAll(`[data-pip-object="${CSS.escape(a.target)}"]`)).find(shown) as SVGSVGElement | undefined;
+      const m = svg?.getScreenCTM?.();
+      if (!svg || !m) throw new Error(`no ${a.target} to draw on`);
+      svg.scrollIntoView({ block: 'center' });
+      const m2 = svg.getScreenCTM()!;
+      return { strokes: a.strokes.map(st => st.map(p => { const q = new DOMPoint(p.x, p.y).matrixTransform(m2); return { x: Math.round(q.x), y: Math.round(q.y) }; })) };
+    }
+    const canvas = (root.querySelector('canvas[data-pip-object="canvas"]') ?? root.querySelector('canvas')) as HTMLCanvasElement | null;
+    if (!canvas) throw new Error('no canvas to draw on');
+    canvas.scrollIntoView({ block: 'center' });
+    const r = canvas.getBoundingClientRect();
+    return { strokes: a.strokes.map(st => st.map(p => ({ x: Math.round(r.left + p.x * r.width / canvas.width), y: Math.round(r.top + p.y * r.height / canvas.height) }))) };
+  }
   // A canvas page runs in its own frame: the driver plays it from outside (it can reach the frame); a number line
-  // placement and drawing need coordinates this page does not publish yet.
+  // placement needs coordinates this page does not publish yet.
   return { skipped: a.type };
 }
 
@@ -172,7 +189,7 @@ export function PretendChild({ sections }: { sections: Section[] }) {
         const taps: Array<{ x: number; y: number }> = [];
         try {
           const r = perform(p.root, input, taps);
-          return { ok: true, tap: taps[0] ?? null, said: r.said ?? null, frame: input.type === 'report' ? input : null,
+          return { ok: true, tap: taps[0] ?? null, said: r.said ?? null, strokes: r.strokes ?? null, frame: input.type === 'report' ? input : null,
             skipped: r.skipped && input.type !== 'report' && r.skipped !== 'auto-check' ? r.skipped : null };
         } catch (e) {
           // The driver retries and falls back to saying it; it logs `cannot-play` only when nothing works.

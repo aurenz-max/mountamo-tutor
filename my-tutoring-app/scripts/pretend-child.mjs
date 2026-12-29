@@ -77,10 +77,17 @@ if (recordTo || replayFrom) {
       if (!e) { driverLog.push({ t: Date.now() - t0, event: 'cassette-miss', key }); return route.fulfill({ status: 503, body: '{"error":"not on the cassette"}' }); }
       return route.fulfill({ status: e.status, headers: { 'content-type': e.type }, body: e.body });
     }
-    const res = await route.fetch();
-    const body = await res.text();
-    cassette.entries.push({ key, status: res.status(), type: res.headers()['content-type'] || 'application/json', body });
-    return route.fulfill({ response: res, body });
+    // No time limit: the lesson introduction and the planner take well over Playwright's default 30 s. A failure to
+    // record never stops the lesson: the request goes through unrecorded and the cassette says so.
+    try {
+      const res = await route.fetch({ timeout: 0 });
+      const body = await res.text();
+      cassette.entries.push({ key, status: res.status(), type: res.headers()['content-type'] || 'application/json', body });
+      return route.fulfill({ response: res, body });
+    } catch (e) {
+      driverLog.push({ t: Date.now() - t0, event: 'cassette-not-recorded', key, reason: String(e.message ?? e).slice(0, 200) });
+      return route.continue().catch(() => {});
+    }
   });
 }
 
@@ -118,6 +125,11 @@ const play = async (intent, byHand) => {
     }
     if (!st.ok) return { ok: false, reason: st.reason, performed: i };
     if (st.tap) { await page.mouse.click(st.tap.x, st.tap.y); await sleep(300); }
+    for (const stroke of st.strokes ?? []) {
+      await page.mouse.move(stroke[0].x, stroke[0].y); await page.mouse.down();
+      for (const p of stroke.slice(1)) await page.mouse.move(p.x, p.y, { steps: 2 });
+      await page.mouse.up(); await sleep(200);
+    }
     if (st.said) await say(st.said);
     if (st.frame) await reportFromFrame([st.frame]);
     if (st.skipped) { await note('cannot-play', { reason: `the page cannot perform ${st.skipped} yet` }); return { ok: false, reason: `cannot perform ${st.skipped}` }; }
@@ -241,6 +253,8 @@ while (Date.now() < deadline) {
   if (process.env.PC_DEBUG) { const k = JSON.stringify([s.open, s.talking, s.sincePip > 800, s.itemId, s.status, s.board, s.instanceId]); if (k !== lastDbg) { lastDbg = k; await note('dbg', { s }); } }
   const key = `${s.instanceId}|${s.itemId}`;
   if (key !== lastItem) { lastItem = key; lastProgress = Date.now(); }
+  // Pip still talking counts as the lesson moving (a board with no task on it can run long); stuck means silence too.
+  if (s.talking || s.sincePip < 5000) lastProgress = Math.max(lastProgress, Date.now() - Math.min(s.sincePip, 5000));
   if (Date.now() - lastProgress > 120000) { await note('stuck', { reason: 'nothing moved for 2 minutes', state: s }); break; }
   // A board with no task on it (the waiting board, the wonder cards): a child taps what is there, once Pip has asked.
   if (!s.open && !s.talking && s.sincePip > 3000 && Date.now() - lastWaitTap > 8000) {
