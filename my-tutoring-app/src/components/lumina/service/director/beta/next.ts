@@ -6,6 +6,7 @@
  */
 import { lineProblems } from '../plan';
 import { SHOP_TALK, claimsWork, talksShop } from './leave';
+import { claimedFromObjective } from './did';
 import type { ObjectiveRun, PieceResult } from './pieces';
 
 /** The most pieces on one idea, however the child does. A lesson of one idea (every preschool lesson) has room for more. */
@@ -83,7 +84,7 @@ export function offered(options: readonly NextOption[], done: number, ideas: num
 }
 
 /** What is wrong with the tutor's choice. After a miss it never praises. */
-export function nextProblems(choice: unknown, req: Pick<NextRequest, 'moves' | 'earlier' | 'tries' | 'planned'> & { did?: string[] }): string[] {
+export function nextProblems(choice: unknown, req: Pick<NextRequest, 'moves' | 'earlier' | 'tries' | 'planned'> & { did?: string[]; objective?: string; recent?: string[] }): string[] {
   const c = choice as Partial<NextChoice> | null;
   if (!c || !req.moves.includes(c.move as NextMove)) return [`move must be one of: ${req.moves.join(', ')}`];
   const out: string[] = [];
@@ -95,6 +96,10 @@ export function nextProblems(choice: unknown, req: Pick<NextRequest, 'moves' | '
   const end = req.tries.at(-1)?.end;
   if (talksShop(c.say)) out.push(SHOP_TALK);
   if (end === 'left' && req.did && !req.did.length && claimsWork(c.say)) out.push('the child did nothing in this piece: do not say they did');
+  if (req.did && req.objective && claimsWork(c.say)) {
+    const claimed = claimedFromObjective(c.say, req.objective, [...req.did, ...(req.recent ?? []).filter(r => !r.startsWith('Pip:'))]);
+    if (claimed.length) out.push(`did does not show the child doing this (${claimed.join(', ')}): name only what did shows, or say something true about the thing itself`);
+  }
   return [...out, ...lineProblems(c.say, 'say', { question: 'none', ...(end === 'miss' ? { praise: false } : {}) })];
 }
 
