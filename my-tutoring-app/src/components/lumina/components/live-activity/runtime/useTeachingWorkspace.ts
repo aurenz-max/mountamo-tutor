@@ -10,7 +10,7 @@ import { OBSERVATION_TIMEOUT_MS, postObservation } from './observationContract';
 import { abstainSpokenMiss, type KnownMiss, type SpokenMissDecision, type SpokenMissRequest } from './spokenMissContract';
 import { abstainSpokenWay, type KnownWay, type SpokenWayDecision, type SpokenWayRequest } from './spokenWayContract';
 import { SoundManager } from '../../../utils/SoundManager';
-import { isFillerUtterance, latestLearnerUtterance } from './learnerUtterance';
+import { isFillerUtterance, latestLearnerUtterance, WORDLESS_SOUND } from './learnerUtterance';
 import { lastMiss, nextLever } from './observerLever';
 import { useWorkspacePin } from './workspacePin';
 import { useReportPracticeCredit } from './practiceCredit';
@@ -18,7 +18,7 @@ import { pinAllowsMissFromWords } from '../pinnedModes';
 import { taskLine, type ExecutableAffordance, type RuntimeMount, type WorkspaceLever } from './contract';
 import { viewAffordances } from './viewControl';
 import { latestLearnerClip } from '../../../utils/learnerClip';
-import { directedSpokenReply, DIRECTED_REPLY_TIMEOUT_MS, JUDGE_WAIT_MS, LINE_MOST_MS, NO_VOICE_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
+import { directedSpokenReply, HEARD_WAIT_MS, withHearing, DIRECTED_REPLY_TIMEOUT_MS, JUDGE_WAIT_MS, LINE_MOST_MS, NO_VOICE_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
 import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
 
 export interface TeachingItem {
@@ -66,6 +66,9 @@ export interface TeachingItem {
 export interface TeachingWorkspace {
   objects: Array<{ id: string; label: string; selected: boolean; group?: string }>;
   facts: Record<string, string | number>;
+  /** What is so on the board once the task is right, for an item worked by hand. Only the lesson director is told: her lines for a right
+   *  answer were guesses without it ("The shell says sss, like apple!", 2026-12-28). */
+  whenRight?: string;
   /** Ids the tutor has marked. Default none. */
   demonstration?: string[];
   /** Default true. False while a stimulus is still pending (a flash not yet shown, a die not yet rolled). */
@@ -188,7 +191,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   const directedReply = useRef<AbortController | null>(null);
   /** The miss reading of the pending answer; `miss` is set once it lands, before the tutor's reply. `heard`: the blind
    *  audio reading (`spoken_hear`) settled it, and the transcript reading (median 165 ms) no longer may. */
-  const spokenMiss = useRef<{ speechId: string; miss: string | null; abort: AbortController; heard?: SpokenHearDecision } | null>(null);
+  const spokenMiss = useRef<{ speechId: string; miss: string | null; abort: AbortController; heard?: SpokenHearDecision; hearing?: Promise<void> } | null>(null);
   /** The way reading of the pending explanation on a "how did you know?" item (`spoken_way`); `way` is set once it lands. */
   const spokenWay = useRef<{ speechId: string; way: string | null; abort: AbortController } | null>(null);
   const dropSpokenMiss = () => {
@@ -291,6 +294,8 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
             ...(w?.levers?.length ? { levers: w.levers } : {}),
             ...(s.practice ? { practice: { returnsTo: latest.current.items[s.index].id } } : {}),
             ...(i.expectedAnswer !== undefined ? { expectedAnswer: i.expectedAnswer } : {}),
+            ...(aiRef.current.directed && w?.whenRight && !w.teaching ? { whenRight: w.whenRight } : {}),
+            ...(s.phase === 'checked' && s.lastResponse?.correct && !s.practice && s.index === latest.current.items.length - 1 ? { finishing: true } : {}),
             ...(pendingSpeech.current ? { pendingResponse: pendingSpeech.current } : {}),
             lastResponse: response, attempts: s.attempts.slice(-20) } };
       },
@@ -535,7 +540,11 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     const timer = setTimeout(() => {
       if (work.current.sig !== sig || !work.current.touched || aiRef.current.isAudioPlaying) return;
       work.current.noted = sig;
-      noteLearner(`The learner changed their work and has stopped for ${WORK_PAUSE_MS / 1000} seconds without submitting it.`);
+      const scene = latest.current.workspace.current;
+      // The director's tutor sees no board of its own: told only that the child had stopped, she cheered on a wrong shell (2026-12-28).
+      const board = aiRef.current.directed && scene?.whenRight
+        ? ` On the board now: ${JSON.stringify(scene.objects.length ? scene.objects.map(o => o.label + (o.selected ? ' (chosen)' : '')) : scene.facts.shownWork ?? scene.facts).slice(0, 700)}. It is right when: ${scene.whenRight.slice(0, 300)}` : '';
+      noteLearner(`The learner changed their work and has stopped for ${WORK_PAUSE_MS / 1000} seconds without submitting it.${board}`);
     }, WORK_PAUSE_MS);
     return () => clearTimeout(timer);
   }, [workTick, state.phase, ai.isAudioPlaying, item.id, item.response, item.acceptsGesture]);
@@ -588,7 +597,10 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     directedReply.current = abort;
     const timer = setTimeout(() => abort.abort(), DIRECTED_REPLY_TIMEOUT_MS);
     const here = () => mounted.current && activeRef.current && asked.current === on && askedNow() === on;
-    void directedSpokenReply({ task: i.task, heard: speech?.text ?? '', last, how, ...(i.expectedAnswer !== undefined ? { expectedAnswer: String(i.expectedAnswer) } : {}) }, abort.signal)
+    // What the clip says outranks the transcript, which writes a hissed "sss" down as "S." and a hummed "mmm" as nothing at all.
+    const listened = speech && spokenMiss.current?.speechId === speech.id ? spokenMiss.current : null;
+    void Promise.race([listened?.hearing, new Promise(r => setTimeout(r, listened?.hearing ? HEARD_WAIT_MS : 0))])
+      .then(() => directedSpokenReply({ task: i.task, heard: speech ? withHearing(speech.text, listened?.heard) : '', last, how, ...(i.expectedAnswer !== undefined ? { expectedAnswer: String(i.expectedAnswer) } : {}) }, abort.signal))
       .then(async line => {
         if (directedReply.current !== abort || !here() || (!last && (abort.signal.aborted || pendingSpeech.current?.id !== speech?.id))) return;
         runtime?.trace.record({ stage: 'learner_response', status: 'context', reason: 'The lesson director wrote the reply; the dialogue observer judges it.',
@@ -634,9 +646,11 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     dropSpokenMiss();
     const i = currentItem(), epoch = runtime?.getSnapshot().sessionEpoch;
     if (epoch) observeSpokenWay(speech, i, { sessionEpoch: epoch, instanceId: latest.current.instanceId, itemId: i.id });
-    if (!i.misses?.length || i.expectedAnswer === undefined || !epoch) return;
+    if ((!i.misses?.length && !i.hear) || i.expectedAnswer === undefined || !epoch) return;
     const abort = new AbortController(), entry: NonNullable<typeof spokenMiss.current> = { speechId: speech.id, miss: null, abort };
     spokenMiss.current = entry;
+    hearSpokenAnswer(entry, i, { sessionEpoch: epoch, instanceId: latest.current.instanceId, itemId: i.id });
+    if (!i.misses?.length || speech.text === WORDLESS_SOUND) return;
     const request: SpokenMissRequest = { scope: { sessionEpoch: epoch, instanceId: latest.current.instanceId, itemId: i.id },
       task: i.task.slice(0, 1500), expectedAnswer: String(i.expectedAnswer).slice(0, 2000), learner: speech.text.slice(-2000), misses: i.misses,
       // Which question the learner answered: an answer to a sub-question the tutor asked is no answer to the task (RP-2).
@@ -652,7 +666,6 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
           input: request, result: decision });
       })
       .finally(() => clearTimeout(timer));
-    hearSpokenAnswer(entry, i, request.scope);
   };
   /** On a "how did you know?" item: which of its known ways the learner's words describe. Advisory, like the miss reading. */
   const observeSpokenWay = (speech: { id: string; text: string }, i: TeachingItem, scope: SpokenWayRequest['scope']) => {
@@ -683,7 +696,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     // Its own clock: the transcript reading's 4 s timeout must not cut it off. A dropped answer still cancels it.
     const abort = new AbortController(), timer = setTimeout(() => abort.abort(), HEAR_TIMEOUT_MS);
     entry.abort.signal.addEventListener('abort', () => { if (spokenMiss.current !== entry) abort.abort(); });
-    void hearSpoken({ ...input, audioBase64: clip.base64 }, abort.signal)
+    entry.hearing = hearSpoken({ ...input, audioBase64: clip.base64 }, abort.signal)
       .catch(() => abstainSpokenHear(abort.signal.aborted ? 'timeout' : 'unavailable'))
       .then(decision => {
         if (spokenMiss.current !== entry) return;
@@ -739,6 +752,16 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
       || session.getSnapshot().phase !== 'working') return;
     aiRef.current.sendText(facts, { scripted: false, author: 'host' });
   };
+  /**
+   * The learner made a wrong pick that the activity can tell by itself, on work it only submits when it is right (a hop, a shell, a
+   * picture in the basket). Under the director it is spoken to like any wrong answer; before, five seconds passed and she was told
+   * only that the child had stopped (2026-12-28). The free tutor sees the board and speaks for herself.
+   */
+  const noteTry = (what: string) => {
+    if (!aiRef.current.directed) return;
+    work.current.noted = work.current.sig;
+    noteLearner(`The learner submitted ${JSON.stringify(what)}. The board checked it: not right. The task is still open.`);
+  };
   /** A tap-to-hear request (say this card word or this sound, once): silent and host-authored, so it is never a
    *  learner turn or an answer. The text names question-side audio only. `say` is the exact line, when code wrote it:
    *  the tutor says it alone, and the next tap may cut it off. */
@@ -746,7 +769,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     if (!mounted.current || !activeRef.current || suspended.current) return;
     aiRef.current.sendText(text, { silent: true, author: 'host', ...(say ? { say, tapped: true } : {}) });
   };
-  return { state, item, summary, scored, submitGestureResponse, noteLearner, requestHear, publishWorkspace, present: () => currentItem().id === item.id && present(),
+  return { state, item, summary, scored, submitGestureResponse, noteLearner, noteTry, requestHear, publishWorkspace, present: () => currentItem().id === item.id && present(),
     currentItemId: () => currentItem().id,
     canAttempt: active && state.phase === 'working' && !state.explain && !suspended.current,
     isBlocked: () => !mounted.current || !activeRef.current || suspended.current || currentItem().id !== item.id || session.getSnapshot().phase !== 'working',

@@ -10,7 +10,7 @@ import { gradesFor } from '../../core/agent-canvas/canvasCandidates';
 import { pictureCardFor } from '../../picture-card/generate-picture-card';
 import { GO_WORDS, leaveProblems, type LeaveChoice, type LeaveRequest } from './leave';
 import { nextProblems, type NextChoice, type NextRequest } from './next';
-import { SLOW_TO_BUILD, canvasOption, choiceProblems, linesProblems, menuText, repairLines, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
+import { SLOW_TO_BUILD, canvasOption, choiceProblems, givenAway, linesProblems, menuText, repairLines, pieceMenu, type PieceChoice, type PieceLines, type PieceOption, type PieceResult } from './pieces';
 
 /**
  * The beta tutor's model calls: which piece teaches this objective now (before the build), what Pip says about it (after the
@@ -40,7 +40,8 @@ const LINES_RULES = `You write what Pip, the voice tutor, says about one activit
 cannot read yet. You are given what the activity shows. Say only what is true of it: never describe objects, numbers or a
 starting state the activity does not show. Each line at most ${MAX_WORDS} words, short plain sentences, warm, in Pip's own
 words, about the thing itself (eggs, counters, the frame), never about the app, the screen, buttons or what you are about to do.
-The activity says each of its own tasks aloud; do not give its numbers away.
+The activity says each of its own tasks aloud; do not give its numbers away. finds is what the child will find or choose in it: they are their answers, so
+teach the idea with another example of your own (finds has sock and snake: "Sun starts with sss. So does soup!").
 You are Pip: never say "Pip"; say "I" or leave it out. The child acts after at most about two sentences, so keep it short.
 - bring: said just BEFORE this activity comes up, while the last thing is still on the board: one short line that says what you two
   will do next, at most 10 words ("Now let's match each part to its job!"). No question, and nothing about what came before.
@@ -106,6 +107,8 @@ export interface LinesRequest {
   piece: { componentId: string; evalMode: string; title: string; intent: string; /** What the child does in it (`howItWorks`). */ how?: string };
   /** What the built activity shows, in words, without its answer key (`activityWords`). */
   content: string;
+  /** What the child is asked to find or choose in it, by name (`findables`): the teaching line uses another example. */
+  finds?: string[];
   /** Set when the child just missed a piece on this objective: teach it another way. */
   afterMiss?: boolean;
 }
@@ -156,8 +159,8 @@ export function choosePiece(req: PieceRequest, signal?: AbortSignal): Promise<Di
 /** Pip's lines for a built piece. */
 export function writeLines(req: LinesRequest, signal?: AbortSignal): Promise<DirectorReply<PieceLines>> {
   const start = JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, activity: req.piece,
-    activityShows: req.content, ...(req.afterMiss ? { note: 'The child just missed a piece on this idea: teach it another way.' } : {}) });
-  return ask<PieceLines>('TutorLines', LINES_RULES, start, LINES_DECL, linesProblems, signal, repairLines);
+    activityShows: req.content, ...(req.finds?.length ? { finds: req.finds } : {}), ...(req.afterMiss ? { note: 'The child just missed a piece on this idea: teach it another way.' } : {}) });
+  return ask<PieceLines>('TutorLines', LINES_RULES, start, LINES_DECL, a => [...linesProblems(a), ...givenAway((a as Partial<PieceLines> | null)?.teach, req.finds)], signal, repairLines);
 }
 
 const LEAVE_RULES = `You are the tutor of a child of about five. The child is busy with what is on the board, and you decide whether to stay on

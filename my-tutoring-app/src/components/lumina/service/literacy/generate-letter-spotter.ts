@@ -17,7 +17,7 @@ import {
   logEvalModeResolution,
   type ChallengeTypeDoc,
 } from '../evalMode';
-import { LETTER_GROUPS as SHARED_LETTER_GROUPS, NEW_LETTERS as SHARED_NEW_LETTERS, resolveObjectiveLetterGroup } from './letterGroups';
+import { LETTER_GROUPS as SHARED_LETTER_GROUPS, NEW_LETTERS as SHARED_NEW_LETTERS, lessonLetters, resolveObjectiveLetterGroup } from './letterGroups';
 import { clampGradeToK2 } from '../scopeContext';
 import { mulberry32, tierPick, tierPickFocus, type WordSpaceItem, type WordSpaceStamp } from '../wordSpace/pick';
 import { keyWordSpace, type KeyWordPayload } from '../wordSpace/letterSpaces';
@@ -643,7 +643,9 @@ export const generateLetterSpotter = async (
   console.log(`[letter-spotter] letter group ${letterGroup} (${groupResolution.source})`);
 
   const cumulativeLetters = LETTER_GROUPS[letterGroup];
-  const newLetters = NEW_LETTERS[letterGroup];
+  // A lesson about named letters looks for those; the group only supplies the letters around them.
+  const about = lessonLetters([ctx.objective?.text, topic, intent])?.map(asLetter).filter(l => cumulativeLetters.includes(l));
+  const newLetters = about?.length ? about : NEW_LETTERS[letterGroup];
 
   const baseSchema = buildLetterSpotterSchema(cumulativeLetters);
   const constrainedSchema = evalConstraint
@@ -692,7 +694,7 @@ export const generateLetterSpotter = async (
   //    group's new letters. The model still writes the sentence around the word; the splice and fallback
   //    frames below stay the gates.
   let nameItPlan: WordSpaceItem<KeyWordPayload>[] = [];
-  if (supportTier && pinnedType === 'name-it' && !ctx.remediationFocus) {
+  if (supportTier && pinnedType === 'name-it' && !ctx.remediationFocus && !about?.length) {
     const grade = clampGradeToK2(ctx.grade, 'K');
     const space = keyWordSpace(cumulativeLetters.filter((l) => l !== 'x'), grade, (w) => isSayableWord(w) && !startsWithADigraph(w));
     const rand = mulberry32(Math.floor(Math.random() * 2 ** 31));
@@ -717,7 +719,9 @@ LETTER GROUP: ${letterGroup}
 CUMULATIVE LETTERS (all available): ${cumulativeLetters.join(', ')}
 NEW LETTERS (just introduced): ${newLetters.join(', ')}
 
-Generate 6-8 challenges. Prioritize new letters but include some review letters too.
+${about?.length
+    ? `This lesson is about ${about.join(', ')} ONLY: every targetLetter is one of those. Other letters appear only as wrong choices. Generate 4-6 challenges.`
+    : 'Generate 6-8 challenges. Prioritize new letters but include some review letters too.'}
 
 ${challengeTypeSection}
 ${tierSection}${nameItPlanSection}
@@ -750,7 +754,7 @@ so a sentence that is not English is not a smaller problem here, it is the produ
 
 RULES:
 - Use IDs: ch1, ch2, ch3, etc.
-- At least half the challenges should target NEW letters.
+- ${about?.length ? 'Every challenge targets a letter this lesson is about, even when that repeats a letter.' : 'At least half the challenges should target NEW letters.'}
 - ONE LETTER MAY BE ANSWERED ONCE PER LESSON. In name-it and match-it the letter
   IS the answer, and the live tutor says it out loud the moment it affirms ("Yes,
   ant starts with A") — so a second challenge whose answer is that same letter is
@@ -867,7 +871,7 @@ CUMULATIVE LETTERS (the ONLY letters allowed): [${cumulativeLetters.map(l => `"$
         ch.targetLetter = (ch.targetLetter || 's').toLowerCase();
 
         // Ensure targetLetter is within the cumulative group
-        if (!cumulativeLetters.includes(ch.targetLetter)) {
+        if (!(about?.length ? about : cumulativeLetters).includes(ch.targetLetter)) {
           ch.targetLetter = newLetters[i % newLetters.length];
         }
 

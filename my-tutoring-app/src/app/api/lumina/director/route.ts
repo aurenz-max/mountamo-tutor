@@ -1,6 +1,7 @@
 import { NextResponse, type NextRequest } from 'next/server';
 import { nextMove, prepareLesson, readyLines, replyToSpokenAnswer, sayForNotes } from '@/components/lumina/service/director/director';
-import { validLeaveRequest, validLinesRequest, validMoveRequest, validNextRequest, validNoteRequest, validPieceRequest, validPrepareRequest, validReadyRequest, validSpokenAnswerRequest } from '@/components/lumina/service/director/requests';
+import { pieceFits } from '@/components/lumina/service/director/beta/fits';
+import { validFitRequest, validLeaveRequest, validLinesRequest, validMoveRequest, validNextRequest, validNoteRequest, validPieceRequest, validPrepareRequest, validReadyRequest, validSpokenAnswerRequest } from '@/components/lumina/service/director/requests';
 import { choosePiece, decideLeave, decideNext, writeLines } from '@/components/lumina/service/director/beta/tutorAgent';
 
 export const maxDuration = 120;
@@ -24,6 +25,7 @@ export async function POST(request: NextRequest) {
   // The beta tutor session: one piece of the lesson, built as it teaches.
   if (kind === 'piece' && validPieceRequest(body)) return NextResponse.json(await choosePiece(body, request.signal));
   if (kind === 'piece-lines' && validLinesRequest(body)) return NextResponse.json(await writeLines(body, request.signal));
+  if (kind === 'piece-fits' && validFitRequest(body)) { const { off, confidence, reason, ms } = await pieceFits(body, request.signal); return NextResponse.json({ off, confidence, reason, ms }); }
   // The beta tutor: has the child got what they needed from this board, or do we stay?
   if (kind === 'leave' && validLeaveRequest(body)) { const { topic, gradeLevel, objective, board, did, left, asked, quietSeconds, boardSeconds, next, recent } = body;
     return NextResponse.json(await decideLeave({ topic, gradeLevel, objective, board, did, left, asked, quietSeconds, boardSeconds, next, recent }, request.signal)); }

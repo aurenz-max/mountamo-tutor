@@ -7,6 +7,8 @@
  * is over after any answer. Any other question is over after `SPOKEN_TRIES` answers. Either is over after silence. Pip's last
  * line on it asks nothing, and the lesson goes on once she has said it, whatever the judge made of it.
  */
+import type { SpokenHearDecision } from './spokenHearContract';
+
 export interface DirectedSpokenAnswer {
   task: string; expectedAnswer?: string;
   /** What the child said; empty when they stayed silent. */
@@ -18,6 +20,13 @@ export interface DirectedSpokenAnswer {
 }
 
 export const DIRECTED_REPLY_TIMEOUT_MS = 12_000;
+/** How long her reply waits for the child's clip to be listened to (0.5 to 2 s), on an item whose answer is a sound or a word. */
+export const HEARD_WAIT_MS = 2500;
+/** What the child said, with what listening to the clip made of it: the director words her reply on it, and the judge reads that reply. */
+export const withHearing = (text: string, heard?: Pick<SpokenHearDecision, 'reading' | 'heard' | 'accepted'>): string =>
+  !heard?.accepted ? text : heard.reading === 'correct' ? `${text} (the recording was listened to: it is the right answer)`
+    : heard.heard && heard.reading !== 'other' ? `${text} (the recording was listened to: it is not the answer, it was "${heard.heard.replace(/_/g, ' ')}")` : text;
+
 /** Answers to one spoken question before Pip gives the answer and the lesson goes on. */
 export const SPOKEN_TRIES = 3;
 /** Quiet after a spoken question, with nobody talking: first Pip asks it once more, then she closes it. */
