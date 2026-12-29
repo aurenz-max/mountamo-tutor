@@ -81,7 +81,10 @@ export interface BaseBlockData {
 
 export interface HeroImageBlockData extends BaseBlockData {
   blockType: 'hero-image';
+  /** Our drawing, or '' when the picture is the stored one of `pictureWord`. */
   imageBase64: string;
+  /** A thing we have not drawn: its stored picture is shown, made and kept when there is none (`useStoredPicture`). */
+  pictureWord?: string;
   caption: string;
   altText: string;
 }
@@ -129,6 +132,8 @@ export interface ProseBlockData extends BaseBlockData {
   /** Optional inline figure with text-wrap layout */
   figure?: {
     imageBase64: string;
+    /** As on the hero image: a thing we have not drawn, shown by its stored picture once there is one. */
+    pictureWord?: string;
     caption: string;
     altText: string;
     placement: 'left' | 'right';

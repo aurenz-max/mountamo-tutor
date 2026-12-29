@@ -194,6 +194,10 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
 
 - **Rule:** any activity that shows a thing shows the library's drawing of it, moving where movement helps and still
   where the child is counting or choosing. A generated image is made only when no drawing fits, and is kept.
+  The order (Chris 12-29: "the backup for picture library is generated images that get stored into our GCS bucket"): our
+  drawing; else the thing's stored picture, made once by the backend in the background, kept in the bucket and found by its
+  name next time (`utils/pictures.ts` `usePictureSet`, `useStoredPicture`); never a picture the lesson writer drew itself.
+  The lesson never waits for one to be made. Parts are labelled or lit only on our own drawings.
   A part of a thing is shown with that thing's own part (the excavator's bucket, not a water bucket), and with where it
   belongs on the whole thing when the child has looked at it.
 - **Applies to:** every native primitive with pictures, knowledge check, media player, profiles, sorters, food webs.
@@ -201,7 +205,8 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
   that asks the image model must look in the library first, or be listed there with its reason, and since 12-28 every
   server generator that asks is listed too. Deep dive and wonder walk no longer ask at all: a deep dive's author picks
   drawings from a menu of the library (`deep-dive-agent/library.ts`, `NO_MADE_PICTURES` in `blocks.ts`,
-  `library.test.ts`), and a wonder walk scene is its words' drawings. Measured by
+  `library.test.ts`), and a wonder walk scene is its words' drawings; the guard's "keeps the stored-picture backup" test
+  holds that both still show the stored picture of a thing we have not drawn. Measured by
   `principles-scan.mjs` (principle 8). The library step for a named thing is `LuminaSubjectPicture` (one thing) or
   `useNamedDrawings` (things shown together, all or none), matched by the drawing's whole name (`drawnThingNamed`).
   Parts: `things/partPictures.test.ts` holds a picture for every named part, made from the drawing as it is now;
@@ -210,7 +215,9 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
 - **Sweep:** done 12-28: deep dive for pre-readers (Pip's walk on the library drawing, `deep-dive-agent/walk.ts`).
   12-29: deep dive for every grade (hero, figure and labelled diagram are library drawings, pins placed by code from the
   view's labels; no image model, no author SVG; a topic the library lacks, such as the water cycle or a history topic,
-  gets no picture) and wonder walk's which-one scenes (the scene words' drawings, never painted). Done before: canvases, media player (PR 221), knowledge check part questions for 29 things (machines, animals,
+  gets its stored picture: the deep dive writer names the thing, `pictureWord`) and wonder walk's which-one scenes (the scene
+  words' drawings, else their stored pictures; no one-off painted scene). Shared path 12-29: a word with two meanings and no
+  emoji is no longer locked for a week, and why a word was refused is kept in the picture folder's `state.json`. Done before: canvases, media player (PR 221), knowledge check part questions for 29 things (machines, animals,
   plants, volcano, house, lighthouse; PR 220 and 12-26), Machine, Organism and Species profiles, Compare and
   Contrast, Comparison Panel, Classification Sorter and Food Web Builder (12-26). Open: Image Panel places labels on a
   made picture; the library views carry part positions, so a thing with views can use them (`/primitive`). Food webs

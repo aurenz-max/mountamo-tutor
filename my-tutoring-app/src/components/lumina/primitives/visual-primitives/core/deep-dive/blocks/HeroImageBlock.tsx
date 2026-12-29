@@ -2,6 +2,7 @@
 
 import React from 'react';
 import type { HeroImageBlockData } from '../types';
+import { useStoredPicture } from '../../../../../utils/pictures';
 
 interface HeroImageBlockProps {
   data: HeroImageBlockData;
@@ -15,6 +16,16 @@ interface HeroImageBlockProps {
  * it is not drawn over the image, so nothing competes with the visual.
  */
 const HeroImageBlock: React.FC<HeroImageBlockProps> = ({ data, index }) => {
+  // A thing we have not drawn: its stored picture when there is one. While it is being made the lesson goes on without it.
+  const stored = useStoredPicture(data.imageBase64 ? undefined : data.pictureWord, 'deep-dive');
+  if (data.pictureWord && !data.imageBase64) {
+    if (!stored) return null;
+    return (
+      <div data-block-index={index} className="relative w-full rounded-2xl overflow-hidden" style={{ minHeight: 280 }}>
+        <img src={stored} alt={data.altText} className="w-full h-full min-h-[280px] max-h-[420px] object-cover" />
+      </div>
+    );
+  }
   if (!data.imageBase64) {
     return (
       <div
