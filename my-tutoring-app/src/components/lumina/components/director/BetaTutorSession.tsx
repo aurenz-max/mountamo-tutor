@@ -30,7 +30,7 @@ import {
 import type { LessonObjective } from '../../service/manifest/flattenManifest';
 import { OrderedSection } from '../ManifestOrderRenderer';
 import { useLessonWorkspace } from '../live-activity/LessonWorkspace';
-import { lessonPrimitiveContext, printProblemsOf, workspaceBinding } from '../live-activity/lessonWorkspacePlan';
+import { activityAsks, lessonPrimitiveContext, onIdea, printProblemsOf, workspaceBinding } from '../live-activity/lessonWorkspacePlan';
 import { buildLearnerProfile, childLine, type LearnerProfile } from '../../service/learner/profile';
 import type { ChildReading } from '../../service/learner/printCheck';
 import { isLivePrimitive } from '../live-activity/activityContract';
@@ -361,16 +361,29 @@ export const BetaTutorSession: React.FC<{
     // Pip's lines are written from what the piece really shows, so she never describes a frame that is not there.
     const t2 = Date.now();
     // Read beside the lines, so it adds no wait: an activity on another letter or number than the lesson's never reaches the child.
-    const fits = askDirector<{ off: boolean; confidence: number; reason: string }>({ kind: 'piece-fits', topic: topic.slice(0, 500), objective: run.objective.text.slice(0, 600),
-      activity: `${choice.componentId}/${choice.evalMode}: ${choice.title}`.slice(0, 400), tasks: pieceTasks(section.data) });
-    const lines = await askDirector<{ result: PieceLines | null; why?: string; repaired?: string[]; usd?: number }>({
+    const asks = activityAsks(section.componentId, section.data).slice(0, 12).map(a => ({ id: a.id, ask: a.ask.slice(0, 700) }));
+    const fits = askDirector<{ off: boolean; strays?: string[]; confidence: number; reason: string }>({ kind: 'piece-fits', topic: topic.slice(0, 500), objective: run.objective.text.slice(0, 600),
+      activity: `${choice.componentId}/${choice.evalMode}: ${choice.title}`.slice(0, 400), tasks: pieceTasks(section.data), ...(asks.length ? { asks } : {}) });
+    const writeLines = (data: unknown) => askDirector<{ result: PieceLines | null; why?: string; repaired?: string[]; usd?: number }>({
       kind: 'piece-lines', topic, gradeLevel, child: childReading(), objective: { id: run.objective.id, text: run.objective.text },
       piece: { componentId: choice.componentId, evalMode: choice.evalMode, title: choice.title, intent: choice.intent.slice(0, 600), how: howItWorks(choice.componentId) },
-      content: activityWords(section.data, 400), finds: findables(section.data), afterMiss: run.tries.some(t => t.result === 'miss'),
+      content: activityWords(data, 400), finds: findables(data), afterMiss: run.tries.some(t => t.result === 'miss'),
     });
+    let lines = await writeLines(section.data);
     log('lines', { piece: instanceId, ok: Boolean(lines?.result), why: lines?.why ?? null, ...(lines?.repaired ? { repaired: lines.repaired } : {}), usd: lines?.usd ?? null, ms: Date.now() - t2 });
     const fit = await fits;
     if (fit?.off) { log('off-target', { piece: instanceId, objective: run.objective.id, confidence: fit.confidence }); return null; }
+    // A question about something else than the lesson ("Red skin" in a weight lesson) is taken out; with too few left, the next piece comes.
+    if (fit?.strays?.length) {
+      const kept = onIdea(section.componentId, section.data, fit.strays), refused = kept === 'refuse' || (kept.data !== section.data && !binds(kept.data));
+      log('strays', { piece: instanceId, refused, cut: !refused && kept.data !== section.data, asks: asks.filter(a => fit.strays!.includes(a.id)).map(a => a.ask.slice(0, 160)) });
+      if (refused) return null;
+      if (kept.data !== section.data) {
+        section = { ...section, data: kept.data as OrderedComponent['data'] };
+        // Pip's lines were written from the questions that are gone.
+        lines = await writeLines(section.data);
+      }
+    }
     // No lines: the piece still runs, with a plain hand-over and nothing that could describe it wrongly.
     const said: PieceLines = lines?.result ? { ...lines.result } : { ...PLAIN_LINES };
     // A picture card asks for each part itself; a hand-over that names another one ("Can you find the arm?") sends the child there.

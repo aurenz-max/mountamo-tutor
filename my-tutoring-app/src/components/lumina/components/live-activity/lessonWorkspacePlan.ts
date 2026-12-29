@@ -58,6 +58,44 @@ export function printProblemsOf(primitiveId: string, data: unknown, learner: Lea
   try { return adapter.printCheck?.(adapter.validate(data), learner) ?? []; } catch { return []; }
 }
 
+/** Each question of a built activity as the child hears it, or none when it has no boss or its content is refused. */
+export function activityAsks(primitiveId: string, data: unknown): { id: string; ask: string }[] {
+  if (!isLivePrimitive(primitiveId)) return [];
+  const adapter = LIVE_ADAPTERS[primitiveId] as LiveActivityAdapter;
+  try { return adapter.asks?.(adapter.validate(data)) ?? []; } catch { return []; }
+}
+
+/** An activity with this many questions left is still worth the child's time. */
+const FEWEST_LEFT = 2;
+/**
+ * The activity's content without the questions named, or null when it cannot do without them: too few would be left, or its items are
+ * not ones that can be taken out. What is left holds only questions that were there before.
+ */
+export function withoutAsks(primitiveId: string, data: unknown, ids: readonly string[]): unknown | null {
+  const before = activityAsks(primitiveId, data);
+  if (!ids.length) return data;
+  if (!isLivePrimitive(primitiveId)) return null;
+  const adapter = LIVE_ADAPTERS[primitiveId] as LiveActivityAdapter;
+  const all = (data as { challenges?: { id?: string }[] } | null)?.challenges;
+  const cut = adapter.without ? adapter.without(data as never, ids)
+    : Array.isArray(all) && ids.every(id => all.some(c => c?.id === id)) ? { ...(data as object), challenges: all.filter(c => !ids.includes(String(c?.id))) } : null;
+  if (!cut) return null;
+  const left = activityAsks(primitiveId, cut), kept = new Set(before.filter(a => !ids.includes(a.id)).map(a => a.ask));
+  return left.length >= FEWEST_LEFT && left.every(a => kept.has(a.ask)) ? cut : null;
+}
+
+/**
+ * What to do with an activity whose questions `strays` leave the lesson's idea: ask only the others, or refuse it. When they cannot be
+ * taken out one by one, it is refused only if they are at least half of what it asks. One rule for every activity.
+ */
+export function onIdea(primitiveId: string, data: unknown, strays: readonly string[]): { data: unknown } | 'refuse' {
+  const asks = activityAsks(primitiveId, data), off = asks.filter(a => strays.includes(a.id)).map(a => a.id);
+  if (!off.length) return { data };
+  const cut = withoutAsks(primitiveId, data, off);
+  if (cut) return { data: cut };
+  return off.length * 2 >= asks.length ? 'refuse' : { data };
+}
+
 /** Which sections of an ordinary lesson reach the shared teaching workspace. */
 export function lessonWorkspaceItems(exhibit: ExhibitData): Map<string, LessonWorkspaceItem> {
   const result = new Map<string, LessonWorkspaceItem>();

@@ -175,6 +175,8 @@ export interface Boss<D extends { title: string } = any, I = any, M extends stri
    * never has to read print to do the task. Absent: only the ask is checked.
    */
   printed?: (item: I, data: D) => readonly Printed[];
+  /** The content less these items, for a boss that builds its items from content with no `challenges` list. Every item left was one before. */
+  without?: (data: D, ids: readonly string[]) => D;
   drive: BossDrive<I>;
 }
 
@@ -241,7 +243,7 @@ export function bossAssignment(id: string, task: string, key: SpokenKey | null, 
 export const hasText = (v: unknown): v is string => typeof v === 'string' && v.trim().length > 0;
 
 type Drive<I> = Omit<BossDrive<I>, 'play'>;
-type BossBase<D extends { title: string }, I, M extends string> = Pick<Boss<D, I, M>, 'card' | 'validate' | 'items' | 'levers' | 'explain'>;
+type BossBase<D extends { title: string }, I, M extends string> = Pick<Boss<D, I, M>, 'card' | 'validate' | 'items' | 'levers' | 'explain' | 'without'>;
 
 /**
  * A spoken boss: each item is a spoken answer the tutor judges against its key; the `spoken_miss` observer names
