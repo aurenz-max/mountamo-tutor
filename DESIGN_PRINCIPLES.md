@@ -181,6 +181,19 @@ undone. It felt more like the app instead of... the agent saying, 'Hey, okay, go
 Now it's time to move on.'" (12-28) A piece that is ready waits until the tutor calls for it; it never takes the board
 from a task the child is in the middle of.
 
+**The agent picks the activity; the boss mode runs the interaction inside it.** Which activity and which boss mode come
+next is the tutor's choice. Once an activity is on the board, how it plays is the boss mode's: posing each item, saying
+a teaching part's own line, moving to the next part once Pip has said it, help levers, judging and praise. No activity
+speaks or times its own steps, and the agent is not asked to decide each of those steps again.
+
+> "Right, exactly, boss modes are designed to entirely control the wiring, the real bridge you may need is the agent
+> chooses which wiring to select right? But the boss mode controls the interaction" (12-29)
+
+The example: deep dive had its own code that sent Pip each section's line and opened the next section after she
+stopped, beside the boss runtime that already does this for every activity. Now a teaching part gives the runtime its
+line (`teachLine`) and how to move on (`nextSection`), and `useTeachingWorkspace` says it and moves on, for every
+activity. `boss.test.ts` fails a boss component that speaks or moves on by itself.
+
 | Decision | Who decides | Held by |
 |---|---|---|
 | What to teach next, which piece, what it shows | The tutor agent (director) | Code: only the lesson's objectives; only tutor-ready activities; the generator's own checks |
@@ -188,6 +201,7 @@ from a task the child is in the middle of.
 | Whether a tap or build is right | The activity, in code | Never the agent, never Pip |
 | Whether a spoken answer is right | The boss modes (the live tutor plus the decisions model) | Never local volume thresholds or word matching (principle 6) |
 | Whether the objective is met | Code, from the checks | The agent may ask for one more check; it cannot overrule a miss |
+| Saying a teaching part's line and moving to its next part | The boss mode (`useTeachingWorkspace`) | Code: the part moves on only after its own line was said in full |
 | When to move on, and what goes on the board next | The tutor agent | Code: a built piece waits for the tutor's move; nothing replaces a task the child is in the middle of |
 | Another go at an idea, the next one, or back to an earlier one | The tutor agent | Code (`beta/next.ts`): an idea counts as got only when a piece was judged right; at most four pieces on one idea |
 | Whether to go on with an activity the child keeps missing | The tutor agent, after the boss modes have shown help and an easier item | Code: asked from the fourth miss running |
