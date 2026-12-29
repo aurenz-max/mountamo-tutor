@@ -28,6 +28,8 @@ const CHOICE_MODE = { steps: STEPS, misses: DECODABLE_MISSES.sequence, unanswere
 
 export const decodableReaderCard = defineCard<DecodableMiss>({
   id: 'decodable-reader',
+  // Reading print is the task here: the print check leaves its asks alone.
+  readingTask: true,
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3', 'Grade 4', 'Grade 5'],
   modes: {
     read_along: { steps: STEPS, misses: DECODABLE_MISSES.read_along },

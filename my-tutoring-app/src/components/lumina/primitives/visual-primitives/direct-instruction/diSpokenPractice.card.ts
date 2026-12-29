@@ -9,6 +9,8 @@ import { defineCard, SPOKEN, SPOKEN_AUDIO, OFF_BY } from '../../../components/li
 
 export const diSpokenPracticeCard = defineCard<SpokenPracticeMiss>({
   id: 'di-spoken-practice',
+  // Reading print is the task here: the print check leaves its asks alone.
+  readingTask: true,
   grades: ['Kindergarten', 'Grade 1', 'Grade 2', 'Grade 3'],
   // Every mode's known wrong answers (`spokenPracticeSpokenMisses`), named by the `spoken_miss` observer. The explain
   // ids are advisory patterns; judging stays on meaning. `signature_error` exists only where the item has one.

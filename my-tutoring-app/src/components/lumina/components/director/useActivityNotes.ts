@@ -15,6 +15,7 @@ import { exactWords, noteVerdict, praiseLine, tryAgainLine } from '../../service
 import { SoundManager } from '../../utils/SoundManager';
 import { readyLine, ReadyReplies, type BoardTask, type Ready } from './readyLines';
 import { askDirector } from './askDirector';
+import type { ChildReading } from '../../service/learner/printCheck';
 
 /** Notes and sounds this close together are one moment: a tap that also brings up a question. */
 const BURST_MS = 120;
@@ -40,6 +41,8 @@ export interface ActivityNotesOptions {
   /** Pip is still opening the activity and the child has not touched it: what it says on arrival waits for her to finish. */
   opening?: () => boolean;
   gradeLevel: string;
+  /** How well the child reads, once known: Pip's prepared lines never tell a child who cannot read to read. */
+  child?: () => ChildReading | undefined;
   recent: () => string[];
   /** Pip says it; `still` is asked just before, so a line whose moment has passed is not said. An answer's line cuts in on whatever
    *  she is saying: the child has already moved past it. */
@@ -71,7 +74,7 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
     const look = () => {
       const o = latest.current, on = o.active(), task = on ? o.task?.(on.instanceId) : undefined;
       if (on && task?.open && ready.current!.now?.about.key !== task.key)
-        ready.current!.prepare({ ...task, task: task.say, kind: on.kind, title: on.title, gradeLevel: o.gradeLevel, recent: o.recent() });
+        ready.current!.prepare({ ...task, task: task.say, kind: on.kind, title: on.title, gradeLevel: o.gradeLevel, recent: o.recent(), child: o.child?.() });
     };
     look();
     return subscribeTask?.(look);
@@ -109,7 +112,7 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
 
       /** An activity with no boss tells of its question only in its notes: the replies to its answer are written from the question as asked. */
       const asked = (line: string | null, about: string[]) => {
-        if (!task && line?.includes('?')) ready.current!.prepare({ key: `${on.instanceId}#${mine}`, kind: on.kind, title: on.title, task: `${line}\n${about.join('\n')}`, gradeLevel: o.gradeLevel, recent: o.recent() });
+        if (!task && line?.includes('?')) ready.current!.prepare({ key: `${on.instanceId}#${mine}`, kind: on.kind, title: on.title, task: `${line}\n${about.join('\n')}`, gradeLevel: o.gradeLevel, recent: o.recent(), child: o.child?.() });
       };
 
       if (verdict !== null) {

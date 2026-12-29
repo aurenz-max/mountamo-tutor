@@ -6,6 +6,7 @@ import type { RuntimeSnapshot } from '../live-activity/runtime/contract';
 import { taskLine } from '../live-activity/runtime/contract';
 import type { ReadyLines } from '../../service/director/director';
 import { askDirector } from './askDirector';
+import type { ChildReading } from '../../service/learner/printCheck';
 
 /** The task on the board, as Pip says it, and what the activity knows about it. */
 export interface BoardTask { key: string; say: string; answer?: string; choices?: string[];
@@ -34,7 +35,9 @@ export function boardTask(state: RuntimeSnapshot | undefined, instanceId: string
 export const asksForHelp = (said: string): boolean =>
   !/\b(next|skip)\b/i.test(said) && /\b(don'?t know|do not know|dunno|not sure|i can'?t|help me|need help|can you help|stuck|what (do|should) i do|how do i|which one do i)\b/i.test(said.replace(/[\u2018\u2019]/g, "'"));
 
-export interface About { key: string; kind: string; title: string; task: string; answer?: string; choices?: string[]; shown?: string; missed?: string; gradeLevel: string; recent: string[] }
+export interface About { key: string; kind: string; title: string; task: string; answer?: string; choices?: string[]; shown?: string; missed?: string; gradeLevel: string; recent: string[];
+  /** How well the child reads (`service/learner/profile.ts`). */
+  child?: ChildReading }
 
 /** "Tapped the engine cover" and "Engine cover" are one thing. */
 const plain = (s: string) => s.toLowerCase().replace(/^(?:tapped|picked|chose|put)\s+/, '').replace(/^the\s+/, '').replace(/[^a-z0-9]+/g, ' ').trim();
@@ -92,11 +95,11 @@ export async function readyLine(ready: Ready | null, right: boolean, note: strin
   return line();
 }
 
-async function ask({ kind, title, task, answer, choices, shown, missed, gradeLevel, recent }: About): Promise<ReadyLines | null> {
+async function ask({ kind, title, task, answer, choices, shown, missed, gradeLevel, recent, child }: About): Promise<ReadyLines | null> {
   try {
     const reply = await askDirector<{ result?: Partial<ReadyLines> | null }>({
       kind: 'ready', gradeLevel, activity: { kind, title }, task: task.slice(0, 2000), ...(answer ? { answer: answer.slice(0, 600) } : {}), ...(choices ? { choices } : {}), ...(shown ? { shown } : {}),
-      ...(missed ? { missed: missed.slice(0, 2000) } : {}), recent: recent.slice(-6) });
+      ...(missed ? { missed: missed.slice(0, 2000) } : {}), recent: recent.slice(-6), ...(child ? { child } : {}) });
     const result = reply?.result;
     return typeof result?.right === 'string' && typeof result.wrong === 'string' ? result as ReadyLines : null;
   } catch { return null; }

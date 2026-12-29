@@ -41,6 +41,8 @@ const STEPS = {
 
 export const wordWorkoutCard = defineCard<WordWorkoutMiss | SpokenWordWorkoutMiss>({
   id: 'word-workout',
+  // Reading print is the task here: the print check leaves its asks alone.
+  readingTask: true,
   grades: ['Kindergarten', 'Grade 1', 'Grade 2'],
   modes: {
     real_vs_nonsense: { steps: STEPS, misses: WORD_WORKOUT_SPOKEN_MISSES.real_vs_nonsense },

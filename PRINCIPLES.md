@@ -133,6 +133,9 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
 - **Enforced by:** `playSessions.test.ts` (taught letters and words), `playIdeas.test.ts` (asks of nine words at age 3,
   twelve at age 4; a play day's page has no printed title or caption: `displayDocument` `bare`), `/eval-test reader-fit`.
   `qa/canvas/ladder/fit-screens.mjs` measures the screens (printed words, things to touch, smallest target).
+  In the beta, the learner profile (`service/learner/profile.ts`: grade, the "My activity" letter tallies, curriculum
+  reading mastery) and the print check (`service/learner/printCheck.ts`) leave out any piece that asks a child who cannot
+  read yet to read print; `printCheck.test.ts` lists the activities that still do, and the list only shrinks (12-29).
 - **Sweep:** play days done (12-26): printed titles and captions hidden for every preschool canvas, 36 long asks cut,
   every age 3 target measured at 70 px or more; Bedtime Bear's bar is written into `/canvas-primitive` for Claude Code
   authors. Open: the live author (`canvasAuthor.ts`, model-written canvases) does not yet get the child's reading and
