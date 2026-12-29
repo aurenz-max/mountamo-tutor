@@ -31,7 +31,7 @@ import { withWorkspaceOnly } from '../../../components/live-activity/runtime/wit
 import { useWorkspaceProgressFor } from '../../../components/live-activity/runtime/useWorkspaceProgress';
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import { timeSequencerBoss } from './timeSequencer.boss';
-import { EMPTY_TIME_VIEW, describeTimeWork, isOrdering, timeScene, timeSequencerMiss, type TimeView } from './timeSequencerWorkspace';
+import { EMPTY_TIME_VIEW, describeTimeWork, isOrdering, timeScene, timeWhenRight, timeSequencerMiss, type TimeView } from './timeSequencerWorkspace';
 import {
   DAY_ANCHORS_LEVER, DURATION_LADDER_LEVER, DURATION_MODEL_LEVER, FACE_NUMBERS_LEVER, MIDDLE_MODEL_LEVER, OPTION_PICTURES_LEVER,
   PRACTICE_NOTE, RELATION_MODEL_LEVER, SKY_STRIP_LEVER, TIME_LEVERS, dayAnchors, durationLadder, durationModel, middleModel,
@@ -758,6 +758,7 @@ const TimeSequencerSurface = ({ data, className, runtimePlanItemId }: TimeSequen
     const levers = practice ? [] : TIME_LEVERS.declare(sessionChallenge, null, [...pulledLevers, ...tierPulled(sessionChallenge)]);
     workspace.current = {
       ...leverScene(scene, { support: TIME_LEVERS.support(practice ? null : sessionChallenge, null), onScreen }),
+      whenRight: timeWhenRight(currentChallenge),
       levers,
       pullLever: (id) => {
         const lever = levers.find(l => l.id === id);

@@ -313,6 +313,10 @@ function constraintsOf(c: TimeSequencerChallenge, preReader: boolean): string {
   }
 }
 
+/** What is so once an order is right, for the lines the lesson director writes ahead. Pip is never sent it. */
+export const timeWhenRight = (c: TimeSequencerChallenge): string | undefined => (isOrdering(c) && c.correctOrder?.length
+  ? `The cards are in this order: ${c.correctOrder.map(id => labelOf(c.events, id)).join(', then ')}.` : undefined);
+
 /** What is drawn and asked. Cards are listed alphabetically, never in the day's order; no answer is named. */
 export function timeScene(challenge: TimeSequencerChallenge, view: TimeView, preReader = false): SceneOf {
   const drawn: Record<string, string | number> = {};

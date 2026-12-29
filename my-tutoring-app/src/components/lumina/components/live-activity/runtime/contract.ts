@@ -84,6 +84,8 @@ export interface TutorPrimitiveState {
     expectedAnswer?: string;
     /** Under the lesson director only: what is so on the board once this task is right, for the lines written ahead. Pip never sees it. */
     whenRight?: string;
+    /** A teaching stretch: Pip teaches, and nothing is asked of the child yet. */
+    teaching?: boolean;
     /** The last item is solved: the activity only has to close. */
     finishing?: boolean;
     objects: Array<{ id: string; label: string; selected: boolean; group?: string }>;

@@ -148,7 +148,8 @@ function LessonWorkspaceBridge({ handler, progress }: {
   const nothingShown = host.activeId === null && host.items.size > 0;
   useLayoutEffect(() => {
     if (nothingShown) return;
-    const current = new RuntimeTransport(host.runtime, message => aiRef.current.sendActivityMessage(message));
+    const current = new RuntimeTransport(host.runtime, message => aiRef.current.sendActivityMessage(message), undefined, undefined,
+      () => Boolean(aiRef.current.directed));
     transport.current = current;
     return () => { current.close(); transport.current = null; };
   }, [host.runtime, host.activeId, nothingShown, ai.isConnected, ready, closed]);

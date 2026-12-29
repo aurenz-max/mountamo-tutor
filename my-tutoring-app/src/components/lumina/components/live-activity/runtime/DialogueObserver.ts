@@ -42,7 +42,9 @@ export class DialogueObserver {
   constructor(private snapshot: () => RuntimeSnapshot, private classify: DialogueClassifier,
     private execute: (command: TutorCommand) => Promise<string | undefined>,
     private report: (event: Record<string, unknown>) => void,
-    private acceptsMissFromWords: (responseId: string) => boolean = () => false) {}
+    private acceptsMissFromWords: (responseId: string) => boolean = () => false,
+    /** Under the lesson director Pip only says written lines, and the session reopens a missed tap: no reading of hers judges one. */
+    private tapsSettled: () => boolean = () => false) {}
   private key() { return snapshotScopeKey(this.snapshot()); }
   private cancel() {
     if (!this.closed && this.waitingForAudio) this.status('cancelled', 'new_input_or_interruption');
@@ -81,7 +83,7 @@ export class DialogueObserver {
   audio(pending: boolean) {
     this.audioPending = pending;
     if (this.closed || !this.ended || this.consumed) return;
-    if (solvedByHand(this.snapshot())) { this.waitingForAudio = false; return; }
+    if (solvedByHand(this.snapshot()) || (this.tapsSettled() && !this.snapshot().task?.workspace?.pendingResponse)) { this.waitingForAudio = false; return; }
     if (pending) {
       if (!this.waitingForAudio && this.snapshot().task?.workspace?.progression === 'observer') this.status('waiting', 'audio_playing');
       this.waitingForAudio = true;

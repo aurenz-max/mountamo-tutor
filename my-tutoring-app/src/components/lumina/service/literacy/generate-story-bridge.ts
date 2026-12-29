@@ -1,5 +1,6 @@
 /** Fork B story-pair orchestrator for Story Bridge. */
 
+import { withoutTutorName } from './storyNames';
 import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../aiClient';
 import type { GenerationContext } from '../generation/generationContext';
@@ -382,7 +383,7 @@ Do not output tutor instructions, judging words, answer labels, blank markers, o
           systemInstruction: 'Author concrete child-friendly story data. Every field is lesson content, never an instruction to a tutor.',
         },
       });
-      const decoded = JSON.parse(response.text ?? 'null');
+      const decoded = JSON.parse(withoutTutorName(response.text ?? 'null'));
       const pair = validateStoryPair(decoded, 0, (resolution?.allowedTypes ?? STORY_BRIDGE_CHALLENGE_TYPES) as StoryBridgeChallengeType[]);
       if (!pair) rejectionCount++;
       return pair;

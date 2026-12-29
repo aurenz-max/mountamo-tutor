@@ -8,6 +8,7 @@
  * slots so the required multi-instance contract never collapses.
  */
 
+import { withoutTutorName } from './storyNames';
 import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../aiClient';
 import type { GenerationContext } from '../generation/generationContext';
@@ -759,7 +760,7 @@ The child may tell the story in different words, so make each event meaning conc
           systemInstruction: 'Author safe, concrete picture-story data. Every field is child-facing content or hidden story meaning, never tutor instructions.',
         },
       });
-      const decoded = JSON.parse(response.text ?? 'null');
+      const decoded = JSON.parse(withoutTutorName(response.text ?? 'null'));
       const challenge = validateStoryRibbonPayload(decoded, index, scheduledType, eventCount);
       if (!challenge) {
         rejectionCount++;

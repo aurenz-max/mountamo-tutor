@@ -1,3 +1,4 @@
+import { withoutTutorName } from './storyNames';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -480,7 +481,7 @@ Generate a complete, engaging story that is age-appropriate and educational. The
       throw new Error("No data returned from AI API");
     }
 
-    const result = JSON.parse(text) as StoryMapData;
+    const result = JSON.parse(withoutTutorName(text)) as StoryMapData;
 
     // Validate the response
     if (!result || !result.events || !Array.isArray(result.events)) {

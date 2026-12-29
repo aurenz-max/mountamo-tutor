@@ -208,6 +208,8 @@ in a lesson. So the reply must make the verdict plain in its first words:
   did, from their own words. For "I don't know", silence or something else entirely, start with "That's okay" and say what they got right ("That's okay! You made five."), never how they did it, since they did not tell you. Never ask again.
 - When childSaid says the recording was listened to, that settles it: the right answer is right, and one that was something else is wrong
   (a letter's name for its sound: "Not quite. That's its name! What sound does it make?").
+- They ask to stop or go on to something else instead of answering ("next!", "can we skip this one?"): set moveOn to true and say a kind word ("Okay! Let's do
+  something new."). Only then: "next", "first" and "last" inside an answer or a story they tell are part of the answer.
 - "I don't know", or they ask for help: start with "That's okay" and help them find it (where to look, how to start: "Touch each star and count with me."). Never the answer.
 - Otherwise, you cannot tell what the child said, or it was a sound with no words, or what they said is not an answer to the question (a question, a story, "I like dogs"): no verdict; ask the question again in a few kind words.
 Judge the meaning, not the spelling of the transcript ("for" may be "four"). ${VOICE}`;
@@ -215,7 +217,8 @@ Judge the meaning, not the spelling of the transcript ("for" may be "four"). ${V
 const SPOKEN_DECL: FunctionDeclaration = {
   name: 'reply_to_answer',
   description: "Pip's reply to the child's spoken answer.",
-  parameters: S('OBJECT', { properties: { line: line("Pip's whole reply, at most 20 words.") }, required: ['line'] }) as FunctionDeclaration['parameters'],
+  parameters: S('OBJECT', { properties: { line: line("Pip's whole reply, at most 20 words."),
+    moveOn: S('BOOLEAN', { description: 'true only when the child asked to go on or stop instead of answering' }) }, required: ['line'] }) as FunctionDeclaration['parameters'],
 };
 
 export interface SpokenAnswerRequest {
@@ -252,13 +255,13 @@ export function givesAnswer(line: unknown, req: Pick<SpokenAnswerRequest, 'expec
  * The director writes her reply instead, and the item's own judge reads it exactly as it reads the free tutor's
  * (DialogueObserver → apply_tutor_verdict): the boss path is unchanged, only who wrote the words differs.
  */
-export async function replyToSpokenAnswer(req: SpokenAnswerRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string; stop?: boolean }>> {
+export async function replyToSpokenAnswer(req: SpokenAnswerRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string; moveOn?: boolean }>> {
   const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), question: req.task, ...(req.expectedAnswer !== undefined ? { expectedAnswer: req.expectedAnswer } : {}), childSaid: asHeard(req.heard), ...(req.last ? { last: true } : {}), ...(req.how ? { how: true } : {}) });
   const problems = (a: unknown) => {
     const said = (a as { line?: unknown })?.line;
     return [...lineProblems(said, 'line', { question: req.last ? 'none' : 'any' }), ...(givesAnswer(said, req) ? [ANSWER_GIVEN] : [])];
   };
-  const reply = await run<{ line: string }>('DirectorSpoken', SPOKEN_RULES, start, SPOKEN_DECL, problems,
+  const reply = await run<{ line: string; moveOn?: boolean }>('DirectorSpoken', SPOKEN_RULES, start, SPOKEN_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
   if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };
   return reply;
@@ -357,7 +360,8 @@ line word for word.
 - right: said when they get it. Start with praise that fits ("Yes! Great job!"), then name what they got right in the task's own idea in a few
   words ("The bucket scoops the dirt!", never "You picked the right one"). Say only what is surely true from
   the task, answer and shown (what is on the board). For a true or false one, name the true fact shown gives ("An excavator rolls on tracks!"); when nothing
-  shown settles it, praise how they looked or thought and say nothing about which answer it was.
+  shown settles it, praise how they looked or thought and say nothing about which answer it was. With no answer given, you do not know the right order
+  or grouping: name none ("You put the party in order!", never which came first).
 - wrong: said when they miss. Start with "Not quite", then one short hint about THIS task that sends them back to look, and invite another try.
   Never say or give away the answer, never praise. For a true or false one, never speak of its sentence as if it were so ("Look at the wheels" when
   it has none): send them to the part to look at ("Look under it. What does it roll on?"). When missed is there, it is what they just did: hint from that ("You put one chick. We need two!"),
@@ -420,11 +424,25 @@ function helpProblems(help: unknown, req: Pick<ReadyRequest, 'task' | 'answer'>)
   return out;
 }
 
-export function readyProblems(lines: unknown, req: Pick<ReadyRequest, 'task' | 'answer' | 'choices'>): string[] {
+const ORDER_WORDS = /\b(?:first|next|then|last|before|after|order)\b/i;
+const PLAIN_WORDS = new Set(['first', 'next', 'then', 'last', 'before', 'after', 'order', 'great', 'nice', 'good', 'with', 'their', 'your', 'that', 'this', 'they', 'right', 'from', 'look', 'looked', 'looking', 'story', 'picture', 'pictures', 'card', 'cards']);
+/**
+ * "You put the birthday story in order: choose an outfit, eat cake, then sing", to a child who had rightly put the song before the cake
+ * (story retell lesson, 2026-12-29): with no answer given, a line that names two things on the board in an order is a guess.
+ */
+export function guessesOrder(right: string, req: Pick<ReadyRequest, 'task' | 'answer' | 'shown'>): boolean {
+  if (req.answer || !req.shown || !ORDER_WORDS.test(right)) return false;
+  const words = (s: string) => new Set((s.toLowerCase().match(/[a-z]{4,}/g) ?? []).filter(w => !PLAIN_WORDS.has(w)));
+  const shown = words(req.shown), task = words(req.task);
+  return Array.from(words(right)).filter(w => shown.has(w) && !task.has(w)).length >= 2;
+}
+
+export function readyProblems(lines: unknown, req: Pick<ReadyRequest, 'task' | 'answer' | 'choices' | 'shown'>): string[] {
   const p = lines as Partial<ReadyLines> | null;
   if (!p || typeof p !== 'object') return ['send the lines'];
   const out = [...lineProblems(p.right, 'right', { question: 'none', max: READY_MAX_WORDS }), ...lineProblems(p.wrong, 'wrong', { question: 'any', praise: false, max: READY_MAX_WORDS })];
   if (typeof p.right === 'string' && !PRAISE.test(p.right)) out.push('right must start with praise');
+  if (typeof p.right === 'string' && guessesOrder(p.right, req)) out.push('right tells an order, and no answer was given: praise the ordering without saying what came when');
   const plain = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
   const answer = plain(req.answer ?? '');
   // An answer the task already names ("Tap the bucket") is no secret.
