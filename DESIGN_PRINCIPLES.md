@@ -43,6 +43,46 @@ page.
 > page... There so clearly is good stuff about what we've developed, but maybe the forefront here is a little bit
 > different." (12-28)
 
+**Lesson quality is won where the content is made.** The path from the learning objective, to the schema a generator
+fills, to the content the child sees is where a lesson lands or misses. A wrapper around that content (a check that
+removes what does not fit, an agent that repairs it live, a different order of building) cannot make up for content
+that was made wrong. Change the handoff that makes it: what the objective says, what the schema has room for, what the
+generator is asked to build.
+
+> "anytime you point a prompt to something 'is this a valid question' but you don't have an agent harness that can
+> actually fix the content, you end up with heavily censored lessons that actually don't land? In the past, I tried the
+> agent manifest style harness that could do work on the lesson and latency becomes the thing that kills you, and
+> quality is not really much better." (12-29)
+>
+> "I think the heart of your issue is how flexible or inflexible the schemas we are asking to make the content right?
+> You are putting a wrapper around the content. Whether the content is parallel or in series or from the orchestrator,
+> the real issue is the handoff to actually create the content" (12-29)
+
+The evidence so far: across 26 activities in 5 recorded kindergarten lessons (12-29), about 17 landed, 4 were partly
+off and 5 clearly missed. Every miss was a general-purpose activity. The ones that landed had a place in their schema
+for the lesson's idea itself.
+
+**The direction: many more canvases, each built for its assignment.** A canvas is made for one idea, so it carries that
+idea in its design instead of fitting it into a general schema. Chris's direction is an order of magnitude more of them,
+so that a lesson becomes a few general primitives plus canvases built for its objectives.
+
+> "I have long felt improvements to the learning objective to the schemas to actual generated content are high yield
+> changes to lumina that we have not explored heavily enough. Canvas primitives are the ultimate arbitrage around that in
+> the sense it's extremely custom tailored to the individual assignment. The way out of this may be an order of
+> magnitude more canvas primitives purpose built for the assignment, then your lessons become a few general primitives
+> plus specific canvases." (12-29)
+
+This is his direction, not a proven result ("may be the way out"). What it means for work now:
+
+- Effort on lesson quality goes first into the objective, the schema and the canvas library, before more checks or
+  more orchestration around the content.
+- A general primitive gets a place in its schema for the lesson's idea, so the generator builds the idea in rather than
+  having stray items removed afterwards.
+- Checks that take content out (such as the one in S5) are a floor that stops a wrong question reaching the child. They
+  are not how a lesson gets good, and a check that removes a lot is a sign the handoff upstream needs work.
+- Canvases stay inside the foundation (D4): built through `/canvas-primitive`, held by the canvas gate, wired once
+  through the shared layer (D1), never with their own copy of praise or moving on.
+
 ---
 
 ## 2. The session: product principles
@@ -134,6 +174,8 @@ Every question the child is asked needs the lesson's idea: "Red skin. Is that th
 weight (Chris raised it, 12-29). The beta reads each question as the child hears it (`beta/fits.ts`); code takes a stray one out, or
 refuses the activity when too few are left (`onIdea`, `lessonWorkspacePlan.ts`). Enforced by `fits.test.ts`. Open: today's lesson mode
 does not run this check.
+This check is a floor, not the fix: the fix for stray questions is in the handoff that makes them ("Lesson quality is
+won where the content is made", §1).
 
 This is the beta tutor ("Beta: the tutor builds the lesson as it teaches", 12-28). Today's lesson mode stays the default
 until Chris chooses otherwise.
@@ -375,11 +417,20 @@ built.
    pace, a wrong one after its whole window (`stillness.test.ts`). A count the child has begun is not taken away (`board.test.ts`).
    A child who says "I don't know" is helped before they are told; every tap on the opening board is answered; an activity is at most five
    problems (`countingLesson.test.ts`).
-5. **The evidence loop.** Saved ways, misses and the child agent's notes choose tomorrow's first objective and piece.
-6. **Measure every session.** Each Live run is read against the pass bar in D7, and the numbers go in the reply.
+5. **Content made for the idea.** Improve the objective, the schemas and the handoff to the generators, and grow the
+   canvas library toward many canvases built for single assignments (§1, Chris's direction of 12-29, not yet proven).
+   A trial of a more flexible question slot in the general primitives is being built and is not proven yet.
+6. **The evidence loop.** Saved ways, misses and the child agent's notes choose tomorrow's first objective and piece.
+7. **Measure every session.** Each Live run is read against the pass bar in D7, and the numbers go in the reply.
 
 Open questions for Chris:
 
 - Do play days (the preschool canvases, three sessions a day) move into the tutor session, or stay their own surface?
 - When does the beta replace today's lesson mode as the default?
 - May the child agent save its own notes, or only suggest them?
+- How does a lesson find the right canvas for its objective at runtime, given that the subskill link on a canvas is a QA
+  record and is never read when a lesson is served?
+- When does a new canvas get made for an assignment: ahead of time in bulk, or by the live author when nothing fits
+  (and how does that avoid the latency that sank the agent manifest)?
+- Where do canvases stop and native primitives start? Literacy has needed the word library, the mic and tutor wiring
+  that a canvas does not have.
