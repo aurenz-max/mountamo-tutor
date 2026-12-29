@@ -48,10 +48,12 @@ export function score(rows) {
 
   // Reply time: from each child act or spoken turn to the start of Pip's next line.
   const replies = [];
-  for (const r of rows.filter(r => r.event === 'child-act' || r.event === 'child-say')) {
-    const next = talk.find(x => x.from >= r.t);
+  for (const r of rows.filter(r => (r.event === 'child-act' && r.intent !== 'board-tap') || r.event === 'child-say' || (r.event === 'child-act' && r.intent === 'board-tap'))) {
+    // From the end of the child's answer (the last tap), when the driver marked it.
+    const doneAt = r.event === 'child-act' ? rows.find(x => x.event === 'child-done' && x.t >= r.t && x.t - r.t < 15000)?.t ?? r.t : r.t;
+    const next = talk.find(x => x.from >= doneAt);
     const spoken = r.event === 'child-say' || (r.said?.length ?? 0) > 0;
-    replies.push({ at: r.t, kind: spoken ? 'speech' : 'tap', ms: next ? next.from - r.t : null, what: r.event === 'child-say' ? r.text : r.intent });
+    replies.push({ at: r.t, kind: spoken ? 'speech' : 'tap', ms: next ? next.from - doneAt : null, what: r.event === 'child-say' ? r.text : r.intent });
   }
   const med = a => { const v = a.filter(x => x != null).sort((p, q) => p - q); return v.length ? v[Math.floor(v.length / 2)] : null; };
   const tapMs = replies.filter(r => r.kind === 'tap').map(r => r.ms), speechMs = replies.filter(r => r.kind === 'speech').map(r => r.ms);

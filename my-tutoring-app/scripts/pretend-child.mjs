@@ -94,7 +94,9 @@ const reportFromFrame = async (inputs) => {
   const el = await page.$('iframe[data-canvas-frame]');
   const frame = await el?.contentFrame();
   if (!frame) return false;
+  // A canvas checks itself only after the goal was unmet once (the child worked on it), as a running page reports.
   for (const a of inputs) await frame.evaluate(({ scene, goal }) => {
+    if (goal) parent.postMessage({ source: 'lumina-display', kind: 'goal', data: false }, '*');
     if (scene !== undefined) parent.postMessage({ source: 'lumina-display', kind: 'scene', data: scene ?? null }, '*');
     parent.postMessage({ source: 'lumina-display', kind: 'goal', data: goal }, '*');
   }, a);
@@ -120,12 +122,16 @@ const play = async (intent, byHand) => {
   }
   return { ok: true };
 };
+/** Marks when the child's answer is complete (the last tap or word), which is what Pip's reply time is measured from. */
+const finish = async (r) => { if (r.ok) await note('child-done'); return r; };
 /** By hand where the item takes it, as a young child would; said instead when the hand path finds nothing to touch. */
 const answer = async (intent) => {
-  const r = await play(intent, true);
+  const r = await finish(await play(intent, true));
   if (r.ok || r.performed) return r;
   await note('by-hand-failed', { intent, reason: r.reason });
-  const said = await play(intent, false);
+  // "How did you know?" is open after a right answer: it has no key and no journey input, so the child explains.
+  if (/no current item .*~how/.test(r.reason ?? '')) { await say('I counted them one by one'); return finish({ ok: true }); }
+  const said = await finish(await play(intent, false));
   if (!said.ok) await note('cannot-play', { intent, reason: said.reason, byHand: r.reason, state: await state() });
   return said;
 };
@@ -194,6 +200,9 @@ if (command === 'check') {
 
 // A beta lesson.
 const topic = rest.join(' ');
+// A cold dev server compiles the lab on first load, and a page that loads mid-compile can lose its chunks and never
+// open: load it once without starting a lesson (no topic runs until the page's own script does), then play.
+await fetch(`${APP}/lumina/lab/tutor-beta?warm=1`, { signal: AbortSignal.timeout(300000) }).catch(() => {});
 const grade = flag('grade', 'preschool');
 const child = flag('child', 'mixed');
 const minutes = Number(flag('minutes', 12));
@@ -204,7 +213,7 @@ await note('lesson-open', { topic, grade, child });
 const PLAN = child === 'right' ? ['right'] : ['wrong', 'dont-know', 'silence', 'right'];
 const deadline = Date.now() + minutes * 60000;
 let items = 0, lastItem = null, lastProgress = Date.now(), lastWaitTap = 0;
-const done = new Set();
+const done = new Set(), asked = new Set();
 let lastShot = 0, opened = false, lastDbg = '';
 while (Date.now() < deadline) {
   // Where it is, for whoever watches the run: a picture every 20 s and the page's status line.
@@ -240,6 +249,15 @@ while (Date.now() < deadline) {
   }
   // The child acts on an open item once Pip has finished talking, as a child who listens first.
   if (!s.open || s.talking || s.sincePip < 800 || done.has(key)) { await sleep(300); continue; }
+  // A new item: the child listens to Pip's ask first (up to 8 s), as a child who waits to be asked.
+  if (!asked.has(key)) {
+    asked.add(key);
+    const opened = s.now;
+    await waitFor(x => x.talking || `${x.instanceId}|${x.itemId}` !== key, 8000);
+    await waitFor(x => !x.talking && x.sincePip > 800, 20000);
+    void opened;
+    continue;
+  }
   done.add(key);
   const plan = PLAN[items++ % PLAN.length];
   await note('child-plan', { plan, primitiveId: s.primitiveId, itemId: s.itemId });
@@ -248,7 +266,7 @@ while (Date.now() < deadline) {
     const before = s.tries;
     const r = await answer('wrong');
     if (r.ok) {
-      const after = await waitFor(x => x.tries > before || `${x.instanceId}|${x.itemId}` !== key, 6000);
+      const after = await waitFor(x => x.tries > before || `${x.instanceId}|${x.itemId}` !== key, 12000);
       await note('wrong-try', { counted: !!after && after.tries > before, primitiveId: s.primitiveId, itemId: s.itemId });
       await settle();
       // A checked item waits for the tutor to reopen it (the missed task reopens itself).

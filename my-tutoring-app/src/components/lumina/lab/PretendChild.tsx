@@ -50,6 +50,9 @@ function perform(root: ParentNode, a: DriverInput, taps: Array<{ x: number; y: n
     click(b); return {};
   }
   if (a.type === 'choose') {
+    // A canvas that checks itself once the goal is met (preschool, and every auto-check canvas) shows no Check at all:
+    // the step is done by the goal, not by a press.
+    if (/^check$/i.test(a.label) && !buttons().some(x => /^check$/i.test((x.textContent ?? '').trim()))) return { skipped: 'auto-check' };
     const b = buttons().find(x => ((x.textContent ?? '').trim() === a.label || words(x) === a.label || x.getAttribute('aria-label') === a.label) && !x.disabled);
     if (!b) throw new Error(`no enabled button "${a.label}"`);
     click(b); return {};
@@ -169,7 +172,8 @@ export function PretendChild({ sections }: { sections: Section[] }) {
         const taps: Array<{ x: number; y: number }> = [];
         try {
           const r = perform(p.root, input, taps);
-          return { ok: true, tap: taps[0] ?? null, said: r.said ?? null, frame: input.type === 'report' ? input : null, skipped: r.skipped && input.type !== 'report' ? r.skipped : null };
+          return { ok: true, tap: taps[0] ?? null, said: r.said ?? null, frame: input.type === 'report' ? input : null,
+            skipped: r.skipped && input.type !== 'report' && r.skipped !== 'auto-check' ? r.skipped : null };
         } catch (e) {
           // The driver retries and falls back to saying it; it logs `cannot-play` only when nothing works.
           return { ok: false, reason: (e as Error).message };
