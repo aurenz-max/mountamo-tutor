@@ -208,6 +208,7 @@ in a lesson. So the reply must make the verdict plain in its first words:
   did, from their own words. For "I don't know", silence or something else entirely, start with "That's okay" and say what they got right ("That's okay! You made five."), never how they did it, since they did not tell you. Never ask again.
 - When childSaid says the recording was listened to, that settles it: the right answer is right, and one that was something else is wrong
   (a letter's name for its sound: "Not quite. That's its name! What sound does it make?").
+- "I don't know", or they ask for help: start with "That's okay" and help them find it (where to look, how to start: "Touch each star and count with me."). Never the answer.
 - Otherwise, you cannot tell what the child said, or it was a sound with no words, or what they said is not an answer to the question (a question, a story, "I like dogs"): no verdict; ask the question again in a few kind words.
 Judge the meaning, not the spelling of the transcript ("for" may be "four"). ${VOICE}`;
 
@@ -231,6 +232,21 @@ export interface SpokenAnswerRequest {
   how?: boolean;
 }
 
+const ANSWER_GIVEN = 'the child has not got it yet and still has a try: never say the answer; help them find it (where to look, how to start)';
+/**
+ * The reply tells the answer while the question is still open: "That's okay! There are five stars." to a first "I don't know"
+ * (counting lesson, 2026-12-29). A reply that says yes names it, and so does the last one.
+ */
+export function givesAnswer(line: unknown, req: Pick<SpokenAnswerRequest, 'expectedAnswer' | 'last' | 'how' | 'task'>): boolean {
+  const answer = req.expectedAnswer?.match(/^\s*["“]([^"”]+)["”]/)?.[1]?.trim();
+  if (typeof line !== 'string' || !answer || req.last || req.how || /^\W*(?:yes|yeah|yep|that[’']s right|right|correct|exactly|you got it)\b/i.test(line)) return false;
+  // "A" and "I" are words of their own, and any other single letter counts only as it is written.
+  if (/^[ai]$/i.test(answer)) return false;
+  const says = (text: string) => new RegExp(`(?<![\\w/])${answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![\\w/])`, answer.length > 1 ? 'i' : '').test(text);
+  // A word the question itself says is not given away by saying it again.
+  return says(line) && !says(req.task);
+}
+
 /**
  * Under the lesson director Pip answers nothing on her own, so a spoken answer would wait for a verdict that never comes.
  * The director writes her reply instead, and the item's own judge reads it exactly as it reads the free tutor's
@@ -238,7 +254,10 @@ export interface SpokenAnswerRequest {
  */
 export async function replyToSpokenAnswer(req: SpokenAnswerRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string; stop?: boolean }>> {
   const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), question: req.task, ...(req.expectedAnswer !== undefined ? { expectedAnswer: req.expectedAnswer } : {}), childSaid: asHeard(req.heard), ...(req.last ? { last: true } : {}), ...(req.how ? { how: true } : {}) });
-  const problems = (a: unknown) => lineProblems((a as { line?: unknown })?.line, 'line', { question: req.last ? 'none' : 'any' });
+  const problems = (a: unknown) => {
+    const said = (a as { line?: unknown })?.line;
+    return [...lineProblems(said, 'line', { question: req.last ? 'none' : 'any' }), ...(givesAnswer(said, req) ? [ANSWER_GIVEN] : [])];
+  };
   const reply = await run<{ line: string }>('DirectorSpoken', SPOKEN_RULES, start, SPOKEN_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
   if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };
