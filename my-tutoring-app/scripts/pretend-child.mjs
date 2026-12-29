@@ -255,8 +255,8 @@ await page.goto(flag('url') ? `${APP}${flag('url')}` : `${APP}/lumina/lab/tutor-
 await note('lesson-open', { topic, grade, child });
 const PLAN = child === 'right' ? ['right'] : ['wrong', 'dont-know', 'silence', 'right'];
 const deadline = Date.now() + minutes * 60000;
-let items = 0, lastItem = null, lastProgress = Date.now(), lastWaitTap = 0;
-const done = new Set(), asked = new Set();
+let items = 0, lastItem = null, lastProgress = Date.now(), lastWaitTap = 0, itemSince = Date.now();
+const done = new Set(), asked = new Set(), again = new Map();
 let lastShot = 0, opened = false, lastDbg = '';
 while (Date.now() < deadline) {
   // Where it is, for whoever watches the run: a picture every 20 s and the page's status line.
@@ -277,7 +277,9 @@ while (Date.now() < deadline) {
   opened = true;
   if (process.env.PC_DEBUG) { const k = JSON.stringify([s.open, s.talking, s.sincePip > 800, s.itemId, s.status, s.board, s.instanceId]); if (k !== lastDbg) { lastDbg = k; await note('dbg', { s }); } }
   const key = `${s.instanceId}|${s.itemId}`;
-  if (key !== lastItem) { lastItem = key; lastProgress = Date.now(); }
+  if (key !== lastItem) { lastItem = key; lastProgress = Date.now(); itemSince = Date.now(); }
+  // Pip asking the same thing over and over is not progress: one item for 4 minutes ends the run as stuck.
+  if (s.open && Date.now() - itemSince > 240000) { await note('stuck', { reason: 'one item for 4 minutes', state: s }); break; }
   // Pip still talking counts as the lesson moving (a board with no task on it can run long); stuck means silence too.
   if (s.talking || s.sincePip < 5000) lastProgress = Math.max(lastProgress, Date.now() - Math.min(s.sincePip, 5000));
   if (Date.now() - lastProgress > 120000) { await note('stuck', { reason: 'nothing moved for 2 minutes', state: s }); break; }
@@ -291,6 +293,18 @@ while (Date.now() < deadline) {
       return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), what: el.getAttribute('data-waiting-thing') };
     });
     if (tap) { lastWaitTap = Date.now(); await page.mouse.click(tap.x, tap.y); await note('child-act', { intent: 'board-tap', what: tap.what, said: [] }); continue; }
+  }
+  // An answer that got no verdict: when Pip asks again, a child answers again (the right answer, up to 3 times), so a
+  // lesson that stalls here is the app's stall and not the child's silence.
+  const left = again.get(key);
+  if (left && s.open && !s.talking && s.sincePip > 800 && s.now - s.sincePip > left.at && left.n < 3) {
+    left.n++;
+    await note('child-answer-again', { primitiveId: s.primitiveId, itemId: s.itemId, time: left.n });
+    const r = await answer('right');
+    const here = await state();
+    left.at = here?.now ?? left.at;
+    if (r.ok) await waitFor(x => `${x.instanceId}|${x.itemId}` !== key || x.completed, 25000);
+    continue;
   }
   // The child acts on an open item once Pip has finished talking, as a child who listens first.
   if (!s.open || s.talking || s.sincePip < 800 || done.has(key)) { await sleep(300); continue; }
@@ -332,7 +346,10 @@ while (Date.now() < deadline) {
     const r = await answer('right');
     if (r.ok) {
       const moved = await waitFor(x => `${x.instanceId}|${x.itemId}` !== key || x.completed, 25000);
-      if (!moved) await note('no-move-on', { primitiveId: s.primitiveId, itemId: s.itemId, seconds: 25 });
+      if (!moved) {
+        await note('no-move-on', { primitiveId: s.primitiveId, itemId: s.itemId, seconds: 25 });
+        again.set(key, { n: 0, at: (await state())?.now ?? 0 });
+      }
     } else {
       // An item the child cannot answer through its row: tap the lab's own pass so the lesson goes on, and say so.
       await note('lab-pass', { primitiveId: s.primitiveId, reason: r.reason });
