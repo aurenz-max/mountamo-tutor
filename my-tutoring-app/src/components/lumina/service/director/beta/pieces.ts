@@ -54,6 +54,20 @@ export const SILENT_ON_A_RIGHT_ANSWER: ReadonlySet<string> = new Set([
   'pulley-system-builder', 'scale-comparator', 'shape-strength-tester', 'story-talk', 'wheel-axle-explorer',
 ]);
 
+/**
+ * Whether the lesson hears and sees every answer in this activity: it runs on a boss (a ready-made canvas always does). One that does
+ * not leaves Pip reading its choices out and waiting: "A, hissing snake; B, Big S" to a child who cannot read, then half a
+ * minute of nothing, three times (pretend-child lesson, 2026-12-29).
+ */
+export const onBoss = (componentId: string, catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG): boolean =>
+  componentId.startsWith(CANVAS_PREFIX) || Boolean(catalog.find(c => c.id === componentId)?.teachingWorkspace);
+
+/** The activities to choose from: for a pre-reader, those on a boss while there is one. The rest stay for when nothing else is left. */
+export function heardFirst<T extends { componentId: string }>(pieces: readonly T[], grade: string): T[] {
+  const heard = preReader(grade) ? pieces.filter(p => onBoss(p.componentId)) : [];
+  return heard.length ? heard : pieces.slice();
+}
+
 /** The menu's mark for those: the tutor cannot follow the child's work in them. */
 const UNHEARD = 'LAST RESORT (you cannot hear the child\'s answers in it). ';
 
@@ -114,14 +128,14 @@ export function pieceMenu(grade = '', catalog: readonly ComponentDefinition[] = 
 }
 
 /** The menu as the agent reads it: one line per activity, its modes after it. */
-export function menuText(menu: readonly PieceOption[], catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG): string {
+export function menuText(menu: readonly PieceOption[], catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG, grade = ''): string {
   const byComponent = new Map<string, PieceOption[]>();
   menu.forEach(o => byComponent.set(o.componentId, [...(byComponent.get(o.componentId) ?? []), o]));
   return Array.from(byComponent, ([id, opts]) => {
     if (opts[0].about) return `${id}: READY-MADE "${opts[0].what}". ${opts[0].about} | modes: ${ONLY_MODE}`;
     const desc = (catalog.find(c => c.id === id)?.description ?? '').replace(/\s+/g, ' ').slice(0, 140);
     const modes = opts.map(o => (o.evalMode === ONLY_MODE ? ONLY_MODE : `${o.evalMode} (${o.what.split(':')[0]})`)).join('; ');
-    return `${id}: ${SILENT_ON_A_RIGHT_ANSWER.has(id) || REPORTS_NOTHING.has(id) ? UNHEARD : ''}${desc} | modes: ${modes}`;
+    return `${id}: ${SILENT_ON_A_RIGHT_ANSWER.has(id) || REPORTS_NOTHING.has(id) || (preReader(grade) && !onBoss(id, catalog)) ? UNHEARD : ''}${desc} | modes: ${modes}`;
   }).join('\n');
 }
 

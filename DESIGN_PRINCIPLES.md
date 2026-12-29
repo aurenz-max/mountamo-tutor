@@ -346,6 +346,8 @@ built.
    listened to by the decisions model before Pip replies (`withHearing`), and a hum with no words in it is still their turn. Held by
    `hearLine.test.ts`, `sortedPicks.test.ts`, `directedSpoken.workspace.test.tsx` and `backend/tests/test_openai_live.py`.
    A child who cannot read hears the task again from a button in place of its sentence (`ui/spokenPrompts.tsx`).
+   The beta never puts up an activity whose boss refused its content, and gives a pre-reader the ones on a boss first (`heardFirst`,
+   `tutorWiring.test.ts`). Pip never says the child did what they did not, and says once where the lesson goes next (`leave.test.ts`).
 5. **The evidence loop.** Saved ways, misses and the child agent's notes choose tomorrow's first objective and piece.
 6. **Measure every session.** Each Live run is read against the pass bar in D7, and the numbers go in the reply.
 

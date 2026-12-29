@@ -5,6 +5,7 @@
  * only when the activity judged a piece right), and stops an idea from being ground on forever.
  */
 import { lineProblems } from '../plan';
+import { SHOP_TALK, claimsWork, talksShop } from './leave';
 import type { ObjectiveRun, PieceResult } from './pieces';
 
 /** The most pieces on one idea, however the child does. A lesson of one idea (every preschool lesson) has room for more. */
@@ -82,7 +83,7 @@ export function offered(options: readonly NextOption[], done: number, ideas: num
 }
 
 /** What is wrong with the tutor's choice. After a miss it never praises. */
-export function nextProblems(choice: unknown, req: Pick<NextRequest, 'moves' | 'earlier' | 'tries' | 'planned'>): string[] {
+export function nextProblems(choice: unknown, req: Pick<NextRequest, 'moves' | 'earlier' | 'tries' | 'planned'> & { did?: string[] }): string[] {
   const c = choice as Partial<NextChoice> | null;
   if (!c || !req.moves.includes(c.move as NextMove)) return [`move must be one of: ${req.moves.join(', ')}`];
   const out: string[] = [];
@@ -92,6 +93,8 @@ export function nextProblems(choice: unknown, req: Pick<NextRequest, 'moves' | '
   if (c.move !== 'next' && !c.piece && !c.how?.trim()) out.push('name a planned piece, or say how the next piece should be');
   if ((c.how?.length ?? 0) > 300) out.push('how is too long');
   const end = req.tries.at(-1)?.end;
+  if (talksShop(c.say)) out.push(SHOP_TALK);
+  if (end === 'left' && req.did && !req.did.length && claimsWork(c.say)) out.push('the child did nothing in this piece: do not say they did');
   return [...out, ...lineProblems(c.say, 'say', { question: 'none', ...(end === 'miss' ? { praise: false } : {}) })];
 }
 
