@@ -742,12 +742,12 @@ class FirestoreService:
         return self._student_doc(student_id).collection('play_progress').document('child')
 
     async def get_play_child(self, student_id: int) -> Dict[str, Any]:
-        """{name?, play_start?}"""
+        """{name?, play_start?, reads?}"""
         doc = self._play_child_doc(student_id).get()
         return (doc.to_dict() or {}) if doc.exists else {}
 
-    async def set_play_child(self, student_id: int, name: str, play_start: Optional[str]) -> None:
-        self._play_child_doc(student_id).set({"name": name, "play_start": play_start}, merge=True)
+    async def set_play_child(self, student_id: int, name: str, play_start: Optional[str], reads: Optional[str] = None) -> None:
+        self._play_child_doc(student_id).set({"name": name, "play_start": play_start, "reads": reads}, merge=True)
 
     async def list_component_mastery(self, student_id: int) -> List[Dict[str, Any]]:
         """Every kind's tallies for one student: [{kind, components: {id: {attempts, correct, last_at}}}]."""

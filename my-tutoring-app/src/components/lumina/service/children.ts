@@ -1,6 +1,7 @@
 /** The children of the signed-in login (`backend/app/api/endpoints/children.py`). */
 import { authApi } from '@/lib/authApiClient';
 import type { PlayTier } from './manifest/preschool-play/playCanvases';
+import type { Reads } from './learner/profile';
 
 export interface Child {
   student_id: number;
@@ -8,10 +9,12 @@ export interface Child {
   name: string | null;
   /** The level the play days start from. The order of the days is the same for every child. */
   play_start: PlayTier | null;
+  /** What print a grown-up says this child reads. Wins over the grade and the records; null (or absent): Lumina works it out. */
+  reads?: Reads | null;
   /** The login's own student: the record every login has had from the start. */
   own: boolean;
 }
-export type ChildDetails = { name: string; play_start: PlayTier | null };
+export type ChildDetails = { name: string; play_start: PlayTier | null; reads?: Reads | null };
 
 export const listChildren = async (): Promise<Child[]> => (await authApi.get<{ children: Child[] }>('/api/children')).children;
 export const addChild = (details: ChildDetails): Promise<Child> => authApi.post<Child>('/api/children', details);
