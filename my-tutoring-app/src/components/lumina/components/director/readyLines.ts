@@ -24,7 +24,7 @@ export function boardTask(state: RuntimeSnapshot | undefined, instanceId: string
   const names = Array.from(new Set((w?.objects ?? []).map(o => o.label.trim()).filter(l => l && l.length <= 80)));
   const shown = JSON.stringify(Object.fromEntries(Object.entries(state.task.demand ?? {}).filter(([k]) => !NOT_SHOWN.has(k))));
   return { key: `${instanceId}:${state.task.itemId}:${say}`, say, open: state.task.phase === 'working',
-    ...(w?.expectedAnswer ? { answer: w.expectedAnswer } : {}), ...(names.length > 1 && names.length <= MOST_CHOICES ? { choices: names } : {}),
+    ...(w?.expectedAnswer ? { answer: w.expectedAnswer } : w?.whenRight ? { answer: w.whenRight } : {}), ...(names.length > 1 && names.length <= MOST_CHOICES ? { choices: names } : {}),
     ...(shown.length > 2 ? { shown: shown.slice(0, SHOWN_MAX) } : {}) };
 }
 

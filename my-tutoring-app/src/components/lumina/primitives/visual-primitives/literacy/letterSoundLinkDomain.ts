@@ -105,6 +105,10 @@ export const PRODUCIBLE_LETTERS: readonly string[] = Object.keys(SPOKEN_SOUNDS);
 export const spokenSoundFor = (letter: string, sound: string): string =>
   SPOKEN_SOUNDS[letter.trim().toLowerCase()] ?? speakablePhoneme(sound);
 
+/** A line for the voice with every "/s/" written as it is said ("sss"): read as print it can come out as the letter's name. */
+export const sayableSounds = (line: string): string =>
+  line.replace(/(^|[\s("'“‘])(\/([^\s/]{1,3})\/)(?![\w/])/g, (_all, before: string, sound: string, glyph: string) => before + spokenSoundFor(glyph, sound));
+
 // ── The keyword anchor: the WORD and the PICTURE, in one place ──────────────
 
 /**

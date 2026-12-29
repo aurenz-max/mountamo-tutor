@@ -629,6 +629,10 @@ Return the wrapper JSON only.`;
   if (modeTypes.length === 1) {
     challenges = lettersForType(modeTypes[0], focusLetters, count, scope)
       .map((letter, i) => buildChallenge(letter, i, modeTypes[0]));
+  } else if (scope?.length === 1) {
+    // One letter: its sound, then the same sound at the start of its word. Nothing but the lesson's letter.
+    const types = modeTypes.filter((t) => t !== 'letter_sound_review' && (t !== 'first_sound_in_word' || CONTINUANT_LETTERS.includes(scope[0])));
+    challenges = (types.length ? types : modeTypes.slice(0, 1)).map((t, i) => buildChallenge(scope[0], i, t));
   } else if (scope) {
     // Scoped mixed session: the named set IS the composition (honest
     // saturation), so each letter appears exactly once rather than being

@@ -75,3 +75,13 @@ describe('building a piece', () => {
       config: { targetEvalMode: 'build', objectiveId: 'o1', objectiveText: 'Count objects from 5 to 10', objectiveGrade: 'K' } });
   });
 });
+
+describe('a teaching line', () => {
+  it('does not list what the child is about to find', async () => {
+    const { givenAway } = await import('./pieces'), { findables } = await import('../lessonActivities');
+    const finds = findables({ challenges: [{ ask: 'Which pictures start like sun?', params: { key: { name: 'sun' }, pics: [{ name: 'dog' }, { name: 'sock' }, { name: 'snake' }] } }] });
+    expect(finds).toEqual(['dog', 'sock', 'snake']);
+    expect(givenAway(['Sun starts with /s/; sock and snake start with /s/, too!'], finds)).toHaveLength(1);
+    expect(givenAway(['Sun starts with /s/. So does soup!'], finds)).toEqual([]);
+  });
+});

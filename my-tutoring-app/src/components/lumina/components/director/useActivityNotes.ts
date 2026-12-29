@@ -17,6 +17,8 @@ import { readyLine, ReadyReplies, type BoardTask, type Ready } from './readyLine
 
 /** Notes and sounds this close together are one moment: a tap that also brings up a question. */
 const BURST_MS = 120;
+/** A boss's note and its wrong sound this close together are one answer. */
+const SAME_ANSWER_MS = 600;
 /** How long an answer waits for a prepared line that is still on its way. */
 const GRACE_MS = 250;
 /** How long the tutor has, after several misses, to say whether to go on before the app says something short itself. */
@@ -79,7 +81,7 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
     let timer: ReturnType<typeof setTimeout> | null = null, moment = 0, live = true;
     let misses = { on: '', n: 0 };
     let asking = false, next: (() => void) | null = null, answers = 0;
-    let held: Ready | null | undefined;
+    let held: Ready | null | undefined, judgedAt = 0;
     const hold = () => { if (held === undefined) held = ready.current!.now; };
     const arm = (ms = BURST_MS) => { if (timer && ms < BURST_MS) { clearTimeout(timer); timer = null; } timer ??= setTimeout(flush, ms); };
     const flush = () => {
@@ -162,13 +164,19 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
     const offNotes = subscribe(note => {
       const on = latest.current.active();
       if (!on || (note.from && note.from !== on.instanceId)) return;
-      if (note.said) spoke = true; else { notes.push(note.text); if (noteVerdict(note.text) !== null) hold(); }
+      if (note.said) spoke = true; else { notes.push(note.text); if (noteVerdict(note.text) !== null) { judgedAt = Date.now(); hold(); } }
       // A boss tells of an answer in one note, so there is nothing more to gather.
       arm(held !== undefined && latest.current.hasBoss(on.instanceId) ? 0 : BURST_MS);
     });
     const offAnswers = SoundManager.onAnswer(right => {
       const on = latest.current.active();
-      if (!on || latest.current.hasBoss(on.instanceId)) return;
+      if (!on) return;
+      if (latest.current.hasBoss(on.instanceId)) {
+        // Its answers come as notes. A wrong step it only plays the sound for (a wrong cell on the way to an answer) sends none, and the
+        // child got a buzz and no word: no note in this moment means the sound is the report.
+        if (!right) setTimeout(() => { if (live && latest.current.active()?.instanceId === on.instanceId && Date.now() - judgedAt > SAME_ANSWER_MS) { correct = false; hold(); arm(0); } }, SAME_ANSWER_MS / 2);
+        return;
+      }
       correct = right;
       hold();
       arm();

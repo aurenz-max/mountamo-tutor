@@ -103,14 +103,32 @@ LINE_ASKS = 2
 STRAY_WORDS = 5
 
 
+def heard_as(text: str) -> List[str]:
+    """The words with a held letter written once: "sss", "Sssss" and "S" are one sound, and "sssuuunnn" is "sun" said slowly."""
+    return [re.sub(r"(.)\1+", r"\1", w) for w in plain_words(text)]
+
+
+# A turn this loud for this long with no words in it was a voice. In Chris's run of 2026-12-28 room sounds, clicks and Pip's own echo
+# stayed under 0.03; an "mmmm" peaked at 0.042.
+VOICE_LEVEL = 0.035
+VOICE_MS = 400
+
+# A line this short is a sound, a letter or a word the child tapped to hear. More than this many words beside it are her own.
+SHORT_LINE = 3
+SHORT_EXTRA = 2
+
+
 def strays(line: str, said: str, over: bool) -> Optional[bool]:
     """Is the model answering the line instead of saying it? None while too little has been said to tell.
     Asked for one exact line, it said "I can't repeat that word-for-word. But I can say something like, ..." (Chris's run, 2026-12-28).
     A list of the ways it refuses is always one short, and here the right words are known, so they are what it is held to. A changed
     word or a cheer in front of the line is still the line."""
-    want, got = plain_words(line), plain_words(said if over or not said or said[-1] in " .,!?" else said.rsplit(" ", 1)[0] if " " in said else "")
+    want, got = heard_as(line), heard_as(said if over or not said or said[-1] in " .,!?" else said.rsplit(" ", 1)[0] if " " in said else "")
     if not want:
         return False
+    if len(want) <= SHORT_LINE:
+        # Held until it is over, a moment for so few words: "sss" came out as "Sss, whisper now... then clap!" (2026-12-28).
+        return True if len(got) > len(want) + SHORT_EXTRA else False if over else None
     if len(got) >= min(2, len(want)) and got[:2] == want[:len(got[:2])]:
         return False
     if not over and len(got) < STRAY_WORDS:
@@ -333,6 +351,7 @@ class OpenAILiveSession:
         self.wanted = False                    # another response is due when this one ends
         self.alone: Optional[Dict[str, str]] = None  # the next reply gets only this: its own `instructions` and one `text`
         self.mine = False                      # the running response was asked for here, not started by OpenAI
+        self.voice = False                     # the turn that just ended was somebody's voice, whatever is written down of it
         self.owed: Optional[Dict[str, str]] = None   # an `alone` line asked for and not heard yet
         self.line: Optional[Dict[str, str]] = None   # the `alone` line of the newest reply, None for a reply of OpenAI's own
         self.cut_off: Optional[Dict[str, str]] = None  # listen_only: a line the child's sound cut off, until their words are in
@@ -865,12 +884,14 @@ class OpenAILiveSession:
             now = time.monotonic()
             if self.opened is not None:
                 # OpenAI reports a start a moment late, so a short word is already over.
-                most, _, last = self._loud(self.opened - 0.5, self.opened - 0.5)
+                most, loud_ms, last = self._loud(self.opened - 0.5, self.opened - 0.5)
+                self.voice = most >= VOICE_LEVEL and loud_ms >= VOICE_MS
                 self.note("openai-turn-end", audio_end_ms=e.get("audio_end_ms"), turn_ms=round(self.turn_ms), quiet_ms=round((now - last) * 1000),
                           loudest=round(most, 4))
             self.opened = None
         elif kind == "input_audio_buffer.committed":
-            self.transcribing[e["item_id"]] = True
+            self.transcribing[e["item_id"]] = "voice" if self.voice else "quiet"
+            self.voice = False
             self._holds(e["item_id"], self.turn_ms / 100)
             if self.wait_timer:
                 self.wait_timer.cancel()
@@ -884,13 +905,17 @@ class OpenAILiveSession:
         elif kind in ("conversation.item.input_audio_transcription.completed", "conversation.item.input_audio_transcription.failed"):
             if kind.endswith("failed"):
                 logger.warning("OpenAI could not write down the child's words: %s", e.get("error"))
-            if self.transcribing.pop(e["item_id"], None):
+            turn = self.transcribing.pop(e["item_id"], None)
+            if turn:
                 text = (e.get("transcript") or "").strip()
-                self.note("openai-turn-words", words=len(text.split()))
+                # A held "mmmm" has no words to write down. Under the director it is still the child's turn: the app has the clip heard.
+                unheard = self.listen_only and not text and turn == "voice"
+                self.note("openai-turn-words", words=len(text.split()), **({"unheard": True} if unheard else {}))
                 self._remember("user", text)
-                self._deliver(_server(input_transcription=N(text=text, finished=True)))
+                self._deliver(_server(input_transcription=N(text=text, finished=True, unheard=unheard)))
                 self._release()
-                await self._words_in(text)
+                # A hum over her line is the child's turn too: the line is not said again over the answer to it.
+                await self._words_in(text or ("(a sound)" if unheard else ""))
         elif kind == "error":
             await self._error(e.get("error") or {})
 

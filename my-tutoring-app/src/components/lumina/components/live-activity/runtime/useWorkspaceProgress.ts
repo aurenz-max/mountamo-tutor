@@ -70,6 +70,8 @@ export interface Progress extends UseChallengeProgressReturn {
   recordsEvaluation?: boolean;
   /** Workspace only: republish `workspace.current` outside a render (the workspace publishes after every render). */
   publishWorkspace?: () => void;
+  /** Workspace only: a wrong pick on work that is only submitted when it is right (`useWorkspaceRunner.noteTry`). */
+  noteTry?: (what: string) => void;
   /** Workspace only: a tap-to-hear request (`useWorkspaceRunner.requestHear`): silent and host-authored. */
   requestHear?: (text: string, say?: string) => void;
   practiceSummary?: TeachingSummary | null;
@@ -170,7 +172,7 @@ export function useWorkspaceProgressFor(primitiveId: string) {
         now.commitGesture({ response, correct, miss, missedFirst, cue: () => '' });
       },
       canAttempt: run.canAttempt, sessionFinished: run.stage === 'done', practiceSolved: run.practiceSolved, recordsEvaluation, publishWorkspace: run.publishWorkspace,
-      requestHear: run.requestHear,
+      noteTry: run.noteTry, requestHear: run.requestHear,
       practiceSummary: run.practiceSummary, teachingResult: run.teachingResult,
     };
   };

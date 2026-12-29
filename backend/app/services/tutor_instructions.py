@@ -317,13 +317,23 @@ def alone(grade_level: str) -> str:
 Every word you produce is spoken to the child, in English. No lead-in, no greeting, no brackets, nothing about yourself or the message. Then stop.""")))
 
 
-def just_the_line(line: str, grade_level: str) -> Dict[str, str]:
+SHORT_LINE_WORDS = 3
+# A sound, a letter or a word the child tapped to hear. Told it was "your turn in the game", she played with it: "A! Woo! Press the red
+# button", "Sss, whisper now... then clap!", and for "/t/" three refusals and silence (letter S lesson, 2026-12-28).
+ONE_SOUND = """You are the voice of a learning app for a young child who has tapped something to hear it. You speak in a warm, clear, friendly
+voice, in English. Your whole reply is the one sound, letter or word you are asked for. Then stop: no greeting, no cheer, no game, nothing for the child to do."""
+
+
+def just_the_line(line: str, grade_level: str, ask: str = "") -> Dict[str, str]:
     """A reply that is one exact line. The words to say when a task opens sat under a page of notes, and three of four first tasks were
     never said: "Start with the boxes on the picture. Tap the letter you want to see" for "Find the letter S" (real screens, 2026-12-23).
     `line`: the words themselves, so the voice relay can tell her saying them from her answering them (`strays`, openai_live.py).
     `again` asks for the same line when the model turned the first request down. "Say exactly this, every word of it, and nothing else" was the
-    first wording, and it set the refusals off: "I can't do it exactly as written" (2026-12-24), "I can't repeat that word-for-word" (2026-12-28)."""
-    return {"instructions": alone(grade_level), "line": line, "text": f"It is your turn in the game. These are your words, Pip. Say them to the child:\n\"{line}\"",
+    first wording, and it set the refusals off: "I can't do it exactly as written" (2026-12-24), "I can't repeat that word-for-word" (2026-12-28).
+    `ask`: the activity's own request for a sound or a word ("Say only the sound "sss", once"), which says more than the bare letters."""
+    if len(line.split()) <= SHORT_LINE_WORDS:
+        return {"instructions": ONE_SOUND, "line": line, "text": ask or f"Say only this, once: \"{line}\"", "again": f"Only this, once, and then stop: \"{line}\""}
+    return {"instructions": alone(grade_level), "line": line, "text": f"It is your turn in the game. These are your words, Pip. Say them to the child, and add none of your own:\n\"{line}\"",
             "again": f"Pip, tell the child this now, just as it is here:\n\"{line}\""}
 
 

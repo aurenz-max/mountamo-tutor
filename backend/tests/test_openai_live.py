@@ -1210,3 +1210,34 @@ def test_an_answers_line_stops_one_that_is_still_playing(cut_in):
         assert ("interrupted" in seen(s)) is cut_in
         assert (s.plays_until < time.monotonic()) is cut_in
     run(scenario, manual=False, listen_only=True)
+
+
+@pytest.mark.parametrize("line, said, over, astray", [
+    ("sss", "Sss, whisper now... then clap!", True, True), ("A.", "A! Woo! Press the red button, A comes out to play!", True, True),
+    ("/t/", "Yoo-hoo! That little sound is", False, True), ("sss", "Sssss.", True, False), ("sss", "Sss", False, None), ("sun", "Ssssuuunnn.", True, False),
+    ("sss", "", True, False), ("The bucket digs the dirt.", "The bucket digs", False, False)])
+def test_a_tapped_sound_is_only_that_sound(line, said, over, astray):
+    """Letter S lesson, 2026-12-28: the voice made a game of single sounds, and told the child to press a button that was not there."""
+    assert openai_live.strays(line, said, over) is astray
+
+
+def test_a_tapped_sound_is_asked_for_in_the_activitys_words():
+    ask = 'The learner tapped something on the screen to hear it. Say only the sound "sss", once, and not a letter name or a word.'
+    short = just_the_line("sss", "K", ask)
+    assert short["text"] == ask and "game" not in short["text"] and short["line"] == "sss"
+    assert "These are your words" in just_the_line("Which one starts like sun?", "K", ask)["text"]
+
+
+@pytest.mark.parametrize("level, unheard", [(3000, True), (300, False)])
+def test_a_hum_with_no_words_in_it_is_still_the_childs_turn(level, unheard):
+    """An "mmmm" was written down as nothing, so nobody answered it for fifteen seconds (2026-12-28). A quiet room is no turn."""
+    async def scenario(s, ws, server):
+        notes = []
+        s.note = lambda event, **fields: notes.append((event, fields))
+        await server({"type": "input_audio_buffer.speech_started", "audio_start_ms": 0})
+        for _ in range(8):
+            await s.send_realtime_input(audio=types.Blob(data=(np.ones(1600) * level).astype("<i2").tobytes(), mime_type="audio/pcm;rate=16000"))
+        await server({"type": "input_audio_buffer.speech_stopped", "audio_end_ms": 800}, {"type": "input_audio_buffer.committed", "item_id": "u1"},
+                     {"type": "conversation.item.input_audio_transcription.completed", "item_id": "u1", "transcript": ""})
+        assert next(f for e, f in notes if e == "openai-turn-words").get("unheard", False) is unheard
+    run(scenario, manual=False, listen_only=True)

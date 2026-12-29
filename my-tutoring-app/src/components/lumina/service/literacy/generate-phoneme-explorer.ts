@@ -11,6 +11,7 @@ import {
 import { buildRemediationPrompt } from '../generation/remediationPrompt';
 import { lexWord, soundLabel } from '../wordSpace/lexicon';
 import { mulberry32, tierPick, type WordSpaceStamp } from '../wordSpace/pick';
+import { lessonLetters } from './letterGroups';
 import { phonemeSpace } from '../wordSpace/phonemeSpaces';
 
 // ---------------------------------------------------------------------------
@@ -771,11 +772,12 @@ async function generateModeChallenges(
   topic: string,
   intent: string | undefined,
   remediationFocus: string | undefined,
+  about: string[] | null,
 ): Promise<RawChallenge[]> {
-  const first = await generateModeAttempt(mode, count, gradeKey, topic, intent, remediationFocus);
+  const first = await generateModeAttempt(mode, count, gradeKey, topic, intent, remediationFocus, about);
   if (first.length > 0) return first;
   console.warn(`[PhonemeExplorer] ${mode} returned no usable challenges — retrying once`);
-  return generateModeAttempt(mode, count, gradeKey, topic, intent, remediationFocus);
+  return generateModeAttempt(mode, count, gradeKey, topic, intent, remediationFocus, about);
 }
 
 async function generateModeAttempt(
@@ -785,6 +787,7 @@ async function generateModeAttempt(
   topic: string,
   intent: string | undefined,
   remediationFocus: string | undefined,
+  about: string[] | null,
 ): Promise<RawChallenge[]> {
   if (mode === 'ending') {
     const remediationMove = phonemeRemediationMoveFor(mode, remediationFocus);
@@ -813,7 +816,7 @@ MODE SPEC — ${doc}
 CRITICAL RULES:
 - Every emoji MUST visually depict the word it's paired with. Only standard, widely-recognized emojis.
 - Every field must be fully, concretely populated — NEVER use placeholder text like "word" or "???".
-${mode === 'isolate' ? '- Use a DIFFERENT target phoneme for each challenge (do not repeat the same letter).\n' : ''}${mode === 'isolate' ? '- The correct choice MUST start with the same sound as the phoneme; distractors start with DIFFERENT sounds. The exampleWord must NOT appear among the choices.\n' : ''}${mode === 'medial' ? '- Use a DIFFERENT middle vowel across the challenges where the topic allows it (do not make every item short a).\n- The correct choice has the SAME middle vowel as targetWord; ALL THREE distractors have a DIFFERENT middle vowel. targetWord must NOT appear among the choices.\n- ALL FOUR cards must be REAL words a five-year-old knows. Never invent a word to complete a rhyming set — change the onset and keep the word real ("sun" -> run, ran, hen, pin), because each card is shown with a picture and an invented word has no picture.\n' : ''}${mode === 'blend' ? '- phonemeSequence must be accurate phonemes and word must be EXACTLY the word they blend into.\n' : ''}${mode === 'segment' ? '- segments must be the word\'s true SOUNDS in order, not its letters ("sheep" → ["sh","ee","p"], 3 sounds).\n' : ''}${mode === 'manipulate' ? '- operationDescription must be clear and must NEVER contain resultWord (it is spoken with the microphone open); resultWord is the true result of the operation.\n' : ''}
+${mode === 'isolate' ? (about ? `- The lesson is about ${about.join(', ')}: every challenge's target phoneme is one of those, each time with a different word.\n` : '- Use a DIFFERENT target phoneme for each challenge (do not repeat the same letter).\n') : ''}${mode === 'isolate' ? '- The correct choice MUST start with the same sound as the phoneme; distractors start with DIFFERENT sounds. The exampleWord must NOT appear among the choices.\n' : ''}${mode === 'medial' ? '- Use a DIFFERENT middle vowel across the challenges where the topic allows it (do not make every item short a).\n- The correct choice has the SAME middle vowel as targetWord; ALL THREE distractors have a DIFFERENT middle vowel. targetWord must NOT appear among the choices.\n- ALL FOUR cards must be REAL words a five-year-old knows. Never invent a word to complete a rhyming set — change the onset and keep the word real ("sun" -> run, ran, hen, pin), because each card is shown with a picture and an invented word has no picture.\n' : ''}${mode === 'blend' ? '- phonemeSequence must be accurate phonemes and word must be EXACTLY the word they blend into.\n' : ''}${mode === 'segment' ? '- segments must be the word\'s true SOUNDS in order, not its letters ("sheep" → ["sh","ee","p"], 3 sounds).\n' : ''}${mode === 'manipulate' ? '- operationDescription must be clear and must NEVER contain resultWord (it is spoken with the microphone open); resultWord is the true result of the operation.\n' : ''}
 Prioritize phonological accuracy and emoji availability. A word may fit the topic "${topic}" only if it is an everyday word that obeys every rule above.`;
 
   const response = await ai.models.generateContent({
@@ -951,13 +954,18 @@ export const generatePhonemeExplorer = async (
   //    with a remediation focus (that path asks the model to encode one diagnosed confusion). A mode whose
   //    space cannot fill its slots falls back to its model call below; nothing is mixed within a mode.
   const spacePools = new Map<PhonemeMode, RawChallenge[]>();
+  const about = lessonLetters([ctx.objective?.text, topic, intent]);
   if (ctx.supportTier && !ctx.remediationFocus && (gradeKey === 'K' || gradeKey === '1')) {
     const rand = mulberry32(Math.floor(Math.random() * 2 ** 31));
     const used = new Set<string>();
     const heard = new Set<string>();
     for (const mode of distinctModes) {
       const count = plan.filter((m) => m === mode).length;
-      const picks = tierPick(phonemeSpace(mode, gradeKey), ctx.supportTier, count, rand, used, heard);
+      // A lesson about one letter finds words that start with its sound; the space otherwise never asks a sound twice.
+      const space = mode === 'isolate' && about
+        ? phonemeSpace(mode, gradeKey).filter((it) => about.includes(String(it.payload.phoneme).toLowerCase())).map((it) => ({ ...it, key: undefined }))
+        : phonemeSpace(mode, gradeKey);
+      const picks = tierPick(space, ctx.supportTier, count, rand, used, heard);
       const built = picks
         .map((p) => ({
           ...p.payload,
@@ -983,6 +991,7 @@ export const generatePhonemeExplorer = async (
           topic,
           intent,
           ctx.remediationFocus,
+          about,
         ).catch((err) => {
           console.error(`[PhonemeExplorer] ${mode} generation failed:`, err);
           return [] as RawChallenge[];

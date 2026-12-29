@@ -5,6 +5,8 @@ import { LuminaAIOverride, LuminaAIProvider, type ActivityNote } from '@/context
 import { EvaluationProvider } from '../evaluation/contexts/EvaluationContext';
 import { ExhibitProvider } from '../contexts/ExhibitContext';
 import { LessonWorkspaceProvider } from '../components/live-activity/LessonWorkspace';
+import { sayableSounds } from '../primitives/visual-primitives/literacy/letterSoundLinkDomain';
+import { hearLine } from '../service/director/praise';
 import { TutorSession } from '../components/director/TutorSession';
 import type { ExhibitData } from '../types';
 
@@ -65,8 +67,9 @@ export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: 
   };
 
   const playNext = useCallback(() => {
-    const line = queue.current.shift();
-    if (!line) { busy.current = false; return; }
+    const next = queue.current.shift();
+    if (!next) { busy.current = false; return; }
+    const line = sayableSounds(next);
     busy.current = true;
     setTimeout(() => {
       setPlaying(true);
@@ -93,15 +96,17 @@ export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: 
     updateContext: () => {},
     sendText: (text: string, options?: { say?: string; from?: string; interrupt?: boolean; silent?: boolean }) => {
       if (!options?.silent) setConversation(c => [...c, { role: 'user', content: text, timestamp: Date.now(), host: true }]);
-      if (!options?.say) { passNote({ text, from: options?.from }); return; }
-      if (options.from) passNote({ text: options.say, from: options.from, said: true });
+      const line = options?.say ?? hearLine(text);
+      if (!line) { passNote({ text, from: options?.from }); return; }
+      if (options?.from) passNote({ text: line, from: options.from, said: true });
       // A line that cuts in drops what is waiting and ends the one being said.
-      if (options.interrupt) { queue.current = []; cut.current?.(); }
-      queue.current.push(options.say);
+      if (options?.interrupt) { queue.current = []; cut.current?.(); }
+      queue.current.push(line);
       if (!busy.current) playNext();
     },
     sendActivityMessage: (m: Record<string, unknown>) => {
       if (m.type === 'text' && typeof m.content === 'string') { if (typeof m.say === 'string') { if (m.interrupt) { queue.current = []; cut.current?.(); } console.log('[director]', JSON.stringify({ event: 'beta-say', line: m.say, from: 'runtime' })); queue.current.push(m.say); if (!busy.current) playNext(); } else if (m.source !== 'dialogue_open_assignment') passNote({ text: m.content }); }
+      if (m.type === 'dialogue_observation' && m.status !== 'observing') console.log('[director]', JSON.stringify({ event: 'judge', status: m.status, verdict: m.verdict, transition: m.transition, reason: m.reason, why: m.runtimeReason }));
       if (m.type === 'director_event') console.log('[director]', JSON.stringify(m));
     },
     subscribeLearnerWords: (l: (t: string) => void) => { listeners.current.add(l); return () => { listeners.current.delete(l); }; },
