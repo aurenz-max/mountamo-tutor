@@ -4,6 +4,7 @@
  * /lumina/lab/boss-activities?which=comparison-panel, ?which=concept-card-grid or ?which=deep-dive (a pre-reader's walk on the
  * excavator and the backhoe; their saved payloads).
  * ?which=part-cards (also reader-part-cards, animal-part-cards): concept cards about the parts of a thing we have drawn.
+ * ?which=part-sorting, part-comparison, part-groups or part-question: labels such as "Bucket" in a lesson about excavators.
  * ?which=board: the board changing in place, as the beta tutor moves it: the waiting board's excavator, then the
  * picture card, then the comparison (the "Next board" button stands in for the tutor's move).
  */
@@ -11,6 +12,7 @@ import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import compare from '../components/live-activity/runtime/testing/w1-payloads/comparison-panel.compare.json';
 import cards from '../components/live-activity/runtime/testing/w1-payloads/concept-card-grid.which_card.json';
 import partCards from './partCards.json';
+import partNames from './partNames.json';
 import { LuminaAIProvider } from '@/contexts/LuminaAIContext';
 import { EvaluationProvider } from '../evaluation/contexts/EvaluationContext';
 import { ExhibitProvider } from '../contexts/ExhibitContext';
@@ -24,6 +26,8 @@ import { BoardLayers } from '../components/director/BoardLayers';
 import { WaitingBoard } from '../components/director/WaitingBoard';
 
 const conceptCards = (list: unknown[]) => ({ componentId: 'concept-card-grid', p: { data: { cards: list }, evalMode: 'which_card' } });
+/** Activities of a lesson about excavators whose labels say only "Bucket" or "Cab". */
+const partNamed = (it: { componentId: string; evalMode: string; data: object }) => ({ componentId: it.componentId, p: it, topic: 'Excavators' });
 const SHOWN = {
   'comparison-panel': { componentId: 'comparison-panel', p: compare },
   'concept-card-grid': { componentId: 'concept-card-grid', p: cards },
@@ -31,6 +35,10 @@ const SHOWN = {
   'part-cards': conceptCards(partCards.cards),
   'reader-part-cards': conceptCards(partCards.readerCards),
   'animal-part-cards': conceptCards(partCards.animalCards),
+  'part-sorting': partNamed(partNames.sorting),
+  'part-comparison': partNamed(partNames.comparison),
+  'part-groups': partNamed(partNames.groups),
+  'part-question': partNamed(partNames.question),
 } as const;
 
 function RuntimeState() {
@@ -76,12 +84,12 @@ export default function BossActivitiesLab() {
   if (!which) return null;
   const parts = which === 'board' ? BOARD : [SHOWN[which]];
   const all = parts.map(({ componentId, p }) => ({ componentId, instanceId: `lab-${componentId}`, title: componentId, objectiveIds: ['obj1'], data: { ...p.data, instanceId: `lab-${componentId}` } }));
-  const section = all[0];
+  const section = all[0], shown = which === 'board' ? null : SHOWN[which], topic = shown && 'topic' in shown ? shown.topic : undefined;
   const exhibit = { topic: 'Lab', orderedComponents: all, manifest: { layout: parts.map(({ componentId, p }) => ({ componentId, instanceId: `lab-${componentId}`, config: { targetEvalMode: p.evalMode } })) } } as unknown as ExhibitData;
   return (
     <LuminaAIProvider>
       <EvaluationProvider sessionId="lab" exhibitId="lab" topic="Lab" gradeLevel="kindergarten" localOnly>
-        <ExhibitProvider objectives={[]} manifestItems={exhibit.manifest!.layout as never} sections={exhibit.orderedComponents}>
+        <ExhibitProvider topic={topic} objectives={[]} manifestItems={exhibit.manifest!.layout as never} sections={exhibit.orderedComponents}>
           <LessonWorkspaceProvider exhibit={exhibit}>
             <StandInVoice>
               {which === 'board' ? <BoardSteps sections={all} />

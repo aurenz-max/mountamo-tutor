@@ -204,7 +204,7 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
   `principles-scan.mjs` (principle 8). The library step for a named thing is `LuminaSubjectPicture` (one thing) or
   `useNamedDrawings` (things shown together, all or none), matched by the drawing's whole name (`drawnThingNamed`).
   Parts: `things/partPictures.test.ts` holds a picture for every named part, made from the drawing as it is now;
-  `cardFaces.test.ts` holds that a card about a part shows it.
+  `cardFaces.test.ts` holds that a card about a part shows it, and `lessonPart.test.ts` that a label does.
 - **Sweep:** done 12-28: deep dive for pre-readers (Pip's walk on the library drawing, `deep-dive-agent/walk.ts`; no
   painted picture or drawing of the author's own otherwise). Open: a reader's deep dive on a library thing still paints
   it; wonder walk's which-one scenes. Done before: canvases, media player (PR 221), knowledge check part questions for 29 things (machines, animals,
@@ -213,8 +213,11 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
   made picture; the library views carry part positions, so a thing with views can use them (`/primitive`). Food webs
   and sorters show drawings only when every living thing has one: grass, hawk, berries and bacteria are the common
   gaps (`/draw-picture`). Parts (12-28): concept cards take them from the lesson's thing; every activity that asks by name
-  shows one for "excavator bucket". Open: a sorter, comparison or picture card whose names leave the thing out ("Bucket",
-  "Arm") still looks up the bare word; pass it the lesson's things, as `cardFaces.ts` does (`/primitive`). The other 9 activities in the guard's list make scenes, not one thing.
+  shows one for "excavator bucket". A label that says only the
+  part ("Bucket", "Cab") is the lesson's own machine's: `lessonPart` in `things/things.ts`, told the lesson's things by `ExhibitProvider`, so every lookup
+  by name has it, and `drawnSet(emoji, labels)` for pictures chosen by emoji (sorting station, knowledge check, fact file, self checks). Open: when one choice has no
+  drawing ("Seat" beside "Bucket" in a quick question), all of them stay emoji and the bucket is a water bucket again; tell the question
+  writer the drawing's real parts, as `generate-concept-cards.ts` does (`/primitive`). The other 9 activities in the guard's list make scenes, not one thing.
 
 ### 9. Records say what really happened
 

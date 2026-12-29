@@ -1,0 +1,425 @@
+{
+ "source": "eval-test, 2026-12-28: topic \"Excavators\" at kindergarten. The labels leave the machine out, and the emoji are the generator's own (a taxi for the cab).",
+ "sorting": {
+  "componentId": "sorting-station",
+  "evalMode": "sort_one",
+  "data": {
+   "title": "Excavator Part Detectives",
+   "description": "Explore excavator parts and sort each one by its job: does it dig, or does it not dig?",
+   "challenges": [
+    {
+     "id": "c1",
+     "type": "sort-by-one",
+     "instruction": "Let’s sort these excavator parts by whether they dig or do not dig!",
+     "sortingAttribute": "category",
+     "objects": [
+      {
+       "id": "obj1",
+       "label": "Bucket",
+       "emoji": "🪣",
+       "attributes": {
+        "category": "dig"
+       }
+      },
+      {
+       "id": "obj2",
+       "label": "Arm",
+       "emoji": "🦾",
+       "attributes": {
+        "category": "dig"
+       }
+      },
+      {
+       "id": "obj3",
+       "label": "Cab",
+       "emoji": "🚕",
+       "attributes": {
+        "category": "do not dig"
+       }
+      },
+      {
+       "id": "obj4",
+       "label": "Tracks",
+       "emoji": "⛓️",
+       "attributes": {
+        "category": "do not dig"
+       }
+      }
+     ],
+     "categories": [
+      {
+       "label": "Dig",
+       "rule": {
+        "category": "dig"
+       },
+       "bucketEmoji": "⛏️"
+      },
+      {
+       "label": "Do not dig",
+       "rule": {
+        "category": "do not dig"
+       },
+       "bucketEmoji": "🛡️"
+      }
+     ]
+    },
+    {
+     "id": "c2",
+     "type": "sort-by-one",
+     "instruction": "Can you group each part by its job: does it dig, or does it not dig?",
+     "sortingAttribute": "category",
+     "objects": [
+      {
+       "id": "obj5",
+       "label": "Bucket",
+       "emoji": "🪣",
+       "attributes": {
+        "category": "dig"
+       }
+      },
+      {
+       "id": "obj6",
+       "label": "Arm",
+       "emoji": "🦾",
+       "attributes": {
+        "category": "dig"
+       }
+      },
+      {
+       "id": "obj7",
+       "label": "Cab",
+       "emoji": "🚕",
+       "attributes": {
+        "category": "do not dig"
+       }
+      },
+      {
+       "id": "obj8",
+       "label": "Tracks",
+       "emoji": "⛓️",
+       "attributes": {
+        "category": "do not dig"
+       }
+      }
+     ],
+     "categories": [
+      {
+       "label": "Dig",
+       "rule": {
+        "category": "dig"
+       },
+       "bucketEmoji": "⛏️"
+      },
+      {
+       "label": "Do not dig",
+       "rule": {
+        "category": "do not dig"
+       },
+       "bucketEmoji": "🛡️"
+      }
+     ]
+    },
+    {
+     "id": "c3",
+     "type": "sort-by-one",
+     "instruction": "Let’s sort the parts into two groups: parts that dig and parts that do not dig!",
+     "sortingAttribute": "category",
+     "objects": [
+      {
+       "id": "obj9",
+       "label": "Bucket",
+       "emoji": "🪣",
+       "attributes": {
+        "category": "dig"
+       }
+      },
+      {
+       "id": "obj10",
+       "label": "Arm",
+       "emoji": "🦾",
+       "attributes": {
+        "category": "dig"
+       }
+      },
+      {
+       "id": "obj11",
+       "label": "Cab",
+       "emoji": "🚕",
+       "attributes": {
+        "category": "do not dig"
+       }
+      },
+      {
+       "id": "obj12",
+       "label": "Tracks",
+       "emoji": "⛓️",
+       "attributes": {
+        "category": "do not dig"
+       }
+      }
+     ],
+     "categories": [
+      {
+       "label": "Dig",
+       "rule": {
+        "category": "dig"
+       },
+       "bucketEmoji": "⛏️"
+      },
+      {
+       "label": "Do not dig",
+       "rule": {
+        "category": "do not dig"
+       },
+       "bucketEmoji": "🛡️"
+      }
+     ]
+    },
+    {
+     "id": "c4",
+     "type": "sort-by-one",
+     "instruction": "Can you group the bucket, arm, cab, and tracks by whether they dig or do not dig?",
+     "sortingAttribute": "category",
+     "objects": [
+      {
+       "id": "obj13",
+       "label": "Bucket",
+       "emoji": "🪣",
+       "attributes": {
+        "category": "dig"
+       }
+      },
+      {
+       "id": "obj14",
+       "label": "Arm",
+       "emoji": "🦾",
+       "attributes": {
+        "category": "dig"
+       }
+      },
+      {
+       "id": "obj15",
+       "label": "Cab",
+       "emoji": "🚕",
+       "attributes": {
+        "category": "do not dig"
+       }
+      },
+      {
+       "id": "obj16",
+       "label": "Tracks",
+       "emoji": "⛓️",
+       "attributes": {
+        "category": "do not dig"
+       }
+      }
+     ],
+     "categories": [
+      {
+       "label": "Dig",
+       "rule": {
+        "category": "dig"
+       },
+       "bucketEmoji": "⛏️"
+      },
+      {
+       "label": "Do not dig",
+       "rule": {
+        "category": "do not dig"
+       },
+       "bucketEmoji": "🛡️"
+      }
+     ]
+    }
+   ],
+   "maxCategories": 2,
+   "showCounts": true,
+   "showTallyChart": false,
+   "gradeBand": "K"
+  }
+ },
+ "comparison": {
+  "componentId": "comparison-panel",
+  "evalMode": "compare",
+  "data": {
+   "title": "Excavator Parts",
+   "intro": "See how the bucket and tracks help an excavator work.",
+   "item1": {
+    "name": "Bucket",
+    "description": "The bucket scoops and carries dirt.",
+    "visualPrompt": "An excavator bucket at the end of its long arm, scooping a pile of dirt from the ground.",
+    "points": [
+     "Scoops up dirt",
+     "At arm’s end"
+    ]
+   },
+   "item2": {
+    "name": "Tracks",
+    "description": "The tracks move the excavator along.",
+    "visualPrompt": "An excavator with two continuous tracks beneath its body, rolling along the ground beside a pile of dirt.",
+    "points": [
+     "Roll along ground",
+     "Under the body"
+    ]
+   },
+   "synthesis": {
+    "mainInsight": "The bucket moves dirt, while the tracks move the excavator.",
+    "keyDifferences": [
+     "Bucket scoops dirt; tracks roll the machine.",
+     "Bucket is at the arm’s end; tracks are underneath."
+    ],
+    "keySimilarities": [
+     "Both are parts of one excavator.",
+     "Both help the excavator do its job."
+    ],
+    "whenToUse": {
+     "item1Context": "The bucket is used to scoop and carry dirt.",
+     "item2Context": "The tracks are used to move the excavator across the ground."
+    },
+    "commonMisconception": "The tracks do not scoop dirt, and the bucket does not move the whole excavator."
+   },
+   "gates": [
+    {
+     "question": "The bucket is under the excavator’s body. True or false?",
+     "correctAnswer": false,
+     "rationale": "The bucket is at the end of the arm. The tracks are underneath the excavator’s body.",
+     "unlocks": "synthesis"
+    },
+    {
+     "question": "The bucket and tracks are parts of one excavator. True or false?",
+     "correctAnswer": true,
+     "rationale": "The bucket and tracks belong to the same machine. The bucket moves dirt, and the tracks move the excavator.",
+     "unlocks": "complete"
+    }
+   ],
+   "gradeLevel": "K"
+  }
+ },
+ "groups": {
+  "componentId": "classification-sorter",
+  "evalMode": "sort",
+  "data": {
+   "title": "Sort the Excavator Parts",
+   "instructions": "Look at each part and sort it by what it does. Does it help the excavator move, or does it help it dig and lift?",
+   "categories": [
+    {
+     "id": "moves",
+     "label": "Helps It Move",
+     "description": "This part helps the excavator travel or turn."
+    },
+    {
+     "id": "works",
+     "label": "Helps It Dig or Lift",
+     "description": "This part helps the excavator reach, scoop, or lift things."
+    }
+   ],
+   "items": [
+    {
+     "id": "tracks",
+     "label": "Tracks",
+     "hint": "Think about the wide belts underneath the machine. What do they help it do?",
+     "correctCategoryId": "moves",
+     "distractorReasoning": "A student might think the tracks dig because they press into the dirt."
+    },
+    {
+     "id": "cab",
+     "label": "Cab",
+     "hint": "The driver sits here. Does it do the digging, or help the machine move?",
+     "correctCategoryId": "moves",
+     "distractorReasoning": "A student might place it with digging parts because the driver controls the digging from inside it."
+    },
+    {
+     "id": "engine",
+     "label": "Engine",
+     "hint": "The engine gives the machine power to do its jobs. Think about which group helps it travel.",
+     "correctCategoryId": "moves",
+     "distractorReasoning": "A student might think the engine belongs with digging parts because it powers the arm too."
+    },
+    {
+     "id": "boom",
+     "label": "Boom",
+     "hint": "This long part reaches out from the machine. What can it help the bucket do?",
+     "correctCategoryId": "works",
+     "distractorReasoning": "A student might think it helps the excavator move because it can swing from side to side."
+    },
+    {
+     "id": "stick",
+     "label": "Stick",
+     "hint": "This part connects the boom to the bucket and helps bring the bucket closer.",
+     "correctCategoryId": "works",
+     "distractorReasoning": "A student might think it helps the excavator travel because it moves back and forth."
+    },
+    {
+     "id": "bucket",
+     "label": "Bucket",
+     "hint": "Look at its shape. What part scoops up dirt?",
+     "correctCategoryId": "works",
+     "distractorReasoning": "A student might think it helps the excavator move because it can carry dirt from one place to another."
+    },
+    {
+     "id": "swing_turntable",
+     "label": "Swinging Turntable",
+     "hint": "This part lets the top of the excavator turn while the tracks stay in place.",
+     "correctCategoryId": "works",
+     "distractorReasoning": "A tricky part: it turns, so a student might sort it with travel parts, but it helps aim the digging arm."
+    },
+    {
+     "id": "blade",
+     "label": "Front Blade",
+     "hint": "This flat piece can push dirt and steady the excavator while it digs.",
+     "correctCategoryId": "works",
+     "distractorReasoning": "A tricky part: it pushes dirt, so a student may think it helps the machine travel; it is used for work and support, not travel."
+    }
+   ],
+   "sortingRule": "Sort each excavator part by whether it helps the machine move or helps it dig, lift, or do work.",
+   "gradeBand": "K-2",
+   "allowPartialCredit": true,
+   "intent": "Sort parts of an excavator"
+  }
+ },
+ "question": {
+  "componentId": "knowledge-check",
+  "evalMode": "recall",
+  "data": {
+   "problems": [
+    {
+     "type": "multiple_choice",
+     "id": "mc_1",
+     "difficulty": "easy",
+     "gradeLevel": "kindergarten",
+     "question": "What part of an excavator scoops dirt?",
+     "options": [
+      {
+       "id": "A",
+       "text": "Bucket",
+       "emoji": "🪣",
+       "distance": "key"
+      },
+      {
+       "id": "B",
+       "text": "Wheel",
+       "emoji": "🛞",
+       "distance": "near"
+      },
+      {
+       "id": "C",
+       "text": "Seat",
+       "emoji": "💺",
+       "distance": "far"
+      }
+     ],
+     "correctOptionId": "A",
+     "rationale": "The bucket scoops up and holds dirt. The wheels help the excavator move, and the seat is where the driver sits.",
+     "teachingNote": "Ask children to pretend to scoop sand with a small bucket, then connect that action to an excavator’s bucket.",
+     "successCriteria": [
+      "Identify the part of an excavator that scoops dirt."
+     ],
+     "subject": "SCIENCE"
+    }
+   ],
+   "problemType": "orchestrated",
+   "topic": "Excavators",
+   "gradeContext": "kindergarten students (ages 5-6) - Use clear language, relatable examples, foundational skills, and engaging visuals. Encourage exploration and basic problem-solving."
+  }
+ }
+}

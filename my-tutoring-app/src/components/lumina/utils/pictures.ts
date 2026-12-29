@@ -14,7 +14,7 @@
  */
 import { useEffect, useState } from 'react';
 import { movingFile, type MovingFile, type Moves } from '../things/moving';
-import { drawnSet, namesColour, type DrawnThing } from '../things/things';
+import { drawnSet, lessonPart, namesColour, type DrawnThing } from '../things/things';
 
 /**
  * `moving` is a drawing that animates by itself. A set shows drawings still, so a child can think; `LuminaPicture` lets one move
@@ -41,6 +41,9 @@ const WRITTEN_FOR_WAIT_MS = 6000;
 const MAX_ASK = 60;
 const API = process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:8000';
 const keyOf = (w: PictureWord) => `${w.word.trim().toLowerCase()}|${w.emoji ?? ''}|${w.exact ? 'exact' : ''}`;
+
+/** In a lesson about excavators "bucket" is the excavator's own, which `drawnSet` shows. Where the sounds of the word are the lesson, any bucket is right. */
+const partOf = (w: PictureWord) => (w.exact ? null : lessonPart(w.word));
 
 interface Ask { key: string; word: PictureWord; done: (p: StoredPicture | null) => void }
 const known = new Map<string, Promise<StoredPicture | null>>();
@@ -70,6 +73,7 @@ export function findPicture(word: PictureWord, activity = ''): Promise<StoredPic
   if (word.picture) return Promise.resolve(word.picture);
   // The set was given our own drawing of one part (":excavator/bucket"): the library's bucket for water is another thing.
   if (word.emoji?.startsWith(':') && word.emoji.includes('/')) return Promise.resolve(null);
+  if (partOf(word)) return Promise.resolve(null);
   const key = `${activity}|${keyOf(word)}`;
   let found = known.get(key);
   if (!found) {
@@ -131,7 +135,7 @@ export function usePictureSet(words: PictureWord[], prefer: PictureForm = 'photo
   }, [key]);
   if (!words.length) return { state: 'emoji' };
   if (shown?.key !== key) return { state: 'waiting' };
-  return shown.set.state === 'emoji' ? { state: 'emoji', drawn: namesColour(words.map(w => w.word)) ? null : drawnSet(words.map(w => w.emoji ?? '')) } : shown.set;
+  return shown.set.state === 'emoji' ? { state: 'emoji', drawn: namesColour(words.map(w => w.word)) ? null : drawnSet(words.map(w => w.emoji ?? ''), words.map(w => (w.exact ? undefined : w.word))) } : shown.set;
 }
 
 /** The pictures of the open item, and a first request for those of the later ones, so that they are here when those open. */
