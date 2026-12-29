@@ -40,7 +40,7 @@ const NO_BOSS = [
   'energy-cycle-engine', 'engine-explorer', 'evolution-timeline', 'excavator-arm-simulator', 'foundation-builder',
   'hydraulics-lab', 'inheritance-lab', 'lever-lab', 'machine-profile', 'media-player',
   'microscope-viewer', 'molecule-viewer', 'moon-phases-lab', 'organism-card', 'paper-airplane-designer', 'passage-studio',
-  'propulsion-timeline', 'protein-folder', 'pulley-system-builder', 'safety-lab', 'scale-comparator', 'scale-spectrum',
+  'propulsion-timeline', 'protein-folder', 'pulley-system-builder', 'safety-lab', 'scale-comparator',
   'shape-strength-tester', 'species-profile', 'story-talk', 'tape-diagram', 'vehicle-design-studio', 'wheel-axle-explorer',
 ];
 
