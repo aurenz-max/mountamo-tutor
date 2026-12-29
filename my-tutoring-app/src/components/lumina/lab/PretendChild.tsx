@@ -147,7 +147,8 @@ export function PretendChild({ sections }: { sections: Section[] }) {
         const s = host?.runtime.getSnapshot();
         if (!s?.task || !s.primitiveId) return { ok: false, reason: 'nothing open' };
         const row = LIVE_JOURNEYS[s.primitiveId as keyof typeof LIVE_JOURNEYS];
-        if (!row) { push('cannot-play', { primitiveId: s.primitiveId, reason: 'no journey row' }); return { ok: false, reason: 'no journey row' }; }
+        // Failures go back to the driver, which tries another way and logs `cannot-play` only when nothing works.
+        if (!row) return { ok: false, reason: 'no journey row' };
         const section = sectionsRef.current.find(x => x.instanceId === s.instanceId);
         const data: Record<string, any> = { ...(section?.data ?? {}), instanceId: s.instanceId };
         const ctx: JourneyContext = { data, challenge: (data.challenges ?? []).find((c: { id: string }) => c.id === s.task!.itemId) ?? null,
@@ -155,10 +156,9 @@ export function PretendChild({ sections }: { sections: Section[] }) {
         let inputs: DriverInput[];
         // A young child taps more than talks: where the item takes the answer shown as well as said, it is shown.
         try { inputs = (byHand ? row.byHandFor?.(intent === 'right' ? 'correct' : 'wrong', ctx) : null) ?? row.inputsFor(intent === 'right' ? 'correct' : 'wrong', ctx); } catch (e) {
-          push('cannot-play', { primitiveId: s.primitiveId, itemId: s.task.itemId, intent, reason: (e as Error).message });
           return { ok: false, reason: (e as Error).message };
         }
-        if (!inputs.length) { push('cannot-play', { primitiveId: s.primitiveId, itemId: s.task.itemId, intent, reason: 'the row has no input for this' }); return { ok: false, reason: 'no input' }; }
+        if (!inputs.length) return { ok: false, reason: 'the journey row has no input for this' };
         planned.current = { root: scope(s.instanceId), inputs, primitiveId: s.primitiveId, itemId: s.task.itemId };
         push('child-act', { intent, primitiveId: s.primitiveId, itemId: s.task.itemId, triesBefore: s.task.workspace?.attempts.length ?? 0, inputs,
           said: inputs.filter(x => x.type === 'answer').map(x => (x as { text: string }).text) });

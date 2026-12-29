@@ -16,6 +16,8 @@
 //     is the stand-in voice, so no voice model). Chris approves every paid run (2026-12-29): never loop it, schedule it or
 //     put it in a gate. --record keeps every /api/lumina answer of the run; --replay serves them back instead of the
 //     server, so the same lesson can be played again for free after a fix to the app (not to the agent's prompts).
+//     The replies are served in their recorded order per endpoint, so a fix that changes what the app asks makes the
+//     replay drift from the recorded lesson (12-29: a counting replay after PR 290 showed only its first activity).
 //
 // The child (--child): `mixed` (default) cycles over the items of the lesson: a wrong try then the right one; "I don't
 // know" then the right one; 12 s of silence then the right one; the right one at once. `right` always answers right.
@@ -132,7 +134,7 @@ const answer = async (intent) => {
   // "How did you know?" is open after a right answer: it has no key and no journey input, so the child explains.
   if (/no current item .*~how/.test(r.reason ?? '')) { await say('I counted them one by one'); return finish({ ok: true }); }
   const said = await finish(await play(intent, false));
-  if (!said.ok) await note('cannot-play', { intent, reason: said.reason, byHand: r.reason, state: await state() });
+  if (!said.ok) { const st = await state(); await note('cannot-play', { intent, primitiveId: st?.primitiveId, itemId: st?.itemId, reason: said.reason, byHand: r.reason }); }
   return said;
 };
 const waitFor = async (pred, ms, step = 250) => {
@@ -202,7 +204,11 @@ if (command === 'check') {
 const topic = rest.join(' ');
 // A cold dev server compiles the lab on first load, and a page that loads mid-compile can lose its chunks and never
 // open: load it once without starting a lesson (no topic runs until the page's own script does), then play.
-await fetch(`${APP}/lumina/lab/tutor-beta?warm=1`, { signal: AbortSignal.timeout(300000) }).catch(() => {});
+{
+  const html = await fetch(`${APP}/lumina/lab/tutor-beta?warm=1`, { signal: AbortSignal.timeout(300000) }).then(r => r.text()).catch(() => '');
+  // The page's scripts compile on first request too: fetch each one now, so the browser does not time out on them.
+  for (const src of new Set(html.match(/\/_next\/static\/[^"' ]+\.js/g) ?? [])) await fetch(`${APP}${src}`, { signal: AbortSignal.timeout(300000) }).catch(() => {});
+}
 const grade = flag('grade', 'preschool');
 const child = flag('child', 'mixed');
 const minutes = Number(flag('minutes', 12));
