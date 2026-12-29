@@ -16,6 +16,7 @@ import type { DriverInput } from '../../../components/live-activity/liveJourneyS
 import { validateChallengePool } from '../../../components/live-activity/adapters/adapterContract';
 import type { RhymeStudioData } from './RhymeStudio';
 import { isSentinelSafeWord, onsetOf, rimeOfWord, sessionWords, type SessionWords } from './rhymeModels';
+import { harnessRhyme } from '../../../components/live-activity/harnessWords';
 import { ASK, pairItemsFrom, pairMiss, rhymingPairs, type RhymePairItem } from './rhymePairBuild';
 
 export type RhymeMode = 'recognition' | 'identification' | 'production' | 'collection';
@@ -289,12 +290,16 @@ export const validateRhymeStudioData = (value: unknown): RhymeStudioData => ((va
 
 // ── The harness ─────────────────────────────────────────────────────────────
 
-/** The journey's spoken answers. Production and collection have no code-owned answer (R3), so the journey cannot
- *  drive them (journey-sweep baseline). */
+/** The journey's spoken answers. Production and collection have no code-owned answer (R3): the key is a rule the
+ *  decisions model judges. Where a harness has loaded the lexicon (`harnessWords.ts`: the pretend child does, the
+ *  journey sweep does not), it says a real rhyme this family has not used yet; the wrong answer is the target word.
+ *  This is the harness's word, never the key. */
 export function rhymeHarnessAnswers(item: RhymeItem): { correct: string; plainWrong: string } {
   if (item.mode === 'recognition') return { correct: item.doesRhyme ? 'yes' : 'no', plainWrong: item.doesRhyme ? 'no' : 'yes' };
   if (item.mode === 'identification') return { correct: item.answer, plainWrong: item.choices.find(c => !c.isCorrect)?.word ?? item.targetWord };
-  throw new Error(`rhyme-studio ${item.mode} has no code-owned answer to drive`);
+  const rhyme = harnessRhyme(item.targetWord, [item.targetWord, ...(item.priorAcceptedWords ?? [])]);
+  if (!rhyme) throw new Error(`rhyme-studio ${item.mode} has no code-owned answer to drive`);
+  return { correct: rhyme, plainWrong: item.targetWord };
 }
 
 /**

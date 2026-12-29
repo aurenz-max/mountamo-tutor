@@ -1,0 +1,194 @@
+{
+ "source": "pretend-child k-shapes-name 2026-12-29",
+ "primitiveId": "shape-builder",
+ "evalMode": "classify",
+ "data": {
+  "title": "Shape Match-Up",
+  "description": "Compare and group shapes that are the same kind, even when their size, color, or direction changes. Notice how a shape\u2019s sides and corners stay the same.",
+  "mode": "classify",
+  "grid": {
+   "type": "none",
+   "size": {
+    "rows": 10,
+    "columns": 10
+   },
+   "showCoordinates": false
+  },
+  "targetShape": null,
+  "preloadedShapes": [
+   {
+    "id": "s1",
+    "vertices": [
+     {
+      "x": 1,
+      "y": 2
+     },
+     {
+      "x": 3,
+      "y": 2
+     },
+     {
+      "x": 2,
+      "y": 4
+     }
+    ],
+    "name": "Triangle A",
+    "locked": true,
+    "correctCategory": "Triangles"
+   },
+   {
+    "id": "s2",
+    "vertices": [
+     {
+      "x": 6,
+      "y": 1
+     },
+     {
+      "x": 8,
+      "y": 1
+     },
+     {
+      "x": 8,
+      "y": 3
+     },
+     {
+      "x": 6,
+      "y": 3
+     }
+    ],
+    "name": "Square",
+    "locked": true,
+    "correctCategory": "Quadrilaterals"
+   },
+   {
+    "id": "s3",
+    "vertices": [
+     {
+      "x": 1,
+      "y": 6
+     },
+     {
+      "x": 4,
+      "y": 6
+     },
+     {
+      "x": 3,
+      "y": 8
+     }
+    ],
+    "name": "Triangle B",
+    "locked": true,
+    "correctCategory": "Triangles"
+   },
+   {
+    "id": "s4",
+    "vertices": [
+     {
+      "x": 6,
+      "y": 5
+     },
+     {
+      "x": 9,
+      "y": 5
+     },
+     {
+      "x": 9,
+      "y": 7
+     },
+     {
+      "x": 6,
+      "y": 7
+     }
+    ],
+    "name": "Rectangle",
+    "locked": true,
+    "correctCategory": "Quadrilaterals"
+   },
+   {
+    "id": "s5",
+    "vertices": [
+     {
+      "x": 1,
+      "y": 9
+     },
+     {
+      "x": 2,
+      "y": 8
+     },
+     {
+      "x": 3,
+      "y": 8
+     },
+     {
+      "x": 4,
+      "y": 9
+     },
+     {
+      "x": 3,
+      "y": 10
+     },
+     {
+      "x": 2,
+      "y": 10
+     }
+    ],
+    "name": "Six-sided shape",
+    "locked": true,
+    "correctCategory": "Pentagons & More"
+   }
+  ],
+  "challenges": [
+   {
+    "id": "c1",
+    "type": "classify",
+    "instruction": "Let\u2019s count the sides. Put the 3-sided shapes together!",
+    "targetProperties": {
+     "sides": 3
+    },
+    "hint": "Touch each shape and count its sides, even if it is turned a different way.",
+    "narration": "Some shapes point up and some point another way. Let\u2019s find the ones with three sides.",
+    "showTargetGhost": false,
+    "showSideCountBadge": false,
+    "supportTier": "medium"
+   },
+   {
+    "id": "c2",
+    "type": "classify",
+    "instruction": "Find the shapes with 4 sides. They belong together, even if one is longer or turned.",
+    "targetProperties": {
+     "sides": 4
+    },
+    "hint": "Count the sides and corners around each shape. Which ones have four?",
+    "narration": "A square and a rectangle can look different, but both have four sides. Can you group them?",
+    "showTargetGhost": false,
+    "showSideCountBadge": false,
+    "supportTier": "medium"
+   },
+   {
+    "id": "c3",
+    "type": "classify",
+    "instruction": "Now sort every shape into a group: 3 sides, 4 sides, or 5 or more sides.",
+    "targetProperties": {},
+    "hint": "Start at one corner and count all the way around. Look closely at the shape, not its size or direction.",
+    "narration": "Let\u2019s sort all the shapes by how many sides they have. Shapes can be different sizes and still have the same number of sides.",
+    "showTargetGhost": false,
+    "showSideCountBadge": false,
+    "supportTier": "medium"
+   }
+  ],
+  "tools": {
+   "ruler": false,
+   "protractor": false,
+   "symmetryLine": false,
+   "parallelMarker": false
+  },
+  "classificationCategories": [
+   "Triangles",
+   "Quadrilaterals",
+   "Pentagons & More"
+  ],
+  "imagePrompt": "Bright, friendly kindergarten geometry workspace with colorful triangles, squares, rectangles, and a six-sided polygon arranged clearly for sorting; simple shapes with varied sizes and orientations.",
+  "gradeBand": "K-2",
+  "__instanceId": "beta-2-shape-builder"
+ }
+}
