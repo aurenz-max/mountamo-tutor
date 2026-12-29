@@ -393,7 +393,7 @@ const KnowledgeCheckJudged: React.FC<JudgedProps> = ({
   /** Every picture on the menu is drawn, or none is. A question about colour keeps its emoji. */
   const menuArt = (item: KnowledgeCheckItem) => {
     const options = item.options ?? [];
-    return namesColour([item.prompt, ...options.map(o => o.text)]) ? null : drawnSet(options.map(o => o.emoji ?? ''));
+    return namesColour([item.prompt, ...options.map(o => o.text)]) ? null : drawnSet(options.map(o => o.emoji ?? ''), options.map(o => o.text));
   };
 
   const menuCard = (

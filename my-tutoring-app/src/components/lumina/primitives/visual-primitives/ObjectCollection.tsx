@@ -30,7 +30,7 @@ export const ObjectCollection: React.FC<ObjectCollectionProps> = ({ data }) => {
     scattered: 'flex flex-wrap gap-6 justify-center items-center'
   };
 
-  const art = namesColour(items.flatMap((i) => [i.name, ...(i.attributes ?? [])])) ? null : drawnSet(items.map((i) => i.icon || '●'));
+  const art = namesColour(items.flatMap((i) => [i.name, ...(i.attributes ?? [])])) ? null : drawnSet(items.map((i) => i.icon || '●'), items.map((i) => i.name));
 
   const renderObjects = (item: ObjectItem) => {
     const objects = [];
