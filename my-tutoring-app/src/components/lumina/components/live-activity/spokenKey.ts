@@ -29,6 +29,9 @@ export interface SpokenKey {
 const quoted = (words: readonly string[]) => words.map(word => `"${word}"`).join(', ');
 const clause = (s?: string) => (s?.trim() ? ` ${s.trim()}` : '');
 
+/** Sounds one after another ("/k/ /ă/ /t/"), which no transcript writes that way. */
+const soundsInTurn = (answer: string) => (answer.match(/\/[^\s/]{1,4}\//g)?.length ?? 0) > 1;
+
 /** The sentence the tutor judges with: the answer, what else counts, and what does not. */
 export function spokenKeyText(key: SpokenKey): string {
   const tail = `${clause(key.acceptRule)}${clause(key.signatureError)}`;
@@ -42,7 +45,9 @@ export function spokenKeyText(key: SpokenKey): string {
   const also = key.alsoAccept.length ? ` (also accept ${quoted(key.alsoAccept)})` : '';
   const menu = key.menu?.length
     ? ` The learner chooses one word from ${quoted(key.menu)}; any other word does not answer the question.` : '';
-  return `"${key.answer}"${also}.${menu}${tail}`;
+  const sounds = soundsInTurn(key.answer) ? ' The answer is these separate letter sounds said in turn. The transcript cannot write a sound, so it may '
+    + 'show them as letters or short bits ("k a t", "kuh, ah, tuh"): the right sounds in the right order are right.' : '';
+  return `"${key.answer}"${also}.${sounds}${menu}${tail}`;
 }
 
 /** Lowercase word tokens, punctuation dropped. */

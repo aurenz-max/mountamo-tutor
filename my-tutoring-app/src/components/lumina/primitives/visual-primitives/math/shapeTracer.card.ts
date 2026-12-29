@@ -31,7 +31,7 @@ export const shapeTracerCard = defineCard<ShapeTracerMiss>({
   // Every mode publishes levers (`shapeTracerLevers.ts`).
   modes: {
     trace: { ...TAPPED, misses: CORNER_MISSES,
-      moves: 'taps the corners on the canvas one after another (Undo takes back the last); the shape closes on the last one' },
+      moves: 'taps the corners (on a round shape, the dots on its edge) one after another (Undo takes back the last); the shape closes on the last one' },
     connect_dots: { ...TAPPED, misses: DOT_MISSES,
       moves: 'taps the numbered dots in number order, starting at 1 (Undo takes back the last); the shape appears when every dot is joined' },
     complete: { ...TAPPED, misses: CORNER_MISSES,

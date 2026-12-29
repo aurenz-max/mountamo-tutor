@@ -248,6 +248,18 @@ it('a timed-out reading that then succeeds commits the verdict', async () => {
   expect(s.observer.pending).toBe(false);
 });
 
+it('asks once more when the server itself says the model was too slow (kindergarten phonics, 2026-12-29)', async () => {
+  const slow = { ...success, verdict: 'none', transition: 'none', accepted: false, reason: 'timeout' } as unknown as DialogueDecision;
+  const s = setup(true); let calls = 0;
+  s.classify.mockImplementation(async () => (++calls === 1 ? slow : { ...success, verdictConfidence: .99 }));
+  s.turn(); await settle(); await settle();
+  expect(s.execute).toHaveBeenCalledOnce();
+  const never = setup(true);
+  never.classify.mockImplementation(async () => slow);
+  never.turn(); await settle(); await settle();
+  expect(never.classify).toHaveBeenCalledTimes(2);
+});
+
 // 2026-10-17 knowledge-check (library): the learner spoke twice, the tutor affirmed, and nothing recorded. The reading
 // was keyed to one utterance, one revision and one exchange; the item was the thing to judge.
 const withPending = (s: ReturnType<typeof setup>, id: string, revision = s.state.revision + 1) => s.replace({ ...s.state, revision,

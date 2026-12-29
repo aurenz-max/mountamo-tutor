@@ -97,6 +97,12 @@ export function nextTraceCorner(n: number, tapped: readonly number[], free: bool
   return (last + step + n) % n;
 }
 
+/** What a point on this outline is called. A round shape is traced through dots on its edge: it has no corners, and Pip must never say
+ *  it does ("the circle's eight corners", 2026-12-29). */
+const ROUND = new Set(['circle', 'oval', 'ellipse', 'semicircle']);
+export const pointWord = (c: ShapeTracerChallenge): 'corner' | 'dot' =>
+  ((c.type === 'trace' || c.type === 'complete') && ROUND.has(String(c.targetShape).trim().toLowerCase()) ? 'dot' : 'corner');
+
 /**
  * The instruction, plus what the screen states as part of the ask: a drawing's clue (it IS the task, and a
  * pre-reader hears it from the tutor), and a trace's corner numbers when its tier shows them (the numbered order is
@@ -106,7 +112,7 @@ export function shapeTask(challenge: ShapeTracerChallenge): string {
   const n = challenge.tracePath?.length ?? 0;
   const extra = challenge.type === 'draw-from-description' && challenge.description ? ` Clue: ${challenge.description}`
     : challenge.type === 'trace' && tierGuides(challenge).orderNumbers && n
-      ? ` The corners are numbered ${Array.from({ length: n }, (_, i) => i + 1).join(', ')}.` : '';
+      ? ` The ${pointWord(challenge)}s are numbered ${Array.from({ length: n }, (_, i) => i + 1).join(', ')}.` : '';
   return challenge.instruction + extra;
 }
 
@@ -126,7 +132,7 @@ export interface ShapeTracerView {
   propertyReminder: boolean;
 }
 
-const corners = (n: number) => `${n} corner${n === 1 ? '' : 's'}`;
+const corners = (n: number, word = 'corner') => `${n} ${word}${n === 1 ? '' : 's'}`;
 const labelOf = (c: ShapeTracerChallenge, i: number) => c.dots?.[i]?.label ?? String(i + 1);
 
 /**
@@ -135,13 +141,14 @@ const labelOf = (c: ShapeTracerChallenge, i: number) => c.dots?.[i]?.label ?? St
  */
 export function describeShapeWork(c: ShapeTracerChallenge, view: ShapeTracerView, wrongDot?: number): string {
   const refused = view.refused ? '; the last tap was not the next one, so it was not drawn' : '';
+  const point = pointWord(c);
   switch (c.type) {
     case 'trace': {
       const n = c.tracePath?.length ?? 0;
-      if (view.complete) return `Traced all ${corners(n)}; the shape is closed`;
-      const so = view.tapped.length ? `Tapped ${view.tapped.length} of ${n} corners in turn` : 'No corner tapped yet';
+      if (view.complete) return `Traced all ${corners(n, point)}; the shape is closed`;
+      const so = view.tapped.length ? `Tapped ${view.tapped.length} of ${n} ${point}s in turn` : `No ${point} tapped yet`;
       if (wrongDot !== undefined) {
-        const which = view.guides.orderNumbers ? `corner ${wrongDot + 1}` : 'a corner out of turn';
+        const which = view.guides.orderNumbers ? `${point} ${wrongDot + 1}` : `a ${point} out of turn`;
         return `${view.tapped.length ? `${so}, then tapped` : 'Tapped'} ${which}`;
       }
       return so + refused;
@@ -149,8 +156,8 @@ export function describeShapeWork(c: ShapeTracerChallenge, view: ShapeTracerView
     case 'complete': {
       const n = c.remainingVertices?.length ?? 0;
       if (view.complete) return 'Finished the shape; it is closed';
-      const so = view.tapped.length ? `Tapped ${view.tapped.length} of ${n} open corners in turn` : 'No open corner tapped yet';
-      if (wrongDot !== undefined) return `${view.tapped.length ? `${so}, then tapped` : 'Tapped'} an open corner out of turn`;
+      const so = view.tapped.length ? `Tapped ${view.tapped.length} of ${n} open ${point}s in turn` : `No open ${point} tapped yet`;
+      if (wrongDot !== undefined) return `${view.tapped.length ? `${so}, then tapped` : 'Tapped'} an open ${point} out of turn`;
       return so + refused;
     }
     case 'draw-from-description':
@@ -202,12 +209,13 @@ export function workspaceScene(c: ShapeTracerChallenge, view: ShapeTracerView): 
   const g = view.guides;
   if (c.type === 'trace') {
     drawn.shape = c.targetShape;
-    drawn.corners = c.tracePath?.length ?? 0;
+    if (pointWord(c) === 'dot') { drawn.dotsOnItsEdge = c.tracePath?.length ?? 0; drawn.corners = 'none: this shape is round, so its points are dots, never corners'; }
+    else drawn.corners = c.tracePath?.length ?? 0;
     drawn.dottedOutline = shown(g.guidePath);
     drawn.orderNumbers = shown(g.orderNumbers);
     drawn.nextDotGlow = shown(g.nextCue);
     // The card's moves say how to tap; a free trace (no numbers, no glow) also starts anywhere and goes either way.
-    if (freeTrace(c)) drawn.howToAnswer = 'any corner may start, and the outline may go either way round';
+    if (freeTrace(c)) drawn.howToAnswer = `any ${pointWord(c)} may start, and the outline may go either way round`;
   } else if (c.type === 'complete') {
     drawn.shape = c.targetShape;
     drawn.sidesAlreadyDrawn = c.drawnSides?.length ?? 0;

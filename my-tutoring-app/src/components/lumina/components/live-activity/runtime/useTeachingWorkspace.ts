@@ -18,7 +18,7 @@ import { pinAllowsMissFromWords } from '../pinnedModes';
 import { taskLine, type ExecutableAffordance, type RuntimeMount, type WorkspaceLever } from './contract';
 import { viewAffordances } from './viewControl';
 import { latestLearnerClip } from '../../../utils/learnerClip';
-import { directedSpokenReply, HEARD_WAIT_MS, withHearing, DIRECTED_REPLY_TIMEOUT_MS, JUDGE_WAIT_MS, LINE_MOST_MS, NO_VOICE_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
+import { DIRECTED_LAST_FALLBACK, directedSpokenReply, HEARD_WAIT_MS, withHearing, DIRECTED_REPLY_TIMEOUT_MS, JUDGE_WAIT_MS, LINE_MOST_MS, NO_VOICE_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
 import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
 
 export interface TeachingItem {
@@ -607,7 +607,9 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     void Promise.race([listened?.hearing, new Promise(r => setTimeout(r, listened?.hearing ? HEARD_WAIT_MS : 0))])
       .then(() => directedSpokenReply({ task: i.task, heard: speech ? withHearing(speech.text, listened?.heard) : '', last, how, ...(i.expectedAnswer !== undefined ? { expectedAnswer: String(i.expectedAnswer) } : {}) }, abort.signal))
       .then(async line => {
-        if (directedReply.current !== abort || !here() || (!last && (abort.signal.aborted || pendingSpeech.current?.id !== speech?.id))) return;
+        // A reply that took too long still comes here, as the line that asks to hear it again: one slow reply left a question nobody could
+        // answer, asked every half minute until the lesson was stopped (2026-12-29).
+        if (directedReply.current !== abort || !here() || (!last && pendingSpeech.current?.id !== speech?.id)) return;
         runtime?.trace.record({ stage: 'learner_response', status: 'context', reason: 'The lesson director wrote the reply; the dialogue observer judges it.',
           input: { utterance: speech?.text ?? null, reply: line, tries: on.tries, last } });
         aiRef.current.sendText("(Pip's reply to the child's answer)", { say: line, interrupt: true, author: 'host' });
@@ -621,10 +623,12 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
         runtime?.trace.record({ stage: 'learner_response', status: 'moved_on', reason: credited ? 'The answer was credited and nothing had moved on.'
           : how ? 'Any answer ends "how did you know?".' : speech ? 'The last try on this question.' : 'The child stayed silent.', input: { itemId: i.id, tries: on.tries } });
         // The answer that ended it stays on the record as one that was not credited.
-        if (!credited && !how && speech && pendingSpeech.current?.id === speech.id) session.submit(speech.id, speech.text, 'speech', false, true, line);
+        // With no reply from the director nobody judged it, so nothing is recorded as wrong.
+        if (!credited && !how && line !== DIRECTED_LAST_FALLBACK && speech && pendingSpeech.current?.id === speech.id) session.submit(speech.id, speech.text, 'speech', false, true, line);
         stepOn(credited);
       })
-      .finally(() => clearTimeout(timer));
+      // However this request ended, the question listens for silence again unless a newer answer has taken over.
+      .finally(() => { clearTimeout(timer); if (directedReply.current === abort) on.replied = true; });
   };
   // A spoken question under the director, and nobody is talking.
   const spokenOpen = !!ai.directed && active && state.phase === 'working' && currentItem().response === 'speech' && !currentItem().acceptsGesture;
@@ -634,7 +638,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     const timer = setInterval(() => {
       const on = askedNow(), w = latest.current.workspace.current;
       if (suspended.current || !activeRef.current || on.closing || !on.replied || !isReady(w) || w?.teaching || aiRef.current.sharedVoiceTurns?.isVoiceActive()) { since = Date.now(); return; }
-      if (Date.now() - since < SPOKEN_SILENCE_MS) return;
+      if (Date.now() - since < (on.quiet ? SPOKEN_SILENCE_MS : SPOKEN_ASK_AGAIN_MS)) return;
       since = Date.now();
       const task = runtime?.getSnapshot().task;
       if (!on.quiet++ && !session.getSnapshot().explain && task) aiRef.current.sendText('(the task again)', { ...taskLine(task), author: 'host' });
