@@ -11,8 +11,8 @@
  */
 
 import { preReaderFaces, readerFaces } from './cardFaces';
+import { realPartsRule } from '../pictures/realParts';
 import { thingsWithParts } from '../../things/lessonThings';
-import { viewedThing } from '../../things/views';
 import { SHOW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ConceptCardData } from "../../types";
@@ -55,9 +55,8 @@ export const generateConceptCards = async (
   // The things this lesson is about that we have drawn in parts, so a card about a part names a real one and shows it.
   const things = thingsWithParts(topic, [objectiveText ?? '', ctx.intent ?? '']);
   const partRules = things.length ? `
-
-OUR DRAWINGS: ${things.map(({ thing }) => `we have drawn the ${thing.replace(/-/g, ' ')} with these parts: ${viewedThing(thing)?.views.parts?.labels.map(l => (l.tells ? `${l.name} (${l.tells})` : l.name)).join(', ')}`).join('; ')}.
-When a card is about a part of it, title the card with exactly that part's name, and only the parts listed exist (an excavator with tracks has no wheels).` : '';
+${realPartsRule(things)}
+When a card is about a part of it, title the card with exactly that part's name.` : '';
   const objectiveVerb = ctx.objective.verb;
   const objectiveContext = objectiveText
     ? `\n\n🎯 LEARNING OBJECTIVE: "${objectiveText}"
