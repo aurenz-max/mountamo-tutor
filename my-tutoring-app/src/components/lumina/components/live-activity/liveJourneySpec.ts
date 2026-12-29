@@ -23,6 +23,7 @@ import type { SupportArtifact } from './runtime/contract';
 import type { LivePrimitiveId } from './activityContract';
 import { classificationSorterBoss } from '../../primitives/visual-primitives/biology/classificationSorter.boss';
 import { comparisonPanelBoss } from '../../primitives/comparisonPanel.boss';
+import { foundationExplorerBoss } from '../../primitives/foundationExplorer.boss';
 import { conceptCardGridBoss } from '../../primitives/conceptCardGrid.boss';
 import type { Boss } from './boss';
 import { diWordProblemSetupBoss } from '../../primitives/visual-primitives/direct-instruction/diWordProblemSetup.boss';
@@ -487,6 +488,7 @@ export const LIVE_JOURNEYS: Record<LivePrimitiveId, LiveJourney> = {
   'habitat-diorama': bossJourney(habitatDioramaBoss),
   'classification-sorter': bossJourney(classificationSorterBoss),
   'comparison-panel': bossJourney(comparisonPanelBoss),
+  'foundation-explorer': bossJourney(foundationExplorerBoss),
   'concept-card-grid': bossJourney(conceptCardGridBoss),
   'cell-builder': bossJourney(cellBuilderBoss),
   'body-workshop': bossJourney(bodyWorkshopBoss),

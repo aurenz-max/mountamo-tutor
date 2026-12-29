@@ -1,0 +1,97 @@
+{
+ "source": "qa/lesson-coverage/replicate-2026-09-05-postfix/phonics-3 (foundation-explorer section)",
+ "primitiveId": "foundation-explorer",
+ "evalMode": "self_check",
+ "data": {
+  "objectiveId": "obj1",
+  "objectiveText": "Letter-Sound Group 3: g, o, u, l, f, b\n\n**New Sounds Introduced:**\n/g/, /ŏ/, /ŭ/, /l/, /f/, /b/\n\n**Full Practice Set (Cumulative):**\ns, a, t, i, p, n, c, k, e, h, r, m, d, g, o, u, l, f, b\n\n**Focus:** Introduce the new sounds while reviewing all 13 previous sounds. Practice problems must pull from the full 19-letter cumulative list.",
+  "objectiveVerb": "identify",
+  "diagram": {
+   "description": "An educational phonics chart with three colorful letter cards: G with a gift, O with an octopus, and B with a ball.",
+   "imagePrompt": "Clean educational schematic diagram for kindergarten phonics: three large colorful flashcards arranged horizontally on a soft blue background. Left card has an emerald green letter G and a cheerful gift box. Middle card has an amber letter O and a friendly octopus. Right card has a bright blue letter B and a bouncing soccer ball. Clear bold letters, clean outlines, simple cartoon educational style.",
+   "style": "schematic"
+  },
+  "concepts": [
+   {
+    "id": "letter-g",
+    "name": "Letter G",
+    "briefDefinition": "Letter G makes the /g/ sound like in gift.",
+    "diagramHighlight": "The green card showing the letter G and a gift",
+    "inContext": {
+     "scenario": "You get a surprise present on your birthday.",
+     "whereToFind": "Gift starts with the /g/ sound made by G."
+    },
+    "selfCheck": {
+     "prompt": "Which thing starts with the /g/ sound?",
+     "options": [
+      "A gift",
+      "A sun",
+      "A cat"
+     ],
+     "correctIndex": 0,
+     "hint": "Listen for the /g/ sound at the start, like gorilla.",
+     "optionEmojis": [
+      "🎁",
+      "☀️",
+      "🐱"
+     ]
+    },
+    "color": "#10B981"
+   },
+   {
+    "id": "letter-o",
+    "name": "Letter O",
+    "briefDefinition": "Letter O makes the /ŏ/ sound like in octopus.",
+    "diagramHighlight": "The amber card showing the round letter O and an octopus",
+    "inContext": {
+     "scenario": "A friendly animal with eight arms swims in ocean water.",
+     "whereToFind": "Octopus starts with the /ŏ/ sound made by O."
+    },
+    "selfCheck": {
+     "prompt": "Which thing starts with the /ŏ/ sound?",
+     "options": [
+      "A dog",
+      "An octopus",
+      "A frog"
+     ],
+     "correctIndex": 1,
+     "hint": "Listen for the sound at the beginning of otter.",
+     "optionEmojis": [
+      "🐶",
+      "🐙",
+      "🐸"
+     ]
+    },
+    "color": "#F59E0B"
+   },
+   {
+    "id": "letter-b",
+    "name": "Letter B",
+    "briefDefinition": "Letter B makes the /b/ sound like in ball.",
+    "diagramHighlight": "The blue card showing the tall letter B and a ball",
+    "inContext": {
+     "scenario": "You kick a round toy across the playground grass.",
+     "whereToFind": "Ball starts with the /b/ sound made by B."
+    },
+    "selfCheck": {
+     "prompt": "Which thing starts with the /b/ sound?",
+     "options": [
+      "A hat",
+      "A pig",
+      "A ball"
+     ],
+     "correctIndex": 2,
+     "hint": "Listen for the /b/ sound like bat and bear.",
+     "optionEmojis": [
+      "🧢",
+      "🐷",
+      "⚽"
+     ]
+    },
+    "color": "#3B82F6"
+   }
+  ],
+  "themeColor": "#8B5CF6",
+  "gradeLevel": "K"
+ }
+}

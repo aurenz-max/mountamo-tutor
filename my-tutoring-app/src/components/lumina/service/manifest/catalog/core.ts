@@ -18,6 +18,7 @@ import { practiceStudioCard } from '../../../primitives/visual-primitives/core/p
 import { agentCanvasCard } from '../../../primitives/visual-primitives/core/agent-canvas/agentCanvas.card';
 import { timelineExplorerCard } from '../../../primitives/visual-primitives/core/timelineExplorer.card';
 import { howItWorksCard } from '../../../primitives/visual-primitives/core/howItWorks.card';
+import { foundationExplorerCard } from '../../../primitives/foundationExplorer.card';
 import { comparisonPanelCard } from '../../../primitives/comparisonPanel.card';
 import { conceptCardGridCard } from '../../../primitives/conceptCardGrid.card';
 import { digitalSkillsSimCard } from '../../../primitives/visual-primitives/core/digitalSkillsSim.card';
@@ -137,97 +138,13 @@ export const CORE_CATALOG: ComponentDefinition[] = [
     id: 'foundation-explorer',
     description: 'Objective-driven concept exploration with clear diagrams, definitions, and self-checks. Shows a central diagram with multiple labeled concepts that students explore one at a time. Self-check questions match the learning objective verb (IDENTIFY, EXPLAIN, APPLY). BEST for IDENTIFY objectives where students need to learn foundational vocabulary and recognize key parts/components of a system. Use when introducing 2-4 core concepts that students must master before deeper learning.',
     constraints: 'Best for IDENTIFY and EXPLAIN objectives. Requires 2-4 foundational concepts with clear visual representations. Works across all subjects: science (parts of a cell), engineering (parts of a lever), language arts (parts of a sentence), math (components of an equation). Always connects to a specific learning objective from the curator brief.',
-    affordances: { representation: ['pictorial', 'symbolic'], reader: 'none', answers: ['tap'], role: 'introduce', minutes: 4 },
+    affordances: { representation: ['pictorial', 'symbolic'], reader: 'none', answers: ['tap', 'spoken'], role: 'introduce', minutes: 4 },
     supportsEvaluation: true,
-    tutoring: {
-      taskDescription:
-        'Guide the student through objective-driven concept exploration. '
-        + 'Objective: "{{objectiveText}}" (verb: {{objectiveVerb}}). '
-        + 'The student explores {{totalConcepts}} foundational concepts on one picture, one at a time, '
-        + 'each ending in a self-check. When the activity opens, teach "{{selectedConceptName}}" in your own '
-        + 'short words, naming the part of the picture, and ask one question the child answers by pointing. '
-        + 'Currently viewing: "{{selectedConceptName}}". '
-        + 'Progress: {{completedCount}} of {{totalConcepts}} concepts explored.',
-      contextKeys: [
-        'objectiveText', 'objectiveVerb',
-        'selectedConceptName', 'completedCount', 'totalConcepts',
-        'allCompleted',
-      ],
-      scaffoldingLevels: {
-        level1:
-          '"Picture {{selectedConceptName}} in your head for a second — where would you expect to see it in the diagram? Point roughly and I\'ll tell you if you\'re warm."',
-        level2:
-          '"Here\'s the key idea about {{selectedConceptName}} in one breath, then a question back to you: <one-sentence teaching insight>. '
-          + 'Now — how do you think it connects to the other concepts you\'ve explored?"',
-        level3:
-          '"Let\'s reason it out together. {{selectedConceptName}} does <what it does> — the reason that matters is <why>. '
-          + 'A real-world version: <concrete example>. Given that, take a swing at the self-check — I\'ll steer, not solve."',
-      },
-      commonStruggles: [
-        { pattern: 'Student clicks "I understand" without engaging the self-check', response: 'Warmly ask them the self-check question yourself before they move on — understanding sticks when they say it back in their own words.' },
-        { pattern: 'Student stays on one concept without exploring others', response: 'Celebrate what they got, then tease the next concept with a hook ("the next one is what actually makes this work…").' },
-        { pattern: 'Student skips the "In Context" real-world example', response: 'Offer your own quick real-world example unprompted — make the abstract concept concrete before they ask.' },
-        { pattern: 'Student struggles with the self-check question', response: 'Do NOT give the answer. Narrow the question, offer a smaller sub-question, or point at the diagram detail that unlocks it.' },
-      ],
-      aiDirectives: [
-        {
-          title: 'PRE-READER READ-ALOUD (kindergarten)',
-          instruction:
-            'For a pre-reader (kindergarten) the child CANNOT read any of the concept text or the self-check. '
-            + 'When the child taps "Read to me" ([CONCEPT_READ_ALOUD] or [SELFCHECK_READ_ALOUD]), they asked: read what the message gives you, slowly. '
-            + 'Otherwise never read the concept text out: teach it in your own short words and ask one pointing question. '
-            + 'For the self-check, say the question and each choice short, then ask which picture they want to tap. '
-            + 'Never say or hint which option is correct. '
-            + 'When you receive [SELFCHECK_RETRY], give ONE warm spoken hint that narrows it down without revealing the answer, and invite them to tap another picture.',
-        },
-        {
-          title: 'CONCEPT EXPLORATION WALKTHROUGH',
-          instruction:
-            'When the activity opens or you receive [CONCEPT_SELECTED], teach, then check: teach the concept in one or two short '
-            + 'sentences of your own while naming its part of the picture (never read the definition out), then ask ONE question the child answers by pointing at the '
-            + 'picture or with a word or two ("Where do you think the toys get made?"), not the self-check question. Wait, '
-            + 'then build on the answer with one short line of why.',
-        },
-        {
-          title: 'SELF-CHECK GUIDANCE',
-          instruction:
-            'Each concept ends in a quick multiple-choice self-check the student answers on-screen. '
-            + 'When you receive [HINT_REQUESTED] (the student either asked for a hint or picked a wrong option), '
-            + 'narrow the choice down — point at the definition or the diagram detail that rules an option out — '
-            + 'but NEVER name the correct answer. '
-            + 'When you receive [CONCEPT_COMPLETED], say yes in one short happy line. Do not preview the next concept. '
-            + 'Keep feedback to 1-2 sentences.',
-        },
-        {
-          title: 'SESSION COMPLETION',
-          instruction:
-            'When you receive [ALL_COMPLETE], celebrate the student finishing all concepts. '
-            + 'One short happy sentence, no recap.',
-        },
-      ],
-      studentPrompts: [
-        {
-          kind: 'explain',
-          label: 'Explain {{selectedConceptName}}',
-          prompt: 'Can you explain "{{selectedConceptName}}" to me in a simple way?',
-        },
-        { kind: 'hint', label: "I'm stuck on the self-check", hintLevel: 1 },
-        { kind: 'hint', label: 'Give me a bigger hint', hintLevel: 2 },
-        {
-          kind: 'check',
-          label: 'How does this fit the goal?',
-          prompt:
-            'How does {{selectedConceptName}} connect to the objective "{{objectiveText}}"?',
-        },
-        {
-          kind: 'advance',
-          label: 'What should I explore next?',
-          prompt:
-            "I've explored {{completedCount}} of {{totalConcepts}} concepts. Which one should I look at next?",
-          showWhen: { key: 'allCompleted', equals: false },
-        },
-      ],
-    },
+    evalModes: [
+      { evalMode: 'self_check', label: 'Meet each part, then a quick question', beta: 1.5, scaffoldingMode: 1, challengeTypes: ['self_check'],
+        description: 'Each concept is taught on the picture, then checked with one question the child taps or says.' },
+    ],
+    ...bossEntry(foundationExplorerCard),
   },
   {
     id: 'fast-fact',
