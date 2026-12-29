@@ -25,6 +25,8 @@ const moves = 'may tap the speaker to hear the question again';
 
 export const interactiveBookCard = defineCard<InteractiveBookMiss | SpokenInteractiveBookMiss>({
   id: 'interactive-book',
+  // Reading print is the task here: the print check leaves its asks alone.
+  readingTask: true,
   grades: ['Kindergarten', 'Grade 1', 'Grade 2'],
   modes: {
     'find-feature': { ...TAP_ONE, moves, misses: INTERACTIVE_BOOK_MISSES['find-feature'] },

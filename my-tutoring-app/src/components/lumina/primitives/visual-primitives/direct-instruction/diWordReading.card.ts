@@ -11,6 +11,8 @@ const MIXED = ['letter_name', 'sounds_no_word', 'read_backwards', 'similar_word'
 
 export const diWordReadingCard = defineCard<SpokenWordReadingMiss>({
   id: 'di-word-reading',
+  // Reading print is the task here: the print check leaves its asks alone.
+  readingTask: true,
   grades: ['Kindergarten', 'Grade 1'],
   // The spoken read's known wrong answers (`diWordReadingSpokenMisses`). A decodable word is never named
   // `similar_word`, and a sight word never a position miss.

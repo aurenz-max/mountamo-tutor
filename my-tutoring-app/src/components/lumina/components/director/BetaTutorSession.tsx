@@ -30,7 +30,9 @@ import {
 import type { LessonObjective } from '../../service/manifest/flattenManifest';
 import { OrderedSection } from '../ManifestOrderRenderer';
 import { useLessonWorkspace } from '../live-activity/LessonWorkspace';
-import { lessonPrimitiveContext, workspaceBinding } from '../live-activity/lessonWorkspacePlan';
+import { lessonPrimitiveContext, printProblemsOf, workspaceBinding } from '../live-activity/lessonWorkspacePlan';
+import { buildLearnerProfile, childLine, type LearnerProfile } from '../../service/learner/profile';
+import type { ChildReading } from '../../service/learner/printCheck';
 import { isLivePrimitive } from '../live-activity/activityContract';
 import { PipCharacter } from '../PipCharacter';
 import { thingsWithParts } from '../../things/lessonThings';
@@ -106,11 +108,13 @@ export const BetaTutorSession: React.FC<{
   /** The planner's activities for the whole lesson, on their way (`service/director/beta/lessonPlan.ts`). */
   plan?: Promise<ExhibitManifest | null>;
   learningObservations?: SignedLearningObservations | null;
+  /** What this child can do, from their records (`service/learner/profile.ts`). Absent: the grade's default. */
+  learner?: Promise<LearnerProfile>;
   /** Adds a built piece to the lesson, so the providers (evaluation, workspace, tutor context) know it. */
   onPiece: (section: OrderedComponent, item: ManifestItem) => void;
   onDetailItemClick?: (item: string) => void;
   onFinished?: () => void;
-}> = ({ sections, topic, gradeLevel, subject, brief, objectives, plan, learningObservations, onPiece, onDetailItemClick, onFinished }) => {
+}> = ({ sections, topic, gradeLevel, subject, brief, objectives, plan, learningObservations, learner, onPiece, onDetailItemClick, onFinished }) => {
   const ai = useLuminaAIContext();
   const evaluation = useEvaluationContext();
   const workspace = useLessonWorkspace();
@@ -130,6 +134,17 @@ export const BetaTutorSession: React.FC<{
   const remember = (line: string) => { recent.current = [...recent.current, line].slice(-10); };
   const log = (event: string, fields: Record<string, unknown> = {}) =>
     aiRef.current.sendActivityMessage({ type: 'director_event', event: `beta-${event}`, activityId: shownRef.current, ...fields });
+
+  // ── The child: what they can do, from their records, checked against every piece before it is shown ──
+  const learnerRef = useRef<Promise<LearnerProfile> | null>(null);
+  const profileNow = useRef<LearnerProfile | null>(null);
+  const learnerOf = () => (learnerRef.current ??= (learner ?? Promise.resolve(buildLearnerProfile({ grade: gradeLevel })))
+    .catch(() => buildLearnerProfile({ grade: gradeLevel }))
+    .then(p => { profileNow.current = p; log('learner', { reads: p.reads, from: p.readsFrom, printable: p.printable, seen: p.seen, because: p.because }); return p; }));
+  const readingOf = (p: LearnerProfile): ChildReading => ({ reads: p.reads, says: childLine(p) });
+  const childReading = (): ChildReading | undefined => (profileNow.current ? readingOf(profileNow.current) : undefined);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  useEffect(() => { void learnerOf(); }, []);
   const shownRef = useRef<string | null>(null);
   useEffect(() => logDirectorAsks(log), []); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -207,7 +222,7 @@ export const BetaTutorSession: React.FC<{
     reopen: () => workspaceRef.current?.learnerProgress('retry', true),
     answered: (right, what) => { reaction.owed(); did.current.push(`${right ? 'right' : 'wrong'}: ${what.replace(/^\[[^\]]*\]\s*/, '').slice(0, 160)}`); childActed(); },
     stop: () => struggled.current?.(),
-    gradeLevel, recent: () => recent.current, log,
+    gradeLevel, child: childReading, recent: () => recent.current, log,
     // Once the piece is finished only the answer that finished it is still spoken to; its closing notes are not the lesson's.
     say: (line, still, answer) => say(line, () => still() && (answer || finishedPiece.current !== shownRef.current), answer),
   });
@@ -340,13 +355,16 @@ export const BetaTutorSession: React.FC<{
     const cut = onePiece(section.data);
     if (cut !== section.data && isLivePrimitive(section.componentId) && binds(cut)) section = { ...section, data: cut };
     if (isLivePrimitive(section.componentId) && !binds(section.data)) { log('unheard', { piece: instanceId }); return null; }
+    // A child who cannot read yet never has to read print to do it: the next piece in the plan comes instead.
+    const child = await learnerOf(), unreadable = printProblemsOf(section.componentId, section.data, child);
+    if (unreadable.length) { log('print', { piece: instanceId, reads: child.reads, problems: unreadable.slice(0, 4) }); return null; }
     // Pip's lines are written from what the piece really shows, so she never describes a frame that is not there.
     const t2 = Date.now();
     // Read beside the lines, so it adds no wait: an activity on another letter or number than the lesson's never reaches the child.
     const fits = askDirector<{ off: boolean; confidence: number; reason: string }>({ kind: 'piece-fits', topic: topic.slice(0, 500), objective: run.objective.text.slice(0, 600),
       activity: `${choice.componentId}/${choice.evalMode}: ${choice.title}`.slice(0, 400), tasks: pieceTasks(section.data) });
     const lines = await askDirector<{ result: PieceLines | null; why?: string; repaired?: string[]; usd?: number }>({
-      kind: 'piece-lines', topic, gradeLevel, objective: { id: run.objective.id, text: run.objective.text },
+      kind: 'piece-lines', topic, gradeLevel, child: childReading(), objective: { id: run.objective.id, text: run.objective.text },
       piece: { componentId: choice.componentId, evalMode: choice.evalMode, title: choice.title, intent: choice.intent.slice(0, 600), how: howItWorks(choice.componentId) },
       content: activityWords(section.data, 400), finds: findables(section.data), afterMiss: run.tries.some(t => t.result === 'miss'),
     });
@@ -364,7 +382,7 @@ export const BetaTutorSession: React.FC<{
   const readyPiece = useCallback(async (run: ObjectiveRun, quick: boolean, avoid: string[] = [], onPick?: (componentId: string) => void): Promise<ReadyPiece | 'none' | null> => {
     const t0 = Date.now();
     const ask = {
-      kind: 'piece', topic, gradeLevel,
+      kind: 'piece', topic, gradeLevel, child: readingOf(await learnerOf()),
       objective: { id: run.objective.id, text: run.objective.text },
       others: runsRef.current.filter(r => r.objective.id !== run.objective.id).map(r => r.objective.text),
       tried: run.tries.map(t => ({ componentId: t.componentId, evalMode: t.evalMode, title: sectionsRef.current.find(s => s.instanceId === t.instanceId)?.title ?? t.componentId, result: t.result })),

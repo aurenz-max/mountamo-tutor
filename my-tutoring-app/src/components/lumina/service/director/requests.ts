@@ -5,6 +5,8 @@ import type { NextRequest } from './beta/next';
 import type { FitRequest } from './beta/fits';
 import type { LinesRequest, PieceRequest } from './beta/tutorAgent';
 
+import { validChild } from '../learner/printCheck';
+
 const str = (v: unknown, max: number) => typeof v === 'string' && v.length <= max;
 
 function validActivities(v: unknown): v is DirectorActivity[] {
@@ -38,7 +40,7 @@ export function validPieceRequest(v: unknown): v is PieceRequest {
     && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600))
     && (r.want === undefined || str(r.want, 300))
     && (r.quick === undefined || typeof r.quick === 'boolean')
-    && (r.avoid === undefined || (Array.isArray(r.avoid) && r.avoid.length <= 30 && r.avoid.every(x => str(x, 80))));
+    && (r.avoid === undefined || (Array.isArray(r.avoid) && r.avoid.length <= 30 && r.avoid.every(x => str(x, 80)))) && validChild(r.child);
 }
 
 /** The beta tutor's check that a built piece works on its objective (`beta/fits.ts`). */
@@ -52,7 +54,7 @@ export function validLinesRequest(v: unknown): v is LinesRequest {
   const r = v as Partial<LinesRequest>;
   return !!r && str(r.topic, 500) && str(r.gradeLevel, 40) && !!r.objective && str(r.objective.id, 200) && str(r.objective.text, 600)
     && !!r.piece && str(r.piece.componentId, 80) && str(r.piece.evalMode, 80) && str(r.piece.title, 200) && str(r.piece.intent, 600) && (r.piece.how === undefined || str(r.piece.how, 600))
-    && str(r.content, 6000) && (r.finds === undefined || Array.isArray(r.finds) && r.finds.length <= 30 && r.finds.every(f => str(f, 40))) && (r.afterMiss === undefined || typeof r.afterMiss === 'boolean');
+    && str(r.content, 6000) && (r.finds === undefined || Array.isArray(r.finds) && r.finds.length <= 30 && r.finds.every(f => str(f, 40))) && (r.afterMiss === undefined || typeof r.afterMiss === 'boolean') && validChild(r.child);
 }
 
 /** A spoken answer under the lesson director (`replyToSpokenAnswer`). */
@@ -78,7 +80,7 @@ export function validReadyRequest(v: unknown): v is ReadyRequest {
   return !!r && (r.gradeLevel === undefined || str(r.gradeLevel, 80)) && !!r.activity && str(r.activity.kind, 80) && str(r.activity.title, 300)
     && str(r.task, 2000) && !!r.task!.trim() && (r.answer === undefined || str(r.answer, 600)) && (r.missed === undefined || str(r.missed, 2000)) && (r.shown === undefined || str(r.shown, 1500))
     && (r.choices === undefined || (Array.isArray(r.choices) && r.choices.length <= 8 && r.choices.every(c => str(c, 80))))
-    && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600));
+    && Array.isArray(r.recent) && r.recent.length <= 20 && r.recent.every(x => str(x, 600)) && validChild(r.child);
 }
 
 /** Whether to stay on the board or move on (`beta/tutorAgent.ts`, `decideLeave`). */

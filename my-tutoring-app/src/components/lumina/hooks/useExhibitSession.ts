@@ -8,6 +8,7 @@ import {
 import { GameState, type ExhibitData, type ExhibitManifest, type IntroBriefingData } from '../types';
 import type { GradeLevel } from '../components/GradeLevelSelector';
 import { fetchGenerationContext, fetchStudentPersona } from '../service/studentContext/fetchGenerationContext';
+import { loadLearnerProfile } from '../service/learner/loadProfile';
 import type { StudentGenerationContext } from '../service/studentContext/types';
 import type { EvidenceSpec } from '../service/agent-kit/evidence';
 import { buildPulseCheckManifest, buildPulseBrief } from '../service/manifest/pulse-check-manifest';
@@ -370,7 +371,9 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
         const data = assembleExhibitFromContent(opening, generatedBrief, new Map());
         const plan = generateExhibitManifestWithObjectivesStreaming(topic, gradeLevel, objectives, undefined, studentContext, studentId, true)
           .catch(e => { console.error('The lesson plan failed; the tutor picks each piece itself', e); return null; });
-        setExhibit({ ...data, tutorBeta: { plan, learningObservations: studentContext?.learningObservations ?? null, objectives: objectives.map(o => ({ id: o.id, text: o.text, verb: o.verb,
+        // What this child can do, read from their records while Pip says hello: every piece is checked against it.
+        const learner = loadLearnerProfile(studentId, objectives.map(o => (o as { grade?: string }).grade).find(Boolean) ?? gradeLevel);
+        setExhibit({ ...data, tutorBeta: { plan, learner, learningObservations: studentContext?.learningObservations ?? null, objectives: objectives.map(o => ({ id: o.id, text: o.text, verb: o.verb,
           subskillId: o.subskillId, skillId: o.skillId, grade: (o as { grade?: string }).grade })) } });
         setPhase(GameState.PLAYING);
         return;
