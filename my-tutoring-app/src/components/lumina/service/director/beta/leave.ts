@@ -61,6 +61,20 @@ export function mayConsiderLeaving(m: BoardMoment): boolean {
   return !m.asking && m.sinceAct >= CALM_MS && m.sinceMove >= CALM_MS;
 }
 
+/**
+ * A line that says the child did something ("You practiced naming S!"), said to one who had not touched the board. Any "you" with a
+ * past verb, not a list of the ones seen so far: "counted" was caught and "practiced" was not (2026-12-29).
+ */
+export const claimsWork = (line: string | undefined): boolean =>
+  /\byou(?:'ve|’ve| have)?\s+(?:(?:really|just|all|both|even|\w+ly)\s+)?(?!need\b|feed\b)(?:\w{2,}ed|found|made|put|did|saw|said|heard|met|got|took|built|chose|drew|kept|gave|thought|sang|read|won|knew|went|tried)\b/i.test(line ?? '');
+
+/** "This piece is finished": the lesson's own bookkeeping, said to a child. */
+export const talksShop = (line: string | undefined): boolean => /\b(?:this piece|(?:this|the|an?|next) activity|activities|objective)\b/i.test(line ?? '');
+export const SHOP_TALK = 'talk about the thing itself (the letter, the digger), never about a piece or an activity';
+
+/** A line that already says where the lesson goes ("You made an S; now let's find it!"): the next activity needs no line to bring it. */
+export const pointsOn = (line: string | undefined): boolean => /\b(?:now|next|then)\b[^.!?]*\blet['’]?s\b|\blet['’]?s\b[^.!?]*\b(?:now|next)\b/i.test(line ?? '');
+
 /** `left`: parts the child has not touched. She may not say they found one ("You found the tracks!" after she showed them herself). */
 export function leaveProblems(choice: unknown, left: readonly string[] = [], did?: readonly string[]): string[] {
   const c = choice as Partial<LeaveChoice> | null;
@@ -69,7 +83,8 @@ export function leaveProblems(choice: unknown, left: readonly string[] = [], did
   const unknown = c.find && !left.some(p => p.toLowerCase() === c.find!.toLowerCase()) ? [`find must be one of left: ${left.join(', ') || '(nothing is left, so leave it out)'}`] : [];
   const untrue = c.move === 'go' && /\byou(?:'ve|’ve)? (?:found|tapped|named|spotted|touched|picked|pointed|showed|labell?ed|saw)\b/i.test(c.say ?? '') ? left.filter(p => new RegExp(`\\b${p}\\b`, 'i').test(c.say!)) : [];
   // "You counted all five!" to a child who had not touched the board.
-  if (c.move === 'go' && did && !did.length && /\byou(?:'ve|’ve)? (?:\w+ )?(?:counted|found|tapped|named|spotted|touched|picked|made|put|showed|answered)\b/i.test(c.say ?? '')) unknown.push('the child did nothing here: do not say they did');
+  if (c.move === 'go' && did && !did.length && claimsWork(c.say)) unknown.push('the child did nothing here: do not say they did');
+  if (talksShop(c.say)) unknown.push(SHOP_TALK);
   return [...unknown, ...lineProblems(c.say, 'say', c.move === 'go' ? { question: 'none', max: GO_WORDS } : {}), ...(untrue.length ? [`the child did not find: ${untrue.join(', ')}`] : [])];
 }
 

@@ -152,7 +152,7 @@ export function choosePiece(req: PieceRequest, signal?: AbortSignal): Promise<Di
   const menu = menuFor(req);
   const missed = req.tried.filter(t => t.result === 'miss');
   const start = `${JSON.stringify({ topic: req.topic, grade: req.gradeLevel, objective: req.objective.text, otherObjectives: req.others,
-    tried: req.tried, ...(req.want ? { want: req.want } : {}), recent: req.recent.slice(-8) })}\n\nMenu (componentId: what it is | modes):\n${menuText(menu)}`;
+    tried: req.tried, ...(req.want ? { want: req.want } : {}), recent: req.recent.slice(-8) })}\n\nMenu (componentId: what it is | modes):\n${menuText(menu, undefined, req.gradeLevel)}`;
   return ask<PieceChoice>('TutorPiece', CHOOSE_RULES, start, PIECE_DECL, a => choiceProblems(a, menu, missed), signal);
 }
 
@@ -175,7 +175,7 @@ it or move on, the way a teacher sitting beside them would. Another activity bei
   it feels finished, and point to next in the same breath ("You found the tracks and the bucket! Now let's see what they do!"): next comes up as you
   say it, and no other line introduces it. At most ${GO_WORDS} words. Praise only what did lists: what you
   showed them, they did not find. When they did
-  nothing, just invite them on kindly. No question.
+  nothing (did is empty), never say they did: just invite them on kindly. No question.
 They do not need to do everything: a drawing to tap is a warm-up, and three or four parts found, or about a minute (boardSeconds), is plenty.
 Never ask for something recent shows you already asked for: if they did not do it, let it go, and move on when they have done a few things.
 For stay, say is at most ${MAX_WORDS} words. Always short and plain, about the thing itself, never about the app, the screen or an activity.

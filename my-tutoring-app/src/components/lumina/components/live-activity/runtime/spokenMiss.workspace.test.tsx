@@ -52,12 +52,12 @@ function mount(items: TeachingItem[], { primitiveId = 'bee-test', pin = 'count' 
     seam.conversation = [...seam.conversation, { role: 'user', content: text, timestamp: seam.conversation.length + 1 }];
     await act(async () => { view.rerender(tree()); for (let i = 0; i < 12; i++) await Promise.resolve(); });
   };
-  const verdict = (v: 'correct' | 'incorrect', fromWords = false) => {
+  const verdict = (v: 'correct' | 'incorrect', fromWords = false, of?: { id: string; text: string }) => {
     const s = runtime.getSnapshot();
     const a = s.affordances.find(x => x.action.type === 'workspace' && (x.action as any).operation === 'apply_tutor_verdict')!;
     let status = '';
     act(() => { status = runtime.dispatch({ sessionEpoch: s.sessionEpoch, commandId: crypto.randomUUID(), instanceId: 'bees', itemId: 'bees',
-      expectedRevision: s.revision, action: { ...a.action, input: { dialogue: { responseId: s.task!.workspace!.pendingResponse!.id, verdict: v,
+      expectedRevision: s.revision, action: { ...a.action, input: { dialogue: { responseId: of?.id ?? s.task!.workspace!.pendingResponse!.id, ...(of ? { responseText: of.text } : {}), verdict: v,
         transition: v === 'correct' ? 'advance' : 'retry', tutor: v === 'correct' ? 'Yes.' : "Let's count them together slowly!",
         ...(fromWords ? { fromWords: true } : {}) } } } }).status; });
     return status;
@@ -112,6 +112,20 @@ it('reads a second answer on its own after a retry', async () => {
   await h.say('five'); h.verdict('incorrect');
   expect(h.attempts().map(a => a.miss)).toEqual(['one_short', 'one_over']);
   expect(requests.map(r => r.learner)).toEqual(['three', 'five']);
+});
+
+// "mmm" for k got "Not quite" and the child said "/k/" before that was read: the wrong try was never in the record (2026-12-29).
+it('keeps a corrected try whose child has already answered again, and leaves the new answer waiting', async () => {
+  const h = mount([item(MISSES)]);
+  await h.say('three');
+  const first = h.runtime.getSnapshot().task!.workspace!.pendingResponse!;
+  await h.say('four');
+  const second = h.runtime.getSnapshot().task!.workspace!.pendingResponse!;
+  expect(h.verdict('incorrect', false, first)).toBe('committed');
+  expect(h.attempts().map(a => [a.response, a.correct])).toEqual([['three', false]]);
+  expect(h.runtime.getSnapshot().task).toMatchObject({ phase: 'working', workspace: { pendingResponse: { id: second.id } } });
+  expect(h.verdict('correct')).toBe('committed');
+  expect(h.runtime.getSnapshot().task!.workspace!.attempts.map(a => a.correct)).toEqual([false, true]);
 });
 
 it('asks nothing for an item with no known misses', async () => {
