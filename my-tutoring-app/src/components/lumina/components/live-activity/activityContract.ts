@@ -103,6 +103,7 @@ import { lifeCycleSequencerBoss } from '../../primitives/visual-primitives/biolo
 import { classificationSorterBoss } from '../../primitives/visual-primitives/biology/classificationSorter.boss';
 import { comparisonPanelBoss } from '../../primitives/comparisonPanel.boss';
 import { foundationExplorerBoss } from '../../primitives/foundationExplorer.boss';
+import { flashcardDeckBoss } from '../../primitives/flashcardDeck.boss';
 import { conceptCardGridBoss } from '../../primitives/conceptCardGrid.boss';
 import { cellBuilderBoss } from '../../primitives/visual-primitives/biology/cellBuilder.boss';
 import { bodyWorkshopBoss } from '../../primitives/visual-primitives/biology/bodyWorkshop.boss';
@@ -298,6 +299,7 @@ export const LIVE_ADAPTERS = {
   'classification-sorter': bossAdapter(classificationSorterBoss),
   'comparison-panel': bossAdapter(comparisonPanelBoss),
   'foundation-explorer': bossAdapter(foundationExplorerBoss),
+  'flashcard-deck': bossAdapter(flashcardDeckBoss),
   'concept-card-grid': bossAdapter(conceptCardGridBoss),
   'cell-builder': bossAdapter(cellBuilderBoss),
   'body-workshop': bossAdapter(bodyWorkshopBoss),
