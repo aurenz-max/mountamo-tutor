@@ -32,6 +32,14 @@ describe('the lesson plan is a pool the tutor picks from', () => {
     expect(bringNext(pool, states({ 'plan-1': 'ready', 'plan-2': 'building' }), 'o1', 'plan-2')?.id).toBe('plan-1');
     expect(bringNext(pool, states({ 'plan-1': 'used', 'plan-2': 'failed' }), 'o1')).toBeUndefined();
   });
+  // "A, hissing snake; B, Big S; C, little s", read to a child who cannot read, then 33 seconds of nothing, three times (2026-12-29).
+  it('brings a pre-reader an activity Pip cannot hear only when no other is left', () => {
+    const both = poolFrom(manifest(block('o1', item('foundation-explorer'), item('ten-frame', { targetEvalMode: 'build' }))), objectives, 'preschool');
+    expect(both.map(p => p.componentId)).toEqual(['foundation-explorer', 'ten-frame']);
+    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'building' }), 'o1', 'plan-1', false, 'preschool')?.componentId).toBe('ten-frame');
+    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'used' }), 'o1', undefined, false, 'preschool')?.componentId).toBe('foundation-explorer');
+    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'building' }), 'o1', undefined, false, 'Grade 3')?.componentId).toBe('foundation-explorer');
+  });
 });
 
 describe('one right answer does not end a lesson (Chris, 12-28: two activities, two minutes)', () => {
