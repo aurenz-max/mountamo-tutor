@@ -18,6 +18,8 @@ import { ai } from "../aiClient";
 import { difficultyBand, resolveItemSpace } from '../itemSpace';
 import { buildKcTierPrompt, checkTierShape, normalizeKcTier, type KcTier, type KcTierRequest } from './knowledgeCheckTier';
 import { needsDrawnEvidence, preReaderReasons } from './preReaderEvidence';
+import { thingsWithParts } from '../../things/lessonThings';
+import { madeUpParts, realPartsChoiceRule, withRealParts } from '../pictures/realParts';
 import { buildItemSpaceMcProblems } from './itemSpaceProblems';
 import {
   ProblemType,
@@ -1754,8 +1756,11 @@ async function generateFromPlan(
   preciseGrade?: string,
   reviewNotes?: string[],
   tier?: KcTierRequest,
+  /** The things we have drawn in parts that the lesson is about: questions use their real parts. */
+  drawn: readonly { thing: string }[] = [],
 ): Promise<ProblemData | null> {
   const generator = GENERATOR_MAP[plan.problemType];
+  const brief = plan.brief + realPartsChoiceRule(drawn), things = drawn.map((d) => d.thing);
   if (!generator) {
     console.warn(`[KC Dispatch] No generator for type: ${plan.problemType}`);
     return null;
@@ -1767,9 +1772,9 @@ async function generateFromPlan(
     1,
     // The orchestrator brief becomes the context; a redraw adds what the reviewer rejected.
     notes?.length
-      ? `${plan.brief}\n\nA reviewer rejected an earlier draft of this problem. Fix exactly this:\n`
+      ? `${brief}\n\nA reviewer rejected an earlier draft of this problem. Fix exactly this:\n`
         + notes.map((n) => `- ${n}`).join('\n')
-      : plan.brief,
+      : brief,
     bloomsTier,
     insetType,
     preciseGrade,
@@ -1779,6 +1784,15 @@ async function generateFromPlan(
 
   try {
     let problem = await draw(reviewNotes, plan.insetType || undefined);
+    const wrongParts = (p: ProblemData | null) => (p?.type === 'multiple_choice' ? madeUpParts(p, things) : []);
+    const madeUp = wrongParts(problem);
+    if (madeUp.length) {
+      console.warn(`[KC Parts] redraw: ${madeUp.join(', ')} not a part of the ${things.join(' or ')}`);
+      const again = await draw([...(reviewNotes ?? []), `${madeUp.join(', ')}: not in the REAL PARTS list. Ask which part does a job; every choice must be a part from that list.`],
+        plan.insetType || undefined).catch(() => null);
+      problem = again ?? problem;
+      if (problem?.type === 'multiple_choice') problem = withRealParts(problem, things) ?? problem;
+    }
     if (problem && isPreReaderGradeKey(gradeLevel)) {
       // A pre-reader sees only the option pictures and the inset: a question about anything else is redrawn once,
       // a counting question with its objects drawn (arrangement), and dropped if it still cannot be answered.
@@ -1996,10 +2010,11 @@ export const generateKnowledgeCheck = async (
     }
 
     // Stage 2: parallel generation from the plan, then Stage 3: the Jev review and one redraw of failing problems.
+    const drawn = thingsWithParts(topic, objectives.length ? objectives.map((o) => o.text) : [context ?? '']);
     const results = await reviewAndRedraw(
-      await Promise.all(plan.problems.map((p) => generateFromPlan(p, topic, gradeLevel, bloomsTier, config?.preciseGrade, undefined, tierRequest))),
+      await Promise.all(plan.problems.map((p) => generateFromPlan(p, topic, gradeLevel, bloomsTier, config?.preciseGrade, undefined, tierRequest, drawn))),
       reviewLessonFor(topic, gradeLevel, config?.preciseGrade),
-      (index, notes) => generateFromPlan(plan.problems[index], topic, gradeLevel, bloomsTier, config?.preciseGrade, notes, tierRequest),
+      (index, notes) => generateFromPlan(plan.problems[index], topic, gradeLevel, bloomsTier, config?.preciseGrade, notes, tierRequest, drawn),
     );
 
     // Per-problem objective attribution: stamp BEFORE filtering nulls so the
