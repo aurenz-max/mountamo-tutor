@@ -108,6 +108,7 @@ import { scaleSpectrumBoss } from '../../primitives/scaleSpectrum.boss';
 import { storyTalkBoss } from '../../primitives/visual-primitives/literacy/storyTalk.boss';
 import { machineProfileBoss } from '../../primitives/visual-primitives/engineering/machineProfile.boss';
 import { speciesProfileBoss } from '../../primitives/biology-primitives/speciesProfile.boss';
+import { organismCardBoss } from '../../primitives/visual-primitives/biology/organismCard.boss';
 import { conceptCardGridBoss } from '../../primitives/conceptCardGrid.boss';
 import { cellBuilderBoss } from '../../primitives/visual-primitives/biology/cellBuilder.boss';
 import { bodyWorkshopBoss } from '../../primitives/visual-primitives/biology/bodyWorkshop.boss';
@@ -308,6 +309,7 @@ export const LIVE_ADAPTERS = {
   'story-talk': bossAdapter(storyTalkBoss),
   'machine-profile': bossAdapter(machineProfileBoss),
   'species-profile': bossAdapter(speciesProfileBoss),
+  'organism-card': bossAdapter(organismCardBoss),
   'concept-card-grid': bossAdapter(conceptCardGridBoss),
   'cell-builder': bossAdapter(cellBuilderBoss),
   'body-workshop': bossAdapter(bodyWorkshopBoss),

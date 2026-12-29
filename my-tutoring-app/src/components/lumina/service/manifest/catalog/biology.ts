@@ -15,84 +15,22 @@ import { adaptationInvestigatorCard } from '../../../primitives/visual-primitive
 import { cellBuilderCard } from '../../../primitives/visual-primitives/biology/cellBuilder.card';
 import { bodyWorkshopCard } from '../../../primitives/visual-primitives/biology/bodyWorkshop.card';
 import { habitatDioramaCard } from '../../../primitives/visual-primitives/biology/habitatDiorama.card';
+import { organismCardCard } from '../../../primitives/visual-primitives/biology/organismCard.card';
 import { ecosystemDioramaCard } from '../../../primitives/visual-primitives/biology/ecosystemDiorama.card';
 import { foodWebBuilderCard } from '../../../primitives/visual-primitives/biology/foodWebBuilder.card';
 
 export const BIOLOGY_CATALOG: ComponentDefinition[] = [
   {
     id: 'organism-card',
-    description: 'Foundational organism information card with an act first: Put it home. Before the card says where the organism lives and what it eats, the child drags it to its home from three pictures, then to its food from three (tapping a picture works too). The right home and food are keyed by code from the card\'s own habitat and diet; the other two are code-built from a fixed list and match nothing in the card. Each answer is judged on the drop, then the card\'s own words show, and what the child chose is recorded. Then the card: key biological attributes - the essential "unit" of biology content. Scales from K-2 (simple attributes with icons: habitat, diet, size, locomotion) to 6-8 (full taxonomy, cellular characteristics, evolutionary context). PERFECT for classification activities, organism comparison lessons, habitat studies, and building foundational biology knowledge. Features grade-appropriate vocabulary, visual image prompts, fun facts, and configurable complexity. Use this for introducing organisms before diving deeper with species-profile. ESSENTIAL for K-8 life sciences when you need quick, accessible organism reference cards that students can compare side-by-side.',
-    constraints: 'Use for K-8 students. The act needs a habitat or diet a child can picture (ocean, pond, forest, desert, grassland, ice, mountains, beach, underground, farm, garden; leaves, fruit, flowers, seeds, bugs, worms, fish, meat, sunlight); a field that names none of these is simply shown, and with neither there is no act and nothing is recorded. Automatically adapts complexity based on grade level: K-2 shows only basic attributes with simple language; 3-5 adds body temperature, reproduction, and adaptations; 6-8 includes full taxonomic classification. Perfect for comparison activities, classification lessons, ecosystem studies, and building biology vocabulary. Use multiple organism-cards together for compare/contrast activities.',
+    description: 'Foundational organism information card with an act first: Put it home. Before the card says where the organism lives and what it eats, the child drags it to its home from three pictures, then to its food from three (tapping a picture works too). The right home and food are keyed by code from the card\'s own habitat and diet; the other two are code-built from a fixed list and match nothing in the card. Each answer is judged on the drop: a right one shows the card\'s own words, a wrong one waits for another try, and what the child chose is recorded. Then the card: key biological attributes - the essential "unit" of biology content. Scales from K-2 (simple attributes with icons: habitat, diet, size, locomotion) to 6-8 (full taxonomy, cellular characteristics, evolutionary context). PERFECT for classification activities, organism comparison lessons, habitat studies, and building foundational biology knowledge. Features grade-appropriate vocabulary, visual image prompts, fun facts, and configurable complexity. Use this for introducing organisms before diving deeper with species-profile. ESSENTIAL for K-8 life sciences when you need quick, accessible organism reference cards that students can compare side-by-side.',
+    constraints: 'Use for K-8 students. The act needs a habitat or diet a child can picture (ocean, pond, forest, desert, grassland, ice, mountains, beach, underground, farm, garden; leaves, fruit, flowers, seeds, bugs, worms, fish, meat, sunlight); a field that names none of these is simply shown, and a card with neither is refused. Automatically adapts complexity based on grade level: K-2 shows only basic attributes with simple language; 3-5 adds body temperature, reproduction, and adaptations; 6-8 includes full taxonomic classification. Perfect for comparison activities, classification lessons, ecosystem studies, and building biology vocabulary. Use multiple organism-cards together for compare/contrast activities.',
     affordances: { representation: 'pictorial', reader: 'none', answers: ['manipulate', 'tap'], role: ['introduce', 'apply'], minutes: 4 },
     supportsEvaluation: true,
-    tutoring: {
-      taskDescription:
-        'Student is looking at an information card about {{organismName}}. '
-        + 'First they put it home: drag it to where it lives, then to what it eats, each from three pictures, before the card says. '
-        + 'Act active: {{homeActive}}. Done: {{homeDone}}. Right so far: {{homeRight}}. Where it lives: {{habitat}}. What it eats: {{diet}}. '
-        + 'Facts on the card: {{attributeLabels}} ({{attributeCount}} of them). '
-        + 'They tap a fact to open it, and there is a fun fact at the bottom.',
-      contextKeys: [
-        'organismName',
-        'attributeLabels',
-        'attributeCount',
-        'openAttributeLabel',
-        'funFact',
-        'gradeBand',
-        'habitat',
-        'diet',
-        'homeActive',
-        'homeDone',
-        'homeRight',
-      ],
-      scaffoldingLevels: {
-        level1: '"Look at {{organismName}}. What do you notice about its body? Does it look like it swims, climbs or walks?"',
-        level2: '"Look at its body again. Where could an animal with a body like that live? Which picture fits?"',
-        level3: '"Go through the facts one at a time and I will read each one to you. Then see if you can tell me one thing you learned about {{organismName}}."',
-      },
-      commonStruggles: [
-        {
-          pattern: 'Student looks at the picture and skips every fact',
-          response: '"The picture is a great start. Now tap one of the little boxes — each one tells you something else about it."',
-        },
-        {
-          pattern: 'Student assumes an animal is dangerous because it is large or has teeth',
-          response: '"Big does not mean dangerous. Look at what this one eats — that tells you much more about it than its size does."',
-        },
-        {
-          pattern: 'Student cannot connect the organism to anything they know',
-          response: '"Think of an animal you have seen before. Is this one bigger or smaller? Does it live somewhere like where that one lives?"',
-        },
-        {
-          pattern: 'Student rushes to the fun fact and ignores the attributes',
-          response: '"That fun fact is great! Now go back to the boxes — one of them explains WHY that is true."',
-        },
-        {
-          pattern: 'A pre-reader cannot read the organism name, the fact labels, or the fun fact',
-          response: '"Never ask them to read. Say the animal\'s name, read each fact aloud when they tap it, and describe the picture. Never say the scientific name to a young child."',
-        },
-      ],
-      aiDirectives: [
-        {
-          title: 'NEVER GIVE THE HOME OR THE FOOD BEFORE THE CHILD CHOOSES',
-          instruction:
-            'While {{homeDone}} is false and {{habitat}} or {{diet}} says "hidden until the child answers", never say where {{organismName}} lives or what it eats, '
-            + 'never name which picture is right, and never name the pictures. Hints may only help them think (look at its feet, its mouth, its skin). '
-            + 'When you receive [HOME_ASK] or [FOOD_ASK], ask the question the message gives you in one short sentence. '
-            + 'When you receive [HOME_REVEAL] or [FOOD_REVEAL], read aloud, word for word, the sentence the message gives you.',
-        },
-        {
-          title: 'PRE-READER READ-ALOUD (kindergarten to grade 2)',
-          instruction:
-            'A pre-reader CANNOT read the organism name, the attribute labels, the values, or the fun fact. Your voice is the only channel. '
-            + 'When you receive [ORGANISM_ORIENT], say the animal or plant\'s name warmly and invite them to tap the little boxes to learn about it. '
-            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
-            + 'When you receive [ORGANISM_FACT_OPENED], read that ONE fact aloud in child words — the label and what it says. '
-            + 'When you receive [ORGANISM_READ_ALOUD], read aloud, word for word, exactly the text the message gives you, then wait. '
-            + 'NEVER say the scientific name (the Latin one) to a pre-reader, and never read out a measurement in kilograms or centimetres — say "about as big as you" or "heavier than a car" instead.',
-        },
-      ],
-    },
+    evalModes: [
+      { evalMode: 'put_it_home', label: 'Put it home', beta: 2, scaffoldingMode: 1, challengeTypes: ['put_it_home'],
+        description: 'Drag the living thing to where it lives, then to what it eats, each from three pictures; judged by code from the card.' },
+    ],
+    ...bossEntry(organismCardCard),
   },
   {
     id: 'species-profile',

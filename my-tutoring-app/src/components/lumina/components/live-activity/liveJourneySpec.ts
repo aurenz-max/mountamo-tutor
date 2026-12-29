@@ -29,6 +29,7 @@ import { scaleSpectrumBoss } from '../../primitives/scaleSpectrum.boss';
 import { storyTalkBoss } from '../../primitives/visual-primitives/literacy/storyTalk.boss';
 import { machineProfileBoss } from '../../primitives/visual-primitives/engineering/machineProfile.boss';
 import { speciesProfileBoss } from '../../primitives/biology-primitives/speciesProfile.boss';
+import { organismCardBoss } from '../../primitives/visual-primitives/biology/organismCard.boss';
 import { conceptCardGridBoss } from '../../primitives/conceptCardGrid.boss';
 import type { Boss } from './boss';
 import { diWordProblemSetupBoss } from '../../primitives/visual-primitives/direct-instruction/diWordProblemSetup.boss';
@@ -499,6 +500,7 @@ export const LIVE_JOURNEYS: Record<LivePrimitiveId, LiveJourney> = {
   'story-talk': bossJourney(storyTalkBoss),
   'machine-profile': bossJourney(machineProfileBoss),
   'species-profile': bossJourney(speciesProfileBoss),
+  'organism-card': bossJourney(organismCardBoss),
   'concept-card-grid': bossJourney(conceptCardGridBoss),
   'cell-builder': bossJourney(cellBuilderBoss),
   'body-workshop': bossJourney(bodyWorkshopBoss),
