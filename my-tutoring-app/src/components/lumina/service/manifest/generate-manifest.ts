@@ -1,5 +1,6 @@
 import { pictureCardFor } from '../picture-card/generate-picture-card';
 import { pieceModes } from '../director/beta/pieces';
+import { addSpokenPiece, nameOnDrawing } from '../director/beta/lessonPlan';
 import { thingsWithParts } from '../../things/lessonThings';
 import { practiceCandidates, findCanvas, isPreschoolCanvas, isPreschoolLesson, PRESCHOOL_LESSON, type CanvasOffer } from '../core/agent-canvas/canvasCandidates';
 import { MISCONCEPTIONS } from '../misconceptions/registry';
@@ -343,7 +344,7 @@ A tutor sits with the child and brings these activities to one board, one after 
 - Every activity is a different one: never the same component twice in the lesson, and no two that ask for the same act (tapping named parts twice is one act). Mix them: look and find, compare, sort, build or move, tell.
 - When the topic names two or more things ("backhoes and excavators"), every one of them is really met, and at least one activity puts them side by side. A lesson about two things that only shows one has failed.
 - An activity earns its place by what it will show about THIS topic. Leave out one whose projects, scenes or cards come from somewhere else (blocks to build a farmer's truck in a lesson about diggers), one that swaps the objective for an idea it does not name (balancing a lever when the child is naming parts), and one that would stand for real things with small stand-in pictures: a sort of two machines is only worth it when each card shows the machine or its real part.
-- The child works each activity by hand or by voice; the tutor says everything aloud.
+- At least one activity is answered by SPEAKING: its tag says "answers: spoken" (or it has a way to work it by voice), and its intent says what the child says aloud in a word or a few (names the part, says how many, tells why). Place it after the child has met the idea with their hands. The rest are worked by hand; the tutor says everything aloud.
 - No finalAssessment: the tutor checks as it goes.
 
 `;
@@ -524,7 +525,7 @@ export const generateExhibitManifestStreaming = async (
         const card = pictureCardFor(topic, texts);
         if (!card || (promptOptions?.tutor && !drawings.length)) return [];
         // Without this the planner wrote a "Point to the Backhoe Parts" card, and the child got a second excavator (12-28).
-        return drawings.length ? [{ ...c, constraints: `${c.constraints ?? ''} The library's drawings for this lesson: ${drawings.join(', ')}. One card for each at most, its title naming that drawing; never a card for anything else.`.trim() }] : [c];
+        return drawings.length ? [{ ...c, constraints: `${c.constraints ?? ''} The library's drawings for this lesson: ${drawings.join(', ')}. One card for each at most, its title naming that drawing; never a card for anything else.${promptOptions?.tutor ? ' To have the child say the names of the parts aloud, a card may come a second time for that: its intent says the part lights up and the child names it.' : ''}`.trim() }] : [c];
       });
     const { catalogContext, affordanceLegend } = buildCatalogContext(affordanceTags, withCanvasOffers(lessonCatalog, canvasOffers, objectives, preschool));
 
@@ -751,6 +752,15 @@ Return ONLY valid JSON matching the schema.`;
       }
     } catch (e) {
       console.warn('[manifest] eval-mode resolution stage failed; using curator pins:', e);
+    }
+    // Checked once the modes are known: a picture card is tapped or spoken depending on its mode.
+    if (promptOptions?.tutor) {
+      const added = addSpokenPiece(rawManifest, objectives);
+      if (added) {
+        console.log('[manifest] no activity answered aloud: added spoken practice');
+        await resolveLessonEvalModes(added, topic, gradeLevel, objectives).catch(e => console.warn('[manifest] spoken practice keeps its default mode:', e));
+        nameOnDrawing(added, thingsWithParts(topic, (objectives ?? []).map(o => o.text))[0]?.thing);
+      }
     }
 
     // Enrich with flattened layout for backward compatibility. Per-objective

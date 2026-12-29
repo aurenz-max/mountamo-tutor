@@ -202,7 +202,8 @@ judgement; "left" means it was stopped before it was finished. did is what the c
 - back: an earlier idea they had trouble with (earlier), now that something since has made it easier. Rarely.
 planned is the lesson's plan: activities chosen for this idea (again) and the ideas after it (next). It is a pool, not a playlist: pick the one that
 suits this child now, by what they just did, and put its id in piece. ready ones come up at once and the others are still being made, so take a ready one
-unless another is clearly better. Skip what repeats what they have done. Leave piece out only when nothing planned suits, or none is planned.
+unless another is clearly better. Skip what repeats what they have done. aloud marks one the child answers by saying it: every lesson has one, best
+once they have met the idea with their hands. Leave piece out only when nothing planned suits, or none is planned.
 how, for back, and for again when you leave piece out: what the next piece should be like, for the one who picks it: easier or harder, which numbers or things, or shown how.
 say: Pip closes this piece in one short line, warm and true, about the thing itself. End "right": name what they did or know now. End "miss": no praise,
 no "wrong"; tell the one idea they missed in plain words. End "left": simply close it. recent is what was just said: if the last line already praised
