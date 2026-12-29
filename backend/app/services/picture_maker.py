@@ -399,19 +399,23 @@ Rules:
 """
 
 
-async def write_specs(maker: Maker, wants: Sequence[Dict[str, Any]], library: PictureLibrary) -> Tuple[List[Dict[str, Any]], List[str]]:
-    """(the specs, the words refused)."""
+async def write_specs(maker: Maker, wants: Sequence[Dict[str, Any]], library: PictureLibrary) -> Tuple[List[Dict[str, Any]], List[Dict[str, str]]]:
+    """(the specs, the words refused: {word, why, kind}). kind "unclear" is a word with two meanings and no emoji to choose,
+    which the same word with an emoji may still get; "refused" is one no picture should be made of."""
     async def write(w: Dict[str, Any]) -> Dict[str, Any]:
         have = [p["subject"] for p in library.all_of(w["word"], w.get("emoji"))]
         another = f'\nWe have: {"; ".join(have)}. Choose a clearly different one of the same thing: another colour, side, place and moment, and another type only if a child would name it as easily.' if have else ""
         return await maker.ask(f'{SPEC_RULES}\nThe thing: {w["word"]} {w.get("emoji") or ""}{another}', SPEC_FIELDS)
     written = await asyncio.gather(*map(write, wants))  # one call each, because a child may be waiting and together they take three times as long
     specs: List[Dict[str, Any]] = []
-    refused: List[str] = []
+    refused: List[Dict[str, str]] = []
     for w, s in zip(wants, written):
+        if s["refuse"].strip() or not s["parts"]:
+            refused.append({"word": w["word"], "why": s["refuse"].strip()[:200] or "the writer named no parts to check", "kind": "refused"})
+            continue
         # A word with two meanings and no emoji to choose between them could never be found again safely.
-        if s["refuse"].strip() or not s["parts"] or (s["two_meanings"] and not w.get("emoji")):
-            refused.append(w["word"])
+        if s["two_meanings"] and not w.get("emoji"):
+            refused.append({"word": w["word"], "why": "two meanings and no emoji to choose", "kind": "unclear"})
             continue
         word = plain_word(w["word"])
         taken = {p["id"] for folder in library.folders for p in read_index(folder)["pictures"]} | {x["id"] for x in specs}
@@ -431,6 +435,13 @@ async def write_specs(maker: Maker, wants: Sequence[Dict[str, Any]], library: Pi
 
 ENOUGH = 4  # different pictures of one thing
 ASK_AGAIN_DAYS = 7
+# Why words were refused, newest last, kept in the library's state.json (beside the pictures, so it outlives a restart).
+REFUSALS_KEPT = 200
+
+
+def asked_lately(state: Dict[str, Any], word: str, emoji: Optional[str]) -> bool:
+    """Not to be asked for now: refused within the week, or unclear today and asked again with no emoji to settle it."""
+    return state.get("refused", {}).get(word, "") >= _today(-ASK_AGAIN_DAYS) or (not emoji and state.get("unclear", {}).get(word, "") >= _today())
 
 
 class Workshop:
@@ -453,12 +464,12 @@ class Workshop:
     def could_make(self, wants: Sequence[Dict[str, Any]]) -> Dict[str, Dict[str, Any]]:
         """By word, those that may be ordered now: not a possible name, not refused lately, not under way, and with money left."""
         key = self._settings()[0]
-        refused = self.library.state().get("refused", {})
+        state = self.library.state()
         fresh = {}
         for w in wants:
             word = plain_word(w["word"])
             # Checked on the word as given: a capital may be a name.
-            if COMMON_WORDS.fullmatch(w["word"] or "") and len(word) <= 40 and word not in self.making and refused.get(word, "") < _today(-ASK_AGAIN_DAYS):
+            if COMMON_WORDS.fullmatch(w["word"] or "") and len(word) <= 40 and word not in self.making and not asked_lately(state, word, w.get("emoji")):
                 fresh[word] = {"word": word, "emoji": w.get("emoji")}
         return fresh if fresh and key and self.left_today() > 0.05 else {}
 
@@ -474,19 +485,19 @@ class Workshop:
 
     async def _make(self, key: str, wants: List[Dict[str, Any]]) -> None:
         maker = Maker(key)
-        no: List[str] = []
+        no: List[Dict[str, str]] = []
         had = {w["word"]: len(self.library.all_of(w["word"], w["emoji"])) for w in wants}
         try:
             # Another computer may have made it already, or spent the day's money.
             if self.cloud.sync():
-                refused = self.library.state().get("refused", {})
-                wants = [w for w in wants if len(self.library.all_of(w["word"], w["emoji"])) == had[w["word"]] and refused.get(w["word"], "") < _today(-ASK_AGAIN_DAYS)]
+                state = self.library.state()
+                wants = [w for w in wants if len(self.library.all_of(w["word"], w["emoji"])) == had[w["word"]] and not asked_lately(state, w["word"], w["emoji"])]
                 if not wants or self.left_today() <= 0.05:
                     return
             specs, no = await write_specs(maker, wants, self.library)
             left = await Batch(maker, self.library.made, self.left_today()).make(specs)
             if maker.usd < self.left_today():  # not for want of money
-                no = no + [s["words"][0] for s in left]
+                no = no + [{"word": s["words"][0], "why": "no picture passed its check", "kind": "refused"} for s in left]
         except (OpenAIError, httpx.HTTPError, ValueError, KeyError) as e:
             logger.warning("[pictures] could not make %s: %s", ", ".join(w["word"] for w in wants), e)
         finally:
@@ -495,9 +506,14 @@ class Workshop:
             def note(state: Dict[str, Any]) -> None:
                 spent = state.setdefault("spent", {})
                 spent[_today()] = round(spent.get(_today(), 0.0) + maker.usd, 4)
-                state.setdefault("refused", {}).update({plain_word(w): _today() for w in no})
+                state.setdefault("refused", {}).update({plain_word(n["word"]): _today() for n in no if n["kind"] == "refused"})
+                state.setdefault("unclear", {}).update({plain_word(n["word"]): _today() for n in no if n["kind"] == "unclear"})
+                state["refusals"] = (state.get("refusals", []) + [{"day": _today(), **n} for n in no])[-REFUSALS_KEPT:]
             self.library.remember(note)
-            self.cloud.note_order(_today(), maker.usd, [plain_word(w) for w in no])
+            for n in no:
+                logger.info('[pictures] refused "%s" (%s): %s', n["word"], n["kind"], n["why"])
+            # The shared record locks a word on every computer, so only a real refusal goes there.
+            self.cloud.note_order(_today(), maker.usd, [plain_word(n["word"]) for n in no if n["kind"] == "refused"])
             if maker.usd:
                 self.cloud.sync()
             for word in had:

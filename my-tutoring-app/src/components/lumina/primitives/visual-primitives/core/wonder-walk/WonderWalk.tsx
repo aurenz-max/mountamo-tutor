@@ -1,6 +1,8 @@
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { LuminaDrawn } from '../../../../ui';
 import { drawnSet } from '../../../../things/things';
+import { LuminaPicture } from '../../../../ui/LuminaPicture';
+import { usePictureSet } from '../../../../utils/pictures';
 import { usePrimitiveEvaluation, PrimitiveEvaluationResult } from '../../../../evaluation';
 import type { WonderWalkMetrics } from '../../../../evaluation/types';
 import { LuminaCard, LuminaCardContent, LuminaFeedbackCard } from '../../../../ui';
@@ -401,6 +403,12 @@ const WonderWalkSurface = ({ data, className = '', runtimePlanItemId }: WonderWa
   // One look for the whole stop: the drawings when the library has the scene and every picture, else all emoji.
   const shownEmoji = stop ? [...(stop.sceneEmoji ?? []), ...(stop.options ?? []).map(o => o.emoji)].join(' ') : '';
   const whichSet = useMemo(() => (shownEmoji ? drawnSet(shownEmoji.split(' ')) : null), [shownEmoji]);
+  // Not all drawn: the stored pictures of the words (made and kept when missing, never waited for), all or none, else emoji.
+  const storedWords = useMemo(() => (!stop || whichSet || stop.words || stop.world ? [] : [
+    ...stop.sceneWords.map((word, i) => ({ word, emoji: stop.sceneEmoji[i] })),
+    ...stop.options.map(o => ({ word: o.word, emoji: o.emoji })),
+  ]), [stop, whichSet]);
+  const stored = usePictureSet(storedWords, 'cutout', 'wonder-walk');
 
   if (!stop) return null;
 
@@ -499,7 +507,8 @@ const WonderWalkSurface = ({ data, className = '', runtimePlanItemId }: WonderWa
           <div data-pip-object="scene" className="relative w-full aspect-video bg-slate-900/60 flex items-center justify-center">
             {stop.sceneImage
               ? <img src={stop.sceneImage} alt="" className="w-full h-full object-cover" />
-              : <div aria-hidden className="flex gap-6 text-8xl select-none">{stop.sceneEmoji.map((e, i) => <span key={i}><LuminaDrawn set={whichSet} emoji={e} word={stop.sceneWords[i]} grow={2} /></span>)}</div>}
+              : <div aria-hidden className="flex gap-6 text-8xl select-none">{stop.sceneEmoji.map((e, i) => <span key={i}>{whichSet ? <LuminaDrawn set={whichSet} emoji={e} word={stop.sceneWords[i]} grow={2} />
+                : <LuminaPicture set={stored} word={stop.sceneWords[i]} emoji={e} emojiSize="text-8xl" className="h-48 w-64" />}</span>)}</div>}
           </div>
         </LuminaCardContent>
       </LuminaCard>
@@ -518,7 +527,8 @@ const WonderWalkSurface = ({ data, className = '', runtimePlanItemId }: WonderWa
               className={`aspect-square rounded-3xl border-4 flex flex-col items-center justify-center gap-2 p-2 transition-transform
                 bg-slate-800/60 ${open ? 'cursor-pointer hover:scale-[1.03] active:scale-95' : 'cursor-default'} ${ring(option.id)}`}
             >
-              <span aria-hidden className="text-7xl sm:text-8xl leading-none select-none"><LuminaDrawn set={whichSet} emoji={option.emoji} word={option.word} /></span>
+              <span aria-hidden className="text-7xl sm:text-8xl leading-none select-none">{whichSet ? <LuminaDrawn set={whichSet} emoji={option.emoji} word={option.word} />
+                : <LuminaPicture set={stored} word={option.word} emoji={option.emoji} emojiSize="text-7xl sm:text-8xl" className="h-28 w-28 sm:h-36 sm:w-36" />}</span>
               <span className="text-sm text-slate-400">{option.word}</span>
             </button>
           ))}

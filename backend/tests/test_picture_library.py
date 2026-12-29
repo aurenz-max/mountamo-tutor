@@ -157,6 +157,21 @@ def test_a_refused_word_is_not_asked_about_again(shop, spec):
     assert shop.get(("happy", None)) == [] and shop.made == [] and len(shop.asked) == 1
 
 
+def test_why_a_word_was_refused_is_kept_and_an_unclear_word_is_not_locked_for_a_week(shop):
+    shop.spec = {"two_meanings": True}
+    shop.get(("crane", None))
+    # Kept beside the pictures (state.json), so it outlives a restart.
+    again = PictureLibrary(shop.library.folders, shop.library.made).state()
+    assert again["refusals"][-1] == {"day": picture_maker._today(), "word": "crane", "why": "two meanings and no emoji to choose", "kind": "unclear"}
+    assert "crane" not in again.get("refused", {})
+    # The same word with an emoji to settle which one may be made at once.
+    shop.spec = {}
+    assert shop.get(("crane", "\U0001f3d7")) == ["crane"] and shop.made == ["crane-1"]
+    shop.spec = {"refuse": "a feeling"}
+    shop.get(("happy", None))
+    assert shop.library.state()["refusals"][-1]["why"] == "a feeling" and "happy" in shop.library.state()["refused"]
+
+
 def test_a_picture_that_fails_its_check_is_not_kept(shop):
     shop.problems = ["it has five wheels"]
     shop.get(("crane", None))
