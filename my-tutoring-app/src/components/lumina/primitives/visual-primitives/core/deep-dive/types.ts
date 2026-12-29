@@ -67,6 +67,8 @@ export interface BaseBlockData {
   tutoringBrief?: string;
   /** How this block connects to the next — narrative flow */
   transitionCue?: string;
+  /** The exact words Pip says while this teaching block is on screen; the lesson moves on once she has said them. */
+  pipSays?: string;
   /** Size hint derived from Pretext height measurement — controls visual weight in layout */
   sizeHint?: SizeHint;
   /** 0-based index into DeepDiveData.sections (agentic author). */

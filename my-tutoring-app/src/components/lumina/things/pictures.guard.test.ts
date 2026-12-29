@@ -31,9 +31,6 @@ const NO_LIBRARY_STEP: Record<string, string> = {
 const SERVER_NO_LIBRARY_STEP: Record<string, string> = {
   'service/biology/generate-compare-contrast-with-images.ts': 'the component shows the library drawing when one fits (CompareContrast.tsx)',
   'service/biology/generate-species-profile.ts': 'the component shows the library drawing when one fits (SpeciesProfile.tsx)',
-  'service/core/deep-dive-agent/agent-deep-dive.ts': 'readers only: a pre-reader gets the walk on the library drawing (walk.ts) or no painted picture (blocks.ts PRE_READER_NO_MADE_PICTURES). OPEN: a reader\'s lesson on a library thing still paints it',
-  'service/core/generate-deep-dive.ts': 'the staged fallback; pre-readers get no hero image, diagram or figure. OPEN for readers, as the agent',
-  'service/core/wonder-walk/agent-wonder-walk.ts': 'OPEN: a which-one stop\'s scene; the cards on it are library pictures',
   'service/image-comparison/generate-image-comparison.ts': 'a before and after of one scene, drawn from the same picture',
   'service/image-panel/generate-image-panel.ts': 'OPEN: as ImagePanel.tsx',
   'service/live-support/generate-support-image.ts': 'a picture of the help the tutor gives, made in the moment',

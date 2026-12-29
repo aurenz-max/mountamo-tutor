@@ -24,7 +24,6 @@ vi.mock('../../aiClient', () => ({
     };
   }) } },
 }));
-vi.mock('../../pictures/drawPicture', () => ({ drawPicture: vi.fn(async () => 'data:image/png;base64,AAAA') }));
 vi.mock('../../scopeContext', () => ({ buildScopePromptSection: () => '' }));
 
 import { generateWonderWalk, toolsFor } from './agent-wonder-walk';
@@ -73,7 +72,8 @@ describe('generateWonderWalk', () => {
     expect(walk.challenges.map(s => s.options.find(o => o.id === s.correctOptionId)!.word)).toEqual(['frog', 'ball', 'bird']);
     expect(walk.challenges[1].ask).toBe('Which one is not alive?');
     expect(walk.challenges[2].options.map(o => o.word).sort()).toEqual(['bird', 'kite', 'shoe']);
-    expect(walk.challenges.every(s => s.sceneImage === 'data:image/png;base64,AAAA')).toBe(true);
+    // No painted scene: each scene is its words' library pictures (Chris 12-28: "image library only").
+    expect(walk.challenges.every(s => s.sceneImage === null && s.sceneEmoji.length > 0)).toBe(true);
     expect(walk).toMatchObject({ gradeBand: 'K', challengeType: 'which-one', domain: 'science' });
     // Each stop ships its own help lever, built as a stop (the kit rebuilt and checked it); no salvage was needed.
     expect(walk.challenges.map(s => s.levers?.map(l => l.id))).toEqual([['help_1'], ['help_1'], ['help_1']]);

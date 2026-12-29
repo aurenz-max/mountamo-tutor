@@ -199,16 +199,18 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
 - **Applies to:** every native primitive with pictures, knowledge check, media player, profiles, sorters, food webs.
 - **Enforced by:** `things.test.ts` for canvases; `things/pictures.guard.test.ts` (in `npm run gates`): an activity
   that asks the image model must look in the library first, or be listed there with its reason, and since 12-28 every
-  server generator that asks is listed too. A pre-reader never gets a made-up picture in a deep dive
-  (`deep-dive-agent/blocks.ts` `PRE_READER_NO_MADE_PICTURES`, `walk.test.ts`). Measured by
+  server generator that asks is listed too. Deep dive and wonder walk no longer ask at all: a deep dive's author picks
+  drawings from a menu of the library (`deep-dive-agent/library.ts`, `NO_MADE_PICTURES` in `blocks.ts`,
+  `library.test.ts`), and a wonder walk scene is its words' drawings. Measured by
   `principles-scan.mjs` (principle 8). The library step for a named thing is `LuminaSubjectPicture` (one thing) or
   `useNamedDrawings` (things shown together, all or none), matched by the drawing's whole name (`drawnThingNamed`).
   Parts: `things/partPictures.test.ts` holds a picture for every named part, made from the drawing as it is now;
   `cardFaces.test.ts` holds that a card about a part shows it, `lessonPart.test.ts` that a label does, and `realParts.test.ts` that a quiz
   offers only real parts.
-- **Sweep:** done 12-28: deep dive for pre-readers (Pip's walk on the library drawing, `deep-dive-agent/walk.ts`; no
-  painted picture or drawing of the author's own otherwise). Open: a reader's deep dive on a library thing still paints
-  it; wonder walk's which-one scenes. Done before: canvases, media player (PR 221), knowledge check part questions for 29 things (machines, animals,
+- **Sweep:** done 12-28: deep dive for pre-readers (Pip's walk on the library drawing, `deep-dive-agent/walk.ts`).
+  12-29: deep dive for every grade (hero, figure and labelled diagram are library drawings, pins placed by code from the
+  view's labels; no image model, no author SVG; a topic the library lacks, such as the water cycle or a history topic,
+  gets no picture) and wonder walk's which-one scenes (the scene words' drawings, never painted). Done before: canvases, media player (PR 221), knowledge check part questions for 29 things (machines, animals,
   plants, volcano, house, lighthouse; PR 220 and 12-26), Machine, Organism and Species profiles, Compare and
   Contrast, Comparison Panel, Classification Sorter and Food Web Builder (12-26). Open: Image Panel places labels on a
   made picture; the library views carry part positions, so a thing with views can use them (`/primitive`). Food webs
