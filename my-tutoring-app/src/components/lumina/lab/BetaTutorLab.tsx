@@ -37,7 +37,7 @@ export default function BetaTutorLab() {
   return (
     <LuminaAIProvider>
       <EvaluationProvider sessionId="lab-beta" exhibitId={exhibit.topic} topic={exhibit.topic} gradeLevel="kindergarten" localOnly>
-        <ExhibitProvider objectives={exhibit.introBriefing.objectives || []} manifestItems={exhibit.manifest?.layout || []} sections={exhibit.orderedComponents}>
+        <ExhibitProvider topic={exhibit.topic} objectives={exhibit.introBriefing.objectives || []} manifestItems={exhibit.manifest?.layout || []} sections={exhibit.orderedComponents}>
           <LessonWorkspaceProvider exhibit={exhibit} growing voice={StandInVoice}>
               <BetaTutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel="kindergarten"
                 subject={exhibit.manifest?.subject} brief={exhibit.introBriefing} objectives={exhibit.tutorBeta.objectives} plan={exhibit.tutorBeta.plan} onPiece={addPiece} />

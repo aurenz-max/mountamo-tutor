@@ -178,6 +178,7 @@ export const LessonScreen: React.FC<LessonScreenProps> = ({
       onCompetencyUpdate={onCompetencyUpdate}
     >
       <ExhibitProvider
+        topic={exhibit.topic}
         objectives={exhibit.introBriefing?.objectives || []}
         manifestItems={exhibit.manifest?.layout || []}
         sections={exhibit.orderedComponents}

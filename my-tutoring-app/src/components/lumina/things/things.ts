@@ -8,7 +8,7 @@
  *  - one thing is one thing: a drawing of a whole orange beside a half never stands for "one orange";
  *  - two things never share a drawing.
  */
-import { partOfName, partPicture, pictureParts } from './partPictures';
+import { partMeant, partName, partOfName, partPicture, pictureParts } from './partPictures';
 import list from './things-night.json';
 
 interface ThingRow { file: string; w: number; h: number; from: string; words: string[]; emoji: string[]; /** The drawing shows more than one of it. */ group?: boolean }
@@ -31,6 +31,21 @@ export function drawnThing(emoji: string): DrawnThing | null {
   return { id, src: `/things/${t.file}`, w: Math.round(t.w * k * 1000) / 1000, h: Math.round(t.h * k * 1000) / 1000 };
 }
 
+let about: readonly string[] = [];
+/** What the open lesson is about ("excavator"), set by `ExhibitProvider` from its topic and objectives. A server never sets it: many lessons run there. */
+export const setLessonThings = (things: readonly string[]): void => { about = things; };
+
+/**
+ * The name of the part a label stands for in the open lesson: "Bucket" in a lesson about excavators is the excavator's
+ * (":excavator/bucket"), not a bucket for water. Null outside such a lesson, for the lesson's own things, and for a
+ * sentence, whose last word need not be what it shows.
+ */
+export function lessonPart(label: string | undefined): string | null {
+  if (!about.length || !label || label.trim().split(/\s+/).length > 3) return null;
+  const whole = byWord.get(plain(label)), part = whole && about.includes(whole) ? null : partMeant(label, about);
+  return part?.sure ? partName(part.thing, part.part) : null;
+}
+
 const plain = (word: string) => word.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
 /**
  * Each name to its one drawing: the drawing whose own first name it is ("bat" is the animal; the cricket bat is first
@@ -50,10 +65,11 @@ firstNames.forEach((id, w) => byWord.set(w, id));
 /**
  * The drawing whose name is this whole name ("Fire truck", "owls"), or null. Only the whole name counts: a poison dart frog is
  * not our green frog, and a sea lion is not our lion, so a profile of one asks for its own picture instead. "Excavator bucket"
- * and "elephant's trunk" are that thing's own part.
+ * and "elephant's trunk" are that thing's own part, and so is "Bucket" alone in a lesson about excavators (`lessonPart`).
  */
 export function drawnThingNamed(name: string | undefined): DrawnThing | null {
-  const said = plain(name ?? '');
+  const said = plain(name ?? ''), part = lessonPart(name);
+  if (part) return drawnThing(part);
   const id = said && [said, said.replace(/es$/, ''), said.replace(/s$/, '')].map(w => byWord.get(w)).find(Boolean);
   return id ? drawnThing(`:${id}`) : partNamed((name ?? '').toLowerCase().replace(/['’]s\b/g, ''));
 }
@@ -83,8 +99,19 @@ export function drawnIssues(emoji: readonly string[]): string[] {
   return twice.map(f => `${f.e} and ${found.find(o => o.id === f.id)!.e} are the same drawing (${f.id}), so a child cannot tell them apart`);
 }
 
-/** The drawings for everything a primitive shows together, by emoji, or null when it has to stay with emoji. */
-export function drawnSet(emoji: readonly string[]): ReadonlyMap<string, DrawnThing> | null {
+/**
+ * The drawings for everything a primitive shows together, by emoji, or null when it has to stay with emoji. Give `labels`,
+ * one for each emoji, where the pictures have names: in a lesson about excavators, 🪣 labelled "Bucket" is the excavator's.
+ */
+export function drawnSet(emoji: readonly string[], labels?: readonly (string | undefined)[]): ReadonlyMap<string, DrawnThing> | null {
+  const own = labels?.map(lessonPart);
+  if (own?.some(Boolean)) {
+    const shown = emoji.map((e, i) => own[i] ?? e), by = new Map<string, string>();
+    // One emoji for two different things cannot show both.
+    if (emoji.some((e, i) => (by.has(e) && by.get(e) !== shown[i]) || (by.set(e, shown[i]), false))) return null;
+    const set = drawnSet(shown);
+    return set && new Map(emoji.map((e, i) => [e, set.get(shown[i])!]));
+  }
   const all = Array.from(new Set(emoji));
   return all.length && !drawnIssues(all).length ? new Map(all.map(e => [e, drawnThing(e)!])) : null;
 }

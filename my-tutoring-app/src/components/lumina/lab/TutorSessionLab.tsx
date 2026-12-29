@@ -27,7 +27,7 @@ export default function TutorSessionLab() {
   return (
     <LuminaAIProvider>
       <EvaluationProvider sessionId="lab" exhibitId={exhibit.topic} topic={exhibit.topic} gradeLevel="kindergarten" localOnly>
-        <ExhibitProvider objectives={exhibit.introBriefing?.objectives || []} manifestItems={exhibit.manifest?.layout || []} sections={exhibit.orderedComponents}>
+        <ExhibitProvider topic={exhibit.topic} objectives={exhibit.introBriefing?.objectives || []} manifestItems={exhibit.manifest?.layout || []} sections={exhibit.orderedComponents}>
           <LessonWorkspaceProvider exhibit={exhibit} voice={StandInVoice}>
             <TutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel="kindergarten" />
           </LessonWorkspaceProvider>

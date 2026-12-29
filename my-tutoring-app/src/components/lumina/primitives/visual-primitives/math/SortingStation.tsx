@@ -292,7 +292,7 @@ function StationWorkspace({ data, items: planned, className, runtimePlanItemId }
   const boardObjects = currentChallenge?.objects ?? [];
   /** Drawings for the cards, when every card has one. A sort by colour keeps emoji: a card called red may be drawn blue. */
   const drawn = namesColour(boardObjects.flatMap(o => [o.label, ...Object.entries(o.attributes ?? {}).flat()])) ? null
-    : drawnSet(boardObjects.map(o => o.emoji));
+    : drawnSet(boardObjects.map(o => o.emoji), boardObjects.map(o => o.label));
   const isSayRule = currentItem.kind === 'name_rule' || currentItem.kind === 'misfit';
   /** R14: the scale each card is drawn at, or null for the uniform drawing. */
   const scales = currentItem.drawSizes ? sizeScales(boardObjects) : null;
