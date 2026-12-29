@@ -113,7 +113,7 @@ export function buildNext(pool: readonly PlannedPiece[], state: (id: string) => 
  * plan has one: being asked to say S's sound came before meeting S, because that activity was made first (12-29).
  */
 export function bringNext(pool: readonly PlannedPiece[], state: (id: string) => PieceState, objectiveId: string, chosen?: string, first = false, grade = ''): PlannedPiece | undefined {
-  const all = heardFirst(pool.filter(p => p.objectiveId === objectiveId && !['used', 'failed'].includes(state(p.id))), grade);
+  const all = heardFirst(pool.filter(p => p.objectiveId === objectiveId && !['used', 'failed'].includes(state(p.id))), grade, !first);
   const byHand = first ? all.filter(p => !answersAloud(p.componentId, p.evalMode)) : [];
   const left = byHand.length ? byHand : all;
   const pick = left.find(p => p.id === chosen);

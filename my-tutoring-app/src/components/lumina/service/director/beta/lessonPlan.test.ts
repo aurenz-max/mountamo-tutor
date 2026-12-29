@@ -37,7 +37,9 @@ describe('the lesson plan is a pool the tutor picks from', () => {
     const both = poolFrom(manifest(block('o1', item('foundation-explorer'), item('ten-frame', { targetEvalMode: 'build' }))), objectives, 'preschool');
     expect(both.map(p => p.componentId)).toEqual(['foundation-explorer', 'ten-frame']);
     expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'building' }), 'o1', 'plan-1', false, 'preschool')?.componentId).toBe('ten-frame');
-    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'used' }), 'o1', undefined, false, 'preschool')?.componentId).toBe('foundation-explorer');
+    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'failed' }), 'o1', undefined, true, 'preschool')?.componentId).toBe('foundation-explorer');
+    // The idea has had an activity: one she cannot hear never follows it, not even as the tutor's choice.
+    expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'used' }), 'o1', 'plan-1', false, 'preschool')).toBeUndefined();
     expect(bringNext(both, states({ 'plan-1': 'ready', 'plan-2': 'building' }), 'o1', undefined, false, 'Grade 3')?.componentId).toBe('foundation-explorer');
   });
 });
@@ -64,7 +66,7 @@ describe('one right answer does not end a lesson (Chris, 12-28: two activities, 
 
 describe('one bad line does not cost Pip the others', () => {
   it('keeps the good lines and says the plain one for the bad', () => {
-    const good = { bring: 'Now let\'s look at two diggers.', open: '', teach: ['A backhoe has a bucket at each end.'], handOver: 'Your turn! Tap the picture.', right: 'Yes, that one has tracks!', miss: 'Tracks go all the way around.' };
+    const good = { open: '', teach: ['A backhoe has a bucket at each end.'], handOver: 'Your turn! Tap the picture.', right: 'Yes, that one has tracks!', miss: 'Tracks go all the way around.' };
     expect(repairLines({ ...good, right: 'Which one has tracks?' })).toEqual({ ...good, right: PLAIN_LINES.right });
   });
 });

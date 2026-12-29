@@ -72,9 +72,6 @@ export const claimsWork = (line: string | undefined): boolean =>
 export const talksShop = (line: string | undefined): boolean => /\b(?:this piece|(?:this|the|an?|next) activity|activities|objective)\b/i.test(line ?? '');
 export const SHOP_TALK = 'talk about the thing itself (the letter, the digger), never about a piece or an activity';
 
-/** A line that already says where the lesson goes ("You made an S; now let's find it!"): the next activity needs no line to bring it. */
-export const pointsOn = (line: string | undefined): boolean => /\b(?:now|next|then)\b[^.!?]*\blet['’]?s\b|\blet['’]?s\b[^.!?]*\b(?:now|next)\b/i.test(line ?? '');
-
 /** `left`: parts the child has not touched. She may not say they found one ("You found the tracks!" after she showed them herself). */
 export function leaveProblems(choice: unknown, left: readonly string[] = [], did?: readonly string[]): string[] {
   const c = choice as Partial<LeaveChoice> | null;

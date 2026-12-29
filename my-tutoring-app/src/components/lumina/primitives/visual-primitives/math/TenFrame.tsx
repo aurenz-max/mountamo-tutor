@@ -23,8 +23,8 @@
  *    flip; nothing is added or taken away. A later item on the same total asks for a DIFFERENT way.
  *
  * A hands turn closes on STILLNESS (`armStillness`): when the frame stops changing for `PLACEMENT_SETTLE_MS` the
- * frame checks the placement with its own code judge (`judgeSplit`, `judgeTeen`, a count match). No commit is
- * correctness-gated.
+ * frame checks the placement with its own code judge (`judgeSplit`, `judgeTeen`, a count match). A wrong placement is
+ * checked too; a right one only sooner (`stillnessFor`).
  *
  * ANSWER-LEAK RULE — HERE THE LEAK IS PIXELS, NOT STRINGS.
  *  - R4: subitize counters hide before the answer is asked for, and a hidden frame cannot be tapped.
@@ -480,6 +480,9 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
   const currentChallenge = currentItem ? challengeById.get(currentItem.id) ?? null : null;
 
   // ── The gesture commit: the frame checks the placement with its own code judge ──
+  // `make_ten` and `build_teen` answer with what the child ADDED to a seeded frame; `decompose_teen` with its flip count.
+  const enactedOn = (item: TenFrameItem, onFrame: number) => (item.kind === 'make_ten' || item.kind === 'build_teen' ? Math.max(0, onFrame - item.shown) : onFrame);
+  const matches = (item: TenFrameItem, onFrame: number) => (isTeenKind(item.kind) ? judgeTeen(item, enactedOn(item, onFrame)) === 'correct' : enactedOn(item, onFrame) === item.answer);
   const commitPlacement = useCallback(() => {
     const item = displayItemRef.current;
     if (!item || item.answerKind !== 'gesture') return;
@@ -501,12 +504,9 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
         miss: frameMiss(item, { placed: onFrame, shownWays: alreadyShown }), cue: () => '' });
       return;
     }
-    // `make_ten` and `build_teen` commit what the child ADDED to a seeded frame; `decompose_teen` its flip count.
-    const enacted = item.kind === 'make_ten' || item.kind === 'build_teen'
-      ? Math.max(0, onFrame - item.shown)
-      : onFrame;
+    const enacted = enactedOn(item, onFrame);
     runner.commitGesture({ response: describeFrameResponse(item, enacted),
-      correct: isTeenKind(item.kind) ? judgeTeen(item, enacted) === 'correct' : enacted === item.answer,
+      correct: matches(item, onFrame),
       miss: frameMiss(item, { placed: enacted }), cue: () => '' });
   }, [runner]);
 
@@ -536,7 +536,9 @@ const TenFrameSurface = ({ data, className, runtimePlanItemId }: TenFrameProps) 
   /** A hands turn closes on stillness. Any further tap resets the window. */
   const armSettle = useCallback((onFrame: number) => {
     pendingPlacementRef.current = onFrame;
-    runner.armStillness(commitPlacement, PLACEMENT_SETTLE_MS);
+    // Not a split: any two colours are a way there, so it would be checked at the first counter turned.
+    const item = displayItemRef.current;
+    runner.armStillness(commitPlacement, PLACEMENT_SETTLE_MS, Boolean(item && item.kind !== 'split' && matches(item, onFrame)));
   }, [runner, commitPlacement]);
 
   // ── Frame taps ────────────────────────────────────────────────────────────

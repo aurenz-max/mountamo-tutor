@@ -112,3 +112,18 @@ export function boardWords(board: WaitingBoard): string {
   if (board.show === 'things') return `Drawings to tap: ${board.things.map(t => t.name).join(', ')}.`;
   return `Things to wonder about: ${board.wonders.map(w => w.text).join(' | ')}`.slice(0, 900);
 }
+
+/**
+ * What is still to find out on the board, from what the child did. Counting two of five chicks left nothing "to find", so the tutor
+ * moved on from a child in the middle of counting (2026-12-29).
+ */
+export function boardLeft(board: WaitingBoard, did: readonly string[]): string[] {
+  if (board.show === 'parts') return board.parts.filter(p => !did.some(d => d.includes(p)));
+  if (board.show !== 'count' || did.includes(`counted ${board.count}`)) return [];
+  const counted = Math.max(0, ...did.map(d => Number(d.match(/^counted (\d+)$/)?.[1] ?? 0)));
+  return Array.from({ length: board.count - counted }, (_, i) => `${board.one} number ${spokenNumber(counted + i + 1)}`);
+}
+
+/** The count the child has begun and not finished: like an open question, it is left only when they have stopped. */
+export const countOpen = (board: WaitingBoard, did: readonly string[]): string | undefined =>
+  board.show === 'count' && did.some(d => d.startsWith('counted ')) && boardLeft(board, did).length ? `tap and count all ${spokenNumber(board.count)} ${board.many}` : undefined;

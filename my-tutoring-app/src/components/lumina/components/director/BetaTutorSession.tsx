@@ -24,7 +24,7 @@ import { activityWords, directorActivities, findables, onePiece, pieceTasks } fr
 import type { DirectorMove } from '../../service/director/plan';
 import { getPrimitive } from '../../config/primitiveRegistry';
 import {
-  NONE_FITS, PLAIN_LINES, REPORTS_NOTHING, addTry, heardFirst, onBoss, answersAloud, howItWorks, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
+  NONE_FITS, PLAIN_LINES, REPORTS_NOTHING, addTry, heardFirst, answersAloud, howItWorks, currentObjective, pieceManifest, recordResult, resultOf, startObjectives,
   type ObjectiveRun, type PieceChoice, type PieceLines, type PiecePick, type PieceResult,
 } from '../../service/director/beta/pieces';
 import type { LessonObjective } from '../../service/manifest/flattenManifest';
@@ -34,10 +34,10 @@ import { lessonPrimitiveContext, workspaceBinding } from '../live-activity/lesso
 import { isLivePrimitive } from '../live-activity/activityContract';
 import { PipCharacter } from '../PipCharacter';
 import { thingsWithParts } from '../../things/lessonThings';
-import { boardLines, boardWords, type BoardLine, foundLine, hereLine, notFoundLine, tapLine, waitingBoard } from '../../service/director/beta/board';
+import { boardLeft, boardLines, boardWords, countOpen, type BoardLine, foundLine, hereLine, notFoundLine, tapLine, waitingBoard } from '../../service/director/beta/board';
 import { bringNext, buildNext, poolFrom, spokenSpare, type PieceState, type PlannedPiece } from '../../service/director/beta/lessonPlan';
 import { applyNext, earlierIdeas, offered, plainNext, possibleMoves, type NextChoice, type NextOption, type PieceEnd } from '../../service/director/beta/next';
-import { CALM_MS, mayConsiderLeaving, plainLeave, pointsOn, type LeaveChoice } from '../../service/director/beta/leave';
+import { CALM_MS, mayConsiderLeaving, plainLeave, type LeaveChoice } from '../../service/director/beta/leave';
 import { taskLine } from '../live-activity/runtime/contract';
 import { usePipScene } from '../../pip/PipSurfaceContext';
 import { BoardLayers } from './BoardLayers';
@@ -225,7 +225,7 @@ export const BetaTutorSession: React.FC<{
       if (asking) return;
       if (aiRef.current.isAudioPlaying || aiRef.current.sharedVoiceTurns?.isVoiceActive()) { child.current.at = Date.now(); return; }
       const { at, acted } = child.current, quiet = Date.now() - at;
-      if (quiet < (REPORTS_NOTHING.has(piece.componentId) && acted ? EXPLORED_MS : QUIET_NUDGE_MS)) return;
+      if (quiet < ((REPORTS_NOTHING.has(piece.componentId) || (!boss() && isPreReaderGrade(gradeLevel))) && acted ? EXPLORED_MS : QUIET_NUDGE_MS)) return;
       // They did something since the last nudge: this pause is a new one, on another task or another try. It took the board away from a child
       // who had just said "mmmm" to a question they had not been asked twice (2026-12-28).
       if (acts.current !== seen) { nudges = 0; seen = acts.current; }
@@ -452,8 +452,6 @@ export const BetaTutorSession: React.FC<{
   const words = useRef<string | null>(null);
   /** Her line on leaving the drawing, while she says it: the board changes with it. */
   const leaving = useRef<Promise<void> | null>(null);
-  /** Her last line already moved the lesson on: the next activity needs no line of its own to bring it. */
-  const movedOn = useRef(false);
   /** The tutor agent's stay-or-go for the board as it is now; a plain rule when it does not answer. */
   const stayOrGo = async (objective: string, about: string, left: string[], quietMs: number, asked?: string, next?: string): Promise<LeaveChoice> => {
     const t0 = Date.now();
@@ -470,18 +468,17 @@ export const BetaTutorSession: React.FC<{
     const t0 = Date.now(), run = all.find(r => r.objective.id === id)!;
     const title = (instanceId: string, or: string) => sectionsRef.current.find(s => s.instanceId === instanceId)?.title ?? or;
     // A child who asked to move on is not given another go at it.
-    const left = planLeft(id), upNext = all.find(r => r.status === 'open' && r.objective.id !== id);
-    // An activity Pip cannot follow is not a reason to keep a pre-reader on the idea.
-    const toDo = left.filter(p => onBoss(p.componentId) || !isPreReaderGrade(gradeLevel)).length;
+    const left = heardFirst(planLeft(id), gradeLevel, run.tries.length > 0), upNext = all.find(r => r.status === 'open' && r.objective.id !== id);
+    const toDo = left.length;
     const moves = possibleMoves(all, id, toDo, childAsked || end === 'left').filter(m => !(childAsked && m === 'again'));
     const options = (pieces: PlannedPiece[], objective: string): NextOption[] => pieces.slice(0, 12).map(p => ({ id: p.id, objective, title: p.title.slice(0, 300), what: p.intent.slice(0, 250), ready: stateOf(p.id) === 'ready', aloud: answersAloud(p.componentId, p.evalMode) }));
-    const again = offered(options(heardFirst(left, gradeLevel), run.objective.text), run.tries.length, all.length, all.some(r => r.tries.some(t => answersAloud(t.componentId, t.evalMode))));
+    const again = offered(options(left, run.objective.text), run.tries.length, all.length, all.some(r => r.tries.some(t => answersAloud(t.componentId, t.evalMode))));
     const reply = await Promise.race([post<{ result: NextChoice | null; usd?: number }>('/api/lumina/director', {
       kind: 'next', topic, gradeLevel, objective: run.objective.text, moves,
       tries: run.tries.map((t, i) => ({ title: title(t.instanceId, t.componentId).slice(0, 300), componentId: t.componentId, evalMode: t.evalMode, end: i === run.tries.length - 1 ? end : t.result ?? 'left' })),
       did: [...did.current, ...(childAsked ? ['asked to move on'] : [])].slice(-20),
       upNext: upNext?.objective.text,
-      planned: { again, next: upNext ? options(planLeft(upNext.objective.id), upNext.objective.text) : [] },
+      planned: { again, next: upNext ? options(heardFirst(planLeft(upNext.objective.id), gradeLevel), upNext.objective.text) : [] },
       earlier: earlierIdeas(all, id).map(r => ({ id: r.objective.id, text: r.objective.text })), recent: recent.current.slice(-6),
     }), wait(within).then(() => null)]);
     const choice = reply?.result ?? { ...plainNext(all, id, end, toDo), ...(again.length && again.length < left.length ? { piece: again[0].id } : {}), say: '' };
@@ -503,7 +500,8 @@ export const BetaTutorSession: React.FC<{
     did.current = [];
     boardAt.current = Date.now();
     let actAt = Date.now(), askedAt = 0;
-    const partsLeft = () => (board.show === 'parts' ? board.parts.filter(p => !did.current.some(d => d.includes(p))) : []);
+    const partsLeft = () => boardLeft(board, did.current);
+    const openAsk = (find: string | null) => (find ? `tap the ${find}` : countOpen(board, did.current));
     const partNamed = (name?: string) => (name && board.show === 'parts' ? board.parts.find(p => p.toLowerCase() === name.toLowerCase()) ?? null : null);
     const pause = async (ms: number) => {
       if (tapped.current || words.current) return;
@@ -536,7 +534,7 @@ export const BetaTutorSession: React.FC<{
       if (heard) {
         // The child spoke: the tutor answers now, whatever else is waiting.
         did.current.push(`said: ${heard}`);
-        const choice = await stayOrGo(objective, boardWords(board), partsLeft(), 0, find ? `tap the ${find}` : undefined, ripe?.piece && ripe.piece !== 'none' ? ripe.piece.pick.title : undefined);
+        const choice = await stayOrGo(objective, boardWords(board), partsLeft(), 0, openAsk(find), ripe?.piece && ripe.piece !== 'none' ? ripe.piece.pick.title : undefined);
         actAt = Date.now();
         if (tapped.current) continue;
         if (choice.move === 'go' && ripe) { leaving.current = say(choice.say, undefined, true); break; }
@@ -545,9 +543,9 @@ export const BetaTutorSession: React.FC<{
       }
       const now = Date.now();
       if (ripe && ripe.piece !== 'none' && ripe.piece && now - askedAt > EXPLORE_MS && mayConsiderLeaving({
-        sinceAct: now - actAt, sinceMove: now - handMoved.current, asking: Boolean(find), unanswered: false })) {
+        sinceAct: now - actAt, sinceMove: now - handMoved.current, asking: Boolean(openAsk(find)), unanswered: false })) {
         const left = partsLeft();
-        const choice = await unless(stayOrGo(objective, boardWords(board), left, now - actAt, find ? `tap the ${find}` : undefined, ripe.piece.pick.title));
+        const choice = await unless(stayOrGo(objective, boardWords(board), left, now - actAt, openAsk(find), ripe.piece.pick.title));
         askedAt = Date.now();
         // The child did something meanwhile: that comes first, and the question is asked again after it.
         if (!choice || tapped.current || words.current) { askedAt = 0; continue; }
@@ -661,13 +659,10 @@ export const BetaTutorSession: React.FC<{
           continue;
         }
         const { pick, section, item } = piece;
-        // The board changes as Pip says what comes next: said over the old one, the child looked at a finished thing for five seconds.
-        // Leaving the drawing, her closing line is that line: a second one after it kept the child waiting six seconds (lab, 12-28).
-        // The same when Pip has just closed a piece with where they go next: two lines on moving on in a row are talk, not teaching.
-        const bring = movedOn.current ? '' : pick.bring;
-        movedOn.current = false;
-        const brought = leaving.current ?? say(bring);
-        const voiced = Boolean(leaving.current || bring);
+        // No line announces an activity ("Now let's look at a letter and say its sound!", 2026-12-29; principle 11): it comes up and Pip
+        // teaches it. Leaving the drawing, the board changes as she closes it.
+        const brought = leaving.current ?? Promise.resolve();
+        const voiced = Boolean(leaving.current);
         leaving.current = null;
         for (const t = Date.now(); voiced && !aiRef.current.isAudioPlaying && Date.now() - t < VOICE_ON_MS;) await wait(40);
         if (!liveRef.current) return;
@@ -753,13 +748,10 @@ export const BetaTutorSession: React.FC<{
         // A piece that was left has been closed out loud already, and praise for the last answer closes a finished one.
         // The last answer already had its praise: another line about it only keeps the child from what comes next (12-28: 11 to 16 seconds).
         if (end === 'miss' || (end === 'right' && !spoken)) {
-          const closing = choice.say || (end === 'right' ? pick.right : pick.miss);
-          movedOn.current = pointsOn(closing);
-          await say(closing);
+          await say(choice.say || (end === 'right' ? pick.right : pick.miss));
         }
-        // Left by the tutor: her line on leaving closed it and said where they go next.
-        else if (result === 'moved') movedOn.current = true;
-        else bridge = choice.say;
+        // Left by the tutor: her line on leaving closed it.
+        else if (result !== 'moved') bridge = choice.say;
         const on = choice.move === 'back' ? choice.objectiveId! : run.objective.id;
         if (choice.move === 'next') wants.current.delete(on);
         else { if (choice.how) wants.current.set(on, choice.how); ahead.delete(on); }

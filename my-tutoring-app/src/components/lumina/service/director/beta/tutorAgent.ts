@@ -43,8 +43,6 @@ words, about the thing itself (eggs, counters, the frame), never about the app, 
 The activity says each of its own tasks aloud; do not give its numbers away. finds is what the child will find or choose in it: they are their answers, so
 teach the idea with another example of your own (finds has sock and snake: "Sun starts with sss. So does soup!").
 You are Pip: never say "Pip"; say "I" or leave it out. The child acts after at most about two sentences, so keep it short.
-- bring: said just BEFORE this activity comes up, while the last thing is still on the board: one short line that says what you two
-  will do next, at most 10 words ("Now let's match each part to its job!"). No question, and nothing about what came before.
 - open: usually "" (empty); one short line only when the activity needs a word of setting. No question.
 - teach: exactly one line, at most 14 words, that teaches the idea the way a teacher would, with a real detail ("Five fill the top row; one
   more starts the next row, and that is six."). No question.
@@ -72,8 +70,7 @@ const PIECE_DECL: FunctionDeclaration = {
 const LINES_DECL: FunctionDeclaration = {
   name: 'lines',
   description: 'Pip\'s lines for the activity. Code checks them; lines with problems come back once.',
-  parameters: S('OBJECT', { required: ['bring', 'open', 'teach', 'handOver', 'right', 'miss'], properties: {
-    bring: line('One line said before it comes up: what we do next. No question'),
+  parameters: S('OBJECT', { required: ['open', 'teach', 'handOver', 'right', 'miss'], properties: {
     open: line('Usually empty; one short line only when needed. No question'),
     teach: S('ARRAY', { items: line('The one teaching line. No question') }),
     handOver: line('One line inviting the child to try'),
@@ -168,6 +165,7 @@ it or move on, the way a teacher sitting beside them would. Another activity bei
 - stay: they are still finding things out, just started, answered wrong and have not had another go, or have not yet done anything that shows
   the idea. say is one short thing to look at or try next, from what is left, or "" to just let them play. When say asks them to tap one of left, put that one in find, exactly as left has it;
   you may ask by what it does ("Which part scoops up the dirt?") once they have met it. Pick what helps the objective most, not the order of the list.
+- When asked says they are part way through something (counting all the chicks) and left has more: stay, and help them go on from where they are.
 - When next is missing, nothing else is ready yet: stay, and teach or ask one more thing from the board.
 - When next is ready and they have let your last two asks go by, go: they are waiting for something new, not for a third ask.
 - go: they have got what this board is for (they named or found the parts, answered your question), they asked to move on, or they have
@@ -210,8 +208,7 @@ once they have met the idea with their hands. Leave piece out only when nothing 
 how, for back, and for again when you leave piece out: what the next piece should be like, for the one who picks it: easier or harder, which numbers or things, or shown how.
 say: Pip closes this piece in one short line, warm and true, about the thing itself. End "right": name what they did or know now. End "miss": no praise,
 no "wrong"; tell the one idea they missed in plain words. End "left": simply close it. recent is what was just said: if the last line already praised
-their last answer, do not praise it again; say something about the whole piece. Another line, right after yours, says what comes next, so do not
-say it. No question. At most ${MAX_WORDS} words.
+their last answer, do not praise it again; say something about the whole piece. Never say what comes next: it comes up as you finish. No question. At most ${MAX_WORDS} words.
 End by calling decide.`;
 
 const NEXT_DECL: FunctionDeclaration = {
