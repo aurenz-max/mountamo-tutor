@@ -74,6 +74,7 @@ const keyOf = (req) => `${req.method()} ${new URL(req.url()).pathname} ${bodyOf(
 const idsIn = (text) => [...new Set([...(text || '').matchAll(/"instanceId"\s*:\s*"([^"]+)"/g)].map(m => m[1]))];
 const sigOf = (req) => ({ hash: crypto.createHash('sha1').update(req.postData() || '').digest('hex'), ids: idsIn(req.postData()), action: bodyOf(req).action ?? null });
 const used = new Set();
+const kindOf = (id) => id.match(/^beta-\d+-(.+)$/)?.[1];
 const pick = (key, sig) => {
   const list = cassette.entries.filter(e => e.key === key);
   const open = list.filter(e => !used.has(e));
@@ -82,6 +83,8 @@ const pick = (key, sig) => {
   const tries = [
     ['same request', () => open.find(e => e.req?.hash === sig.hash)],
     ['same activity', () => sig.ids.length ? open.find(e => sig.ids.some(id => names(e, id))) : undefined],
+    // The same activity built in another order has another number in its id: "beta-3-shape-tracer" is "beta-6-shape-tracer" on the tape.
+    ['same kind of activity', () => sig.ids.length ? open.find(e => e.req?.ids.some(id => kindOf(id) && sig.ids.some(now => kindOf(now) === kindOf(id)))) : undefined],
     ['same action', () => sig.action ? open.find(e => e.req?.action === sig.action) : undefined],
     ['in order', () => open[0]],
     ['repeated', () => list[list.length - 1]],
@@ -100,7 +103,9 @@ if (recordTo || replayFrom) {
       // How each answer was placed, so a drifting replay shows where it left the recorded lesson.
       driverLog.push({ t: Date.now() - t0, event: 'cassette-served', key, how });
       if (!e) { driverLog.push({ t: Date.now() - t0, event: 'cassette-miss', key }); return route.fulfill({ status: 503, body: '{"error":"not on the cassette"}' }); }
-      return route.fulfill({ status: e.status, headers: { 'content-type': e.type }, body: e.body });
+      // The answer names the activity by the id it had then.
+      const was = e.req?.ids.find(id => kindOf(id)), now = sig.ids.find(id => kindOf(id) && kindOf(id) === kindOf(was ?? ''));
+      return route.fulfill({ status: e.status, headers: { 'content-type': e.type }, body: was && now ? e.body.split(was).join(now) : e.body });
     }
     // No time limit: the lesson introduction and the planner take well over Playwright's default 30 s. A failure to
     // record never stops the lesson: the request goes through unrecorded and the cassette says so.

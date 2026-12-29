@@ -19,7 +19,8 @@ export interface DirectedSpokenAnswer {
   how?: boolean;
 }
 
-export const DIRECTED_REPLY_TIMEOUT_MS = 12_000;
+/** A reply slower than this is not waited for: she asks to hear it again, and the question stays answerable. */
+export const DIRECTED_REPLY_TIMEOUT_MS = 8_000;
 /** How long her reply waits for the child's clip to be listened to (0.5 to 2 s), on an item whose answer is a sound or a word. */
 export const HEARD_WAIT_MS = 2500;
 /** What the child said, with what listening to the clip made of it: the director words her reply on it, and the judge reads that reply. */
@@ -29,7 +30,9 @@ export const withHearing = (text: string, heard?: Pick<SpokenHearDecision, 'read
 
 /** Answers to one spoken question before Pip gives the answer and the lesson goes on. */
 export const SPOKEN_TRIES = 3;
-/** Quiet after a spoken question, with nobody talking: first Pip asks it once more, then she closes it. */
+/** Quiet after a spoken question, with nobody talking: Pip asks it once more. */
+export const SPOKEN_ASK_AGAIN_MS = 10_000;
+/** Quiet after she has asked it again: she closes it. */
 export const SPOKEN_SILENCE_MS = 20_000;
 /** The decisions model reads Pip's reply and moves the item, as in every lesson. The app steps in only on a question that is over (or an
  *  answer already credited) when no decision has come this long after she finished: longer than one reading may take. */
