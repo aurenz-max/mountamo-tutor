@@ -37,6 +37,8 @@ import { thingsWithParts } from '../../things/lessonThings';
 import { boardLeft, boardLines, boardWords, countOpen, type BoardLine, foundLine, hereLine, notFoundLine, tapLine, waitingBoard } from '../../service/director/beta/board';
 import { bringNext, buildNext, poolFrom, spokenSpare, type PieceState, type PlannedPiece } from '../../service/director/beta/lessonPlan';
 import { applyNext, earlierIdeas, offered, plainNext, possibleMoves, type NextChoice, type NextOption, type PieceEnd } from '../../service/director/beta/next';
+import { helloLine, doneLine } from '../../service/director/topicWords';
+import { MOST_NUDGES, childsWork, quietAllowed } from '../../service/director/beta/quiet';
 import { CALM_MS, mayConsiderLeaving, plainLeave, type LeaveChoice } from '../../service/director/beta/leave';
 import { taskLine } from '../live-activity/runtime/contract';
 import { usePipScene } from '../../pip/PipSurfaceContext';
@@ -81,8 +83,6 @@ const EARLY_NEXT_MS = 8000;
 const OPENING_LINES = 3;
 /** After her lines on the waiting board, Pip leaves the child this long before the next one. */
 const EXPLORE_MS = 6000;
-/** The child has stopped for this long on a piece: Pip asks again what to do. */
-const QUIET_NUDGE_MS = 30_000;
 /** A piece with no result to report is over when the child has played with it and stopped for this long. */
 const EXPLORED_MS = 12_000;
 const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
@@ -218,14 +218,25 @@ export const BetaTutorSession: React.FC<{
   const quietEnd = (piece: OrderedComponent, objective: string, over: () => boolean) => new Promise<'moved'>(resolve => {
     const boss = () => Boolean(workspaceRef.current?.items.has(piece.instanceId));
     child.current.at = Date.now();
-    let nudges = 0, asking = false, seen = acts.current;
-    const offRuntime = workspaceRef.current?.runtime.subscribe(() => { if (boss()) childActed(); });
+    const onBoard = () => { const s = workspaceRef.current?.runtime.getSnapshot(); return s?.instanceId === piece.instanceId ? s.task : null; };
+    let nudges = 0, asking = false, seen = acts.current, work = childsWork(onBoard());
+    /** The task up now, and how many things the child had done when it came. */
+    let task0 = { id: onBoard()?.itemId, acts: acts.current };
+    const offRuntime = workspaceRef.current?.runtime.subscribe(() => {
+      if (!boss()) return;
+      const now = childsWork(onBoard());
+      if (now === work) return;
+      work = now;
+      childActed();
+      if (onBoard()?.itemId !== task0.id) task0 = { id: onBoard()?.itemId, acts: acts.current };
+    });
     const timer = setInterval(() => {
       if (over() || !liveRef.current) { clearInterval(timer); offRuntime?.(); return; }
       if (asking) return;
       if (aiRef.current.isAudioPlaying || aiRef.current.sharedVoiceTurns?.isVoiceActive()) { child.current.at = Date.now(); return; }
       const { at, acted } = child.current, quiet = Date.now() - at;
-      if (quiet < ((REPORTS_NOTHING.has(piece.componentId) || (!boss() && isPreReaderGrade(gradeLevel))) && acted ? EXPLORED_MS : QUIET_NUDGE_MS)) return;
+      if (quiet < ((REPORTS_NOTHING.has(piece.componentId) || (!boss() && isPreReaderGrade(gradeLevel))) && acted ? EXPLORED_MS
+        : quietAllowed({ preReader: isPreReaderGrade(gradeLevel), started: nudges > 0 || acts.current !== task0.acts, aloud: onBoard()?.demand.response === 'speech' }))) return;
       // They did something since the last nudge: this pause is a new one, on another task or another try. It took the board away from a child
       // who had just said "mmmm" to a question they had not been asked twice (2026-12-28).
       if (acts.current !== seen) { nudges = 0; seen = acts.current; }
@@ -236,7 +247,7 @@ export const BetaTutorSession: React.FC<{
         // The first pause on a piece with a task to say is a moment to say it again, not to leave.
         if (task && !nudges) await say(task, () => !over());
         else {
-          const choice = await stayOrGo(objective, `${piece.title ?? piece.componentId}: ${activityWords(piece.data, 90)}`.slice(0, 1000), [], quiet, task?.slice(0, 400));
+          const choice = nudges >= MOST_NUDGES ? plainLeave(did.current, quiet) : await stayOrGo(objective, `${piece.title ?? piece.componentId}: ${activityWords(piece.data, 90)}`.slice(0, 1000), [], quiet, task?.slice(0, 400));
           // The child went on meanwhile: nothing is said or changed.
           if (!over() && child.current.at === at && !aiRef.current.sharedVoiceTurns?.isVoiceActive()) {
             await say(choice.say, () => !over());
@@ -640,7 +651,7 @@ export const BetaTutorSession: React.FC<{
       const ahead = new Map<string, Promise<ReadyPiece | 'none' | null>>();
       /** What the tutor said on choosing what comes next, for when that is not ready yet. */
       let bridge = '';
-      await say(`Hi, I'm Pip! Today we're learning about ${topic}. Let's get started!`);
+      await say(`${helloLine(topic, brief.today)} Let's get started!`);
       while (liveRef.current) {
         const run = currentObjective(runsRef.current);
         if (!run) break;
@@ -767,7 +778,7 @@ export const BetaTutorSession: React.FC<{
       // "You did it" only when the child got one right; otherwise thanks for trying.
       const taught = runsRef.current.some(r => r.tries.length > 0);
       const gotOne = runsRef.current.some(r => r.status === 'got');
-      await say(gotOne ? `You did it! Today we learned about ${topic}.` : taught ? 'Thanks for playing with me! We can try these again soon.'
+      await say(gotOne ? doneLine(topic) : taught ? 'Thanks for playing with me! We can try these again soon.'
         : 'I don\'t have a game for this one yet. Let\'s pick another topic!');
       setFinished(true);
       log('finished', { runs: runsRef.current.map(r => ({ id: r.objective.id, status: r.status, tries: r.tries.map(t => t.result) })) });

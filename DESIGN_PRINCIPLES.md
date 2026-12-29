@@ -340,6 +340,10 @@ built.
    normal lesson. "How did you know?" ends after any answer; any other question ends after three tries or silence, with the answer said
    kindly. Only the child's own words are an answer: what the app sends for Pip is marked `host`. Enforced by
    `directedSpoken.workspace.test.tsx` and `LuminaAIContext.runtime.test.tsx`.
+   A reply that is too slow is said as "Can you say that one more time?", so the question stays answerable, and only the child's own work
+   counts as them being busy, never a judge's note (kindergarten lessons, 12-29). A child who cannot read and has not started hears the
+   task again after 10 seconds (`beta/quiet.ts`, `quiet.test.ts`). Pip names the lesson in plain words, never the standard's text
+   (`topicWords.ts`).
    What an activity knows reaches the tutor through the boss runtime, never by a line written in the activity (letter S lesson, 12-29; Chris:
    "method is as important as outcome"): a tap to hear something is said as asked (`hearLine`); a wrong pick on work that is only submitted
    when right is a wrong answer (`noteTry`); lines written ahead are given what is so when the task is right (`whenRight`); a child's sound is

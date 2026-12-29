@@ -20,6 +20,7 @@ import { isSectionDone } from '../../utils/sectionDone';
 import { directorActivities } from '../../service/director/lessonActivities';
 import { startRunner, step, type BoardView, type RunnerAction, type RunnerEvent, type StageView } from '../../service/director/runner';
 import { lessonStage, stagePart } from '../../service/director/stage';
+import { helloLine } from '../../service/director/topicWords';
 import { briefWonders } from '../../primitives/curatorBriefWorkspace';
 import type { IntroBriefingData } from '../../types';
 import { BoardLayers } from './BoardLayers';
@@ -329,7 +330,7 @@ export const TutorSession: React.FC<{
     if (planLog.current && !started.current) log('plan', planLog.current);
     if (!helloSaid.current && !planRef.current) {
       helloSaid.current = true;
-      act({ do: 'say', line: `Hi, I'm Pip! Today we're learning about ${topic}.` });
+      act({ do: 'say', line: helloLine(topic, (allSections.find(s => s.componentId === 'curator-brief')?.data as IntroBriefingData | undefined)?.today) });
     }
     beginPlan();
     // eslint-disable-next-line react-hooks/exhaustive-deps

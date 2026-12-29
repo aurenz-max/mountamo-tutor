@@ -132,6 +132,13 @@ export class DialogueObserver {
     try {
       const decision = await this.classify(request, abort.signal);
       if (this.closed || abort.signal.aborted) return;
+      // The server cuts a slow model itself and says so: the same single re-ask as for a reading that never came back. Without it a
+      // right answer Pip had praised was never credited (kindergarten phonics, 2026-12-29).
+      if (!decision.accepted && decision.reason === 'timeout' && !retried) {
+        this.report({ type: 'dialogue_observation', scope: request.scope, ...decision, status: 'abstained' });
+        void this.observe(request, true);
+        return;
+      }
       const state = this.snapshot(), itemKey = snapshotScopeKey(state);
       // Same item, still active. The revision is not compared: learner speech and re-renders move it without
       // changing what is being judged.

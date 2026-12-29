@@ -11,21 +11,23 @@ import { useTeachingWorkspace, type TeachingItem, type TeachingWorkspace } from 
 import { LiveRuntimeContext } from './LiveRuntimeContext';
 import { LiveLessonRuntime } from './LiveLessonRuntime';
 import { WorkspacePin } from './workspacePin';
-import { SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
+import { DIRECTED_REPLY_FALLBACK, DIRECTED_REPLY_TIMEOUT_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
 
 const seam = vi.hoisted(() => ({ conversation: [] as any[], isAudioPlaying: false, directed: true, sent: [] as any[], sendText: (_t: string, _o?: any) => {} }));
 vi.mock('../../../utils/learnerClip', () => ({ latestLearnerClip: () => ({ base64: 'A'.repeat(80), ms: 900 }) }));
 vi.mock('@/contexts/LuminaAIContext', () => ({ useLuminaAIContext: () => ({ ...seam }) }));
 
+let slow = false;
 let asks: any[] = [], hears: any[] = [], hearing: any = null, board: Partial<TeachingWorkspace> = {}, reply = (body: any): string => (body.last ? 'Not quite. It is four.' : 'Not quite. Look again.');
 beforeEach(() => {
   vi.useFakeTimers();
-  asks = []; hears = []; hearing = null; board = {}; seam.sent = []; seam.conversation = []; seam.isAudioPlaying = false;
+  slow = false; asks = []; hears = []; hearing = null; board = {}; seam.sent = []; seam.conversation = []; seam.isAudioPlaying = false;
   vi.stubGlobal('fetch', vi.fn(async (_url: string, init: any) => {
     const body = JSON.parse(init.body);
     if (_url.includes('spoken-hear') && hearing) { hears.push(body); return new Response(JSON.stringify(hearing), { status: 200 }); }
     if (body.kind !== 'spoken') return new Response('{}', { status: 500 });
     asks.push(body);
+    if (slow) return new Promise<Response>((_r, no) => init.signal.addEventListener('abort', () => no(new Error('aborted'))));
     return new Response(JSON.stringify({ result: { line: reply(body) } }), { status: 200 });
   }));
 });
@@ -95,7 +97,7 @@ it('gives the answer after the last try, keeps the item uncredited, and opens th
 
 it('asks once more after silence, then closes the question; the last one ends the activity', async () => {
   const h = mount([spoken('bees')]);
-  await h.pass(SPOKEN_SILENCE_MS + 1000);
+  await h.pass(SPOKEN_ASK_AGAIN_MS + 1000);
   expect(seam.sent.at(-1)).toMatchObject({ say: 'How many bees?' });
   expect(asks).toHaveLength(0);
   await h.pass(SPOKEN_SILENCE_MS + 14_000);
@@ -141,4 +143,33 @@ it('tells the tutor of a wrong pick at once, and what is on the board when the c
   board = { ...board, facts: { shownWork: 'inTheBasket: cloud' } };
   await h.pass(7000);
   expect(seam.sent.at(-1).text).toMatch(/stopped for 5 seconds.*inTheBasket: cloud.*It is right when: The basket holds the sock/);
+});
+
+// "How many sounds in map?", "three": the director's reply never came, and Pip asked the same question every half minute for ten minutes (2026-12-29).
+it('asks to hear it again when a reply is too slow, and can still be answered', async () => {
+  const h = mount([spoken('bees'), spoken('ants')]);
+  slow = true;
+  await h.say('four');
+  await h.pass(DIRECTED_REPLY_TIMEOUT_MS + 1000);
+  expect(seam.sent.at(-1)).toMatchObject({ say: DIRECTED_REPLY_FALLBACK });
+  slow = false;
+  await h.pass(6000);
+  await h.say('four');
+  await h.pass(3000);
+  expect(asks).toHaveLength(2);
+  expect(seam.sent.at(-1)).toMatchObject({ say: 'Not quite. Look again.' });
+});
+it('goes on by itself when no reply ever comes, and records nothing as wrong', async () => {
+  slow = true;
+  const h = mount([spoken('bees'), spoken('ants')]);
+  for (let n = 0; n < SPOKEN_TRIES; n++) { await h.say('four'); await h.pass(DIRECTED_REPLY_TIMEOUT_MS + 13_000); }
+  expect(h.task().itemId).toBe('ants');
+  expect(h.task().workspace!.attempts).toHaveLength(0);
+});
+it('closes a question left silent after a slow reply', async () => {
+  slow = true;
+  const h = mount([spoken('bees'), spoken('ants')]);
+  await h.say('four');
+  await h.pass(DIRECTED_REPLY_TIMEOUT_MS + 7000 + SPOKEN_ASK_AGAIN_MS + SPOKEN_SILENCE_MS + DIRECTED_REPLY_TIMEOUT_MS + 16_000);
+  expect(h.task().itemId).toBe('ants');
 });

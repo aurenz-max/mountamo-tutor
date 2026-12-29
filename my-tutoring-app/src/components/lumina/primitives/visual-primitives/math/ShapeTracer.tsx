@@ -26,7 +26,7 @@ import { useWorkspaceProgressFor } from '../../../components/live-activity/runti
 import { leverScene } from '../../../components/live-activity/bossLevers';
 import {
   CANVAS_HEIGHT, CANVAS_WIDTH, checkShapeProperties, describeShapeWork, freeTrace, gridDots as generateGridDots,
-  cornerTap, nextTraceCorner, shapeTracerMiss, tierGuides, workspaceScene, type ShapeTracerView,
+  cornerTap, nextTraceCorner, pointWord, shapeTracerMiss, tierGuides, workspaceScene, type ShapeTracerView,
 } from './shapeTracerWorkspace';
 import {
   BARS_LEVER, FADE_LEVER, OUTLINE_LEVER, RINGS_LEVER, SHAPE_TRACER_LEVERS, STRIP_LEVER, cornerRings, guidesWith,
@@ -346,7 +346,7 @@ const ShapeTracerSurface = ({ data, className, runtimePlanItemId }: ShapeTracerP
     if (tap === 'repeat') return;
     if (tap === 'wrong') {
       missCorner(currentChallenge, view, vertexIndex,
-        freeStart ? 'Tap the corner right next to your last one!' : 'Try tapping the next dot in order!');
+        freeStart ? `Tap the ${pointWord(currentChallenge)} right next to your last one!` : 'Try tapping the next dot in order!');
       return;
     }
 

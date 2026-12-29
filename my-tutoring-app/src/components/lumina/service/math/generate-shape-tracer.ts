@@ -696,11 +696,15 @@ Title should be fun and engaging for young children.
 // Per-Type Challenge Generators
 // ============================================================================
 
+/** A circle has no corners: an instruction that names some is dropped for the plain one. */
+const cornerless = (shape: string, instruction?: string): string | undefined =>
+  (shape === 'circle' && /\bcorners?\b/i.test(instruction ?? '') ? undefined : instruction);
+
 async function generateTrace(shape: string, setup: SetupResult, tierSection = ''): Promise<ShapeTracerChallenge> {
   const prompt = `
 Create a TRACE challenge for a "${shape}" shape tracing activity for ${setup.gradeBand === 'K' ? 'Kindergarten' : 'Grade 1'}.
 
-The student follows a dotted outline by tapping the shape's corners in order. YOU DO NOT PLACE THE CORNERS — the app draws the ${shape}'s vertices for you. You only choose:
+The student follows a dotted outline by tapping ${shape === 'circle' ? 'the dots around its edge in order. A circle has no corners: say dots, never corners' : 'the shape\'s corners in order'}. YOU DO NOT PLACE THE POINTS — the app draws them for you. You only choose:
 - instruction: warm, encouraging (e.g., "Trace the ${shape} by following the dots!")
 - size / position / rotationDeg: how the ${shape} sits on the 500x400 canvas (keep rotation small, -20 to 20, so it stays recognizable)
 - tolerance: ${setup.gradeBand === 'K' ? '30-40' : '20-25'} pixels
@@ -721,7 +725,7 @@ ${tierSection}`;
   return {
     id: '',
     type: 'trace',
-    instruction: data?.instruction || `Trace the ${shape} by following the dots!`,
+    instruction: cornerless(shape, data?.instruction) || `Trace the ${shape} by following the dots!`,
     targetShape: shape,
     // Answer-bearing geometry is CODE-derived from the target shape (never the
     // LLM's coordinates) — placeShape returns exactly N ordered vertices.
@@ -758,7 +762,7 @@ ${tierSection}`;
   return {
     id: '',
     type: 'complete',
-    instruction: data?.instruction || `Finish the ${shape}!`,
+    instruction: cornerless(shape, data?.instruction) || `Finish the ${shape}!`,
     targetShape: shape,
     drawnSides,
     remainingVertices,

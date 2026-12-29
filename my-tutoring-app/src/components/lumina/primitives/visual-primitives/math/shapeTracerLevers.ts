@@ -32,7 +32,7 @@
 import { leverSet } from '../../../components/live-activity/bossLevers';
 import type { ShapeTracerChallenge } from './ShapeTracer';
 import { CORNER_MISSES, DOT_MISSES, DRAW_MISSES } from './shapeTracer.card';
-import { tierGuides, type Point, type TracerGuides } from './shapeTracerWorkspace';
+import { pointWord, tierGuides, type Point, type TracerGuides } from './shapeTracerWorkspace';
 
 export const OUTLINE_LEVER = 'dotted_outline';
 export const NUMBERS_LEVER = 'order_numbers';
@@ -176,17 +176,17 @@ export const SHAPE_TRACER_LEVERS = leverSet<ShapeTracerChallenge, ShapeWork>({
   specs: [
     { id: OUTLINE_LEVER, type: 'marks', modes: ['trace', 'complete'], answers: CORNER_MISSES,
       when: 'The learner cannot see where the sides of the shape go.',
-      does: c => (c.type === 'trace' ? 'Draws the dashed outline of the whole shape through its corners, with arrows moving along it.'
+      does: c => (c.type === 'trace' ? 'Draws the dashed outline of the whole shape, with arrows moving along it.'
         : 'Draws the dashed outline of the whole shape, through the open corners too.'),
       // On a trace the scene reports the outline itself (`dottedOutline`).
       fact: (_content, c) => (c.type === 'complete' ? 'A dashed outline of the whole shape runs through every corner, the open ones too.' : '') },
     { id: NUMBERS_LEVER, type: 'marks', modes: ['trace'], carrier: 'both', answers: CORNER_MISSES,
       when: 'The learner taps corners out of turn and loses the way round.',
-      does: 'Writes a number on each corner, in the order to tap them.' },
+      does: c => `Writes a number on each ${pointWord(c)}, in the order to tap them.` },
     // Leak rule (`glowOffered`): never on connect-dots, where the next dot is the answer.
     { id: GLOW_LEVER, type: 'marks', modes: ['trace', 'complete'], answers: CORNER_MISSES,
       when: 'The learner does not know which corner comes next.',
-      does: 'Puts a pulsing ring on the corner that comes next.' },
+      does: c => `Puts a pulsing ring on the ${pointWord(c)} that comes next.` },
     { id: STRIP_LEVER, type: 'legend', modes: ['connect_dots'], carrier: 'both', answers: ['started_elsewhere', 'skipped_number'],
       when: 'The learner starts at another number or skips a number.',
       does: 'Shows the dots\' numbers in counting order in a strip above the picture, with a tick on each number already '

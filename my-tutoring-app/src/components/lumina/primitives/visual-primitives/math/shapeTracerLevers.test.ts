@@ -7,7 +7,7 @@ import { describe, expect, it } from 'vitest';
 import { nextLever } from '../../../components/live-activity/runtime/observerLever';
 import { getComponentById } from '../../../service/manifest/catalog';
 import type { ShapeTracerChallenge } from './ShapeTracer';
-import { CORNER_MISSES, checkShapeProperties, drawCorners, gridDots, shapeTracerMiss } from './shapeTracerWorkspace';
+import { CORNER_MISSES, checkShapeProperties, describeShapeWork, drawCorners, gridDots, shapeTask, shapeTracerMiss, type ShapeTracerView } from './shapeTracerWorkspace';
 import {
   BARS_LEVER, FADE_LEVER, GLOW_LEVER, NUMBERS_LEVER, OUTLINE_LEVER, RINGS_LEVER, SHAPE_TRACER_LEVERS, SIMPLER_LEVER,
   STRIP_LEVER, cornerRings, glowOffered, guidesWith, practiceItem, practiceLeaks, practiceParent, sideBars, startingLevers,
@@ -151,4 +151,14 @@ it('every miss the catalog lists for a mode is answered by an open lever on ever
       if (p) expect(practiceLeaks(c, p), `${mode} ${c.id}`).toBe(false);
     }
   }
+});
+
+// "Trace the circle... The corners are numbered 1 to 8", then "the circle's eight corners" (a kindergarten lesson, 2026-12-29).
+it('never says a circle has corners', () => {
+  const circle = { id: 'c', type: 'trace', instruction: 'Trace the circle!', targetShape: 'circle', tolerance: 30,
+    tracePath: Array.from({ length: 8 }, (_, i) => ({ x: i, y: i })) } as unknown as ShapeTracerChallenge;
+  const view = { tapped: [0], points: [], refused: false, complete: false, guides: { guidePath: true, orderNumbers: true, nextCue: true }, propertyReminder: false } as unknown as ShapeTracerView;
+  expect(shapeTask(circle)).toContain('The dots are numbered 1, 2');
+  expect([describeShapeWork(circle, view), describeShapeWork(circle, view, 4), describeShapeWork(circle, { ...view, complete: true })].join(' ')).not.toMatch(/corner/);
+  expect(shapeTask({ ...circle, targetShape: 'square' })).toContain('The corners are numbered');
 });
