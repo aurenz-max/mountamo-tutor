@@ -47,6 +47,7 @@ import { WaitingBoard } from './WaitingBoard';
 import { useActivityNotes } from './useActivityNotes';
 import { asksForHelp, boardTask } from './readyLines';
 import { useReactionLog } from './useReactionLog';
+import { askDirector, logDirectorAsks } from './askDirector';
 import { SpokenPrompts } from '../../ui/spokenPrompts';
 import { isPreReaderGrade } from '../../utils/kindergartenMode';
 
@@ -90,13 +91,6 @@ const wait = (ms: number) => new Promise<void>(r => setTimeout(r, ms));
 /** A piece made ready: the agent's pick and the built activity. */
 interface ReadyPiece { objectiveId: string; pick: PiecePick; section: OrderedComponent; item: ManifestItem }
 
-async function post<T>(url: string, body: unknown): Promise<T | null> {
-  try {
-    const res = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) });
-    return res.ok ? (await res.json()) as T : null;
-  } catch { return null; }
-}
-
 export const BetaTutorSession: React.FC<{
   /** The lesson's sections so far: the brief, then each piece as it is added. */
   sections: OrderedComponent[];
@@ -133,6 +127,7 @@ export const BetaTutorSession: React.FC<{
   const log = (event: string, fields: Record<string, unknown> = {}) =>
     aiRef.current.sendActivityMessage({ type: 'director_event', event: `beta-${event}`, activityId: shownRef.current, ...fields });
   const shownRef = useRef<string | null>(null);
+  useEffect(() => logDirectorAsks(log), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   // ── Pip's voice: a line, and a promise that she has finished it ──────────
   const speech = useRef({ resolve: null as (() => void) | null, heard: false, quiet: 0 as ReturnType<typeof setTimeout> | 0, noVoice: 0 as ReturnType<typeof setTimeout> | 0 });
@@ -292,7 +287,8 @@ export const BetaTutorSession: React.FC<{
       const t1 = Date.now();
       const exhibit = await buildCompleteExhibitFromManifestStreaming(manifest, brief, undefined, learningObservations);
       section = exhibit.orderedComponents?.find(c => c.instanceId === instanceId);
-      log('built', { piece: instanceId, ok: Boolean(section), ms: Date.now() - t1 });
+      // What it was asked to be, beside what it is (piece-fits in the log shows its tasks): a builder that made something else shows here.
+      log('built', { piece: instanceId, ok: Boolean(section), ms: Date.now() - t1, objective: run.objective.id, pick: `${choice.componentId}/${choice.evalMode}`, title: choice.title, intent: choice.intent?.slice(0, 600) ?? null });
     } catch (e) {
       log('built', { piece: instanceId, ok: false, error: e instanceof Error ? e.message : 'error' });
     }
@@ -307,9 +303,9 @@ export const BetaTutorSession: React.FC<{
     // Pip's lines are written from what the piece really shows, so she never describes a frame that is not there.
     const t2 = Date.now();
     // Read beside the lines, so it adds no wait: an activity on another letter or number than the lesson's never reaches the child.
-    const fits = post<{ off: boolean; confidence: number; reason: string }>('/api/lumina/director', { kind: 'piece-fits', topic: topic.slice(0, 500), objective: run.objective.text.slice(0, 600),
+    const fits = askDirector<{ off: boolean; confidence: number; reason: string }>({ kind: 'piece-fits', topic: topic.slice(0, 500), objective: run.objective.text.slice(0, 600),
       activity: `${choice.componentId}/${choice.evalMode}: ${choice.title}`.slice(0, 400), tasks: pieceTasks(section.data) });
-    const lines = await post<{ result: PieceLines | null; why?: string; repaired?: string[]; usd?: number }>('/api/lumina/director', {
+    const lines = await askDirector<{ result: PieceLines | null; why?: string; repaired?: string[]; usd?: number }>({
       kind: 'piece-lines', topic, gradeLevel, objective: { id: run.objective.id, text: run.objective.text },
       piece: { componentId: choice.componentId, evalMode: choice.evalMode, title: choice.title, intent: choice.intent.slice(0, 600), how: howItWorks(choice.componentId) },
       content: activityWords(section.data, 400), finds: findables(section.data), afterMiss: run.tries.some(t => t.result === 'miss'),
@@ -336,9 +332,9 @@ export const BetaTutorSession: React.FC<{
       recent: recent.current, quick, avoid: thingsWithParts(topic, objectives.map(o => o.text)).length === 1 ? [...avoid, 'picture-card'] : avoid, ...(wants.current.has(run.objective.id) ? { want: wants.current.get(run.objective.id) } : {}),
     };
     type Reply = { result: PieceChoice | null; why?: string; usd?: number };
-    let reply = await post<Reply>('/api/lumina/director', ask);
+    let reply = await askDirector<Reply>(ask);
     // One dropped request must not cost the child an idea.
-    if (!reply) { await wait(800); reply = await post<Reply>('/api/lumina/director', ask); }
+    if (!reply) { await wait(800); reply = await askDirector<Reply>(ask); }
     const choice = reply?.result ?? null;
     log('pick', { objective: run.objective.id, quick, pick: choice ? `${choice.componentId}/${choice.evalMode}` : null, why: choice?.why ?? reply?.why ?? 'no reply', usd: reply?.usd ?? null, ms: Date.now() - t0 });
     if (!choice) return null;
@@ -386,7 +382,8 @@ export const BetaTutorSession: React.FC<{
   const loadPlan = () => (planned.current ??= (async () => {
     const t0 = Date.now(), manifest = await plan;
     pool.current = manifest ? poolFrom(manifest, objectives, gradeLevel) : [];
-    log('plan', { ms: Date.now() - t0, pieces: pool.current.map(p => `${p.objectiveId}: ${p.componentId}/${p.evalMode} "${p.title}"`) });
+    log('plan', { ms: Date.now() - t0, pieces: pool.current.map(p => `${p.objectiveId}: ${p.componentId}/${p.evalMode} "${p.title}"`),
+      objectives: objectives.map(o => ({ id: o.id, text: o.text.slice(0, 400) })), planned: pool.current.map(p => ({ id: p.id, objective: p.objectiveId, intent: p.intent.slice(0, 300) })) });
     buildAhead();
   })().catch(e => { log('plan', { error: e instanceof Error ? e.message : 'error' }); }));
   /** An activity of the plan for this idea: the tutor's choice if it is ready, else the first that is. Null when the plan has none left. */
@@ -466,7 +463,7 @@ export const BetaTutorSession: React.FC<{
   /** The tutor agent's stay-or-go for the board as it is now; a plain rule when it does not answer. */
   const stayOrGo = async (objective: string, about: string, left: string[], quietMs: number, asked?: string, next?: string): Promise<LeaveChoice> => {
     const t0 = Date.now();
-    const reply = await post<{ result: LeaveChoice | null; usd?: number }>('/api/lumina/director', {
+    const reply = await askDirector<{ result: LeaveChoice | null; usd?: number }>({
       kind: 'leave', topic, gradeLevel, objective, board: about, did: did.current.slice(-20), left, ...(asked ? { asked } : {}),
       quietSeconds: Math.round(quietMs / 1000), boardSeconds: Math.round((Date.now() - boardAt.current) / 1000), ...(next ? { next } : {}), recent: recent.current.slice(-6),
     });
@@ -484,7 +481,7 @@ export const BetaTutorSession: React.FC<{
     const moves = possibleMoves(all, id, toDo, childAsked || end === 'left').filter(m => !(childAsked && m === 'again'));
     const options = (pieces: PlannedPiece[], objective: string): NextOption[] => pieces.slice(0, 12).map(p => ({ id: p.id, objective, title: p.title.slice(0, 300), what: p.intent.slice(0, 250), ready: stateOf(p.id) === 'ready', aloud: answersAloud(p.componentId, p.evalMode) }));
     const again = offered(options(left, run.objective.text), run.tries.length, all.length, all.some(r => r.tries.some(t => answersAloud(t.componentId, t.evalMode))));
-    const reply = await Promise.race([post<{ result: NextChoice | null; usd?: number }>('/api/lumina/director', {
+    const reply = await Promise.race([askDirector<{ result: NextChoice | null; usd?: number }>({
       kind: 'next', topic, gradeLevel, objective: run.objective.text, moves,
       tries: run.tries.map((t, i) => ({ title: title(t.instanceId, t.componentId).slice(0, 300), componentId: t.componentId, evalMode: t.evalMode, end: i === run.tries.length - 1 ? end : t.result ?? 'left' })),
       did: [...did.current, ...(childAsked ? ['asked to move on'] : [])].slice(-20),
@@ -617,7 +614,7 @@ export const BetaTutorSession: React.FC<{
     // "I don't know" is answered at once, with the line written when the task came up; asking the tutor then took up to 4.6 s (2026-12-29).
     const help = hand && asked && asksForHelp(text) ? activityNotes.help(asked.key) : null;
     if (help) { log('help', { said: text, say: help }); void say(help, stillOn, true); return; }
-    void post<{ result: DirectorMove | null }>('/api/lumina/director', { kind: 'move', topic, activities, activityId: id, recent: recent.current, said: text,
+    void askDirector<{ result: DirectorMove | null }>({ kind: 'move', topic, activities, activityId: id, recent: recent.current, said: text,
       ...(hand ? { handTask: hand } : {}) })
       .then(reply => {
         const move = reply?.result;

@@ -8,6 +8,7 @@
  * line on it asks nothing, and the lesson goes on once she has said it, whatever the judge made of it.
  */
 import type { SpokenHearDecision } from './spokenHearContract';
+import { askDirector } from '../../director/askDirector';
 
 export interface DirectedSpokenAnswer {
   task: string; expectedAnswer?: string;
@@ -49,11 +50,9 @@ export const DIRECTED_LAST_FALLBACK = 'Thank you for thinking about that one! Le
 export async function directedSpokenReply(answer: DirectedSpokenAnswer, signal: AbortSignal): Promise<string> {
   const fallback = answer.last ? DIRECTED_LAST_FALLBACK : DIRECTED_REPLY_FALLBACK;
   try {
-    const res = await fetch('/api/lumina/director', { method: 'POST', headers: { 'Content-Type': 'application/json' }, signal,
-      body: JSON.stringify({ kind: 'spoken', task: answer.task.slice(0, 1500), heard: answer.heard.slice(-2000) || '(silence)',
-        ...(answer.last ? { last: true } : {}), ...(answer.how ? { how: true } : {}),
-        ...(answer.expectedAnswer !== undefined ? { expectedAnswer: answer.expectedAnswer.slice(0, 2000) } : {}) }) });
-    const reply = res.ok ? await res.json() as { result?: { line?: unknown } | null } : null;
+    const reply = await askDirector<{ result?: { line?: unknown } | null }>({ kind: 'spoken', task: answer.task.slice(0, 1500), heard: answer.heard.slice(-2000) || '(silence)',
+      ...(answer.last ? { last: true } : {}), ...(answer.how ? { how: true } : {}),
+      ...(answer.expectedAnswer !== undefined ? { expectedAnswer: answer.expectedAnswer.slice(0, 2000) } : {}) }, signal);
     const line = reply?.result?.line;
     return typeof line === 'string' && line.trim() ? line.trim() : fallback;
   } catch { return fallback; }
