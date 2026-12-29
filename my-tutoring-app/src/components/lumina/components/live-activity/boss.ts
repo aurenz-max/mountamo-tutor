@@ -127,6 +127,11 @@ export interface BossDrive<I = any> {
   /** The current item, when it is not one of `items(data)` by id (an easier practice item rebuilt from its parent). */
   current?: (ctx: JourneyContext) => I | undefined;
   play: (right: boolean, item: I, ctx: JourneyContext) => DriverInput[];
+  /**
+   * The same answer by hand, on an item that takes the answer shown as well as said (a SAY_OR_SHOW mode); null when it
+   * is said only. A young child taps more than talks: the pretend child (lab/PretendChild.tsx) plays this when present.
+   */
+  byHand?: (right: boolean, item: I, ctx: JourneyContext) => DriverInput[] | null;
   /** What the learner does on an item before it can be answered, when the item opens on something else (a taught section). */
   warmup?: (ctx: JourneyContext) => DriverInput[];
   /** An ungraded boss: how the harness looks at one thing (`explore`) and finishes with the surface's own Done. */
@@ -273,7 +278,7 @@ export function spokenBoss<D extends { title: string }, I extends { id: string }
       }
       const answers = speech.say(item);
       return [...(speech.before?.(item, ctx) ?? []), { type: 'answer', text: right ? answers.correct : answers.plainWrong }];
-    } },
+    }, byHand: (right, item, ctx) => (speech.key(item) && speech.show && orShow(item) ? speech.show(right, item, ctx) : null) },
   }), assignment };
 }
 

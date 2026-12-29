@@ -1,0 +1,249 @@
+#!/usr/bin/env node
+// The pretend child: plays lessons in the labs as a child would, so the scorecard (scripts/lesson-scorecard.mjs) can find
+// what goes wrong before Chris does. It answers through each activity's own journey row (liveJourneySpec.ts): real clicks,
+// typing and spoken words through the stand-in microphone box. It never judges anything itself.
+//
+// Two ways to run it:
+//
+//   node scripts/pretend-child.mjs check <payload> [<payload> ...] [--out <dir>]
+//     FREE. Each saved payload of the journey sweep (testing/w1-payloads/<name>.json, e.g. ten-frame.build) in the
+//     boss-activities lab: one wrong answer, then the right one. Says, in a real browser, whether a child can play it and
+//     whether the wrong try counted. No model is called.
+//
+//   node scripts/pretend-child.mjs lesson "<topic>" [--grade preschool] [--child mixed] [--minutes 12] [--out <dir>]
+//                                                   [--record <cassette.json> | --replay <cassette.json>]
+//     PAID unless --replay: one beta lesson in /lumina/lab/tutor-beta (the real planner, tutor agent and generators; Pip
+//     is the stand-in voice, so no voice model). Chris approves every paid run (2026-12-29): never loop it, schedule it or
+//     put it in a gate. --record keeps every /api/lumina answer of the run; --replay serves them back instead of the
+//     server, so the same lesson can be played again for free after a fix to the app (not to the agent's prompts).
+//
+// The child (--child): `mixed` (default) cycles over the items of the lesson: a wrong try then the right one; "I don't
+// know" then the right one; 12 s of silence then the right one; the right one at once. `right` always answers right.
+//
+// Writes <out>/events.jsonl (the page's log plus the driver's notes) and <out>/end.png. Needs the dev server on :3000.
+// Every Chromium launch uses the shared safe flags (testBrowser.mjs).
+import fs from 'node:fs';
+import path from 'node:path';
+import { chromium } from 'playwright-core';
+import { TEST_BROWSER_ARGS } from '../src/components/lumina/service/agent-kit/testBrowser.mjs';
+
+const argv = process.argv.slice(2);
+const flag = (name, dflt) => { const i = argv.indexOf(`--${name}`); return i >= 0 ? argv[i + 1] : dflt; };
+const positional = argv.filter((a, i) => !a.startsWith('--') && !(i > 0 && argv[i - 1].startsWith('--')));
+const [command, ...rest] = positional;
+if (!['check', 'lesson'].includes(command) || !rest.length) {
+  console.error('usage: pretend-child.mjs check <payload...> | lesson "<topic>" [--grade g] [--child mixed|right] [--record f | --replay f]');
+  process.exit(2);
+}
+const APP = process.env.APP || 'http://localhost:3000';
+const out = path.resolve(flag('out', `tmp-logs/pretend-child/${new Date().toISOString().replace(/[:.]/g, '-')}`));
+fs.mkdirSync(out, { recursive: true });
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+const browser = await chromium.launch({
+  executablePath: process.env.LUMINA_CHROME_PATH || process.env.PW_CHROME || undefined,
+  headless: true,
+  args: [...TEST_BROWSER_ARGS],
+});
+const context = await browser.newContext({ viewport: { width: 1280, height: 860 } });
+const page = await context.newPage();
+const driverLog = [];
+const t0 = Date.now();
+// Driver notes on the page's own clock where the page is up (its log uses time since navigation).
+const pageNow = async () => { try { return await page.evaluate(() => Math.round(performance.now())); } catch { return Date.now() - t0; } };
+const note = async (event, rest = {}) => { driverLog.push({ t: await pageNow(), event, ...rest }); };
+page.on('console', async m => {
+  const text = m.text();
+  const director = text.match(/^\[director\]\s+(\{.*\})$/s);
+  if (director) { try { driverLog.push({ t: await pageNow(), event: 'director', ...JSON.parse(director[1]) }); } catch {} }
+  else if (m.type() === 'error') driverLog.push({ t: Date.now() - t0, event: 'console-error', text: text.slice(0, 400) });
+});
+page.on('pageerror', e => driverLog.push({ t: Date.now() - t0, event: 'page-error', text: e.message.slice(0, 400) }));
+
+// The cassette: every /api/lumina answer of a paid run, served back in the same order on a replay.
+const recordTo = flag('record'), replayFrom = flag('replay');
+const cassette = replayFrom ? JSON.parse(fs.readFileSync(replayFrom, 'utf8')) : { entries: [] };
+const keyOf = (req) => { let kind = ''; try { kind = JSON.parse(req.postData() || '{}').kind ?? ''; } catch {} return `${req.method()} ${new URL(req.url()).pathname} ${kind}`; };
+const served = new Map();
+if (recordTo || replayFrom) {
+  await page.route(/\/api\/lumina\//, async (route) => {
+    const req = route.request(), key = keyOf(req);
+    if (replayFrom) {
+      const list = cassette.entries.filter(e => e.key === key), n = served.get(key) ?? 0;
+      served.set(key, n + 1);
+      const e = list[Math.min(n, list.length - 1)];
+      if (!e) { driverLog.push({ t: Date.now() - t0, event: 'cassette-miss', key }); return route.fulfill({ status: 503, body: '{"error":"not on the cassette"}' }); }
+      return route.fulfill({ status: e.status, headers: { 'content-type': e.type }, body: e.body });
+    }
+    const res = await route.fetch();
+    const body = await res.text();
+    cassette.entries.push({ key, status: res.status(), type: res.headers()['content-type'] || 'application/json', body });
+    return route.fulfill({ response: res, body });
+  });
+}
+
+const state = () => page.evaluate(() => window.__pretendChild?.state() ?? null);
+const act = (intent) => page.evaluate(i => window.__pretendChild?.act(i) ?? { ok: false, reason: 'no pretend child on the page' }, intent);
+const say = async (words) => {
+  const box = page.locator('[data-lab-say]');
+  await box.fill(words); await box.press('Enter');
+  await note('child-say', { text: words });
+};
+/** A canvas page's own report, delivered from inside its frame as the page would send it. */
+const reportFromFrame = async (inputs) => {
+  const el = await page.$('iframe[data-canvas-frame]');
+  const frame = await el?.contentFrame();
+  if (!frame) return false;
+  for (const a of inputs) await frame.evaluate(({ scene, goal }) => {
+    if (scene !== undefined) parent.postMessage({ source: 'lumina-display', kind: 'scene', data: scene ?? null }, '*');
+    parent.postMessage({ source: 'lumina-display', kind: 'goal', data: goal }, '*');
+  }, a);
+  return true;
+};
+const answer = async (intent) => {
+  const r = await act(intent);
+  if (!r.ok) return r;
+  for (let i = 0; i < r.count; i++) {
+    const st = await page.evaluate(n => window.__pretendChild.step(n), i);
+    if (!st.ok) return { ok: false, reason: st.reason };
+    if (st.tap) { await page.mouse.click(st.tap.x, st.tap.y); await sleep(300); }
+    if (st.said) await say(st.said);
+    if (st.frame) await reportFromFrame([st.frame]);
+    if (st.skipped) { await note('cannot-play', { reason: `the page cannot perform ${st.skipped} yet` }); return { ok: false, reason: `cannot perform ${st.skipped}` }; }
+  }
+  return { ok: true };
+};
+const waitFor = async (pred, ms, step = 250) => {
+  const end = Date.now() + ms;
+  for (;;) { const s = await state().catch(() => null); if (s && pred(s)) return s; if (Date.now() > end) return null; await sleep(step); }
+};
+const writeOut = async () => {
+  const pageLog = await page.evaluate(() => window.__pretendChild?.log ?? []).catch(() => []);
+  const rows = [...pageLog, ...driverLog].sort((a, b) => a.t - b.t);
+  fs.writeFileSync(path.join(out, 'events.jsonl'), rows.map(r => JSON.stringify(r)).join('\n') + '\n');
+  await page.screenshot({ path: path.join(out, 'end.png') }).catch(() => {});
+  if (recordTo) fs.writeFileSync(recordTo, JSON.stringify(cassette));
+  return rows;
+};
+
+if (command === 'check') {
+  // Free: for each payload, can a child play it, and does a wrong try count?
+  const results = [];
+  for (const name of rest) {
+    driverLog.length = 0;
+    await page.goto(`${APP}/lumina/lab/boss-activities?payload=${encodeURIComponent(name)}`, { waitUntil: 'domcontentloaded', timeout: 180000 });
+    const open = await waitFor(s => s.itemId && s.status === 'active', 60000);
+    const row = { payload: name, playable: false, wrongCounted: null, rightCredited: null, note: '' };
+    if (!open) { row.note = 'no item opened'; results.push(row); continue; }
+    await sleep(800);
+    const before = await state();
+    const wrong = await answer('wrong');
+    if (!wrong.ok) { row.note = `wrong: ${wrong.reason}`; }
+    else {
+      const after = await waitFor(s => s.tries > before.tries || s.itemId !== before.itemId, 5000);
+      row.wrongCounted = !!after && after.tries > before.tries;
+      if (!row.wrongCounted) row.note = 'the wrong try was not recorded';
+    }
+    // A wrong try leaves the item waiting for the tutor's retry, and this lab has no tutor: start again for the right one.
+    const firstLog = await page.evaluate(() => window.__pretendChild.log.slice());
+    await page.reload({ waitUntil: 'domcontentloaded' });
+    const mid = await waitFor(s => s.itemId && s.status === 'active', 60000);
+    await sleep(800);
+    const right = mid ? await answer('right') : { ok: false, reason: 'no item opened again' };
+    const spoken = await page.evaluate(() => window.__pretendChild.log.some(r => r.event === 'child-act' && r.said?.length));
+    if (!right.ok) row.note += `${row.note ? '; ' : ''}right: ${right.reason}`;
+    else {
+      const after = await waitFor(s => s.tries > mid.tries || s.completed || s.itemId !== mid.itemId, 5000);
+      const last = await page.evaluate(() => window.__pretendChild.log.filter(r => r.event === 'runtime').at(-1)?.last ?? null);
+      row.rightCredited = !!after && !!last?.correct;
+      row.playable = row.rightCredited;
+      // A spoken answer is judged by the decisions model, which this free lab does not call.
+      if (spoken && !row.rightCredited) { row.playable = null; row.note += `${row.note ? '; ' : ''}spoken answer: judged by the model, not checked here`; }
+      else if (!row.rightCredited) row.note += `${row.note ? '; ' : ''}the right answer was not credited`;
+    }
+    if (spoken && row.wrongCounted === false) { row.wrongCounted = null; row.note = row.note.replace('the wrong try was not recorded', 'spoken wrong answer: needs the model'); }
+    await page.evaluate(l => window.__pretendChild.log.unshift(...l), firstLog);
+    fs.mkdirSync(path.join(out, name), { recursive: true });
+    const rows = await writeOut();
+    fs.renameSync(path.join(out, 'events.jsonl'), path.join(out, name, 'events.jsonl'));
+    fs.renameSync(path.join(out, 'end.png'), path.join(out, name, 'end.png'));
+    row.events = rows.length;
+    results.push(row);
+    console.log(`${name.padEnd(44)} ${row.playable ? 'plays' : row.playable === null ? 'spoken' : 'CANNOT PLAY'}  wrong try ${row.wrongCounted === null ? '-' : row.wrongCounted ? 'counted' : 'NOT COUNTED'}  ${row.note}`);
+  }
+  fs.writeFileSync(path.join(out, 'check.json'), JSON.stringify(results, null, 1));
+  await browser.close();
+  process.exit(0);
+}
+
+// A beta lesson.
+const topic = rest.join(' ');
+const grade = flag('grade', 'preschool');
+const child = flag('child', 'mixed');
+const minutes = Number(flag('minutes', 12));
+fs.writeFileSync(path.join(out, 'run.json'), JSON.stringify({ topic, grade, child, minutes, replay: !!replayFrom, startedAt: new Date().toISOString() }, null, 1));
+await page.goto(`${APP}/lumina/lab/tutor-beta?topic=${encodeURIComponent(topic)}&grade=${encodeURIComponent(grade)}`, { waitUntil: 'domcontentloaded', timeout: 180000 });
+await note('lesson-open', { topic, grade, child });
+const PLAN = child === 'right' ? ['right'] : ['wrong', 'dont-know', 'silence', 'right'];
+const deadline = Date.now() + minutes * 60000;
+let items = 0, lastItem = null, lastProgress = Date.now(), lastWaitTap = 0;
+const done = new Set();
+while (Date.now() < deadline) {
+  const s = await state().catch(() => null);
+  const ended = await page.locator('text=/All done/i').count().catch(() => 0);
+  if (ended) { await note('lesson-end'); break; }
+  if (!s) { await sleep(500); continue; }
+  const key = `${s.instanceId}|${s.itemId}`;
+  if (key !== lastItem) { lastItem = key; lastProgress = Date.now(); }
+  if (Date.now() - lastProgress > 120000) { await note('stuck', { reason: 'nothing moved for 2 minutes', state: s }); break; }
+  // A board with no task on it (the waiting board, the wonder cards): a child taps what is there, once Pip has asked.
+  if (!s.open && !s.talking && s.sincePip > 3000 && Date.now() - lastWaitTap > 8000) {
+    const tap = await page.evaluate(() => {
+      const shown = Array.from(document.querySelectorAll('[data-waiting-thing]')).filter(e => !e.closest('[inert]') && e.checkVisibility({ visibilityProperty: true }));
+      const el = shown[Math.floor(Math.random() * shown.length)];
+      if (!el) return null;
+      el.scrollIntoView({ block: 'center' }); const r = el.getBoundingClientRect();
+      return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2), what: el.getAttribute('data-waiting-thing') };
+    });
+    if (tap) { lastWaitTap = Date.now(); await page.mouse.click(tap.x, tap.y); await note('child-act', { intent: 'board-tap', what: tap.what, said: [] }); continue; }
+  }
+  // The child acts on an open item once Pip has finished talking, as a child who listens first.
+  if (!s.open || s.talking || s.sincePip < 800 || done.has(key)) { await sleep(300); continue; }
+  done.add(key);
+  const plan = PLAN[items++ % PLAN.length];
+  await note('child-plan', { plan, primitiveId: s.primitiveId, itemId: s.itemId });
+  const settle = async () => { await waitFor(x => !x.talking && x.sincePip > 1500, 20000); };
+  if (plan === 'wrong') {
+    const before = s.tries;
+    const r = await answer('wrong');
+    if (r.ok) {
+      const after = await waitFor(x => x.tries > before || `${x.instanceId}|${x.itemId}` !== key, 6000);
+      await note('wrong-try', { counted: !!after && after.tries > before, primitiveId: s.primitiveId, itemId: s.itemId });
+      await settle();
+    }
+  } else if (plan === 'dont-know') {
+    await say("I don't know");
+    await settle();
+  } else if (plan === 'silence') {
+    await note('child-silent', { seconds: 12 });
+    await sleep(12000);
+    await note('child-silent-end');
+  }
+  const now = await state();
+  if (now && `${now.instanceId}|${now.itemId}` === key && now.open) {
+    const r = await answer('right');
+    if (r.ok) {
+      const moved = await waitFor(x => `${x.instanceId}|${x.itemId}` !== key || x.completed, 25000);
+      if (!moved) await note('no-move-on', { primitiveId: s.primitiveId, itemId: s.itemId, seconds: 25 });
+    } else {
+      // An item the child cannot answer through its row: tap the lab's own pass so the lesson goes on, and say so.
+      await note('lab-pass', { primitiveId: s.primitiveId, reason: r.reason });
+      await page.locator('[data-lab-pass]').click().catch(() => {});
+      await sleep(3000);
+    }
+  }
+}
+if (Date.now() >= deadline) await note('time-up', { minutes });
+await writeOut();
+console.log(`wrote ${out}/events.jsonl`);
+await browser.close();

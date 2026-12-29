@@ -8,6 +8,8 @@
  * ?which=part-sorting, part-comparison, part-groups or part-question: labels such as "Bucket" in a lesson about excavators.
  * ?which=board: the board changing in place, as the beta tutor moves it: the waiting board's excavator, then the
  * picture card, then the comparison (the "Next board" button stands in for the tutor's move).
+ * ?payload=<name>: any saved payload of the journey sweep (testing/w1-payloads/<name>.json), with the pretend child's
+ * hooks, so scripts/pretend-child.mjs can check for free that a child can play it and that its wrong tries count.
  */
 import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import compare from '../components/live-activity/runtime/testing/w1-payloads/comparison-panel.compare.json';
@@ -27,6 +29,7 @@ import whichOne from '../components/live-activity/runtime/testing/w1-payloads/wo
 import pictureCard from '../components/live-activity/runtime/testing/w1-payloads/picture-card.find_part.json';
 import { BoardLayers } from '../components/director/BoardLayers';
 import { WaitingBoard } from '../components/director/WaitingBoard';
+import { PretendChild } from './PretendChild';
 
 const conceptCards = (list: unknown[]) => ({ componentId: 'concept-card-grid', p: { data: { cards: list }, evalMode: 'which_card' } });
 /** Activities of a lesson about excavators whose labels say only "Bucket" or "Cab". */
@@ -91,12 +94,20 @@ function BoardSteps({ sections }: { sections: Array<{ instanceId: string }> }) {
 }
 
 export default function BossActivitiesLab() {
-  const [which, setWhich] = useState<keyof typeof SHOWN | 'board' | null>(null);
-  useEffect(() => { setWhich((new URLSearchParams(window.location.search).get('which') as keyof typeof SHOWN) || 'comparison-panel'); }, []);
-  if (!which) return null;
-  const parts = which === 'board' ? BOARD : [SHOWN[which]];
+  const [which, setWhich] = useState<keyof typeof SHOWN | 'board' | 'payload' | null>(null);
+  const [saved, setSaved] = useState<{ componentId: string; p: { data: object; evalMode: string } } | null>(null);
+  useEffect(() => {
+    const q = new URLSearchParams(window.location.search);
+    const payload = q.get('payload');
+    if (!payload) { setWhich((q.get('which') as keyof typeof SHOWN) || 'comparison-panel'); return; }
+    fetch(`/api/lumina/lab/payload?name=${encodeURIComponent(payload)}`).then(r => r.json()).then(r => {
+      if (r.primitiveId) { setSaved({ componentId: r.primitiveId, p: { data: r.data, evalMode: r.evalMode } }); setWhich('payload'); }
+    });
+  }, []);
+  if (!which || (which === 'payload' && !saved)) return null;
+  const parts = which === 'board' ? BOARD : which === 'payload' ? [saved!] : [SHOWN[which]];
   const all = parts.map(({ componentId, p }) => ({ componentId, instanceId: `lab-${componentId}`, title: componentId, objectiveIds: ['obj1'], data: { ...p.data, instanceId: `lab-${componentId}` } }));
-  const section = all[0], shown = which === 'board' ? null : SHOWN[which], topic = shown && 'topic' in shown ? shown.topic : undefined;
+  const section = all[0], shown = which === 'board' || which === 'payload' ? null : SHOWN[which], topic = shown && 'topic' in shown ? shown.topic : undefined;
   const exhibit = { topic: 'Lab', orderedComponents: all, manifest: { layout: parts.map(({ componentId, p }) => ({ componentId, instanceId: `lab-${componentId}`, config: { targetEvalMode: p.evalMode } })) } } as unknown as ExhibitData;
   return (
     <LuminaAIProvider>
@@ -107,6 +118,7 @@ export default function BossActivitiesLab() {
               {which === 'board' ? <BoardSteps sections={all} />
                 : <div className="mx-auto max-w-5xl p-6"><Focused instanceId={section.instanceId} /><OrderedSection item={section as never} index={0} hideChrome /></div>}
               <RuntimeState />
+              <PretendChild sections={all} />
             </StandInVoice>
           </LessonWorkspaceProvider>
         </ExhibitProvider>

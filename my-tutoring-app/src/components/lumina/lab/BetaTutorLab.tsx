@@ -11,6 +11,7 @@ import { CuratorCompanion } from '../components/CuratorCompanion';
 import { useExhibitSession } from '../hooks/useExhibitSession';
 import { GameState, type ExhibitData, type ManifestItem, type OrderedComponent } from '../types';
 import { StandInVoice } from './TutorSessionLab';
+import { PretendChild } from './PretendChild';
 
 /**
  * Dev-only lab for the beta tutor session: the real launch (`useExhibitSession.generate` with sessionShape 'tutor'),
@@ -42,6 +43,8 @@ export default function BetaTutorLab() {
               <BetaTutorSession sections={exhibit.orderedComponents || []} topic={exhibit.topic} gradeLevel="kindergarten"
                 subject={exhibit.manifest?.subject} brief={exhibit.introBriefing} objectives={exhibit.tutorBeta.objectives} plan={exhibit.tutorBeta.plan} onPiece={addPiece} />
               <FinishPiece />
+              {/* For scripts/pretend-child.mjs: plays the lesson as a child would and logs what happened. */}
+              <PretendChild sections={exhibit.orderedComponents || []} />
               {/* As in the lesson: she is drawn here when an activity has her in its own scene. */}
               <CuratorCompanion barOnly />
           </LessonWorkspaceProvider>
