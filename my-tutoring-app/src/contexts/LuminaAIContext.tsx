@@ -40,6 +40,8 @@ interface Message {
   /** Tutor speech answering a scripted cue (the backend tags that turn). Kept
    *  for consumers that judge speech; transcript surfaces hide it. */
   cue?: boolean;
+  /** Written by the app, not said or typed by the learner: Pip's own line, or a fact for the tutor. Never read as an answer. */
+  host?: boolean;
 }
 
 /**
@@ -1257,7 +1259,10 @@ export const LuminaAIProvider: React.FC<{
     else if (options.from) passNote(options.say, options.from, true);
 
     if (!options?.silent) {
-      if (runtimeEnabledRef.current) activityEventRef.current?.(options?.author === 'host'
+      // Pip's own line, sent for her to say, is nobody's answer. Read as the child's, her reply to an answer was itself an answer
+      // to reply to: 150 lines in 108 seconds, and nothing the child said was ever judged (Chris, 2026-12-29).
+      const host = options?.author === 'host' || Boolean(options?.say) || (directedRef.current && Boolean(options?.from));
+      if (runtimeEnabledRef.current && !options?.say) activityEventRef.current?.(host
         ? { type: 'runtime_host_text' } : { type: 'runtime_learner_text', text, finished: true });
       setAIMetrics(prev => ({
         ...prev,
@@ -1272,6 +1277,7 @@ export const LuminaAIProvider: React.FC<{
           content: text,
           timestamp: Date.now(),
           isAudio: false,
+          ...(host ? { host } : {}),
         },
       ]);
 
@@ -1384,7 +1390,8 @@ export const LuminaAIProvider: React.FC<{
   const sendActivityMessage = useCallback((message: Record<string, unknown>) => {
     const socket = socketRef.current;
     if (!socket || socket.readyState !== WebSocket.OPEN) return;
-    if (message.type === 'text' && !message.say) passNote(message.content);
+    // Not the judge's "tell them plainly": it is for a tutor who speaks for herself. The director wrote that reply, and a second one talked over it.
+    if (message.type === 'text' && !message.say && message.source !== 'dialogue_open_assignment') passNote(message.content);
     if (message.type === 'activity_result' && message.status === 'mounted') {
       const context: PrimitiveContext = {
         primitive_type: typeof message.primitiveId === 'string' ? message.primitiveId : 'number-line', instance_id: String(message.instanceId),
