@@ -69,9 +69,14 @@ export function score(rows) {
   const giveaways = [];
   let open = null;
   for (const r of rows) {
-    if (r.event === 'runtime') open = r.expectedAnswer && !r.completed ? { item: `${r.instanceId}|${r.itemId}`, answer: keyOf(r.expectedAnswer), solved: !!r.last?.correct && r.tries > 0 } : null;
+    if (r.event === 'runtime') {
+      const item = `${r.instanceId}|${r.itemId}`;
+      open = r.expectedAnswer && !r.completed ? (open?.item === item ? open : { item, answer: keyOf(r.expectedAnswer), solved: false, asked: false, task: (r.task ?? '').toLowerCase() }) : null;
+    }
+    // Teaching the answer before the ask is the "I do" step (S2); giving it after the ask, before the child tries, is not.
+    if (r.event === 'pip-line' && open && !open.asked && open.task && r.text.toLowerCase().includes(open.task.slice(-30))) { open.asked = true; continue; }
     if (r.event === 'child-act' && open) open.solved = true;
-    if (r.event === 'pip-line' && open && !open.solved && open.answer.length > 1) {
+    if (r.event === 'pip-line' && open && open.asked && !open.solved && open.answer.length > 1) {
       const re = new RegExp(`(?<![a-z0-9])${open.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`, 'i');
       if (re.test(r.text)) giveaways.push({ at: r.t, answer: open.answer, line: r.text.slice(0, 120) });
     }
