@@ -14,23 +14,14 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { LuminaBadge, LuminaCard, LuminaCardContent, LuminaSectionLabel } from '../ui';
 import { analyticsApi, type ComponentMasteryResponse } from '@/lib/studentAnalyticsAPI';
 import type { ComponentInfo } from '../service/componentMastery/contract';
+import { cellState, type CellState } from '../service/componentMastery/letterState';
 
 export interface ComponentMasteryGridProps {
   studentId: number;
   kind: string;
 }
 
-/** Below this many observations a cell says "seen", not how well. */
-export const MIN_OBSERVATIONS = 3;
-
-export type CellState = 'none' | 'seen' | 'secure' | 'growing' | 'shaky';
-
-export function cellState(tally: { attempts: number; correct: number } | undefined): CellState {
-  if (!tally || tally.attempts <= 0) return 'none';
-  if (tally.attempts < MIN_OBSERVATIONS) return 'seen';
-  const rate = tally.correct / tally.attempts;
-  return rate >= 0.9 ? 'secure' : rate >= 0.7 ? 'growing' : 'shaky';
-}
+export { cellState, MIN_OBSERVATIONS, type CellState } from '../service/componentMastery/letterState';
 
 const CELL_CLASS: Record<CellState, string> = {
   none: 'border-white/5 bg-slate-900/20 text-slate-600',

@@ -6,6 +6,7 @@ import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../
 import { lessonPlanProblems, lineProblems, repairPlan, moveProblems, MAX_WORDS, PRAISE, type DirectorActivity, type DirectorMove, type LessonPlan } from './plan';
 import type { LessonStage } from './stage';
 import { asHeard, noteVerdict } from './praise';
+import { readLineProblems, type ChildReading } from '../learner/printCheck';
 
 /**
  * The lesson director: the part of a Live lesson that decides. It plans the lesson once at the start (what to teach in each
@@ -398,6 +399,8 @@ export interface ReadyRequest {
   /** What the activity says is on its board. */
   shown?: string;
   recent: string[];
+  /** How well this child reads: no line may tell a child who cannot read to read. */
+  child?: ChildReading;
 }
 export interface ReadyLines { right: string; wrong: string; help?: string; taps?: { name: string; line: string }[] }
 
@@ -437,10 +440,10 @@ export function guessesOrder(right: string, req: Pick<ReadyRequest, 'task' | 'an
   return Array.from(words(right)).filter(w => shown.has(w) && !task.has(w)).length >= 2;
 }
 
-export function readyProblems(lines: unknown, req: Pick<ReadyRequest, 'task' | 'answer' | 'choices' | 'shown'>): string[] {
+export function readyProblems(lines: unknown, req: Pick<ReadyRequest, 'task' | 'answer' | 'choices' | 'shown' | 'child'>): string[] {
   const p = lines as Partial<ReadyLines> | null;
   if (!p || typeof p !== 'object') return ['send the lines'];
-  const out = [...lineProblems(p.right, 'right', { question: 'none', max: READY_MAX_WORDS }), ...lineProblems(p.wrong, 'wrong', { question: 'any', praise: false, max: READY_MAX_WORDS })];
+  const out = [...readLineProblems(p, req.child), ...lineProblems(p.right, 'right', { question: 'none', max: READY_MAX_WORDS }), ...lineProblems(p.wrong, 'wrong', { question: 'any', praise: false, max: READY_MAX_WORDS })];
   if (typeof p.right === 'string' && !PRAISE.test(p.right)) out.push('right must start with praise');
   if (typeof p.right === 'string' && guessesOrder(p.right, req)) out.push('right tells an order, and no answer was given: praise the ordering without saying what came when');
   const plain = (s: string) => ` ${s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim()} `;
@@ -465,7 +468,7 @@ export function readyProblems(lines: unknown, req: Pick<ReadyRequest, 'task' | '
  * every word and decides where the lesson goes; it is just not in the path of the reaction.
  */
 export async function readyLines(req: ReadyRequest, signal?: AbortSignal): Promise<DirectorReply<ReadyLines>> {
-  const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), activity: req.activity, task: req.task, ...(req.answer ? { answer: req.answer } : {}),
+  const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), ...(req.child ? { child: req.child.says } : {}), activity: req.activity, task: req.task, ...(req.answer ? { answer: req.answer } : {}),
     ...(req.choices?.length ? { choices: req.choices } : {}), ...(req.shown ? { shown: req.shown } : {}), ...(req.missed ? { missed: req.missed } : {}), recent: req.recent.slice(-6) });
   const reply = await run<ReadyLines>('DirectorReady', READY_RULES, start, READY_DECL, a => readyProblems(a, req), process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
   if (!reply.result) return reply;
