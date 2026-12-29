@@ -1,7 +1,7 @@
 export interface TeachingTraceEntry {
   id: number;
   at: number;
-  stage: 'learner_response' | 'dialogue' | 'learner_intent' | 'demonstration' | 'observer_lever' | 'spoken_miss' | 'spoken_way' | 'spoken_audio' | 'learner_progress' | 'solved_progress';
+  stage: 'learner_response' | 'dialogue' | 'learner_intent' | 'demonstration' | 'observer_lever' | 'spoken_miss' | 'spoken_way' | 'spoken_audio' | 'learner_progress' | 'solved_progress' | 'teaching_line';
   status: string;
   reason?: string;
   input?: unknown;

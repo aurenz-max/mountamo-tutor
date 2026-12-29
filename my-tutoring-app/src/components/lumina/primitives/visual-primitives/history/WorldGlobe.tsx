@@ -253,7 +253,8 @@ const WorldGlobeSurface: React.FC<WorldGlobeProps> = ({ data, className, runtime
     if (!current) return;
     const scene = globeScene(current, { tour: stop ? { stop, left: tour.length - met } : null, step, chosen, named: labels, checks,
       lastFeedback: feedback?.text ?? null, wonder: solved ? current.wonder : null });
-    if (stop) { workspace.current = { ...scene, teaching: true }; return; }
+    // A tour stop is taught, and the tutor moves on as the learner's Next does (the runtime's `next_section`).
+    if (stop) { workspace.current = { ...scene, teaching: true, nextSection: () => setMet(m => m + 1) }; return; }
     workspace.current = {
       ...leverScene(scene, { support: GLOBE_LEVERS.support(current, { step }), onScreen: GLOBE_LEVERS.onScreen(current, { step }, pulled) }),
       levers,

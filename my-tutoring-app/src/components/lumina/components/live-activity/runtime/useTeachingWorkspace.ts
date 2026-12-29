@@ -15,9 +15,16 @@ import { lastMiss, nextLever } from './observerLever';
 import { useWorkspacePin } from './workspacePin';
 import { useReportPracticeCredit } from './practiceCredit';
 import { pinAllowsMissFromWords } from '../pinnedModes';
+import { sessionLines } from './sessionLines';
 import { taskLine, type ExecutableAffordance, type RuntimeMount, type WorkspaceLever } from './contract';
 import { viewAffordances } from './viewControl';
 import { latestLearnerClip } from '../../../utils/learnerClip';
+/** A teaching part's line waits for this much quiet from Pip and the child, */
+const QUIET_BEFORE_LINE_MS = 700;
+/** and the part moves on after this much quiet once she has said it. */
+const AFTER_TEACHING_LINE_MS = 1500;
+/** A child who has just spoken is given this long for Pip's reply to begin before a teaching line goes ahead. */
+const REPLY_GRACE_MS = 6000;
 import { DIRECTED_LAST_FALLBACK, directedSpokenReply, HEARD_WAIT_MS, withHearing, DIRECTED_REPLY_TIMEOUT_MS, JUDGE_WAIT_MS, LINE_MOST_MS, NO_VOICE_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
 import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
 
@@ -80,6 +87,12 @@ export interface TeachingWorkspace {
   teaching?: boolean;
   /** While `teaching`: move on to the next section or the check, as the learner's Next button does. */
   nextSection?: () => void;
+  /**
+   * While `teaching`: the exact words Pip says to teach this part, when the activity wrote them. Under the lesson director the
+   * runtime says it and moves on (`nextSection`) once she has said it (`teachUnderDirector`); the activity never speaks or moves on
+   * itself (Chris, 2026-12-29: "boss modes are designed to entirely control the wiring"). The free tutor teaches in her own words.
+   */
+  teachLine?: string;
   /** The tutor may mark `objects` (`mark`). Default false. */
   canDemonstrate?: boolean;
   /** A timed stimulus the tutor may present (`onPresentStimulus`). Default false. */
@@ -478,7 +491,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   // The primitive's layout effects set `workspace.current`; this passive effect runs after all of them, in
   // this component and its children, so every render's scene reaches the tutor without a publish call of its own.
   // Unchanged scenes publish nothing (`changed` compares).
-  useEffect(() => { if (mounted.current) publishWorkspace(); });
+  useEffect(() => { if (mounted.current) { publishWorkspace(); teachUnderDirector(); } });
   useEffect(() => ai.sharedVoiceTurns?.subscribe({
     onTurnClose: () => { void Promise.resolve().then(() => { if (mounted.current) publishWorkspace(); }); },
   }), [ai.sharedVoiceTurns, changed]);
@@ -565,6 +578,54 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     const pause = () => new Promise(r => setTimeout(r, 100)), t0 = Date.now();
     while (mounted.current && !aiRef.current.isAudioPlaying && Date.now() - t0 < NO_VOICE_MS) await pause();
     for (let quiet = 0; mounted.current && quiet < 4 && Date.now() - t0 < LINE_MOST_MS;) { await pause(); quiet = aiRef.current.isAudioPlaying ? 0 : quiet + 1; }
+  };
+  /**
+   * A teaching part with a written line, under the director: once Pip and the child are both quiet (and a child who just spoke has
+   * had Pip's reply), she says the line; when she has said it, the part moves on as the learner's Next does. One run per part; a
+   * part that changes or leaves the screen meanwhile is left alone. Replaces each activity saying and timing its own lines
+   * (deep dive's sections talked over Pip's answer to "I don't know", weight lesson 2026-12-29).
+   */
+  const teaching = useRef<string | null>(null);
+  const teachUnderDirector = () => {
+    const w = latest.current.workspace.current, line = w?.teaching && w.nextSection ? w.teachLine?.trim() : '';
+    if (!aiRef.current.directed || !activeRef.current || !line) return;
+    const key = `${currentItem().id}|${line}`;
+    if (teaching.current === key) return;
+    teaching.current = key;
+    const here = () => mounted.current && activeRef.current && !suspended.current && teaching.current === key
+      && latest.current.workspace.current?.teaching === true && latest.current.workspace.current.teachLine?.trim() === line;
+    const pause = (ms: number) => new Promise(r => setTimeout(r, ms));
+    /** Both quiet for `ms`, and a child who spoke has had her reply (or `REPLY_GRACE_MS` has passed). */
+    const quiet = async (ms: number) => {
+      let still = 0, childAt = 0, spokeSince = true;
+      while (here() && still < ms) {
+        await pause(100);
+        const child = !!aiRef.current.sharedVoiceTurns?.isVoiceActive(), pip = !!aiRef.current.isAudioPlaying;
+        if (child) { childAt = Date.now(); spokeSince = false; }
+        if (pip && childAt) spokeSince = true;
+        const waitingReply = childAt && !spokeSince && Date.now() - childAt < REPLY_GRACE_MS;
+        still = child || pip || waitingReply ? 0 : still + 100;
+      }
+    };
+    void (async () => {
+      const queue = sessionLines();
+      let said = true;
+      runtime?.trace.record({ stage: 'teaching_line', status: 'asked', reason: 'A teaching part with a written line: the runtime says it.', input: { itemId: currentItem().id, line } });
+      if (queue) said = await queue(latest.current.instanceId, line);
+      else {
+        await quiet(QUIET_BEFORE_LINE_MS);
+        if (!here()) return;
+        aiRef.current.sendText("(the part's line)", { say: line, author: 'host' });
+        await saidLine();
+      }
+      // Only its own line, said in full, ends a part: her opening, or her answer to the child, never does.
+      if (!said) return;
+      await quiet(AFTER_TEACHING_LINE_MS);
+      const next = latest.current.workspace.current?.nextSection;
+      if (!here() || !next) return;
+      runtime?.trace.record({ stage: 'teaching_line', status: 'moved_on', reason: 'Pip has said the part\'s line.', input: { itemId: currentItem().id } });
+      commit(() => { next(); return true; });
+    })();
   };
   /** The next item opens, or the activity ends, and Pip asks what is on screen. */
   const stepOn = (credited: boolean) => {
