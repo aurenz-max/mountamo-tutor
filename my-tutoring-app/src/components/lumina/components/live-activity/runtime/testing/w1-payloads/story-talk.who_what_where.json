@@ -1,0 +1,67 @@
+{
+ "source": "hand-written from StoryTalk.di-script.test.ts fixtures",
+ "primitiveId": "story-talk",
+ "evalMode": "who_what_where",
+ "data": {
+  "title": "Stories in the park",
+  "description": "Listen to a little story, then tell me.",
+  "challengeType": "who_what_where",
+  "gradeLevel": "K",
+  "challenges": [
+   {
+    "id": "st-who-1",
+    "type": "who_what_where",
+    "storyTitle": "The Big Oak",
+    "story": "Milo found a big acorn by the fence. He dug a hole under the oak tree. He pushed the acorn deep inside. Then he ran off to play.",
+    "question": "Who hid the acorn?",
+    "answer": "milo",
+    "answerEmoji": "🐿️",
+    "options": [
+     {
+      "word": "milo",
+      "emoji": "🐿️"
+     },
+     {
+      "word": "rabbit",
+      "emoji": "🐇"
+     },
+     {
+      "word": "badger",
+      "emoji": "🦡"
+     },
+     {
+      "word": "mouse",
+      "emoji": "🐭"
+     }
+    ]
+   },
+   {
+    "id": "st-who-2",
+    "type": "who_what_where",
+    "storyTitle": "Rainy Boots",
+    "story": "Nina pulled on her red boots. The rain had left big puddles by the gate. She jumped in every one of them. Her socks stayed dry the whole time.",
+    "question": "What did Nina jump in?",
+    "answer": "puddles",
+    "answerEmoji": "💧",
+    "options": [
+     {
+      "word": "puddles",
+      "emoji": "💧"
+     },
+     {
+      "word": "leaves",
+      "emoji": "🍂"
+     },
+     {
+      "word": "grass",
+      "emoji": "🌿"
+     },
+     {
+      "word": "sand",
+      "emoji": "🏖️"
+     }
+    ]
+   }
+  ]
+ }
+}

@@ -51,7 +51,7 @@ export const REPORTS_NOTHING: ReadonlySet<string> = new Set(['dot-plot', 'pulley
  */
 export const SILENT_ON_A_RIGHT_ANSWER: ReadonlySet<string> = new Set([
   'blueprint-canvas', 'bridge-builder', 'character-web', 'evolution-timeline', 'molecule-viewer', 'moon-phases-lab',
-  'pulley-system-builder', 'scale-comparator', 'shape-strength-tester', 'story-talk', 'wheel-axle-explorer',
+  'pulley-system-builder', 'scale-comparator', 'shape-strength-tester', 'wheel-axle-explorer',
 ]);
 
 /**

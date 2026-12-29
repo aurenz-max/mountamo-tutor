@@ -14,6 +14,7 @@
  */
 
 import { ComponentDefinition } from '../../../types';
+import { storyTalkCard } from '../../../primitives/visual-primitives/literacy/storyTalk.card';
 import { SYLLABLE_CLAPPER_EVAL_MODES } from '../../../primitives/visual-primitives/literacy/syllableClapperModes';
 import { letterSpotterCard } from '../../../primitives/visual-primitives/literacy/letterSpotter.card';
 import { interactiveBookCard } from '../../../primitives/visual-primitives/literacy/interactiveBook.card';
@@ -1423,11 +1424,11 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
     description:
       'Live Direct Instruction listening comprehension with a spoken tutor. The tutor reads a short 3-5 '
       + 'sentence story aloud with character voices, asks one question, waits, judges the child\'s answer from '
-      + 'the audio in-band, and its own affirmation moves the lesson on. ALL THREE MODES ARE ANSWERED ALOUD — '
+      + 'the audio in-band, and the lesson moves on when the tutor decides. ALL THREE MODES ARE ANSWERED ALOUD — '
       + 'the child SAYS the detail the story stated (Listen & Tell: "Who hid the acorn?"), SAYS how a character '
       + 'felt when the story never named the feeling (How Did They Feel?), or SAYS why something happened (Why '
       + 'Did It Happen?). Every answer is one short word a five-year-old can say, so the child produces it '
-      + 'rather than picking it; there are no answer pictures, no chips and nothing to click to advance. The '
+      + 'rather than picking it; there are no answer pictures and no chips. The '
       + 'story is audio-only while they answer and prints afterwards. Requires a microphone. Builds oral '
       + 'listening comprehension, recall of key story details, emotion inference and causal reasoning. '
       + 'ESSENTIAL for K Reading Comprehension and Speaking & Listening (recall key details from a read-aloud). '
@@ -1466,7 +1467,6 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
     // begins with "Yes" or with "My turn". That gate binds the GENERATED stories
     // too — this is the one primitive whose read-aloud is character dialogue,
     // and "Yes, I found it!" read verbatim would be a phantom verdict.
-    audioInput: { manual_activity: true },
     evalModes: [
       {
         evalMode: 'who_what_where',
@@ -1496,117 +1496,7 @@ export const LITERACY_CATALOG: ComponentDefinition[] = [
         description: 'Causal inference — SAY why something happened in the story. β raised for unaided production; the cause said as a whole reason ("because of the rain") is accepted and is a better answer than the word alone.',
       },
     ],
-    tutoring: {
-      taskDescription:
-        'Live-judged Direct Instruction listening comprehension for a young child. You read a short story '
-        + 'aloud, ask one question about it, and the child answers OUT LOUD with one word. Right now the '
-        + 'comprehension skill is "{{challengeType}}" and the question you are asking is "{{stimulus}}". You '
-        + 'speak the exact scripted lines from each bracketed application message, you re-read the story when '
-        + 'the child asks to hear it again, and you judge each spoken attempt from the audio you heard using '
-        + 'only the two allowed reply branches. Holding a story in mind and finding the answer inside it is the '
-        + 'entire skill being practiced, so the child produces the answer — never picks it from a list you '
-        + 'offer.',
-      contextKeys: ['challengeType', 'stimulus'],
-      // Correction territory, not answer territory, and every level is a
-      // BEHAVIOUR rather than a line you may say. A ladder that quotes speakable
-      // hints is a no-verdict stall: on a repeated wrong answer the model
-      // reaches for the sanctioned-sounding alternative and says something that
-      // opens with neither sentinel, so the loop records no verdict at all and
-      // the correction counter freezes (proven by number-bond's cap drill,
-      // 2026-08-14; queue item 18d).
-      scaffoldingLevels: {
-        level1: 'Use the scripted correction line for this story, then hand the question back and wait.',
-        level2: 'Use that same scripted correction line again, unchanged, and give them longer in silence.',
-        level3: 'Use that same scripted correction line again — the wording is fixed, the patience is what changes.',
-      },
-      // Observable behaviours only, and the first entry in each mode's family is
-      // that mode's signature error: the wrong answer that arrives fluent,
-      // confident, and most likely to be affirmed by mistake.
-      commonStruggles: [
-        {
-          pattern: 'Says a different thing from the story — whatever they heard last, said confidently',
-          response: 'Treat it as not yet answered: run the scripted correction for this story, then hand the question back and wait.',
-        },
-        {
-          pattern: 'Says what HAPPENED when asked how someone felt — "he lost his acorn" instead of a feeling',
-          response: 'An event is not a feeling, and this is the miss to catch. Run the scripted correction, then ask once more and wait.',
-        },
-        {
-          pattern: 'Says what happened when asked WHY it happened — the event repeated back',
-          response: 'Naming the event is not naming its cause. Run the scripted correction, then hand the question back and wait.',
-        },
-        {
-          pattern: 'Says a fair word for the same idea — "unhappy" for sad, "puppy" for dog',
-          response: 'That is a correct answer — affirm it and echo the story\'s own word. Comprehension is what is being measured, not vocabulary.',
-        },
-        {
-          pattern: 'Answers inside a phrase — "the squirrel" or "because it rained" instead of one bare word',
-          response: 'That is a correct answer, and the fuller reason is the better one. Affirm it and echo the word.',
-        },
-        {
-          pattern: 'Goes quiet after the question, or asks to hear the story again',
-          response: 'Silence is a five-year-old holding a whole story in mind — wait. If they ask, the application sends the re-read; never volunteer one.',
-        },
-      ],
-      aiDirectives: [
-        {
-          title: 'LIVE-JUDGED DIRECT INSTRUCTION',
-          instruction:
-            'Messages tagged [ST_ITEM], [ST_MOVE], [ST_HEAR] or [ST_COMPLETE] contain the only lesson words '
-            + 'you may speak, and each one quotes the exact line after "Say exactly:". The square-bracket label '
-            + 'is private metadata: never speak, reproduce, or invent it. Affirmations begin with "Yes" and '
-            + 'corrections begin with "My turn" — never begin any other sentence with those words. Judge '
-            + 'honestly from the audio and do not praise to be kind. The application decides which story comes '
-            + 'next; never introduce one yourself and never announce progress.',
-        },
-        {
-          title: 'THE OPENING LINE ALREADY TEACHES THE GAME',
-          instruction:
-            'The first [ST_ITEM] carries the greeting, how the game works, the whole first story and its '
-            + 'question inside one quoted line. Speak it and stop. Do not greet the child separately, do not '
-            + 'explain the activity in your own words, and do not add a warm-up question — the quoted line is '
-            + 'the whole opening. Read the story slowly and expressively, with character voices; it is the '
-            + 'only thing the child has to work from.',
-        },
-        {
-          title: 'WHAT COUNTS AS AN ANSWER',
-          instruction:
-            'Every answer here is SPOKEN and every answer is one short word, and the [ST_ITEM] message names '
-            + 'the word that is correct. The word alone, or inside a little phrase ("the squirrel", "because '
-            + 'of the rain"), is the answer. A fair word for the same idea is the answer too — unhappy for '
-            + 'sad, afraid for scared — and you affirm it while echoing the story\'s own word. What is not an '
-            + 'answer: a different thing from the story, an event given where a feeling or a cause was asked '
-            + 'for, or the question said back to you. There is nothing on screen for the child to choose from '
-            + 'and nothing for them to tap, so never suggest picking, pointing, or showing you anything.',
-        },
-        {
-          title: 'THE STORY IS THE MATERIAL — NEVER THE ANSWER SERVICE',
-          instruction:
-            'You read the story exactly as written. For a who, what, where or why question the answer word is '
-            + 'inside that story, and hearing it there is precisely the task — so reading the story is never a '
-            + 'leak. What you must never do is single that word out, say it on its own, tell the child which '
-            + 'part of the story holds it, stress it as you read, or answer for them. For a feeling question '
-            + 'the story never names the feeling at all, and neither do you until you have given a verdict.',
-        },
-        {
-          title: 'WAIT (the silence is theirs)',
-          instruction:
-            'After you ask, STOP. Do not re-ask, do not fill the pause, do not offer a clue, and do not repeat '
-            + 'part of the story to nudge them. A long pause is a five-year-old replaying a whole story in '
-            + 'their head, and that work IS the activity. Think time is unbounded and the application, not the '
-            + 'clock, decides when to move on.',
-        },
-        {
-          title: 'HEAR IT AGAIN ON DEMAND',
-          instruction:
-            'When you receive [ST_HEAR], the child asked to hear the story again. Say ONLY the quoted line — '
-            + 'the whole story once more, then the question — warmly and slowly, then go back to waiting. Add '
-            + 'nothing, judge nothing you just heard, and never let the repeat carry more help than the first '
-            + 'telling did: no extra stress on any word, no shortened version, no clue about which part '
-            + 'matters. This channel is answered at every grade and every support tier.',
-        },
-      ],
-    },
+    ...bossEntry(storyTalkCard),
     supportsEvaluation: true,
   },
   {

@@ -1,0 +1,67 @@
+{
+ "source": "hand-written from StoryTalk.di-script.test.ts fixtures",
+ "primitiveId": "story-talk",
+ "evalMode": "feeling_check",
+ "data": {
+  "title": "How did they feel?",
+  "description": "Listen to a little story, then tell me.",
+  "challengeType": "feeling_check",
+  "gradeLevel": "K",
+  "challenges": [
+   {
+    "id": "st-feel-1",
+    "type": "feeling_check",
+    "storyTitle": "The Missing Kite",
+    "story": "Tomas looked everywhere for his blue kite. It was not under the bed. It was not in the closet. He sat down and his shoulders drooped.",
+    "question": "How did Tomas feel?",
+    "answer": "sad",
+    "answerEmoji": "😢",
+    "options": [
+     {
+      "word": "sad",
+      "emoji": "😢"
+     },
+     {
+      "word": "proud",
+      "emoji": "😌"
+     },
+     {
+      "word": "angry",
+      "emoji": "😠"
+     },
+     {
+      "word": "tired",
+      "emoji": "😴"
+     }
+    ]
+   },
+   {
+    "id": "st-feel-2",
+    "type": "feeling_check",
+    "storyTitle": "The Loud Bang",
+    "story": "Ava was reading in the quiet room. A loud bang came from the hallway. She pulled the blanket up to her chin. Her heart went very fast.",
+    "question": "How did Ava feel?",
+    "answer": "scared",
+    "answerEmoji": "😨",
+    "options": [
+     {
+      "word": "scared",
+      "emoji": "😨"
+     },
+     {
+      "word": "happy",
+      "emoji": "😊"
+     },
+     {
+      "word": "bored",
+      "emoji": "🥱"
+     },
+     {
+      "word": "excited",
+      "emoji": "🤩"
+     }
+    ]
+   }
+  ]
+ }
+}
