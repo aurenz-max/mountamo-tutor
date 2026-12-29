@@ -38,14 +38,39 @@ export function whichOneChecks(item1: { points?: string[] }, item2: { points?: s
 }
 
 export type CompareItem =
-  | { id: string; kind: 'which'; feature: string; answer: 1 | 2 }
+  /** `ask`: the generator's own question (`ComparisonData.checks`); without it the feature is the clue. */
+  | { id: string; kind: 'which'; feature: string; answer: 1 | 2; ask?: string }
   | { id: string; kind: 'statement'; statement: string; answer: boolean };
 export type CompareChoice = 1 | 2 | boolean;
 
-/** Every check, built from the panel's own content: the "which one?" checks first, then the statements. */
-export function compareItems(data: Pick<ComparisonData, 'item1' | 'item2' | 'gates'>): CompareItem[] {
-  const which = whichOneChecks(data.item1 ?? {}, data.item2 ?? {})
-    .map((c, i): CompareItem => ({ id: `which-${i + 1}`, kind: 'which', feature: c.feature, answer: c.answer }));
+const sameName = (a?: string, b?: string) => !!a && !!b && a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/**
+ * The generator's own questions (`checks`), kept when code can hold them to one right picture: the answer is one of the
+ * two names, and the ask does not say that name (the screen and Pip add both names after it). At most three.
+ */
+export function writtenChecks(data: Pick<ComparisonData, 'item1' | 'item2' | 'checks'>): { ask: string; answer: 1 | 2 }[] {
+  const n1 = data.item1?.name, n2 = data.item2?.name;
+  return (data.checks ?? []).flatMap(c => {
+    const ask = c?.ask?.replace(/["“”]/g, '').trim();
+    const answer: 1 | 2 | null = sameName(c?.answer, n1) ? 1 : sameName(c?.answer, n2) ? 2 : null;
+    if (!ask || !answer || ask.split(/\s+/).length > 16) return [];
+    const said = answer === 1 ? n1! : n2!;
+    if (ask.toLowerCase().includes(said.trim().toLowerCase())) return [];
+    return [{ ask, answer }];
+  }).slice(0, 3);
+}
+
+/**
+ * Every check: the "which one?" checks first, then the statements. The generator's own questions when it wrote any
+ * that hold; otherwise built from the points (older content).
+ */
+export function compareItems(data: Pick<ComparisonData, 'item1' | 'item2' | 'gates' | 'checks'>): CompareItem[] {
+  const written = writtenChecks(data);
+  const which = written.length
+    ? written.map((c, i): CompareItem => ({ id: `which-${i + 1}`, kind: 'which', feature: c.ask, answer: c.answer, ask: c.ask }))
+    : whichOneChecks(data.item1 ?? {}, data.item2 ?? {})
+      .map((c, i): CompareItem => ({ id: `which-${i + 1}`, kind: 'which', feature: c.feature, answer: c.answer }));
   const statements = (data.gates ?? []).filter(g => g?.question?.trim() && typeof g.correctAnswer === 'boolean')
     .map((g, i): CompareItem => ({ id: `statement-${i + 1}`, kind: 'statement', statement: g.question.trim(), answer: g.correctAnswer }));
   return [...which, ...statements];
@@ -56,6 +81,13 @@ export function withoutChecks(data: ComparisonData, ids: readonly string[]): Com
   const items = compareItems(data), left = items.filter(i => !ids.includes(i.id));
   const gone = items.filter(i => ids.includes(i.id));
   const asked = new Set(left.flatMap(i => (i.kind === 'which' ? [i.feature] : [])));
+  const droppedAsks = new Set(gone.flatMap(i => (i.kind === 'which' && i.ask ? [i.ask] : [])));
+  if (droppedAsks.size || writtenChecks(data).length) {
+    // The generator's own questions: drop the gone ones; the points are not asked, so they stay.
+    const statements = new Set(gone.flatMap(i => (i.kind === 'statement' ? [i.statement] : [])));
+    return { ...data, checks: (data.checks ?? []).filter(c => !droppedAsks.has(c?.ask?.replace(/["“”]/g, '').trim())),
+      ...(data.gates ? { gates: data.gates.filter(g => !statements.has(g?.question?.trim())) } : {}) };
+  }
   const points = (thing: ComparisonData['item1']) => (gone.some(i => i.kind === 'which')
     ? { ...thing, points: (thing.points ?? []).filter(p => asked.has(p.trim().replace(/[.!?]+$/, ''))) } : thing);
   const statements = new Set(gone.flatMap(i => (i.kind === 'statement' ? [i.statement] : [])));
@@ -69,10 +101,16 @@ const nameOf = (data: Pick<ComparisonData, 'item1' | 'item2'>, n: 1 | 2) => (n =
 export function compareAsk(item: CompareItem, data: Pick<ComparisonData, 'item1' | 'item2'>): string {
   // "Which one is this: Wide tracks." left a grown-up asking which one to tap (Chris's 12-28 run): the clue comes first, then the question.
   // No quote marks: Pip reads them aloud (Chris's 12-28 run).
+  if (item.kind === 'which' && item.ask) return `${sentence(item.ask)} The ${nameOf(data, 1)} or the ${nameOf(data, 2)}? Tap its picture.`;
   return item.kind === 'which'
     ? `Listen: ${sentence(item.feature)} Is that the ${nameOf(data, 1)} or the ${nameOf(data, 2)}? Tap its picture.`
     : `Is this right? ${statementText(item.statement)} Tap thumbs up for yes, or thumbs down for no.`;
 }
+
+/** The ask as printed above the pictures (readers only). */
+export const compareShown = (item: CompareItem, data: Pick<ComparisonData, 'item1' | 'item2'>) => item.kind === 'which'
+  ? item.ask ? `${sentence(item.ask)} ${nameOf(data, 1)} or ${nameOf(data, 2)}?` : `${item.feature.replace(/["“”]/g, '').replace(/[.!?\s]+$/, '')}: ${nameOf(data, 1)} or ${nameOf(data, 2)}?`
+  : `Is this right? ${statementText(item.statement)}`;
 
 /** A line as one plain sentence: no quote marks, ending in a stop. */
 const sentence = (text: string) => {
@@ -127,6 +165,7 @@ export function workspaceScene(data: Pick<ComparisonData, 'item1' | 'item2' | 'g
     objects: [],
     facts: {
       kind: item.kind === 'which' ? 'which one' : 'true or false',
+      ...(item.kind === 'which' && item.ask ? { question: item.ask } : {}),
       onScreen: `a picture of the ${nameOf(data, 1)} and a picture of the ${nameOf(data, 2)}, side by side`
         + (item.kind === 'statement' ? ', with a thumbs up and a thumbs down' : ''),
       [nameOf(data, 1)]: about(1),

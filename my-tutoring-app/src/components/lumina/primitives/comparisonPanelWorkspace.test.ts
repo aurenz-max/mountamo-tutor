@@ -20,3 +20,37 @@ describe('comparison checks', () => {
     expect(compareMiss(items[2], true)).toBeUndefined();
   });
 });
+
+describe('the lesson\'s own questions (checks)', () => {
+  const apple = { name: 'Apple', visualPrompt: '', description: '', points: ['Red skin', 'Round shape'] };
+  const block = { name: 'Toy Block', visualPrompt: '', description: '', points: ['Blue sides', 'Square shape'] };
+  const data = {
+    title: 'Which Weighs More?', intro: '', item1: apple, item2: block, synthesis: { mainInsight: '', keyDifferences: [], keySimilarities: [] },
+    checks: [
+      { ask: 'Which one makes its side of the scale go down?', answer: 'apple' },
+      { ask: 'Which one is on the side that goes up?', answer: 'Toy Block' },
+      { ask: 'Is the apple heavier?', answer: 'Apple' }, // names its own answer: dropped
+      { ask: 'Which one is a pear?', answer: 'Pear' }, // no such picture: dropped
+    ],
+  };
+
+  it('asks them instead of the points, with both names after the question', () => {
+    const items = compareItems(data);
+    expect(items.map(i => i.kind === 'which' && [i.ask, i.answer])).toEqual([
+      ['Which one makes its side of the scale go down?', 1], ['Which one is on the side that goes up?', 2]]);
+    expect(compareAsk(items[0], data)).toBe('Which one makes its side of the scale go down? The Apple or the Toy Block? Tap its picture.');
+    expect(items.some(i => i.kind === 'which' && /Red skin/.test(i.feature))).toBe(false);
+  });
+
+  it('falls back to the points when none hold', () => {
+    const items = compareItems({ ...data, checks: [{ ask: 'Is the apple heavier?', answer: 'Apple' }] });
+    expect(items[0]).toMatchObject({ kind: 'which', feature: 'Red skin', answer: 1 });
+  });
+
+  it('drops a question taken out, and keeps the points', async () => {
+    const { withoutChecks } = await import('./comparisonPanelWorkspace');
+    const cut = withoutChecks(data as never, ['which-1']);
+    expect(compareItems(cut).map(i => i.kind === 'which' && i.ask)).toEqual(['Which one is on the side that goes up?']);
+    expect(cut.item1.points).toEqual(apple.points);
+  });
+});

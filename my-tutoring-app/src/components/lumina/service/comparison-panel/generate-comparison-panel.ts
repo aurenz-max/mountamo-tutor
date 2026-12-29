@@ -77,7 +77,8 @@ The comparison must help students understand the learning objective above.`
 PRE-READER MODE (kindergarten — the child CANNOT read; a tutor reads everything aloud and the child answers by tapping a PICTURE 👍 or 👎):
 - title / intro: title 2-4 words; intro ONE short spoken sentence, MAX 12 words.
 - Each item.name: 1-3 words, a CONCRETE thing a 5-year-old can picture (an animal, an object, a place). NO abstract categories.
-- item.points: exactly 2 per item, each 1-5 words, concrete and observable, and about what the lesson compares: a lesson on weight says "goes down on the scale" and "goes up on the scale", never "red skin"; a lesson on rhyme says "ends like cat", never "pointy ears". How a thing looks belongs there only when looks are the lesson. The child is asked about each point, so each one must be the lesson. No sentences, no technical terms.
+- item.points: exactly 2 per item, each 1-5 words, concrete and observable. They are not asked; the child never hears them as questions.
+- checks: 2 or 3, each ONE short spoken question, MAX 12 words.
 - item.description: ONE short spoken sentence, MAX 10 words.
 - gates: exactly 2. Each gate.question is ONE short TRUE/FALSE statement, MAX 12 words, that a child can judge by LOOKING at the two picture cards (e.g. "A cat is bigger than a mouse."). Concrete and observable ONLY, and about what the lesson compares, never another fact about the things. Do NOT let the wording leak whether it is true or false. No "both", no abstract relationships.
 - synthesis: keep mainInsight to ONE short sentence; keyDifferences / keySimilarities each 1-2 short concrete phrases. (The tutor speaks these; the child does not read them.)` : '';
@@ -125,6 +126,18 @@ PRE-READER MODE (kindergarten — the child CANNOT read; a tutor reads everythin
         },
         required: ["mainInsight", "keyDifferences", "keySimilarities"]
       },
+      checks: {
+        type: Type.ARRAY,
+        description: "The questions the child is asked. Each is answered by tapping ONE of the two pictures.",
+        items: {
+          type: Type.OBJECT,
+          properties: {
+            ask: { type: Type.STRING, description: "The question, as spoken, without naming the right picture. The two names are added after it." },
+            answer: { type: Type.STRING, description: "The right picture: exactly item1.name or item2.name." },
+          },
+          required: ["ask", "answer"],
+        },
+      },
       gates: {
         type: Type.ARRAY,
         description: "Comprehension gates that progressively unlock content (2 gates recommended)",
@@ -152,7 +165,7 @@ PRE-READER MODE (kindergarten — the child CANNOT read; a tutor reads everythin
         }
       }
     },
-    required: ["title", "intro", "item1", "item2", "synthesis", "gates"]
+    required: ["title", "intro", "item1", "item2", "synthesis", "checks", "gates"]
   };
 
   const response = await ai.models.generateContent({
@@ -172,6 +185,13 @@ For the synthesis section, provide:
 - keySimilarities: 2-3 specific, concrete similarities that connect the concepts
 - whenToUse: Explain when/why to use item1 vs item2 (practical application context)
 - commonMisconception: One common mistake students make when comparing these concepts
+
+CRITICAL - CHECKS (the questions the child is actually asked):
+Write 2-3 checks. The child hears each ask and answers by tapping the picture of item1 or item2.
+- Ask exactly what THIS COMPONENT'S INTENT asks the child to find out. If the intent names a question ("tap the picture that matches what the scale shows"), ask that, in a child's words ("Which one makes its side of the scale go down?").
+- The question is the lesson's idea, never another fact about the things: in a weight lesson ask which one is heavier or which side goes down, never which one is red; in a rhyme lesson ask which one ends like "cat", never which one has ears.
+- answer is exactly item1.name or item2.name, and the pictures (visualPrompt) must show what decides it.
+- Never say the answer's name in the ask. Mix the answers: not all the same picture.
 
 CRITICAL - COMPREHENSION GATES:
 Create exactly 2 comprehension gates that ensure students read and understand the content:

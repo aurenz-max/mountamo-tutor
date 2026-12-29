@@ -969,6 +969,12 @@ export interface ComparisonGate {
   unlocks: string;            // What this gate unlocks: 'synthesis' | 'complete'
 }
 
+export interface ComparisonCheck {
+  ask: string;
+  /** item1.name or item2.name. */
+  answer: string;
+}
+
 export interface ComparisonData {
   title: string;
   intro: string;
@@ -993,6 +999,13 @@ export interface ComparisonData {
 
   // Comprehension gates (progressive reveal)
   gates?: ComparisonGate[];
+
+  /**
+   * The lesson's own "which one?" questions, written by the generator from the plan ("Which one makes the scale go
+   * down?"). The child answers each by tapping one picture; `answer` is the name of the right one. When present they
+   * replace the questions code used to build from `points`, which only ask about a feature of each thing.
+   */
+  checks?: ComparisonCheck[];
 
   // Evaluation props (auto-injected by ManifestOrderRenderer)
   instanceId?: string;

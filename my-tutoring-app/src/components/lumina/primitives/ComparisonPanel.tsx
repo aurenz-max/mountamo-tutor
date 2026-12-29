@@ -19,7 +19,7 @@ import { useWorkspaceProgressFor } from '../components/live-activity/runtime/use
 import { withWorkspaceOnly } from '../components/live-activity/runtime/withTeachingWorkspace';
 import { PipDock, PipWorkspace } from '../pip/WorkspacePip';
 import { comparisonPanelBoss, compareBossItems } from './comparisonPanel.boss';
-import { choiceTarget, compareMatches, compareMiss, describeCompare, statementText, workspaceScene, type CompareChoice } from './comparisonPanelWorkspace';
+import { choiceTarget, compareMatches, compareMiss, describeCompare, compareShown, workspaceScene, type CompareChoice } from './comparisonPanelWorkspace';
 
 const useCompareProgress = useWorkspaceProgressFor('comparison-panel');
 
@@ -116,7 +116,7 @@ const ComparisonSurface: React.FC<ComparisonPanelProps> = ({ data, runtimePlanIt
     <div className={`mx-auto flex w-full max-w-4xl flex-col items-center gap-6 p-4 ${className}`} data-comparison-surface={item?.id ?? 'done'}>
       {!preReader && item && (
         <p className="text-center text-lg text-slate-200" data-compare-ask>
-          {item.kind === 'which' ? `${item.feature.replace(/["“”]/g, '').replace(/[.!?\s]+$/, '')}: ${data.item1.name} or ${data.item2.name}?` : `Is this right? ${statementText(item.statement)}`}
+          {compareShown(item, data)}
         </p>
       )}
       <PipDock />
