@@ -5,6 +5,7 @@
 import type { RuntimeSnapshot } from '../live-activity/runtime/contract';
 import { taskLine } from '../live-activity/runtime/contract';
 import type { ReadyLines } from '../../service/director/director';
+import { askDirector } from './askDirector';
 
 /** The task on the board, as Pip says it, and what the activity knows about it. */
 export interface BoardTask { key: string; say: string; answer?: string; choices?: string[];
@@ -92,10 +93,10 @@ export async function readyLine(ready: Ready | null, right: boolean, note: strin
 
 async function ask({ kind, title, task, answer, choices, shown, missed, gradeLevel, recent }: About): Promise<ReadyLines | null> {
   try {
-    const res = await fetch('/api/lumina/director', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({
+    const reply = await askDirector<{ result?: Partial<ReadyLines> | null }>({
       kind: 'ready', gradeLevel, activity: { kind, title }, task: task.slice(0, 2000), ...(answer ? { answer: answer.slice(0, 600) } : {}), ...(choices ? { choices } : {}), ...(shown ? { shown } : {}),
-      ...(missed ? { missed: missed.slice(0, 2000) } : {}), recent: recent.slice(-6) }) });
-    const result = res.ok ? ((await res.json()) as { result?: Partial<ReadyLines> | null }).result : null;
+      ...(missed ? { missed: missed.slice(0, 2000) } : {}), recent: recent.slice(-6) });
+    const result = reply?.result;
     return typeof result?.right === 'string' && typeof result.wrong === 'string' ? result as ReadyLines : null;
   } catch { return null; }
 }
