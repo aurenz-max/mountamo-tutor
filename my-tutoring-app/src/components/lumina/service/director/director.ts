@@ -202,7 +202,11 @@ says word for word. The same reply is then read by the app's judge, which record
 in a lesson. So the reply must make the verdict plain in its first words:
 - Right (the child's words give the expected answer, or mean it): start with "Yes" or "That's right", then name the answer back in a few words.
 - Wrong: start with "Not quite" and give one short hint that sends the child back to the picture. Never say the answer.
-- You cannot tell what the child said, or what they said is not an answer to the question (a question, a story, "I like dogs"): no verdict; ask the question again in a few kind words.
+- last is true: the question is over after your reply and the lesson goes on. Ask nothing and invite no other try. Right is as above. Wrong: start with
+  "Not quite", then tell them the answer kindly, as something to know. Unclear, off the subject or silence: a kind word, then the answer.
+- how is true: they had already got the answer right, and were asked how they knew. Anything they say is fine: start with "Yes" and name one thing they
+  did, from their own words. For "I don't know", silence or something else entirely, start with "That's okay" and say what they got right ("That's okay! You made five."), never how they did it, since they did not tell you. Never ask again.
+- Otherwise, you cannot tell what the child said, or what they said is not an answer to the question (a question, a story, "I like dogs"): no verdict; ask the question again in a few kind words.
 Judge the meaning, not the spelling of the transcript ("for" may be "four"). ${VOICE}`;
 
 const SPOKEN_DECL: FunctionDeclaration = {
@@ -219,6 +223,10 @@ export interface SpokenAnswerRequest {
   expectedAnswer?: string;
   /** What the child said (the transcript). */
   heard: string;
+  /** The question is over after this reply (`directedSpokenAnswer.ts`): it asks nothing. */
+  last?: boolean;
+  /** It asked how they knew an answer they had right: any words do. */
+  how?: boolean;
 }
 
 /**
@@ -227,8 +235,8 @@ export interface SpokenAnswerRequest {
  * (DialogueObserver → apply_tutor_verdict): the boss path is unchanged, only who wrote the words differs.
  */
 export async function replyToSpokenAnswer(req: SpokenAnswerRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string; stop?: boolean }>> {
-  const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), question: req.task, ...(req.expectedAnswer !== undefined ? { expectedAnswer: req.expectedAnswer } : {}), childSaid: req.heard });
-  const problems = (a: unknown) => lineProblems((a as { line?: unknown })?.line, 'line', { question: 'any' });
+  const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), question: req.task, ...(req.expectedAnswer !== undefined ? { expectedAnswer: req.expectedAnswer } : {}), childSaid: req.heard, ...(req.last ? { last: true } : {}), ...(req.how ? { how: true } : {}) });
+  const problems = (a: unknown) => lineProblems((a as { line?: unknown })?.line, 'line', { question: req.last ? 'none' : 'any' });
   const reply = await run<{ line: string }>('DirectorSpoken', SPOKEN_RULES, start, SPOKEN_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
   if (reply.result && problems(reply.result).length) return { result: null, why: 'no answer' };

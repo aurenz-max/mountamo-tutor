@@ -47,6 +47,8 @@ export interface WorkspaceInput { targets?: string[]; lever?: string; dialogue?:
   fromWords?: true;
 } }
 export interface TutorPrimitiveState {
+  /** The solved item whose "how did you know?" is open: its answer is ungraded. */
+  explaining?: string;
   itemId: string;
   phase: string;
   task: string;

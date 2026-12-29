@@ -65,6 +65,13 @@ export function decideDialogue(input: DialogueRequest, answers: any, ms: number,
   const feedback = answers?.feedback;
   const feedbackComplete = certain(feedback, ['finished', 'open']) && feedback.choice === 'finished';
   const replyFinished = validChoice(feedback, ['finished', 'open']) && feedback.probabilities.finished > feedback.probabilities.open;
+  // "How did you know?" is never graded, so a finished reply to any answer moves on, "I don't know" included. Judged like a
+  // task, a kind reply to it credited nothing and the child was asked again and again (Chris, 2026-12-29).
+  if (spoken && input.explaining && (replyFinished || transition.choice === 'advance')) {
+    const confidence = Math.max(replyFinished ? feedback.probabilities.finished : 0, transition.probabilities.advance);
+    return { verdict: verdict.choice === 'correct' ? 'correct' : 'incorrect', transition: 'advance', confidence, verdictConfidence: verdict.probabilities[verdict.choice],
+      feedbackComplete, replyFinished, grounded: 1, accepted: true, reason: 'explained', resolution: 'explained', ms, model };
+  }
   // USER RULING 09-24: a finished tutor reply to a spoken answer never ends in a dead end. Below the
   // gate, the likelier outcome decides WHICH way it resolves, never whether: not credited reopens the
   // item for a retry now; credited is not granted silently (sub-step praise such as "Exactly right!"
