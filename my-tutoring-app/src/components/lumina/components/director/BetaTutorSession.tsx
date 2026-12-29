@@ -233,14 +233,17 @@ export const BetaTutorSession: React.FC<{
     return up();
   }), [say]);
   // An answer said out loud is judged on the boss path and sends no note: the tutor reads it from the record (`did.ts`).
-  const seen = useRef<{ on: string | null; attempts: Attempt[] }>({ on: null, attempts: [] });
+  const seen = useRef<{ on: string | null; attempts: Attempt[]; tasks: Record<string, string> }>({ on: null, attempts: [], tasks: {} });
   useEffect(() => workspace?.runtime.subscribe(() => {
     const snap = workspace.runtime.getSnapshot(), now = snap.task?.workspace?.attempts;
     if (!now || !snap.instanceId || snap.instanceId !== shownRef.current) return;
-    const fresh = newAttempts(seen.current.on === snap.instanceId ? seen.current.attempts : [], now);
+    if (seen.current.on !== snap.instanceId) seen.current = { on: snap.instanceId, attempts: [], tasks: {} };
+    // A right answer often reaches the record as the next task comes up, so each task is kept by its item.
+    if (snap.task?.itemId && snap.task.task) seen.current.tasks[snap.task.itemId] = snap.task.task;
+    const fresh = newAttempts(seen.current.attempts, now);
     if (!fresh.length) return;
-    seen.current = { on: snap.instanceId, attempts: now.slice() };
-    for (const a of fresh) { const line = spokenDid(a, a.itemId === snap.task?.itemId ? snap.task?.task : undefined); if (line) did.current.push(line); }
+    seen.current.attempts = now.slice();
+    for (const a of fresh) { const line = spokenDid(a, seen.current.tasks[a.itemId]); if (line) did.current.push(line); }
   }), [workspace]);
   /**
    * No piece can leave the child sitting in silence (Chris's comparison panel hid its last question and never finished: two
