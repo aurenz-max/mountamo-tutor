@@ -34,7 +34,7 @@ import { lessonPrimitiveContext, workspaceBinding } from '../live-activity/lesso
 import { isLivePrimitive } from '../live-activity/activityContract';
 import { PipCharacter } from '../PipCharacter';
 import { thingsWithParts } from '../../things/lessonThings';
-import { boardLeft, boardLines, boardWords, countOpen, type BoardLine, foundLine, hereLine, notFoundLine, tapLine, waitingBoard } from '../../service/director/beta/board';
+import { boardLeft, boardLines, boardWords, countOpen, type BoardLine, foundLine, hereLine, notFoundLine, tapLine, waitingBoard, boardDone, FIND_OUT_LINE } from '../../service/director/beta/board';
 import { bringNext, buildNext, poolFrom, spokenSpare, type PieceState, type PlannedPiece } from '../../service/director/beta/lessonPlan';
 import { applyNext, earlierIdeas, offered, plainNext, possibleMoves, type NextChoice, type NextOption, type PieceEnd } from '../../service/director/beta/next';
 import { helloLine, doneLine } from '../../service/director/topicWords';
@@ -45,7 +45,7 @@ import { usePipScene } from '../../pip/PipSurfaceContext';
 import { BoardLayers } from './BoardLayers';
 import { WaitingBoard } from './WaitingBoard';
 import { useActivityNotes } from './useActivityNotes';
-import { boardTask } from './readyLines';
+import { asksForHelp, boardTask } from './readyLines';
 import { useReactionLog } from './useReactionLog';
 import { SpokenPrompts } from '../../ui/spokenPrompts';
 import { isPreReaderGrade } from '../../utils/kindergartenMode';
@@ -533,7 +533,7 @@ export const BetaTutorSession: React.FC<{
         misses = find && name !== find ? misses + 1 : 0;
         // Still not found: she shows it, rather than ask a fourth time.
         const show = Boolean(find) && misses >= SHOW_AFTER;
-        const line = find ? (name === find ? foundLine(find) : show ? hereLine(find) : notFoundLine(name, find)) : tapLine(board, name);
+        const line = find ? (name === find ? foundLine(find) : show ? hereLine(find) : notFoundLine(name, find)) : tapLine(board, name, did.current.map(d => d.replace(/^tapped the /, '')));
         did.current.push(find ? `was asked for the ${find} and tapped the ${name}${name === find ? ': right' : ''}` : board.show === 'count' ? `counted ${name}` : `tapped the ${name}`);
         if (find) log('find', { asked: find, tapped: name, right: name === find });
         if (name === find || show) { finding.current = null; misses = 0; }
@@ -552,6 +552,7 @@ export const BetaTutorSession: React.FC<{
         if (choice.say) { finding.current = partNamed(choice.find) ?? finding.current; await say(choice.say, undefined, true); actAt = Date.now(); }
         continue;
       }
+      if (ripe?.piece && boardDone(board, did.current)) { leaving.current = say(FIND_OUT_LINE); break; }
       const now = Date.now();
       if (ripe && ripe.piece !== 'none' && ripe.piece && now - askedAt > EXPLORE_MS && mayConsiderLeaving({
         sinceAct: now - actAt, sinceMove: now - handMoved.current, asking: Boolean(openAsk(find)), unanswered: false })) {
@@ -613,6 +614,9 @@ export const BetaTutorSession: React.FC<{
       return !asked?.open || Boolean(now?.open && now.key === asked.key);
     };
     const hand = task && taskLine(task).say && task.phase === 'working' && task.demand?.response !== 'speech' ? taskLine(task).say!.slice(0, 600) : null;
+    // "I don't know" is answered at once, with the line written when the task came up; asking the tutor then took up to 4.6 s (2026-12-29).
+    const help = hand && asked && asksForHelp(text) ? activityNotes.help(asked.key) : null;
+    if (help) { log('help', { said: text, say: help }); void say(help, stillOn, true); return; }
     void post<{ result: DirectorMove | null }>('/api/lumina/director', { kind: 'move', topic, activities, activityId: id, recent: recent.current, said: text,
       ...(hand ? { handTask: hand } : {}) })
       .then(reply => {

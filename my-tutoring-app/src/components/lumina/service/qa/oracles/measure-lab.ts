@@ -10,13 +10,13 @@ import { asRecordArray, checkAnswerVariety, checkUniqueOptions, containsWord } f
  * the component will actually run, and that the challenge can be got wrong.
  *
  * How the component judges (MeasureLab.tsx):
- *  - balance_predict: the child commits a prediction, then places both objects;
- *    the beam tips by `tiltFor(left.weight, right.weight)` and the prediction is
+ *  - balance_predict: the child guesses, then places both objects;
+ *    the beam tips by `tiltFor(left.weight, right.weight)` and the answer tapped after it is
  *    graded against `expectedChoice`. So `expectedChoice` MUST be the id of the
  *    heavier object, and the weights must differ — equal weights leave the beam
  *    level and the question unanswerable.
  *  - capacity_predict: both containers fill to their own capacity and the
- *    prediction is graded against `expectedChoice` — which must be the larger.
+ *    answer tapped after it is graded against `expectedChoice` — which must be the larger.
  *    The capacities must differ, and the SHAPES must differ too: two identical
  *    shapes make the question a coin toss rather than a conservation test.
  *  - pour_count: the child pours until full; the answer is the count, so

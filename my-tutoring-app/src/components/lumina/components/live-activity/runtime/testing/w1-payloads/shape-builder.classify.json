@@ -34,7 +34,7 @@
     ],
     "name": "Triangle A",
     "locked": true,
-    "correctCategory": "Triangles"
+    "correctCategory": "3 sides"
    },
    {
     "id": "s2",
@@ -58,7 +58,7 @@
     ],
     "name": "Square",
     "locked": true,
-    "correctCategory": "Quadrilaterals"
+    "correctCategory": "4 sides"
    },
    {
     "id": "s3",
@@ -78,7 +78,7 @@
     ],
     "name": "Triangle B",
     "locked": true,
-    "correctCategory": "Triangles"
+    "correctCategory": "3 sides"
    },
    {
     "id": "s4",
@@ -102,7 +102,7 @@
     ],
     "name": "Rectangle",
     "locked": true,
-    "correctCategory": "Quadrilaterals"
+    "correctCategory": "4 sides"
    },
    {
     "id": "s5",
@@ -134,43 +134,19 @@
     ],
     "name": "Six-sided shape",
     "locked": true,
-    "correctCategory": "Pentagons & More"
+    "correctCategory": "5 or more sides"
    }
   ],
   "challenges": [
    {
     "id": "c1",
     "type": "classify",
-    "instruction": "Let\u2019s count the sides. Put the 3-sided shapes together!",
+    "instruction": "Count the sides of each shape. Does it have 3 sides, 4 sides, or 5 or more?",
     "targetProperties": {
      "sides": 3
     },
-    "hint": "Touch each shape and count its sides, even if it is turned a different way.",
-    "narration": "Some shapes point up and some point another way. Let\u2019s find the ones with three sides.",
-    "showTargetGhost": false,
-    "showSideCountBadge": false,
-    "supportTier": "medium"
-   },
-   {
-    "id": "c2",
-    "type": "classify",
-    "instruction": "Find the shapes with 4 sides. They belong together, even if one is longer or turned.",
-    "targetProperties": {
-     "sides": 4
-    },
-    "hint": "Count the sides and corners around each shape. Which ones have four?",
-    "narration": "A square and a rectangle can look different, but both have four sides. Can you group them?",
-    "showTargetGhost": false,
-    "showSideCountBadge": false,
-    "supportTier": "medium"
-   },
-   {
-    "id": "c3",
-    "type": "classify",
-    "instruction": "Now sort every shape into a group: 3 sides, 4 sides, or 5 or more sides.",
-    "targetProperties": {},
-    "hint": "Start at one corner and count all the way around. Look closely at the shape, not its size or direction.",
-    "narration": "Let\u2019s sort all the shapes by how many sides they have. Shapes can be different sizes and still have the same number of sides.",
+    "hint": "Touch each side as you count it.",
+    "narration": "Let's sort these shapes!",
     "showTargetGhost": false,
     "showSideCountBadge": false,
     "supportTier": "medium"
@@ -183,9 +159,9 @@
    "parallelMarker": false
   },
   "classificationCategories": [
-   "Triangles",
-   "Quadrilaterals",
-   "Pentagons & More"
+   "3 sides",
+   "4 sides",
+   "5 or more sides"
   ],
   "imagePrompt": "Bright, friendly kindergarten geometry workspace with colorful triangles, squares, rectangles, and a six-sided polygon arranged clearly for sorting; simple shapes with varied sizes and orientations.",
   "gradeBand": "K-2",

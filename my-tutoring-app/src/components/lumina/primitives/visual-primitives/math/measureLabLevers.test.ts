@@ -55,7 +55,7 @@ const PAYLOADS = [balanceP, capacityP, pourP, orderP].flatMap(p => p.data.challe
 const solve = (c: MeasureLabChallenge): MeasureView => c.type === 'pour_count'
   ? { ...EMPTY_VIEW, chosenCount: c.container!.capacity }
   : c.type === 'order_capacity' ? { ...EMPTY_VIEW, order: [...c.containers!].sort((x, y) => (x.filled ?? 0) - (y.filled ?? 0)).map(j => j.id) }
-    : { ...EMPTY_VIEW, prediction: c.type === 'balance_predict'
+    : { ...EMPTY_VIEW, answer: c.type === 'balance_predict'
       ? (c.left!.weight > c.right!.weight ? c.left!.id : c.right!.id)
       : (c.containerA!.capacity > c.containerB!.capacity ? c.containerA!.id : c.containerB!.id) };
 
@@ -135,8 +135,8 @@ describe('this wrong answer, then this lever', () => {
   const wrongPick = (c: MeasureLabChallenge) => c.expectedChoice === (c.left ?? c.containerA)!.id ? (c.right ?? c.containerB)!.id : (c.left ?? c.containerA)!.id;
   const want = O.expectedOrder!;
   it.each([
-    [B, { prediction: wrongPick(B) }, 'picked_lighter', DOWN_MODEL_LEVER, FAR_PAIR_LEVER],
-    [C, { prediction: 'a' }, 'tall_means_more', CUP_LINES_LEVER, EASY_PAIR_LEVER],
+    [B, { answer: wrongPick(B) }, 'picked_lighter', DOWN_MODEL_LEVER, FAR_PAIR_LEVER],
+    [C, { answer: 'a' }, 'tall_means_more', CUP_LINES_LEVER, EASY_PAIR_LEVER],
     [P, { chosenCount: 5 }, 'one_short', POURED_SHELF_LEVER, SMALLER_POUR_LEVER],
     [P, { chosenCount: 7 }, 'one_over', POURED_SHELF_LEVER, SMALLER_POUR_LEVER],
     [P, { chosenCount: 3 }, 'too_few', POURED_SHELF_LEVER, SMALLER_POUR_LEVER],
@@ -149,7 +149,7 @@ describe('this wrong answer, then this lever', () => {
   });
   it('capacity picked_less goes to the cup shelves', () => {
     const c = capacities.find(x => x.containerA!.shape !== 'tall' && x.expectedChoice === 'b')!;
-    expect(measureMiss(c, { ...EMPTY_VIEW, prediction: 'a' })).toBe('picked_less');
+    expect(measureMiss(c, { ...EMPTY_VIEW, answer: 'a' })).toBe('picked_less');
     expect(nextLever(MEASURE_LEVERS.declare(c, null, []), 'picked_less')).toBe(CUP_LINES_LEVER);
   });
   it('every catalog miss is answered by a lever on every item, generated and saved (J9, J12)', () => {

@@ -77,9 +77,9 @@ The comparison must help students understand the learning objective above.`
 PRE-READER MODE (kindergarten — the child CANNOT read; a tutor reads everything aloud and the child answers by tapping a PICTURE 👍 or 👎):
 - title / intro: title 2-4 words; intro ONE short spoken sentence, MAX 12 words.
 - Each item.name: 1-3 words, a CONCRETE thing a 5-year-old can picture (an animal, an object, a place). NO abstract categories.
-- item.points: exactly 2 per item, each 1-5 words, concrete and observable (color, size, sound, where it lives). No sentences, no technical terms.
+- item.points: exactly 2 per item, each 1-5 words, concrete and observable, and about what the lesson compares: a lesson on weight says "goes down on the scale" and "goes up on the scale", never "red skin"; a lesson on rhyme says "ends like cat", never "pointy ears". How a thing looks belongs there only when looks are the lesson. The child is asked about each point, so each one must be the lesson. No sentences, no technical terms.
 - item.description: ONE short spoken sentence, MAX 10 words.
-- gates: exactly 2. Each gate.question is ONE short TRUE/FALSE statement, MAX 12 words, that a child can judge by LOOKING at the two picture cards (e.g. "A cat is bigger than a mouse."). Concrete and observable ONLY. Do NOT let the wording leak whether it is true or false. No "both", no abstract relationships.
+- gates: exactly 2. Each gate.question is ONE short TRUE/FALSE statement, MAX 12 words, that a child can judge by LOOKING at the two picture cards (e.g. "A cat is bigger than a mouse."). Concrete and observable ONLY, and about what the lesson compares, never another fact about the things. Do NOT let the wording leak whether it is true or false. No "both", no abstract relationships.
 - synthesis: keep mainInsight to ONE short sentence; keyDifferences / keySimilarities each 1-2 short concrete phrases. (The tutor speaks these; the child does not read them.)` : '';
 
   const schema: Schema = {

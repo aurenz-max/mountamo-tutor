@@ -28,6 +28,10 @@ export function boardTask(state: RuntimeSnapshot | undefined, instanceId: string
     ...(shown.length > 2 ? { shown: shown.slice(0, SHOWN_MAX) } : {}) };
 }
 
+/** The child asks for help rather than answers. It only picks which of Pip's lines comes now; nothing is judged by it. */
+export const asksForHelp = (said: string): boolean =>
+  !/\b(next|skip)\b/i.test(said) && /\b(don'?t know|do not know|dunno|not sure|i can'?t|help me|need help|can you help|stuck|what (do|should) i do|how do i|which one do i)\b/i.test(said.replace(/[\u2018\u2019]/g, "'"));
+
 export interface About { key: string; kind: string; title: string; task: string; answer?: string; choices?: string[]; shown?: string; missed?: string; gradeLevel: string; recent: string[] }
 
 /** "Tapped the engine cover" and "Engine cover" are one thing. */
@@ -54,13 +58,22 @@ export class ReadyReplies {
     if (this.now?.about.key === about.key && this.now.about.missed === about.missed) return;
     const t0 = Date.now(), before = this.now;
     // Until the lines for this miss come, the right one written for the same task still holds.
-    const mine: Ready = { about, lines: before?.about.key === about.key && before.lines ? { right: before.lines.right, wrong: '' } : null, coming: Promise.resolve() };
+    const mine: Ready = { about, lines: before?.about.key === about.key && before.lines ? { right: before.lines.right, wrong: '', help: before.lines.help } : null, coming: Promise.resolve() };
     this.now = mine;
     mine.coming = ask(about).then(lines => {
       if (lines) mine.lines = lines;
       if (this.now === mine) this.log('ready', { task: about.task.slice(0, 160), missed: about.missed?.slice(0, 160) ?? null, lines, ms: Date.now() - t0 });
     });
   }
+
+  /** The line for a child who does not know what to do on this task, once: asked again, the tutor answers. */
+  help(key: string): string | null {
+    const line = this.now?.about.key === key ? this.now.lines?.help?.trim() : undefined;
+    if (!line || this.helped === key) return null;
+    this.helped = key;
+    return line;
+  }
+  private helped = '';
 
   /** The answer has been spoken to. A right one closes the task; after a miss the lines for the next try know what this one was. */
   spoken(to: Ready | null, right: boolean, did: string, recent: string[]): void {

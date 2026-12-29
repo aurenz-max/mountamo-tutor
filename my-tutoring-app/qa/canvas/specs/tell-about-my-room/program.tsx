@@ -43,7 +43,7 @@ function Display({ params, lumina }) {
     lumina.goal(goalMet);
     lumina.scene({
       room: tray.map(k => `${k}: ${where(k)}`).join('; '),
-      ...(sentences.length ? { sentences: sentences.map(s => s.text).join(' ') } : { ringedThings: ringShown ? ring.join(', ') : 'not yet (place them first)', wordTapped: word || 'none' }),
+      ...(sentences.length ? { sentences: sentences.map(s => s.text).join(' ') } : { theWordIsAbout: ringShown ? ring.join(', ') : 'not yet (place them first)', wordTapped: word || 'none' }),
     });
   }, [place, word, goalMet]);
 

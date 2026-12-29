@@ -1,8 +1,8 @@
 /**
  * Measure lab on the shared tutor/JEV teaching workspace (the boss is `measureLab.boss.ts`).
  *
- * Pure: the component and any probe read the same scene. Every challenge is answered on the screen (a tapped guess,
- * then the test; a tapped count; three jars tapped in order) and checked by the activity's own check, so the tutor
+ * Pure: the component and any probe read the same scene. Every challenge is answered on the screen (a guess,
+ * the test, then a tap on the answer; a tapped count; three jars tapped in order) and checked by the activity's own check, so the tutor
  * is never handed a weight, a capacity, the winner, the count or the order. What the test shows once it has run
  * (which pan went down, how many cups each container took) is drawn on the screen, so it is a scene fact from then on.
  */
@@ -18,6 +18,8 @@ export interface MeasureView {
   /** The id the learner guessed (balance_predict, capacity_predict); fill_level: 'empty' | 'full', or the container
    *  id tapped. */
   prediction: string | null;
+  /** The answer after the test (balance_predict, capacity_predict). The guess before it is never right or wrong. */
+  answer: string | null;
   placed: { left: boolean; right: boolean };
   /** Cups poured, per container id. */
   poured: Readonly<Record<string, number>>;
@@ -27,7 +29,7 @@ export interface MeasureView {
   chosenCount: number | null;
 }
 
-export const EMPTY_VIEW: MeasureView = { prediction: null, placed: { left: false, right: false }, poured: {}, order: [], chosenCount: null };
+export const EMPTY_VIEW: MeasureView = { prediction: null, answer: null, placed: { left: false, right: false }, poured: {}, order: [], chosenCount: null };
 
 const SHAPE_WORDS: Record<ContainerShape, string> = { tall: 'tall and narrow', wide: 'wide and short', round: 'round' };
 /** The shape in words, and its drawn size where an easier practice item draws it larger or smaller. */
@@ -76,10 +78,12 @@ const fillPair = (c: MeasureLabChallenge) => {
 };
 
 /**
- * What the learner is asked. Every item but fill_level is asked its own prompt. fill_level's more-or-less ask names
+ * What the learner is asked. A guess-and-test item is asked for all of it: the answer comes after the test. fill_level's more-or-less ask names
  * both containers, the menu a spoken answer chooses from; empty or full already says both words.
  */
 export function measureAsk(c: MeasureLabChallenge): string {
+  if (c.type === 'balance_predict') return `${c.prompt} Guess first! Then put them both on the scale, and tap the heavier one.`;
+  if (c.type === 'capacity_predict') return `${c.prompt} Guess first! Then fill them both, and tap the one that holds more.`;
   const pair = c.type === 'fill_level' && c.fillAsk !== 'empty_full' ? fillPair(c) : null;
   return pair ? `${c.prompt.replace(/\?\s*$/, '')}: the ${pair.a.name} or the ${pair.b.name}?` : c.prompt;
 }
@@ -120,6 +124,7 @@ export function measureHarnessWords(c: MeasureLabChallenge): { correct: string; 
 
 /** The learner's work in their own terms, never the key. */
 export function describeMeasureWork(challenge: MeasureLabChallenge, view: MeasureView): string {
+  const answered = (is: string) => (view.answer ? `, then answered that the ${nameOf(challenge, view.answer)} ${is}` : '');
   switch (challenge.type) {
     case 'fill_level':
       if (!view.prediction) return 'No choice yet';
@@ -129,11 +134,11 @@ export function describeMeasureWork(challenge: MeasureLabChallenge, view: Measur
       if (!view.prediction) return 'No guess yet';
       const on = [view.placed.left && challenge.left?.name, view.placed.right && challenge.right?.name].filter(Boolean);
       const scale = on.length === 2 ? 'put both on the scale' : on.length ? `put the ${on[0]} on the scale` : 'nothing on the scale yet';
-      return `Guessed the ${nameOf(challenge, view.prediction)} is heavier; ${scale}`;
+      return `Guessed the ${nameOf(challenge, view.prediction)} is heavier; ${scale}${answered('is heavier')}`;
     }
     case 'capacity_predict':
       if (!view.prediction) return 'No guess yet';
-      return `Guessed the ${nameOf(challenge, view.prediction)} holds more; ${capacityTested(challenge, view) ? 'filled both' : 'not filled yet'}`;
+      return `Guessed the ${nameOf(challenge, view.prediction)} holds more; ${capacityTested(challenge, view) ? 'filled both' : 'not filled yet'}${answered('holds more')}`;
     case 'pour_count': {
       // No number of cups poured: once it is full, that number is the answer.
       const pouring = pourFull(challenge, view) ? 'Filled it' : challenge.container && view.poured[challenge.container.id] ? 'Pouring, not full yet' : 'Nothing poured yet';
@@ -154,10 +159,10 @@ export function measureMiss(challenge: MeasureLabChallenge | null, view: Measure
       if (!view.prediction || view.prediction === challenge.expectedChoice) return undefined;
       return challenge.fillAsk === 'empty_full' ? 'mixed_empty_full' : 'picked_opposite';
     case 'balance_predict':
-      return view.prediction && view.prediction !== challenge.expectedChoice ? 'picked_lighter' : undefined;
+      return view.answer && view.answer !== challenge.expectedChoice ? 'picked_lighter' : undefined;
     case 'capacity_predict': {
-      if (!view.prediction || view.prediction === challenge.expectedChoice) return undefined;
-      const picked = [challenge.containerA, challenge.containerB].find(c => c?.id === view.prediction);
+      if (!view.answer || view.answer === challenge.expectedChoice) return undefined;
+      const picked = [challenge.containerA, challenge.containerB].find(c => c?.id === view.answer);
       return picked?.shape === 'tall' ? 'tall_means_more' : 'picked_less';
     }
     case 'pour_count': {
@@ -181,7 +186,7 @@ export function measureMiss(challenge: MeasureLabChallenge | null, view: Measure
 export function measureCorrect(challenge: MeasureLabChallenge, view: MeasureView): boolean {
   switch (challenge.type) {
     case 'balance_predict':
-    case 'capacity_predict':
+    case 'capacity_predict': return view.answer !== null && view.answer === challenge.expectedChoice;
     case 'fill_level': return view.prediction !== null && view.prediction === challenge.expectedChoice;
     case 'pour_count': return view.chosenCount !== null && view.chosenCount === challenge.expectedCount;
     default: {

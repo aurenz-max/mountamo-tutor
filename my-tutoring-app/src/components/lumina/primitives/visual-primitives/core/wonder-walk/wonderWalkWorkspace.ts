@@ -33,7 +33,7 @@ export function stopSentenceLine(stop: WonderWalkStop): string {
 /**
  * The cards a pre-reader must hear named, in screen order, derived from the world. A child must know a picture is a
  * hat, not a cap, to hear its sounds. Letter tiles are not named (reading them is the task), and cards told apart by
- * their name (one or many, where it sits) are described without it (`cardsFact`). Math worlds: none (the counts are
+ * their name (one or many, where it sits) are not described: the ask names the thing. Math worlds: none (the counts are
  * the task). It is said by design, so it may name the answer card among the others (`stopGiven`).
  */
 export function stopCardsLine(stop: WonderWalkStop): string {
@@ -43,7 +43,9 @@ export function stopCardsLine(stop: WonderWalkStop): string {
     // Word tiles are read out for a child who cannot read them, in screen order, the answer among them.
     if (w.things.some(t => t.tile)) return `The cards say ${listOf(w.things.map(t => (isMark(t.tile) ? markName(t.tile!) : t.tile!)))}.`;
     const rule = w.answer.kind === 'tap' ? w.answer.rule.type : undefined;
-    const cards = rule === 'where' || rule === 'number' ? `There are ${cardsFact(w)}.` : `The pictures are ${listOf(w.things.map(thingName))}.`;
+    // Every card shows the same thing, so there is nothing to name: "There are 3 cards, each showing the ball" only read the screen out (2026-12-29).
+    if (rule === 'where' || rule === 'number') return '';
+    const cards = `The pictures are ${listOf(w.things.map(thingName))}.`;
     const baskets = w.answer.kind === 'sort'
       ? ` The baskets are marked with ${listOf(w.answer.baskets.map(b => thingName(thingById(w, b.label)!)))}.` : '';
     return `${cards}${baskets}`;
