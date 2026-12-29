@@ -1,5 +1,7 @@
 /**
- * PRINCIPLES.md 8: a picture is asked of the image model only when no library drawing fits. Every activity that asks for one
+ * PRINCIPLES.md 8, in this order: our drawing; when we have not drawn the thing, its stored picture (made once by the backend,
+ * kept in the bucket and reused); never a picture the lesson writer drew itself. A picture is asked of the image model only when
+ * no library drawing fits. Every activity that asks for one
  * must look in the library first, or be listed here with the reason the library cannot serve it, so a new activity cannot
  * skip the library unseen.
  */
@@ -8,7 +10,7 @@ import { join, relative } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 const LUMINA = join(__dirname, '..');
-const LIBRARY = /drawnThingNamed|drawnThingsNamed|LuminaSubjectPicture|useSubjectDrawing|useNamedDrawings|findPicture|usePictureSet|viewedThing|LuminaThreeViews|LuminaFilm|things\/film/;
+const LIBRARY = /useStoredPicture|drawnThingNamed|drawnThingsNamed|LuminaSubjectPicture|useSubjectDrawing|useNamedDrawings|findPicture|usePictureSet|viewedThing|LuminaThreeViews|LuminaFilm|things\/film/;
 
 /** Asks the image model with no library step, and why. An entry is removed when its activity gains one. */
 const NO_LIBRARY_STEP: Record<string, string> = {
@@ -58,6 +60,15 @@ describe('activities look in the picture library before asking the image model',
     const askers = files(join(LUMINA, 'service')).filter(f => !rel(f).startsWith('service/pictures/') && /\bdrawPicture\(/.test(readFileSync(f, 'utf8'))).map(rel);
     expect(askers.filter(f => !SERVER_NO_LIBRARY_STEP[f]), 'Use the library drawing (things/), or list the generator in SERVER_NO_LIBRARY_STEP with the reason').toEqual([]);
     expect(Object.keys(SERVER_NO_LIBRARY_STEP).filter(f => !askers.includes(f)), 'listed but no longer asks').toEqual([]);
+  });
+
+  // Chris 12-29: "the backup for picture library is generated images that get stored into our GCS bucket". An activity that
+  // shows only our drawings keeps that backup for a thing we have not drawn.
+  it('keeps the stored-picture backup where an activity shows only our drawings', () => {
+    const BACKUP = /useStoredPicture|usePictureSet|useActivityPictures/;
+    const lost = ['primitives/visual-primitives/core/deep-dive/blocks/HeroImageBlock.tsx', 'primitives/visual-primitives/core/deep-dive/blocks/ProseBlock.tsx',
+      'primitives/visual-primitives/core/wonder-walk/WonderWalk.tsx'].filter(f => !BACKUP.test(readFileSync(join(LUMINA, f), 'utf8')));
+    expect(lost, 'Show the stored picture (utils/pictures.ts) when our drawing is missing').toEqual([]);
   });
 
   it('lists no activity that has stopped asking, or now looks in the library', () => {

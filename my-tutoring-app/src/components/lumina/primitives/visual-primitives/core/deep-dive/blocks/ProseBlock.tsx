@@ -20,6 +20,7 @@ import {
   type MasonryCard,
 } from '../../../../../utils/editorial-layout';
 import type { ProseBlockData } from '../types';
+import { useStoredPicture } from '../../../../../utils/pictures';
 import BlockTutorHelp from './BlockTutorHelp';
 
 // ── Constants ────────────────────────────────────────────────────────
@@ -535,7 +536,10 @@ const MathProse: React.FC<{
 // ── Main Component ───────────────────────────────────────────────────
 
 const ProseBlock: React.FC<ProseBlockProps> = ({ data, index, onAskTutor, preReader = false }) => {
-  const { paragraphs, figure, insetFacts, label, layout: layoutMode, reveal = false } = data;
+  const { paragraphs, figure: written, insetFacts, label, layout: layoutMode, reveal = false } = data;
+  // A figure of a thing we have not drawn shows its stored picture once there is one; until then the text stands alone.
+  const stored = useStoredPicture(written && !written.imageBase64 ? written.pictureWord : undefined, 'deep-dive');
+  const figure = written && !written.imageBase64 && stored ? { ...written, imageBase64: stored } : written;
   const hasFigure = !!figure?.imageBase64;
   const hasInsetFacts = !!insetFacts?.facts?.length;
   const containerRef = useRef<HTMLDivElement | null>(null);

@@ -12,7 +12,7 @@
  *
  * A word the library lacks is made and kept by the backend while the activity runs, so a later item or the next lesson has it.
  */
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { movingFile, type MovingFile, type Moves } from '../things/moving';
 import { drawnSet, lessonPart, namesColour, type DrawnThing } from '../things/things';
 
@@ -136,6 +136,16 @@ export function usePictureSet(words: PictureWord[], prefer: PictureForm = 'photo
   if (!words.length) return { state: 'emoji' };
   if (shown?.key !== key) return { state: 'waiting' };
   return shown.set.state === 'emoji' ? { state: 'emoji', drawn: namesColour(words.map(w => w.word)) ? null : drawnSet(words.map(w => w.emoji ?? ''), words.map(w => (w.exact ? undefined : w.word))) } : shown.set;
+}
+
+/**
+ * The stored picture of one thing we have not drawn ("sea otter"), or null while there is none. A missing one is made and
+ * kept (in the bucket too) while the lesson goes on, so a later lesson has it; nothing waits for it.
+ */
+export function useStoredPicture(word: string | undefined, activity = ''): string | null {
+  const words = useMemo(() => (word?.trim() ? [{ word: word.trim() }] : []), [word]);
+  const set = usePictureSet(words, 'photo', activity);
+  return word?.trim() && set.state === 'pictures' ? set.srcOf(word.trim()) : null;
 }
 
 /** The pictures of the open item, and a first request for those of the later ones, so that they are here when those open. */

@@ -41,10 +41,21 @@ describe('a deep dive shows only our library drawings (Chris, 12-28: "image libr
     ] as const) expect(buildBlock(type, { ...common, ...args }, digging)).toMatchObject({ error: expect.stringMatching(/library/) });
   });
 
-  it('offers no hero image or diagram when the library has nothing for the lesson, and never a drawing tool', () => {
+  it('without our drawing, a hero or figure is the stored picture of the thing (backup), and a diagram is not offered', () => {
     const names = (c: BlockContext) => blockTools(c).map(t => t.name);
-    expect(names(none)).not.toContain('write_hero_image');
+    expect(names(none)).toContain('write_hero_image');
     expect(names(none)).not.toContain('write_diagram');
+    const otter = buildBlock('hero-image', { ...common, pictureWord: 'Sea otters', caption: 'x', altText: 'x' }, none) as HeroImageBlockData;
+    expect(otter).toMatchObject({ imageBase64: '', pictureWord: 'sea otters' });
+    // A name we have drawn gives our drawing, never the stored backup.
+    expect((buildBlock('hero-image', { ...common, pictureWord: 'excavator', caption: 'x', altText: 'x' }, none) as HeroImageBlockData).imageBase64).toMatch(/^\/views\/excavator-whole-/);
+    expect(buildBlock('hero-image', { ...common, pictureWord: 'a sea otter floating on its back in the bay', caption: 'x', altText: 'x' }, none)).toMatchObject({ error: expect.stringMatching(/plain name/) });
+    const prose = buildBlock('prose', { ...common, paragraphs: ['Otters float.'], figureWord: 'sea otter' }, none) as { figure?: { pictureWord?: string } };
+    expect(prose.figure?.pictureWord).toBe('sea otter');
+  });
+
+  it('offers every picture tool when the library has the lesson\'s thing, and never a drawing tool', () => {
+    const names = (c: BlockContext) => blockTools(c).map(t => t.name);
     expect(names(digging)).toEqual(expect.arrayContaining(['write_hero_image', 'write_diagram', 'write_figure']));
     const params = JSON.stringify(blockTools(digging));
     expect(params).not.toMatch(/"svg"|imagePrompt|figurePrompt/);
