@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { drawPicture } from '../../../service/lessonApi';
 import { Wrench, Gauge, Zap, Clock, Globe, Ruler, Sparkles, Cog, History as HistoryIcon, Image as ImageIcon, ArrowRight } from 'lucide-react';
 import { SpotlightCard } from '../../../components/SpotlightCard';
@@ -13,10 +13,18 @@ import {
   LuminaBadge,
   surface, LuminaSubjectPicture, useSubjectDrawing } from '../../../ui';
 import { SoundManager } from '../../../utils/SoundManager';
-import { useLuminaAI } from '../../../hooks/useLuminaAI';
 import { usePrimitiveEvaluation, type MachineProfileMetrics, type PrimitiveEvaluationResult } from '../../../evaluation';
 import SizeItUp, { type SizeResult } from '../../profile-acts/SizeItUp';
 import { SIZE_TOLERANCE, drawingFor, firstSize } from '../../profile-acts/sizeItUpModel';
+import { describeSize, sizeAsk, sizeItems, sizeMiss, sizeScene } from '../../profile-acts/sizeItUpWorkspace';
+import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
+import type { TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
+import { useWorkspaceProgressFor } from '../../../components/live-activity/runtime/useWorkspaceProgress';
+import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
+import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
+import { machineProfileBoss } from './machineProfile.boss';
+
+const useSizeProgress = useWorkspaceProgressFor('machine-profile');
 
 // ============================================================================
 // Data Interfaces (Single Source of Truth)
@@ -123,9 +131,15 @@ const FACT_ICON_MAP: Record<string, React.FC<{ className?: string }>> = {
 interface MachineProfileProps {
   data: MachineProfileData;
   className?: string;
+  runtimePlanItemId?: string;
+  runtimeEvalMode?: string;
 }
 
-const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' }) => {
+/**
+ * The machine profile on the tutor's runtime (its boss: `machineProfile.boss.ts`): one act, size it up, judged in code;
+ * the profile's size shows once the child sizes it close. The tutor decides what Pip says and when to move on.
+ */
+const MachineProfileSurface: React.FC<MachineProfileProps> = ({ data, className = '', runtimePlanItemId }) => {
   const drawing = useSubjectDrawing(data.machineName);
   const [imageError, setImageError] = useState(false);
   const [isLoadingImage, setIsLoadingImage] = useState(false);
@@ -147,8 +161,20 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
     [data.machineName, data.designation, category],
   );
   const [sizeResult, setSizeResult] = useState<SizeResult | null>(null);
-  const sizeShown = !trueSize || sizeResult !== null;
+  // Try again remounts the act, so the handle starts over.
+  const [tryKey, setTryKey] = useState(0);
+  const sizeShown = !trueSize || sizeResult?.withinTolerance === true;
   const resolvedInstanceId = data.instanceId || `machine-profile-${data.machineName}`;
+  const workspace = useRef<TeachingWorkspace | null>(null);
+  const items = useMemo(() => sizeItems(data.machineName, trueSize), [data.machineName, trueSize]);
+  const finish = useRef<(r: TeachingEvaluationResult) => void>(() => {});
+  const progress = useSizeProgress({
+    challenges: items, getChallengeId: i => i.id,
+    instanceId: resolvedInstanceId, objectiveId: data.objectiveId, planItemId: runtimePlanItemId,
+    workspace, assignment: machineProfileBoss.assignment,
+    onItemOpened: () => { setSizeResult(null); setTryKey(k => k + 1); },
+    onFinished: r => finish.current(r),
+  });
 
   const { submitResult, hasSubmitted } = usePrimitiveEvaluation<MachineProfileMetrics>({
     primitiveType: 'machine-profile',
@@ -160,51 +186,30 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
     onSubmit: data.onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
   });
 
-  const { sendText } = useLuminaAI({
-    primitiveType: 'machine-profile',
-    instanceId: resolvedInstanceId,
-    primitiveData: {
-      machineName: data.machineName,
-      category,
-      era: data.era ?? '',
-      gradeBand: data.gradeBand ?? 'unset',
-      sizeActive: trueSize !== null,
-      sizeAnswered: sizeResult !== null,
-      sizeGuessClose: sizeResult ? sizeResult.withinTolerance : null,
-      realSize: sizeShown ? (qs?.size ?? '') : 'hidden until the child answers',
-    },
-    gradeLevel: isPreReader ? 'kindergarten' : 'elementary',
-  });
-
-  // A pre-reader hears the question once; a reader reads it on the card.
-  const askedRef = useRef(false);
-  useEffect(() => {
-    if (askedRef.current || !trueSize || !isPreReader) return;
-    askedRef.current = true;
-    sendText(
-      `[SIZE_ASK] A pre-reader who cannot read just opened a card about the ${data.machineName}. Say its name warmly, then ask: `
-      + `"How big is the ${data.machineName}? Drag to make it as big as you think, next to the child." `
-      + 'Never say how big it really is, and never give a size or a comparison, until they have let go.',
-      { silent: true },
-    );
-  }, [sendText, trueSize, isPreReader, data.machineName]);
-
   const onSized = useCallback((r: SizeResult) => {
+    const item = items[0];
+    if (!item || progress.canAttempt === false) return;
     setSizeResult(r);
-    if (hasSubmitted || !trueSize) return;
-    submitResult(r.withinTolerance, r.score, {
-      type: 'machine-profile',
-      machineName: data.machineName,
-      dimension: trueSize.dimension,
-      guessMetres: r.guessMetres,
-      trueMetres: r.trueMetres,
-      ratio: r.ratio,
-      withinTolerance: r.withinTolerance,
-      tolerance: SIZE_TOLERANCE,
-      sizeSource: trueSize.source,
-      sizeText: trueSize.text,
-    }, { guessMetres: r.guessMetres });
-  }, [hasSubmitted, trueSize, submitResult, data.machineName]);
+    progress.commitCheck(describeSize(item, r.guessMetres), r.withinTolerance, sizeMiss(r.guessMetres, r.trueMetres));
+  }, [items, progress]);
+
+  finish.current = result => {
+    if (hasSubmitted || !trueSize || !sizeResult || progress.recordsEvaluation === false) return;
+    const r = sizeResult;
+    submitResult(result.passed, result.accuracy, {
+      type: 'machine-profile', machineName: data.machineName, dimension: trueSize.dimension,
+      guessMetres: r.guessMetres, trueMetres: r.trueMetres, ratio: r.ratio, withinTolerance: r.withinTolerance,
+      tolerance: SIZE_TOLERANCE, sizeSource: trueSize.source, sizeText: trueSize.text,
+    }, { guessMetres: r.guessMetres, challengeResults: result.outcomes, learningResponses: result.learningResponses,
+      teachingAttempts: result.teachingAttempts, assistanceProvenance: result.assistanceProvenance },
+    undefined, result.diagnosisEvidence);
+  };
+
+  useLayoutEffect(() => {
+    const item = items[0];
+    if (!item) return;
+    workspace.current = { ...sizeScene(item, sizeResult?.guessMetres ?? null, sizeShown, isPreReader) };
+  });
 
   // Handle on-demand image generation
   const handleGenerateImage = async () => {
@@ -287,15 +292,20 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
         {/* Size it up: the act comes before the profile's size. */}
         {trueSize && (
           <div className="p-6 pb-0 bg-slate-900/40">
-            <SizeItUp
-              name={data.machineName}
-              size={trueSize}
-              drawing={actDrawing}
-              preReader={isPreReader}
-              onDone={onSized}
-              say={(m) => sendText(m, { silent: true })}
-              comparison={qs?.sizeComparison ?? null}
-            />
+            <PipDock />
+            <PipWorkspace>
+              <SizeItUp
+                key={tryKey}
+                open={progress.canAttempt !== false}
+                onHear={() => progress.requestHear?.(`The learner tapped to hear the question again. Say only this, once: "${sizeAsk(items[0])}"`)}
+                name={data.machineName}
+                size={trueSize}
+                drawing={actDrawing}
+                preReader={isPreReader}
+                onDone={onSized}
+                comparison={qs?.sizeComparison ?? null}
+              />
+            </PipWorkspace>
           </div>
         )}
 
@@ -601,4 +611,6 @@ const MachineProfile: React.FC<MachineProfileProps> = ({ data, className = '' })
   );
 };
 
+/** Taught only on the shared tutor/JEV workspace (its boss: `machineProfile.boss.ts`). */
+const MachineProfile = withWorkspaceOnly<MachineProfileProps>('machine-profile', MachineProfileSurface, props => props.data.machineName);
 export default MachineProfile;

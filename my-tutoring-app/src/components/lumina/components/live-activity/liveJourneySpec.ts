@@ -24,6 +24,12 @@ import type { LivePrimitiveId } from './activityContract';
 import { classificationSorterBoss } from '../../primitives/visual-primitives/biology/classificationSorter.boss';
 import { comparisonPanelBoss } from '../../primitives/comparisonPanel.boss';
 import { foundationExplorerBoss } from '../../primitives/foundationExplorer.boss';
+import { flashcardDeckBoss } from '../../primitives/flashcardDeck.boss';
+import { scaleSpectrumBoss } from '../../primitives/scaleSpectrum.boss';
+import { storyTalkBoss } from '../../primitives/visual-primitives/literacy/storyTalk.boss';
+import { machineProfileBoss } from '../../primitives/visual-primitives/engineering/machineProfile.boss';
+import { speciesProfileBoss } from '../../primitives/biology-primitives/speciesProfile.boss';
+import { organismCardBoss } from '../../primitives/visual-primitives/biology/organismCard.boss';
 import { conceptCardGridBoss } from '../../primitives/conceptCardGrid.boss';
 import type { Boss } from './boss';
 import { diWordProblemSetupBoss } from '../../primitives/visual-primitives/direct-instruction/diWordProblemSetup.boss';
@@ -489,6 +495,12 @@ export const LIVE_JOURNEYS: Record<LivePrimitiveId, LiveJourney> = {
   'classification-sorter': bossJourney(classificationSorterBoss),
   'comparison-panel': bossJourney(comparisonPanelBoss),
   'foundation-explorer': bossJourney(foundationExplorerBoss),
+  'flashcard-deck': bossJourney(flashcardDeckBoss),
+  'scale-spectrum': bossJourney(scaleSpectrumBoss),
+  'story-talk': bossJourney(storyTalkBoss),
+  'machine-profile': bossJourney(machineProfileBoss),
+  'species-profile': bossJourney(speciesProfileBoss),
+  'organism-card': bossJourney(organismCardBoss),
   'concept-card-grid': bossJourney(conceptCardGridBoss),
   'cell-builder': bossJourney(cellBuilderBoss),
   'body-workshop': bossJourney(bodyWorkshopBoss),

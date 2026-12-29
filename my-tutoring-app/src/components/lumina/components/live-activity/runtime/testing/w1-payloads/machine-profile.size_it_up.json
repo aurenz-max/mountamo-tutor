@@ -1,0 +1,40 @@
+{
+ "source": "hand-written from lab/MachineProfileLab.tsx",
+ "primitiveId": "machine-profile",
+ "evalMode": "size_it_up",
+ "data": {
+  "machineName": "Excavator",
+  "category": "construction",
+  "era": "Modern",
+  "gradeBand": "K-2",
+  "quickStats": {
+   "size": "9.5 m long and 3 m tall",
+   "sizeComparison": "About as long as a school bus",
+   "weightComparison": "As heavy as four elephants"
+  },
+  "howItWorks": "Oil pushes the arm. The arm moves the bucket. The bucket digs.",
+  "keyComponents": [
+   {
+    "name": "Boom",
+    "description": "The long arm joined to the cab.",
+    "funAnalogy": "Like your upper arm."
+   },
+   {
+    "name": "Bucket",
+    "description": "The toothed scoop that digs.",
+    "funAnalogy": "Like a giant cupped hand."
+   },
+   {
+    "name": "Tracks",
+    "description": "Steel belts that carry it over mud.",
+    "funAnalogy": "Like a conveyor belt you can stand on."
+   }
+  ],
+  "fascinatingFacts": [
+   {
+    "title": "It spins",
+    "description": "The whole top of an excavator can turn in a full circle."
+   }
+  ]
+ }
+}

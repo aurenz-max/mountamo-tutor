@@ -1,0 +1,12 @@
+{
+  "source": "hand-written from the organism card lab (K-2 frog), no model call",
+  "primitiveId": "organism-card",
+  "evalMode": "put_it_home",
+  "data": {
+    "organism": { "commonName": "Frog", "scientificName": "Rana temporaria", "imagePrompt": "", "kingdom": "Animalia" },
+    "attributes": { "habitat": "Ponds and wet grass", "diet": "Bugs and worms", "locomotion": "Hopping", "lifespan": "A few years", "size": "As big as your hand" },
+    "funFact": "A frog can drink water through its skin.",
+    "gradeBand": "K-2",
+    "visibleFields": ["habitat", "diet", "size", "locomotion", "funFact"]
+  }
+}

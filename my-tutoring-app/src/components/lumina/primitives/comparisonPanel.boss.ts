@@ -6,7 +6,7 @@
 import type { ComparisonData } from '../types';
 import { hasText as text, tapBoss } from '../components/live-activity/boss';
 import { comparisonPanelCard } from './comparisonPanel.card';
-import { compareAsk, compareHarnessTargets, compareItems, type CompareItem, type CompareMiss } from './comparisonPanelWorkspace';
+import { withoutChecks, compareAsk, compareHarnessTargets, compareItems, type CompareItem, type CompareMiss } from './comparisonPanelWorkspace';
 
 /** Reject a comparison the board cannot show or the tap check cannot judge. */
 export function validateComparisonPanelData(value: unknown): ComparisonData {
@@ -27,6 +27,7 @@ export const comparisonPanelBoss = tapBoss<ComparisonData, CompareBossItem, Comp
   card: comparisonPanelCard,
   validate: validateComparisonPanelData,
   items: compareBossItems,
+  without: withoutChecks,
   choice: { ask: item => compareAsk(item, namesData(item)), targets: item => compareHarnessTargets(item) },
   drive: {
     component: 'primitives/ComparisonPanel.tsx',

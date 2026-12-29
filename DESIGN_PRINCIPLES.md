@@ -130,6 +130,11 @@ or simpler piece for the same idea, never the same one again.
 > can say, okay, here's a 10 frame. We are going to learn to count, from 5 to 10... assemble just the minimum scaffolding
 > required to teach that concept. And then teach it. Then move to the second phase." (12-28)
 
+Every question the child is asked needs the lesson's idea: "Red skin. Is that the apple or the toy block?" does not belong in a lesson on
+weight (Chris raised it, 12-29). The beta reads each question as the child hears it (`beta/fits.ts`); code takes a stray one out, or
+refuses the activity when too few are left (`onIdea`, `lessonWorkspacePlan.ts`). Enforced by `fits.test.ts`. Open: today's lesson mode
+does not run this check.
+
 This is the beta tutor ("Beta: the tutor builds the lesson as it teaches", 12-28). Today's lesson mode stays the default
 until Chris chooses otherwise.
 

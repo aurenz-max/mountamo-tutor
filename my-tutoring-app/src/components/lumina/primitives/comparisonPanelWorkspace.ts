@@ -51,6 +51,18 @@ export function compareItems(data: Pick<ComparisonData, 'item1' | 'item2' | 'gat
   return [...which, ...statements];
 }
 
+/** The panel without these checks. A dropped "which one?" takes every point nobody is asked about with it, so none becomes a new check. */
+export function withoutChecks(data: ComparisonData, ids: readonly string[]): ComparisonData {
+  const items = compareItems(data), left = items.filter(i => !ids.includes(i.id));
+  const gone = items.filter(i => ids.includes(i.id));
+  const asked = new Set(left.flatMap(i => (i.kind === 'which' ? [i.feature] : [])));
+  const points = (thing: ComparisonData['item1']) => (gone.some(i => i.kind === 'which')
+    ? { ...thing, points: (thing.points ?? []).filter(p => asked.has(p.trim().replace(/[.!?]+$/, ''))) } : thing);
+  const statements = new Set(gone.flatMap(i => (i.kind === 'statement' ? [i.statement] : [])));
+  return { ...data, item1: points(data.item1), item2: points(data.item2),
+    ...(data.gates ? { gates: data.gates.filter(g => !statements.has(g?.question?.trim())) } : {}) };
+}
+
 const nameOf = (data: Pick<ComparisonData, 'item1' | 'item2'>, n: 1 | 2) => (n === 1 ? data.item1 : data.item2).name;
 
 /** The ask. A "which" names the feature, never the thing that has it; a statement is said as it is written. */

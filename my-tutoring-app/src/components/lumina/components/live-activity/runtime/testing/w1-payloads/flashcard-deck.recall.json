@@ -1,0 +1,39 @@
+{
+ "source": "hand-written from lab/FlashcardLab.tsx (farm deck, kindergarten)",
+ "primitiveId": "flashcard-deck",
+ "evalMode": "recall",
+ "data": {
+  "title": "Farm animals",
+  "gradeLevel": "K",
+  "cards": [
+   {
+    "id": "cow",
+    "term": "Cow",
+    "definition": "A cow says moo and gives us milk.",
+    "category": "Animals",
+    "cardEmoji": "🐄"
+   },
+   {
+    "id": "pig",
+    "term": "Pig",
+    "definition": "A pig rolls in the mud.",
+    "category": "Animals",
+    "cardEmoji": "🐖"
+   },
+   {
+    "id": "hen",
+    "term": "Hen",
+    "definition": "A hen lays eggs.",
+    "category": "Animals",
+    "cardEmoji": "🐔"
+   },
+   {
+    "id": "sheep",
+    "term": "Sheep",
+    "definition": "A sheep has soft wool.",
+    "category": "Animals",
+    "cardEmoji": "🐑"
+   }
+  ]
+ }
+}
