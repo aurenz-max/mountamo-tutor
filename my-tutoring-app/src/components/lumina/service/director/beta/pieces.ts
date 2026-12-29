@@ -262,6 +262,13 @@ export function repairLines(lines: Partial<PieceLines>): PieceLines {
   return Object.fromEntries((Object.keys(PLAIN_LINES) as (keyof PieceLines)[]).map(k => [k, ok(k) ? lines[k] : PLAIN_LINES[k]])) as unknown as PieceLines;
 }
 
+/** Two or more of the things the child is about to find, named in the line that teaches: the check is given away. One is an example. */
+export function givenAway(teach: unknown, finds: readonly string[] = []): string[] {
+  const line = Array.isArray(teach) ? teach.join(' ') : '';
+  const named = finds.filter(f => new RegExp(`\\b${f.replace(/[^a-z' -]/gi, '')}\\b`, 'i').test(line));
+  return named.length > 1 ? [`teach names ${named.join(', ')}: those are what the child is about to find. Teach with one other example`] : [];
+}
+
 /** Both checks, for a whole pick. */
 export const pickProblems = (pick: unknown, menu: readonly PieceOption[], missed: readonly Pick<PieceTry, 'componentId' | 'evalMode'>[] = []): string[] =>
   [...choiceProblems(pick, menu, missed), ...linesProblems(pick)];

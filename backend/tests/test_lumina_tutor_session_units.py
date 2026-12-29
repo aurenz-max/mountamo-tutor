@@ -1073,3 +1073,11 @@ def test_the_directors_lines_go_one_at_a_time_and_an_answers_line_first():
     assert not exact_lines([task, TextQueueEntry(text="The board checked it: right.")]) and not exact_lines([_tap("Boom.")]) and not exact_lines([])
     assert next_line([task, praise]) == (praise, [task])
     assert next_line([task, TextQueueEntry(text="t", say="Look!")])[0] is task
+
+
+def test_a_turn_with_no_words_reaches_the_app_only_when_it_was_a_voice():
+    from types import SimpleNamespace as N
+    from app.api.endpoints.lumina_tutor import InputTranscriptBoundary
+    turn = lambda unheard: N(server_content=N(input_transcription=N(text="", finished=True, unheard=unheard), model_turn=None, output_transcription=None, turn_complete=False, interrupted=False), tool_call=None)
+    assert InputTranscriptBoundary().observe(turn(True)) == [{"type": "user_transcription", "content": "", "finished": True, "unheard": True}]
+    assert InputTranscriptBoundary().observe(turn(False)) == []

@@ -175,6 +175,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
 
   // The play note's record of the child's hands (`canvasHands.ts`): one watcher per problem on screen.
   const hands = useRef<HandsWatch | null>(null);
+  const tellTry = useRef(progress.noteTry); tellTry.current = progress.noteTry;
   const sceneNow = useRef<unknown>(null);
   /** The first wrong letter or word of this problem. True when it is the first. */
   const wrongPart = (picked: string): boolean => {
@@ -198,14 +199,18 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     if (session && !letterHands.current.has(session.id)) letterHands.current.set(session.id, { shownAt: Date.now() });
   }, [session?.id]); // eslint-disable-line react-hooks/exhaustive-deps -- once per problem
   useEffect(() => {
-    if (!current || !session || !canvasId) return;
-    const watch = watchHands(current, (what, id) => {
+    if (!current || !session) return;
+    const watch = watchHands(current, (what, id, pressed) => {
       const picked = partPicked(current.params, id, sceneNow.current);
       if (picked) wrongPart(picked);
       const seen = letterHands.current.get(session.id);
       if (seen) { seen.miss ??= { what, helped: current.id !== session.id }; seen.answeredAt ??= Date.now(); }
-      reportHands({ kind: 'wrong', canvasId, problem: session.id, what: picked ? pickedWords(picked) : what });
+      if (canvasId) reportHands({ kind: 'wrong', canvasId, problem: session.id, what: picked ? pickedWords(picked) : what });
       setMissedOn(session.id);
+      const said = picked ?? what.replace(/^[^:]*: /, '');
+      if (!wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${said}`);
+      // Check says its own verdict; a wrong hop or a wrong picture in the basket has no other way to reach the tutor.
+      if (!pressed) tellTry.current?.(said);
     });
     hands.current = watch;
     return () => { watch.stop(); if (hands.current === watch) hands.current = null; };
@@ -287,9 +292,10 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
 
   useLayoutEffect(() => {
     if (!current || allChallengesComplete) return;
-    workspace.current = levers.publish(canvasScene(current, { scene, tries, solved, preschool: isPreschoolBand(gradeBand),
+    const published = levers.publish(canvasScene(current, { scene, tries, solved, preschool: isPreschoolBand(gradeBand),
       // Only on the problem as it was set: a pulled help or an easier one has its own words.
       ...(current.id === session?.id ? { afterAMiss: cardLine(canvasId, current.id), missed: missedOn === current.id } : {}) }));
+    workspace.current = current.teach || current.spoken?.open ? published : { ...published, whenRight: current.goal };
   });
 
   const localScore = useMemo(() => phaseResults.length ? Math.round(phaseResults.reduce((s, p) => s + p.score, 0) / phaseResults.length) : 0, [phaseResults]);

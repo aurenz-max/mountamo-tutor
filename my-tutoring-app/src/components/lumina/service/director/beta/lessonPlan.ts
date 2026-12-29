@@ -109,10 +109,13 @@ export function buildNext(pool: readonly PlannedPiece[], state: (id: string) => 
 
 /**
  * The piece to bring for an idea: the tutor's own choice when it is ready, else one that is (the child does not wait for a build),
- * else the choice or the first one planned, which is then waited for.
+ * else the choice or the first one planned, which is then waited for. The first activity on an idea is one worked by hand when the
+ * plan has one: being asked to say S's sound came before meeting S, because that activity was made first (12-29).
  */
-export function bringNext(pool: readonly PlannedPiece[], state: (id: string) => PieceState, objectiveId: string, chosen?: string): PlannedPiece | undefined {
-  const left = pool.filter(p => p.objectiveId === objectiveId && !['used', 'failed'].includes(state(p.id)));
+export function bringNext(pool: readonly PlannedPiece[], state: (id: string) => PieceState, objectiveId: string, chosen?: string, first = false): PlannedPiece | undefined {
+  const all = pool.filter(p => p.objectiveId === objectiveId && !['used', 'failed'].includes(state(p.id)));
+  const byHand = first ? all.filter(p => !answersAloud(p.componentId, p.evalMode)) : [];
+  const left = byHand.length ? byHand : all;
   const pick = left.find(p => p.id === chosen);
   return (pick && state(pick.id) === 'ready' ? pick : undefined) ?? left.find(p => state(p.id) === 'ready') ?? pick
     ?? left.find(p => state(p.id) === 'building') ?? left[0];

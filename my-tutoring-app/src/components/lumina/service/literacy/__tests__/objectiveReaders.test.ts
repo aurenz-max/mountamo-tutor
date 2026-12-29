@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import {
   asksIndependentProduction,
   isCvcSpelling,
+  lessonLetters,
   letterGroupFromText,
   lettersNamedIn,
   resolveObjectiveLetterGroup,
@@ -35,6 +36,22 @@ describe('lettersNamedIn', () => {
   });
   it('expands "Group N" and keeps quoted letters', () => {
     expect(lettersNamedIn('Practice Group 1 with the letter \'m\'')).toEqual(['s', 'a', 't', 'i', 'p', 'n', 'm']);
+  });
+});
+
+describe('a letter named in words (letter S lesson asked for P, Z, V and B, 2026-12-29)', () => {
+  it.each([
+    ['Letter S and its sound /s/', ['s']], ['Say the /s/ sound when shown the letter S.', ['s']], ['Say /s/ when shown the letter S or s.', ['s']],
+    ['the letters M and s', ['m', 's']], ['Letter Bb', ['b']], ['Trace a big S', ['s']], ['trace uppercase B, C and D', ['b', 'c', 'd']],
+    ["Say S's Sound", ['s']], ['Letter A', ['a']], ['the letter a makes', ['a']], ['Meet the letter I.', ['i']],
+  ])('%s', (text, letters) => expect(lettersNamedIn(text as string)).toEqual(letters));
+  it.each(['a letter a child knows', 'Tap the letter I say', 'letter sounds', 'Letter So far', 'capital letters', 'the small apple', 'a big truck', 'letter recognition', 'write a story'])('names none: %s', text =>
+    expect(lettersNamedIn(text)).toEqual([]));
+  it('takes the lesson letters from the objective first, never the contrast letter in an intent', () => {
+    expect(lessonLetters(['Say the /s/ sound when shown the letter S.', 'Letters', 'model with the letter M first, then the letter S'])).toEqual(['s']);
+    expect(lessonLetters(['Say the /m/ sound.', 'First sounds'])).toEqual(['m']);
+    expect(lessonLetters([GROUP_1])).toBeNull();
+    expect(lessonLetters(['letter sounds', undefined])).toBeNull();
   });
 });
 

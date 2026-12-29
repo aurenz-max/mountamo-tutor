@@ -2,6 +2,9 @@
 const FILLER = new Set(['que', 'what', 'huh']);
 // Not hesitation sounds: 'ah', 'uh', 'mmm' are letter sounds a phonics item asks for, and 'hmm' is a learner's turn.
 
+/** A turn that was a voice with no words in it, a held "mmmm": the transcriber writes nothing, the clip is listened to. */
+export const WORDLESS_SOUND = '(a sound, no words)';
+
 /** Whether a finished learner transcript holds no answer at all: no Latin letters or digits (the lessons are in
  *  English; a transcript in another script is the provider's reading of noise), or filler words only. */
 export function isFillerUtterance(text: string) {

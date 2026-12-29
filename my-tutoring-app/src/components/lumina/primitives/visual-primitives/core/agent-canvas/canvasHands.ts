@@ -8,7 +8,9 @@
  *   - the right play taps one thing of a kind (`thing-bath`), the child tapped another (`thing-ball`), and the goal
  *     was not met;
  *   - the right play has one drag, the child dropped a piece of that kind, the picture changed, and the goal was not met.
- * The last two count only when the author's own wrong play (`miss`) goes wrong the same way, so a free choice, like
+ *   - the right play has several drags of one kind of piece, each piece is a different named thing, the canvas's goal names the
+ *     ones that belong, and the child dropped another one of that kind (a dog in the basket for sun).
+ * The last three count only when the author's own wrong play (`miss`) goes wrong the same way, so a free choice, like
  * which nose a monster gets, is never called wrong. On any other canvas (several taps or drags that can go in any order) a wrong pick cannot be told, and the watcher says so
  * (`tellsWrongPicks`) instead of guessing; `moves` beside `needed` is still a fact.
  */
@@ -20,20 +22,38 @@ const kindOf = (id: string) => id.replace(/[-_][^-_]+$/, '');
 const nameOf = (target?: string) => (target?.startsWith('#') ? target.slice(1) : undefined);
 
 /** The author's right play and wrong play of one problem. */
-export interface CanvasPlays { proof: readonly PlayStep[]; miss: readonly PlayStep[] }
-interface PickRule { tapKinds: Map<string, string>; dragKind?: string }
+export interface CanvasPlays { proof: readonly PlayStep[]; miss: readonly PlayStep[]; goal?: string; params?: Record<string, unknown> }
+interface PickRule { tapKinds: Map<string, string>; dragKind?: string; /** Of `dragKind`, the pieces that belong, when several do. */ belong?: Set<string> }
 
 const tapsOf = (steps: readonly PlayStep[]) =>
   Array.from(new Set(steps.filter(s => s.do === 'click').map(s => nameOf(s.target)).filter((t): t is string => !!t)));
 
-function pickRule({ proof, miss }: CanvasPlays): PickRule {
+/** The pieces that belong, on a canvas that sorts named things: the things of `kind` are all different, and the goal says which are in. */
+function belonging({ proof, miss, goal, params }: CanvasPlays): { kind: string; ids: Set<string> } | null {
+  const pieces = (steps: readonly PlayStep[]) => steps.filter(s => s.do === 'drag').map(s => nameOf(s.target));
+  const right = pieces(proof), kinds = new Set(right.map(id => id && kindOf(id)));
+  if (right.length < 2 || right.some(id => !id) || kinds.size !== 1 || new Set(proof.filter(s => s.do === 'drag').map(s => s.to)).size !== 1) return null;
+  const [kind] = Array.from(kinds) as string[], ids = new Set(right as string[]);
+  if (!pieces(miss).some(id => id && kindOf(id) === kind && !ids.has(id))) return null;
+  const at = (id: string) => Number(/\d+$/.exec(id)?.[0] ?? NaN);
+  const named = Object.values(params ?? {}).some(list => {
+    const names = Array.isArray(list) ? list.map(x => (x as { name?: unknown } | null)?.name) : [];
+    return names.length > ids.size && names.every(n => typeof n === 'string' && n) && new Set(names).size === names.length
+      && Array.from(ids).every(id => { const n = names[at(id)]; return typeof n === 'string' && new RegExp(`\\b${n}s?\\b`, 'i').test(goal ?? ''); });
+  });
+  return named ? { kind, ids } : null;
+}
+
+function pickRule(plays: CanvasPlays): PickRule {
+  const { proof, miss } = plays;
   const taps = tapsOf(proof), missTaps = tapsOf(miss);
   const kinds = taps.map(kindOf);
   const tapKinds = new Map(taps.filter(t => kinds.filter(k => k === kindOf(t)).length === 1 && kindOf(t) !== t
     && missTaps.some(m => m !== t && kindOf(m) === kindOf(t))).map(t => [kindOf(t), t]));
   const drags = proof.filter(s => s.do === 'drag');
   const piece = drags.length === 1 && drags[0].to && miss.some(s => s.do === 'drag') ? nameOf(drags[0].target) : undefined;
-  return { tapKinds, ...(piece ? { dragKind: kindOf(piece) } : {}) };
+  const sort = piece ? null : belonging(plays);
+  return { tapKinds, ...(piece ? { dragKind: kindOf(piece) } : sort ? { dragKind: sort.kind, belong: sort.ids } : {}) };
 }
 
 /** Taps and drags in the right play. 0 when it is drawn, held, typed or said: those have no count to compare. */
@@ -80,8 +100,8 @@ export interface HandsWatch {
   stop(): void;
 }
 
-/** `onWrong` also gets the id of the picked thing, when the pick was told by its id. */
-export function watchHands(plays: CanvasPlays, onWrong: (what: string, id?: string) => void): HandsWatch {
+/** `onWrong` also gets the id of the picked thing, when the pick was told by its id, and whether the child pressed Check. */
+export function watchHands(plays: CanvasPlays, onWrong: (what: string, id?: string, pressed?: boolean) => void): HandsWatch {
   const rule = pickRule(plays), { proof } = plays;
   // The author waits after the last move for as long as the canvas needs to answer it.
   const tail = proof.slice(proof.findLastIndex(s => s.do !== 'wait') + 1).reduce((ms, s) => ms + (s.ms ?? 0), 0);
@@ -90,14 +110,17 @@ export function watchHands(plays: CanvasPlays, onWrong: (what: string, id?: stri
   /** The move being judged. `told`: its wrong pick is already recorded. */
   let open: { id: string | null; before: unknown; drag: boolean } | null = null;
   let told = false;
+  /** Wrong pieces still where the child put them: the next drag of one takes it away again. */
+  const wrongThere = new Set<string>();
   let timer: ReturnType<typeof setTimeout> | undefined;
-  const wrong = (what: string, id?: string) => { if (!told) { told = true; onWrong(what, id); } };
+  const wrong = (what: string, id?: string, pressed = false) => { if (!told) { told = true; onWrong(what, id, pressed); } };
   const judge = () => {
     clearTimeout(timer);
     const move = open;
     open = null;
     if (!move || met) return;
     if (move.drag && JSON.stringify(move.before) === JSON.stringify(scene)) return; // a drag that landed nowhere is no pick
+    if (move.drag && move.id) wrongThere.add(move.id);
     wrong(pickWords(move.before, scene, move.id), move.id ?? undefined);
   };
   return {
@@ -109,12 +132,12 @@ export function watchHands(plays: CanvasPlays, onWrong: (what: string, id?: stri
       if (!a.id) return;
       const right = rule.tapKinds.get(kindOf(a.id));
       const picks = a.type === 'tap' ? !!right && right !== a.id : !!rule.dragKind && kindOf(a.id) === rule.dragKind;
-      if (!picks) return;
+      if (!picks || (a.type === 'drop' && (wrongThere.delete(a.id) || rule.belong?.has(a.id)))) return;
       open = { id: a.id, before: scene, drag: a.type === 'drop' };
       timer = setTimeout(judge, settle);
     },
     said(what) { wrong(what); },
-    missed() { judge(); wrong('pressed Check too soon'); },
+    missed() { judge(); wrong('pressed Check too soon', undefined, true); },
     stop() { clearTimeout(timer); open = null; },
   };
 }

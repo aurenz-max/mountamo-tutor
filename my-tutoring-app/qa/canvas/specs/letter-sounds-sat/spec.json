@@ -88,7 +88,7 @@
     "place": "beach",
     "friend": "bunny"
    },
-   "ask": "This one starts apple. Which shell says how apple starts?",
+   "ask": "Apple starts with this letter. Which shell says its sound?",
    "goal": "The shell that says aaa is on the board.",
    "proof": [
     {

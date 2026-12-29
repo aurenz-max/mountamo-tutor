@@ -216,7 +216,8 @@ def reply_alone(batch: List[TextQueueEntry], live: Optional[Dict[str, Any]], gra
     taps, asking = [e.say for e in asking if e.tapped and e.say], [e for e in asking if not (e.tapped and e.say)]
     # A part tapped while the tutor was still talking: its name, then the task that waited with it, so the task is heard last.
     if taps and all(e.say for e in asking) and len(asking) < 2:
-        return just_the_line(" ".join(taps + [e.say for e in asking]), grade_level)
+        only = [e for e in batch if not e.render]
+        return just_the_line(" ".join(taps + [e.say for e in asking]), grade_level, only[0].text if len(only) == 1 else "")
     if taps or len(asking) != 1:
         return None
     [entry] = asking
@@ -483,7 +484,8 @@ def input_transcription_message(transcription):
     finished = getattr(transcription, "finished", None) is True
     if not text and not finished:
         return None
-    return {"type": "user_transcription", "content": text or "", "finished": finished}
+    unheard = getattr(transcription, "unheard", None) is True
+    return {"type": "user_transcription", "content": text or "", "finished": finished, **({"unheard": True} if unheard else {})}
 
 
 class InputTranscriptBoundary:
@@ -500,7 +502,7 @@ class InputTranscriptBoundary:
         sc = getattr(response, 'server_content', None)
         message = input_transcription_message(getattr(sc, 'input_transcription', None))
         messages = []
-        if message and (message['content'] or self.pending):
+        if message and (message['content'] or self.pending or message.get('unheard')):
             messages.append(message)
             self.pending = not message['finished']
         answering = (getattr(response, 'tool_call', None) or getattr(sc, 'model_turn', None)

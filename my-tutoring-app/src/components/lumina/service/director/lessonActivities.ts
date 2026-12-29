@@ -31,6 +31,42 @@ export function activityWords(data: unknown, max = MAX_WORDS): string {
   return out.join(' · ');
 }
 
+/** Keys that hold pictures, programs, looks or settings: nothing the child is asked. */
+const NOT_A_TASK = /^(instanceId|ids?|url|src|image\w*|svg|html|program|code|style|colou?r|theme\w*|audio|seed|tutoring|tutor\w*|wordSpace|beta|supportTier|cumulativeLetters|newLetters|letterGroup|gradeLevel|description)$/i;
+/** The activity's items with their answers, compact, for the check that it works on its objective (`beta/fits.ts`). Never for Pip. */
+export function pieceTasks(data: unknown, max = 3000): string {
+  const clean = (v: unknown, depth: number): unknown => {
+    if (typeof v === 'string') return v.length > 300 || /^(data:|https?:)/.test(v) ? undefined : v;
+    if (Array.isArray(v)) return depth > 6 ? undefined : v.slice(0, 20).map(x => clean(x, depth + 1)).filter(x => x !== undefined);
+    if (v && typeof v === 'object') return depth > 6 ? undefined : Object.fromEntries(Object.entries(v as Record<string, unknown>).flatMap(([k, x]) => {
+      const c = NOT_A_TASK.test(k) ? undefined : clean(x, depth + 1);
+      return c === undefined || c === null || (Array.isArray(c) && !c.length) ? [] : [[k, c]];
+    }));
+    return v;
+  };
+  return JSON.stringify(clean(data ?? {}, 0)).slice(0, max);
+}
+
+const NAMES_A_THING = /^(name|word|label|text|options?|choices?|pics?|pictures?|cards?|items?|words|answer|target|correct\w*)$/i;
+/**
+ * The things an activity asks the child to find or choose, by name: its short words that its own asks do not say. A teaching line that
+ * lists them gives the check away ("sock and snake start with s, too", before "Which picture starts like sun?", 2026-12-28).
+ */
+export function findables(data: unknown): string[] {
+  const names = new Set<string>(), said: string[] = [];
+  const walk = (v: unknown, key: string, depth: number) => {
+    if (depth > 7 || v == null) return;
+    if (typeof v === 'string') {
+      const text = v.trim();
+      if (/^[a-z][a-z' -]{2,24}$/i.test(text) && text.split(' ').length <= 2) { if (NAMES_A_THING.test(key)) names.add(text.toLowerCase()); }
+      else if (/^(ask|prompt|question|task|instruction\w*|sentence)$/i.test(key)) said.push(text.toLowerCase());
+    } else if (Array.isArray(v)) v.forEach(x => walk(x, key, depth + 1));
+    else if (typeof v === 'object') Object.entries(v as Record<string, unknown>).forEach(([k, x]) => { if (!NOT_A_TASK.test(k)) walk(x, k, depth + 1); });
+  };
+  walk(data, '', 0);
+  return Array.from(names).filter(n => !said.some(s => new RegExp(`\\b${n}\\b`).test(s))).slice(0, 30);
+}
+
 export interface LessonSection { instanceId: string; componentId: string; title?: string; data?: unknown }
 
 /** The director's view of the lesson's sections. `hasTask` says whether a kind has a task of its own (it can be checked). */

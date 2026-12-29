@@ -89,6 +89,8 @@ export interface WorkspaceRun<Item extends WorkspaceRunItem> {
   summary: null;
   /** A fact about the learner's work on the open item, sent to the tutor as host text. */
   noteLearner?: (facts: string) => void;
+  /** A wrong pick on work that is only submitted when it is right (`useTeachingWorkspace.noteTry`). */
+  noteTry: (what: string) => void;
   /** A tap-to-hear request (`useTeachingWorkspace.requestHear`): silent and host-authored, never a learner turn. */
   requestHear: (text: string, say?: string) => void;
   practiceSummary: TeachingSummary | null;
@@ -258,7 +260,7 @@ export function useWorkspaceRunner<Item extends WorkspaceRunItem>(options: Works
       lesson.submitGestureResponse(response, miss, missedFirst);
     },
     presentStimulus: () => !!lesson.present(), publishWorkspace: lesson.publishWorkspace, noteLearner: lesson.noteLearner,
-    requestHear: lesson.requestHear,
+    noteTry: lesson.noteTry, requestHear: lesson.requestHear,
     submitGestureAttempt: () => { throw new Error('Tutor-owned work accepts structured learner responses, never script cues'); },
     micState: 'armed', statusLine: state.phase === 'checked' ? 'Let us talk about your answer.' : 'We can work on this together.',
     cancelListening: lesson.stop };

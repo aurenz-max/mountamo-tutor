@@ -6,6 +6,7 @@
  */
 import React, { useEffect, useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
+import { cn } from '@/lib/utils';
 import type { WaitingBoard as Board } from '../../service/director/beta/board';
 import { drawnSet } from '../../things/things';
 import { LuminaDrawn } from '../../ui/LuminaDrawn';
@@ -44,11 +45,38 @@ export const WaitingBoard: React.FC<{
   about: string | null;
   /** The child tapped a part or a thing. */
   onTap: (name: string) => void;
-}> = ({ board, about, onTap }) => {
-  const wonderSet = useMemo(() => (board.show === 'wonders' ? drawnSet(board.wonders.map(w => w.emoji)) : null), [board]);
+  /** The child cannot read yet: a card's sentence is said when it is tapped, not printed. */
+  preReader?: boolean;
+}> = ({ board, about, onTap, preReader = false }) => {
+  const wonderSet = useMemo(() => (board.show === 'wonders' ? drawnSet(board.wonders.map(w => w.emoji)) : board.show === 'letters' ? drawnSet(board.letters.map(l => l.emoji ?? '')) : null), [board]);
   if (board.show === 'parts') {
     return <TutorStage thing={board.thing} done={[]} cards={[]} onCard={() => {}} onPart={name => { if (name) onTap(name); }}
       view={{ show: 'stage', focus: null, glow: about ? [about] : [], roadmap: false, cards: false, activity: null }} />;
+  }
+  if (board.show === 'letters') {
+    const card = 'flex h-64 w-64 items-center justify-center rounded-3xl border-2 transition-colors';
+    const tap = (name: string) => () => { SoundManager.select(); onTap(name); };
+    return (
+      <div className="flex min-h-[64vh] flex-wrap items-center justify-center gap-10">
+        {board.letters.map(({ letter, word, emoji }) => {
+          const big = letter.toUpperCase();
+          return (
+            <div key={letter} className="flex items-center gap-4">
+              <motion.button type="button" aria-label={`The letter ${big}`} data-waiting-thing={big} whileTap={{ scale: 1.12 }} onClick={tap(big)}
+                className={cn(card, about === big ? 'border-cyan-300/80 bg-cyan-400/15' : 'border-white/10 bg-slate-900/40 hover:border-cyan-300/40')}>
+                <span className="text-[8.5rem] font-bold leading-none text-slate-50">{big}<span className="ml-2 text-cyan-200">{letter}</span></span>
+              </motion.button>
+              {word && (
+                <motion.button type="button" aria-label={word} data-waiting-thing={word} whileTap={{ scale: 1.12 }} onClick={tap(word)}
+                  className={cn(card, 'border-white/10 bg-slate-900/40 text-[8rem] leading-none hover:border-cyan-300/40')}>
+                  <LuminaDrawn set={wonderSet} emoji={emoji!} lift />
+                </motion.button>
+              )}
+            </div>
+          );
+        })}
+      </div>
+    );
   }
   if (board.show === 'count') return <CountBoard board={board} />;
   if (board.show === 'things') {
@@ -72,7 +100,7 @@ export const WaitingBoard: React.FC<{
           onClick={() => { SoundManager.select(); onTap(w.text); }}
           className="flex min-h-72 w-72 flex-col items-center justify-center gap-5 rounded-3xl border-2 border-white/10 bg-slate-900/40 p-6 text-center transition-colors hover:border-cyan-300/40">
           <span className="text-[6rem] leading-none" aria-hidden="true"><LuminaDrawn set={wonderSet} emoji={w.emoji} grow={1.2} /></span>
-          <span className="text-base text-slate-300">{w.text}</span>
+          {!preReader && <span className="text-base text-slate-300">{w.text}</span>}
         </motion.button>
       ))}
     </div>
