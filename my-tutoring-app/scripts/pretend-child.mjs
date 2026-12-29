@@ -66,7 +66,7 @@ const cassette = replayFrom ? JSON.parse(fs.readFileSync(replayFrom, 'utf8')) : 
 const keyOf = (req) => { let kind = ''; try { kind = JSON.parse(req.postData() || '{}').kind ?? ''; } catch {} return `${req.method()} ${new URL(req.url()).pathname} ${kind}`; };
 const served = new Map();
 if (recordTo || replayFrom) {
-  await page.route(/\/api\/lumina\//, async (route) => {
+  await page.route(/\/api\/lumina(\/|\?|$)/, async (route) => {
     const req = route.request(), key = keyOf(req);
     if (replayFrom) {
       const list = cassette.entries.filter(e => e.key === key), n = served.get(key) ?? 0;
@@ -100,18 +100,34 @@ const reportFromFrame = async (inputs) => {
   }, a);
   return true;
 };
-const answer = async (intent) => {
-  const r = await act(intent);
+const act2 = (intent, byHand) => page.evaluate(([i, h]) => window.__pretendChild?.act(i, h) ?? { ok: false, reason: 'no pretend child on the page' }, [intent, byHand]);
+/** One answer, input by input. A control that enables after the input before it (a canvas's Check) gets a few seconds. */
+const play = async (intent, byHand) => {
+  const r = await act2(intent, byHand);
   if (!r.ok) return r;
   for (let i = 0; i < r.count; i++) {
-    const st = await page.evaluate(n => window.__pretendChild.step(n), i);
-    if (!st.ok) return { ok: false, reason: st.reason };
+    let st;
+    for (let k = 0; k < 8; k++) {
+      st = await page.evaluate(n => window.__pretendChild.step(n), i);
+      if (st.ok || !/no enabled|on screen/.test(st.reason ?? '')) break;
+      await sleep(500);
+    }
+    if (!st.ok) return { ok: false, reason: st.reason, performed: i };
     if (st.tap) { await page.mouse.click(st.tap.x, st.tap.y); await sleep(300); }
     if (st.said) await say(st.said);
     if (st.frame) await reportFromFrame([st.frame]);
     if (st.skipped) { await note('cannot-play', { reason: `the page cannot perform ${st.skipped} yet` }); return { ok: false, reason: `cannot perform ${st.skipped}` }; }
   }
   return { ok: true };
+};
+/** By hand where the item takes it, as a young child would; said instead when the hand path finds nothing to touch. */
+const answer = async (intent) => {
+  const r = await play(intent, true);
+  if (r.ok || r.performed) return r;
+  await note('by-hand-failed', { intent, reason: r.reason });
+  const said = await play(intent, false);
+  if (!said.ok) await note('cannot-play', { intent, reason: said.reason, byHand: r.reason, state: await state() });
+  return said;
 };
 const waitFor = async (pred, ms, step = 250) => {
   const end = Date.now() + ms;
@@ -182,17 +198,32 @@ const grade = flag('grade', 'preschool');
 const child = flag('child', 'mixed');
 const minutes = Number(flag('minutes', 12));
 fs.writeFileSync(path.join(out, 'run.json'), JSON.stringify({ topic, grade, child, minutes, replay: !!replayFrom, startedAt: new Date().toISOString() }, null, 1));
-await page.goto(`${APP}/lumina/lab/tutor-beta?topic=${encodeURIComponent(topic)}&grade=${encodeURIComponent(grade)}`, { waitUntil: 'domcontentloaded', timeout: 180000 });
+// --url plays another lab page instead (the boss-activities lab's saved payloads, for a free check of the driver itself).
+await page.goto(flag('url') ? `${APP}${flag('url')}` : `${APP}/lumina/lab/tutor-beta?topic=${encodeURIComponent(topic)}&grade=${encodeURIComponent(grade)}`, { waitUntil: 'domcontentloaded', timeout: 180000 });
 await note('lesson-open', { topic, grade, child });
 const PLAN = child === 'right' ? ['right'] : ['wrong', 'dont-know', 'silence', 'right'];
 const deadline = Date.now() + minutes * 60000;
 let items = 0, lastItem = null, lastProgress = Date.now(), lastWaitTap = 0;
 const done = new Set();
+let lastShot = 0, opened = false, lastDbg = '';
 while (Date.now() < deadline) {
+  // Where it is, for whoever watches the run: a picture every 20 s and the page's status line.
+  if (Date.now() - lastShot > 20000) {
+    lastShot = Date.now();
+    await page.screenshot({ path: path.join(out, 'now.png') }).catch(() => {});
+    const status = await page.evaluate(() => document.querySelector('[data-lab-status]')?.textContent ?? null).catch(() => null);
+    if (status) console.log(`${Math.round((Date.now() - t0) / 1000)} s: ${status}`);
+  }
   const s = await state().catch(() => null);
-  const ended = await page.locator('text=/All done/i').count().catch(() => 0);
+  const ended = driverLog.some(r => r.event === 'beta-finished') || await page.locator('text=/All done/i').count().catch(() => 0);
   if (ended) { await note('lesson-end'); break; }
-  if (!s) { await sleep(500); continue; }
+  if (!s) {
+    // The lesson never opened (it is still building, or failed): stop after 5 minutes rather than wait out the clock.
+    if (!opened && Date.now() - t0 > 300000) { await note('never-opened', { status: await page.evaluate(() => document.querySelector('[data-lab-status]')?.textContent ?? null).catch(() => null) }); break; }
+    await sleep(500); continue;
+  }
+  opened = true;
+  if (process.env.PC_DEBUG) { const k = JSON.stringify([s.open, s.talking, s.sincePip > 800, s.itemId, s.status, s.board, s.instanceId]); if (k !== lastDbg) { lastDbg = k; await note('dbg', { s }); } }
   const key = `${s.instanceId}|${s.itemId}`;
   if (key !== lastItem) { lastItem = key; lastProgress = Date.now(); }
   if (Date.now() - lastProgress > 120000) { await note('stuck', { reason: 'nothing moved for 2 minutes', state: s }); break; }
@@ -220,9 +251,13 @@ while (Date.now() < deadline) {
       const after = await waitFor(x => x.tries > before || `${x.instanceId}|${x.itemId}` !== key, 6000);
       await note('wrong-try', { counted: !!after && after.tries > before, primitiveId: s.primitiveId, itemId: s.itemId });
       await settle();
+      // A checked item waits for the tutor to reopen it (the missed task reopens itself).
+      await waitFor(x => x.phase !== 'checked' || `${x.instanceId}|${x.itemId}` !== key, 10000);
     }
   } else if (plan === 'dont-know') {
     await say("I don't know");
+    // Give Pip the chance to answer it before doing anything else.
+    await waitFor(x => x.talking, 6000);
     await settle();
   } else if (plan === 'silence') {
     await note('child-silent', { seconds: 12 });

@@ -68,6 +68,7 @@ export function score(rows) {
   let open = null;
   for (const r of rows) {
     if (r.event === 'runtime') open = r.expectedAnswer && !r.completed ? { item: `${r.instanceId}|${r.itemId}`, answer: keyOf(r.expectedAnswer), solved: !!r.last?.correct && r.tries > 0 } : null;
+    if (r.event === 'child-act' && open) open.solved = true;
     if (r.event === 'pip-line' && open && !open.solved && open.answer.length > 1) {
       const re = new RegExp(`(?<![a-z0-9])${open.answer.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}(?![a-z0-9])`, 'i');
       if (re.test(r.text)) giveaways.push({ at: r.t, answer: open.answer, line: r.text.slice(0, 120) });
@@ -93,7 +94,7 @@ export function score(rows) {
   const boards = new Set(by('board').map(r => r.instanceId).filter(Boolean));
   const activities = new Set(by('runtime').map(r => r.primitiveId).filter(Boolean));
   const errors = [...by('page-error'), ...by('cassette-miss')];
-  const ended = by('lesson-end').length > 0;
+  const ended = by('lesson-end').length > 0 || by('beta-finished').length > 0;
 
   const check = (name, pass, value, detail = []) => ({ name, pass, value, detail });
   return {

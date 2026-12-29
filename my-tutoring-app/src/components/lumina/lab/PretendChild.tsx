@@ -171,7 +171,7 @@ export function PretendChild({ sections }: { sections: Section[] }) {
           const r = perform(p.root, input, taps);
           return { ok: true, tap: taps[0] ?? null, said: r.said ?? null, frame: input.type === 'report' ? input : null, skipped: r.skipped && input.type !== 'report' ? r.skipped : null };
         } catch (e) {
-          push('cannot-play', { primitiveId: p.primitiveId, itemId: p.itemId, input, reason: (e as Error).message });
+          // The driver retries and falls back to saying it; it logs `cannot-play` only when nothing works.
           return { ok: false, reason: (e as Error).message };
         }
       },
