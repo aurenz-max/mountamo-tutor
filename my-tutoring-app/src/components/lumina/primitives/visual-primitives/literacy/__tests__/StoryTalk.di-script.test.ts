@@ -41,34 +41,18 @@ import { describe, it, expect } from 'vitest';
 import {
   answerKindFor,
   askFor,
-  affirmFor,
   challengeAskable,
-  completeCue,
   containsWord,
-  correctionFor,
-  itemCue,
   itemFromChallenge,
   itemsFromChallenges,
-  moveOnCue,
-  pronounceCue,
   responseClassFor,
   speechSafe,
-  stimulusFor,
+  hearStoryRequest,
   storyTalkHarnessAnswers,
-  storyTalkPackBase,
   MAX_STORY_CHARS,
   type StoryTalkChallengeLike,
   type StoryTalkItem,
 } from '../storyTalkScript';
-import {
-  findSentinelCollisions,
-  spokenSpanOf,
-  type JudgedScriptPack,
-} from '../../../../hooks/judgedScriptContract';
-import {
-  checkDiCatalogEntry,
-  checkPackGates,
-} from '../../../../hooks/judgedScriptContract.testkit';
 import { LITERACY_CATALOG } from '../../../../service/manifest/catalog/literacy';
 
 // ── Fixtures — two per mode, so the session shape runs same-mode back to back ─
@@ -195,26 +179,8 @@ const WHY2 = build(WHY2_RAW);
  *  the one shape that cannot trigger it). */
 const ITEMS: StoryTalkItem[] = [WHO, WHO2, FEEL, FEEL2, WHY, WHY2];
 
-/** The pack exactly as the component assembles it (the component spreads the
- *  same base, so this is one source, not a re-declaration). */
-const pack: JudgedScriptPack<StoryTalkItem> = { ...storyTalkPackBase(ITEMS) };
-
-const affirmLine = (cue: string): string =>
-  cue.match(/If the answer is right, say exactly:\s*"([\s\S]*?)"/)?.[1] ?? '';
-const correctionLine = (cue: string): string =>
-  cue.match(/If it is wrong, say exactly:\s*"([\s\S]*?)"/)?.[1] ?? '';
-
-/** Every line the tutor can SPEAK for one item, across its whole life. */
-const everySpokenLine = (item: StoryTalkItem): string =>
-  [
-    spokenSpanOf(itemCue(item, { opening: true, howToPlay: true })),
-    spokenSpanOf(itemCue(item, { howToPlay: true })),
-    spokenSpanOf(itemCue(item)),
-    affirmLine(itemCue(item)),
-    correctionLine(itemCue(item)),
-    spokenSpanOf(moveOnCue(item, null, {})),
-    spokenSpanOf(pronounceCue(item)),
-  ].join('\n');
+/** Every line the tutor is asked to speak for one item: the ask and the tap-to-hear request. */
+const everySpokenLine = (item: StoryTalkItem): string => [askFor(item), hearStoryRequest(item)].join('\n');
 
 /** The ask with the story removed — everything the tutor says that is NOT the
  *  stimulus. For two of three modes the answer legitimately lives in the story,
@@ -225,17 +191,7 @@ const askOutsideStory = (item: StoryTalkItem): string =>
 // ── 1. Structural gates ─────────────────────────────────────────────────────
 
 describe('story-talk pack · structural gates', () => {
-  it('passes the family gates over the session shape: validate + performed-directions + repeated-asks', () => {
-    expect(checkPackGates(pack)).toEqual([]);
-  });
 
-  it('two same-mode items in a row never recite a byte-identical long ask', () => {
-    // The ask carries the whole story, which is new every item, so consecutive
-    // same-mode asks cannot be byte-identical by construction.
-    for (const pair of [[WHO, WHO2], [FEEL, FEEL2], [WHY, WHY2]]) {
-      expect(checkPackGates({ ...pack, items: pair })).toEqual([]);
-    }
-  });
 
   it('every mode is SPOKEN — there is no gesture anywhere in this primitive', () => {
     // The table picture: a teacher reads a story to one child and asks "Who hid
@@ -268,13 +224,6 @@ describe('story-talk pack · structural gates', () => {
 // ── 2. Answer leaks ─────────────────────────────────────────────────────────
 
 describe('story-talk pack · answer leaks', () => {
-  it('feeling_check never says the feeling anywhere in the ask — the story does not contain it either', () => {
-    for (const item of [FEEL, FEEL2]) {
-      expect(containsWord(item.story, item.answer)).toBe(false);
-      expect(containsWord(askFor(item), item.answer)).toBe(false);
-      expect(containsWord(spokenSpanOf(itemCue(item, { opening: true, howToPlay: true })), item.answer)).toBe(false);
-    }
-  });
 
   it('the stated-answer modes speak the answer ONLY inside the story, never in the ask around it', () => {
     // The word being inside the read-aloud IS the comprehension task. What must
@@ -292,28 +241,7 @@ describe('story-talk pack · answer leaks', () => {
     }
   });
 
-  it('the context channel is answer-free and carries the question, never the story', () => {
-    for (const item of ITEMS) {
-      const stimulus = stimulusFor(item);
-      expect(containsWord(stimulus, item.answer)).toBe(false);
-      expect(stimulus).not.toContain(item.story);
-      expect(pack.contextFor(item)).toEqual({
-        challengeType: item.mode,
-        stimulus,
-      });
-    }
-  });
 
-  it('tap-to-hear re-tells the story and re-asks — it never becomes a hint ladder', () => {
-    for (const item of ITEMS) {
-      const heard = spokenSpanOf(pronounceCue(item));
-      // Byte-identical to the plain ask: the repeat carries no more help than
-      // the first telling (cvc-speller's [ISOLATE_VOWEL] was an answer leak on
-      // demand — this channel gets no ladder at all).
-      expect(heard).toBe(askFor(item));
-      expect(containsWord(askOutsideStory(item), item.answer)).toBe(false);
-    }
-  });
 
   it('the near-miss word is harness-only — no cue and no context can reach it', () => {
     // Its old job was to be a tile in the deleted menu. If it turns up in a
@@ -321,7 +249,6 @@ describe('story-talk pack · answer leaks', () => {
     for (const item of ITEMS) {
       expect(item.nearMissWord).toBeTruthy();
       expect(everySpokenLine(item)).not.toContain(item.nearMissWord!);
-      expect(JSON.stringify(pack.contextFor(item))).not.toContain(item.nearMissWord!);
     }
   });
 
@@ -351,24 +278,6 @@ describe('story-talk pack · build gates', () => {
     expect(challengeAskable(dialogueSentinel)).toBe(false);
   });
 
-  it('KEEPS ordinary dialogue and folds its double quotes to single ones', () => {
-    // Dropping every story with speech in it would drop most of them. Quotation
-    // marks have no spoken realization, so folding them is a punctuation
-    // normalization — but an embedded `"` would close the Say exactly: span.
-    const dialogue = {
-      ...WHO_RAW,
-      id: 'st-dialogue',
-      story:
-        'Milo found a big acorn by the fence. "Look at this one!" he called. He pushed it under the oak tree. '
-        + 'Then he ran off to play.',
-    };
-    const item = itemFromChallenge(dialogue)!;
-    expect(item).not.toBeNull();
-    expect(item.story).not.toContain('"');
-    expect(item.story).toContain("'Look at this one!'");
-    // And the cue's spoken span survives intact — the whole point of the fold.
-    expect(spokenSpanOf(itemCue(item))).toContain("'Look at this one!'");
-  });
 
   it('DROPS a feeling_check whose story names the feeling', () => {
     // The mode claims emotion INFERENCE and the how-to-play line promises "the
@@ -447,86 +356,11 @@ describe('story-talk pack · build gates', () => {
   });
 });
 
-// ── 4. Corrections and affirmations ─────────────────────────────────────────
-
-describe('story-talk pack · corrections', () => {
-  it('affirms with the sentinel and ECHOES the canonical word', () => {
-    // The echo is what makes the accept clauses safe: a child who said
-    // "unhappy" hears the story's own word back as the model.
-    for (const item of ITEMS) {
-      const affirm = affirmFor(item);
-      expect(affirm.startsWith('Yes,')).toBe(true);
-      expect(affirm).toContain(item.answer);
-      expect(affirmLine(itemCue(item))).toBe(affirm);
-    }
-  });
-
-  it('corrects with My turn, re-models, and re-elicits the SAME question', () => {
-    for (const item of ITEMS) {
-      const correction = correctionFor(item);
-      expect(correction.startsWith('My turn:')).toBe(true);
-      expect(correction).toContain(item.answer);
-      expect(correction).toContain('Your turn.');
-      // Every correction re-ask inherits the ask — a pre-reader cannot look the
-      // question back up on screen.
-      expect(correction).toContain(item.question);
-      expect(correctionLine(itemCue(item))).toBe(correction);
-    }
-  });
-
-  it('gives each mode its own teaching move, not one generic re-model', () => {
-    expect(correctionFor(FEEL)).toContain('That is how you feel when that happens.');
-    expect(correctionFor(WHY)).toContain('That is why it happened.');
-    expect(correctionFor(WHO)).not.toContain('That is why it happened.');
-  });
-
-  it('commands a FIXED correction line across attempts — a third wording is a no-verdict stall', () => {
-    // number-bond's cap drill, authored in rather than rediscovered: on a
-    // repeated wrong answer the model reaches for a sanctioned-sounding
-    // alternative, and a line opening with neither sentinel freezes the
-    // correction counter (queue item 18d).
-    const cue = itemCue(WHO);
-    expect(cue).toContain('Say the SAME correction line on every wrong answer');
-    expect(cue).toContain('reaches the activity as no verdict at all');
-  });
-
-  it('names the answer when the cap is reached, so a capped story never ends unresolved', () => {
-    const capped = moveOnCue(WHO, WHO2, {});
-    expect(spokenSpanOf(capped)).toContain(`The answer was ${WHO.answer}.`);
-    // …and it carries the NEXT story's ask, so the lesson moves without a gap.
-    expect(spokenSpanOf(capped)).toContain(WHO2.story);
-    const last = moveOnCue(WHY2, null, {});
-    expect(spokenSpanOf(last)).toContain(`The answer was ${WHY2.answer}.`);
-  });
-});
-
 // ── 5. The session frame ────────────────────────────────────────────────────
 
 describe('story-talk pack · session frame', () => {
-  it('the opening cue carries greeting, how-to-play, story and question in ONE quoted line', () => {
-    const opening = spokenSpanOf(itemCue(WHO, { opening: true, howToPlay: true }));
-    expect(opening).toContain('Hi! Story time!');
-    expect(opening).toContain('You tell me the answer out loud!');
-    expect(opening).toContain(WHO.story);
-    expect(opening).toContain(WHO.question);
-  });
 
-  it('the how-to-play names what to LISTEN FOR, and only on the opening or a mode change', () => {
-    // The lead-in belongs to the introduction of an action, not to every ask.
-    expect(spokenSpanOf(itemCue(FEEL, { howToPlay: true }))).toContain('will not say how they felt');
-    expect(spokenSpanOf(itemCue(WHY, { howToPlay: true }))).toContain('WHY it happened');
-    expect(spokenSpanOf(itemCue(FEEL))).not.toContain('will not say how they felt');
-  });
 
-  it('no spoken line anywhere opens a sentence with a verdict sentinel except the verdicts', () => {
-    const cues = ITEMS.flatMap((item) => [
-      { label: `ask-${item.id}`, text: spokenSpanOf(itemCue(item, { opening: true, howToPlay: true })) },
-      { label: `move-${item.id}`, text: spokenSpanOf(moveOnCue(item, null, {})) },
-      { label: `hear-${item.id}`, text: spokenSpanOf(pronounceCue(item)) },
-    ]);
-    cues.push({ label: 'complete', text: spokenSpanOf(completeCue()) });
-    expect(findSentinelCollisions(cues)).toEqual([]);
-  });
 
   it('the harness drives the same-category near miss as the signature wrong', () => {
     const answers = storyTalkHarnessAnswers(FEEL);
@@ -557,9 +391,6 @@ describe('story-talk pack · session frame', () => {
 describe('story-talk catalog · DI frame', () => {
   const entry = LITERACY_CATALOG.find((p) => p.id === 'story-talk')!;
 
-  it('keeps the catalog half of the contract: audio mode, contextKeys, template keys, sentinels', () => {
-    expect(checkDiCatalogEntry(entry, pack, WHO)).toEqual([]);
-  });
 
   it('steers as a SPOKEN listening activity — no tap prose survives to route it wrong', () => {
     const steering = `${entry.description} ${entry.constraints}`;
@@ -588,11 +419,4 @@ describe('story-talk catalog · DI frame', () => {
     }
   });
 
-  it('tells the tutor there is nothing to tap, so it cannot invite a gesture', () => {
-    const directives = (entry.tutoring?.aiDirectives ?? [])
-      .map((d) => `${d.title}. ${d.instruction}`)
-      .join('\n');
-    expect(directives).toMatch(/never suggest picking, pointing, or showing you anything/i);
-    expect(directives).toMatch(/\[ST_HEAR\]/);
-  });
 });

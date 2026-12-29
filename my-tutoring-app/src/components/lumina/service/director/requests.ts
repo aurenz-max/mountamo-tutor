@@ -46,7 +46,8 @@ export function validPieceRequest(v: unknown): v is PieceRequest {
 /** The beta tutor's check that a built piece works on its objective (`beta/fits.ts`). */
 export function validFitRequest(v: unknown): v is FitRequest {
   const r = v as Partial<FitRequest>;
-  return !!r && str(r.topic, 500) && str(r.objective, 600) && str(r.activity, 400) && str(r.tasks, 4000);
+  return !!r && str(r.topic, 500) && str(r.objective, 600) && str(r.activity, 400) && str(r.tasks, 4000)
+    && (r.asks === undefined || Array.isArray(r.asks) && r.asks.length <= 20 && r.asks.every(a => !!a && str(a.id, 200) && str(a.ask, 700)));
 }
 
 /** The beta tutor's lines request: Pip's lines for a built piece. */

@@ -57,6 +57,10 @@ export interface LiveActivityAdapter<T = any> {
   bindsTeachingWorkspace?: true;
   /** What a child with this profile cannot do in this content (`service/learner/printCheck.ts`), one sentence per item. Set on every boss. */
   printCheck?: (data: T, learner: LearnerProfile) => string[];
+  /** Each item's question as the child hears it. Set on every boss. */
+  asks?: (data: T) => { id: string; ask: string }[];
+  /** `Boss.without`. */
+  without?: (data: T, ids: readonly string[]) => T;
 }
 
 /** A generated pool every spoken pack shares the envelope of: titled, 1-12 uniquely-keyed askable items. */
@@ -308,5 +312,6 @@ export function bossAdapter<D extends { title: string }>(boss: Boss<D>): LiveAct
   const types = new Set(boss.levers?.specs.map(s => s.type) ?? []);
   const typed = Object.entries(LEVER_TYPE_DOCTRINE).filter(([type]) => types.has(type as LeverType)).map(([, line]) => line);
   const printCheck = (data: D, learner: LearnerProfile) => activityPrintProblems(learner, boss, data);
-  return { ...adapter, printCheck, ...(typed.length ? { guidance: `${adapter.guidance} ${typed.join(' ')}` } : {}) };
+  const asks = (data: D) => boss.items(data).map((item, i) => ({ id: String((item as { id?: string }).id ?? i + 1), ask: boss.ask(item, data) }));
+  return { ...adapter, printCheck, asks, ...(boss.without ? { without: boss.without } : {}), ...(typed.length ? { guidance: `${adapter.guidance} ${typed.join(' ')}` } : {}) };
 }

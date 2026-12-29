@@ -1,76 +1,33 @@
 'use client';
 
 /**
- * StoryTalk — DI modality (FIFTEENTH literacy port, 2026-08-14). The Live tutor
- * owns the clock: it reads the story, asks ONCE, waits, judges the child's spoken
- * answer from the audio in-band, corrects contrastively, and its OWN affirmation
- * is the advance. There is no advance timer, no Next button, no push-to-talk mic,
- * and no answer anywhere on screen before the tutor affirms.
+ * StoryTalk, taught on the shared teaching workspace only (the boss: `storyTalk.card.ts` + `storyTalk.boss.ts`). A
+ * mount with no tutor shows the shared "needs the tutor" card (`withWorkspaceOnly`).
  *
- * WHAT WENT, AND WHY:
- *  - **The four-picture answer grid.** Every mode's answer is ONE WORD
- *    (a noun, a feeling, a cause), so every mode is spoken; the menu converted
- *    production into recognition and floored a guess at 1 in 4. A teacher reading
- *    a story to one child and asking "Who hid the acorn?" has no cards on the
- *    table. The distractor words survive off-screen as harness material only —
- *    see storyTalkScript.ts.
- *  - **The mic gate on tutor-busy.** The click era ran the mic only while the
- *    tutor was fully quiet, because a separate capture could otherwise hear the
- *    TUTOR read the answer word out of the story and credit it to the child. Its
- *    own docblock called it "a deliberate, narrow exception" to the standing
- *    open-mic rule. The judged loop removes the reason rather than the rule: the
- *    judge is the tutor, judging its own session audio, and it cannot mistake its
- *    read-aloud for the learner. The family now has no tutor-busy gate anywhere.
- *  - **The 3-wrong-taps reveal ladder, the Next/Finish button, the start-screen
- *    fork, the shake animation and the feedback card that printed the answer.**
- *    Corrections cap in the runner; the moveOn line names the answer so a capped
- *    story never ends with the child not knowing how it came out.
- *  - **Six improvised tutor sends** (`[ACTIVITY_START]`, `[NEXT_ITEM]`,
- *    `[READ_AGAIN]`, `[ANSWER_CORRECT]`, `[ANSWER_INCORRECT]`, `[ANSWER_REVEALED]`,
- *    `[ALL_COMPLETE]`). The cues carry the entire spoken surface.
+ * WHAT THE CHILD DOES. The tutor reads a short story aloud and asks one question; the child says the answer (who or
+ * what, how someone felt, or why) and the tutor judges it against the key. Moving on is the tutor's.
  *
- * WHAT STAYED:
- *  - **The listening card.** The story is audio-only while the child answers —
- *    it contains the answer verbatim for two of three modes — and prints on the
- *    affirm as the reveal. That was the click era's best idea and the port keeps
- *    it; "hear it again" is now the family's tap-to-hear channel.
- *
- * Cue lines, judging contracts and build gates live in `storyTalkScript.ts`
- * (hand-authored, DISTAR). Nothing in this file writes a spoken line.
+ * ANSWER-LEAK RULE. The story is audio only while the child answers: for two of three modes it states the answer. It
+ * prints with the answer picture after credit (`revealHeld`). The question, gated answer-free, is the only text shown.
+ * Cue-era lines and the content gates live in `storyTalkScript.ts`; nothing in this file writes a spoken line.
  */
 
-import React, { useCallback, useMemo, useRef } from 'react';
+import React, { useCallback, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import {
-  LuminaBadge,
-  LuminaCard,
-  LuminaCardContent,
-  LuminaCardHeader,
-  LuminaCardTitle,
-  LuminaChallengeCounter,
-  LuminaReadAloudGlyph,
-  LuminaDrawn,
+  LuminaBadge, LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter, LuminaReadAloudGlyph, LuminaDrawn,
 } from '../../../ui';
 import { drawnSet } from '../../../things/things';
-import JudgedMicPanel from '../../../components/JudgedMicPanel';
-import {
-  usePrimitiveEvaluation,
-  type PrimitiveEvaluationResult,
-} from '../../../evaluation';
+import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { StoryTalkMetrics } from '../../../evaluation/types';
-import {
-  useJudgedScriptRunner,
-  type JudgedRunSummary,
-} from '../../../hooks/useJudgedScriptRunner';
-import type { JudgedScriptPack } from '../../../hooks/judgedScriptContract';
-import { phaseResultsFromSummary } from '../../../hooks/usePhaseResults';
+import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
+import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
+import { useWorkspaceRunner, type TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
+import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
+import { SoundManager } from '../../../utils/SoundManager';
 import PhaseSummaryPanel, { type PhaseResult } from '../../../components/PhaseSummaryPanel';
-import {
-  itemsFromChallenges,
-  storyTalkPackBase,
-  type StoryTalkItem,
-} from './storyTalkScript';
-import { usePipSurface, usePipTargets } from '../../../pip/PipSurfaceContext';
-import { storyTalkPipPose } from '../../../pip/storyTalkPipPose';
+import { phaseResultsFromSummary, practiceScore } from '../../../hooks/usePhaseResults';
+import { hearStoryRequest, itemsFromChallenges, type StoryTalkItem } from './storyTalkScript';
+import { storyTalkBoss } from './storyTalk.boss';
 
 // ============================================================================
 // Data Types (Single Source of Truth)
@@ -141,6 +98,8 @@ export interface StoryTalkData {
 interface StoryTalkProps {
   data: StoryTalkData;
   className?: string;
+  runtimePlanItemId?: string;
+  runtimeEvalMode?: string;
 }
 
 // ============================================================================
@@ -164,137 +123,78 @@ const MODE_META: Record<
 // Component
 // ============================================================================
 
-const StoryTalk: React.FC<StoryTalkProps> = ({ data, className }) => {
-  const {
-    title,
-    challenges = [],
-    instanceId,
-    skillId,
-    subskillId,
-    objectiveId,
-    exhibitId,
-    onEvaluationSubmit,
-  } = data;
-
-  const gradeLevel = data.gradeLevel ?? 'K';
-
+const StoryTalkSurface: React.FC<StoryTalkProps> = ({ data, className, runtimePlanItemId }) => {
+  const { title, challenges = [], instanceId, skillId, subskillId, objectiveId, exhibitId, onEvaluationSubmit } = data;
+  const workspace = useRef<TeachingWorkspace | null>(null);
   const stableInstanceIdRef = useRef(instanceId || `story-talk-${Date.now()}`);
   const resolvedInstanceId = instanceId || stableInstanceIdRef.current;
-
-  /** Build gates drop what cannot be asked — a placeholder in a judged loop
-   *  becomes a spoken ask the tutor has to stand behind. */
+  /** Build gates drop what cannot be asked. */
   const items = useMemo<StoryTalkItem[]>(() => itemsFromChallenges(challenges), [challenges]);
+  const [revealed, setRevealed] = useState<StoryTalkItem | null>(null);
 
-  // ── Evaluation ─────────────────────────────────────────────────────────────
   const evaluation = usePrimitiveEvaluation<StoryTalkMetrics>({
-    primitiveType: 'story-talk',
-    instanceId: resolvedInstanceId,
-    skillId,
-    subskillId,
-    objectiveId,
-    exhibitId,
+    primitiveType: 'story-talk', instanceId: resolvedInstanceId, skillId, subskillId, objectiveId, exhibitId,
     onSubmit: onEvaluationSubmit as ((result: PrimitiveEvaluationResult) => void) | undefined,
   });
 
-  const handleFinished = useCallback((summary: JudgedRunSummary) => {
+  const finish = (summary: TeachingEvaluationResult) => {
     const total = items.length;
     const metrics: StoryTalkMetrics = {
-      type: 'story-talk',
-      challengeType: data.challengeType,
-      totalChallenges: total,
-      correctCount: summary.solvedCount,
-      attemptsCount: summary.attemptsCount,
-      firstTryCount: summary.firstTryCount,
-      // The hint channel the click era counted no longer exists — stated as
-      // zero rather than repurposed into something it does not measure.
-      hintsViewed: 0,
-      overallAccuracy: summary.accuracy,
-      averageAttemptsPerChallenge: total > 0 ? summary.attemptsCount / total : 0,
-      // Every solved story here was solved OUT LOUD; there is no other path.
+      type: 'story-talk', challengeType: data.challengeType, totalChallenges: total, correctCount: summary.solvedCount,
+      attemptsCount: summary.attemptsCount, firstTryCount: summary.firstTryCount, hintsViewed: 0,
+      overallAccuracy: summary.accuracy, averageAttemptsPerChallenge: total > 0 ? summary.attemptsCount / total : 0,
+      // Every solved story here was solved out loud; there is no other path.
       voiceAnswerCount: summary.solvedCount,
     };
+    evaluation.submitResult(summary.passed, summary.accuracy, metrics,
+      { challengeResults: summary.outcomes, learningResponses: summary.learningResponses,
+        ...(summary.teachingAttempts ? { teachingAttempts: summary.teachingAttempts, assistanceProvenance: summary.assistanceProvenance } : {}) },
+      undefined, summary.diagnosisEvidence);
+  };
 
-    evaluation.submitResult(
-      summary.passed,
-      summary.accuracy,
-      metrics,
-      { challengeResults: summary.outcomes, hearTaps: summary.hearTaps, learningResponses: summary.learningResponses },
-      undefined,
-      summary.diagnosisEvidence,
-    );
-  }, [items, data.challengeType, evaluation]);
-
-  // ── The pack — wording lives in storyTalkScript.ts ─────────────────────────
-  const pack = useMemo<JudgedScriptPack<StoryTalkItem>>(() => ({
-    ...storyTalkPackBase(items),
-    statusLines: {
-      idle: 'Tap the microphone to hear your first story.',
-      ready: () => 'Listen to the story — then say your answer.',
-      retry: () => 'Listen again — then say your answer.',
-      noVerdict: () => 'One more time — say your answer out loud.',
-      done: 'Great listening today!',
-    },
-    // One record per attempt, right or corrected: the story heard, the question, and what was said; never the verdict.
-    observation: (item, { heard: transcript }) => {
-      const heard = transcript?.trim() ?? '';
-      return {
-        challenge: `Hear the story "${item.story}", then answer: ${item.question}`,
-        expected: `"${item.answer}" said out loud.`,
-        observed: heard ? `Said "${heard}".` : 'No transcript was captured.',
-      };
-    },
-  }), [items]);
-
-  const runner = useJudgedScriptRunner<StoryTalkItem>({
-    pack,
-    instanceId: resolvedInstanceId,
-    gradeLevel,
-    exhibitId,
-    onFinished: handleFinished,
+  const runner = useWorkspaceRunner<StoryTalkItem>({
+    primitiveId: 'story-talk', assignment: storyTalkBoss.assignment, items, workspace, objectiveId,
+    planItemId: runtimePlanItemId, instanceId: resolvedInstanceId, onFinished: finish, onAffirmed: setRevealed,
   });
-
   const currentItem = runner.currentItem;
-  /** Affirmed: the first moment the story text and the answer may appear. */
-  const revealed = runner.currentSolved;
+  /** The credited story whose reveal is still on screen. `revealHeld`, never `currentSolved`. */
+  const revealItem = runner.revealHeld && revealed?.id === currentItem?.id ? revealed : null;
+  const showSummary = evaluation.hasSubmitted || !!runner.practiceSummary;
   const modeMeta = MODE_META[currentItem?.mode ?? 'who_what_where'];
 
-  // ── Pip shared surface ────────────────────────────────────────────────────
-  // A projection of the runner's phase onto the listening card; Pip never
-  // answers, judges, or advances.
-  const pip = usePipTargets(currentItem?.id ?? null, false);
-  const pipStore = usePipSurface(() => {
-    if (!pip.dock.current || !currentItem || evaluation.hasSubmitted) return null;
-    const targets = pip.targets(undefined, () => 'The listening card');
-    const pose = storyTalkPipPose({
-      running: runner.running, preparing: runner.preparing,
-      currentSolved: runner.currentSolved, revealHeld: runner.revealHeld,
-      judging: runner.stage === 'judging', tutorSpeaking: runner.tutorSpeaking,
-      cueMatchesItem: runner.cuedItemId === currentItem.id,
-      visibleIds: targets.map((target) => target.id),
-    });
-    return { instanceId: resolvedInstanceId, scopeId: currentItem.id, label: 'Story talk', dock: pip.dock.current, targets, pose };
+  // What the tutor and the observer are shown. Never the story text: it holds the answer.
+  useLayoutEffect(() => {
+    if (!currentItem) return;
+    workspace.current = {
+      objects: [],
+      facts: {
+        kind: modeMeta.label,
+        onScreen: revealItem ? 'the story printed, with a picture of the answer' : 'a listening card (the story is not printed) and the question',
+        question: currentItem.question,
+        constraints: 'answered out loud with one word; the learner may tap the speaker to hear the story again',
+        reader: 'the learner may not read',
+      },
+    };
   });
 
-  // ── Phase summary ─────────────────────────────────────────────────────────
-  const phaseResults = useMemo<PhaseResult[]>(() => {
-    if (!evaluation.hasSubmitted) return [];
-    return phaseResultsFromSummary(items, runner.summary, (item) => ({
-      label: MODE_META[item.mode].label,
-      icon: MODE_META[item.mode].icon,
-      accentColor: MODE_META[item.mode].accent,
-    }));
-  }, [evaluation.hasSubmitted, runner.summary, items]);
+  const { requestHear } = runner;
+  const hearStory = useCallback(() => {
+    if (!currentItem) return;
+    SoundManager.tap();
+    requestHear(hearStoryRequest(currentItem));
+  }, [requestHear, currentItem]);
 
-  // ============================================================================
-  // Render
-  // ============================================================================
+  const phaseResults = useMemo<PhaseResult[]>(() => {
+    if (!runner.practiceSummary) return [];
+    return phaseResultsFromSummary(items, runner.practiceSummary, item => ({
+      label: MODE_META[item.mode].label, icon: MODE_META[item.mode].icon, accentColor: MODE_META[item.mode].accent,
+    }));
+  }, [runner.practiceSummary, items]);
 
   if (items.length === 0) {
     return (
       <LuminaCard className={className}>
-        <LuminaCardContent className="p-8 text-center text-slate-400">
-          These stories are still being written. Try generating them again.
-        </LuminaCardContent>
+        <LuminaCardContent className="p-8 text-center text-slate-400">These stories are still being written. Try generating them again.</LuminaCardContent>
       </LuminaCard>
     );
   }
@@ -304,113 +204,58 @@ const StoryTalk: React.FC<StoryTalkProps> = ({ data, className }) => {
       <LuminaCardHeader className="pb-3">
         <div className="flex items-start justify-between gap-3">
           <LuminaCardTitle className="text-lg">{title}</LuminaCardTitle>
-          {!evaluation.hasSubmitted && (
-            <LuminaBadge accent={modeMeta.accent} className="text-xs">
-              {modeMeta.icon} {modeMeta.label}
-            </LuminaBadge>
-          )}
+          {!showSummary && <LuminaBadge accent={modeMeta.accent} className="text-xs">{modeMeta.icon} {modeMeta.label}</LuminaBadge>}
         </div>
       </LuminaCardHeader>
-
       <LuminaCardContent className="space-y-4">
-        {!evaluation.hasSubmitted && (
+        {!showSummary && currentItem && (
           <>
             <div className="flex items-center justify-center gap-4">
-              <LuminaChallengeCounter
-                current={Math.min(runner.currentIndex + 1, items.length)}
-                total={items.length}
-                variant="dots"
-              />
-              {/* Tap-to-hear — the whole story again, then the question. The
-                  listening task's stimulus channel, never a hint ladder, and
-                  never withdrawn by band or tier. */}
-              <button
-                type="button"
-                onClick={runner.hearStimulus}
-                className={`
-                  flex h-11 w-11 items-center justify-center rounded-full
-                  bg-amber-500/15 border-2 border-amber-500/30
-                  hover:bg-amber-500/25 hover:scale-105 active:scale-95 transition-all
-                  ${runner.stimulusTapped ? 'ring-2 ring-cyan-300/60' : ''}
-                `}
-                aria-label="Hear the story again"
-              >
-                <span className="text-xl">🔁</span>
-              </button>
+              <LuminaChallengeCounter current={Math.min(runner.currentIndex + 1, items.length)} total={items.length} variant="dots" />
             </div>
-
-            {/* The listening card. While the child answers this is AUDIO ONLY —
-                for who_what_where and why_because the story states the answer
-                word, so printing it would let any reader skip the listening. On
-                the affirm it prints as the reveal, beside the answer picture. */}
-            {currentItem && (
+            <PipDock />
+            <PipWorkspace className="space-y-4">
               <div className="flex flex-col items-center gap-3">
-                <div
-                  ref={pip.ref('card')}
-                  data-pip-object="card"
-                  className={`
-                    rounded-2xl border-2 px-8 py-6 text-center max-w-md w-full transition-colors
-                    ${revealed
-                      ? 'bg-emerald-500/10 border-emerald-500/40'
-                      : 'bg-slate-900/40 border-white/10'}
-                  `}
-                >
+                {/* The listening card: tap it to hear the story again. The story prints only after credit. */}
+                <button type="button" onClick={hearStory} disabled={!runner.running} data-testid="hear-story" data-pip-object="card"
+                  aria-label="Hear the story again"
+                  className={`w-full max-w-md rounded-2xl border-2 px-8 py-6 text-center transition-colors disabled:cursor-default ${revealItem
+                    ? 'border-emerald-500/40 bg-emerald-500/10' : 'border-white/10 bg-slate-900/40 hover:bg-slate-800/50'}`}>
                   {currentItem.displayTitle && (
-                    <div className="text-xs uppercase tracking-wide text-slate-400 font-mono mb-1">
-                      {currentItem.displayTitle}
-                    </div>
+                    <div className="mb-1 font-mono text-xs uppercase tracking-wide text-slate-400">{currentItem.displayTitle}</div>
                   )}
-                  {revealed ? (
-                    <>
-                      <p className="text-base text-slate-100 leading-relaxed mt-2">
-                        {currentItem.story}
-                      </p>
+                  {revealItem ? (
+                    <div data-testid="story-reveal">
+                      <p className="mt-2 text-base leading-relaxed text-slate-100">{revealItem.story}</p>
                       <div className="mt-4 flex items-center justify-center gap-2">
-                        <span className="text-4xl"><LuminaDrawn set={drawnSet([currentItem.answerEmoji])} emoji={currentItem.answerEmoji} grow={1.4} moves /></span>
-                        <span className="text-lg font-semibold text-emerald-200">
-                          {currentItem.answer}
-                        </span>
+                        <span className="text-4xl"><LuminaDrawn set={drawnSet([revealItem.answerEmoji])} emoji={revealItem.answerEmoji} grow={1.4} moves /></span>
+                        <span className="text-lg font-semibold text-emerald-200">{revealItem.answer}</span>
                       </div>
-                    </>
+                    </div>
                   ) : (
-                    <div className="mt-1 flex justify-center" aria-hidden>
+                    <div className="mt-1 flex flex-col items-center gap-2" aria-hidden>
                       <LuminaReadAloudGlyph size={48} speaking={runner.tutorSpeaking} />
+                      <span className="text-xs text-slate-500">Tap to hear the story again</span>
                     </div>
                   )}
-                </div>
-
-                {/* The question is the one generated string gated answer-free,
-                    so it is the only thing safe to print beside the card. */}
-                <p className="text-center text-lg text-slate-200 font-semibold">
-                  {currentItem.question}
-                </p>
+                </button>
+                {/* The question is gated answer-free, so it is the only text safe to print. */}
+                <p className="text-center text-lg font-semibold text-slate-200">{currentItem.question}</p>
               </div>
-            )}
-
-            {/* Pip's dock sits below the question: nothing on this stage is an
-                answer, so a pointer up to the card crosses no choice. */}
-            {pipStore && (
-              <div ref={pip.dock} data-pip-dock={resolvedInstanceId}
-                className="mx-auto flex min-h-28 w-full max-w-xl items-center rounded-2xl border border-cyan-300/10 bg-cyan-950/10 px-2" />
-            )}
-
-            {/* Open for the whole run — no tutor-busy gate, no push-to-talk. */}
-            <JudgedMicPanel run={runner} />
+            </PipWorkspace>
           </>
         )}
-
-        {evaluation.hasSubmitted && phaseResults.length > 0 && (
-          <PhaseSummaryPanel
-            phases={phaseResults}
-            overallScore={evaluation.submittedResult?.score}
-            durationMs={evaluation.elapsedMs}
-            heading="Story Time Complete!"
-            celebrationMessage="Great listening — you told me every answer out loud!"
-          />
+        {showSummary && (
+          <PhaseSummaryPanel phases={phaseResults}
+            overallScore={practiceScore(runner.practiceSummary) ?? (evaluation.submittedResult?.score ?? runner.teachingResult?.accuracy)}
+            durationMs={evaluation.elapsedMs} heading="Story Time Complete!" celebrationMessage="Great listening: you told me every answer out loud!" />
         )}
       </LuminaCardContent>
     </LuminaCard>
   );
 };
+
+// The teaching workspace is the only path: an unbound mount shows the "needs the tutor" card.
+const StoryTalk = withWorkspaceOnly<StoryTalkProps>('story-talk', StoryTalkSurface, props => props.data.title);
 
 export default StoryTalk;

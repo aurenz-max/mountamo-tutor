@@ -26,6 +26,7 @@ import { comparisonPanelBoss } from '../../primitives/comparisonPanel.boss';
 import { foundationExplorerBoss } from '../../primitives/foundationExplorer.boss';
 import { flashcardDeckBoss } from '../../primitives/flashcardDeck.boss';
 import { scaleSpectrumBoss } from '../../primitives/scaleSpectrum.boss';
+import { storyTalkBoss } from '../../primitives/visual-primitives/literacy/storyTalk.boss';
 import { conceptCardGridBoss } from '../../primitives/conceptCardGrid.boss';
 import type { Boss } from './boss';
 import { diWordProblemSetupBoss } from '../../primitives/visual-primitives/direct-instruction/diWordProblemSetup.boss';
@@ -493,6 +494,7 @@ export const LIVE_JOURNEYS: Record<LivePrimitiveId, LiveJourney> = {
   'foundation-explorer': bossJourney(foundationExplorerBoss),
   'flashcard-deck': bossJourney(flashcardDeckBoss),
   'scale-spectrum': bossJourney(scaleSpectrumBoss),
+  'story-talk': bossJourney(storyTalkBoss),
   'concept-card-grid': bossJourney(conceptCardGridBoss),
   'cell-builder': bossJourney(cellBuilderBoss),
   'body-workshop': bossJourney(bodyWorkshopBoss),

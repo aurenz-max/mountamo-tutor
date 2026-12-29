@@ -48,13 +48,6 @@ import { checkPackGates } from '@/components/lumina/hooks/judgedScriptContract.t
 import { DI_SENTINELS } from '@/components/lumina/hooks/judgedLoopModel';
 import type { OpenSetProbe } from './openSetWordBench';
 import { numberWordFor } from '@/components/lumina/primitives/visual-primitives/direct-instruction/diSpokenPracticeScript';
-import {
-  itemsFromChallenges as storyTalkItems,
-  storyTalkHarnessAnswers,
-  storyTalkPackBase,
-  type StoryTalkChallengeLike,
-  type StoryTalkItem,
-} from '@/components/lumina/primitives/visual-primitives/literacy/storyTalkScript';
 // ---------------------------------------------------------------------------
 // The plan a harness replays
 // ---------------------------------------------------------------------------
@@ -242,22 +235,6 @@ export interface DiPortAdapter<Item extends JudgedScriptItem> {
   gestureVerdictCue?: (item: Item, gesture: number | string) => string;
 }
 
-/**
- * story-talk (fifteenth literacy port). ALL-VOICE — the picture menu is deleted,
- * so there is no `gestureVerdictCue` and every item is judged from the answer
- * text. Its signature wrong is the same-category near miss the deleted menu used
- * to display (another animal, another feeling), which is exactly the
- * discrimination `wrongClauseFor` claims: driving it is what turns that clause
- * from prose into evidence.
- */
-const storyTalkAdapter: DiPortAdapter<StoryTalkItem> = {
-  build: (data) => {
-    const challenges = (data.challenges ?? []) as StoryTalkChallengeLike[];
-    const items = storyTalkItems(challenges);
-    return { items, dropped: challenges.length - items.length, surface: storyTalkPackBase(items) };
-  },
-  answersFor: storyTalkHarnessAnswers,
-};
 
 /**
  * Ports the judged-loop harness can drive. One entry per `/add-di-loop` port.
@@ -267,7 +244,6 @@ const storyTalkAdapter: DiPortAdapter<StoryTalkItem> = {
  * closures keep their concrete type internally.
  */
 export const DI_PORTS: Record<string, DiPortAdapter<JudgedScriptItem>> = {
-  'story-talk': storyTalkAdapter as unknown as DiPortAdapter<JudgedScriptItem>,
 };
 
 export const isDiPort = (componentId: string): boolean => componentId in DI_PORTS;
