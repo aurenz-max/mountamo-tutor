@@ -36,6 +36,7 @@ import { PipCharacter } from '../PipCharacter';
 import { useActivityNotes } from './useActivityNotes';
 import { boardTask } from './readyLines';
 import { useReactionLog } from './useReactionLog';
+import { askDirector, logDirectorAsks } from './askDirector';
 import { usePipScene } from '../../pip/PipSurfaceContext';
 
 /** The director runs lessons unless switched off: `?director=off` or localStorage `lumina.director=off`. */
@@ -180,6 +181,8 @@ export const TutorSession: React.FC<{
   const log = (event: string, fields: Record<string, unknown> = {}) =>
     aiRef.current.sendActivityMessage({ type: 'director_event', event, activityId: currentActivity(), phase: stateRef.current.phase, ...fields });
   const remember = (line: string) => { recentRef.current = [...recentRef.current, line].slice(-8); };
+  // What the director was shown and answered, beside its steps (askDirector.ts).
+  useEffect(() => logDirectorAsks(log), []); // eslint-disable-line react-hooks/exhaustive-deps
 
   const reaction = useReactionLog(ai.isAudioPlaying, log);
   // The activity on the board tells the tutor what happens in it, and Pip says it: on the child's turn only, since at any
@@ -268,7 +271,7 @@ export const TutorSession: React.FC<{
         const activityId = currentActivity() ?? aiRef.current.activePrimitiveId ?? activities[0]?.id;
         if (!activityId) return;
         const t0 = Date.now();
-        void post<{ result: DirectorMove | null; why?: string; usd?: number }>('/api/lumina/director', {
+        void askDirector<{ result: DirectorMove | null; why?: string; usd?: number }>({
           kind: 'move', topic, activities, activityId, ...(a.waiting ? { waiting: a.waiting } : {}), recent: recentRef.current, said: a.said,
           ...(a.pickedWonder ? { pickedWonder: a.pickedWonder } : {}), ...(a.choices ? { choices: a.choices } : {}),
         }).then(reply => {
@@ -315,7 +318,7 @@ export const TutorSession: React.FC<{
   useEffect(() => {
     let live = true;
     const t0 = Date.now();
-    void post<{ result: LessonPlan | null; why?: string; usd?: number; repaired?: string[] }>('/api/lumina/director', { kind: 'prepare', topic, gradeLevel, activities, ...(stage ? { stage } : {}) }).then(reply => {
+    void askDirector<{ result: LessonPlan | null; why?: string; usd?: number; repaired?: string[] }>({ kind: 'prepare', topic, gradeLevel, activities, ...(stage ? { stage } : {}) }).then(reply => {
       if (!live) return;
       planRef.current = reply?.result ?? plainPlan(activities);
       planLog.current = { plan: planRef.current, made: reply?.result ? (reply.repaired ? 'director, repaired' : 'director') : `plain (${reply?.why ?? 'no reply'})`,

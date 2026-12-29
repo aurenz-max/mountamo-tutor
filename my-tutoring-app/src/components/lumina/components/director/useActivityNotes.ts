@@ -14,6 +14,7 @@ import type { ActivityNote } from '@/contexts/LuminaAIContext';
 import { exactWords, noteVerdict, praiseLine, tryAgainLine } from '../../service/director/praise';
 import { SoundManager } from '../../utils/SoundManager';
 import { readyLine, ReadyReplies, type BoardTask, type Ready } from './readyLines';
+import { askDirector } from './askDirector';
 
 /** Notes and sounds this close together are one moment: a tap that also brings up a question. */
 const BURST_MS = 120;
@@ -199,8 +200,7 @@ export function useActivityNotes(options: ActivityNotesOptions): { answered: () 
 
 async function writeLine(body: Record<string, unknown>): Promise<{ line: string | null; stop?: boolean }> {
   try {
-    const res = await fetch('/api/lumina/director', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ kind: 'note', ...body }) });
-    const result = res.ok ? ((await res.json()) as { result?: { line?: unknown; stop?: unknown } | null }).result : null;
+    const result = (await askDirector<{ result?: { line?: unknown; stop?: unknown } | null }>({ ...body, kind: 'note' }))?.result;
     return { line: typeof result?.line === 'string' ? result.line.trim() : null, stop: result?.stop === true };
   } catch { return { line: null }; }
 }
