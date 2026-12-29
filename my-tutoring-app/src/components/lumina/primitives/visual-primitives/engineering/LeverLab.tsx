@@ -66,13 +66,15 @@ export interface LeverLabData {
 interface LeverLabProps {
   data: LeverLabData;
   className?: string;
+  runtimePlanItemId?: string;
+  runtimeEvalMode?: string;
 }
 
 /** Older payloads (no `challenges`) keep the sandbox; a build payload gets the open-build scene. */
-const LeverLab: React.FC<LeverLabProps> = ({ data, className }) =>
-  data.challenges?.length
-    ? <LeverBuild data={{ ...data, challenges: data.challenges }} className={className} />
-    : <LeverSandbox data={data} className={className} />;
+const LeverLab: React.FC<LeverLabProps> = (props) =>
+  props.data.challenges?.length
+    ? <LeverBuild data={{ ...props.data, challenges: props.data.challenges }} className={props.className} runtimePlanItemId={props.runtimePlanItemId} runtimeEvalMode={props.runtimeEvalMode} />
+    : <LeverSandbox data={props.data} className={props.className} />;
 
 const LeverSandbox: React.FC<LeverLabProps> = ({ data, className }) => {
   const {
