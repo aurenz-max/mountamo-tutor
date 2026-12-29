@@ -7,7 +7,9 @@ import 'server-only';
  * objectives. Each match is then shown to the curator as its own catalog entry (`canvas:<id>`, built in
  * `generate-manifest.ts`), and the curator's pick of that entry IS the canvas: the generator loads it by id.
  *
- * Pilot canvases (passed `canvas-check`, not promoted) join the pool only for a pilot student (`pilotVotes.ts`).
+ * Pilot canvases (passed `canvas-check`, not voted yet) are in every lesson's pool; a thumbs up only breaks a tie, and
+ * only the pilot student votes (`pilotVotes.ts`). An objective also sees the grade below its own, used only when nothing at
+ * its grade matches. The pool is matched in parallel chunks, so a larger library adds calls, not wait.
  *
  * Studio plans rode this call from 2026-11-23 until practice-studio left the manifest (USER 2026-12-09): canvases only.
  *
@@ -18,7 +20,7 @@ import { Type, type Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../aiClient';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
 import { CANVAS_PILOT } from './library/pilot';
-import { heldCanvasIds, isPilotStudent } from './pilotVotes';
+import { heldCanvasIds } from './pilotVotes';
 import { knownMisconceptions } from '../../misconceptions/registry';
 
 export interface CanvasOffer {
@@ -87,15 +89,28 @@ export const isPreschoolCanvas = (c: Pick<CanvasLibraryEntry, 'grades'>): boolea
 export const isPreschoolLesson = (gradeLevel?: string | null, objectives?: ReadonlyArray<{ grade?: string }>): boolean =>
   (objectives?.length ? objectives : [{} as { grade?: string }]).every(o => gradesFor(o.grade, gradeLevel)?.[0] === 'PK');
 
-/** The pool a lesson may draw from: the library, plus unheld pilot canvases for a pilot student. */
-export function canvasPool(studentId?: string | null): Array<{ entry: CanvasLibraryEntry; pilot: boolean }> {
+/**
+ * The pool every lesson draws from: the voted library and every unvoted (pilot) canvas that passed `canvas-check`,
+ * less those voted down and not fixed since (`heldCanvasIds`). USER 2026-12-29: a missing vote never keeps a canvas from
+ * a lesson; more checks belong where a canvas is made. Only the pilot student is asked to vote.
+ */
+export function canvasPool(_studentId?: string | null): Array<{ entry: CanvasLibraryEntry; pilot: boolean }> {
   const promoted = new Set(CANVAS_LIBRARY.map(c => c.id));
   const pool = CANVAS_LIBRARY.map(entry => ({ entry, pilot: false }));
-  if (isPilotStudent(studentId)) {
-    const held = heldCanvasIds();
-    for (const entry of CANVAS_PILOT) if (!promoted.has(entry.id) && !held.has(entry.id)) pool.push({ entry, pilot: true });
-  }
+  const held = heldCanvasIds();
+  for (const entry of CANVAS_PILOT) if (!promoted.has(entry.id) && !held.has(entry.id)) pool.push({ entry, pilot: true });
   return pool;
+}
+
+/**
+ * The grade just below an objective's grades, whose canvases it may use when none at its own grade fits: a
+ * kindergarten objective may get a preschool canvas that does exactly its skill. Preschool already spans PK and K.
+ */
+export function gradeBelow(at: string[] | null): string[] {
+  if (!at?.length || at.some(g => g.toUpperCase() === 'PK')) return [];
+  const low = Math.min(...at.map(g => (g.toUpperCase() === 'K' ? 0 : Number(g))).filter(n => Number.isFinite(n)));
+  if (!Number.isFinite(low)) return [];
+  return low === 0 ? ['PK'] : low === 1 ? ['K'] : [String(low - 1)];
 }
 
 /** One canvas as a line a selecting model reads: its grades and tags, then the summary. */
@@ -156,6 +171,27 @@ const withTargeted = (targeted: CanvasOffer[], matched: CanvasOffer[]): CanvasOf
   })];
 };
 
+/**
+ * What the finder matched for an objective in the last half hour, so the beta tutor's own pick of a piece offers the same
+ * canvases without a second match (`menuFor`). Keyed by the objective's text and grade.
+ */
+const MATCHED_FOR_MS = 30 * 60_000;
+const matched = new Map<string, { at: number; entries: CanvasLibraryEntry[] }>();
+const matchKey = (text: string, grades: string[] | null) => `${(grades ?? []).join(',')}|${text.trim().toLowerCase()}`;
+function remember(text: string, grades: string[] | null, entries: CanvasLibraryEntry[]): void {
+  const now = Date.now();
+  matched.forEach((v, k) => { if (now - v.at > MATCHED_FOR_MS) matched.delete(k); });
+  matched.set(matchKey(text, grades), { at: now, entries });
+}
+/** The canvases the finder matched for this objective lately ([] when it matched none), or null when it has not run. */
+export function canvasesMatchedFor(text: string, gradeLevel?: string | null, grade?: string | null): CanvasLibraryEntry[] | null {
+  const hit = matched.get(matchKey(text, gradesFor(grade, gradeLevel)));
+  return hit && Date.now() - hit.at <= MATCHED_FOR_MS ? hit.entries : null;
+}
+
+/** Canvases one matching call reads. The pool is split and matched in parallel, so a bigger library adds no wait. */
+const CHUNK = 60;
+
 export async function practiceCandidates(ask: {
   topic: string;
   gradeLevel?: string;
@@ -172,16 +208,22 @@ export async function practiceCandidates(ask: {
   const targeted = targetedOffers(pool, objectives, ask.misconceptionIds, ask.gradeLevel);
   const NONE: PracticeOffers = { canvases: targeted };
   if (targeted.length) console.log(`[canvasCandidates] targeted: ${targeted.map(t => `${t.entry.id} -> ${t.targets?.join(',')}`).join('; ')}`);
-  // Code filters by grade; the model only reads skills.
-  const fits = (grades: string[], o: { grade?: string }) => { const at = gradesFor(o.grade, ask.gradeLevel); return !at || grades.some(g => at.includes(g.toUpperCase())); };
-  const eligible = objectives.map(o => pool.filter(p => fits(p.entry.grades, o)));
-  const union = Array.from(new Map(eligible.flat().map(p => [p.entry.id, p])).values());
+  // Code filters by grade; the model only reads skills. An objective sees its own grade, then the grade below.
+  const at = objectives.map(o => gradesFor(o.grade, ask.gradeLevel));
+  const has = (grades: string[], want: string[]) => grades.some(g => want.includes(g.toUpperCase()));
+  const eligible = objectives.map((_, i) => pool.filter(p => !at[i] || has(p.entry.grades, at[i]!)));
+  const below = objectives.map((_, i) => {
+    const down = gradeBelow(at[i]);
+    const own = new Set(eligible[i].map(p => p.entry.id));
+    return down.length ? pool.filter(p => !own.has(p.entry.id) && has(p.entry.grades, down)) : [];
+  });
+  const union = Array.from(new Map([...eligible.flat(), ...below.flat()].map(p => [p.entry.id, p])).values());
   if (!union.length) return NONE;
   // A preschool lesson built from several canvases, once the pool has preschool canvases to build it from.
   const run = !!ask.several && isPreschoolLesson(ask.gradeLevel, ask.objectives) && union.some(p => isPreschoolCanvas(p.entry));
   const asks = run
     ? `A lesson for a preschool child (age 4) is being planned as a few short hands-on canvases in a row. The canvases marked grade PK are made for this child. For each objective, list up to ${PER_OBJECTIVE_PRESCHOOL} grade PK canvases, easiest first, whose activity practises the objective's skill or an easier first step of that skill. One on the same topic that practises an unrelated skill is not a match for an objective: list it under "topic" instead, with every other grade PK canvas about the lesson's topic (the same things, place or story), closest first. A canvas that shares neither the skill nor the topic goes nowhere. Only when no grade PK canvas fits an objective, list the grade K canvases that practise exactly its skill; answer an empty list when there are none.`
-    : "A lesson is being planned. For each objective, list the hands-on canvases whose activity practises that objective's skill: working through it must be doing what the objective asks, at this level. One on the same topic that practises a different skill is not a match. Most objectives match none; answer an empty list for those.";
+    : "A lesson is being planned. For each objective, list the hands-on canvases whose activity practises that objective's skill: working through it must be doing what the objective asks, at this level. One on the same topic that practises a different skill is not a match. A canvas made for the grade below the objective's matches only when it practises exactly the objective's skill, not an easier one. Most objectives match none; answer an empty list for those.";
 
   // No enum on the ids: a grade band's pool (about 200 canvases) made the schema too branchy to serve (400
   // INVALID_ARGUMENT, so every elementary-band lesson got no canvas; 2026-12-09). Ids outside the pool are dropped below.
@@ -203,53 +245,76 @@ export async function practiceCandidates(ask: {
     },
     required: ['matches'],
   };
-  const prompt = `${asks}
+  const objectiveLines = objectives.map((o, i) => `${i + 1}. ${o.text}${o.grade ? ` (grade ${o.grade})` : at[i] ? ` (grade ${at[i]!.join(', ')})` : ''}`).join('\n');
+  const prompt = (chunk: typeof union) => `${asks}
 
 Lesson topic: ${ask.topic}
 
 Objectives:
-${objectives.map((o, i) => `${i + 1}. ${o.text}${o.grade ? ` (grade ${o.grade})` : ''}`).join('\n')}
+${objectiveLines}
 
-Canvases:\n${union.map(p => canvasLine(p.entry)).join('\n')}`;
+Canvases:\n${chunk.map(p => canvasLine(p.entry)).join('\n')}`;
 
-  try {
-    const call = ai.models.generateContent({ model: 'fast', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });
-    const timeout = new Promise<null>(r => setTimeout(() => r(null), TIMEOUT_MS));
-    const response = await Promise.race([call, timeout]);
-    if (!response) { console.warn('[canvasCandidates] timed out; no canvas offers'); return NONE; }
-    const parsed = JSON.parse(response.text ?? '{}') as { matches?: Array<{ objective?: number; canvases?: string[] }>; topic?: string[] };
-    const offers = new Map<string, CanvasOffer>();
-    for (const m of parsed.matches ?? []) {
+  type Reply = { matches?: Array<{ objective?: number; canvases?: string[] }>; topic?: string[] };
+  const chunks: Array<typeof union> = [];
+  for (let i = 0; i < union.length; i += CHUNK) chunks.push(union.slice(i, i + CHUNK));
+  const timeout = new Promise<null>(r => setTimeout(() => r(null), TIMEOUT_MS));
+  const ask1 = async (chunk: typeof union): Promise<Reply | null> => {
+    try {
+      const call = ai.models.generateContent({ model: 'fast', contents: prompt(chunk), config: { responseMimeType: 'application/json', responseSchema: schema } });
+      const response = await Promise.race([call, timeout]);
+      return response ? JSON.parse(response.text ?? '{}') as Reply : null;
+    } catch (e) {
+      console.warn('[canvasCandidates] one match call failed:', e instanceof Error ? e.message : e);
+      return null;
+    }
+  };
+  const replies = await Promise.all(chunks.map(ask1));
+  if (replies.every(r => !r)) { console.warn('[canvasCandidates] no match call answered in time; no canvas offers'); return NONE; }
+  if (replies.some(r => !r)) console.warn(`[canvasCandidates] ${replies.filter(r => !r).length} of ${replies.length} match calls missed; their canvases are not offered`);
+
+  // Each objective's named canvases, best first: its own grade, then the grade below (used only when nothing at its grade
+  // matched). Within that, the order the model gave; a thumbs up only breaks a tie (USER 2026-12-29: a missing vote
+  // never keeps a canvas from a lesson).
+  const named = objectives.map(() => new Map<string, { p: (typeof union)[number]; tier: number; rank: number }>());
+  for (const r of replies) {
+    for (const m of r?.matches ?? []) {
       const i = (m.objective ?? 0) - 1;
-      const o = objectives[i];
-      if (!o) continue;
-      const allowed = new Map(eligible[i].map(p => [p.entry.id, p]));
-      const named = (m.canvases ?? []).filter(id => allowed.has(id));
-      // Preschool: K canvases only for an objective no PK canvas matched.
-      const pk = gradesFor(o.grade, ask.gradeLevel)?.[0] === 'PK' ? named.filter(id => isPreschoolCanvas(allowed.get(id)!.entry)) : [];
-      for (const id of (pk.length ? pk : named).slice(0, run && pk.length ? PER_OBJECTIVE_PRESCHOOL : PER_OBJECTIVE)) {
-        const p = allowed.get(id)!;
-        const offer = offers.get(id) ?? { entry: p.entry, pilot: p.pilot, objectiveIds: [] };
-        offer.objectiveIds.push(o.id);
-        offers.set(id, offer);
-      }
+      if (!objectives[i]) continue;
+      const own = new Map(eligible[i].map(p => [p.entry.id, p]));
+      const low = new Map(below[i].map(p => [p.entry.id, p]));
+      (m.canvases ?? []).forEach((id, rank) => {
+        const p = own.get(id) ?? low.get(id);
+        if (!p || named[i].has(id)) return;
+        named[i].set(id, { p, tier: own.has(id) ? 0 : 2, rank });
+      });
     }
-    let list = Array.from(offers.values());
-    if (run) {
-      // Every objective's easiest canvas before any objective's second; then the ones that only share the topic.
-      const rank = new Map(list.map(c => [c, Math.min(...c.objectiveIds.map(id => list.filter(x => x.objectiveIds.includes(id)).indexOf(c)))]));
-      const matched = [...list].sort((a, b) => rank.get(a)! - rank.get(b)!);
-      const inPool = new Map(union.map(p => [p.entry.id, p]));
-      const topic = Array.from(new Set(parsed.topic ?? []))
-        .map(id => inPool.get(id))
-        .filter((p): p is NonNullable<typeof p> => !!p && !offers.has(p.entry.id) && isPreschoolCanvas(p.entry));
-      list = preschoolRun([...matched, ...topic.map(p => ({ entry: p.entry, pilot: p.pilot, objectiveIds: [], topicOnly: true }))]);
-    }
-    const said = list.map(c => `${c.entry.id}${c.pilot ? ' (pilot)' : ''} -> ${c.topicOnly ? 'topic' : c.objectiveIds.join(',')}`);
-    console.log(`[canvasCandidates] ${union.length} canvases eligible, offered: ${said.join('; ') || 'none'}`);
-    return { canvases: run ? list : withTargeted(targeted, list) };
-  } catch (e) {
-    console.warn('[canvasCandidates] failed; no canvas offers:', e instanceof Error ? e.message : e);
-    return NONE;
   }
+  const offers = new Map<string, CanvasOffer>();
+  objectives.forEach((o, i) => {
+    let list = Array.from(named[i].values()).sort((a, b) => a.tier - b.tier || a.rank - b.rank || Number(a.p.pilot) - Number(b.p.pilot));
+    if (list.some(n => n.tier < 2)) list = list.filter(n => n.tier < 2);
+    // Preschool: K canvases only for an objective no PK canvas matched.
+    const pk = at[i]?.[0] === 'PK' ? list.filter(n => isPreschoolCanvas(n.p.entry)) : [];
+    for (const { p } of (pk.length ? pk : list).slice(0, run && pk.length ? PER_OBJECTIVE_PRESCHOOL : PER_OBJECTIVE)) {
+      const offer = offers.get(p.entry.id) ?? { entry: p.entry, pilot: p.pilot, objectiveIds: [] };
+      offer.objectiveIds.push(o.id);
+      offers.set(p.entry.id, offer);
+    }
+  });
+  let list = Array.from(offers.values());
+  if (run) {
+    // Every objective's easiest canvas before any objective's second; then the ones that only share the topic.
+    const rank = new Map(list.map(c => [c, Math.min(...c.objectiveIds.map(id => list.filter(x => x.objectiveIds.includes(id)).indexOf(c)))]));
+    const matched = [...list].sort((a, b) => rank.get(a)! - rank.get(b)!);
+    const inPool = new Map(union.map(p => [p.entry.id, p]));
+    const topic = Array.from(new Set(replies.flatMap(r => r?.topic ?? [])))
+      .map(id => inPool.get(id))
+      .filter((p): p is NonNullable<typeof p> => !!p && !offers.has(p.entry.id) && isPreschoolCanvas(p.entry));
+    list = preschoolRun([...matched, ...topic.map(p => ({ entry: p.entry, pilot: p.pilot, objectiveIds: [], topicOnly: true }))]);
+  }
+  objectives.forEach((o, i) => remember(o.text, at[i], list.filter(c => c.objectiveIds.includes(o.id)).map(c => c.entry)));
+  const said = list.map(c => `${c.entry.id}${c.pilot ? ' (pilot)' : ''} -> ${c.topicOnly ? 'topic' : c.objectiveIds.join(',')}`);
+  console.log(`[canvasCandidates] ${union.length} canvases eligible in ${chunks.length} calls, offered: ${said.join('; ') || 'none'}`);
+  return { canvases: run ? list : withTargeted(targeted, list) };
 }

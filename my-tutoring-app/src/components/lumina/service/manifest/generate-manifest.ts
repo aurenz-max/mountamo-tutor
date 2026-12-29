@@ -325,7 +325,7 @@ export interface ManifestPromptOptions {
    * one extra line names what to look at first).
    */
   specialistSuggestions?: SpecialistSuggestion[];
-  /** The launching student. A pilot student is also offered unpromoted canvases (`agent-canvas/pilotVotes.ts`). */
+  /** The launching student. A pilot student is asked to vote on an unvoted canvas (`agent-canvas/pilotVotes.ts`). */
   studentId?: string | null;
   /** Canvas offers to use instead of retrieval (a bench arm; `[]` turns canvases off). */
   canvasOffers?: CanvasOffer[];

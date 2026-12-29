@@ -1,20 +1,18 @@
 /**
  * Agent Canvas's generator. A lesson is served a canvas from the checked library (`library/`, written only by
- * `scripts/canvas-check.mjs --promote`): no author run, no browser, one small model call that says which library canvas,
+ * `scripts/canvas-check.mjs`, voted or not): no author run, no browser; when the lesson named no canvas, the lesson's canvas finder says which one,
  * if any, teaches this objective. Code then builds the lesson from that canvas's program and problems.
  *
  * Authoring a new canvas (`agent-kit/canvas/canvasAuthor.ts`) takes minutes and needs Chromium, so it is not on the
  * lesson path. It runs in the tester and the scripts, and here only when LUMINA_CANVAS_LIVE=1 and nothing in the library
  * fits. The path from an authored canvas to the library is `/canvas-primitive`.
  */
-import { Type, type Schema } from '../../aiProvider/aiTypes';
-import { ai } from '../../aiClient';
 import type { GenerationContext } from '../../generation/generationContext';
 import type { AgentCanvasData } from '../../../primitives/visual-primitives/core/agent-canvas/AgentCanvas';
 import { canvasLesson, isCanvasSet, pickProblems, pickSet, type CanvasProblem, type CanvasSet } from './canvasLesson';
 import type { CanvasBand } from '../../agent-kit/canvas/canvasPractice';
-import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
-import { canvasLine, findCanvas, gradesFor } from './canvasCandidates';
+import type { CanvasLibraryEntry } from './library';
+import { findCanvas, practiceCandidates } from './canvasCandidates';
 import { oneLetterEach } from './letterAsk';
 
 /** A lesson shows at most this many problems of one canvas, in the spec's order (its progression). A canvas with more
@@ -23,40 +21,19 @@ const MAX_PROBLEMS = 5;
 /** The most items a canvas lesson holds (`validateAgentCanvasData`). */
 const MAX_ITEMS = 6;
 
-/** The most ids a response enum holds. Past this the id is free text and code checks it against the pool. */
-const MAX_ENUM = 60;
-
 interface LibraryCanvas { id: string; title: string; source: string; problems: CanvasProblem[] }
 
 const gradeWords = (g?: string) => (!g ? 'elementary' : g.toUpperCase() === 'PK' ? 'preschool' : g.toUpperCase() === 'K' ? 'Kindergarten' : /^\d+$/.test(g) ? `grade ${g}` : g);
 
-/** The library canvas that teaches this objective, or null. The model reads the objective; code only offers what exists. */
-export async function pickCanvas(ask: { topic: string; grade: string; objective: string }, all: readonly CanvasLibraryEntry[] = CANVAS_LIBRARY): Promise<CanvasLibraryEntry | null> {
-  // Code filters by grade, as the manifest path does (canvasCandidates.ts). An enum of the whole library (137 ids on
-  // 11-28) is refused by the API as a schema with too much branching, so every unplaced serve failed.
-  const at = gradesFor(ask.grade, ask.grade);
-  const library = at ? all.filter(c => c.grades.some(g => at.includes(g.toUpperCase()))) : all;
-  if (!library.length) return null;
-  const schema: Schema = {
-    type: Type.OBJECT,
-    properties: {
-      canvas: { type: Type.STRING, ...(library.length <= MAX_ENUM ? { enum: [...library.map(c => c.id), 'none'] } : {}), description: 'The id of the canvas that teaches this objective, or none.' },
-      why: { type: Type.STRING, description: 'One sentence.' },
-    },
-    required: ['canvas', 'why'],
-  };
-  const prompt = `A lesson needs an interactive canvas for one objective. Choose the canvas whose activity IS this objective: operating it must practise the same skill, at this grade. If none does, answer none. A canvas on a neighbouring topic is none.
-
-Lesson topic: ${ask.topic}
-Grade: ${ask.grade}
-Objective: ${ask.objective || '(none given: use the topic)'}
-
-Canvases:
-${library.map(canvasLine).join('\n')}`;
-  const response = await ai.models.generateContent({ model: 'fast', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });
-  const picked = JSON.parse(response.text ?? '{}') as { canvas?: string; why?: string };
-  console.log(`[AgentCanvas] library pick for "${ask.topic}": ${picked.canvas} (${picked.why ?? ''})`);
-  return library.find(c => c.id === picked.canvas) ?? null;
+/**
+ * The checked canvas that teaches this objective, or null, when the lesson placed the generic host with no canvas named.
+ * The same finder a lesson's plan uses (`practiceCandidates`): its pool, its grades, its idea of fitting.
+ */
+export async function pickCanvas(ask: { topic: string; grade: string; objective: string }): Promise<{ entry: CanvasLibraryEntry; pilot: boolean } | null> {
+  const { canvases } = await practiceCandidates({ topic: ask.topic, gradeLevel: ask.grade, objectives: [{ id: 'objective', text: ask.objective || ask.topic, grade: ask.grade }] });
+  const first = canvases.find(c => c.objectiveIds.includes('objective')) ?? null;
+  console.log(`[AgentCanvas] pick for "${ask.topic}": ${first?.entry.id ?? 'none'}`);
+  return first ? { entry: first.entry, pilot: first.pilot } : null;
 }
 
 /** A library (or pilot) canvas as a lesson: its program, and its problems in order. */
@@ -86,8 +63,8 @@ export async function generateAgentCanvas(gctx: GenerationContext): Promise<Agen
   // The child sees this grade as a badge: without a curriculum grade, only the band's name, not its writing advice.
   const set = isCanvasSet(gctx.raw.set) ? gctx.raw.set : undefined;
   if (placed) return libraryLesson(placed.entry, gradeWords(gctx.grade ?? gctx.gradeContext?.split(' - ')[0]), { pilot: placed.pilot, ...(difficulty ? { difficulty } : {}), ...(set ? { set } : {}), ...(typeof gctx.raw.maxProblems === 'number' ? { maxProblems: gctx.raw.maxProblems } : {}), ...(typeof gctx.raw.pilotStudentId === 'string' ? { studentId: gctx.raw.pilotStudentId } : {}) });
-  const entry = await pickCanvas({ topic: gctx.topic, grade, objective });
-  if (entry) return libraryLesson(entry, grade, difficulty ? { difficulty } : {});
+  const picked = await pickCanvas({ topic: gctx.topic, grade, objective });
+  if (picked) return libraryLesson(picked.entry, grade, { pilot: picked.pilot, ...(difficulty ? { difficulty } : {}) });
   if (process.env.LUMINA_CANVAS_LIVE === '1') {
     const { authorCanvas } = await import('../../agent-kit/canvas/canvasAuthor');
     const c = await authorCanvas({ topic: gctx.topic, grade, ...(objective ? { objective } : {}) });

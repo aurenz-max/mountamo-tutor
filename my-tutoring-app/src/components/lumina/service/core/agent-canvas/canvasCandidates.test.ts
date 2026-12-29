@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { PRESCHOOL_LESSON, canvasPool, findCanvas, gradesFor, isPreschoolLesson, practiceCandidates, preschoolRun, type CanvasOffer } from './canvasCandidates';
+import { PRESCHOOL_LESSON, canvasPool, canvasesMatchedFor, findCanvas, gradeBelow, gradesFor, isPreschoolLesson, practiceCandidates, preschoolRun, type CanvasOffer } from './canvasCandidates';
 import { CANVAS_LIBRARY } from './library';
 import { CANVAS_PILOT } from './library/pilot';
 import { UNIVERSAL_CATALOG, applyCanvasPicks, withCanvasOffers } from '../../manifest/generate-manifest';
@@ -14,15 +14,22 @@ let held = new Set<string>();
 afterEach(() => { held = new Set(); generateContent.mockReset(); });
 
 describe('canvas pool', () => {
-  it('offers pilot canvases only to the pilot student, never a held one or a promoted one', () => {
+  it('offers every unvoted canvas to every child, never a held or promoted one', () => {
     expect(CANVAS_PILOT.length).toBeGreaterThan(0);
-    const lib = canvasPool('2001');
-    expect(lib.every(p => !p.pilot)).toBe(true);
-    expect(lib.length).toBe(CANVAS_LIBRARY.length);
-    const pilot = canvasPool('1004');
-    expect(pilot.filter(p => p.pilot).length).toBe(CANVAS_PILOT.filter(c => !CANVAS_LIBRARY.some(l => l.id === c.id)).length);
+    const unvoted = CANVAS_PILOT.filter(c => !CANVAS_LIBRARY.some(l => l.id === c.id)).length;
+    for (const who of ['2001', null, '1004']) expect(canvasPool(who).filter(p => p.pilot).length).toBe(unvoted);
+    expect(canvasPool('2001').filter(p => !p.pilot).length).toBe(CANVAS_LIBRARY.length);
     held = new Set([CANVAS_PILOT[0].id]);
-    expect(canvasPool('1004').some(p => p.entry.id === CANVAS_PILOT[0].id)).toBe(false);
+    expect(canvasPool('2001').some(p => p.entry.id === CANVAS_PILOT[0].id)).toBe(false);
+  });
+
+  it('names the grade below an objective, none below preschool', () => {
+    expect(gradeBelow(['K'])).toEqual(['PK']);
+    expect(gradeBelow(['1'])).toEqual(['K']);
+    expect(gradeBelow(['4'])).toEqual(['3']);
+    expect(gradeBelow(['1', '2', '3', '4', '5'])).toEqual(['K']);
+    expect(gradeBelow(['PK', 'K'])).toEqual([]);
+    expect(gradeBelow(null)).toEqual([]);
   });
 
   it('reads grades from the objective first, then the lesson band', () => {
@@ -94,8 +101,8 @@ describe('preschool lessons', () => {
   });
 
   it('with no PK canvas in the pool, and for a Pulse item, asks and caps as the other bands do', async () => {
-    // Real PK canvases in the library are taken out of this pool by tagging; the K reply is what the model names.
-    const real = CANVAS_LIBRARY.filter(c => c.grades.includes('PK'));
+    // Every PK canvas, voted or not, is taken out of this pool by tagging; the K reply is what the model names.
+    const real = [...CANVAS_LIBRARY, ...CANVAS_PILOT].filter(c => c.grades.includes('PK'));
     const was = real.map(c => c.grades);
     real.forEach(c => { c.grades = ['K']; });
     reply(kIds, []);
@@ -130,6 +137,51 @@ describe('preschool lessons', () => {
     const manifest = { objectiveBlocks: [{ objectiveId: 'obj1', components: pkIds.slice(0, 3).map(id => ({ componentId: `canvas:${id}`, instanceId: id, title: 't', intent: 'i' })) }] } as unknown as ExhibitManifest;
     expect(applyCanvasPicks(manifest)).toEqual(pkIds.slice(0, 3));
     expect(manifest.objectiveBlocks![0].components.every(c => c.componentId === 'agent-canvas')).toBe(true);
+  });
+});
+
+describe('a lesson finds canvases beyond its own grade and the voted ones', () => {
+  const objectives = [{ id: 'obj1', text: 'Compare weights using a balance scale' }];
+  // Answer from every chunk call: the model names whichever of these ids its chunk lists.
+  const nameFromChunk = (ids: string[]) => generateContent.mockImplementation(async ({ contents }: { contents: string }) =>
+    ({ text: JSON.stringify({ matches: [{ objective: 1, canvases: ids.filter(id => contents.includes(`- ${id} (`)) }] }) }));
+  const offered = async () => (await practiceCandidates({ topic: 'weight', gradeLevel: 'kindergarten', objectives, several: true })).canvases.map(o => o.entry.id);
+  const pkPilot = CANVAS_PILOT.filter(c => c.grades.join() === 'PK' && !CANVAS_LIBRARY.some(l => l.id === c.id));
+  const kVoted = CANVAS_LIBRARY.filter(c => c.grades.includes('K'));
+  const kPilot = CANVAS_PILOT.filter(c => c.grades.includes('K') && !CANVAS_LIBRARY.some(l => l.id === c.id));
+
+  it('gives a kindergarten objective a preschool canvas when no kindergarten one does its skill', async () => {
+    nameFromChunk([pkPilot[0].id]);
+    expect(await offered()).toEqual([pkPilot[0].id]);
+    expect(generateContent.mock.calls[0][0].contents).toContain('(grade K)');
+    expect(generateContent.mock.calls[0][0].contents).toContain('grade below');
+  });
+
+  it('prefers its own grade whatever the model listed first; a vote only breaks a tie', async () => {
+    nameFromChunk([pkPilot[0].id, kPilot[0].id, kVoted[0].id]);
+    const out = await offered();
+    expect(out.sort()).toEqual([kVoted[0].id, kPilot[0].id].sort());
+  });
+
+  it('remembers what it matched, for the tutor picking a piece', async () => {
+    nameFromChunk([pkPilot[0].id]);
+    await offered();
+    expect(canvasesMatchedFor(objectives[0].text, 'kindergarten')?.map(c => c.id)).toEqual([pkPilot[0].id]);
+    expect(canvasesMatchedFor('Something never asked', 'kindergarten')).toBeNull();
+  });
+
+  it('matches a big pool in parallel chunks and keeps the answers of the calls that came back', async () => {
+    let calls = 0;
+    generateContent.mockImplementation(async ({ contents }: { contents: string }) => {
+      calls += 1;
+      if (calls === 1) throw new Error('down');
+      return { text: JSON.stringify({ matches: [{ objective: 1, canvases: [pkPilot[0].id].filter(id => contents.includes(`- ${id} (`)) }] }) };
+    });
+    const out = await offered();
+    expect(generateContent.mock.calls.length).toBeGreaterThan(2);
+    for (const [call] of generateContent.mock.calls) expect(call.contents.split('\n').filter((l: string) => l.startsWith('- ')).length).toBeLessThanOrEqual(60);
+    // The failed first call held the voted canvases; the preschool canvas sits in a later chunk.
+    expect(out).toEqual([pkPilot[0].id]);
   });
 });
 

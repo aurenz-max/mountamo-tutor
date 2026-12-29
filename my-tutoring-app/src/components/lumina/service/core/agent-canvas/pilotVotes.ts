@@ -1,8 +1,8 @@
 import 'server-only';
 
 /**
- * The canvas pilot (USER 2026-11-11): canvases that passed `canvas-check` but are not promoted are offered only to the
- * pilot students, who vote on them inside a lesson. A thumbs up promotes the canvas (`/api/lumina/canvas/vote` runs
+ * The canvas pilot (USER 2026-11-11): canvases that passed `canvas-check` but are not promoted. Since USER 2026-12-29
+ * they reach every lesson (`canvasPool`); the pilot students vote on them inside a lesson. A thumbs up promotes the canvas (`/api/lumina/canvas/vote` runs
  * `canvas-check --promote`); a thumbs down holds it with a reason until its spec is fixed and checked again.
  *
  * Votes live in `qa/canvas/votes.jsonl` (one JSON object per line) because promotion rewrites the generated library,

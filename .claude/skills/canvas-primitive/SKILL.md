@@ -280,13 +280,19 @@ the curator as its own catalog entry, `canvas:<id>`, in place of the generic `ag
 becomes `agent-canvas` with `config.canvasId`, and the generator serves that canvas without choosing again. Write the
 summary as the skill the child practises, not the topic: a topic-only summary matches neighbours.
 
-Two tiers, both written only by `canvas-check`:
+Two tiers, both written only by `canvas-check`. **Both reach every lesson (USER 2026-12-29):** "the approval system is
+becoming more of a roadblock... If you need more gates, do them after canvas creation but not a blocker for ones already
+made." A vote only breaks a tie between two canvases that fit equally well. Any new check belongs where a canvas is made
+(`canvas-check`), never between an existing canvas and a lesson. An objective also sees the grade below its own, used
+only when nothing at its grade fits, and the finder reads the pool in parallel groups of 60, so a bigger library adds
+calls, not wait. The finder is the only way a lesson gets a canvas: the manifest, Pulse, the plain host and the beta
+tutor's own pick (`menuFor`, from what the finder matched) all go through `practiceCandidates`.
 
-- **Pilot** (`library/pilot/`): every passing spec with `serves`. Offered only to the pilot student (1004;
-  `LUMINA_CANVAS_PILOT_STUDENTS`). When they finish one, the lesson asks for a vote: thumbs up runs `--promote`
+- **Pilot** (`library/pilot/`): every passing spec with `serves`, not voted yet. The pilot student (1004;
+  `LUMINA_CANVAS_PILOT_STUDENTS`) is asked to vote when they finish one: thumbs up runs `--promote`
   through `/api/lumina/canvas/vote` (dev server only); thumbs down records reasons in `qa/canvas/votes.jsonl` and holds
-  the canvas until `canvas-check` passes the spec again. Read `votes.jsonl` before polishing a held canvas.
-- **Library** (`library/`): every lesson. Promote by the vote, or by hand after the user has played it:
+  the canvas, out of every lesson, until `canvas-check` passes the spec again. Read `votes.jsonl` before polishing a held canvas.
+- **Library** (`library/`): voted canvases. Promote by the vote, or by hand after the user has played it:
 
 ```bash
 cd "<abs>/my-tutoring-app" && node scripts/canvas-check.mjs --spec=<spec id> --promote
