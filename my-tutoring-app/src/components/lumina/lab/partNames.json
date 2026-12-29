@@ -387,32 +387,32 @@
      "id": "mc_1",
      "difficulty": "easy",
      "gradeLevel": "kindergarten",
-     "question": "What part of an excavator scoops dirt?",
+     "question": "Which part scoops up dirt?",
      "options": [
       {
        "id": "A",
-       "text": "Bucket",
-       "emoji": "🪣",
-       "distance": "key"
+       "text": "Tracks",
+       "emoji": "🛤️",
+       "distance": "far"
       },
       {
        "id": "B",
-       "text": "Wheel",
-       "emoji": "🛞",
+       "text": "Cab",
+       "emoji": "🚕",
        "distance": "near"
       },
       {
        "id": "C",
-       "text": "Seat",
-       "emoji": "💺",
-       "distance": "far"
+       "text": "Bucket",
+       "emoji": "🪣",
+       "distance": "key"
       }
      ],
-     "correctOptionId": "A",
-     "rationale": "The bucket scoops up and holds dirt. The wheels help the excavator move, and the seat is where the driver sits.",
-     "teachingNote": "Ask children to pretend to scoop sand with a small bucket, then connect that action to an excavator’s bucket.",
+     "correctOptionId": "C",
+     "rationale": "The bucket scoops up dirt. The cab is where the driver sits, and the tracks roll the excavator along the ground.",
+     "teachingNote": "Ask children to name each part and tell what it does.",
      "successCriteria": [
-      "Identify the part of an excavator that scoops dirt."
+      "Identify the bucket as the part that scoops up dirt."
      ],
      "subject": "SCIENCE"
     }

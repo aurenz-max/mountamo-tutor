@@ -1,6 +1,8 @@
 import { asPictureView, SHOW_RULE, VIEW_RULE } from '../pictures/look';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
+import { realPartsChoiceRule } from '../pictures/realParts';
+import { thingsWithParts } from '../../things/lessonThings';
 import type { GenerationContext } from "../generation/generationContext";
 import { FoundationExplorerData, FoundationConcept } from "../../types";
 
@@ -233,6 +235,7 @@ topic, even when the broad lesson topic is wider than the focus. If the focus na
 specific parts (e.g. "fulcrum, load, effort"), those parts ARE your concepts. Stay
 within the scope and theme the focus implies; the grade level is the ceiling, never a
 reason to broaden past the focus.
+${realPartsChoiceRule(thingsWithParts(topic, [specificFocus]))}
 
 ${verbGuidance[objectiveVerb] || verbGuidance.identify}
 ${isPreReader ? `
