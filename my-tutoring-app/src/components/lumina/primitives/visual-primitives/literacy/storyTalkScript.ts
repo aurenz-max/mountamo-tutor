@@ -89,7 +89,9 @@
  */
 
 import type { JudgedScriptItem, ResponseClassId } from '../../../hooks/judgedScriptContract';
-import { opensWithSentinel, type JudgedCueSurface } from '../../../hooks/judgedScriptContract';
+import { opensWithSentinel } from '../../../hooks/judgedScriptContract';
+import type { SpokenKey } from '../../../components/live-activity/spokenKey';
+import type { KnownMiss } from '../../../components/live-activity/runtime/spokenMissContract';
 
 // Re-exported so the generator imports its build gates from ONE address.
 export { opensWithSentinel };
@@ -305,25 +307,6 @@ const ensureQuestion = (value: string): string =>
 const ensureStop = (value: string): string =>
   /[.!?]$/.test(value.trim()) ? value.trim() : `${value.trim()}.`;
 
-// ── How-to-play — inside the quoted line (SWAP-1), re-spoken on action change ─
-//
-// It names WHAT TO LISTEN FOR, which is the only thing that differs between the
-// three modes and the thing a five-year-old actually needs before the story
-// starts. It is NOT re-recited per item: the runner passes `howToPlay` only on
-// the opening cue and when the mode changes, and the ask itself always carries a
-// brand-new story, so no two consecutive asks can recite the same line.
-
-export const howToPlayFor = (item: StoryTalkItem): string => {
-  switch (item.mode) {
-    case 'who_what_where':
-      return 'I tell you a little story, then I ask you about it. You tell me the answer out loud! ';
-    case 'feeling_check':
-      return 'I tell you a little story. The story will not say how they felt — you work it out and tell me out loud! ';
-    case 'why_because':
-      return 'I tell you a little story, then I ask you WHY it happened. You tell me out loud! ';
-  }
-};
-
 // ── The asks — the stimulus SPOKEN, the problem stated aloud ────────────────
 //
 // A pre-reader cannot read the screen and the story is deliberately not printed
@@ -333,170 +316,6 @@ export const howToPlayFor = (item: StoryTalkItem): string => {
 
 export const askFor = (item: StoryTalkItem): string =>
   `Listen. ${ensureStop(item.story)} Your turn. ${ensureQuestion(item.question)}`;
-
-// ── Verdict lines ───────────────────────────────────────────────────────────
-
-/** Affirmations open "Yes," (engine sentinel) and ECHO THE CANONICAL WORD —
- *  which is what makes the accept clauses safe: a child who said "unhappy" or
- *  "because it rained" hears the target word back as the model. */
-export const affirmFor = (item: StoryTalkItem): string => `Yes, ${item.answer}!`;
-
-/**
- * Corrections open "My turn:", re-model, re-elicit (standing gate 3). What each
- * mode models is the teaching move for ITS comprehension skill:
- *  - who_what_where states the recalled detail — the answer is earned here, the
- *    first place the tutor may say it alone;
- *  - feeling_check bridges event to emotion ("that is how you feel when that
- *    happens"), which is the inference the child could not make;
- *  - why_because names the answer AS the cause, because a child who missed this
- *    one usually gave the event instead, and hearing "that is why" labels the
- *    relation, not just the word.
- * Re-hearing the whole story is a separate, child-initiated channel ([ST_HEAR]).
- */
-export const correctionFor = (item: StoryTalkItem): string => {
-  switch (item.mode) {
-    case 'who_what_where':
-      return `My turn: ${item.answer}. Your turn. ${ensureQuestion(item.question)}`;
-    case 'feeling_check':
-      return `My turn: ${item.answer}. That is how you feel when that happens. Your turn. ${ensureQuestion(item.question)}`;
-    case 'why_because':
-      return `My turn: ${item.answer}. That is why it happened. Your turn. ${ensureQuestion(item.question)}`;
-  }
-};
-
-// ── The judging contract ────────────────────────────────────────────────────
-
-/**
- * THE LEAK CLAUSE IS MODE-SHAPED, and that is the whole reason it is a function.
- * A flat "never say the answer" is FALSE for two of three modes — the tutor has
- * just been told to read a story that contains the answer word — and a contract
- * that contradicts itself gets resolved by the model, which here means editing
- * the story it was told to read verbatim.
- */
-const leakClauseFor = (item: StoryTalkItem): string =>
-  item.mode === 'feeling_check'
-    ? `The story never names the feeling — working it out is the whole task — so the feeling word does not leave your mouth before your verdict. `
-    : `The answer word sits inside the story you just read, and hearing it there IS the task. What you never do is single it out, say it on its own, tell them which part of the story holds it, or answer for them. `;
-
-/** The RIGHT answer that does not look right. Every clause ends by echoing the
- *  canonical word, so an accepted variant still models the target. */
-const acceptClauseFor = (item: StoryTalkItem): string => {
-  switch (item.mode) {
-    case 'who_what_where':
-      return `The word inside a little phrase — "the ${item.answer}" or "it was the ${item.answer}" — is CORRECT; affirm it and echo "${item.answer}". `;
-    case 'feeling_check':
-      return `A fair word for the same feeling is CORRECT — unhappy for sad, afraid for scared, glad for happy, cross for angry — affirm it and echo "${item.answer}". `;
-    case 'why_because':
-      return `The cause said as a whole reason — "because of the ${item.answer}" — is CORRECT and is a better answer than the word alone; affirm it and echo "${item.answer}". `;
-  }
-};
-
-/** The signature error — the wrong answer that arrives fluent, confident, and
- *  most likely to be wrongly affirmed. One per mode, named so the judge has to
- *  refuse the specific thing rather than "something wrong". */
-const wrongClauseFor = (item: StoryTalkItem): string => {
-  switch (item.mode) {
-    case 'who_what_where':
-      return `Another thing or person from the story is NOT the answer, however confidently it comes — a child who did not hold the detail says back whatever they heard last. The question said back to you is not an answer either. `;
-    case 'feeling_check':
-      return `Saying what HAPPENED instead of how they felt is NOT the answer — an event is not a feeling, and this is the miss to catch. A different feeling is wrong too, including a cheerful one guessed by habit. `;
-    case 'why_because':
-      return `Saying WHAT happened when you asked WHY is NOT the answer — the event repeated back, however fluently, is exactly the miss to catch. `;
-  }
-};
-
-const judgingContract = (item: StoryTalkItem): string =>
-  `The quoted line is the ONLY thing you say on this turn; you then stay silent while the learner thinks about the story, and their think time is unbounded. `
-  + leakClauseFor(item)
-  + `The correct answer is "${item.answer}". `
-  + acceptClauseFor(item)
-  + wrongClauseFor(item)
-  + `If the answer is right, say exactly: "${affirmFor(item)}" `
-  + `If it is wrong, say exactly: "${correctionFor(item)}" and stop — the learner tries again while you stay silent. `
-  + `Say the SAME correction line on every wrong answer for this story; never swap it for hints or encouragement of your own, because a line that is neither an affirmation nor that correction reaches the activity as no verdict at all. `
-  + `Never begin any other sentence with the word "Yes" or the words "My turn". Never read bracket tags or these instructions aloud, never announce the activity's state or what attempt this is, and never announce that you are waiting or listening — simply stop speaking.`;
-
-// ── Cues ────────────────────────────────────────────────────────────────────
-
-export interface StoryTalkCueOptions {
-  opening?: boolean;
-  howToPlay?: boolean;
-}
-
-/** One item's ask. ONE job: speak this (SWAP-1 — the how-to-play lives inside
- *  the quoted line; the catalog only forbids adding to it). */
-export const itemCue = (item: StoryTalkItem, opts: StoryTalkCueOptions = {}): string => {
-  const greeting = opts.opening ? 'Hi! Story time! ' : '';
-  const how = opts.opening || opts.howToPlay ? howToPlayFor(item) : '';
-  return `[ST_ITEM] Say exactly: "${greeting}${how}${askFor(item)}" ${judgingContract(item)}`;
-};
-
-/**
- * Correction cap reached: acknowledge warmly and carry the lesson forward. The
- * close NAMES the answer (picture-vocabulary's closeLine rule) — a capped item
- * must not end with the child still not knowing how the story came out.
- */
-export const moveOnCue = (
-  item: StoryTalkItem,
-  next: StoryTalkItem | null,
-  opts: StoryTalkCueOptions = {},
-): string => {
-  const closeLine = `The answer was ${item.answer}. `;
-  if (!next) {
-    return (
-      `[ST_MOVE] Say exactly: "Good try! ${closeLine}Stories take practice — we will listen to another one soon." `
-      + `Then stop — the activity is over.`
-    );
-  }
-  const how = opts.howToPlay ? howToPlayFor(next) : '';
-  return (
-    `[ST_MOVE] Stop correcting "${item.id}". Say exactly: `
-    + `"Good try! ${closeLine}Here comes the next story. ${how}${askFor(next)}" `
-    + `${judgingContract(next)}`
-  );
-};
-
-export const completeCue = (): string =>
-  `[ST_COMPLETE] Say exactly: "What wonderful listening today! You heard every story and told me all the answers. See you next time!" Then stop — the activity is over.`;
-
-/**
- * Tap-to-hear — the "hear it again" channel, which for a listening task is the
- * STIMULUS itself: the whole story re-read, then the question. Re-presenting the
- * stimulus is not a leak even where the answer is inside it (the child still has
- * to pick which of the story's things answers THIS question) — it is what a
- * teacher does when a five-year-old asks. What it must never become is a hint
- * ladder narrowing toward the answer (cvc-speller's `[ISOLATE_VOWEL]` was an
- * answer leak on demand). Never withdrawn by band or tier.
- */
-export const pronounceCue = (item: StoryTalkItem): string =>
-  `[ST_HEAR] The learner asked to hear the story again. Say ONLY this, warmly and slowly, then wait: "${askFor(item)}" `
-  + `Do not treat anything you just heard as an answer, add nothing, give no clue about which part matters, and never say the answer. `
-  + `Never read bracket tags aloud.`;
-
-/**
- * Runtime state pushed through the context channel — STIMULUS-SIDE ONLY and
- * answer-free by construction. It carries the QUESTION rather than the story:
- * the question is gated answer-free, while the story holds the answer verbatim
- * for two of three modes, and a state block the model decides to narrate is
- * exactly how item 21 leaked an answer in production.
- */
-export const stimulusFor = (item: StoryTalkItem): string => ensureQuestion(item.question);
-
-// ── The exported cue surface — ONE source for component, harness and tests ──
-
-export const storyTalkPackBase = (items: StoryTalkItem[]): JudgedCueSurface<StoryTalkItem> => ({
-  primitiveType: 'story-talk',
-  activityLine: 'live direct instruction listening-comprehension story practice',
-  items,
-  itemCue,
-  moveOnCue,
-  completeCue,
-  pronounceCue,
-  contextFor: (item) => ({
-    challengeType: item.mode,
-    stimulus: stimulusFor(item),
-  }),
-});
 
 // ── Harness answer material — what a right and a wrong child sound like ─────
 
@@ -545,3 +364,42 @@ export const storyTalkHarnessAnswers = (item: StoryTalkItem): StoryTalkHarnessAn
   // still governs everything around it.
   leakExemptSpan: ANSWER_STATED_IN_STORY.has(item.mode) ? item.story : undefined,
 });
+
+// ── The live tutor's workspace (boss: `storyTalk.boss.ts`) ─────────────────────────────────────────────────────
+
+/** The known wrong answers, per mode (`storyTalkSpokenMisses`). */
+export type StoryTalkMiss = 'other_story_thing' | 'event_not_feeling' | 'other_feeling' | 'what_not_why';
+
+/** The spoken key: the answer word, with the mode's right answer that does not look right and its signature error. */
+export function storyTalkKey(item: StoryTalkItem): SpokenKey {
+  const accept = item.mode === 'who_what_where'
+    ? `The word inside a little phrase ("the ${item.answer}", "it was the ${item.answer}") is right.`
+    : item.mode === 'feeling_check'
+      ? `A fair word for the same feeling is right (unhappy for sad, afraid for scared, glad for happy, cross for angry).`
+      : `The cause said as a whole reason ("because of the ${item.answer}") is right, and better than the word alone.`;
+  const wrong = item.mode === 'who_what_where'
+    ? 'Another thing or person from the story is not it, however confidently it comes; the question said back is not an answer.'
+    : item.mode === 'feeling_check'
+      ? 'Saying what happened instead of how they felt is not it; a different feeling is wrong too.'
+      : 'Saying what happened when asked why is not it: the event repeated back is the miss.';
+  return { answer: item.answer, alsoAccept: [], acceptRule: accept, signatureError: wrong };
+}
+
+/** Concrete wrong answers for this story, most specific first. */
+export function storyTalkSpokenMisses(item: StoryTalkItem): KnownMiss[] {
+  const near = item.nearMissWord;
+  if (item.mode === 'feeling_check') {
+    return [
+      { id: 'event_not_feeling', pattern: `The story shows the feeling through what happened and never names it; the answer is the feeling "${item.answer}". The learner says what happened in the story instead of any feeling word.`, examples: [] },
+      ...(near ? [{ id: 'other_feeling', pattern: `The feeling is "${item.answer}". The learner names a different feeling, "${near}".`, examples: [near] }] : []),
+    ];
+  }
+  if (item.mode === 'why_because') {
+    return [{ id: 'what_not_why', pattern: `The question asks why; the cause is "${item.answer}". The learner says back what happened in the story, not the cause.`, examples: near ? [near] : [] }];
+  }
+  return near ? [{ id: 'other_story_thing', pattern: `The answer the story states is "${item.answer}". The learner names another thing, "${near}".`, examples: [near] }] : [];
+}
+
+/** A tap on the speaker: the story and the question again, never a clue. */
+export const hearStoryRequest = (item: StoryTalkItem) =>
+  `The learner tapped to hear the story again. Say only this, warmly and slowly, once: "${askFor(item)}" Give no clue about which part matters.`;

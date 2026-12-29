@@ -166,8 +166,9 @@ describe('the gate is asymmetric, in code', () => {
 describe('the bench drive', () => {
   // rhyme-studio's DI_PORTS row, this fixture's only port, was deleted when the family moved to the boss framework
   // (2026-10-20): its drive replayed scripted cues the tutor no longer receives. The fixture above stays as the key.
-  it('refuses a bench on a port with no fixture, by name', () => {
+  // story-talk, the last port, moved to its boss on 2026-12-29, so no port is left to bench.
+  it('refuses a family with no drive adapter, by name', () => {
     expect(() => buildDiDrivePlan('story-talk', {}, 'Kindergarten', { bench: true }))
-      .toThrow(/no bench fixture/);
+      .toThrow(/"story-talk" has no DI drive adapter/);
   });
 });

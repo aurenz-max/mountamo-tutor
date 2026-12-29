@@ -41,7 +41,7 @@ const NO_BOSS = [
   'hydraulics-lab', 'inheritance-lab', 'lever-lab', 'machine-profile', 'media-player',
   'microscope-viewer', 'molecule-viewer', 'moon-phases-lab', 'organism-card', 'paper-airplane-designer', 'passage-studio',
   'propulsion-timeline', 'protein-folder', 'pulley-system-builder', 'safety-lab', 'scale-comparator',
-  'shape-strength-tester', 'species-profile', 'story-talk', 'tape-diagram', 'vehicle-design-studio', 'wheel-axle-explorer',
+  'shape-strength-tester', 'species-profile', 'tape-diagram', 'vehicle-design-studio', 'wheel-axle-explorer',
 ];
 
 
