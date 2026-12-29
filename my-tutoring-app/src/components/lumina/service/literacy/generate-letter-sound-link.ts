@@ -14,7 +14,7 @@ import {
   type ChallengeTypeDoc,
 } from '../evalMode';
 import { buildRemediationPrompt } from '../generation/remediationPrompt';
-import { asksIndependentProduction, lettersNamedIn, LETTER_GROUPS as SHARED_LETTER_GROUPS, NEW_LETTERS, resolveObjectiveLetterGroup } from './letterGroups';
+import { asksIndependentProduction, lessonLetters, lettersNamedIn, lettersTitle, LETTER_GROUPS as SHARED_LETTER_GROUPS, NEW_LETTERS, resolveObjectiveLetterGroup } from './letterGroups';
 import { mulberry32, tierPick, tierPickFocus, type WordSpaceStamp } from '../wordSpace/pick';
 import { letterItemBeta, letterSpace } from '../wordSpace/letterSpaces';
 import {
@@ -599,6 +599,42 @@ export const generateLetterSoundLink = async (
   const countAsk = minChallenges === maxChallenges
     ? `exactly ${maxChallenges} challenges`
     : `${minChallenges}-${maxChallenges} challenges`;
+
+  // ── A lesson about one to five named letters asks for those letters only, once each, in code. Drawn from the group
+  //    instead, a letter S lesson asked for P, Z, V and B (2026-12-29).
+  const about = lessonLetters([ctx.objective?.text, topic, intent]);
+  if (about && !ctx.remediationFocus) {
+    const modes = (evalConstraint?.allowedTypes ?? ['see-hear', 'hear-see', 'keyword-match']) as LetterSoundMode[];
+    const used = new Set<string>(), named = new Set<string>(), shownAsWrong = new Set<string>();
+    const challenges: LetterSoundLinkChallenge[] = [];
+    about.forEach((t, i) => {
+      const mode = modes.map((_, k) => modes[(i + k) % modes.length]).find((m) => MODE_TARGETABLE[m](t));
+      if (!mode || !cumulativeLetters.includes(t)) return;
+      const w = pickDistractor(t, cumulativeLetters);
+      const ch = {
+        id: `ch${challenges.length + 1}`, mode, targetLetter: t, targetSound: LETTER_SOUNDS[t],
+        keywordWord: KEYWORD_MAP[t], keywordImage: KEYWORD_MAP[t],
+        options: mode === 'see-hear' ? [] : mode === 'hear-see'
+          ? [{ letter: t, isCorrect: true }, { letter: w, isCorrect: false }]
+          : [{ sound: KEYWORD_MAP[t], isCorrect: true }, { sound: KEYWORD_MAP[w], isCorrect: false }],
+        ...(SHARED_SOUND_MAP[t] ? { sharedSoundLetters: SHARED_SOUND_MAP[t] } : {}),
+      } as LetterSoundLinkChallenge;
+      ch.options = validateOptions(ch, cumulativeLetters, used, named, shownAsWrong);
+      used.add(t);
+      if (mode !== 'hear-see') named.add(t);
+      challenges.push(ch);
+    });
+    console.log(`[letter-sound-link] Lesson letters ${about.join(', ')}: ${challenges.map((c) => `${c.mode} ${c.targetLetter}`).join('; ') || 'none can be asked in this mode'}`);
+    if (challenges.length) {
+      const missing = about.filter((l) => !challenges.some((c) => c.targetLetter === l));
+      const result: LetterSoundLinkData = {
+        title: lettersTitle(challenges.map((c) => c.targetLetter)), letterGroup: letterGroup as 1 | 2 | 3 | 4, cumulativeLetters,
+        gradeLevel: gradeKey, challenges, ...(missing.length ? { unaskableLetters: missing } : {}),
+      };
+      if (supportTier) applyLetterSoundTier(result, supportTier, gradeKey);
+      return result;
+    }
+  }
 
   // ── Letter space (2026-10-13, service/wordSpace/letterSpaces.ts): with a support tier and no remediation
   //    focus, code picks which letters a session asks at the tier's difficulty (how much the letter's name

@@ -5,7 +5,7 @@ import { aiAllowed } from '../aiProvider/router';
 import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../spend/spendMeter';
 import { lessonPlanProblems, lineProblems, repairPlan, moveProblems, MAX_WORDS, PRAISE, type DirectorActivity, type DirectorMove, type LessonPlan } from './plan';
 import type { LessonStage } from './stage';
-import { noteVerdict } from './praise';
+import { asHeard, noteVerdict } from './praise';
 
 /**
  * The lesson director: the part of a Live lesson that decides. It plans the lesson once at the start (what to teach in each
@@ -186,7 +186,7 @@ export async function nextMove(req: MoveRequest, signal?: AbortSignal): Promise<
     activities: req.activities.map(a => (req.pickedWonder ? { id: a.id, title: a.title, content: a.content.slice(0, 600) } : { id: a.id, title: a.title })),
     onScreen: on ? { id: on.id, title: on.title, content: on.content } : null, waiting: req.waiting ?? null,
     ...(req.handTask ? { handTask: req.handTask } : {}), ...(req.choices?.length ? { choices: req.choices } : {}),
-    recent: req.recent.slice(-8), ...(req.pickedWonder ? { pickedWonder: req.pickedWonder } : { childSaid: req.said }) });
+    recent: req.recent.slice(-8), ...(req.pickedWonder ? { pickedWonder: req.pickedWonder } : { childSaid: asHeard(req.said) }) });
   const problems = (a: unknown) => [...moveProblems(a, req.activities, !!req.waiting),
     ...(req.handTask && PRAISE.test(String((a as { say?: unknown })?.say ?? '')) ? ['handTask is done by hand: do not say their words are right, invite them to do it'] : []),
     ...(req.handTask && answersForThem(String((a as { say?: unknown })?.say ?? ''), req.handTask) ? ['say tells the child which one to tap: say handTask again instead, with everything they choose between'] : []),
@@ -206,7 +206,9 @@ in a lesson. So the reply must make the verdict plain in its first words:
   "Not quite", then tell them the answer kindly, as something to know. Unclear, off the subject or silence: a kind word, then the answer.
 - how is true: they had already got the answer right, and were asked how they knew. Anything they say is fine: start with "Yes" and name one thing they
   did, from their own words. For "I don't know", silence or something else entirely, start with "That's okay" and say what they got right ("That's okay! You made five."), never how they did it, since they did not tell you. Never ask again.
-- Otherwise, you cannot tell what the child said, or what they said is not an answer to the question (a question, a story, "I like dogs"): no verdict; ask the question again in a few kind words.
+- When childSaid says the recording was listened to, that settles it: the right answer is right, and one that was something else is wrong
+  (a letter's name for its sound: "Not quite. That's its name! What sound does it make?").
+- Otherwise, you cannot tell what the child said, or it was a sound with no words, or what they said is not an answer to the question (a question, a story, "I like dogs"): no verdict; ask the question again in a few kind words.
 Judge the meaning, not the spelling of the transcript ("for" may be "four"). ${VOICE}`;
 
 const SPOKEN_DECL: FunctionDeclaration = {
@@ -235,7 +237,7 @@ export interface SpokenAnswerRequest {
  * (DialogueObserver → apply_tutor_verdict): the boss path is unchanged, only who wrote the words differs.
  */
 export async function replyToSpokenAnswer(req: SpokenAnswerRequest, signal?: AbortSignal): Promise<DirectorReply<{ line: string; stop?: boolean }>> {
-  const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), question: req.task, ...(req.expectedAnswer !== undefined ? { expectedAnswer: req.expectedAnswer } : {}), childSaid: req.heard, ...(req.last ? { last: true } : {}), ...(req.how ? { how: true } : {}) });
+  const start = JSON.stringify({ ...(req.gradeLevel ? { grade: req.gradeLevel } : {}), question: req.task, ...(req.expectedAnswer !== undefined ? { expectedAnswer: req.expectedAnswer } : {}), childSaid: asHeard(req.heard), ...(req.last ? { last: true } : {}), ...(req.how ? { how: true } : {}) });
   const problems = (a: unknown) => lineProblems((a as { line?: unknown })?.line, 'line', { question: req.last ? 'none' : 'any' });
   const reply = await run<{ line: string }>('DirectorSpoken', SPOKEN_RULES, start, SPOKEN_DECL, problems,
     process.env.LUMINA_DIRECTOR_MOVE_MODEL || 'fast', 10_000, signal);
@@ -269,7 +271,9 @@ the one thing Pip (the voice tutor) says now, which she says word for word. Show
   what to tap next, end by inviting that.
 - The note asks for something to be read aloud: say those words, shortened only if they are too long.
 - The activity has just opened: one short line that tells the child what to do first.
-- The child has stopped partway: one short, kind nudge toward what they are doing.
+- The child has stopped partway: one short, kind nudge toward what they are doing. When the note says what is on the board and when it is right, look for
+  yourself: with something there that does not belong, never cheer and never say to keep going. Say which one it is and why it does not fit, and
+  invite another try ("Dog starts with d. Which ones start like sun?"). Never name what does belong.
 - Everything is finished, or a note only reports a setting or a step that needs no words: "" (the lesson goes on by itself).
 At most ${NOTE_MAX_WORDS} words, fewer whenever that is enough: one or two short, warm sentences about the thing itself. Never talk
 about the app, the screen, sections, activities or buttons. Never ask the child to point at, find or say anything the notes do not say they can do
@@ -329,6 +333,8 @@ const READY_MAX_WORDS = 18;
 const READY_RULES = `A child of about five who cannot read has a task in front of them and has not answered yet. You write now what Pip (the voice tutor)
 will say the moment they answer, so she never keeps them waiting. The activity judges the answer; you only word both cases. She says the
 line word for word.
+- answer: the expected answer, or what is so on the board once the task is right. It is true, so take every fact from it, above all in right, and never
+  say another ("The shell that says aaa is on the board" for apple: "Yes! Apple starts with aaa!", never sss). Take the fact, not its wording: the child wants to hear the idea, never where a piece is ("is on the board").
 - right: said when they get it. Start with praise that fits ("Yes! Great job!"), then name what they got right in the task's own idea in a few
   words ("The bucket scoops the dirt!", never "You picked the right one"). Say only what is surely true from
   the task, answer and shown (what is on the board). For a true or false one, name the true fact shown gives ("An excavator rolls on tracks!"); when nothing

@@ -82,6 +82,10 @@ export interface TutorPrimitiveState {
     progression?: 'observer' | 'learner';
     pendingResponse?: { id: string; text: string };
     expectedAnswer?: string;
+    /** Under the lesson director only: what is so on the board once this task is right, for the lines written ahead. Pip never sees it. */
+    whenRight?: string;
+    /** The last item is solved: the activity only has to close. */
+    finishing?: boolean;
     objects: Array<{ id: string; label: string; selected: boolean; group?: string }>;
     demonstration: string[];
     /** Present when the primitive declares levers on this item. */

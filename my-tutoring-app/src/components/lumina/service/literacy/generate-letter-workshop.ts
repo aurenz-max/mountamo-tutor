@@ -3,6 +3,7 @@ import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../aiClient';
 import { resolveEvalModes, constrainChallengeTypeEnum, buildModeConstraintSection, type ChallengeTypeDoc } from '../evalMode';
 import { LETTER_WORKSHOP_MODES, isLetterWorkshopMode, type LetterWorkshopMode } from '../../primitives/visual-primitives/literacy/letterWorkshopModes';
+import { lessonLetters } from './letterGroups';
 import type { GenerationContext } from '../generation/generationContext';
 import type { LetterWorkshopData, LetterWorkshopChallenge } from '../../primitives/visual-primitives/literacy/LetterWorkshop';
 import { getLetterTemplate } from '../../primitives/visual-primitives/literacy/letterWorkshopGeometry';
@@ -73,6 +74,9 @@ export function resolveLetterWorkshopScope(ctx: GenerationContext): LetterWorksh
   const resolvedCase = letterCase ?? (constraints.length ? undefined : 'both');
   let letters = constraints[0];
   for (const other of constraints.slice(1)) letters = letters.filter(letter => other.some(candidate => candidate.toLowerCase() === letter.toLowerCase()));
+  // The planner's words may name another letter in passing ("write a big S": "a"); the objective and topic say which one it is.
+  const about = raw.letters === undefined ? lessonLetters([ctx.objective.text, ctx.topic, ctx.intent]) : null;
+  if (constraints.length && !letters.length && about) letters = about.flatMap(l => [l.toUpperCase(), l]);
   if (constraints.length && !letters.length) fail('letter constraints have no common targets.');
   if (!letters) {
     const pool = GROUPS[group ? group - 1 : /\b(alphabet|all (?:26 )?letters|vowels?|consonants?)\b/i.test(prose) ? 3 : 0];

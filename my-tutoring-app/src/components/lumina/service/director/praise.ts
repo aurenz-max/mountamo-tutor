@@ -25,3 +25,29 @@ export function noteVerdict(note: string): boolean | null {
 
 /** The words of a scripted cue ("[ST_ITEM] Say exactly: "..."", the old spoken packs): code wrote them, so no model rewrites them. */
 export const exactWords = (note: string): string | null => note.match(/^\s*\[[A-Z0-9_]+\]\s*Say exactly: "([^"]+)"/)?.[1]?.trim() || null;
+
+/**
+ * What the child said, for a tutor who writes Pip's reply. A hissed "sss" is written down as "S.", so a lone letter is one of two
+ * things and the transcript cannot tell which ("You named the letter S!" to a child who made the sound, 2026-12-28).
+ */
+export function asHeard(text: string): string {
+  const letters = text.match(/[a-z]+/gi) ?? [];
+  if (!letters.length || letters.some(l => !/^([a-z])\1*$/i.test(l) || l.toLowerCase() !== l[0].toLowerCase().repeat(l.length)) || new Set(letters.map(l => l[0].toLowerCase())).size !== 1) return text;
+  if (/^(i|a)\.?$/i.test(text.trim())) return text;
+  const l = text.match(/[a-z]/i)![0].toUpperCase();
+  return /listened to/.test(text) ? text : `${text} (one held sound or one letter, the transcript cannot tell which: it may be the sound the letter ${l} makes, or its name. Never say that they named the letter or that they made the sound)`;
+}
+
+/**
+ * The words a child asked to hear by tapping (every activity's "Say only this, once: ..."), or null when the text asks for none.
+ * Pip says them as they are: no model rewrites them and none is left out.
+ */
+export function hearLine(request: string): string | null {
+  const ask = /\b(?:Say|Read) (?:only|ONLY)\b/.exec(request);
+  const said = ask ? request.slice(ask.index) : /\bSay the word "[^"]+" once, very slowly/.exec(request)?.[0];
+  if (!said) return null;
+  // The line itself can hold quotes (Which starts like "sun"?): it runs to the last quote before the rules that may follow it.
+  const line = /^(?:Say|Read) (?:only|ONLY)\b[^":]*: "([\s\S]+?)"(?=\s*$|[.;]?\s*$|\s+[A-Z(\[])/.exec(said)?.[1] ?? /^(?:Say|Read) only (?:that|its|this|the) \w+, once: (.+?)\.?\s*$/.exec(said)?.[1]
+    ?? /^Say only the name of the letter ([A-Z])\b/.exec(said)?.[1] ?? /^Say (?:only )?the \w+ "([^"]+)"/.exec(said)?.[1];
+  return line?.replace(/^"|"$/g, '').trim() || null;
+}

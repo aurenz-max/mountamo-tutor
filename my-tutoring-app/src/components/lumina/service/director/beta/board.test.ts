@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { boardLines, waitingBoard } from './board';
+import { boardLines, tapLine, waitingBoard } from './board';
 
 describe('the board while an activity is made', () => {
   it('shows the lesson\'s thing with its parts, also when the topic names two things or is misspelled', () => {
@@ -26,5 +26,15 @@ describe('the board while an activity is made', () => {
     expect(lines[0].about).toBe(board.show === 'parts' ? board.parts[0] : '');
     expect(lines[2]).toMatchObject({ about: null, find: lines[0].about });
     for (const topic of ['Fairness', 'Counting to 5', 'Volcanoes']) expect(boardLines(waitingBoard(topic, []))[0].say).toBeTruthy();
+  });
+});
+
+describe('a letter lesson', () => {
+  const board = waitingBoard('Letter S and its sound /s/', ['Say the sound of S'], { wonders: [{ emoji: '✨', text: 'I wonder what /s/ sounds like?' }] });
+  it('opens on its letter with a picture that starts with it', () => {
+    expect(board).toEqual({ show: 'letters', letters: [{ letter: 's', word: 'sun', emoji: '☀️' }] });
+    expect(boardLines(board)[0].say).toBe('This is the letter S. It says /s/, like sun!');
+    expect(tapLine(board, 'S')).toBe('S says /s/.');
+    expect(tapLine(board, 'sun')).toBe('Sun! Sun starts with /s/.');
   });
 });

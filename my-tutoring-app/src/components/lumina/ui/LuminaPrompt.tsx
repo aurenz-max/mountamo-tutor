@@ -11,6 +11,8 @@
  */
 import * as React from 'react';
 import { cn } from '@/lib/utils';
+import { LuminaReadAloud } from './LuminaReadAloud';
+import { isSentence, promptText, SpokenPrompts } from './spokenPrompts';
 import { accentSoftBg, accentSoftBorder, type LuminaAccent } from './tokens';
 
 export interface LuminaPromptProps extends React.HTMLAttributes<HTMLDivElement> {
@@ -19,7 +21,18 @@ export interface LuminaPromptProps extends React.HTMLAttributes<HTMLDivElement> 
 }
 
 export const LuminaPrompt = React.forwardRef<HTMLDivElement, LuminaPromptProps>(
-  ({ className, accent, center, children, ...props }, ref) => (
+  ({ className, accent, center, children, ...props }, ref) => {
+    const say = React.useContext(SpokenPrompts), text = say ? promptText(children) : null;
+    // For a child who cannot read: the button that says it again. The words stay for a screen reader.
+    if (say && isSentence(text)) {
+      return (
+        <div ref={ref} className={cn('flex justify-center', className)} data-spoken-prompt="" {...props}>
+          <LuminaReadAloud size="lg" iconOnly aria-label="Hear it again" onClick={() => say(text)} />
+          <span className="sr-only">{children}</span>
+        </div>
+      );
+    }
+    return (
     <div
       ref={ref}
       className={cn(
@@ -32,6 +45,7 @@ export const LuminaPrompt = React.forwardRef<HTMLDivElement, LuminaPromptProps>(
     >
       <div className="text-slate-100 font-medium leading-relaxed">{children}</div>
     </div>
-  )
+    );
+  }
 );
 LuminaPrompt.displayName = 'LuminaPrompt';

@@ -116,6 +116,18 @@ export const smallestGroupContaining = (letter: string): LetterGroup | null => {
 // because the group was only ever read from `config.letterGroup`.
 // ============================================================================
 
+/** One letter as print names it: S, s or Ss. A and I are words too, so they count only where the phrase ends or goes on about the letter. */
+const LETTER = `(?:(?:${Array.from('BCDEFGHJKLMNOPQRSTUVWXYZ', (c) => `${c}${c.toLowerCase()}?`).join('|')}|[b-hj-z])(?![A-Za-z])`
+  + `|(?:Aa?|Ii?|a|i)(?=['"’”]|\\s*(?:$|[.,;:!?)/\\n]|(?:and|or|makes?|says|sounds?|is|has|with|in|on|from)\\b)))`;
+/** "letter S", "letters M, s and t", "trace uppercase B", "a big S"; then "the S sound", "S's sound". */
+const NAMED_IN_WORDS = new RegExp(
+  `\\b(?:[Ll]etters?|[Uu]pper-?case|[Ll]ower-?case|[Cc]apital|[Tt]race|[Tt]racing|[Bb]ig|[Ss]mall|[Ll]ittle)\\s+(?:(?:the|letters?|upper-?case|lower-?case|capital|big|small|little)\\s+)*`
+  + `['"‘“]?(${LETTER}(?:['"’”]?\\s*(?:,\\s*(?:and\\s+)?|/|&|\\band\\s|\\bor\\s)\\s*['"‘“]?${LETTER})*)`
+  + `|\\b([B-HJ-Zb-hj-z])(?:['’]s)?\\s+[Ss]ounds?\\b`, 'g');
+/** Sounds written as "/s/": the one letter in the slashes. */
+const soundsNamedIn = (text: string): string[] =>
+  Array.from(new Set(Array.from(text.toLowerCase().matchAll(/(?:^|[\s("'“])\/([a-z])\/(?![a-z/])/g), (m) => m[1])));
+
 /**
  * Letters an objective NAMES as a set: comma lists ("s, a, t, i, p, n"), a
  * quoted letter ('a'), or the expansion of "Group N". Deliberately NOT a loose
@@ -135,12 +147,41 @@ export const lettersNamedIn = (text: string): string[] => {
   // "SATPIN" names group 1 by its letters.
   for (const m of Array.from(t.matchAll(/\bsatpin\b/g))) hits.push({ at: m.index ?? 0, letters: [...NEW_LETTERS[1]] });
   for (const m of Array.from(t.matchAll(/['"‘“]([a-z])['"’”]/g))) hits.push({ at: m.index ?? 0, letters: [m[1]] });
+  // "Letter S and its sound", "the letters m and s", "uppercase S", "the S sound": one letter named in words. Unread, a
+  // letter S lesson was built on every letter there is and asked for P, Z, V and B (2026-12-29).
+  for (const m of Array.from(text.matchAll(NAMED_IN_WORDS))) {
+    const letters = (m[1] ?? m[2]).split(/\s*(?:,|\/|&|\band\b|\bor\b)\s*/).map((l) => l.replace(/[^A-Za-z]/g, '')).filter(Boolean);
+    hits.push({ at: m.index ?? 0, letters: letters.map((l) => l[0].toLowerCase()) });
+  }
   for (const m of Array.from(t.matchAll(/\bgroup\s*([1-4])\b/g))) hits.push({ at: m.index ?? 0, letters: [...LETTER_GROUPS[Number(m[1]) as LetterGroup]] });
   const found: string[] = [];
   for (const hit of hits.sort((a, b) => a.at - b.at)) {
     for (const l of hit.letters) if (/^[a-z]$/.test(l) && !found.includes(l)) found.push(l);
   }
   return found;
+};
+
+/**
+ * The one to five letters a lesson is ABOUT, or null when it names none, a whole group or a longer set. Texts come in order
+ * of authority (objective, then topic, then intent): the first that names letters decides, so an intent's contrast letter
+ * ("then compare it with M") never becomes the lesson. "/s/" counts only where no letter is named, as s.
+ */
+export const lessonLetters = (texts: ReadonlyArray<string | undefined | null>): string[] | null => {
+  const given = texts.filter((t): t is string => Boolean(t?.trim()));
+  if (given.some((t) => /\b(?:group\s*[1-4]|satpin)\b/i.test(t))) return null;
+  for (const read of [lettersNamedIn, soundsNamedIn]) {
+    for (const text of given) {
+      const letters = read(text);
+      if (letters.length) return letters.length <= 5 ? letters : null;
+    }
+  }
+  return null;
+};
+
+/** A title that says which letters: "The Letter S", "Letters S and M". */
+export const lettersTitle = (letters: readonly string[]): string => {
+  const caps = letters.map((l) => l.toUpperCase());
+  return caps.length === 1 ? `The Letter ${caps[0]}` : `Letters ${caps.slice(0, -1).join(', ')} and ${caps[caps.length - 1]}`;
 };
 
 /** The smallest cumulative group that contains every letter the text names. */
@@ -150,7 +191,8 @@ export const letterGroupFromText = (text: string): LetterGroup | null => {
     const g = Number(m[1]) as LetterGroup;
     if (!group || g > group) group = g;
   }
-  for (const letter of lettersNamedIn(text)) {
+  const named = lettersNamedIn(text);
+  for (const letter of named.length ? named : soundsNamedIn(text)) {
     const needed = smallestGroupContaining(letter);
     if (needed && (!group || needed > group)) group = needed;
   }

@@ -2,24 +2,33 @@
  * What is on the beta tutor's board when no activity is (Chris, 2026-12-28: "we should be able to pretty quickly get some
  * content up on the screen, why is that not happening?"). Chosen in code from what the lesson already says and Lumina's
  * drawing library, so it is up with Pip's first word and needs no model. In order: the lesson's thing with parts to tap,
- * things to count when the lesson counts, drawings of what the lesson talks about, and else the lesson's "I wonder" cards.
+ * the lesson's letters with a picture each, things to count when the lesson counts, drawings of what the lesson talks about, and else the lesson's "I wonder" cards.
  */
 import { thingWithParts, thingsNamed } from '../../../things/lessonThings';
 import type { DrawnThing } from '../../../things/things';
 import { partLine } from '../../../things/views';
+import { LETTER_KEYWORDS } from '../../../primitives/visual-primitives/literacy/letterSoundLinkDomain';
+import { lessonLetters } from '../../literacy/letterGroups';
 import { sceneForTopic, TEN_FRAME_SCENES } from '../../math/mathScenes';
 
 export type WaitingBoard =
+  | { show: 'letters'; letters: BoardLetter[] }
   | { show: 'parts'; thing: string; parts: string[] }
   | { show: 'count'; emoji: string; one: string; many: string; count: number }
   | { show: 'things'; things: { name: string; drawn: DrawnThing }[] }
   | { show: 'wonders'; wonders: { emoji: string; text: string }[] };
+
+/** A letter of the lesson, big and small, with a picture that starts with its sound when one reads plainly as its word. */
+export interface BoardLetter { letter: string; word?: string; emoji?: string }
 
 const COUNTS = /\b(count|counting|how many|number|numbers|numerals?|add|adding|addition|subtract|subtraction|ten frames?|teens?)\b/i;
 const MAX_THINGS = 3;
 
 export function waitingBoard(topic: string, objectives: readonly string[], brief: { wonders?: { emoji: string; text: string }[]; today?: string } = {}): WaitingBoard {
   const texts = [topic, ...objectives];
+  // A lesson on letters opens on the letters: a child who cannot read got cards of printed questions with "/s/" on them (2026-12-28).
+  const letters = lessonLetters([...objectives, topic]);
+  if (letters) return { show: 'letters', letters: letters.slice(0, MAX_THINGS).map(letter => { const k = LETTER_KEYWORDS[letter]; return { letter, ...(k?.namesItsPicture ? { word: k.word, emoji: k.emoji } : {}) }; }) };
   const parts = thingWithParts(topic, objectives);
   // A counting lesson about trucks is about counting: its board counts. An excavator lesson that counts wheels is not.
   if (COUNTS.test(topic) || (!parts && COUNTS.test(objectives.join(' ')))) {
@@ -56,6 +65,11 @@ export function boardLines(board: WaitingBoard): BoardLine[] {
     out.push(...board.parts.filter(p => !asked.has(p)).map(find => ({ say: `Can you find the ${find.toLowerCase()}?`, about: null, find })));
     return out;
   }
+  if (board.show === 'letters') {
+    const [first] = board.letters;
+    return [...board.letters.map(l => ({ say: `This is the letter ${l.letter.toUpperCase()}. It says /${l.letter}/${l.word ? `, like ${l.word}` : ''}!`, about: l.letter.toUpperCase() })),
+      { say: `Your turn! Tap the ${first.letter.toUpperCase()} and say its sound with me.`, about: null }];
+  }
   if (board.show === 'count') return [{ say: `Look at all these ${board.many}! Tap each one and count out loud with me.`, about: null }];
   if (board.show === 'things') {
     return board.things.length === 1 ? [{ say: `Look, ${aThing(board.things[0].name.replace(/s$/, ''))}! What do you notice about it?`, about: board.things[0].name }]
@@ -70,6 +84,10 @@ export const tellPart = (thing: string, part: string): string => partLine(thing,
 /** What Pip says when the child taps something on the board, or null where the board answers by itself (counting). */
 export function tapLine(board: WaitingBoard, name: string): string | null {
   if (board.show === 'parts') return tellPart(board.thing, name);
+  if (board.show === 'letters') {
+    const l = board.letters.find(x => x.word === name) ?? board.letters.find(x => x.letter.toUpperCase() === name);
+    return !l ? null : l.word === name ? `${name[0].toUpperCase()}${name.slice(1)}! ${name[0].toUpperCase()}${name.slice(1)} starts with /${l.letter}/.` : `${name} says /${l.letter}/.`;
+  }
   if (board.show === 'things') return `That's ${aThing(name.replace(/s$/, ''))}!`;
   return board.show === 'wonders' ? name : null;
 }
@@ -84,6 +102,7 @@ export const notFoundLine = (name: string, find: string): string => `That's the 
 export function boardWords(board: WaitingBoard): string {
   if (board.show === 'parts') return `A drawing of ${aThing(board.thing)} with parts to tap: ${board.parts.join(', ')}.`;
   if (board.show === 'count') return `${board.count} ${board.many} to tap and count out loud.`;
+  if (board.show === 'letters') return `Big letters to tap and hear: ${board.letters.map(l => `${l.letter.toUpperCase()}${l.word ? ` with a picture of ${aThing(l.word)}` : ''}`).join(', ')}.`;
   if (board.show === 'things') return `Drawings to tap: ${board.things.map(t => t.name).join(', ')}.`;
   return `Things to wonder about: ${board.wonders.map(w => w.text).join(' | ')}`.slice(0, 900);
 }

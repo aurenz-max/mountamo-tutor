@@ -14,14 +14,16 @@ import { WorkspacePin } from './workspacePin';
 import { SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
 
 const seam = vi.hoisted(() => ({ conversation: [] as any[], isAudioPlaying: false, directed: true, sent: [] as any[], sendText: (_t: string, _o?: any) => {} }));
+vi.mock('../../../utils/learnerClip', () => ({ latestLearnerClip: () => ({ base64: 'A'.repeat(80), ms: 900 }) }));
 vi.mock('@/contexts/LuminaAIContext', () => ({ useLuminaAIContext: () => ({ ...seam }) }));
 
-let asks: any[] = [], reply = (body: any): string => (body.last ? 'Not quite. It is four.' : 'Not quite. Look again.');
+let asks: any[] = [], hears: any[] = [], hearing: any = null, board: Partial<TeachingWorkspace> = {}, reply = (body: any): string => (body.last ? 'Not quite. It is four.' : 'Not quite. Look again.');
 beforeEach(() => {
   vi.useFakeTimers();
-  asks = []; seam.sent = []; seam.conversation = []; seam.isAudioPlaying = false;
+  asks = []; hears = []; hearing = null; board = {}; seam.sent = []; seam.conversation = []; seam.isAudioPlaying = false;
   vi.stubGlobal('fetch', vi.fn(async (_url: string, init: any) => {
     const body = JSON.parse(init.body);
+    if (_url.includes('spoken-hear') && hearing) { hears.push(body); return new Response(JSON.stringify(hearing), { status: 200 }); }
     if (body.kind !== 'spoken') return new Response('{}', { status: 500 });
     asks.push(body);
     return new Response(JSON.stringify({ result: { line: reply(body) } }), { status: 200 });
@@ -34,12 +36,12 @@ const built: TeachingItem = { id: 'frame', task: 'Make five.', response: 'gestur
   explain: { task: 'Tell me — how did you know there were five eggs?', expectedAnswer: 'I counted', ways: [{ id: 'counted', what: 'counted each' } as any] } };
 
 function mount(items: TeachingItem[]) {
-  let tapped: (r: string) => void = () => {};
+  let tapped: (r: string) => void = () => {}, tried: (w: string) => void = () => {};
   function Board() {
     const workspace = useRef<TeachingWorkspace | null>(null);
     const lesson = useTeachingWorkspace({ instanceId: 'b', primitiveId: 'test', items, workspace });
-    tapped = lesson.submitGestureResponse;
-    useLayoutEffect(() => { workspace.current = { objects: [], facts: {} }; });
+    tapped = lesson.submitGestureResponse; tried = lesson.noteTry;
+    useLayoutEffect(() => { workspace.current = { objects: [], facts: {}, ...board }; });
     return null;
   }
   const runtime = new LiveLessonRuntime('s');
@@ -52,7 +54,7 @@ function mount(items: TeachingItem[]) {
   const pass = async (ms: number) => { for (let t = 0; t < ms; t += 250) await act(async () => { await vi.advanceTimersByTimeAsync(250); draw(); }); };
   const say = async (text: string) => { await act(async () => {
     seam.conversation = [...seam.conversation, { role: 'user', content: text, timestamp: Date.now(), isAudio: true, streamId: Date.now(), transcriptFinished: true }]; draw(); }); };
-  return { runtime, pass, say, tap: (r: string) => act(() => tapped(r)), task: () => runtime.getSnapshot().task! };
+  return { runtime, pass, say, tap: (r: string) => act(() => tapped(r)), tryIt: (w: string) => act(() => tried(w)), task: () => runtime.getSnapshot().task! };
 }
 
 it('never answers Pip\'s own line, and "how did you know?" is over after one answer', async () => {
@@ -99,4 +101,44 @@ it('asks once more after silence, then closes the question; the last one ends th
   await h.pass(SPOKEN_SILENCE_MS + 14_000);
   expect(asks).toHaveLength(1);
   expect(h.runtime.getSnapshot().status).toBe('completed');
+});
+
+const sound: TeachingItem = { id: 's', task: 'What sound does this letter make?', response: 'speech', expectedAnswer: 'sss', checkResponse: () => null,
+  hear: { answers: ['sss'], letterSound: 's' }, misses: [{ id: 'letter_name', pattern: 'The learner says the letter name.' }] };
+const heard = (reading: string, what: string) => ({ miss: reading === 'correct' ? null : reading, reading, p: 0.9, accepted: true, reason: 'heard', ms: 300, heard: what, top: [] });
+
+// A hissed "sssss" was written down as "S." and Pip said "You named the letter S!"; a hummed "mmmm" was written down as nothing (2026-12-28).
+it('has the child\'s clip listened to before Pip replies to a sound', async () => {
+  hearing = heard('correct', 'sound_s');
+  const h = mount([sound, spoken('bees')]);
+  await h.say('S.');
+  await h.pass(3000);
+  expect(hears).toHaveLength(1);
+  expect(asks[0].heard).toBe('S. (the recording was listened to: it is the right answer)');
+});
+it('answers a sound with no words in it', async () => {
+  hearing = heard('other_sound', 'sound_m');
+  const h = mount([sound, spoken('bees')]);
+  await h.say('(a sound, no words)');
+  await h.pass(3000);
+  expect(asks[0].heard).toContain('it is not the answer, it was "sound m"');
+});
+it('does not wait long for a reading that never comes', async () => {
+  const h = mount([sound]);
+  await h.say('S.');
+  await h.pass(3500);
+  expect(asks).toHaveLength(1);
+});
+
+it('tells the tutor of a wrong pick at once, and what is on the board when the child stops', async () => {
+  board = { whenRight: 'The basket holds the sock.', facts: { shownWork: 'inTheBasket: nothing' } };
+  const h = mount([{ id: 'basket', task: 'Which starts like sun?', response: 'gesture', checkResponse: () => null }]);
+  await h.pass(250);
+  expect(h.task().workspace!.whenRight).toBe('The basket holds the sock.');
+  h.tryIt('dog');
+  expect(seam.sent.at(-1).text).toBe('The learner submitted "dog". The board checked it: not right. The task is still open.');
+  expect(h.task().phase).toBe('working');
+  board = { ...board, facts: { shownWork: 'inTheBasket: cloud' } };
+  await h.pass(7000);
+  expect(seam.sent.at(-1).text).toMatch(/stopped for 5 seconds.*inTheBasket: cloud.*It is right when: The basket holds the sock/);
 });

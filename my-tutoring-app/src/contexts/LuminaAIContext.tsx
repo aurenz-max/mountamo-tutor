@@ -19,6 +19,9 @@ import { PipSurfaceContext } from '@/components/lumina/pip/PipSurfaceContext';
 import { LiveRuntimeContext } from '@/components/lumina/components/live-activity/runtime/LiveRuntimeContext';
 import { runtimePacket } from '@/components/lumina/components/live-activity/runtime/runtimeTransport';
 import type { LiveLessonRuntime } from '@/components/lumina/components/live-activity/runtime/LiveLessonRuntime';
+import { hearLine } from '@/components/lumina/service/director/praise';
+import { WORDLESS_SOUND } from '@/components/lumina/components/live-activity/runtime/learnerUtterance';
+import { sayableSounds } from '@/components/lumina/primitives/visual-primitives/literacy/letterSoundLinkDomain';
 import { appendLearnerFrame, learnerTurnClosed, learnerTurnOpened } from '@/components/lumina/utils/learnerClip';
 import { TUTOR_NOT_ALLOWED_CODE, TUTOR_SIGN_IN_CODE, setHelpOff } from '@/components/lumina/utils/helpAvailability';
 import { onNewSignIn, tutorSignIn } from '@/components/lumina/utils/tutorSignIn';
@@ -640,7 +643,8 @@ export const LuminaAIProvider: React.FC<{
             ...prev,
             {
               role: 'user',
-              content: message.content,
+              // A held "mmmm" is a turn with no words in it: the spoken question on the board has the clip listened to.
+              content: message.unheard === true ? WORDLESS_SOUND : message.content,
               timestamp: Date.now(),
               isAudio: true,
               streamId,
@@ -1255,14 +1259,18 @@ export const LuminaAIProvider: React.FC<{
       return;
     }
     lastCueRef.current = { text, at: now };
-    if (!options?.say) passNote(text, options?.from);
-    else if (options.from) passNote(options.say, options.from, true);
+    // A tap to hear something asks for exact words. Under the director it went to the tutor as a note, one at a time, and most of the
+    // sounds a child tapped were never said (letter S lesson, 2026-12-28).
+    const heard = !options?.say && directedRef.current ? hearLine(text) : null;
+    const line = options?.say ?? heard ?? undefined, tapped = options?.tapped || Boolean(heard);
+    if (!line) passNote(text, options?.from);
+    else if (options?.from) passNote(line, options.from, true);
 
     if (!options?.silent) {
       // Pip's own line, sent for her to say, is nobody's answer. Read as the child's, her reply to an answer was itself an answer
       // to reply to: 150 lines in 108 seconds, and nothing the child said was ever judged (Chris, 2026-12-29).
-      const host = options?.author === 'host' || Boolean(options?.say) || (directedRef.current && Boolean(options?.from));
-      if (runtimeEnabledRef.current && !options?.say) activityEventRef.current?.(host
+      const host = options?.author === 'host' || Boolean(line) || (directedRef.current && Boolean(options?.from));
+      if (runtimeEnabledRef.current && !line) activityEventRef.current?.(host
         ? { type: 'runtime_host_text' } : { type: 'runtime_learner_text', text, finished: true });
       setAIMetrics(prev => ({
         ...prev,
@@ -1286,9 +1294,9 @@ export const LuminaAIProvider: React.FC<{
 
     socketRef.current.send(JSON.stringify({
       type: 'text',
-      content: text,
-      ...(options?.say ? { say: options.say } : {}),
-      ...(options?.tapped ? { tapped: true } : {}),
+      content: tapped ? sayableSounds(text) : text,
+      ...(line ? { say: sayableSounds(line) } : {}),
+      ...(tapped ? { tapped: true } : {}),
       interrupt: options?.interrupt ?? false,
       scripted: options?.scripted ?? false,
     }));
@@ -1404,7 +1412,7 @@ export const LuminaAIProvider: React.FC<{
       setActivePrimitiveData(context.primitive_data);
       lastContextSigRef.current = '';
     }
-    socket.send(JSON.stringify(message));
+    socket.send(JSON.stringify(typeof message.say === 'string' ? { ...message, say: sayableSounds(message.say) } : message));
   }, []);
 
   const value: LuminaAIContextType = {
