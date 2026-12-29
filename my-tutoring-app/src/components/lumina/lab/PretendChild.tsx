@@ -18,6 +18,7 @@ import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import { useLessonWorkspace } from '../components/live-activity/LessonWorkspace';
 import { LIVE_JOURNEYS, type DriverInput, type JourneyContext } from '../components/live-activity/liveJourneySpec';
 import type { RuntimeSnapshot } from '../components/live-activity/runtime/contract';
+import { setHarnessRhyme } from '../components/live-activity/harnessWords';
 
 type LogRow = Record<string, unknown> & { t: number; event: string };
 type Section = { instanceId: string; componentId?: string; data?: Record<string, any> };
@@ -104,6 +105,19 @@ export function PretendChild({ sections }: { sections: Section[] }) {
   const lastPipEnd = useRef(0);
   const planned = useRef<{ root: ParentNode; inputs: DriverInput[]; primitiveId: string; itemId: string } | null>(null);
 
+  // A real rhyme to say where an open spoken answer has no code-owned word (rhyme-studio production, collection).
+  // The lexicon is server-only, so the lab asks its dev route for the kindergarten rhymes once.
+  useEffect(() => {
+    let live = true;
+    void fetch('/api/lumina/lab/rhymes').then(r => (r.ok ? r.json() : {})).then((byWord: Record<string, string[]>) => {
+      if (!live) return;
+      setHarnessRhyme((word, used) => {
+        const skip = new Set(used.map(w => w.toLowerCase()));
+        return (byWord[word.trim().toLowerCase()] ?? []).find(w => !skip.has(w)) ?? null;
+      });
+    }).catch(() => {}).finally(() => { if (live) (window as { __pretendChildWords?: boolean }).__pretendChildWords = true; });
+    return () => { live = false; setHarnessRhyme(null); };
+  }, []);
   // Pip's voice: when a line starts and ends (the stand-in plays it for as long as she would take to say it).
   useEffect(() => {
     const playing = !!ai.isAudioPlaying;
