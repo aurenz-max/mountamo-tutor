@@ -5,7 +5,7 @@
  * A lesson whose things the library lacks shows code-drawn displays only (`displays.ts`, the kit's figures).
  */
 import { thingsNamed, thingsWithParts } from '../../../things/lessonThings';
-import { drawnThing } from '../../../things/things';
+import { drawnThing, drawnThingNamed } from '../../../things/things';
 import { viewedThing, type ThingView } from '../../../things/views';
 
 export interface LibraryThing {
@@ -35,6 +35,18 @@ export function libraryMenu(texts: readonly string[]): LibraryThing[] {
 export function libraryPicture(id: string): string | null {
   const whole = viewedThing(id)?.views.whole;
   return whole ? `/views/${whole.file}` : drawnThing(`:${id}`)?.src ?? null;
+}
+
+/**
+ * A thing we have not drawn, by its plain name ("sea otter"): shown as its stored picture, made and kept when there is none
+ * (`useStoredPicture`). Our drawing comes first, so a name we have drawn gives the drawing. An error when the name is not
+ * one plain thing a picture can show.
+ */
+export function storedPictureOf(name: string): { src: string } | { word: string } | { error: string } {
+  const word = name.trim().toLowerCase().replace(/^(?:a|an|the)\s+/, '');
+  if (!/^[a-z][a-z'-]*(?: [a-z'-]+){0,2}$/.test(word)) return { error: `pictureWord "${name}" must be the plain name of one real thing, 1-3 lowercase words ("sea otter")` };
+  const drawn = drawnThingNamed(word);
+  return drawn ? { src: libraryPicture(drawn.id) ?? drawn.src } : { word };
 }
 
 /** A diagram on a drawing's parts or inside view: the picture, and each named part's place on it (percent of the picture). */

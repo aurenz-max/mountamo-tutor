@@ -63,7 +63,7 @@ ${bounds.sections[0]}-${bounds.sections[1]} sections of ${bounds.perSection[0]}-
 ## Lesson shape
 Code drew these shapes for this run. Choose the one that best fits the topic and the job, and build the arc it describes. If none fits, choose "own" and describe your arc in plan_lesson.
 ${input.shapes.map((s) => `- ${s.id}: ${s.move} Fits: ${s.fits}. Opens with: ${s.opens.join(' or ')}.`).join('\n')}
-The shape sets how the lesson opens and moves; the outline sets what it covers. Code checks that the first block, or the block right after a hero image, is one the chosen shape opens with. ${input.library.length ? 'Start with a hero image (write_hero_image) of the drawing the lesson is about.' : 'There is no drawing of this topic in our library, so there is no hero image.'}
+The shape sets how the lesson opens and moves; the outline sets what it covers. Code checks that the first block, or the block right after a hero image, is one the chosen shape opens with. ${input.library.length ? 'Start with a hero image (write_hero_image) of the drawing the lesson is about.' : 'There is no drawing of this topic in our library: start with a hero image (write_hero_image) by pictureWord, the plain name of the one real thing the lesson is about, when there is one.'}
 ${input.templateHint ? `\n${input.templateHint}\n` : ''}
 ## Pictures
 A lesson that only tells is weaker than one that shows. Wherever seeing something would teach an idea, show it, and pick the kind of picture that shows it best:
@@ -72,7 +72,7 @@ A lesson that only tells is weaker than one that shows. Wherever seeing somethin
 ${displayPrompt(DEEP_DIVE_DISPLAYS)}
 3. A real thing (a machine, an animal, a plant, a body part): only a drawing from our library, never one of your own and never a painted one (the person who runs Lumina ruled this). ${input.library.length ? `The drawings this lesson can use:
 ${libraryMenuLines(input.library)}
-Use write_hero_image at the top, figureThing on a prose block about what one looks like, and write_diagram to label its parts (code places each label on the drawing; use the part names exactly as listed).` : 'Our library has no drawing of what this lesson is about: show it with the code-drawn displays above, and teach the rest in words.'}
+Use write_hero_image at the top, figureThing on a prose block about what one looks like, and write_diagram to label its parts (code places each label on the drawing; use the part names exactly as listed).` : 'Our library has no drawing of what this lesson is about.'} A real thing we have not drawn is shown by its stored picture: give its plain name (pictureWord on the hero, figureWord on a prose block, 1-3 words like "sea otter"); it is made and kept the first time. Only our drawings can have their parts labelled or lit, so a diagram needs a drawing listed here.
 
 ## Checks the student does (write_check)
 write_check builds a check from an answer surface and displays. Pick the surface by what the student should do with the idea:

@@ -9,7 +9,7 @@
  * runs in at this eval mode, and the structural and leak checks below.
  */
 
-import { libraryDiagram, libraryPicture, type LibraryThing } from './library';
+import { libraryDiagram, libraryPicture, storedPictureOf, type LibraryThing } from './library';
 import { SHOW_RULE, VIEW_RULE } from '../../pictures/look';
 import { displayErrors, displayIssues, displayParts, readDisplays, type Display, type DisplayCapability } from '../../agent-kit/displays';
 import { readDraft } from '../../agent-kit/itemLoop';
@@ -144,11 +144,12 @@ export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
   const modes = tierModes(ctx.evalMode);
   const things = (ctx.library ?? []).map(t => t.id), parted = (ctx.library ?? []).filter(t => t.parts.parts || t.parts.inside).map(t => t.id);
   const all: Array<[BlockType, FunctionDeclaration]> = [
-    ['hero-image', blockTool('write_hero_image', 'A drawing from our library that anchors attention on the topic. Display only.', {
-      thing: { type: Type.STRING, enum: things.length ? things : ['none'], description: 'The drawing, by its id under "Pictures".' },
+    ['hero-image', blockTool('write_hero_image', 'The picture that anchors attention on the topic: our drawing, or the stored picture of a thing we have not drawn. Display only.', {
+      ...(things.length ? { thing: { type: Type.STRING, enum: things, nullable: true, description: 'Our drawing, by its id under "Pictures".' } } : {}),
+      pictureWord: { type: Type.STRING, nullable: true, description: `Only when no drawing under "Pictures" is the thing: its plain name, 1-3 words ("sea otter", "volcano"). One real thing, never a scene, a diagram or a part.` },
       caption: S('One-sentence caption.'),
       altText: S('Accessible description of the picture.'),
-    }, ['thing', 'caption', 'altText'])],
+    }, ['caption', 'altText'])],
     ['key-facts', blockTool('write_key_facts', 'Flip cards: front shows an emoji and a teaser headline, back shows the fact. Display only.', {
       facts: {
         type: Type.ARRAY, description: '3-5 facts.',
@@ -161,6 +162,7 @@ export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
       reveal: { type: Type.BOOLEAN, nullable: true, description: 'Lines animate in on scroll; for a dramatic or climactic passage.' },
       insetFacts: { type: Type.ARRAY, nullable: true, description: 'Optional 3 takeaways shown in a card beside the text.', items: { type: Type.OBJECT, properties: { icon: S('Emoji'), text: S('Takeaway') }, required: ['icon', 'text'] } },
       ...(things.length ? { figureThing: { type: Type.STRING, enum: things, nullable: true, description: 'A drawing from our library beside the text, by its id under "Pictures", when this block is about what that thing looks like.' } } : {}),
+      figureWord: { type: Type.STRING, nullable: true, description: 'Only when no drawing under "Pictures" fits: the plain name of the one real thing this block is about (1-3 words); its stored picture sits beside the text.' },
       figureCaption: { type: Type.STRING, nullable: true, description: 'Caption for the figure.' },
     }, ['paragraphs'])],
     ['pull-quote', blockTool('write_pull_quote', 'One or two sentences that state the key insight of the blocks just before it, set large. Display only.', {
@@ -280,7 +282,8 @@ export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
     }, ['format', 'text', 'attribution', 'intro'])],
   ];
   // A picture of a thing is offered only when the library has one this lesson names.
-  const noPicture = (type: BlockType) => (type === 'hero-image' && !things.length) || (type === 'diagram' && !parted.length);
+  // Labelled parts need our own drawing's views; a hero can be the stored picture of a thing we have not drawn.
+  const noPicture = (type: BlockType) => type === 'diagram' && !parted.length;
   return all.filter(([type]) => !(ctx.preReader && PRE_READER_BLOCKED.has(type)) && !noPicture(type)).map(([, decl]) => decl);
 }
 
@@ -388,9 +391,17 @@ export function buildBlock(type: BlockType, args: Args, ctx: BlockContext): Deep
 
   switch (type) {
     case 'hero-image': {
-      const thing = str(args.thing), src = inMenu(thing) ? libraryPicture(thing) : null;
-      if (!src) return { error: `"${thing}" is not one of the drawings under "Pictures"` };
-      return { ...base, blockType: 'hero-image', imageBase64: src, caption: str(args.caption), altText: str(args.altText) } as HeroImageBlockData;
+      const thing = str(args.thing), word = str(args.pictureWord);
+      const hero = { ...base, blockType: 'hero-image' as const, caption: str(args.caption), altText: str(args.altText) };
+      if (thing && thing !== 'none') {
+        const src = inMenu(thing) ? libraryPicture(thing) : null;
+        if (!src) return { error: `"${thing}" is not one of the drawings under "Pictures"` };
+        return { ...hero, imageBase64: src } as HeroImageBlockData;
+      }
+      if (!word) return { error: 'give thing (a drawing under "Pictures") or pictureWord (the plain name of a thing we have not drawn)' };
+      const stored = storedPictureOf(word);
+      if ('error' in stored) return stored;
+      return { ...hero, imageBase64: 'src' in stored ? stored.src : '', ...('word' in stored ? { pictureWord: stored.word } : {}) } as HeroImageBlockData;
     }
     case 'key-facts': {
       const facts = objs(args.facts).map((f) => ({ icon: str(f.icon), headline: str(f.headline) || undefined, text: str(f.text) })).filter((f) => f.icon && f.text);
@@ -404,9 +415,12 @@ export function buildBlock(type: BlockType, args: Args, ctx: BlockContext): Deep
       const layout = str(args.layout);
       const figureThing = str(args.figureThing), figureSrc = figureThing ? (inMenu(figureThing) ? libraryPicture(figureThing) : null) : undefined;
       if (figureSrc === null) return { error: `figureThing "${figureThing}" is not one of the drawings under "Pictures"` };
+      const figureWord = !figureSrc && str(args.figureWord) ? storedPictureOf(str(args.figureWord)) : undefined;
+      if (figureWord && 'error' in figureWord) return figureWord;
+      const figureShown = figureSrc ? { imageBase64: figureSrc } : figureWord ? ('src' in figureWord ? { imageBase64: figureWord.src } : { imageBase64: '', pictureWord: figureWord.word }) : undefined;
       return {
         ...base, blockType: 'prose', paragraphs,
-        ...(figureSrc ? { figure: { imageBase64: figureSrc, caption: str(args.figureCaption), altText: str(args.figureCaption) || figureThing.replace(/-/g, ' '), placement: 'right' as const } } : {}),
+        ...(figureShown ? { figure: { ...figureShown, caption: str(args.figureCaption), altText: str(args.figureCaption) || (figureThing || str(args.figureWord)).replace(/-/g, ' '), placement: 'right' as const } } : {}),
         ...(inset.length && !ctx.preReader ? { insetFacts: { facts: inset, placement: 'right' as const } } : {}),
         ...(layout === 'masonry' || layout === 'columns' ? { layout } : {}),
         ...(args.reveal === true ? { reveal: true } : {}),
