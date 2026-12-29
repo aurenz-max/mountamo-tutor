@@ -22,9 +22,8 @@ import { lookAtDrawing } from '../../agent-kit/look';
 import { drawnShows, drawnSvg, isDrawn, pinKey, pinNames } from './drawn';
 import { withSpendTally, type SpendTally } from '../../spend/spendMeter';
 import { buildScopePromptSection } from '../../scopeContext';
-import { drawPicture } from '../../pictures/drawPicture';
 import { asPictureView } from '../../pictures/look';
-import { isPreReaderAudience, placeDiagramLabels } from '../generate-deep-dive';
+import { isPreReaderAudience } from '../generate-deep-dive';
 import { matchTemplate } from '../../../primitives/visual-primitives/core/deep-dive/composition-templates';
 import type { GenerationContext } from '../../generation/generationContext';
 import type {
@@ -43,6 +42,7 @@ import type {
 } from '../../../primitives/visual-primitives/core/deep-dive/types';
 import { blockIssues, blockTools, buildBlock, liftCommon, placement, PRE_READER_BLOCKED, sentenceLimit, TOOL_TO_BLOCK, type BlockContext } from './blocks';
 import { drawShapes, lessonChecks } from './lesson';
+import { libraryMenu } from './library';
 import { buildAgentSystemPrompt, lessonTools } from './agent-prompt';
 import { drawerMenu, generateDrawerBlock } from './drawers';
 import { buildDisplayBlock, displayMenu } from './displays';
@@ -121,33 +121,11 @@ const LAYOUTS = new Set<WrapperLayout>(['stack', 'grid_2col', 'reveal_progressiv
 
 // ── Images ───────────────────────────────────────────────────────────
 
-/** Start the block's image work in the background. Mutates the block when the image lands. */
-function startImages(block: DeepDiveBlock, args: Args, gradeLevel: string): Promise<boolean> | undefined {
-  if (!imagesOn()) return undefined;
-  if (block.blockType === 'hero-image') {
-    const b = block as HeroImageBlockData;
-    return drawPicture({ show: str(args.imagePrompt) })
-      .then((img) => { b.imageBase64 = img ?? ''; return true; });
-  }
-  if (block.blockType === 'diagram') {
-    const b = block as DiagramBlockData;
-    if (b.svg) return undefined;
-    return drawPicture({ show: str(args.imagePrompt), view: asPictureView(args.pictureView ?? 'parts') })
-      .then(async (img) => {
-        if (!img) return false;
-        b.imageBase64 = img;
-        if (b.interactionMode === 'explore') await placeDiagramLabels(img, b.labels);
-        return true;
-      });
-  }
-  if (block.blockType === 'prose' && str(args.figurePrompt)) {
-    const b = block as ProseBlockData;
-    return drawPicture({ show: str(args.figurePrompt) })
-      .then((img) => {
-        if (img) b.figure = { imageBase64: img, caption: str(args.figureCaption), altText: str(args.figureCaption) || 'Illustration', placement: 'right' };
-        return true;
-      });
-  }
+/**
+ * Pictures come from the drawing library and are in the block when it is written (`library.ts`): nothing is painted in the
+ * background any more (Chris, 2026-12-28: "image library only please").
+ */
+function startImages(_block: DeepDiveBlock, _args: Args, _gradeLevel: string): Promise<boolean> | undefined {
   return undefined;
 }
 
@@ -178,7 +156,7 @@ function embedDrawer(state: State, args: Args): { entry: Entry; index?: number; 
   const drawerId = str(args.id);
   if (!state.drawerIds.has(drawerId)) return { error: `"${drawerId}" is not a display this lesson can embed` };
   if (!str(args.intent)) return { error: 'intent is required: say what the display must show' };
-  const block: DrawerBlockData = { id: '', blockType: 'drawer', drawerId, spec: null, label: str(args.label) || drawerId, tutoringBrief: str(args.tutoringBrief), transitionCue: str(args.transitionCue), ...placement(args) };
+  const block: DrawerBlockData = { id: '', blockType: 'drawer', drawerId, spec: null, label: str(args.label) || drawerId, tutoringBrief: str(args.tutoringBrief), transitionCue: str(args.transitionCue), ...(str(args.pipSays) ? { pipSays: str(args.pipSays) } : {}), ...placement(args) };
   const entry: Entry = { uid: state.nextUid++, block };
   let failure: string | undefined;
   entry.ready = generateDrawerBlock({ drawerId, intent: str(args.intent), topic: state.topic, gradeLevel: state.gradeLevel, label: block.label })
@@ -209,7 +187,7 @@ const complete = (b: DeepDiveBlock) => (b.blockType === 'diagram' ? !imagesOn() 
 function useDisplay(state: State, args: Args): { entry: Entry; index?: number } | { error: string } {
   const template = state.displays.get(str(args.id));
   if (!template) return { error: `"${str(args.id)}" is not a built display for this lesson` };
-  const built = buildDisplayBlock(template, args.params, { id: '', label: str(args.label) || template.title, tutoringBrief: str(args.tutoringBrief), transitionCue: str(args.transitionCue), ...placement(args) });
+  const built = buildDisplayBlock(template, args.params, { id: '', label: str(args.label) || template.title, tutoringBrief: str(args.tutoringBrief), transitionCue: str(args.transitionCue), ...(str(args.pipSays) ? { pipSays: str(args.pipSays) } : {}), ...placement(args) });
   if ('error' in built) return built;
   const entry: Entry = { uid: state.nextUid++, block: built };
   if (args.replaceIndex !== undefined && args.replaceIndex !== null) {
@@ -301,14 +279,17 @@ async function authorLesson(gctx: GenerationContext, tally: SpendTally, trace: K
   const gradeNum = gctx.grade ? (/^k$/i.test(gctx.grade) ? 0 : Number(gctx.grade)) : undefined;
   const drawers = drawerMenu(preReader);
   const displays = displayMenu(gctx.topic, gctx.intent, preReader);
-  const ctx: BlockContext = { evalMode, preReader, grade: Number.isFinite(gradeNum) ? gradeNum : undefined, drawers: drawers.length > 0 };
+  const library = libraryMenu([gctx.topic, gctx.intent, gctx.title, gctx.objective?.text].filter((t): t is string => !!t?.trim()));
+  const ctx: BlockContext = { evalMode, preReader, grade: Number.isFinite(gradeNum) ? gradeNum : undefined, drawers: drawers.length > 0, library };
 
   const state: State = { ctx, gradeLevel, entries: [], nextUid: 1, topic: gctx.topic, intent: gctx.intent, drawerIds: new Set(drawers.map((d) => d.id)), displays: new Map(displays.map((d) => [d.id, d])), requests: 0 };
   let templateHint: string | undefined;
   if (raw.templateId) {
     const { template, promptHint } = matchTemplate(evalMode, raw.templateId);
     if (template.id === raw.templateId) {
-      state.requiredSequence = template.slots.map((s) => s.primitive).filter((t) => !(preReader && PRE_READER_BLOCKED.has(t)));
+      // A slot for a picture the library cannot give (a hero image or a diagram of a thing it lacks) is left out, as a pre-reader's reading slots are.
+      const offered = (t: BlockType) => (t !== 'hero-image' || library.length > 0) && (t !== 'diagram' || library.some((l) => l.parts.parts || l.parts.inside));
+      state.requiredSequence = template.slots.map((s) => s.primitive).filter((t) => !(preReader && PRE_READER_BLOCKED.has(t)) && offered(t));
       state.forcedLayout = template.wrapperLayout;
       templateHint = promptHint;
     }
@@ -321,7 +302,7 @@ async function authorLesson(gctx: GenerationContext, tally: SpendTally, trace: K
   const systemInstruction = buildAgentSystemPrompt({
     topic: gctx.topic, gradeLevel, intent: gctx.intent, evalMode, preReader, sentenceLimit: sentenceLimit(ctx.grade),
     scopeSection: buildScopePromptSection(gctx.scope), shapes, templateHint,
-    softDeadlineSeconds: Math.round(SOFT_DEADLINE_MS / 1000), drawers, displays,
+    softDeadlineSeconds: Math.round(SOFT_DEADLINE_MS / 1000), drawers, displays, library,
   });
   const tools = [...lessonTools(drawers, preReader, displays), ...blockTools(ctx)];
   const contents: Content[] = [{ role: 'user', parts: [{ text: 'Author the DeepDive now.' }] }];

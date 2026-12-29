@@ -398,6 +398,10 @@ const WonderWalkSurface = ({ data, className = '', runtimePlanItemId }: WonderWa
     if (stop) workspace.current = levers.publish(workspaceScene(data, stop, { pickedId, placed: placed(), whyShown, basketOf, track }));
   });
 
+  // One look for the whole stop: the drawings when the library has the scene and every picture, else all emoji.
+  const shownEmoji = stop ? [...(stop.sceneEmoji ?? []), ...(stop.options ?? []).map(o => o.emoji)].join(' ') : '';
+  const whichSet = useMemo(() => (shownEmoji ? drawnSet(shownEmoji.split(' ')) : null), [shownEmoji]);
+
   if (!stop) return null;
 
   const stateOf = (id: string) => (flash?.id === id ? (flash.ok ? 'correct' : 'incorrect') : pickedId === id && stopMatches(stop, id) ? 'correct' : 'idle');
@@ -487,7 +491,7 @@ const WonderWalkSurface = ({ data, className = '', runtimePlanItemId }: WonderWa
     );
   }
 
-  // ── A which-one stop: the scene and its pictures ──
+  // ── A which-one stop: the scene and its pictures, our library's drawings where it has every one of them ──
   return (
     <div className={`w-full max-w-3xl mx-auto ${className}`}>
       <LuminaCard className="mb-6 overflow-hidden">
@@ -495,7 +499,7 @@ const WonderWalkSurface = ({ data, className = '', runtimePlanItemId }: WonderWa
           <div data-pip-object="scene" className="relative w-full aspect-video bg-slate-900/60 flex items-center justify-center">
             {stop.sceneImage
               ? <img src={stop.sceneImage} alt="" className="w-full h-full object-cover" />
-              : <div aria-hidden className="flex gap-6 text-8xl select-none">{stop.sceneEmoji.map((e, i) => <span key={i}>{e}</span>)}</div>}
+              : <div aria-hidden className="flex gap-6 text-8xl select-none">{stop.sceneEmoji.map((e, i) => <span key={i}><LuminaDrawn set={whichSet} emoji={e} word={stop.sceneWords[i]} grow={2} /></span>)}</div>}
           </div>
         </LuminaCardContent>
       </LuminaCard>
@@ -514,7 +518,7 @@ const WonderWalkSurface = ({ data, className = '', runtimePlanItemId }: WonderWa
               className={`aspect-square rounded-3xl border-4 flex flex-col items-center justify-center gap-2 p-2 transition-transform
                 bg-slate-800/60 ${open ? 'cursor-pointer hover:scale-[1.03] active:scale-95' : 'cursor-default'} ${ring(option.id)}`}
             >
-              <span aria-hidden className="text-7xl sm:text-8xl leading-none select-none">{option.emoji}</span>
+              <span aria-hidden className="text-7xl sm:text-8xl leading-none select-none"><LuminaDrawn set={whichSet} emoji={option.emoji} word={option.word} /></span>
               <span className="text-sm text-slate-400">{option.word}</span>
             </button>
           ))}

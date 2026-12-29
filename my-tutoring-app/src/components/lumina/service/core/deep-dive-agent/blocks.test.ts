@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { libraryMenu } from './library';
 import { blockIssues, blockTools, buildBlock, liftCommon, visibleText, type BlockContext } from './blocks';
 import { drawShapes, lessonChecks } from './lesson';
 import { readerChoice, readVerdicts, studentView } from './review';
@@ -182,8 +183,8 @@ describe('deep-dive agent blocks', () => {
 });
 
 describe('deep-dive agent lesson checks', () => {
-  const facts = built(buildBlock('key-facts', { ...common, label: 'Facts', facts: [{ icon: '🌱', headline: 'Green power', text: 'Leaves catch sunlight.' }, { icon: '💧', headline: 'Thirsty', text: 'Roots drink water.' }, { icon: '🌬️', headline: 'Air food', text: 'Leaves take in air.' }] }, ctx));
-  const prose = built(buildBlock('prose', { ...common, label: 'Why', paragraphs: ['Leaves use sunlight to make sugar.'] }, ctx));
+  const facts = built(buildBlock('key-facts', { ...common, label: 'Facts', pipSays: 'Every part of a plant has a job to do.', facts: [{ icon: '🌱', headline: 'Green power', text: 'Leaves catch sunlight.' }, { icon: '💧', headline: 'Thirsty', text: 'Roots drink water.' }, { icon: '🌬️', headline: 'Air food', text: 'Leaves take in air.' }] }, ctx));
+  const prose = built(buildBlock('prose', { ...common, label: 'Why', pipSays: 'A leaf is a little kitchen that cooks with light.', paragraphs: ['Leaves use sunlight to make sugar.'] }, ctx));
   const quiz = (a: string) => built(mc(a, ['the roots', 'the stem', 'the flower']));
 
   it('requires the level\'s evaluable count and forbids two adjacent blocks of a type', () => {
@@ -191,6 +192,16 @@ describe('deep-dive agent lesson checks', () => {
     expect(r.blocking.join()).toMatch(/both multiple-choice/);
     const few = lessonChecks({ ctx, planned: true, blocks: [facts, prose, quiz('the leaves'), facts, prose] });
     expect(few.blocking.join()).toMatch(/needs at least 3/);
+  });
+
+  it('needs Pip\'s own words on every block that teaches', () => {
+    const silent = { ...prose, pipSays: undefined } as DeepDiveBlock;
+    expect(blockIssues(silent, ctx).blocking.join()).toMatch(/pipSays is missing/);
+    const reads = { ...prose, pipSays: 'Leaves use sunlight to make sugar.' } as DeepDiveBlock;
+    expect(blockIssues(reads, ctx).blocking.join()).toMatch(/reads the block/);
+    const long = { ...prose, pipSays: 'word '.repeat(31) } as DeepDiveBlock;
+    expect(blockIssues(long, ctx).blocking.join()).toMatch(/31 words/);
+    expect(blockIssues(prose, ctx).blocking.join()).not.toMatch(/pipSays/);
   });
 
   describe('outline coverage', () => {
@@ -237,7 +248,8 @@ describe('deep-dive agent lesson checks', () => {
 
   it('lets a hero image sit above any shape\'s opening, and still checks the block after it', () => {
     const offered = drawShapes(() => 0.99, 9);
-    const hero = built(buildBlock('hero-image', { ...common, label: 'Otters', imagePrompt: 'A sea otter floating on its back.', caption: 'A sea otter.', altText: 'A sea otter floating.' }, ctx));
+    const withOtter = { ...ctx, library: libraryMenu(['Excavators']) };
+    const hero = built(buildBlock('hero-image', { ...common, label: 'Diggers', thing: withOtter.library[0]?.id ?? 'none', caption: 'A sea otter.', altText: 'A sea otter floating.' }, withOtter));
     const opens = (blocks: DeepDiveBlock[]) => lessonChecks({ ctx, planned: true, blocks, shape: 'story-first', offered }).blocking.join();
     expect(opens([hero, prose])).not.toMatch(/shape opens with/);
     expect(opens([hero, facts])).toMatch(/story-first shape opens with .*the lesson opens with key-facts/);

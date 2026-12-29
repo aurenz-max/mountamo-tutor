@@ -9,13 +9,14 @@
  * runs in at this eval mode, and the structural and leak checks below.
  */
 
+import { libraryDiagram, libraryPicture, type LibraryThing } from './library';
 import { SHOW_RULE, VIEW_RULE } from '../../pictures/look';
 import { displayErrors, displayIssues, displayParts, readDisplays, type Display, type DisplayCapability } from '../../agent-kit/displays';
 import { readDraft } from '../../agent-kit/itemLoop';
 import { itemErrors, shortcutChecks } from '../../agent-kit/surfaces';
 import { chartAxis, chartDataError, optionsTooClose } from '../../insets/chartView';
 import { viewBoxOf } from '../../../primitives/visual-primitives/core/deep-dive/blocks/drawnDiagram';
-import { visibleStrings, visibleText } from '../../../primitives/visual-primitives/core/deep-dive/deepDiveWorkspace';
+import { isEvaluableBlock, visibleStrings, visibleText } from '../../../primitives/visual-primitives/core/deep-dive/deepDiveWorkspace';
 import { Type, type FunctionDeclaration, type Schema } from '../../aiProvider/aiTypes';
 import { shuffleIndexedChoices } from '../../../utils/choiceOrder';
 import { hasMath, mathIssues, splitMath } from '../../../utils/mathText';
@@ -58,6 +59,8 @@ export interface BlockContext {
   grade?: number;
   /** True when this audience has drawers to embed (drawerMenu is not empty). */
   drawers?: boolean;
+  /** The library drawings this lesson names (`library.ts`): the only pictures of things a deep dive shows. */
+  library?: LibraryThing[];
 }
 
 const hardTier = (m?: string) => m === 'apply' || m === 'analyze';
@@ -75,13 +78,8 @@ export function tierModes(evalMode?: string) {
 
 export const PRE_READER_BLOCKED = new Set<BlockType>(['fill-in-blank', 'data-table', 'timeline', 'compare-contrast', 'perspectives', 'hypothesis-lab', 'chart', 'definition', 'passage', 'misconception']);
 
-/**
- * Pictures a pre-reader never gets: the image model's paintings and the author's own drawings. A thing in our drawing library
- * gets the walk instead (`walk.ts`); any other lesson shows only code-drawn displays (Chris, 2026-12-28: "it looks like slop,
- * image library only please", of an author's drawing that mixed a backhoe and an excavator into one machine).
- */
-export const PRE_READER_NO_MADE_PICTURES = new Set<BlockType>(['hero-image', 'diagram']);
-const NO_MADE_PICTURES = 'pre-readers see only drawings from our library or code-drawn displays: no painted picture and no drawing of your own';
+/** Chris, 2026-12-28: "image library only please" (an author's drawing had mixed a backhoe and an excavator into one machine). */
+const NO_MADE_PICTURES = 'a deep dive shows only drawings from our library or code-drawn displays: no painted picture and no drawing of your own';
 
 /** Longest passage the student reads in one block, in words, by grade. */
 export const passageLimit = (grade?: number) => (grade === undefined ? 300 : grade <= 3 ? 120 : grade <= 5 ? 200 : 300);
@@ -115,6 +113,7 @@ const COMMON: Record<string, Schema> = {
   label: S('Short section heading shown above the block. Never names the answer to a check.'),
   tutoringBrief: S('One sentence: what the tutor says or does while the student is on this block.'),
   transitionCue: S('One short sentence linking this block to the next.'),
+  pipSays: { type: Type.STRING, nullable: true, description: 'On a block that teaches (not a check): the exact words Pip says out loud while it is on screen, 1-2 short sentences (at most 30 words) of her own that teach its key idea and point at what is shown. Never read its text out. The lesson moves on when she has said it.' },
   replaceIndex: { type: Type.INTEGER, nullable: true, description: 'Omit to append. Set to a 0-based index to replace that block in place.' },
   ...SECTION_FIELDS,
 };
@@ -143,12 +142,13 @@ const NEEDS_SHOWS = 'a drawing needs shows: one sentence on what it must make vi
 /** Function declarations for the block tools, filtered to what this audience can use. */
 export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
   const modes = tierModes(ctx.evalMode);
+  const things = (ctx.library ?? []).map(t => t.id), parted = (ctx.library ?? []).filter(t => t.parts.parts || t.parts.inside).map(t => t.id);
   const all: Array<[BlockType, FunctionDeclaration]> = [
-    ['hero-image', blockTool('write_hero_image', 'An illustration that anchors attention on the topic. Display only. The image renders in the background.', {
-      imagePrompt: S(SHOW_RULE),
+    ['hero-image', blockTool('write_hero_image', 'A drawing from our library that anchors attention on the topic. Display only.', {
+      thing: { type: Type.STRING, enum: things.length ? things : ['none'], description: 'The drawing, by its id under "Pictures".' },
       caption: S('One-sentence caption.'),
-      altText: S('Accessible description of the image.'),
-    }, ['imagePrompt', 'caption', 'altText'])],
+      altText: S('Accessible description of the picture.'),
+    }, ['thing', 'caption', 'altText'])],
     ['key-facts', blockTool('write_key_facts', 'Flip cards: front shows an emoji and a teaser headline, back shows the fact. Display only.', {
       facts: {
         type: Type.ARRAY, description: '3-5 facts.',
@@ -160,7 +160,7 @@ export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
       layout: { type: Type.STRING, enum: ['flow', 'masonry', 'columns'], nullable: true, description: 'flow (default); masonry = each short paragraph becomes a card (3-4+ one-to-two-sentence paragraphs); columns = newspaper columns for longer text.' },
       reveal: { type: Type.BOOLEAN, nullable: true, description: 'Lines animate in on scroll; for a dramatic or climactic passage.' },
       insetFacts: { type: Type.ARRAY, nullable: true, description: 'Optional 3 takeaways shown in a card beside the text.', items: { type: Type.OBJECT, properties: { icon: S('Emoji'), text: S('Takeaway') }, required: ['icon', 'text'] } },
-      figurePrompt: { type: Type.STRING, nullable: true, description: 'Painted illustration from the image model. Use it when this block is about what a real thing looks like (an animal, a place, a moment); use write_figure for structure or motion.' },
+      ...(things.length ? { figureThing: { type: Type.STRING, enum: things, nullable: true, description: 'A drawing from our library beside the text, by its id under "Pictures", when this block is about what that thing looks like.' } } : {}),
       figureCaption: { type: Type.STRING, nullable: true, description: 'Caption for the figure.' },
     }, ['paragraphs'])],
     ['pull-quote', blockTool('write_pull_quote', 'One or two sentences that state the key insight of the blocks just before it, set large. Display only.', {
@@ -192,23 +192,19 @@ export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
       itemA: { type: Type.OBJECT, properties: { title: S('Item A'), points: strings('3-4 points') }, required: ['title', 'points'] },
       itemB: { type: Type.OBJECT, properties: { title: S('Item B'), points: strings('3-4 points') }, required: ['title', 'points'] },
     }, ['itemA', 'itemB'])],
-    ['diagram', blockTool('write_diagram', `A picture with 4-6 labelled parts, for when how parts sit together IS the idea. ${modes.diagramLabel ? 'At this level the student drags the labels onto the picture (evaluable).' : 'At this level numbered pins sit on the parts and the student taps them to read (display).'} Use svg when a clean textbook schematic would teach it better than a photo (a cut-away, a circuit, how parts connect). Use imagePrompt when your drawing would only be a poor likeness of a real thing (an animal's body, the rooms of a real house).`, {
-      svg: { type: Type.STRING, nullable: true, description: `Your drawing: one complete <svg viewBox='0 0 400 300'>...</svg> on a white page, flat shapes, each part clearly separate and a different shape or color. A label marks one place: where a part repeats (petals, legs), draw one copy in full color and the others faded gray, so a student can only mean that one. No scripts or outside images. Do not write any part's name in it; the pins carry the names.` },
-      shows: SHOWS_FIELD,
-      imagePrompt: { type: Type.STRING, nullable: true, description: `Only when you do not give svg: the picture for the image model, its parts well apart from each other. ${SHOW_RULE}` },
-      pictureView: { type: Type.STRING, enum: ['parts', 'inside'], nullable: true, description: `Only with imagePrompt. ${VIEW_RULE}` },
+    ['diagram', blockTool('write_diagram', `One of our library drawings with 4-6 of its parts labelled, for when how parts sit together IS the idea. ${modes.diagramLabel ? 'At this level the student drags the labels onto the picture (evaluable).' : 'At this level numbered pins sit on the parts and the student taps them to read (display).'} Code places every label from the drawing's own parts.`, {
+      thing: { type: Type.STRING, enum: parted.length ? parted : ['none'], description: 'The drawing, by its id under "Pictures" (one that lists parts).' },
+      view: { type: Type.STRING, enum: ['parts', 'inside'], description: 'parts: the outside parts; inside: how it works inside (only where the drawing lists Inside).' },
       caption: S('Caption.'),
       altText: S('Accessible description.'),
       learningObjective: S('What the student should understand from the diagram.'),
-      labels: { type: Type.ARRAY, description: '4-6 labels.', items: { type: Type.OBJECT, properties: { text: S('Part name.'), description: S('What it is and why it matters, 1-2 sentences.'), x: { type: Type.NUMBER, nullable: true, description: 'With svg: the center of this part, in viewBox units.' }, y: { type: Type.NUMBER, nullable: true, description: 'With svg: the center of this part, in viewBox units.' } }, required: ['text', 'description'] } },
-    }, ['caption', 'altText', 'learningObjective', 'labels'])],
-    ['figure', blockTool('write_figure', 'A picture that teaches an idea with no labels to tap: how something moves, what it looks like, a before and after, a cut-away, or a code-drawn display. Display only. Give display when one of the code-drawn displays can show it; otherwise draw it with svg and you get a screenshot back to check it.', {
-      display: { type: Type.STRING, nullable: true, description: 'A code-drawn display as JSON text, from the list under "Pictures". You write the values and code draws it.' },
-      svg: { type: Type.STRING, nullable: true, description: `Only when no code-drawn display fits: one complete <svg viewBox='0 0 400 300'>...</svg> on a white page: flat shapes, clear at a glance, no scripts or outside images. Short labels are fine, as long as none of them answers a check below it.` },
-      shows: SHOWS_FIELD,
+      labels: { type: Type.ARRAY, description: '4-6 labels.', items: { type: Type.OBJECT, properties: { text: S('A part name exactly as the drawing lists it.'), description: S('What it is and why it matters, 1-2 sentences.') }, required: ['text', 'description'] } },
+    }, ['thing', 'view', 'caption', 'altText', 'learningObjective', 'labels'])],
+    ['figure', blockTool('write_figure', 'A code-drawn display that teaches an idea with no labels to tap (a flow, a map, a cell, a zoom, a food web and the others under "Pictures"). Display only.', {
+      display: S('A code-drawn display as JSON text, from the list under "Pictures". You write the values and code draws it.'),
       caption: S('One sentence on what to notice.'),
       altText: S('What the picture shows, in a sentence or two. The tutor reads this, so name what is drawn.'),
-    }, ['caption', 'altText'])],
+    }, ['display', 'caption', 'altText'])],
     ['mini-sim', blockTool('write_mini_sim', 'A "what if" experiment (evaluable): the student predicts first, then moves ONE control and sees each state.', {
       scenario: S('The setup, 2-3 sentences.'),
       controlType: { type: Type.STRING, enum: ['toggle', 'slider'] },
@@ -283,7 +279,9 @@ export function blockTools(ctx: BlockContext): FunctionDeclaration[] {
       intro: S('One sentence above the text: what to read it for. Never the answer to a check.'),
     }, ['format', 'text', 'attribution', 'intro'])],
   ];
-  return all.filter(([type]) => !(ctx.preReader && (PRE_READER_BLOCKED.has(type) || PRE_READER_NO_MADE_PICTURES.has(type)))).map(([, decl]) => decl);
+  // A picture of a thing is offered only when the library has one this lesson names.
+  const noPicture = (type: BlockType) => (type === 'hero-image' && !things.length) || (type === 'diagram' && !parted.length);
+  return all.filter(([type]) => !(ctx.preReader && PRE_READER_BLOCKED.has(type)) && !noPicture(type)).map(([, decl]) => decl);
 }
 
 export const TOOL_TO_BLOCK: Record<string, BlockType> = {
@@ -382,15 +380,18 @@ function buildChoice(raw: Args | undefined, seed: string): Choice | { error: str
 /** The block, or an error the agent must fix before the block exists. Images are filled in later. */
 export function buildBlock(type: BlockType, args: Args, ctx: BlockContext): DeepDiveBlock | { error: string } {
   const modes = tierModes(ctx.evalMode);
-  const base = { id: '', label: str(args.label) || type, tutoringBrief: str(args.tutoringBrief), transitionCue: str(args.transitionCue), ...placement(args) };
+  const base = { id: '', label: str(args.label) || type, tutoringBrief: str(args.tutoringBrief), transitionCue: str(args.transitionCue), ...(str(args.pipSays) ? { pipSays: str(args.pipSays) } : {}), ...placement(args) };
   if (ctx.preReader && PRE_READER_BLOCKED.has(type)) return { error: `${type} needs reading; pre-readers cannot use it` };
-  if (ctx.preReader && PRE_READER_NO_MADE_PICTURES.has(type)) return { error: NO_MADE_PICTURES };
-  if (ctx.preReader && type === 'prose' && str(args.figurePrompt)) return { error: `${NO_MADE_PICTURES}; leave figurePrompt out` };
+  if (str(args.figurePrompt) || str(args.imagePrompt) || str(args.svg)) return { error: `${NO_MADE_PICTURES}; pick a drawing under "Pictures" or a code-drawn display` };
+  const inMenu = (id: string) => (ctx.library ?? []).some(t => t.id === id);
   const choiceOr = (raw: unknown, seed: string) => buildChoice(obj(raw), seed);
 
   switch (type) {
-    case 'hero-image':
-      return { ...base, blockType: 'hero-image', imageBase64: '', caption: str(args.caption), altText: str(args.altText) } as HeroImageBlockData;
+    case 'hero-image': {
+      const thing = str(args.thing), src = inMenu(thing) ? libraryPicture(thing) : null;
+      if (!src) return { error: `"${thing}" is not one of the drawings under "Pictures"` };
+      return { ...base, blockType: 'hero-image', imageBase64: src, caption: str(args.caption), altText: str(args.altText) } as HeroImageBlockData;
+    }
     case 'key-facts': {
       const facts = objs(args.facts).map((f) => ({ icon: str(f.icon), headline: str(f.headline) || undefined, text: str(f.text) })).filter((f) => f.icon && f.text);
       if (facts.length < 2) return { error: 'key facts need 3-5 facts with icon and text' };
@@ -401,8 +402,11 @@ export function buildBlock(type: BlockType, args: Args, ctx: BlockContext): Deep
       if (!paragraphs.length) return { error: 'prose needs at least one paragraph' };
       const inset = objs(args.insetFacts).map((f) => ({ icon: str(f.icon), text: str(f.text) })).filter((f) => f.icon && f.text);
       const layout = str(args.layout);
+      const figureThing = str(args.figureThing), figureSrc = figureThing ? (inMenu(figureThing) ? libraryPicture(figureThing) : null) : undefined;
+      if (figureSrc === null) return { error: `figureThing "${figureThing}" is not one of the drawings under "Pictures"` };
       return {
         ...base, blockType: 'prose', paragraphs,
+        ...(figureSrc ? { figure: { imageBase64: figureSrc, caption: str(args.figureCaption), altText: str(args.figureCaption) || figureThing.replace(/-/g, ' '), placement: 'right' as const } } : {}),
         ...(inset.length && !ctx.preReader ? { insetFacts: { facts: inset, placement: 'right' as const } } : {}),
         ...(layout === 'masonry' || layout === 'columns' ? { layout } : {}),
         ...(args.reveal === true ? { reveal: true } : {}),
@@ -482,27 +486,25 @@ export function buildBlock(type: BlockType, args: Args, ctx: BlockContext): Deep
     case 'diagram': {
       const labels = objs(args.labels).map((l, i) => ({ id: `label-${i}`, text: str(l.text), description: str(l.description) })).filter((l) => l.text);
       if (labels.length < 3) return { error: 'a diagram needs 4-6 labels' };
-      const svg = str(args.svg);
-      if (!svg === !str(args.imagePrompt)) return { error: 'give exactly one of svg (your drawing) or imagePrompt' };
-      const placed = svg ? placeDrawnLabels(svg, objs(args.labels), labels) : undefined;
-      if (placed && 'error' in placed) return placed;
-      if (svg && !str(args.shows)) return { error: NEEDS_SHOWS };
+      const thing = str(args.thing);
+      if (!inMenu(thing)) return { error: `"${thing}" is not one of the drawings under "Pictures"` };
+      const drawn = libraryDiagram(thing, str(args.view) === 'inside' ? 'inside' : 'parts', labels.map((l) => l.text));
+      if ('error' in drawn) return drawn;
       return {
-        ...base, blockType: 'diagram', imageBase64: '', caption: str(args.caption), altText: str(args.altText),
-        learningObjective: str(args.learningObjective), interactionMode: modes.diagramLabel ? 'label' : 'explore', labels: placed?.labels ?? labels,
-        ...(svg ? { svg, shows: str(args.shows) } : {}),
+        ...base, blockType: 'diagram', imageBase64: drawn.src, caption: str(args.caption), altText: str(args.altText),
+        learningObjective: str(args.learningObjective), interactionMode: modes.diagramLabel ? 'label' : 'explore',
+        labels: labels.map((l, i) => ({ ...l, position: drawn.places[i] })),
       } as DiagramBlockData;
     }
     case 'figure': {
       // A display written by the agent, or its own drawing when no display fits.
       const written = args.display ? readDisplays(args.display)[0] : undefined;
-      if (ctx.preReader && !written) return { error: `${NO_MADE_PICTURES}; give display, or leave the figure out` };
-      const display: Display = written ?? { kind: 'svg', svg: str(args.svg) };
-      const bad = written ? displayIssues([written], DEEP_DIVE_DISPLAYS) : displayErrors(display);
+      if (!written || written.kind === 'svg') return { error: `${NO_MADE_PICTURES}; give display, or leave the figure out` };
+      if ((written as { scene?: string }).scene) return { error: `${NO_MADE_PICTURES}; leave the system's scene out` };
+      const bad = displayIssues([written], DEEP_DIVE_DISPLAYS);
       if (bad.length) return { error: bad[0] };
       if (!str(args.altText)) return { error: 'a figure needs altText: what the picture shows, in words' };
-      if (!written && !str(args.shows)) return { error: NEEDS_SHOWS };
-      return { ...base, blockType: 'figure', display, caption: str(args.caption), altText: str(args.altText), ...(written ? {} : { shows: str(args.shows) }) } as FigureBlockData;
+      return { ...base, blockType: 'figure', display: written, caption: str(args.caption), altText: str(args.altText) } as FigureBlockData;
     }
     case 'mini-sim': {
       const controlType = str(args.controlType) === 'slider' ? 'slider' : 'toggle';
@@ -729,6 +731,18 @@ export function sentenceLimit(grade?: number): number | undefined {
 export function blockIssues(block: DeepDiveBlock, ctx: BlockContext): { blocking: string[]; advisory: string[] } {
   const blocking: string[] = [];
   const advisory: string[] = [];
+  // Pip teaches each section in her own words and the lesson moves on when she has (Chris, 2026-12-28: "she is not really walking
+  // through deep dive, im just clicking next"). A check is its own task.
+  if (!isEvaluableBlock(block)) {
+    const says = block.pipSays?.trim() ?? '';
+    if (!says) blocking.push('pipSays is missing: the words Pip says while this block is on screen');
+    else {
+      if (wordCount(says) > 30) blocking.push(`pipSays is ${wordCount(says)} words; at most 30`);
+      const shown = visibleText(block).toLowerCase().replace(/[^a-z0-9 ]+/g, ' ');
+      const sentences = says.split(/(?<=[.!?])\s+/).map((x) => x.toLowerCase().replace(/[^a-z0-9 ]+/g, ' ').trim()).filter((x) => wordCount(x) >= 6);
+      if (sentences.some((x) => shown.includes(x))) blocking.push('pipSays reads the block\'s text out; say it in Pip\'s own words');
+    }
+  }
   const choice = blockChoice(block);
   if (choice) {
     const right = choice.options[choice.correctIndex];
