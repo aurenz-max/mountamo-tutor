@@ -68,3 +68,65 @@ export interface CardAnswer {
   correct: boolean;
   attempt: number;
 }
+
+// ── The live tutor's workspace (boss: `flashcardDeck.boss.ts`) ─────────────────────────────────────────────────
+
+/** One card is one item: answer it by tapping one of its choices. */
+export interface FlashcardBossItem {
+  id: string;
+  card: FlashcardItem;
+  /** The choices in screen order; the card itself is among them. */
+  choices: FlashcardItem[];
+  preReader: boolean;
+}
+
+/** The cards that can be asked: at least one other card to choose from. */
+export function flashcardItems(deck: FlashcardItem[], preReader: boolean): FlashcardBossItem[] {
+  if (deck.length < 2) return [];
+  return deck.map(card => ({ id: card.id, card, choices: recallChoices(deck, card), preReader }));
+}
+
+/** The ask. A reader sees the word and picks its meaning; a pre-reader hears the meaning, the word taken out, and picks its picture. */
+export function flashcardAsk(item: FlashcardBossItem): string {
+  if (!item.preReader) return `What does ${item.card.term} mean? Tap its meaning.`;
+  const clue = maskTerm(item.card.definition, item.card.term).replace(/[.!?\s]+$/, '');
+  return `${clue}. Which one is it? Tap its picture.`;
+}
+
+/** The workspace target of the choice in place `index` (0-based). */
+export const flashcardTarget = (index: number) => `choice-${index + 1}`;
+
+export type FlashcardMiss = 'other_card';
+export const flashcardMiss = (item: FlashcardBossItem, chosen: FlashcardItem): FlashcardMiss | undefined =>
+  chosen.id === item.card.id ? undefined : 'other_card';
+
+/** The learner's tap in words, never the key. */
+export function describeFlashcard(item: FlashcardBossItem, chosen: FlashcardItem | null): string {
+  if (!chosen) return 'nothing tapped yet';
+  return item.preReader ? `Tapped the picture of ${chosen.term}` : `Tapped "${chosen.definition}"`;
+}
+
+/** The harness's taps: the right choice and a wrong one. */
+export function flashcardHarnessTargets(item: FlashcardBossItem): { correct: string; wrong: string | null } {
+  const right = item.choices.findIndex(c => c.id === item.card.id), wrong = item.choices.findIndex(c => c.id !== item.card.id);
+  return { correct: flashcardTarget(right), wrong: wrong < 0 ? null : flashcardTarget(wrong) };
+}
+
+/** What is drawn and asked. Until the right tap no meaning of this card is named; then the card has turned over. */
+export function flashcardScene(item: FlashcardBossItem, chosen: FlashcardItem | null): { objects: []; facts: Record<string, string> } {
+  const turned = chosen?.id === item.card.id;
+  return {
+    objects: [],
+    facts: {
+      kind: item.preReader ? 'hear the meaning, tap the picture' : 'see the word, tap its meaning',
+      onScreen: item.preReader
+        ? `a face-down card and ${item.choices.length} pictures to choose from`
+        : `a card showing the word "${item.card.term}" and ${item.choices.length} meanings to choose from`,
+      ...(item.preReader ? { pictures: item.choices.map(c => c.term).join(', ') } : {}),
+      constraints: 'answered by tapping one choice',
+      card: turned ? `turned over: ${item.card.term} means ${item.card.definition}` : 'face down until the child taps',
+      learnerWork: describeFlashcard(item, chosen),
+      ...(item.preReader ? { reader: 'the learner may not read' } : {}),
+    },
+  };
+}

@@ -107,3 +107,31 @@ export function trayOrder<T extends SpectrumPlaceable>(items: T[]): T[] {
   }
   return out;
 }
+
+// ── The live tutor's workspace (boss: `scaleSpectrum.boss.ts`) ─────────────────────────────────────────────────
+
+/** The bar is tapped at one of these places, every 5 points: a fingertip covers 6-8, the tolerance is at least 10. */
+export const BAR_STEP = 5;
+export const barSpots = (): number[] => Array.from({ length: 100 / BAR_STEP + 1 }, (_, i) => i * BAR_STEP);
+export const barTarget = (position: number) => `bar-${position}`;
+const nearestSpot = (position: number) => Math.round(Math.min(100, Math.max(0, position)) / BAR_STEP) * BAR_STEP;
+
+export type SpectrumMiss = 'too_far_left' | 'too_far_right';
+export const spectrumMiss = (p: SpectrumPlacement): SpectrumMiss | undefined =>
+  p.within ? undefined : p.placed < p.truePosition ? 'too_far_left' : 'too_far_right';
+
+export interface SpectrumAsk { leftLabel: string; rightLabel: string }
+export const spectrumAsk = (item: { title: string }, s: SpectrumAsk) =>
+  `Where does ${item.title} go, from ${s.leftLabel} to ${s.rightLabel}? Tap the bar.`;
+
+/** The learner's placement in words, never the true position. */
+export function describePlacement(p: SpectrumPlacement | null, s: SpectrumAsk): string {
+  if (!p) return 'not placed yet';
+  const side = p.placed <= 35 ? `toward ${s.leftLabel}` : p.placed >= 65 ? `toward ${s.rightLabel}` : 'near the middle';
+  return `Placed ${p.title} ${side} (${p.placed} of 100)`;
+}
+
+/** The harness's taps: the spot nearest the true position, and the far end from it (always outside any tolerance). */
+export function spectrumHarnessTargets(item: SpectrumPlaceable): { correct: string; wrong: string } {
+  return { correct: barTarget(nearestSpot(item.correctPosition)), wrong: barTarget(item.correctPosition < 50 ? 100 : 0) };
+}

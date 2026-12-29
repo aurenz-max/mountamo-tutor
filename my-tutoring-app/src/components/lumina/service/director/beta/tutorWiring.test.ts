@@ -37,10 +37,10 @@ function source(id: string): string {
 const NO_BOSS = [
   'airfoil-lab', 'annotated-example', 'bio-compare-contrast', 'bio-process-animator', 'blueprint-canvas', 'bridge-builder',
   'character-web', 'dna-explorer', 'dot-plot', 'dump-truck-loader',
-  'energy-cycle-engine', 'engine-explorer', 'evolution-timeline', 'excavator-arm-simulator', 'flashcard-deck', 'foundation-builder',
+  'energy-cycle-engine', 'engine-explorer', 'evolution-timeline', 'excavator-arm-simulator', 'foundation-builder',
   'hydraulics-lab', 'inheritance-lab', 'lever-lab', 'machine-profile', 'media-player',
   'microscope-viewer', 'molecule-viewer', 'moon-phases-lab', 'organism-card', 'paper-airplane-designer', 'passage-studio',
-  'propulsion-timeline', 'protein-folder', 'pulley-system-builder', 'safety-lab', 'scale-comparator', 'scale-spectrum',
+  'propulsion-timeline', 'protein-folder', 'pulley-system-builder', 'safety-lab', 'scale-comparator',
   'shape-strength-tester', 'species-profile', 'story-talk', 'tape-diagram', 'vehicle-design-studio', 'wheel-axle-explorer',
 ];
 
