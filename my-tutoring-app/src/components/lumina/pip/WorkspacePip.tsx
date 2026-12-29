@@ -16,12 +16,20 @@ import React, { useContext, type ReactNode } from 'react';
 import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import { useWorkspacePipSurface } from './useWorkspacePipSurface';
 import { PipSlotContext } from './pipSlot';
+import { useSpeechScope } from './useSpeechScope';
 
 /** Whether the tutor's audio belongs to this instance. In a lesson several blocks are mounted and only the active one
  *  is spoken about; outside a lesson (practice, the live sandbox) the one bound activity is. */
 export function tutorSpeakingFor(ai: { isAudioPlaying?: boolean; sessionMode?: string; activePrimitiveId?: string | null },
   instanceId: string): boolean {
   return !!ai.isAudioPlaying && (ai.sessionMode !== 'lesson' || ai.activePrimitiveId === instanceId);
+}
+
+/** True while Pip is saying a line that started on this scope (an item, a section) of this instance. For an activity
+ *  that shows something while she speaks (a part lit) or moves on once she has said its line; the activity never reads
+ *  the voice itself. */
+export function useTutorSayingOn(instanceId: string, scopeId: string | null): boolean {
+  return useSpeechScope(scopeId, tutorSpeakingFor(useLuminaAIContext(), instanceId));
 }
 
 /** The runner's facts that decide Pip's pose on the open item. */

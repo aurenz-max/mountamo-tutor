@@ -168,7 +168,7 @@ export function visibleStrings(block: DeepDiveBlock): string[] {
   const parts: string[] = [];
   const walk = (v: unknown, key = '') => {
     if (typeof v === 'string') {
-      if (!/^(id|blockType|drawerId|displayId|html|svg|shows|expr|ideas|imageBase64|tutoringBrief|transitionCue|interactionMode|controlType|condition|role|placement|layout|insetType|chartType|format|kind|icon|key|surface|tier|band|reasons|field|chart_type)$/.test(key)) parts.push(v);
+      if (!/^(id|blockType|drawerId|displayId|html|svg|shows|expr|ideas|imageBase64|tutoringBrief|transitionCue|pipSays|interactionMode|controlType|condition|role|placement|layout|insetType|chartType|format|kind|icon|key|surface|tier|band|reasons|field|chart_type)$/.test(key)) parts.push(v);
     } else if (Array.isArray(v)) v.forEach((x) => walk(x, key));
     else if (v && typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, k));
   };

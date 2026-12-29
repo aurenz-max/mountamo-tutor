@@ -1,0 +1,130 @@
+{
+  "source": "built by code from the drawing library (2026-12-29)",
+  "primitiveId": "deep-dive",
+  "evalMode": "recall",
+  "data": {
+    "title": "How an excavator digs",
+    "subtitle": "Dig, lift and dump",
+    "topic": "Excavators",
+    "gradeLevel": "grade 2 student",
+    "narrativeArc": "Meet it, learn its jobs and parts, check.",
+    "layout": "stack",
+    "blocks": [
+      {
+        "id": "block-0",
+        "label": "The excavator",
+        "tutoringBrief": "Teach it.",
+        "transitionCue": "",
+        "pipSays": "This big machine is an excavator. It digs holes for houses and roads.",
+        "ideas": [
+          "1.1"
+        ],
+        "blockType": "hero-image",
+        "imageBase64": "/views/excavator-whole-94d8a031.webp",
+        "caption": "An excavator at work",
+        "altText": "An excavator"
+      },
+      {
+        "id": "block-1",
+        "label": "What it does",
+        "tutoringBrief": "Teach it.",
+        "transitionCue": "",
+        "pipSays": "An excavator has three jobs: dig, lift and dump. Watch for each one.",
+        "ideas": [
+          "1.1"
+        ],
+        "blockType": "key-facts",
+        "facts": [
+          {
+            "icon": "⛏️",
+            "headline": "Dig",
+            "text": "The bucket bites into the ground."
+          },
+          {
+            "icon": "💪",
+            "headline": "Lift",
+            "text": "The arm raises the full bucket."
+          },
+          {
+            "icon": "🚛",
+            "headline": "Dump",
+            "text": "It swings and drops the dirt in a truck."
+          }
+        ]
+      },
+      {
+        "id": "block-2",
+        "label": "Its parts",
+        "tutoringBrief": "Teach it.",
+        "transitionCue": "",
+        "pipSays": "Every part has a job. Tap a pin to find out what each one does.",
+        "ideas": [
+          "1.1"
+        ],
+        "blockType": "diagram",
+        "imageBase64": "/views/excavator-whole-94d8a031.webp",
+        "caption": "The parts",
+        "altText": "Excavator parts",
+        "learningObjective": "Name the parts",
+        "interactionMode": "explore",
+        "labels": [
+          {
+            "id": "label-0",
+            "text": "Tracks",
+            "description": "The Tracks.",
+            "position": {
+              "x": 77.8,
+              "y": 87.4
+            }
+          },
+          {
+            "id": "label-1",
+            "text": "Cab",
+            "description": "The Cab.",
+            "position": {
+              "x": 77.3,
+              "y": 60.6
+            }
+          },
+          {
+            "id": "label-2",
+            "text": "Engine cover",
+            "description": "The Engine cover.",
+            "position": {
+              "x": 91,
+              "y": 65.6
+            }
+          },
+          {
+            "id": "label-3",
+            "text": "Boom",
+            "description": "The Boom.",
+            "position": {
+              "x": 53.3,
+              "y": 32.7
+            }
+          }
+        ]
+      },
+      {
+        "id": "block-3",
+        "label": "Check",
+        "tutoringBrief": "Teach it.",
+        "transitionCue": "",
+        "ideas": [
+          "1.1"
+        ],
+        "blockType": "multiple-choice",
+        "question": "Which part scoops up the dirt?",
+        "options": [
+          "The boom",
+          "The cab",
+          "The bucket",
+          "The tracks"
+        ],
+        "correctIndex": 2,
+        "explanation": "The bucket scoops."
+      }
+    ]
+  }
+}

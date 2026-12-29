@@ -10,7 +10,6 @@
  * Image blocks use the image model for real AI-generated images.
  */
 
-import { drawPicture } from '../pictures/drawPicture';
 import { asPictureView, SHOW_RULE, VIEW_RULE } from '../pictures/look';
 import { Type, Schema } from '../aiProvider/aiTypes';
 import { ai } from '../aiClient';
@@ -79,7 +78,7 @@ const ORCHESTRATOR_SCHEMA: Schema = {
         properties: {
           blockType: {
             type: Type.STRING,
-            description: 'One of: hero-image, key-facts, data-table, multiple-choice, pull-quote, prose, timeline, fill-in-blank, compare-contrast, diagram, mini-sim, perspectives, hypothesis-lab',
+            description: 'One of: key-facts, data-table, multiple-choice, pull-quote, prose, timeline, fill-in-blank, compare-contrast, mini-sim, perspectives, hypothesis-lab',
           },
           label: { type: Type.STRING, description: 'Short display label for this block (e.g. "Key Facts", "Quick Quiz")' },
           brief: { type: Type.STRING, description: 'Detailed content brief for the block generator. Be specific about what to include.' },
@@ -139,7 +138,6 @@ ${scopeSection ?? ''}${preReaderSection}
 A DeepDive is a vertical scroll experience assembled from modular blocks. Your job is to plan which blocks to use, in what order, write a content brief for each, and choose a wrapper layout strategy.
 
 ## Available Block Types
-- **hero-image**: An AI-generated image that anchors attention. Brief should describe the visual scene in detail.
 - **key-facts**: 3-5 bullet-point facts with emoji icons. Quick knowledge transfer.
 - **data-table**: Structured comparison or data table. Brief should specify headers and what data to include.
 - **multiple-choice**: A comprehension question with 4 options and explanation. Brief should specify what concept to test and the difficulty level.
@@ -148,7 +146,6 @@ A DeepDive is a vertical scroll experience assembled from modular blocks. Your j
 - **timeline**: A chronological sequence of 3-6 events with dates, titles, and descriptions. Perfect for history, biology (evolution), technology (inventions), and any narrative with a temporal dimension. Brief should specify the time period and what events to include.
 - **fill-in-blank**: A vocabulary/concept question where one key word is blanked out of a sentence and the student picks from a word bank. Brief should specify the concept area and difficulty. Use for precise vocabulary testing — complements multiple-choice by testing recall rather than recognition.
 - **compare-contrast**: Side-by-side comparison of two items, concepts, or perspectives with 3-4 points each. Brief should specify what two things to compare and what dimensions to highlight. Great for science (plant vs animal cell), history (opposing viewpoints), geography (regions), etc.
-- **diagram**: AI-generated labeled diagram for spatial/structural understanding — how parts relate to a whole. Brief should describe the visual scene to generate and list 3-6 key features to label with their descriptions. Perfect for physics (double-slit apparatus, force diagrams), biology (cell organelles, organ systems), chemistry (molecular structure), geography (map features). In explore/recall modes, labels are pre-placed and clickable (display). In apply/analyze modes, students drag labels onto the image (evaluable). Use when spatial relationships ARE the concept — don't flatten spatial insights into bullet points.
 - **mini-sim**: An interactive "what if?" experiment — the student manipulates ONE variable (toggle or slider) and observes what changes. Includes a prediction question asked BEFORE manipulation ("What do you think will happen?") that makes it evaluable. Brief should describe the experiment scenario, what variable the student controls (toggle for on/off, slider for continuous), and what observable outcomes change. Perfect for physics (double-slit detector on/off, temperature change), chemistry (concentration effects), biology (variable isolation), and any topic where manipulating a variable reveals counterintuitive behavior. Place after Prose or KeyFacts that introduce the concept — the student should understand the setup before experimenting.
 - **perspectives**: 2-4 first-person accounts of the SAME event from different stakeholders (e.g. colonist vs. British soldier vs. Indigenous person; factory owner vs. worker vs. consumer; scientist vs. policymaker vs. citizen). Each perspective is a tabbed narrative. Includes a comprehension question that requires comparing perspectives ("Which perspective would most likely argue X?", "Why do these accounts differ?") — NOT single-perspective recall. Use for history, civics, current-events ethics, and any topic where the SAME facts produce different narratives depending on who is telling them. Brief should name the historical event and suggest 2-4 stakeholder roles whose viewpoints genuinely diverge. Don't use compare-contrast as a substitute — perspectives is for first-person voices, not bullet-point comparisons.
 - **hypothesis-lab**: Scientific-method scaffold. Presents an experimental scenario and asks the student to classify factors as Independent Variable (one factor the experimenter changes), Dependent Variable (one factor that gets measured), or Held Constant (controls). Should include 1-2 distractor factors that don't belong to the experiment so students must reject them, not just place every chip. Use for science topics where experimental design IS the learning objective (NGSS science practices), or where students confuse what's being tested vs. what's being controlled. The scenario brief must describe the experiment in plain prose WITHOUT labeling which factor is which — that's the puzzle. Don't use mini-sim as a substitute — mini-sim manipulates one variable to observe outcomes; hypothesis-lab tests whether the student can read a scenario and identify the experimental structure.
@@ -161,14 +158,13 @@ Choose a layout for the entire deep dive. This controls how blocks are spatially
 - **masonry** — Pinterest-style variable-height grid. Best for broad overviews with many small, self-contained blocks (fun facts, multiple perspectives, mosaic-style exploration). Requires 5+ blocks to look good.
 
 ## Rules
-1. Start with a hero-image to anchor the topic visually.
-2. Place display blocks (key-facts, data-table) BEFORE the MC questions that reference them.
-3. Each MC question should test comprehension of a specific display block above it.
-4. The brief for each block must be detailed enough that a separate AI can generate the content without seeing the other blocks.
-5. Include the topic name and grade level context in each brief.
-6. Tutoring briefs describe what the AI tutor should SAY when the student reaches this block.
-7. Transition cues create narrative flow between blocks.
-8. IMPORTANT: Use a VARIETY of block types for visual and cognitive diversity. Every lesson MUST include at least one prose block and at least one pull-quote block. Use timeline for topics with chronological dimension. Use compare-contrast when two concepts can be juxtaposed. Use fill-in-blank alongside multiple-choice to vary assessment types.
+1. Place display blocks (key-facts, data-table) BEFORE the MC questions that reference them.
+2. Each MC question should test comprehension of a specific display block above it.
+3. The brief for each block must be detailed enough that a separate AI can generate the content without seeing the other blocks.
+4. Include the topic name and grade level context in each brief.
+5. Tutoring briefs describe what the AI tutor should SAY when the student reaches this block.
+6. Transition cues create narrative flow between blocks.
+7. IMPORTANT: Use a VARIETY of block types for visual and cognitive diversity. Every lesson MUST include at least one prose block and at least one pull-quote block. Use timeline for topics with chronological dimension. Use compare-contrast when two concepts can be juxtaposed. Use fill-in-blank alongside multiple-choice to vary assessment types.
 
 ${evalGuidance}
 
@@ -183,32 +179,28 @@ function getEvalModeGuidance(evalMode?: string): string {
       return `## Eval Mode: EXPLORE (easy)
 Favor display blocks. Include at most 1-2 easy MC questions. 5-6 blocks total.
 MC questions should test basic recall of directly stated facts.
-Use prose blocks to explain concepts narratively. Use pull-quote blocks after display blocks to highlight key insights.
-Use diagram blocks (explore mode — clickable labels) when the topic has spatial structure.`;
+Use prose blocks to explain concepts narratively. Use pull-quote blocks after display blocks to highlight key insights.`;
     case 'recall':
       return `## Eval Mode: RECALL (medium-easy)
 Mix of display and MC blocks. Include 2-3 MC questions testing direct recall.
 6-7 blocks total.
 Use prose blocks between display blocks for narrative flow. Use pull-quote blocks to highlight key takeaways.
-Use diagram blocks (explore mode) when spatial relationships help explain the concept.
 NOTE: at this tier, any compare-contrast block automatically becomes a sort-the-statements challenge (evaluable) — count it toward assessment when planning, and use one whenever two concepts can be juxtaposed.`;
     case 'apply':
       return `## Eval Mode: APPLY (medium-hard)
 Include a data-table and MC questions that require cross-referencing data.
 7-8 blocks total. MC questions should require multi-step reasoning.
 Use prose blocks to explain context before data tables. Use pull-quote blocks to highlight important relationships.
-Use diagram blocks (label mode — student places labels) when spatial understanding is a key learning objective.
 NOTE: at this tier several blocks automatically become challenges (evaluable) — count them toward assessment when planning: compare-contrast becomes sort-the-statements, timeline becomes put-events-in-order, and data-table gains a find-the-pattern question.`;
     case 'analyze':
       return `## Eval Mode: ANALYZE (hard)
 Include 3-4 challenging MC questions requiring synthesis across blocks.
 7-9 blocks total. Questions should test analysis, not just recall.
 Use prose blocks to build narrative depth. Use pull-quote blocks to highlight key insights for synthesis.
-Use diagram blocks (label mode) to test spatial reasoning — students must demonstrate they know where things are and why.
 NOTE: at this tier several blocks automatically become challenges (evaluable) — count them toward assessment when planning: compare-contrast becomes sort-the-statements, timeline becomes put-events-in-order, and data-table gains a find-the-pattern question.`;
     default:
       return `## Default Mode
-Include a good mix of ALL block types: hero-image, key-facts, prose, pull-quote, data-table, and 2-3 MC questions.
+Include a good mix of ALL block types: key-facts, prose, pull-quote, data-table, and 2-3 MC questions.
 Use prose blocks for narrative explanations between structured blocks. Use pull-quote blocks to highlight key insights.
 6-8 blocks total.`;
   }
@@ -612,8 +604,8 @@ async function generateProse(
   layout?: 'flow' | 'masonry' | 'columns';
   reveal?: boolean;
 }> {
-  // A pre-reader gets no painted figure: only our library drawings (Chris, 2026-12-28: "image library only please").
-  const wantsFigure = !isPreReaderAudience(gradeLevel) && /figure|image|illustration|picture|visual/i.test(brief);
+  // No painted figure: a deep dive shows only our library drawings (Chris, 2026-12-28: "image library only please").
+  const wantsFigure = false;
   const wantsMasonry = /masonry/i.test(brief);
   const wantsColumns = /columns?\s+layout/i.test(brief);
   const wantsReveal = /reveal\s+anim/i.test(brief);
@@ -660,19 +652,8 @@ To improve visual variety, consider adding an INSET KEY FACTS card that floats a
     return { paragraphs: [`Learn more about ${topic}.`] };
   }
 
-  // Generate figure image if requested and prompt provided
-  let figure: { imageBase64: string; caption: string; altText: string; placement: 'left' | 'right' } | undefined;
-  if (wantsFigure && data.figurePrompt) {
-    const figureImage = await drawPicture({ show: data.figurePrompt });
-    if (figureImage) {
-      figure = {
-        imageBase64: figureImage,
-        caption: data.figureCaption || '',
-        altText: data.figureAltText || `Illustration for ${topic}`,
-        placement: data.figurePlacement === 'left' ? 'left' : 'right',
-      };
-    }
-  }
+  // No painted figure: a deep dive shows only our library drawings (the agent places them).
+  const figure: { imageBase64: string; caption: string; altText: string; placement: 'left' | 'right' } | undefined = undefined;
 
   // Reconstruct inset facts if the LLM chose to include them
   let insetFacts: { facts: Array<{ icon: string; text: string }>; placement: 'left' | 'right' } | undefined;
@@ -956,192 +937,6 @@ Use age-appropriate language for ${gradeLevel}.${sortRules}`,
   };
 }
 
-// ── Diagram generator ──────────────────────────────────────────────
-
-const DIAGRAM_SCHEMA: Schema = {
-  type: Type.OBJECT,
-  properties: {
-    imagePrompt: { type: Type.STRING, description: SHOW_RULE },
-    pictureView: { type: Type.STRING, enum: ['parts', 'inside'], description: VIEW_RULE },
-    caption: { type: Type.STRING, description: 'Brief caption describing the diagram' },
-    altText: { type: Type.STRING, description: 'Accessible alt text for the diagram image' },
-    learningObjective: { type: Type.STRING, description: 'What the student should understand from this diagram' },
-    label0Text: { type: Type.STRING, description: 'Label 1 name' },
-    label0Desc: { type: Type.STRING, description: 'Label 1 description — what this part is and why it matters' },
-    label1Text: { type: Type.STRING, description: 'Label 2 name' },
-    label1Desc: { type: Type.STRING, description: 'Label 2 description' },
-    label2Text: { type: Type.STRING, description: 'Label 3 name' },
-    label2Desc: { type: Type.STRING, description: 'Label 3 description' },
-    label3Text: { type: Type.STRING, description: 'Label 4 name' },
-    label3Desc: { type: Type.STRING, description: 'Label 4 description' },
-    label4Text: { type: Type.STRING, description: 'Label 5 name' },
-    label4Desc: { type: Type.STRING, description: 'Label 5 description' },
-    label5Text: { type: Type.STRING, description: 'Label 6 name (optional)', nullable: true },
-    label5Desc: { type: Type.STRING, description: 'Label 6 description (optional)', nullable: true },
-  },
-  required: [
-    'imagePrompt', 'pictureView', 'caption', 'altText', 'learningObjective',
-    'label0Text', 'label0Desc', 'label1Text', 'label1Desc', 'label2Text', 'label2Desc',
-    'label3Text', 'label3Desc', 'label4Text', 'label4Desc',
-  ],
-};
-
-const DIAGRAM_PLACEMENT_SCHEMA: Schema = {
-  type: Type.OBJECT,
-  properties: {
-    label0X: { type: Type.NUMBER, description: 'Label 1 X position (0-100 percentage from left)' },
-    label0Y: { type: Type.NUMBER, description: 'Label 1 Y position (0-100 percentage from top)' },
-    label1X: { type: Type.NUMBER, description: 'Label 2 X position' },
-    label1Y: { type: Type.NUMBER, description: 'Label 2 Y position' },
-    label2X: { type: Type.NUMBER, description: 'Label 3 X position' },
-    label2Y: { type: Type.NUMBER, description: 'Label 3 Y position' },
-    label3X: { type: Type.NUMBER, description: 'Label 4 X position' },
-    label3Y: { type: Type.NUMBER, description: 'Label 4 Y position' },
-    label4X: { type: Type.NUMBER, description: 'Label 5 X position' },
-    label4Y: { type: Type.NUMBER, description: 'Label 5 Y position' },
-    label5X: { type: Type.NUMBER, description: 'Label 6 X position', nullable: true },
-    label5Y: { type: Type.NUMBER, description: 'Label 6 Y position', nullable: true },
-  },
-  required: ['label0X', 'label0Y', 'label1X', 'label1Y', 'label2X', 'label2Y', 'label3X', 'label3Y', 'label4X', 'label4Y'],
-};
-
-async function generateDiagram(
-  brief: string,
-  topic: string,
-  gradeLevel: string,
-  evalMode?: string,
-): Promise<{
-  imageBase64: string;
-  caption: string;
-  altText: string;
-  learningObjective: string;
-  interactionMode: 'explore' | 'label';
-  labels: DiagramBlockData['labels'];
-}> {
-  // Step 1: Generate diagram metadata (labels, image prompt)
-  const metaResponse = await ai.models.generateContent({
-    model: 'fast',
-    contents: `Generate a labeled diagram for a ${gradeLevel} lesson on "${topic}".
-
-Brief: ${brief}
-
-Generate an image prompt saying what the diagram shows (the app writes the labels over it). Then generate 5-6 labels, each with a name and a 1-2 sentence description of what it is and why it matters.
-
-IMPORTANT requirements for the image prompt:
-- ${SHOW_RULE}
-- Choose features that sit apart from each other, so the labels don't cluster.
-
-IMPORTANT: Generate at least 5 labels. 3 is not enough — dig into the topic's spatial details. For example, a double-slit experiment needs: coherent light source, collimating slit, double slit barrier, slit separation, constructive interference fringes, destructive interference fringes, detection screen, path length difference. Pick the 5-6 most important.`,
-    config: {
-      responseMimeType: 'application/json',
-      responseSchema: DIAGRAM_SCHEMA,
-    },
-  });
-
-  const metaText = metaResponse.text;
-  if (!metaText) {
-    throw new Error('Diagram meta generation returned empty');
-  }
-
-  const meta = JSON.parse(metaText);
-
-  // Reconstruct labels
-  const labels: DiagramBlockData['labels'] = [];
-  for (let i = 0; i < 6; i++) {
-    const text = meta[`label${i}Text`];
-    const desc = meta[`label${i}Desc`];
-    if (text && desc) {
-      labels.push({ id: `label-${i}`, text, description: desc });
-    }
-  }
-
-  if (labels.length === 0) {
-    throw new Error('Diagram generated no labels');
-  }
-
-  // Determine interaction mode from eval mode
-  const interactionMode: 'explore' | 'label' =
-    evalMode === 'apply' || evalMode === 'analyze' ? 'label' : 'explore';
-
-  // Step 2: Generate the diagram image
-  const imageBase64 = await drawPicture({ show: meta.imagePrompt, view: asPictureView(meta.pictureView ?? 'parts') });
-
-  if (!imageBase64) {
-    throw new Error('Diagram image generation failed');
-  }
-
-  // Step 3 (explore mode only): Vision model places labels on the image
-  if (interactionMode === 'explore') await placeDiagramLabels(imageBase64, labels);
-
-  return {
-    imageBase64,
-    caption: meta.caption,
-    altText: meta.altText,
-    learningObjective: meta.learningObjective,
-    interactionMode,
-    labels,
-  };
-}
-
-/** Explore-mode diagrams: a vision call places each label on the image; a grid is the fallback. Mutates `labels`. */
-export async function placeDiagramLabels(imageBase64: string, labels: DiagramBlockData['labels']): Promise<void> {
-  try {
-    const labelList = labels.map((l, i) => `${i + 1}. "${l.text}"`).join('\n');
-
-    const placementResponse = await ai.models.generateContent({
-      model: 'fast',
-      contents: {
-        parts: [
-          {
-            inlineData: {
-              mimeType: imageBase64.startsWith('data:image/png') ? 'image/png' : 'image/jpeg',
-              data: imageBase64.replace(/^data:image\/[^;]+;base64,/, ''),
-            },
-          },
-          {
-            text: `Look at this educational diagram image. Place each of these labels at the correct position on the image. Return X and Y as percentages (0-100) where 0,0 is the top-left corner.
-
-Labels to place:
-${labelList}
-
-For each label, identify the feature it describes in the image and return the center position of that feature as a percentage of the image dimensions.`,
-          },
-        ],
-      },
-      config: {
-        responseMimeType: 'application/json',
-        responseSchema: DIAGRAM_PLACEMENT_SCHEMA,
-      },
-    });
-
-    const placementText = placementResponse.text;
-    if (placementText) {
-      const positions = JSON.parse(placementText);
-      for (let i = 0; i < labels.length; i++) {
-        const x = positions[`label${i}X`];
-        const y = positions[`label${i}Y`];
-        if (typeof x === 'number' && typeof y === 'number') {
-          labels[i].position = {
-            x: Math.max(5, Math.min(95, x)),
-            y: Math.max(5, Math.min(95, y)),
-          };
-        }
-      }
-    }
-  } catch (error) {
-    console.warn('[DeepDive] Diagram label placement failed, falling back to grid layout:', error);
-    // Fallback: distribute labels evenly across the image
-    labels.forEach((label, i) => {
-      const cols = Math.min(3, labels.length);
-      const row = Math.floor(i / cols);
-      const col = i % cols;
-      label.position = {
-        x: 20 + (col * 60) / Math.max(1, cols - 1),
-        y: 25 + (row * 50) / Math.max(1, Math.ceil(labels.length / cols) - 1),
-      };
-    });
-  }
-}
 
 // ── MiniSim generator ─────────────────────────────────────────────
 
@@ -1583,19 +1378,10 @@ async function generateBlock(
   try {
     const result = await (async (): Promise<DeepDiveBlock | null> => {
     switch (plan.blockType as BlockType) {
-      case 'hero-image': {
-        const imageBase64 = await drawPicture({ show: plan.brief });
-        return {
-          id: baseId,
-          blockType: 'hero-image',
-          label: plan.label,
-          tutoringBrief: plan.tutoringBrief,
-          transitionCue: plan.transitionCue,
-          imageBase64: imageBase64 || '',
-          caption: plan.brief.slice(0, 200),
-          altText: `Visual illustration for ${topic}`,
-        } as HeroImageBlockData;
-      }
+      // hero-image and diagram were the image model's paintings; the gate below drops them before this runs.
+      case 'hero-image':
+      case 'diagram':
+        return null;
 
       case 'key-facts': {
         const facts = await generateKeyFacts(plan.brief, topic, gradeLevel);
@@ -1730,23 +1516,6 @@ async function generateBlock(
         } as CompareContrastBlockData;
       }
 
-      case 'diagram': {
-        const diagramData = await generateDiagram(plan.brief, topic, gradeLevel, evalMode);
-        return {
-          id: baseId,
-          blockType: 'diagram',
-          label: plan.label,
-          tutoringBrief: plan.tutoringBrief,
-          transitionCue: plan.transitionCue,
-          imageBase64: diagramData.imageBase64,
-          caption: diagramData.caption,
-          altText: diagramData.altText,
-          interactionMode: diagramData.interactionMode,
-          labels: diagramData.labels,
-          learningObjective: diagramData.learningObjective,
-        } as DiagramBlockData;
-      }
-
       case 'mini-sim': {
         const simData = await generateMiniSim(plan.brief, topic, gradeLevel);
         return {
@@ -1833,9 +1602,15 @@ export async function generateDeepDive(
   // Pre-reader palette gate (code-owned, backs up the prompt guidance): drop
   // text-gated block types the components cannot render for a non-reader —
   // whether the orchestrator slipped or a template slotted them in.
+  // hero-image and diagram are the image model's paintings: a deep dive shows only our library drawings, which this staged
+  // fallback cannot place (Chris, 2026-12-28: "image library only please"). The agent places them (deep-dive-agent/library.ts).
+  {
+    const before = plan.blocks.length;
+    plan.blocks = plan.blocks.filter((b) => b.blockType !== 'hero-image' && b.blockType !== 'diagram');
+    if (plan.blocks.length < before) console.warn(`[DeepDive] Library-only gate removed ${before - plan.blocks.length} painted picture block(s)`);
+  }
   if (isPreReaderAudience(gradeLevel)) {
-    // hero-image and diagram are the image model's paintings: a pre-reader sees only our library drawings (Chris, 2026-12-28).
-    const PRE_READER_BLOCKED = new Set(['fill-in-blank', 'data-table', 'timeline', 'compare-contrast', 'perspectives', 'hypothesis-lab', 'hero-image', 'diagram']);
+    const PRE_READER_BLOCKED = new Set(['fill-in-blank', 'data-table', 'timeline', 'compare-contrast', 'perspectives', 'hypothesis-lab']);
     const before = plan.blocks.length;
     plan.blocks = plan.blocks.filter((b) => !PRE_READER_BLOCKED.has(b.blockType));
     if (plan.blocks.length < before) {
@@ -1931,7 +1706,7 @@ export type DeepDiveFollowUpResult =
   | { kind: 'redirect'; reason: 'answers_open_check'; check: number; reply: string };
 
 /** Blocks a follow-up may use: explanation and display first, at most one self-check. */
-const FOLLOW_UP_TYPES = ['key-facts', 'prose', 'diagram', 'data-table', 'compare-contrast', 'timeline', 'mini-sim', 'multiple-choice', 'drawer'] as const;
+const FOLLOW_UP_TYPES = ['key-facts', 'prose', 'data-table', 'compare-contrast', 'timeline', 'mini-sim', 'multiple-choice', 'drawer'] as const;
 const PRE_READER_FOLLOW_UP_TYPES = new Set<string>(['key-facts', 'prose', 'mini-sim', 'multiple-choice']);
 
 interface FollowUpPlan {
