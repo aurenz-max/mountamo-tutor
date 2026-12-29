@@ -54,6 +54,15 @@ export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: 
   const subscribeActivityNotes = useCallback((l: (n: ActivityNote) => void) => { noteListeners.current.add(l); return () => { noteListeners.current.delete(l); }; }, []);
   const passNote = useCallback((n: ActivityNote) => noteListeners.current.forEach(l => l(n)), []);
   const [typed, setTyped] = useState('');
+  // The whole conversation as the real session keeps it: her words, the child's, and what the app sent (`host`). Without the last two the
+  // lab could not show the app answering its own lines (Chris's run, 2026-12-29).
+  const [conversation, setConversation] = useState<{ role: 'user' | 'assistant'; content: string; timestamp: number; streamId?: number; isAudio?: boolean; transcriptFinished?: boolean; host?: boolean }[]>([]);
+  const stream = useRef(0);
+  const childSays = (text: string) => {
+    heard.current?.({ type: 'runtime_learner_text', text, finished: true });
+    listeners.current.forEach(l => l(text));
+    setConversation(c => [...c, { role: 'user', content: text, timestamp: Date.now(), isAudio: true, streamId: ++stream.current, transcriptFinished: true }]);
+  };
 
   const playNext = useCallback(() => {
     const line = queue.current.shift();
@@ -63,6 +72,7 @@ export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: 
       setPlaying(true);
       heard.current?.({ type: 'runtime_turn_output', text: line });
       setCaptions(c => [...c, line].slice(-12));
+      setConversation(c => [...c, { role: 'assistant', content: line, timestamp: Date.now() }]);
       const ms = Math.max(1200, line.split(/\s+/).length * 330);
       let ended = false;
       const end = () => { if (ended) return; ended = true; cut.current = null; setPlaying(false); heard.current?.({ type: 'runtime_turn_end', audioPending: false }); setTimeout(playNext, 300); };
@@ -78,10 +88,11 @@ export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: 
     sessionMode: 'lesson' as const,
     isAudioPlaying: playing,
     // Her lines, so what shows them (the panel beside Pip) shows them here too.
-    conversation: captions.map((content, i) => ({ role: 'assistant' as const, content, timestamp: i })),
+    conversation,
     subscribeActivityNotes,
     updateContext: () => {},
-    sendText: (text: string, options?: { say?: string; from?: string; interrupt?: boolean }) => {
+    sendText: (text: string, options?: { say?: string; from?: string; interrupt?: boolean; silent?: boolean }) => {
+      if (!options?.silent) setConversation(c => [...c, { role: 'user', content: text, timestamp: Date.now(), host: true }]);
       if (!options?.say) { passNote({ text, from: options?.from }); return; }
       if (options.from) passNote({ text: options.say, from: options.from, said: true });
       // A line that cuts in drops what is waiting and ends the one being said.
@@ -90,13 +101,13 @@ export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: 
       if (!busy.current) playNext();
     },
     sendActivityMessage: (m: Record<string, unknown>) => {
-      if (m.type === 'text' && typeof m.content === 'string') { if (typeof m.say === 'string') { if (m.interrupt) { queue.current = []; cut.current?.(); } console.log('[director]', JSON.stringify({ event: 'beta-say', line: m.say, from: 'runtime' })); queue.current.push(m.say); if (!busy.current) playNext(); } else passNote({ text: m.content }); }
+      if (m.type === 'text' && typeof m.content === 'string') { if (typeof m.say === 'string') { if (m.interrupt) { queue.current = []; cut.current?.(); } console.log('[director]', JSON.stringify({ event: 'beta-say', line: m.say, from: 'runtime' })); queue.current.push(m.say); if (!busy.current) playNext(); } else if (m.source !== 'dialogue_open_assignment') passNote({ text: m.content }); }
       if (m.type === 'director_event') console.log('[director]', JSON.stringify(m));
     },
     subscribeLearnerWords: (l: (t: string) => void) => { listeners.current.add(l); return () => { listeners.current.delete(l); }; },
     switchPrimitive: (ctx: { instance_id?: string }) => setActive(ctx?.instance_id ?? null),
     activePrimitiveId: active,
-  }), [playing, captions, playNext, active, passNote, subscribeActivityNotes]);
+  }), [playing, conversation, playNext, active, passNote, subscribeActivityNotes]);
 
   return (
     <LuminaAIOverride value={value as never}>
@@ -104,7 +115,7 @@ export function StandInVoice({ onActivityEvent, children }: { onActivityEvent?: 
       <div className="fixed bottom-4 left-4 z-[70] w-80 rounded-2xl border border-white/10 bg-slate-900/90 p-3 text-sm text-slate-200" data-lab-captions>
         <p className="mb-1 text-xs uppercase tracking-widest text-slate-500">Pip (stand-in voice) {playing ? '· talking' : ''}</p>
         {captions.slice(-4).map((c, i) => <p key={i} className={i === Math.min(3, captions.length - 1) ? 'text-cyan-100' : 'text-slate-400'}>{c}</p>)}
-        <form className="mt-2 flex gap-2" onSubmit={e => { e.preventDefault(); if (typed.trim()) { listeners.current.forEach(l => l(typed.trim())); setTyped(''); } }}>
+        <form className="mt-2 flex gap-2" onSubmit={e => { e.preventDefault(); if (typed.trim()) { childSays(typed.trim()); setTyped(''); } }}>
           <input value={typed} onChange={e => setTyped(e.target.value)} placeholder="The child says…" data-lab-say
             className="min-w-0 flex-1 rounded-lg border border-white/10 bg-slate-950 px-2 py-1 text-slate-100" />
         </form>

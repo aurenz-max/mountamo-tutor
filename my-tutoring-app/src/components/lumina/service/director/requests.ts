@@ -51,7 +51,7 @@ export function validLinesRequest(v: unknown): v is LinesRequest {
 /** A spoken answer under the lesson director (`replyToSpokenAnswer`). */
 export function validSpokenAnswerRequest(v: unknown): v is SpokenAnswerRequest {
   const r = v as Partial<SpokenAnswerRequest>;
-  return !!r && (r.gradeLevel === undefined || str(r.gradeLevel, 80)) && str(r.task, 1500) && str(r.heard, 2000) && (r.expectedAnswer === undefined || str(r.expectedAnswer, 2000));
+  return !!r && (r.gradeLevel === undefined || str(r.gradeLevel, 80)) && str(r.task, 1500) && str(r.heard, 2000) && (r.last === undefined || typeof r.last === 'boolean') && (r.how === undefined || typeof r.how === 'boolean') && (r.expectedAnswer === undefined || str(r.expectedAnswer, 2000));
 }
 
 /** What an activity just told the tutor, to be turned into Pip's line (`sayForNotes`). */
