@@ -63,7 +63,7 @@ export const shapeBuilderCard = defineCard<ShapeBuilderMiss>({
     job: 'work with shapes on a dot grid: build a shape with the properties asked (on make_shape, any shape that has '
       + 'them), measure a drawn shape with the tools, sort shapes into categories, or draw a shape\'s fold lines',
     answer: 'the shape they build, where they sort each shape, the fold lines they draw or the tools they turn on',
-    question: 'the instruction, the category buttons, the names printed on the shapes and the grid\'s coordinates',
+    question: 'the instruction, the category buttons, the letters printed on the shapes and the grid\'s coordinates',
   },
   levers: true,
 });

@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { boardTask, lineFor } from './readyLines';
+import { asksForHelp, boardTask, lineFor, ReadyReplies } from './readyLines';
 import type { RuntimeSnapshot } from '../live-activity/runtime/contract';
 
 vi.mock('server-only', () => ({}));
@@ -37,4 +37,17 @@ it('refuses lines that give the answer away, praise a miss or name something tha
   expect(readyProblems(tap('That\'s the arm. Tap the part that scoops up the dirt!'), which)).toEqual([]);
   expect(readyProblems(tap('That\'s the arm. Tap the bucket!'), { task: 'Tap the bucket.' })).toEqual([]);
   expect(readyProblems({ right: 'Yes!', wrong: 'Not quite. Look again!', taps: [{ name: 'Boom', line: 'That\'s the boom.' }] }, ask)).toEqual([expect.stringContaining('must be one of the things')]);
+});
+
+it('has one line ready for a child who does not know, and it never tells the answer', async () => {
+  for (const said of ["I don't know.", 'I don\u2019t know', 'Can you help me?', 'What do I do?']) expect(asksForHelp(said)).toBe(true);
+  for (const said of ['Four', 'I like the dog', 'I helped my mom', "I don't know, next"]) expect(asksForHelp(said)).toBe(false);
+  const { readyProblems } = await import('../../service/director/director');
+  const ask = { task: 'How many chicks are there?', answer: 'four' }, lines = (help: string) => ({ right: 'Yes! Four chicks!', wrong: 'Not quite. Count again!', help });
+  expect(readyProblems(lines("Let's touch each chick and count. How many are there?"), ask)).toEqual([]);
+  expect(readyProblems(lines('There are four. Tap it!'), ask)).toEqual([expect.stringContaining('help gives the answer away')]);
+  expect(readyProblems(lines('Tap the bucket, it scoops!'), { task: 'Which part scoops up the dirt?' })).toEqual([expect.stringContaining('which one to tap')]);
+  const replies = new ReadyReplies(() => {});
+  replies.now = { about: { key: 'a:1', kind: 'k', title: 't', task: 'x', gradeLevel: 'K', recent: [] }, lines: lines('Count with me!'), coming: Promise.resolve() };
+  expect([replies.help('b:1'), replies.help('a:1'), replies.help('a:1')]).toEqual([null, 'Count with me!', null]);
 });

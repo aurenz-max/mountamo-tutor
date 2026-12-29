@@ -437,6 +437,12 @@ export function wordChecks(d: WordDraft, ctx: WordContext): { blocking: string[]
   if (rule?.type === 'letter-name' && !new RegExp(`\\b${rule.is}\\b`, 'i').test(ask)) blocking.push(`the ask must say the letter ${rule.is}`);
   if (rule?.type === 'kind' && a.kind === 'tap' && !(KIND_WORDS[rule.is] ?? new RegExp(`\\b${rule.is}s?\\b`)).test(ask.toLowerCase())) blocking.push(`the ask must say what kind (${rule.is})`);
   if (rule?.type === 'where' && !REL_WORDS[rule.rel].test(ask)) blocking.push(`the ask must say "${rule.rel.replace('-', ' ')}": hearing it is the skill`);
+  if (rule?.type === 'where') {
+    // "Look at the kite on the box. Which one is under the box?" says one place and asks for another (2026-12-29).
+    const marks = Array.from(new Set(w.things.map(t => t.landmark?.word).filter(Boolean))) as string[];
+    const told = marks.find(m => new RegExp(`\\b(in|on|under|next to|beside|behind|inside)\\s+(?:\\w+\\s+){0,2}${m}\\b`, 'i').test(ctx.narration));
+    if (told) blocking.push(`the narration says where something is ("... the ${told}"): each picture shows another place, so name the things without placing them ("Here is a cat, and here is a ${told}.")`);
+  }
   if (rule?.type === 'number') {
     const want = rule.is === 'many' ? plural(rule.word) : rule.word;
     if (!new RegExp(`\\b${want}\\b`, 'i').test(ask)) blocking.push(`the ask must say "${want}"`);

@@ -73,7 +73,7 @@ export function boardLines(board: WaitingBoard): BoardLine[] {
   }
   if (board.show === 'count') return [{ say: `Look at all these ${board.many}! Tap each one and count out loud with me.`, about: null }];
   if (board.show === 'things') {
-    return board.things.length === 1 ? [{ say: `Look, ${aThing(board.things[0].name.replace(/s$/, ''))}! What do you notice about it?`, about: board.things[0].name }]
+    return board.things.length === 1 ? [{ say: `Look, ${aThing(board.things[0].name.replace(/s$/, ''))}! Can you tap it?`, about: board.things[0].name }]
       : [{ say: `Look at these! Which one do you like best? Tap it!`, about: null }];
   }
   return board.wonders.length > 1 ? [{ say: 'What do you wonder about? Tap one!', about: null }] : [{ say: board.wonders[0].text, about: null }];
@@ -82,8 +82,8 @@ export function boardLines(board: WaitingBoard): BoardLine[] {
 /** What Pip says when the child taps a part: its name and one short fact. */
 export const tellPart = (thing: string, part: string): string => partLine(thing, part, 'parts') ?? `${part}.`;
 
-/** What Pip says when the child taps something on the board, or null when it is nothing the board knows. */
-export function tapLine(board: WaitingBoard, name: string): string | null {
+/** What Pip says when the child taps something on the board, or null when it is nothing the board knows. `before` is what they tapped earlier. */
+export function tapLine(board: WaitingBoard, name: string, before: readonly string[] = []): string | null {
   if (board.show === 'parts') return tellPart(board.thing, name);
   if (board.show === 'letters') {
     const l = board.letters.find(x => x.word === name) ?? board.letters.find(x => x.letter.toUpperCase() === name);
@@ -95,8 +95,13 @@ export function tapLine(board: WaitingBoard, name: string): string | null {
     return !Number.isInteger(n) || n < 1 ? null : `${word[0].toUpperCase()}${word.slice(1)}!${n === board.count ? ` You counted ${word} ${board.many}!` : ''}`;
   }
   if (board.show === 'things') return `That's ${aThing(name.replace(/s$/, ''))}!`;
-  return board.show === 'wonders' ? name : null;
+  // A wonder is a long sentence: said once. Each tap on it again started it over, for as long as the child kept tapping (2026-12-29).
+  return board.show === 'wonders' ? (before.includes(name) ? 'I wonder that too!' : name) : null;
 }
+
+/** The board's one task is done, so a ready activity follows at once: a picked wonder is answered by going to find out. */
+export const boardDone = (board: WaitingBoard, did: readonly string[]): boolean => board.show === 'wonders' && did.some(d => d.startsWith('tapped the '));
+export const FIND_OUT_LINE = "Let's find out together!";
 
 /** Her answer to a tap when she asked for a part. */
 export const foundLine = (find: string): string => `Yes, that's the ${find.toLowerCase()}!`;

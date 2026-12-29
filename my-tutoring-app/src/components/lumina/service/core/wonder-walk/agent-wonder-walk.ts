@@ -139,7 +139,7 @@ What each skill looks like as a world:
 - spell-word: ref cat; letters c, a, t, m; order by spelling of the cat ref.
 - word-kinds: refs apple and dog as labels; sort banana, frog, pear, pig by kind food / animal. Or run, ball, box; tap kind action ("something you do").
 - one-many: cat count 3, cat, dog count 3; number {many, cat}; ask "Where are the cats?" (never "many" or a number: the child hears the -s).
-- where-is: cat under/in/on the box; where {under}; "Which picture shows the cat under the box?".
+- where-is: cat under/in/on the box; where {under}; "Which picture shows the cat under the box?". The narration names the cat and the box and never says where the cat is ("Here is a cat, and here is a box.").
 - story-detail: story fox go to house, fox eat apple, fox sleep in bed; things apple, pear, bed; story {event 1, what}; "What did the fox eat?".
 - story-order: the same story; things house, apple, bed; order by story.
 - A sentence stop shows only its word cards: the narration never says to look at something happening on screen. Write real English: "can the frog jump ?", not "can frog jump ?".

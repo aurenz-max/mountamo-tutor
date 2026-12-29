@@ -1,7 +1,7 @@
 /**
  * measure-lab's boss, on the spoken preset (`components/live-activity/boss.ts`): fill_level is one sayable choice, said
- * (the tutor judges it against `measureKey`) or tapped (the activity checks the tap), a SAY_OR_SHOW item; a guess then
- * a test, cups poured one at a time and three containers tapped in order have no key, the activity checks them, and
+ * (the tutor judges it against `measureKey`) or tapped (the activity checks the tap), a SAY_OR_SHOW item; a guess, a
+ * test and the answer, cups poured one at a time and three containers tapped in order have no key, the activity checks them, and
  * they play through `show`. The card is `measureLab.card.ts`; this file validates a lesson, lists its challenges,
  * carries the ask, the key, the lever set and the harness play.
  */
@@ -57,19 +57,19 @@ export function validateMeasureLabData(value: unknown): MeasureLabData {
 const choose = (label: string): DriverInput => ({ type: 'choose', label });
 
 /**
- * The bench through its real controls: a guess then the test (both on the scale, or Pour), cups poured one at a time
+ * The bench through its real controls: a guess, the test (both on the scale, or Pour), then the answer; cups poured one at a time
  * then a number, or the jars tapped in order. A wrong answer is the mode's signature error from `measureMiss`: the
- * lighter guess, the guess that holds less, one cup short, the order reversed. Try again clears the bench, so every
+ * lighter one, the one that holds less, one cup short, the order reversed. Try again clears the bench, so every
  * program starts from a blank one.
  */
 const show = (right: boolean, c: MeasureLabChallenge): DriverInput[] => {
   if (c.type === 'balance_predict') {
     const guess = [c.left!, c.right!].find(o => (o.id === c.expectedChoice) === right)!;
-    return [choose(guess.name), choose(`Put ${c.left!.name} on`), choose(`Put ${c.right!.name} on`)];
+    return [choose(guess.name), choose(`Put ${c.left!.name} on`), choose(`Put ${c.right!.name} on`), choose(guess.name)];
   }
   if (c.type === 'capacity_predict') {
     const guess = [c.containerA!, c.containerB!].find(x => (x.id === c.expectedChoice) === right)!;
-    return [choose(guess.name), choose(`Pour ${c.unitName || 'cups'} into both`)];
+    return [choose(guess.name), choose(`Pour ${c.unitName || 'cups'} into both`), choose(guess.name)];
   }
   if (c.type === 'pour_count') {
     const want = c.expectedCount!, options = c.options ?? [];
