@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import {
   generateIntroBriefing,
   generateExhibitManifestWithObjectivesStreaming,
@@ -9,6 +9,7 @@ import { GameState, type ExhibitData, type ExhibitManifest, type IntroBriefingDa
 import type { GradeLevel } from '../components/GradeLevelSelector';
 import { fetchGenerationContext, fetchStudentPersona } from '../service/studentContext/fetchGenerationContext';
 import { loadLearnerProfile } from '../service/learner/loadProfile';
+import type { Reads } from '../service/learner/profile';
 import type { StudentGenerationContext } from '../service/studentContext/types';
 import type { EvidenceSpec } from '../service/agent-kit/evidence';
 import { buildPulseCheckManifest, buildPulseBrief } from '../service/manifest/pulse-check-manifest';
@@ -145,7 +146,11 @@ async function fetchHeldCanvases(): Promise<string[]> {
   }
 }
 
-export function useExhibitSession(studentId?: string): ExhibitSession {
+/** `reads`: what a grown-up set this child reads (`Child.reads`); it wins over the grade and the records in the learner profile. */
+export function useExhibitSession(studentId?: string, reads?: Reads | null): ExhibitSession {
+  // Read when a lesson starts, so changing the setting never rebuilds `generate`.
+  const readsRef = useRef(reads);
+  readsRef.current = reads;
   const [phase, setPhase] = useState<GameState>(GameState.IDLE);
   const [brief, setBrief] = useState<IntroBriefingData | null>(null);
   const [exhibit, setExhibit] = useState<ExhibitData | null>(null);
@@ -372,7 +377,7 @@ export function useExhibitSession(studentId?: string): ExhibitSession {
         const plan = generateExhibitManifestWithObjectivesStreaming(topic, gradeLevel, objectives, undefined, studentContext, studentId, true)
           .catch(e => { console.error('The lesson plan failed; the tutor picks each piece itself', e); return null; });
         // What this child can do, read from their records while Pip says hello: every piece is checked against it.
-        const learner = loadLearnerProfile(studentId, objectives.map(o => (o as { grade?: string }).grade).find(Boolean) ?? gradeLevel);
+        const learner = loadLearnerProfile(studentId, objectives.map(o => (o as { grade?: string }).grade).find(Boolean) ?? gradeLevel, { reads: readsRef.current ?? undefined });
         setExhibit({ ...data, tutorBeta: { plan, learner, learningObservations: studentContext?.learningObservations ?? null, objectives: objectives.map(o => ({ id: o.id, text: o.text, verb: o.verb,
           subskillId: o.subskillId, skillId: o.skillId, grade: (o as { grade?: string }).grade })) } });
         setPhase(GameState.PLAYING);

@@ -55,7 +55,7 @@ function LuminaApp({ initialTopic, initialGrade }: AppProps) {
   const { studentId, isAnonymous, ready: studentReady, child } = useStudent();
 
   // Core lesson pipeline (brief → manifest → exhibit), personalized per student
-  const { phase, brief, exhibit, progress, generate, reset: resetSession } = useExhibitSession(studentId);
+  const { phase, brief, exhibit, progress, generate, reset: resetSession } = useExhibitSession(studentId, child?.reads);
 
   const [topic, setTopic] = useState(initialTopic ?? '');
   const [gradeLevel, setGradeLevel] = useState<GradeLevel>(initialGrade ?? 'elementary');

@@ -12,6 +12,7 @@ import { useStudent } from '../contexts/StudentContext';
 import type { Child, ChildDetails } from '../service/children';
 import type { PlayTier } from '../service/manifest/preschool-play/playCanvases';
 import { PLAY_DAYS } from '../service/manifest/preschool-play/playDays';
+import type { Reads } from '../service/learner/profile';
 
 const STARTS: Array<{ start: PlayTier; label: string }> = [
   { start: 'age-3', label: 'Age 3' },
@@ -19,6 +20,16 @@ const STARTS: Array<{ start: PlayTier; label: string }> = [
   { start: 'ready-for-k', label: 'Age 5' },
   { start: 'kindergarten', label: 'Kindergarten reading' },
 ];
+// What print the child reads. A grown-up's pick wins over the grade and over what the records say; "Let Lumina tell" leaves it
+// to those. Lessons print nothing a child below "Reads" cannot read (`service/learner/`).
+const READING: Array<{ reads: Reads | null; label: string }> = [
+  { reads: null, label: 'Let Lumina tell' },
+  { reads: 'not yet', label: 'Not yet' },
+  { reads: 'letters', label: 'Some letters' },
+  { reads: 'some words', label: 'Some short words' },
+  { reads: 'reads', label: 'Reads' },
+];
+
 const firstDayOf = (start: PlayTier) => PLAY_DAYS.findIndex(d => d.tier === start) + 1;
 
 export const childName = (child: Child): string => child.name ?? 'My first child';
@@ -26,6 +37,7 @@ export const childName = (child: Child): string => child.name ?? 'My first child
 const ChildForm: React.FC<{ child?: Child; onSave: (details: ChildDetails) => Promise<void>; onClose: () => void }> = ({ child, onSave, onClose }) => {
   const [name, setName] = useState(child?.name ?? '');
   const [start, setStart] = useState<PlayTier>(child?.play_start ?? 'age-3');
+  const [reads, setReads] = useState<Reads | null>(child?.reads ?? null);
   const [saving, setSaving] = useState(false);
   const [failed, setFailed] = useState(false);
   const submit = async (e: React.FormEvent) => {
@@ -34,7 +46,7 @@ const ChildForm: React.FC<{ child?: Child; onSave: (details: ChildDetails) => Pr
     setSaving(true);
     setFailed(false);
     try {
-      await onSave({ name: name.trim(), play_start: start });
+      await onSave({ name: name.trim(), play_start: start, reads });
       onClose();
     } catch {
       setFailed(true);
@@ -55,6 +67,16 @@ const ChildForm: React.FC<{ child?: Child; onSave: (details: ChildDetails) => Pr
               {STARTS.map(s => (
                 <LuminaButton key={s.start} type="button" tone={start === s.start ? 'primary' : 'ghost'} aria-pressed={start === s.start} onClick={() => setStart(s.start)}>
                   {s.label} <span className="text-xs opacity-70">day {firstDayOf(s.start)}</span>
+                </LuminaButton>
+              ))}
+            </div>
+          </fieldset>
+          <fieldset className="space-y-2" data-child-reads="">
+            <legend className="text-sm text-slate-300">Reads print</legend>
+            <div className="flex flex-wrap gap-2">
+              {READING.map(r => (
+                <LuminaButton key={r.label} type="button" tone={reads === r.reads ? 'primary' : 'ghost'} aria-pressed={reads === r.reads} onClick={() => setReads(r.reads)}>
+                  {r.label}
                 </LuminaButton>
               ))}
             </div>
