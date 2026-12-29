@@ -347,7 +347,9 @@ built.
    `hearLine.test.ts`, `sortedPicks.test.ts`, `directedSpoken.workspace.test.tsx` and `backend/tests/test_openai_live.py`.
    A child who cannot read hears the task again from a button in place of its sentence (`ui/spokenPrompts.tsx`).
    The beta never puts up an activity whose boss refused its content, and gives a pre-reader the ones on a boss first (`heardFirst`,
-   `tutorWiring.test.ts`). Pip never says the child did what they did not, and says once where the lesson goes next (`leave.test.ts`).
+   `tutorWiring.test.ts`); once an idea has had one of those, no other follows. Pip never says the child did what they did not (`leave.test.ts`),
+   and no line announces an activity: it comes up and she teaches it. A right placement is checked within about a second at the child's own
+   pace, a wrong one after its whole window (`stillness.test.ts`). A count the child has begun is not taken away (`board.test.ts`).
    A child who says "I don't know" is helped before they are told; every tap on the opening board is answered; an activity is at most five
    problems (`countingLesson.test.ts`).
 5. **The evidence loop.** Saved ways, misses and the child agent's notes choose tomorrow's first objective and piece.

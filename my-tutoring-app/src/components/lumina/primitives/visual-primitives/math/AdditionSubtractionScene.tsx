@@ -595,7 +595,8 @@ function AdditionSubtractionSceneSurface({ data, className, runtimePlanItemId }:
    *  the runner cancels it at item open, at a correction, and at the commit. */
   const armSceneSettle = useCallback((count: number) => {
     pendingSceneRef.current = count;
-    runner.armStillness(commitScene, SCENE_SETTLE_MS);
+    const item = shownItem();
+    runner.armStillness(commitScene, SCENE_SETTLE_MS, Boolean(item && sceneMatches(item, count)));
   }, [runner, commitScene]);
 
   const armEquationSettle = useCallback((tiles: string[]) => {

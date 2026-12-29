@@ -62,10 +62,13 @@ export const SILENT_ON_A_RIGHT_ANSWER: ReadonlySet<string> = new Set([
 export const onBoss = (componentId: string, catalog: readonly ComponentDefinition[] = UNIVERSAL_CATALOG): boolean =>
   componentId.startsWith(CANVAS_PREFIX) || Boolean(catalog.find(c => c.id === componentId)?.teachingWorkspace);
 
-/** The activities to choose from: for a pre-reader, those on a boss while there is one. The rest stay for when nothing else is left. */
-export function heardFirst<T extends { componentId: string }>(pieces: readonly T[], grade: string): T[] {
+/**
+ * The activities to choose from: for a pre-reader, those on a boss while there is one. The rest are only for an idea nothing else
+ * teaches: once it has had an activity (`had`), they never come. One closed a letter lesson with a minute and a half of nothing (12-29).
+ */
+export function heardFirst<T extends { componentId: string }>(pieces: readonly T[], grade: string, had = false): T[] {
   const heard = preReader(grade) ? pieces.filter(p => onBoss(p.componentId)) : [];
-  return heard.length ? heard : pieces.slice();
+  return heard.length || (had && preReader(grade)) ? heard : pieces.slice();
 }
 
 /** The menu's mark for those: the tutor cannot follow the child's work in them. */
@@ -200,8 +203,6 @@ export interface PieceChoice {
  * "five red counters in the top row" over an empty frame (lab run, 2026-12-28).
  */
 export interface PieceLines {
-  /** Said before the activity comes up, while the last thing is still on the board: what we do next. */
-  bring?: string;
   /** When the piece arrives: one line, no question, or '' (most pieces need none). */
   open: string;
   /** The idea, taught before the child works: one line, no question. */
@@ -245,7 +246,6 @@ export function linesProblems(lines: unknown): string[] {
   // The child hears what to do within seconds of the board changing (Chris, 12-28), so what comes before it is short.
   // The child's turn comes after at most about two sentences (Chris's teach-check-apply design, 12-27): the open line is
   // optional, and the idea is one line.
-  if (p.bring !== undefined) out.push(...lineProblems(p.bring, 'bring', { question: 'none', max: 12 }));
   if (p.open !== '') out.push(...lineProblems(p.open, 'open', { question: 'none', praise: false }));
   if (!Array.isArray(p.teach) || p.teach.length !== 1) out.push('teach: exactly one line');
   else p.teach.forEach((t, i) => out.push(...lineProblems(t, `teach ${i + 1}`, { question: 'none', praise: false, max: 18 })));
@@ -265,7 +265,7 @@ export function linesProblems(lines: unknown): string[] {
 
 /** What Pip says for a piece when she has no line of her own: a plain hand-over, and nothing that could describe it wrongly. */
 export const PLAIN_LINES: PieceLines = {
-  bring: 'Now let\'s try something new!', open: '', teach: [], handOver: 'Your turn! Give it a try.',
+  open: '', teach: [], handOver: 'Your turn! Give it a try.',
   right: 'Yes, you did it!', miss: 'Let\'s look at that one again together.',
 };
 

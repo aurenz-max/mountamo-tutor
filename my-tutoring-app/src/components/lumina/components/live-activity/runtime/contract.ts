@@ -241,15 +241,25 @@ export const poseTask = (task: { task?: string; workspace?: { progression?: stri
     : !task?.task ? POSE_TASK
     : `Say the task to the learner now, all of it, in its own words: "${task.task}" Say it once, with nothing before or after it, in this turn only.`;
 
+/** An ask heard a moment ago, said short. */
+const again = (ask: string): string => {
+  const question = ask.match(/[^.!?]+\?["'”’)]*\s*$/)?.[0].trim();
+  if (question) return question;
+  const parts = ask.match(/^(.+?[.!])\s+Your turn[.!]\s+(.+)$/);
+  // "Look at the big letter" only sets it up: then the ask is what follows.
+  return !parts ? ask : /^(?:look|listen|watch|here|this|eyes)\b/i.test(parts[1]) ? parts[2] : parts[1];
+};
+
 /** The same task as the exact line to speak, for the message's `say`: the reply then gets this line and nothing else.
  *  Never on a teaching stretch: its task is a direction to the tutor, and as a say-line Pip spoke it aloud ("Teach At the
  *  Worksite from the picture, one key idea at a time, as facts dot howToTeach says", excavator lesson, 2026-12-27). */
 export const taskLine = (task: { task?: string; workspace?: { progression?: string; teaching?: boolean } } | null | undefined,
   /** The task before it, when this one follows it at once: asked in the same words, only its question is said again ("How many
-   *  stars?"). A counting board said "Count the stars. Your turn. How many stars?" seven times in a row (2026-12-29). */
+   *  stars?"), or its ask without the how-to ("Find the letter S."). A counting board said "Count the stars. Your turn. How many
+   *  stars?" seven times in a row, and the letter finder its three sentences five times (2026-12-29). */
   before?: { task?: string } | null): { say?: string } =>
   task?.task && task.workspace?.progression === 'observer' && !task.workspace.teaching
-    ? { say: before?.task === task.task ? task.task.match(/[^.!?]+\?["'”’)]*\s*$/)?.[0].trim() || task.task : task.task } : {};
+    ? { say: before?.task === task.task ? again(task.task) : task.task } : {};
 
 export const SUPPORT_PURPOSE: Record<SupportArtifact['kind'], string> = {
   'counter-example': 'Worked example',

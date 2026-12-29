@@ -485,7 +485,7 @@ const CauseEffectChainSurface: React.FC<CauseEffectChainProps> = ({ data, classN
     if (next.every((id) => id !== null)) {
       // The completing placement is a CHOICE committed, not one more tap.
       SoundManager.select();
-      runner.armStillness(commitChain, CHAIN_SETTLE_MS);
+      runner.armStillness(commitChain, CHAIN_SETTLE_MS, chainMatches(item, next));
     } else {
       SoundManager.tap();
       runner.clearStillness();
