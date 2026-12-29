@@ -122,7 +122,9 @@ if (recordTo || replayFrom) {
 }
 
 const state = () => page.evaluate(() => window.__pretendChild?.state() ?? null);
-const act = (intent) => page.evaluate(i => window.__pretendChild?.act(i) ?? { ok: false, reason: 'no pretend child on the page' }, intent);
+// The child's words (the rhymes it may say) load with the page: wait for them, up to 15 s, before the first act.
+const wordsReady = () => page.waitForFunction(() => window.__pretendChildWords === true, null, { timeout: 15000 }).catch(() => {});
+const act = async (intent) => { await wordsReady(); return page.evaluate(i => window.__pretendChild?.act(i) ?? { ok: false, reason: 'no pretend child on the page' }, intent); };
 const say = async (words) => {
   const box = page.locator('[data-lab-say]');
   await box.fill(words); await box.press('Enter');
@@ -141,7 +143,7 @@ const reportFromFrame = async (inputs) => {
   }, a);
   return true;
 };
-const act2 = (intent, byHand) => page.evaluate(([i, h]) => window.__pretendChild?.act(i, h) ?? { ok: false, reason: 'no pretend child on the page' }, [intent, byHand]);
+const act2 = async (intent, byHand) => { await wordsReady(); return page.evaluate(([i, h]) => window.__pretendChild?.act(i, h) ?? { ok: false, reason: 'no pretend child on the page' }, [intent, byHand]); };
 /** One answer, input by input. A control that enables after the input before it (a canvas's Check) gets a few seconds. */
 const play = async (intent, byHand) => {
   const r = await act2(intent, byHand);

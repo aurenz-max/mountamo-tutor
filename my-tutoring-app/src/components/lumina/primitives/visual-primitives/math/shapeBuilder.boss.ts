@@ -67,7 +67,22 @@ export const shapeBuilderBoss = defineBoss<ShapeBuilderData, ShapeBuilderChallen
     // keeps the build, so a correct try clears the kept shape first. Wrong: a shape with the wrong number of sides
     // (`sides_off`); pressing done again on the kept wrong shape is the second wrong. The other modes place corners and
     // pick shapes by grid position on the svg, which the driver has no input for: undriven (no saved payload).
+    // classify: tap each shape (`shape-<id>`), then its category, then Check; the wrong play puts the first shape in
+    // another category.
     play: (right, c, ctx) => {
+      if (c.type === 'classify' || c.type === 'classify_by_lines') {
+        const data = ctx.data as ShapeBuilderData;
+        const cats = data.classificationCategories ?? [];
+        const shapes = (data.preloadedShapes ?? []).filter(s => !!s.correctCategory);
+        if (!shapes.length || cats.length < 2) throw new Error(`shape-builder ${c.type}: no shapes or categories to sort`);
+        return [
+          ...shapes.flatMap((s, i): DriverInput[] => [
+            { type: 'touch', target: `shape-${s.id}` },
+            { type: 'choose', label: right || i > 0 ? String(s.correctCategory) : String(cats.find(k => k !== s.correctCategory)) },
+          ]),
+          { type: 'check' },
+        ];
+      }
       if (c.type !== 'make_shape') throw new Error(`shape-builder ${c.type}: placed by svg position, undriven`);
       const done: DriverInput = { type: 'choose', label: "I'm done!" };
       // Pip's try, still as Pip left it: the right play fixes it with the board's taps, the wrong play fixes it the

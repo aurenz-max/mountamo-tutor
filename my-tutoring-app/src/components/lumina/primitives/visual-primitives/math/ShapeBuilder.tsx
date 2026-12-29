@@ -1502,7 +1502,16 @@ const ShapeBuilderSurface = ({ data, className, runtimePlanItemId }: ShapeBuilde
                 const center = gridToPixel({ x: cx, y: cy });
 
                 return (
-                  <g key={shape.id}>
+                  <g key={shape.id} data-pip-object={`shape-${shape.id}`} className="cursor-pointer"
+                    onClick={(e) => {
+                      // A tap on the shape itself selects it (the svg's own handler finds it by distance).
+                      e.stopPropagation();
+                      if (hasSubmittedEvaluation || learnerBlocked()) return;
+                      SoundManager.select();
+                      setSelectedShapeId(shape.id);
+                      setFeedback(`Selected: ${shape.name}. Now choose a category.`);
+                      setFeedbackType('info');
+                    }}>
                     {renderShapeSvg(shape.vertices, color, true, `${shape.id}-`)}
                     <text
                       x={center.x}
