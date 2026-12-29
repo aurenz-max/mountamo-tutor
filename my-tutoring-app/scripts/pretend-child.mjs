@@ -16,14 +16,15 @@
 //     is the stand-in voice, so no voice model). Chris approves every paid run (2026-12-29): never loop it, schedule it or
 //     put it in a gate. --record keeps every /api/lumina answer of the run; --replay serves them back instead of the
 //     server, so the same lesson can be played again for free after a fix to the app (not to the agent's prompts).
-//     The replies are served in their recorded order per endpoint, so a fix that changes what the app asks makes the
-//     replay drift from the recorded lesson (12-29: a counting replay after PR 290 showed only its first activity).
+//     Each reply goes to the request that matches it (same body, same activity id, then order), so a replay drifts
+//     less after an app change; a fix that changes what the planner or tutor would decide still needs a paid run.
 //
 // The child (--child): `mixed` (default) cycles over the items of the lesson: a wrong try then the right one; "I don't
 // know" then the right one; 12 s of silence then the right one; the right one at once. `right` always answers right.
 //
 // Writes <out>/events.jsonl (the page's log plus the driver's notes) and <out>/end.png. Needs the dev server on :3000.
 // Every Chromium launch uses the shared safe flags (testBrowser.mjs).
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { chromium } from 'playwright-core';
@@ -62,18 +63,42 @@ page.on('console', async m => {
 });
 page.on('pageerror', e => driverLog.push({ t: Date.now() - t0, event: 'page-error', text: e.message.slice(0, 400) }));
 
-// The cassette: every /api/lumina answer of a paid run, served back in the same order on a replay.
+// The cassette: every /api/lumina answer of a paid run, served back on a replay. Each answer is matched to the request
+// that asks for it, not only to its place in line: the same request body first, then a request naming the same activity
+// (instanceId, so a build-stream answer goes to its own piece), then the same action, then the next unserved answer of
+// that endpoint. A replay after an app change, or after a warm-up call the lesson never used, drifts less this way.
 const recordTo = flag('record'), replayFrom = flag('replay');
 const cassette = replayFrom ? JSON.parse(fs.readFileSync(replayFrom, 'utf8')) : { entries: [] };
-const keyOf = (req) => { let kind = ''; try { kind = JSON.parse(req.postData() || '{}').kind ?? ''; } catch {} return `${req.method()} ${new URL(req.url()).pathname} ${kind}`; };
-const served = new Map();
+const bodyOf = (req) => { try { return JSON.parse(req.postData() || '{}'); } catch { return {}; } };
+const keyOf = (req) => `${req.method()} ${new URL(req.url()).pathname} ${bodyOf(req).kind ?? ''}`;
+const idsIn = (text) => [...new Set([...(text || '').matchAll(/"instanceId"\s*:\s*"([^"]+)"/g)].map(m => m[1]))];
+const sigOf = (req) => ({ hash: crypto.createHash('sha1').update(req.postData() || '').digest('hex'), ids: idsIn(req.postData()), action: bodyOf(req).action ?? null });
+const used = new Set();
+const pick = (key, sig) => {
+  const list = cassette.entries.filter(e => e.key === key);
+  const open = list.filter(e => !used.has(e));
+  // Cassettes from before 12-29 have no request recorded: an activity's id in the answer itself still places it.
+  const names = (e, id) => e.req ? e.req.ids.includes(id) : e.body.includes(`"${id}"`);
+  const tries = [
+    ['same request', () => open.find(e => e.req?.hash === sig.hash)],
+    ['same activity', () => sig.ids.length ? open.find(e => sig.ids.some(id => names(e, id))) : undefined],
+    ['same action', () => sig.action ? open.find(e => e.req?.action === sig.action) : undefined],
+    ['in order', () => open[0]],
+    ['repeated', () => list[list.length - 1]],
+  ];
+  for (const [how, find] of tries) {
+    const e = find();
+    if (e) { used.add(e); return { e, how }; }
+  }
+  return { e: undefined, how: 'none' };
+};
 if (recordTo || replayFrom) {
   await page.route(/\/api\/lumina(\/|\?|$)/, async (route) => {
-    const req = route.request(), key = keyOf(req);
+    const req = route.request(), key = keyOf(req), sig = sigOf(req);
     if (replayFrom) {
-      const list = cassette.entries.filter(e => e.key === key), n = served.get(key) ?? 0;
-      served.set(key, n + 1);
-      const e = list[Math.min(n, list.length - 1)];
+      const { e, how } = pick(key, sig);
+      // How each answer was placed, so a drifting replay shows where it left the recorded lesson.
+      driverLog.push({ t: Date.now() - t0, event: 'cassette-served', key, how });
       if (!e) { driverLog.push({ t: Date.now() - t0, event: 'cassette-miss', key }); return route.fulfill({ status: 503, body: '{"error":"not on the cassette"}' }); }
       return route.fulfill({ status: e.status, headers: { 'content-type': e.type }, body: e.body });
     }
@@ -82,7 +107,7 @@ if (recordTo || replayFrom) {
     try {
       const res = await route.fetch({ timeout: 0 });
       const body = await res.text();
-      cassette.entries.push({ key, status: res.status(), type: res.headers()['content-type'] || 'application/json', body });
+      cassette.entries.push({ key, req: sig, status: res.status(), type: res.headers()['content-type'] || 'application/json', body });
       return route.fulfill({ response: res, body });
     } catch (e) {
       driverLog.push({ t: Date.now() - t0, event: 'cassette-not-recorded', key, reason: String(e.message ?? e).slice(0, 200) });
