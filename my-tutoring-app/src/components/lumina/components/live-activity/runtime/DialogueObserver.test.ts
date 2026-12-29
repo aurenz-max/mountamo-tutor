@@ -287,3 +287,15 @@ it('does not read a reply begun before the activity checked a gesture right, so 
   expect(s.classify).not.toHaveBeenCalled();
   expect(s.execute).not.toHaveBeenCalled();
 });
+
+it('moves on from "how did you know?" after any answer, and only there (Chris, 2026-12-29)', async () => {
+  const explained: DialogueDecision = { verdict: 'incorrect', transition: 'advance', confidence: .7, verdictConfidence: .6, grounded: 1, accepted: true,
+    resolution: 'explained', reason: 'explained', ms: 1 };
+  for (const explaining of [true, false]) {
+    const s = setup(true);
+    if (explaining) s.replace({ ...s.state, task: { ...s.state.task!, explaining: 'one' } });
+    s.classify.mockResolvedValue(explained); s.turn(); await settle();
+    expect(s.classify).toHaveBeenCalledWith(explaining ? expect.objectContaining({ explaining: true }) : expect.not.objectContaining({ explaining: true }), expect.anything());
+    expect(s.execute).toHaveBeenCalledTimes(explaining ? 1 : 0);
+  }
+});

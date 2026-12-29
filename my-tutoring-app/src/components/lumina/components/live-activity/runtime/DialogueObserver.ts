@@ -103,6 +103,7 @@ export class DialogueObserver {
       ...(this.priorTutorScope === this.key() ? { priorTutor: this.priorTutor.slice(-4000) } : {}),
       ...(w.pendingResponse ? { pendingResponse: w.pendingResponse } : {}),
       // A reply after the host's plain-verdict request for this item.
+      ...(w.pendingResponse && s.task.explaining ? { explaining: true } : {}),
       ...(w.pendingResponse && this.cuedItem === this.key() ? { confirming: true } : {}),
       tutor: this.text.slice(-4000), lastResponse: w.lastResponse,
       activity: { responseSource: s.task.evidence.recentResponses.at(-1)?.source ?? null,
@@ -142,9 +143,10 @@ export class DialogueObserver {
       // A tutor's plain confirmation, asked for by the host, may advance below the gate: her verdict is the record.
       const confirmed = decision.resolution === 'confirmed_by_tutor' && request.confirming === true
         && decision.verdict === 'correct' && decision.transition === 'advance';
-      const verdictValid = notCredited || confirmed || ['correct', 'incorrect'].includes(decision.verdict) && Number.isFinite(decision.verdictConfidence)
+      const explained = decision.resolution === 'explained' && request.explaining === true && decision.transition === 'advance';
+      const verdictValid = notCredited || confirmed || explained || ['correct', 'incorrect'].includes(decision.verdict) && Number.isFinite(decision.verdictConfidence)
         && decision.verdictConfidence! >= .9 && decision.verdictConfidence! <= 1;
-      const transitionValid = notCredited || confirmed || ['advance', 'retry'].includes(decision.transition) && Number.isFinite(decision.confidence)
+      const transitionValid = notCredited || confirmed || explained || ['advance', 'retry'].includes(decision.transition) && Number.isFinite(decision.confidence)
         && decision.confidence >= .9 && decision.confidence <= 1;
       const transition = transitionValid ? decision.transition : 'none';
       const action = spoken ? { type: 'workspace' as const, operation: 'apply_tutor_verdict', input: { dialogue: {
@@ -157,7 +159,7 @@ export class DialogueObserver {
         : spoken && !verdictValid ? 'No confident tutor verdict on the current answer.'
         : !spoken && !transitionValid ? 'No confident executable transition selected.'
         : !spoken && decision.verdict !== 'none' && decision.verdict !== (request.lastResponse?.correct ? 'correct' : 'incorrect') ? 'Tutor verdict contradicts the activity check.'
-        : transition === 'advance' && !(spoken ? decision.verdict === 'correct' : request.lastResponse?.correct) ? 'Advancement requires a correct verdict.'
+        : transition === 'advance' && !(spoken ? decision.verdict === 'correct' || explained : request.lastResponse?.correct) ? 'Advancement requires a correct verdict.'
         : !state.affordances.some(a => a.controller === 'observer' && (spoken
           ? a.action.type === 'workspace' && a.action.operation === 'apply_tutor_verdict'
           : a.action.type === decision.transition)) ? 'Requested action is unavailable.'

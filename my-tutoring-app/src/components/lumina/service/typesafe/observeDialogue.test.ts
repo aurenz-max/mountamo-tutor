@@ -202,3 +202,14 @@ it('leaves the shown path out of a spoken answer: an untouched canvas is not evi
   expect(shown.activity.facts.shownWork).toBe('yourSquareShadedParts 0');
   expect(activity.facts.shownWork).toBe('yourSquareShadedParts 0');
 });
+
+it('"how did you know?" is over once the tutor has replied to any answer, and goes on while she is still asking (2026-12-29)', () => {
+  const how = { ...input, task: 'Tell me — how did you know there were five eggs?', phase: 'working', lastResponse: null, learner: 'I don\'t know', tutor: 'That\'s okay! You made five.',
+    explaining: true, pendingResponse: { id: 'turn-1', text: 'I don\'t know' },
+    activity: { responseSource: null, attemptNumber: 0, objects: [], demonstration: [], facts: { response: 'speech' }, assistance: { level: 0, answerExposure: 'none' as const } } };
+  const kind = { ...answers('none', 'none', .8), feedback: choice('finished', ['finished', 'open'], .8) };
+  expect(validDialogueRequest(how)).toBe(true);
+  expect(decideDialogue(how, kind, 1)).toMatchObject({ accepted: true, transition: 'advance', resolution: 'explained' });
+  expect(decideDialogue({ ...how, explaining: undefined }, kind, 1).transition).not.toBe('advance');
+  expect(decideDialogue(how, { ...kind, feedback: choice('open', ['finished', 'open']) }, 1).transition).not.toBe('advance');
+});

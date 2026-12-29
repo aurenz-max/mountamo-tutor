@@ -5,6 +5,7 @@ import React from 'react';
 import { act, cleanup, render } from '@testing-library/react';
 import { afterEach, expect, it, vi } from 'vitest';
 import { LuminaAIProvider, useLuminaAIContext } from './LuminaAIContext';
+import { latestLearnerUtterance } from '@/components/lumina/components/live-activity/runtime/learnerUtterance';
 import { helpOff, setHelpOff } from '@/components/lumina/utils/helpAvailability';
 import { LiveLessonRuntime } from '@/components/lumina/components/live-activity/runtime/LiveLessonRuntime';
 
@@ -58,6 +59,17 @@ it('sends host-written text to the runtime as a host turn, learner text as learn
   const wire = sockets.at(-1)!.sent.map(m => JSON.parse(m)).filter(m => m.type === 'text');
   expect(wire.map(m => m.content)).toEqual(['The learner submitted their selection.', 'which one is red', '[ACTIVITY_START]']);
   expect(wire.some(m => 'author' in m)).toBe(false);
+});
+
+it('keeps Pip\'s own line out of the child\'s words: her reply was read as an answer, 150 times (Chris, 2026-12-29)', async () => {
+  const events: Array<Record<string, unknown>> = [];
+  render(<LuminaAIProvider onActivityEvent={e => events.push(e)} liveLessonRuntime={new LiveLessonRuntime('ctx2')}><Probe /></LuminaAIProvider>);
+  await act(async () => { void ai.connect({ primitive_type: 'counting-board', instance_id: 'board', primitive_data: {} } as never); });
+  act(() => { ai.sendText('(the tutor\'s line)', { say: 'How did you know there were five eggs?' }); });
+  expect(events.filter(e => e.type === 'runtime_learner_text' || e.type === 'runtime_host_text')).toEqual([]);
+  expect(latestLearnerUtterance(ai.conversation, 0)).toBeNull();
+  act(() => { ai.sendText('I counted them'); });
+  expect(latestLearnerUtterance(ai.conversation, 0)?.text).toBe('I counted them');
 });
 
 it('tells the app when the server refuses this account, and forgets it once a session opens', async () => {

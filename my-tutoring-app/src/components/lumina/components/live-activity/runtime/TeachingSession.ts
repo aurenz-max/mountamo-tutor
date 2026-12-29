@@ -153,13 +153,24 @@ export class TeachingSession {
     this.publish({ phase: 'working' });
     return true;
   }
+  /**
+   * The current item is over without being solved: the child had their tries, or stayed silent. It keeps what was
+   * recorded, is never credited, and the next item opens (an easier practice item on screen goes with it).
+   */
+  moveOn() {
+    if (this.state.phase === 'completed') return false;
+    return this.next();
+  }
   advance() {
     // From a "how did you know?" turn, any answer moves on: "I don't know" is an honest answer, never a wrong one.
     if (this.state.practice || this.state.phase !== 'checked' || (!this.state.lastResponse?.correct && !this.state.explain)) return false;
+    return this.next();
+  }
+  private next() {
     const last = this.state.index === this.itemIds.length - 1;
     this.publish({ phase: last ? 'completed' : 'working', index: last ? this.state.index : this.state.index + 1,
       assisted: last ? this.state.assisted : false, answerExposure: last ? this.state.answerExposure : 'none',
-      levers: last ? this.state.levers : [], explain: null, lastResponse: last ? this.state.lastResponse : null });
+      levers: last ? this.state.levers : [], practice: null, explain: null, lastResponse: last ? this.state.lastResponse : null });
     return true;
   }
 }
