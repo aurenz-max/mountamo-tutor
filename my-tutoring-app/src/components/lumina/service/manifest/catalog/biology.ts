@@ -6,6 +6,7 @@
  */
 
 import { ComponentDefinition } from '../../../types';
+import { speciesProfileCard } from '../../../primitives/biology-primitives/speciesProfile.card';
 import { missLists } from './missLists';
 import { lifeCycleSequencerCard } from '../../../primitives/visual-primitives/biology/lifeCycleSequencer.card';
 import { classificationSorterCard } from '../../../primitives/visual-primitives/biology/classificationSorter.card';
@@ -14,175 +15,34 @@ import { adaptationInvestigatorCard } from '../../../primitives/visual-primitive
 import { cellBuilderCard } from '../../../primitives/visual-primitives/biology/cellBuilder.card';
 import { bodyWorkshopCard } from '../../../primitives/visual-primitives/biology/bodyWorkshop.card';
 import { habitatDioramaCard } from '../../../primitives/visual-primitives/biology/habitatDiorama.card';
+import { organismCardCard } from '../../../primitives/visual-primitives/biology/organismCard.card';
 import { ecosystemDioramaCard } from '../../../primitives/visual-primitives/biology/ecosystemDiorama.card';
 import { foodWebBuilderCard } from '../../../primitives/visual-primitives/biology/foodWebBuilder.card';
 
 export const BIOLOGY_CATALOG: ComponentDefinition[] = [
   {
     id: 'organism-card',
-    description: 'Foundational organism information card with an act first: Put it home. Before the card says where the organism lives and what it eats, the child drags it to its home from three pictures, then to its food from three (tapping a picture works too). The right home and food are keyed by code from the card\'s own habitat and diet; the other two are code-built from a fixed list and match nothing in the card. Each answer is judged on the drop, then the card\'s own words show, and what the child chose is recorded. Then the card: key biological attributes - the essential "unit" of biology content. Scales from K-2 (simple attributes with icons: habitat, diet, size, locomotion) to 6-8 (full taxonomy, cellular characteristics, evolutionary context). PERFECT for classification activities, organism comparison lessons, habitat studies, and building foundational biology knowledge. Features grade-appropriate vocabulary, visual image prompts, fun facts, and configurable complexity. Use this for introducing organisms before diving deeper with species-profile. ESSENTIAL for K-8 life sciences when you need quick, accessible organism reference cards that students can compare side-by-side.',
-    constraints: 'Use for K-8 students. The act needs a habitat or diet a child can picture (ocean, pond, forest, desert, grassland, ice, mountains, beach, underground, farm, garden; leaves, fruit, flowers, seeds, bugs, worms, fish, meat, sunlight); a field that names none of these is simply shown, and with neither there is no act and nothing is recorded. Automatically adapts complexity based on grade level: K-2 shows only basic attributes with simple language; 3-5 adds body temperature, reproduction, and adaptations; 6-8 includes full taxonomic classification. Perfect for comparison activities, classification lessons, ecosystem studies, and building biology vocabulary. Use multiple organism-cards together for compare/contrast activities.',
+    description: 'Foundational organism information card with an act first: Put it home. Before the card says where the organism lives and what it eats, the child drags it to its home from three pictures, then to its food from three (tapping a picture works too). The right home and food are keyed by code from the card\'s own habitat and diet; the other two are code-built from a fixed list and match nothing in the card. Each answer is judged on the drop: a right one shows the card\'s own words, a wrong one waits for another try, and what the child chose is recorded. Then the card: key biological attributes - the essential "unit" of biology content. Scales from K-2 (simple attributes with icons: habitat, diet, size, locomotion) to 6-8 (full taxonomy, cellular characteristics, evolutionary context). PERFECT for classification activities, organism comparison lessons, habitat studies, and building foundational biology knowledge. Features grade-appropriate vocabulary, visual image prompts, fun facts, and configurable complexity. Use this for introducing organisms before diving deeper with species-profile. ESSENTIAL for K-8 life sciences when you need quick, accessible organism reference cards that students can compare side-by-side.',
+    constraints: 'Use for K-8 students. The act needs a habitat or diet a child can picture (ocean, pond, forest, desert, grassland, ice, mountains, beach, underground, farm, garden; leaves, fruit, flowers, seeds, bugs, worms, fish, meat, sunlight); a field that names none of these is simply shown, and a card with neither is refused. Automatically adapts complexity based on grade level: K-2 shows only basic attributes with simple language; 3-5 adds body temperature, reproduction, and adaptations; 6-8 includes full taxonomic classification. Perfect for comparison activities, classification lessons, ecosystem studies, and building biology vocabulary. Use multiple organism-cards together for compare/contrast activities.',
     affordances: { representation: 'pictorial', reader: 'none', answers: ['manipulate', 'tap'], role: ['introduce', 'apply'], minutes: 4 },
     supportsEvaluation: true,
-    tutoring: {
-      taskDescription:
-        'Student is looking at an information card about {{organismName}}. '
-        + 'First they put it home: drag it to where it lives, then to what it eats, each from three pictures, before the card says. '
-        + 'Act active: {{homeActive}}. Done: {{homeDone}}. Right so far: {{homeRight}}. Where it lives: {{habitat}}. What it eats: {{diet}}. '
-        + 'Facts on the card: {{attributeLabels}} ({{attributeCount}} of them). '
-        + 'They tap a fact to open it, and there is a fun fact at the bottom.',
-      contextKeys: [
-        'organismName',
-        'attributeLabels',
-        'attributeCount',
-        'openAttributeLabel',
-        'funFact',
-        'gradeBand',
-        'habitat',
-        'diet',
-        'homeActive',
-        'homeDone',
-        'homeRight',
-      ],
-      scaffoldingLevels: {
-        level1: '"Look at {{organismName}}. What do you notice about its body? Does it look like it swims, climbs or walks?"',
-        level2: '"Look at its body again. Where could an animal with a body like that live? Which picture fits?"',
-        level3: '"Go through the facts one at a time and I will read each one to you. Then see if you can tell me one thing you learned about {{organismName}}."',
-      },
-      commonStruggles: [
-        {
-          pattern: 'Student looks at the picture and skips every fact',
-          response: '"The picture is a great start. Now tap one of the little boxes — each one tells you something else about it."',
-        },
-        {
-          pattern: 'Student assumes an animal is dangerous because it is large or has teeth',
-          response: '"Big does not mean dangerous. Look at what this one eats — that tells you much more about it than its size does."',
-        },
-        {
-          pattern: 'Student cannot connect the organism to anything they know',
-          response: '"Think of an animal you have seen before. Is this one bigger or smaller? Does it live somewhere like where that one lives?"',
-        },
-        {
-          pattern: 'Student rushes to the fun fact and ignores the attributes',
-          response: '"That fun fact is great! Now go back to the boxes — one of them explains WHY that is true."',
-        },
-        {
-          pattern: 'A pre-reader cannot read the organism name, the fact labels, or the fun fact',
-          response: '"Never ask them to read. Say the animal\'s name, read each fact aloud when they tap it, and describe the picture. Never say the scientific name to a young child."',
-        },
-      ],
-      aiDirectives: [
-        {
-          title: 'NEVER GIVE THE HOME OR THE FOOD BEFORE THE CHILD CHOOSES',
-          instruction:
-            'While {{homeDone}} is false and {{habitat}} or {{diet}} says "hidden until the child answers", never say where {{organismName}} lives or what it eats, '
-            + 'never name which picture is right, and never name the pictures. Hints may only help them think (look at its feet, its mouth, its skin). '
-            + 'When you receive [HOME_ASK] or [FOOD_ASK], ask the question the message gives you in one short sentence. '
-            + 'When you receive [HOME_REVEAL] or [FOOD_REVEAL], read aloud, word for word, the sentence the message gives you.',
-        },
-        {
-          title: 'PRE-READER READ-ALOUD (kindergarten to grade 2)',
-          instruction:
-            'A pre-reader CANNOT read the organism name, the attribute labels, the values, or the fun fact. Your voice is the only channel. '
-            + 'When you receive [ORGANISM_ORIENT], say the animal or plant\'s name warmly and invite them to tap the little boxes to learn about it. '
-            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
-            + 'When you receive [ORGANISM_FACT_OPENED], read that ONE fact aloud in child words — the label and what it says. '
-            + 'When you receive [ORGANISM_READ_ALOUD], read aloud, word for word, exactly the text the message gives you, then wait. '
-            + 'NEVER say the scientific name (the Latin one) to a pre-reader, and never read out a measurement in kilograms or centimetres — say "about as big as you" or "heavier than a car" instead.',
-        },
-      ],
-    },
+    evalModes: [
+      { evalMode: 'put_it_home', label: 'Put it home', beta: 2, scaffoldingMode: 1, challengeTypes: ['put_it_home'],
+        description: 'Drag the living thing to where it lives, then to what it eats, each from three pictures; judged by code from the card.' },
+    ],
+    ...bossEntry(organismCardCard),
   },
   {
     id: 'species-profile',
-    description: 'Species profile with an act first: Size it up. Before the profile shows how big the animal is, the child drags a handle to make it as big as they think beside a child figure (1.2 m); on release the real size slides into place and the guess stays as an outline. The key is read by code from the profile\'s own height or length ("3 meters tall", or at K-2 "as tall as a door"); a guess within a factor of 1.5 counts as right, and the guess, the real size and their ratio are recorded. Then the comprehensive profile: physical characteristics (height, weight, length with real-world comparisons), diet and behavior, habitat and geographic/temporal distribution, complete taxonomic classification, ecological niche, fascinating facts, and discovery history. PERFECT for dinosaur lessons, animal studies, extinct species, modern wildlife, and comparative biology. Includes AI-generated species images in natural habitats. ESSENTIAL for K-5 biology, paleontology, zoology, and natural history topics. Students love learning about T-Rex, Velociraptors, Triceratops, and other fascinating creatures with this engaging format.',
-    constraints: 'Best for K-8 students learning about animals, dinosaurs, plants, or any biological species. The act needs a height or length in physicalStats (a number with a unit, or a comparison to a door, a grown-up, a car or a bus); without one the profile is shown with no act and nothing is recorded. Use for life sciences, paleontology, zoology, botany, ecology, and natural history. Ideal for teaching classification systems, adaptations, food chains, habitats, and evolutionary concepts. Works great for extinct and living species. K-2: sizes are given as child-scale COMPARISONS rather than numbers, the scientific name, the taxonomy ranks and the discovery history are withheld, and every fact can be tapped to hear it read aloud — this is a listen-and-look card, not a reference table. 3-5 and 6-8: full taxonomy, measurements and discovery history are shown, because that vocabulary is the objective.',
+    description: 'Species profile with an act first: Size it up. Before the profile shows how big the animal is, the child drags a handle to make it as big as they think beside a child figure (1.2 m); a close guess shows the real size sliding into place with the guess as an outline; a far one waits for another try. The key is read by code from the profile\'s own height or length ("3 meters tall", or at K-2 "as tall as a door"); a guess within a factor of 1.5 counts as right, and the guess, the real size and their ratio are recorded. Then the comprehensive profile: physical characteristics (height, weight, length with real-world comparisons), diet and behavior, habitat and geographic/temporal distribution, complete taxonomic classification, ecological niche, fascinating facts, and discovery history. PERFECT for dinosaur lessons, animal studies, extinct species, modern wildlife, and comparative biology. Includes AI-generated species images in natural habitats. ESSENTIAL for K-5 biology, paleontology, zoology, and natural history topics. Students love learning about T-Rex, Velociraptors, Triceratops, and other fascinating creatures with this engaging format.',
+    constraints: 'Best for K-8 students learning about animals, dinosaurs, plants, or any biological species. The act needs a height or length in physicalStats (a number with a unit, or a comparison to a door, a grown-up, a car or a bus); a profile with no size code can read is refused. Use for life sciences, paleontology, zoology, botany, ecology, and natural history. Ideal for teaching classification systems, adaptations, food chains, habitats, and evolutionary concepts. Works great for extinct and living species. K-2: sizes are given as child-scale COMPARISONS rather than numbers, the scientific name, the taxonomy ranks and the discovery history are withheld, and every fact can be tapped to hear it read aloud — this is a listen-and-look card, not a reference table. 3-5 and 6-8: full taxonomy, measurements and discovery history are shown, because that vocabulary is the objective.',
     affordances: { representation: 'pictorial', reader: 'none', answers: ['manipulate', 'tap'], role: ['introduce', 'apply'], minutes: 4 },
     supportsEvaluation: true,
-    tutoring: {
-      taskDescription:
-        'Student is exploring a species card about the {{commonName}} ({{category}}). Grade band: {{gradeBand}}. '
-        + 'First they size it up: drag the animal to the size they think beside a child figure, before the card shows its size. '
-        + 'Size act active: {{sizeActive}}. Answered: {{sizeAnswered}}. Close (within 1.5x): {{sizeGuessClose}}. Real size: {{realSize}}. '
-        + 'What it eats: {{dietType}}. Where it lives: {{environment}}. Its role: {{biologicalNiche}}. '
-        + 'It carries {{factCount}} facts: {{factTitles}}. '
-        + 'Apart from its size, this is a reference card. At K-2 the child cannot read any of it and taps to hear it.',
-      contextKeys: [
-        'commonName',
-        'category',
-        'gradeBand',
-        'dietType',
-        'environment',
-        'factCount',
-        'factTitles',
-        'biologicalNiche',
-        'sizeActive',
-        'sizeAnswered',
-        'sizeGuessClose',
-        'realSize',
-      ],
-      scaffoldingLevels: {
-        level1: '"What do you notice about the {{commonName}}? Tell me one thing you can see."',
-        level2: '"Look at its body. What do you think it uses that for — moving, eating, or staying safe?"',
-        level3: '"Let us look together. It lives where {{environment}} is, and it eats like a {{dietType}}. What does its body have that helps it do that?"',
-      },
-      commonStruggles: [
-        {
-          pattern: 'Student asks a question the card does not answer',
-          response: '"That is a great question. This card does not say — but here is what it DOES tell us…" Never invent a fact to fill the gap.',
-        },
-        {
-          pattern: 'Student is frightened by a predator or thinks the animal is bad',
-          response: '"It is not mean — it just has to eat, the same as you do. Every animal is looking after itself and its babies."',
-        },
-        {
-          pattern: 'Student cannot connect the size comparison to anything real',
-          response: '"Think about something in this room. Is it bigger than the door? Bigger than you? That is how big it is."',
-        },
-        {
-          pattern: 'Student wants to know if it is still alive',
-          response: 'Answer honestly and simply from the card — some of these lived long ago and some are alive right now. Do not say "extinct" to a young child without saying what it means: "there are none left anywhere".',
-        },
-        {
-          pattern: 'A pre-reader cannot read the name, the facts, or any label',
-          response: '"Never ask them to read. Say the name aloud, describe the picture, and read each fact when they tap it. The words are yours to speak."',
-        },
-      ],
-      aiDirectives: [
-        {
-          title: 'PRE-READER READ-ALOUD (kindergarten to grade 2)',
-          instruction:
-            'A pre-reader CANNOT read the name, the facts, the labels or the size comparisons. Your voice is the only channel. '
-            + 'When you receive [SPECIES_ORIENT], say the animal\'s name warmly, say one thing about it they can picture, and invite them to tap a fact to hear it. '
-            + 'This line IS the opening (principle 10, Cookie for Bear): say it whole, with no greeting before it; start with what they do ("Tap a box!"), keep it upbeat and short, then stop. '
-            + 'When you receive [SPECIES_READ_ALOUD], read aloud, word for word, exactly the text the message gives you, then wait.',
-        },
-        {
-          title: 'NO MEASUREMENTS AND NO LATIN AT K-2 — SUPPLY THE CHILD WORD',
-          instruction:
-            'At grade band K-2 NEVER say the scientific name, and never say a number with a unit — no metres, kilograms, feet, pounds, tons, or millions of years. '
-            + 'The card deliberately withholds all of those at this band, so saying them puts back exactly what was taken out. '
-            + 'Say "as tall as a door", "heavier than all of you put together", "a very very long time ago". '
-            + 'Also avoid species, taxonomy, kingdom, classification, adaptation, predator, prey, carnivore, herbivore, ecosystem and niche — say "kind of animal", "what it eats", "meat eater", "plant eater", "where it lives". '
-            + 'At 3-5 and 6-8 none of this applies: the scientific name, the measurements and the taxonomy ARE the objective, so use them and explain them.',
-        },
-        {
-          title: 'NEVER GIVE THE SIZE BEFORE THE CHILD LETS GO',
-          instruction:
-            'While {{sizeAnswered}} is false and {{sizeActive}} is true, never say how big the {{commonName}} is: no number, no comparison ("as tall as a door"), no "it is huge". '
-            + 'Hints may only help them think (is it bigger than you? than a car?). '
-            + 'When you receive [SIZE_ASK], ask the question the message gives you in one short sentence. '
-            + 'When you receive [SIZE_REVEAL], say in one short happy sentence whether it is bigger or smaller than they made it, then the comparison the message gives you.',
-        },
-        {
-          title: 'A CARD IS NOT A LECTURE',
-          instruction:
-            'Apart from the size before the child has sized it up, everything on the card is stimulus and you may say all of it. '
-            + 'But do not read the whole card unprompted. Say one thing, then stop and let them look or tap. '
-            + 'If they ask something the card does not cover, say so plainly rather than inventing it — an invented fact in a reference card is worse than "I do not know".',
-        },
-      ],
-    },
+    evalModes: [
+      { evalMode: 'size_it_up', label: 'Size it up', beta: 2, scaffoldingMode: 1, challengeTypes: ['size_it_up'],
+        description: 'Drag the animal to the size you think beside a child figure; judged by code within a factor of 1.5.' },
+    ],
+    ...bossEntry(speciesProfileCard),
   },
   {
     id: 'classification-sorter',
