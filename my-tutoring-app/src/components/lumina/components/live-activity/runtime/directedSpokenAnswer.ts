@@ -47,13 +47,14 @@ export const DIRECTED_REPLY_FALLBACK = 'Can you say that one more time?';
 /** The same when the question is over. */
 export const DIRECTED_LAST_FALLBACK = 'Thank you for thinking about that one! Let\'s keep going.';
 
-export async function directedSpokenReply(answer: DirectedSpokenAnswer, signal: AbortSignal): Promise<string> {
+/** `moveOn`: the child asked to go on instead of answering, so the activity is left. */
+export async function directedSpokenReply(answer: DirectedSpokenAnswer, signal: AbortSignal): Promise<{ line: string; moveOn?: boolean }> {
   const fallback = answer.last ? DIRECTED_LAST_FALLBACK : DIRECTED_REPLY_FALLBACK;
   try {
-    const reply = await askDirector<{ result?: { line?: unknown } | null }>({ kind: 'spoken', task: answer.task.slice(0, 1500), heard: answer.heard.slice(-2000) || '(silence)',
+    const reply = await askDirector<{ result?: { line?: unknown; moveOn?: unknown } | null }>({ kind: 'spoken', task: answer.task.slice(0, 1500), heard: answer.heard.slice(-2000) || '(silence)',
       ...(answer.last ? { last: true } : {}), ...(answer.how ? { how: true } : {}),
       ...(answer.expectedAnswer !== undefined ? { expectedAnswer: answer.expectedAnswer.slice(0, 2000) } : {}) }, signal);
     const line = reply?.result?.line;
-    return typeof line === 'string' && line.trim() ? line.trim() : fallback;
-  } catch { return fallback; }
+    return typeof line === 'string' && line.trim() ? { line: line.trim(), ...(reply?.result?.moveOn === true ? { moveOn: true } : {}) } : { line: fallback };
+  } catch { return { line: fallback }; }
 }

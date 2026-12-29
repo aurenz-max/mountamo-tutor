@@ -1,3 +1,4 @@
+import { withoutTutorName } from './storyNames';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -378,7 +379,7 @@ const callAI = async (schema: Schema, prompt: string, corrective?: string): Prom
   });
   const text = response.text;
   if (!text) throw new Error('No data returned from AI API');
-  return JSON.parse(text) as RawStoryPool;
+  return JSON.parse(withoutTutorName(text)) as RawStoryPool;
 };
 
 const preamble = (topic: string, intent: string | undefined, grade: string): string =>

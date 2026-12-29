@@ -262,7 +262,7 @@ export const askFor = (item: StoryBridgeItem): string => {
     case 'venn_place':
       return `Compare ${item.anchor.name} and ${item.target.name}. The detail is: ${item.vennDetail}. Does it belong to ${item.anchor.name} only, both friends, or ${item.target.name} only? Tap its circle.`;
     case 'sequence_two':
-      return `In ${item.storyA.title}, ${item.anchor.sentence} That is a ${ordinal(item.eventIndex)} event. Find the ${ordinal(item.eventIndex)} event from ${item.storyB.title}. Tap its picture.`;
+      return `In ${item.storyA.title}, ${item.anchor.sentence} That is ${item.eventIndex === 2 ? 'an' : 'a'} ${ordinal(item.eventIndex)} event. Find the ${ordinal(item.eventIndex)} event from ${item.storyB.title}. Tap its picture.`;
     case 'main_idea_compare':
       return `Think about the big ideas in ${item.storyA.title} and ${item.storyB.title}. Tell one way the big ideas are alike or different.`;
   }

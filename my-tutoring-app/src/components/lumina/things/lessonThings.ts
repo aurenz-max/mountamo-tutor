@@ -3,7 +3,7 @@ import { drawnThingNamed, type DrawnThing } from './things';
 import { viewedThing, viewedThingIn } from './views';
 
 /** Words that name a drawing but are not what a sentence is about ("a key idea", "at the top"). */
-const NOT_THINGS = new Set(['key', 'top', 'can', 'fly', 'ring', 'pin', 'tie', 'saw', 'net', 'log', 'light', 'hand', 'fan', 'box', 'block', 'web', 'seal', 'park', 'watch', 'play', 'face', 'eye', 'eyes', 'ear', 'foot', 'leg', 'picture', 'book', 'letter', 'card', 'star', 'heart', 'check', 'person', 'child', 'boy', 'girl', 'people']);
+const NOT_THINGS = new Set(['key', 'top', 'can', 'fly', 'ring', 'pin', 'tie', 'saw', 'net', 'log', 'light', 'hand', 'fan', 'box', 'block', 'web', 'seal', 'park', 'watch', 'play', 'face', 'eye', 'eyes', 'ear', 'foot', 'leg', 'picture', 'pictures', 'book', 'letter', 'letters', 'card', 'cards', 'star', 'heart', 'check', 'person', 'child', 'boy', 'girl', 'people']);
 /** "exavators" is "excavator" (Chris typed it, 12-28): one letter out in a long word, or two in a very long one. */
 function nearly(a: string, b: string): boolean {
   const most = b.length >= 9 ? 2 : b.length >= 6 ? 1 : 0;

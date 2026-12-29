@@ -48,7 +48,7 @@ import { useActivityNotes } from './useActivityNotes';
 import { asksForHelp, boardTask } from './readyLines';
 import { useReactionLog } from './useReactionLog';
 import { askDirector, logDirectorAsks } from './askDirector';
-import { speakSessionLines } from '../live-activity/runtime/sessionLines';
+import { bossAnswers, speakSessionLines } from '../live-activity/runtime/sessionLines';
 import { newAttempts, spokenDid, type Attempt } from '../../service/director/beta/did';
 import { SpokenPrompts } from '../../ui/spokenPrompts';
 import { isPreReaderGrade } from '../../utils/kindergartenMode';
@@ -231,7 +231,7 @@ export const BetaTutorSession: React.FC<{
       if (!cut) break;
     }
     return up();
-  }), [say]);
+  }, instanceId => { if (shownRef.current === instanceId) skip.current?.(); }), [say]);
   // An answer said out loud is judged on the boss path and sends no note: the tutor reads it from the record (`did.ts`).
   const seen = useRef<{ on: string | null; attempts: Attempt[]; tasks: Record<string, string> }>({ on: null, attempts: [], tasks: {} });
   useEffect(() => workspace?.runtime.subscribe(() => {
@@ -639,9 +639,9 @@ export const BetaTutorSession: React.FC<{
     if (!id) { words.current = text; finishLine(); wake.current?.(); return; }
     if (!pieces.length) return;
     // An answer to the piece's own spoken question belongs to the item's boss path (the workspace writes Pip's reply and
-    // the dialogue observer judges it); a second reply from here would talk over it. Only "next" still moves on.
+    // the dialogue observer judges it, and asking to go on is heard there too); a second reply from here would talk over it.
     const task = workspaceRef.current?.runtime.getSnapshot().task;
-    if (task?.demand?.response === 'speech' && !/\b(next|skip)\b/i.test(text)) return;
+    if (bossAnswers(workspaceRef.current?.runtime.getSnapshot())) return;
     const activities = directorActivities(pieces, kind => Boolean(getPrimitive(kind as OrderedComponent['componentId'])?.supportsEvaluation));
     // Help for a task is for that task: solved meanwhile, or another one up, it would be about something that is gone.
     const asked = boardTask(workspaceRef.current?.runtime.getSnapshot(), id);

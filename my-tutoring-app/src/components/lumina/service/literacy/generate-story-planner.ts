@@ -1,3 +1,4 @@
+import { withoutTutorName } from './storyNames';
 import { Type, Schema } from "../aiProvider/aiTypes";
 import { ai } from "../aiClient";
 import type { GenerationContext } from "../generation/generationContext";
@@ -186,7 +187,7 @@ Never reveal a "correct" plan in any prompt, label, or placeholder — the promp
     });
     const text = response.text;
     if (!text) throw new Error("No data returned from AI API");
-    const result = JSON.parse(text) as StoryPlannerData;
+    const result = JSON.parse(withoutTutorName(text)) as StoryPlannerData;
 
     const { targetEvalMode: _unused, ...configRest } = config ?? {};
     void _unused;

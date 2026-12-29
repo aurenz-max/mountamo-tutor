@@ -42,6 +42,7 @@ import {
   storyMapCorrect,
   storyMapItems,
   storyMapMiss,
+  storyMapWhenRight,
   workspaceScene,
   type StoryMapItem,
   type StoryMapView,
@@ -919,6 +920,7 @@ const StoryMapBoard = ({ data, className = '', runtimePlanItemId }: StoryMapProp
     workspace.current = {
       ...published,
       facts: { ...published.facts, ...(practice ? { practice: PRACTICE_NOTE } : {}) },
+      whenRight: storyMapWhenRight(sessionItem, shown),
       levers,
       pullLever: (id: string) => {
         const lever = levers.find((l) => l.id === id);

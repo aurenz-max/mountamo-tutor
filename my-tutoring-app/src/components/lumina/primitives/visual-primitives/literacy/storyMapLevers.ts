@@ -24,7 +24,7 @@
 import { leverSet } from '../../../components/live-activity/bossLevers';
 import type { StoryMapData } from './StoryMap';
 import {
-  ANALYZE_MISSES, CONFLICT_LABELS, CONFLICT_ORDER, IDENTIFY_MISSES, SEQUENCE_MISSES, arcLabels, characterChoices, conflictOptions,
+  ANALYZE_MISSES, CONFLICT_LABELS, CONFLICT_ORDER, IDENTIFY_MISSES, SEQUENCE_MISSES, arcLabels, characterChoices, conflictOptions, heardStory,
   type ArcPosition, type ConflictType, type PracticeStory, type StoryMapItem, type StoryMapMiss, type StoryPhase,
 } from './storyMapWorkspace';
 
@@ -216,7 +216,8 @@ export function practiceFor(item: Pick<StoryMapItem, 'phase'>, data: StoryMapDat
 export function practiceItem(item: StoryMapItem, data: StoryMapData): StoryMapItem | null {
   if (item.story) return null;
   const story = practiceFor(item, data);
-  return story ? { id: practiceId(item.phase), phase: item.phase, structureType: item.structureType, story } : null;
+  return story ? { id: practiceId(item.phase), phase: item.phase, structureType: item.structureType, story,
+    ...(item.phase === 'identify' ? heardStory({ ...story, gradeLevel: data.gradeLevel }) : {}) } : null;
 }
 
 // ── the lever set ──────────────────────────────────────────────────────────

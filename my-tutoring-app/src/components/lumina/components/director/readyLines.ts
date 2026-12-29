@@ -14,8 +14,9 @@ export interface BoardTask { key: string; say: string; answer?: string; choices?
 
 const MOST_CHOICES = 8;
 const SHOWN_MAX = 1500;
-/** Facts about the child's work and the app, which change as the child goes or say nothing about the picture. */
-const NOT_SHOWN = new Set(['response', 'presentation', 'learnerWork', 'workHistory', 'lastHold', 'reader', 'afterAMiss']);
+/** Facts about the child's work and the app, which change as the child goes or say nothing about the picture, and rules written for a
+ *  tutor: one of those rules' own examples came back as the help line ("Is it light or dark then?" about a birthday cake, 2026-12-29). */
+const NOT_SHOWN = new Set(['response', 'presentation', 'learnerWork', 'workHistory', 'lastHold', 'reader', 'afterAMiss', 'constraints', 'revealPolicy', 'howToTeach', 'coaching', 'support']);
 
 /** The task an activity with a boss has open, or undefined: a teaching stretch, a checked answer and a finished activity have none. */
 export function boardTask(state: RuntimeSnapshot | undefined, instanceId: string): (BoardTask & { open: boolean }) | undefined {
