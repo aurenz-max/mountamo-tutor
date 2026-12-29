@@ -2,7 +2,8 @@
 /**
  * Boss activities in a lesson's shared workspace, with a stand-in voice and the runtime's state printed:
  * /lumina/lab/boss-activities?which=comparison-panel, ?which=concept-card-grid or ?which=deep-dive (a pre-reader's walk on the
- * excavator and the backhoe; their saved payloads).
+ * excavator and the backhoe; their saved payloads), ?which=deep-dive-reader (a grade 2 deep dive on library drawings: Pip
+ * says each section's line and the lesson moves on when she stops), ?which=wonder-walk (which-one stops on library drawings).
  * ?which=part-cards (also reader-part-cards, animal-part-cards): concept cards about the parts of a thing we have drawn.
  * ?which=part-sorting, part-comparison, part-groups or part-question: labels such as "Bucket" in a lesson about excavators.
  * ?which=board: the board changing in place, as the beta tutor moves it: the waiting board's excavator, then the
@@ -13,7 +14,7 @@ import compare from '../components/live-activity/runtime/testing/w1-payloads/com
 import cards from '../components/live-activity/runtime/testing/w1-payloads/concept-card-grid.which_card.json';
 import partCards from './partCards.json';
 import partNames from './partNames.json';
-import { LuminaAIProvider } from '@/contexts/LuminaAIContext';
+import { LuminaAIProvider, useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import { EvaluationProvider } from '../evaluation/contexts/EvaluationContext';
 import { ExhibitProvider } from '../contexts/ExhibitContext';
 import { LessonWorkspaceProvider, useLessonWorkspace } from '../components/live-activity/LessonWorkspace';
@@ -21,6 +22,8 @@ import { OrderedSection } from '../components/ManifestOrderRenderer';
 import type { ExhibitData } from '../types';
 import { StandInVoice } from './TutorSessionLab';
 import walk from '../components/live-activity/runtime/testing/w1-payloads/deep-dive.walk.json';
+import reader from '../components/live-activity/runtime/testing/w1-payloads/deep-dive.reader.json';
+import whichOne from '../components/live-activity/runtime/testing/w1-payloads/wonder-walk.which-one.json';
 import pictureCard from '../components/live-activity/runtime/testing/w1-payloads/picture-card.find_part.json';
 import { BoardLayers } from '../components/director/BoardLayers';
 import { WaitingBoard } from '../components/director/WaitingBoard';
@@ -28,10 +31,19 @@ import { WaitingBoard } from '../components/director/WaitingBoard';
 const conceptCards = (list: unknown[]) => ({ componentId: 'concept-card-grid', p: { data: { cards: list }, evalMode: 'which_card' } });
 /** Activities of a lesson about excavators whose labels say only "Bucket" or "Cab". */
 const partNamed = (it: { componentId: string; evalMode: string; data: object }) => ({ componentId: it.componentId, p: it, topic: 'Excavators' });
+/** The section in front of the child, as the tutor session tells the voice (TutorSession switchPrimitive). */
+function Focused({ instanceId }: { instanceId: string }) {
+  const { switchPrimitive } = useLuminaAIContext();
+  useEffect(() => { switchPrimitive({ instance_id: instanceId } as never); }, [switchPrimitive, instanceId]);
+  return null;
+}
+
 const SHOWN = {
   'comparison-panel': { componentId: 'comparison-panel', p: compare },
   'concept-card-grid': { componentId: 'concept-card-grid', p: cards },
   'deep-dive': { componentId: 'deep-dive', p: walk },
+  'deep-dive-reader': { componentId: 'deep-dive', p: reader },
+  'wonder-walk': { componentId: 'wonder-walk', p: whichOne },
   'part-cards': conceptCards(partCards.cards),
   'reader-part-cards': conceptCards(partCards.readerCards),
   'animal-part-cards': conceptCards(partCards.animalCards),
@@ -93,7 +105,7 @@ export default function BossActivitiesLab() {
           <LessonWorkspaceProvider exhibit={exhibit}>
             <StandInVoice>
               {which === 'board' ? <BoardSteps sections={all} />
-                : <div className="mx-auto max-w-5xl p-6"><OrderedSection item={section as never} index={0} hideChrome /></div>}
+                : <div className="mx-auto max-w-5xl p-6"><Focused instanceId={section.instanceId} /><OrderedSection item={section as never} index={0} hideChrome /></div>}
               <RuntimeState />
             </StandInVoice>
           </LessonWorkspaceProvider>

@@ -18,7 +18,7 @@ import { usePhaseResults, practiceScore, type PhaseConfig } from '../../../../ho
 import PhaseSummaryPanel from '../../../../components/PhaseSummaryPanel';
 import { computeBlockSizeHints, type SizeHint } from '../../../../utils/editorial-layout';
 import { isPreReaderGrade } from '../../../../utils/kindergartenMode';
-import { PipDock, PipWorkspace } from '../../../../pip/WorkspacePip';
+import { PipDock, PipWorkspace, useTutorSayingOn } from '../../../../pip/WorkspacePip';
 import type { TeachingWorkspace } from '../../../../components/live-activity/runtime/useTeachingWorkspace';
 import type { TeachingEvaluationResult } from '../../../../components/live-activity/runtime/useWorkspaceRunner';
 import { withWorkspaceOnly } from '../../../../components/live-activity/runtime/withTeachingWorkspace';
@@ -123,6 +123,8 @@ interface DeepDiveProps {
 }
 
 const useDeepDiveProgress = useWorkspaceProgressFor('deep-dive');
+/** After Pip finishes a section's line, the pause before the next section opens. */
+const AFTER_LINE_MS = 1500;
 
 const DeepDiveSurface: React.FC<DeepDiveProps> = ({ data, className, runtimePlanItemId }) => {
   const workspace = useRef<TeachingWorkspace | null>(null);
@@ -335,11 +337,35 @@ const DeepDiveSurface: React.FC<DeepDiveProps> = ({ data, className, runtimePlan
     workspace.current = spokenMathDeep(workspaceScene(data, current, view));
   });
 
+  // ── Pip leads a teaching section: she says its line, and the lesson moves on when she has said it. ──
+  // The line is the author's pipSays, said as written (requestHear's `say`). Moving on waits for her voice to start and
+  // stop on this section; a lab or a muted tab never hears it, and Next stays for that.
+  const leading = section?.pipSays?.trim() ? section : null;
+  const speaking = useTutorSayingOn(resolvedInstanceId, leading?.id ?? null);
+  const heardLine = useRef<string | null>(null);
+  const saidLine = useRef<string | null>(null);
+  useEffect(() => {
+    if (!leading || saidLine.current === leading.id) return;
+    saidLine.current = leading.id;
+    heardLine.current = null;
+    progress.requestHear?.(`The next section is on screen: "${leading.label}". Say its line.`, spokenMath(leading.pipSays!.trim()));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [leading?.id]);
+  useEffect(() => {
+    if (!leading) return;
+    if (speaking) { heardLine.current = leading.id; return; }
+    if (heardLine.current !== leading.id) return;
+    const done = leading.id;
+    const moveOn = setTimeout(() => setPassed(prev => new Set(prev).add(done)), AFTER_LINE_MS);
+    return () => clearTimeout(moveOn);
+  }, [speaking, leading]);
+
   // ── Next: the tutor moves with the learner. After the runner's publish above, so the new scene is what it is sent. ──
   const cuedPassed = useRef(0);
   useEffect(() => {
     if (passed.size === cuedPassed.current) return;
     cuedPassed.current = passed.size;
+    if (leading) return; // Pip says this section's own line (above).
     progress.requestHear?.(`The next ${section ? 'section' : 'task'} is on screen. `
       + (section ? poseTask({ task: 'teach', workspace: { teaching: true } }) : !current ? POSE_TASK : poseTask({ task: spokenMathDeep(deepDiveBoss.assignment(current).task) })));
     // eslint-disable-next-line react-hooks/exhaustive-deps

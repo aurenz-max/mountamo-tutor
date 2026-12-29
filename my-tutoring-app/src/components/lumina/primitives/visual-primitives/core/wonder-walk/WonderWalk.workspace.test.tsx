@@ -257,7 +257,9 @@ it('authored levers: a help shows more of the same stop; a simplify opens ungrad
 
   h.touch('option-s1-b');
   expect(h.dispatch('pull_lever', { lever: 'help_1' }).status).toBe('committed');
-  expect(h.view.container.querySelector('[data-pip-object="scene"]')!.textContent).toContain('🐮');
+  // The scene shows the cow: our drawing of it (its alt is the emoji) or the emoji when the library lacks one on the stop.
+  const scene = h.view.container.querySelector('[data-pip-object="scene"]')!;
+  expect(scene.textContent + Array.from(scene.querySelectorAll('img')).map(i => i.alt).join('')).toContain('🐮');
   expect(h.state().task!.itemId).toBe('stop-1');
 
   const r = h.dispatch('pull_lever', { lever: 'simpler_1' });

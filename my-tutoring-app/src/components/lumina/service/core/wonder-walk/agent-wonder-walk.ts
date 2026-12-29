@@ -7,8 +7,8 @@
  * the child hears and sees (`review.ts`); a stop it gets wrong or finds two answers for goes back to the author once.
  *
  * Code owns the pictures (library emoji, `pictures.ts`), the option order, the ids and every leak rule. The model owns
- * the words, which pictures to offer, and the scene image prompt; scene images render in the background as soon as a
- * stop is written, and a stop whose image fails shows its emoji row instead.
+ * the words and which pictures to offer. Every scene is the scene words' own pictures, drawn from our picture library
+ * where it has them (Chris 12-28: "image library only"): no image model paints a scene.
  *
  * Eval modes are stop types. `resolveEvalModes` picks them from the pin or the lesson's intent, and the author is given
  * only the tools of the picked types. Math stops are worlds the author describes with `write_math_stop` (`world.ts`):
@@ -22,7 +22,6 @@ import { authorTools, openModes, runAuthor, str, strs, arr, num, optStr, type Ar
 import { leverPrompt, slotLevers, type LeverCapability } from '../../agent-kit/levers';
 import { buildScopePromptSection } from '../../scopeContext';
 import type { ChallengeTypeDoc } from '../../evalMode';
-import { drawPicture } from '../../pictures/drawPicture';
 import type { GenerationContext } from '../../generation/generationContext';
 import type { WonderWalkData, WonderWalkStopType } from '../../../primitives/visual-primitives/core/wonder-walk/WonderWalk';
 import { saysNumber, validateWonderWalkData } from '../../../primitives/visual-primitives/core/wonder-walk/wonderWalk.boss';
@@ -36,21 +35,17 @@ import { sentenceText } from '../../../primitives/visual-primitives/core/wonder-
 const MODEL = 'smart';
 const SOFT_DEADLINE_MS = Number(process.env.LUMINA_WW_AGENT_SOFT_MS ?? 70_000);
 const HARD_DEADLINE_MS = Number(process.env.LUMINA_WW_AGENT_HARD_MS ?? 100_000);
-const IMAGE_WAIT_MS = 40_000;
 /** The deadlines are the real budget; the turn cap only stops a model that loops without writing. */
 const MAX_TURNS = 12;
 /** Out of time, the walk still ships if this many stops pass every check (the boss accepts 2-6). */
 const SALVAGE_MIN_STOPS = 2;
-const imagesOn = () => process.env.LUMINA_WW_IMAGES !== '0';
 const DOMAINS = new Set(['science', 'language', 'math', 'social-studies']);
 
 
-interface Entry { uid: number; draft: StopDraft; image?: Promise<string | null> }
+interface Entry { uid: number; draft: StopDraft }
 interface State {
   plan?: { title: string; bigIdea: string; domain: WonderWalkData['domain']; ideas: string[] };
   nextUid: number;
-  /** Scene images render (env LUMINA_WW_IMAGES, and config.images !== false from the tester). */
-  images: boolean;
   /** The stop types this walk may use (the resolved eval modes). */
   kinds: WonderWalkStopType[];
   /** What the math stops may use (count range, tier, open tasks); absent when no math type is open. */
@@ -222,7 +217,7 @@ ${canAsk(kinds, math, words)}${respondSection(math, words)}
 
 ## What makes a good walk
 - One big idea a 5-year-old can hold ("Living things grow, eat and breathe"). Plan 2-3 ideas under it, each one short sentence. Every idea gets at least one stop.
-- Each stop TEACHES with one example, then CHECKS with a NEW one. The narration shows the idea with the scene's example ("A puppy eats, drinks and grows into a dog. It is alive!"). The ask makes the child use the idea on something the scene did not show ("Which one is alive too?"). The right picture is NEVER the scene's example and is never said in the narration, the ask, the why-card or the image prompt; code checks this.
+- Each stop TEACHES with one example, then CHECKS with a NEW one. The narration shows the idea with the scene's example ("A puppy eats, drinks and grows into a dog. It is alive!"). The ask makes the child use the idea on something the scene did not show ("Which one is alive too?"). The right picture is NEVER the scene's example and is never said in the narration, the ask or the why-card; code checks this.
 - which-one wrong pictures are real mistakes a 5-year-old makes, each tagged with its trap: looks_like (looks like a right answer: a toy car can move like an animal), goes_with (belongs with the scene but is not the idea: the sun next to a plant), or other. Never a joke or a picture nobody would pick. Exactly one picture fits; if a child could argue for two, change the pictures.
 - A language stop's why-card says how to hear it again ("Say each word slowly. Listen to the very first sound."), never which card.
 - A math stop's why-card says how to find it again ("Touch each one as you count. The last number tells how many."), never which group.
@@ -233,7 +228,7 @@ ${canAsk(kinds, math, words)}${respondSection(math, words)}
 Answer pictures, group words and scene words must be words from this list (code shows each word's picture; any other word is rejected). Pick pictures that look different from each other.
 ${pictureMenu()}
 
-imagePrompt (write_stop only) describes the scene picture for an illustrator: the scene's example doing the idea, one clear subject, no text. It must not show the right answer. Math and language scenes are drawn by code.${leverPrompt(LEVER_EXAMPLES)}`;
+The scene shows its sceneWords' pictures, side by side: pick 1-3 that show the idea's example clearly.${leverPrompt(LEVER_EXAMPLES)}`;
 }
 
 /** Wonder walk's lever examples, in its own fields (the agent writes its own for each stop). */
@@ -271,7 +266,6 @@ const TOOLS: FunctionDeclaration[] = [
         ideaIndex: { type: 'integer', description: 'Which planned idea this stop teaches (0-based).' },
         narration: { type: 'string', description: 'What the tutor says over the scene: the idea shown with the scene example. 1-3 short sentences.' },
         sceneWords: { type: 'array', items: { type: 'string' }, description: '1-3 picture-list words the scene shows (its fallback picture).' },
-        imagePrompt: { type: 'string', description: 'The scene picture for an illustrator. Never the right answer.' },
         ask: { type: 'string', description: 'One short question ending in "?". Never names the right picture.' },
         correctWord: { type: 'string', description: 'The right answer picture (a picture-list word), a NEW example of the idea.' },
         wrongWords: {
@@ -282,7 +276,7 @@ const TOOLS: FunctionDeclaration[] = [
         why: { type: 'string', description: 'The why-card after a wrong tap: the idea again, 1-2 short sentences, never the answer.' },
         replaceIndex: { type: 'integer', description: 'Replace this stop instead of appending.' },
       },
-      required: ['ideaIndex', 'narration', 'sceneWords', 'imagePrompt', 'ask', 'correctWord', 'wrongWords', 'why'],
+      required: ['ideaIndex', 'narration', 'sceneWords', 'ask', 'correctWord', 'wrongWords', 'why'],
     },
   },
   {
@@ -486,7 +480,7 @@ const draftOf_ = (a: Args, kind: WonderWalkStopType = 'which-one'): StopDraft =>
     ideaIndex: Number(a.ideaIndex),
     narration: str(a.narration),
     sceneWords: strs(a.sceneWords),
-    imagePrompt: str(a.imagePrompt),
+    imagePrompt: '',
     ask: str(a.ask),
     correctWord: str(a.correctWord),
     wrongWords: (Array.isArray(a.wrongWords) ? a.wrongWords : []).map(x => ({ word: str((x as Args)?.word), trap: str((x as Args)?.trap) })).filter(x => x.word),
@@ -495,11 +489,6 @@ const draftOf_ = (a: Args, kind: WonderWalkStopType = 'which-one'): StopDraft =>
 };
 
 
-function startImage(prompt: string, on: boolean): Promise<string | null> | undefined {
-  if (!on || !prompt) return undefined;
-  return drawPicture({ show: prompt, rule: 'For a five-year-old: one clear subject, simple and friendly.' })
-    .catch(() => null);
-}
 
 function setPlan(state: State, a: Args) {
   const ideas = strs(a.ideas).slice(0, 3);
@@ -516,8 +505,6 @@ function writeStop(state: State, a: Args, kind: WonderWalkStopType = 'which-one'
   const entry: Entry = { uid: state.nextUid++, draft };
   const { difficulty, key, mode, ask: filledAsk, answeredBy, ...checks } = stopChecks(draft, state.plan.ideas.length, state.math, state.words);
   if (mode) draft.kind = mode;
-  // A stop that cannot ship still lands so the agent can see it, but no image is spent on it (nor on a drawn set).
-  if (!checks.blocking.length && kind === 'which-one' && !opts.lever) entry.image = startImage(draft.imagePrompt, state.images);
   const keyNote = key === undefined ? {} : draft.words ? { key: wordKeyNote(draft.words, key) }
     : typeof key === 'object' && !Array.isArray(key) && ('place' in key || 'number' in key || 'goal' in key) ? { key: 'place' in key ? `place ${key.place}` : 'number' in key ? `the number ${key.number}` : 'the goal' } : {};
   const standards = mode ? (WORD_KINDS.has(mode) ? WORD_STANDARDS[mode] : STANDARDS[mode]) : undefined;
@@ -654,15 +641,8 @@ function salvage(state: State, entries: Entry[], min: number): { items: Entry[];
 async function ship(state: State, entries: Entry[], seed: number, debug: Record<string, unknown>, advisory: string[],
   leversOf: (e: Entry) => Array<{ kind: 'help' | 'simplify'; when: string; says: string; item: Entry }> = () => []): Promise<WonderWalkData> {
   const plan = state.plan!;
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  const images = await Promise.race([
-    Promise.all(entries.map(e => e.image ?? Promise.resolve(null))),
-    new Promise<Array<string | null>>(r => { timer = setTimeout(() => r(entries.map(() => null)), IMAGE_WAIT_MS); }),
-  ]);
-  clearTimeout(timer);
-  // Only which-one stops ask for a scene image; math stops are drawn by code.
-  const missing = entries.filter((e, i) => (e.draft.kind ?? 'which-one') === 'which-one' && !images[i]).length;
-  if (missing && state.images) advisory.push(`${missing} scene image(s) did not render; those stops show their emoji`);
+  // No painted scenes: each scene is its words' pictures (the library's drawings, on screen).
+  const images = entries.map(() => null);
   // Each stop's levers: the changed item, built the way every stop is built (a help keeps the stop's scene image).
   const challenges = buildStops(entries.map(e => e.draft), plan.ideas, seed, images).map((stop, i) => {
     const levers = slotLevers(leversOf(entries[i]), (e, id) => ({ ...buildStops([e.draft], plan.ideas, seed, [images[i]])[0], id: `${stop.id}-${id}` }));
@@ -681,7 +661,7 @@ async function ship(state: State, entries: Entry[], seed: number, debug: Record<
 }
 
 export async function generateWonderWalk(gctx: GenerationContext): Promise<WonderWalkData> {
-  const raw = (gctx.raw ?? {}) as { images?: boolean; seed?: number };
+  const raw = (gctx.raw ?? {}) as { seed?: number };
   const seed = Number(raw.seed) || Math.floor(Math.random() * 2 ** 31);
   const { open, resolution } = await openModes('wonder-walk', gctx, CHALLENGE_TYPE_DOCS, ALL_KINDS);
   // The tier is a target every math stop's computed difficulty must hit, so it holds for a blend of math modes too.
@@ -691,7 +671,7 @@ export async function generateWonderWalk(gctx: GenerationContext): Promise<Wonde
     : undefined;
   const words: WordScope | undefined = open.some(k => WORD_KINDS.has(k)) ? { ...(tier ? { tier } : {}), openModes: open.filter(k => WORD_KINDS.has(k)) } : undefined;
   console.log(`[WonderWalk] modes: ${resolution ? `${resolution.modes.map(m => m.evalMode).join('+')} (${resolution.source})` : 'mixed'} -> types [${open.join(', ')}]${math ? ` · counts to ${math.max}, tier ${tier ?? 'none'}` : ''}`);
-  const state: State = { nextUid: 1, images: imagesOn() && raw.images !== false, kinds: open, math, words };
+  const state: State = { nextUid: 1, kinds: open, math, words };
 
   return runAuthor<State, Entry, WonderWalkData>({
     tag: 'WonderWalk', label: 'walk', noun: 'stop', topic: gctx.topic, model: MODEL,

@@ -7,7 +7,6 @@
  * dive, im just clicking next"). Every picture is the library's drawing ("image library only please").
  */
 import React, { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { useLuminaAIContext } from '@/contexts/LuminaAIContext';
 import { LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaChallengeCounter, LuminaPrompt } from '../../../../ui';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../../evaluation';
 import type { DeepDiveMetrics } from '../../../../evaluation/types';
@@ -15,8 +14,7 @@ import { TutorStage } from '../../../../components/director/TutorStage';
 import type { TeachingWorkspace } from '../../../../components/live-activity/runtime/useTeachingWorkspace';
 import type { TeachingEvaluationResult } from '../../../../components/live-activity/runtime/useWorkspaceRunner';
 import { useWorkspaceProgressFor } from '../../../../components/live-activity/runtime/useWorkspaceProgress';
-import { PipDock, PipWorkspace, tutorSpeakingFor } from '../../../../pip/WorkspacePip';
-import { useSpeechScope } from '../../../../pip/useSpeechScope';
+import { PipDock, PipWorkspace, useTutorSayingOn } from '../../../../pip/WorkspacePip';
 import { drawnThing } from '../../../../things/things';
 import { partLine, viewedThing } from '../../../../things/views';
 import { SoundManager } from '../../../../utils/SoundManager';
@@ -60,8 +58,7 @@ export const DeepDiveWalk: React.FC<{ data: DeepDiveData; className?: string; ru
   const [picked, setPicked] = useState<string | null>(null);
 
   // ── The lit part: on while Pip teaches it, off for the tap ──
-  const ai = useLuminaAIContext();
-  const speaking = useSpeechScope(item?.id ?? null, tutorSpeakingFor(ai, instanceId));
+  const speaking = useTutorSayingOn(instanceId, item?.id ?? null);
   const [lit, setLit] = useState<string | null>(null);
   const heard = useRef(false);
   reopen.current = () => setPicked(null);

@@ -5,10 +5,11 @@
 import { Type, type FunctionDeclaration } from '../../aiProvider/aiTypes';
 import { lessonBounds, type LessonShape } from './lesson';
 import { CHECK_DISPLAYS, DEEP_DIVE_DISPLAYS, SECTION_FIELDS, tierModes } from './blocks';
-import { displayMenu, displayPrompt, DRAWING_GUIDE } from '../../agent-kit/displays';
+import { displayMenu, displayPrompt } from '../../agent-kit/displays';
 import { SURFACE_LIST } from '../../agent-kit/itemLoop';
 import { SET_PROMPT } from '../../agent-kit/setting';
 import type { DrawerOption } from './drawers';
+import { libraryMenuLines, type LibraryThing } from './library';
 import { displayMenuLine } from './displays';
 import type { DisplayTemplate } from '../../gen-display/types';
 import { MATH_WRITING_RULE } from '../../../utils/mathText';
@@ -27,6 +28,8 @@ export function buildAgentSystemPrompt(input: {
   softDeadlineSeconds: number;
   drawers: DrawerOption[];
   displays: DisplayTemplate[];
+  /** The library drawings this lesson names (`library.ts`). */
+  library: LibraryThing[];
 }): string {
   const bounds = lessonBounds(input.evalMode, input.preReader);
   const modes = tierModes(input.evalMode);
@@ -60,19 +63,16 @@ ${bounds.sections[0]}-${bounds.sections[1]} sections of ${bounds.perSection[0]}-
 ## Lesson shape
 Code drew these shapes for this run. Choose the one that best fits the topic and the job, and build the arc it describes. If none fits, choose "own" and describe your arc in plan_lesson.
 ${input.shapes.map((s) => `- ${s.id}: ${s.move} Fits: ${s.fits}. Opens with: ${s.opens.join(' or ')}.`).join('\n')}
-The shape sets how the lesson opens and moves; the outline sets what it covers. Code checks that the first block, or the block right after a hero image, is one the chosen shape opens with. ${input.preReader ? 'This student cannot read, and sees no painted pictures and no drawings of your own: there is no hero image, no diagram, no figurePrompt and no svg. Show with the code-drawn displays and embedded displays only.' : 'Start with a hero image (write_hero_image) whenever the topic is something a student can picture: an animal, a plant, a place, a machine, a person, an event. Leave it out only when there is nothing to picture, such as an abstract math rule.'}
+The shape sets how the lesson opens and moves; the outline sets what it covers. Code checks that the first block, or the block right after a hero image, is one the chosen shape opens with. ${input.library.length ? 'Start with a hero image (write_hero_image) of the drawing the lesson is about.' : 'There is no drawing of this topic in our library, so there is no hero image.'}
 ${input.templateHint ? `\n${input.templateHint}\n` : ''}
 ## Pictures
 A lesson that only tells is weaker than one that shows. Wherever seeing something would teach an idea, show it, and pick the kind of picture that shows it best:
 1. Data, positions and dates: write_chart, write_number_line, write_data_table, write_timeline. Code draws them.
-2. A picture one of these code-drawn displays can show: write_figure with display set to the JSON. You write a few values and code draws it, so use one before drawing the same thing yourself.
+2. A picture one of these code-drawn displays can show: write_figure with display set to the JSON. You write a few values and code draws it, so use one wherever it fits.
 ${displayPrompt(DEEP_DIVE_DISPLAYS)}
-3. Structure you can draw with shapes (a cut-away, a cycle, forces, how parts connect): write_diagram or write_figure with svg. You draw it, and the next result shows you a screenshot exactly as the student will see it.
-4. What a real thing looks like (an animal, a plant, a place, a painting, a moment in history): the image model, which paints these far better than shapes can. Use write_hero_image at the top, figurePrompt on a prose block further down, or imagePrompt on a diagram. A lesson on something a student can picture should have the hero image and one or two painted pictures further down, each showing something the text around it is about. You never see the result, so describe the subject, setting and composition exactly, and do not rely on it for a precise count or for text.
-
-${DRAWING_GUIDE}
-
-Look at each screenshot. Is every part drawn and clearly separate, would this student recognize it, does each numbered pin sit on its part, is any labelled part drawn twice so that a right answer could land on the wrong copy, is anything false or cut off? A second reader sees only the picture and has to find each part, and its findings come with the screenshot. If something is wrong, rewrite that block (replaceIndex), or give the idea to the image model when shapes cannot show it. If it is right, leave it.
+3. A real thing (a machine, an animal, a plant, a body part): only a drawing from our library, never one of your own and never a painted one (the person who runs Lumina ruled this). ${input.library.length ? `The drawings this lesson can use:
+${libraryMenuLines(input.library)}
+Use write_hero_image at the top, figureThing on a prose block about what one looks like, and write_diagram to label its parts (code places each label on the drawing; use the part names exactly as listed).` : 'Our library has no drawing of what this lesson is about: show it with the code-drawn displays above, and teach the rest in words.'}
 
 ## Checks the student does (write_check)
 write_check builds a check from an answer surface and displays. Pick the surface by what the student should do with the idea:
@@ -94,6 +94,8 @@ The item, given to write_check as JSON text: {
 }
 Displays in a check: every display listed under Pictures, and these:
 ${displayPrompt(CHECK_DISPLAYS, displayMenu(DEEP_DIVE_DISPLAYS))}
+Pip leads the lesson out loud: every block that teaches carries pipSays, the words she says while it is on screen, and the lesson moves on to the next block when she has said them. Write them as a teacher talks: one key idea, in her own words, pointing at the picture or display. The student never has to press Next.
+
 Rules code checks: no answer in the prompt or on a card, no card drawn differently from the others, no order words in an order item, a make or set prompt says its goal, and a point prompt asks for what the part shows or does and never says the name written on it. The section above the check teaches the idea; the display in the check is a new case of it or the evidence itself, never a picture that already marks the answer.
 
 ${input.drawers.length ? `## Embedded displays (embed_primitive)
@@ -171,6 +173,7 @@ const COMMON_FIELDS = {
   label: { type: Type.STRING, description: 'Short section heading. Never names the answer to a check.' },
   tutoringBrief: { type: Type.STRING, description: 'One sentence: what the tutor says or does while the student is on this section.' },
   transitionCue: { type: Type.STRING, description: 'One short sentence linking this section to the next.' },
+  pipSays: { type: Type.STRING, description: 'The exact words Pip says out loud while this section is on screen: 1-2 short sentences (at most 30 words) of her own that teach its key idea and point at what is shown. Never read its text out.' },
   replaceIndex: { type: Type.INTEGER, nullable: true, description: 'Omit to append. Set to a 0-based index to replace that block in place.' },
   ...SECTION_FIELDS,
 };
@@ -189,7 +192,7 @@ export function lessonTools(drawers: DrawerOption[], preReader: boolean, display
           intent: { type: Type.STRING, description: 'What this display must show for this lesson: the case, the quantities or parts, and the one idea the student should see. 1-3 sentences.' },
           ...COMMON_FIELDS,
         },
-        required: ['id', 'intent', 'label', 'tutoringBrief', 'transitionCue', 'section', 'ideas'],
+        required: ['id', 'intent', 'label', 'tutoringBrief', 'transitionCue', 'pipSays', 'section', 'ideas'],
       },
     });
   }
@@ -207,7 +210,7 @@ export function lessonTools(drawers: DrawerOption[], preReader: boolean, display
           },
           ...COMMON_FIELDS,
         },
-        required: ['id', 'params', 'label', 'tutoringBrief', 'transitionCue', 'section', 'ideas'],
+        required: ['id', 'params', 'label', 'tutoringBrief', 'transitionCue', 'pipSays', 'section', 'ideas'],
       },
     });
   }

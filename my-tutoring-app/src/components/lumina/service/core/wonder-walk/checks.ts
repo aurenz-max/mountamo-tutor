@@ -105,7 +105,6 @@ function whichOneChecks(d: StopDraft, blocking: string[], advisory: string[]) {
   // The scene's fallback picture.
   if (d.sceneWords.length < 1 || d.sceneWords.length > 3) blocking.push(`sceneWords: 1-3 library word(s), not ${d.sceneWords.length}`);
   for (const w of d.sceneWords) if (!pictureOf(w)) blocking.push(`no picture for sceneWords word "${w}" (near: ${picturedNear(w).join(', ')})`);
-  if (!d.imagePrompt.trim()) advisory.push('imagePrompt is empty: the scene will show only its emoji');
 }
 
 /**
