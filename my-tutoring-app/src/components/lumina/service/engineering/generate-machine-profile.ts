@@ -172,6 +172,7 @@ K-2 (ages 5-8):
 - howItWorks: 2-3 short sentences maximum, use simple cause-and-effect language
 - keyComponents: Limit to 3 components, each with a funAnalogy that relates to home or playground items
   (e.g., "The engine is like your heart - it pumps energy to make everything move!")
+- quickStats.size: ALWAYS a number with a unit ("9.5 m long", "3 m tall"): the child's act sizes the machine against it.
 - quickStats: ALWAYS include comparison fields (speedComparison, weightComparison, sizeComparison)
   that compare to things kids know (e.g., "As fast as a cheetah!", "Heavy as 10 elephants!", "As long as 2 school buses!")
 - fascinatingFacts: 2-3 facts with genuine "wow" factor, use exclamation marks

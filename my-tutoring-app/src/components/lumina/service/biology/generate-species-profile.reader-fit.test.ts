@@ -31,7 +31,6 @@ vi.mock('../aiClient', () => ({
 
 import { generateSpeciesProfile } from './generate-species-profile';
 import type { GenerationContext } from '../generation/generationContext';
-import { BIOLOGY_CATALOG } from '../manifest/catalog/biology';
 
 /** Kindergarten prose exactly as `ctx.gradeContext` supplies it — no "grade N". */
 const K_PROSE = 'kindergarten students (ages 5-6) - Use clear, simple language';
@@ -124,36 +123,5 @@ describe('species-profile — the K-2 prompt drops the adult sections', () => {
     expect(p).toMatch(/Provide accurate measurements/);
     expect(p).not.toMatch(/NEVER write a number with a unit/);
     expect(p).not.toMatch(/CANNOT READ/);
-  });
-});
-
-describe('species-profile — catalog scaffold reaches a non-reader', () => {
-  const entry = BIOLOGY_CATALOG.find((e) => e.id === 'species-profile');
-
-  it('has a tutoring block at all (it was one of the 26 mute primitives)', () => {
-    expect(entry?.tutoring).toBeTruthy();
-  });
-
-  it('makes the orient line the whole opening, said whole, with no greeting (principle 10)', () => {
-    const d = (entry?.tutoring?.aiDirectives ?? []).find((x) => /PRE-READER READ-ALOUD/i.test(x.title));
-    expect(d?.instruction).toMatch(/This line IS the opening/);
-    expect(d?.instruction).toMatch(/say it whole, with no greeting before it/);
-  });
-
-  it('forbids the tutor from re-saying what the card deliberately withheld at K-2', () => {
-    const d = (entry?.tutoring?.aiDirectives ?? []).find((x) => /NO MEASUREMENTS AND NO LATIN/i.test(x.title));
-    expect(d?.instruction).toMatch(/never say a number with a unit/i);
-    expect(d?.instruction).toMatch(/puts back exactly what was taken out/i);
-    // …and explicitly lifts the restriction where the vocabulary IS the objective.
-    expect(d?.instruction).toMatch(/At 3-5 and 6-8 none of this applies/i);
-  });
-
-  it('names every moment tag the component emits', () => {
-    const blob = JSON.stringify(entry?.tutoring ?? {});
-    for (const tag of ['SPECIES_ORIENT', 'SPECIES_READ_ALOUD']) expect(blob).toContain(tag);
-  });
-
-  it('has no handlebars conditionals — interpolate_template does keys only', () => {
-    expect(JSON.stringify(entry?.tutoring ?? {})).not.toMatch(/\{\{#/);
   });
 });

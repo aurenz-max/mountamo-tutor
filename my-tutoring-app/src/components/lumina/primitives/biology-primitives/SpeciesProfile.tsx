@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useLayoutEffect, useRef, useState } from 'react';
 import { drawPicture } from '../../service/lessonApi';
 import { Skull, Ruler, Weight, Utensils, MapPin, Clock, Users, Sparkles, Image as ImageIcon } from 'lucide-react';
 import { SpotlightCard } from '../../components/SpotlightCard';
@@ -9,10 +9,18 @@ import { Badge } from '@/components/ui/badge';
 import { SoundManager } from '../../utils/SoundManager';
 import { LuminaDrawn, LuminaReadAloud, LuminaSubjectPicture, useSubjectDrawing } from '../../ui';
 import { drawnSet } from '../../things/things';
-import { useLuminaAI } from '../../hooks/useLuminaAI';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult, type SpeciesProfileMetrics } from '../../evaluation';
 import SizeItUp, { type SizeResult } from '../profile-acts/SizeItUp';
-import { SIZE_TOLERANCE, drawingFor, firstSize } from '../profile-acts/sizeItUpModel';
+import { SIZE_TOLERANCE, drawingFor } from '../profile-acts/sizeItUpModel';
+import { describeSize, sizeAsk, sizeItems, sizeMiss, sizeScene } from '../profile-acts/sizeItUpWorkspace';
+import type { TeachingWorkspace } from '../../components/live-activity/runtime/useTeachingWorkspace';
+import type { TeachingEvaluationResult } from '../../components/live-activity/runtime/useWorkspaceRunner';
+import { useWorkspaceProgressFor } from '../../components/live-activity/runtime/useWorkspaceProgress';
+import { PipDock, PipWorkspace } from '../../pip/WorkspacePip';
+import { withWorkspaceOnly } from '../../components/live-activity/runtime/withTeachingWorkspace';
+import { speciesProfileBoss, speciesSize } from './speciesProfile.boss';
+
+const useSizeProgress = useWorkspaceProgressFor('species-profile');
 
 // Species characteristic data structure
 export interface PhysicalStats {
@@ -97,6 +105,8 @@ export interface SpeciesProfileData {
 interface SpeciesProfileProps {
   data: SpeciesProfileData;
   className?: string;
+  runtimePlanItemId?: string;
+  runtimeEvalMode?: string;
 }
 
 const CATEGORY_COLORS = {
@@ -117,7 +127,11 @@ const DIET_ICONS = {
   piscivore: '🐟',
 };
 
-const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' }) => {
+/**
+ * The species profile on the tutor's runtime (its boss: `speciesProfile.boss.ts`): one act, size it up, judged in code;
+ * the profile's size shows once the child sizes it close. The tutor decides what Pip says and when to move on.
+ */
+const SpeciesProfileSurface: React.FC<SpeciesProfileProps> = ({ data, className = '', runtimePlanItemId }) => {
   const drawing = useSubjectDrawing(data.commonName);
   const [imageError, setImageError] = useState(false);
   const [isLoadingImage, setIsLoadingImage] = useState(false);
@@ -133,14 +147,22 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
   // Size it up (PRINCIPLES.md principle 1): before the size shows, the child drags the animal to the size they think.
   // The key is the profile's own height or length; with none code can read, there is no act and nothing is recorded.
   const stats = data.physicalStats;
-  const trueSize = React.useMemo(
-    () => firstSize([[stats?.height, 'height'], [stats?.length, 'length'], [stats?.heightComparison, 'height']]),
-    [stats?.height, stats?.length, stats?.heightComparison],
-  );
+  const trueSize = React.useMemo(() => speciesSize(data), [data]);
   const actDrawing = React.useMemo(() => drawingFor(data.commonName), [data.commonName]);
   const [sizeResult, setSizeResult] = useState<SizeResult | null>(null);
-  const sizeShown = !trueSize || sizeResult !== null;
+  const [tryKey, setTryKey] = useState(0);
+  const sizeShown = !trueSize || sizeResult?.withinTolerance === true;
   const resolvedInstanceId = data.instanceId || `species-profile-${data.commonName}`;
+  const workspace = useRef<TeachingWorkspace | null>(null);
+  const items = React.useMemo(() => sizeItems(data.commonName, trueSize), [data.commonName, trueSize]);
+  const finish = useRef<(r: TeachingEvaluationResult) => void>(() => {});
+  const progress = useSizeProgress({
+    challenges: items, getChallengeId: i => i.id,
+    instanceId: resolvedInstanceId, objectiveId: data.objectiveId, planItemId: runtimePlanItemId,
+    workspace, assignment: speciesProfileBoss.assignment,
+    onItemOpened: () => { setSizeResult(null); setTryKey(k => k + 1); },
+    onFinished: r => finish.current(r),
+  });
 
   const { submitResult, hasSubmitted } = usePrimitiveEvaluation<SpeciesProfileMetrics>({
     primitiveType: 'species-profile',
@@ -153,75 +175,36 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
   });
 
   const onSized = React.useCallback((r: SizeResult) => {
+    const item = items[0];
+    if (!item || progress.canAttempt === false) return;
     setSizeResult(r);
-    if (hasSubmitted || !trueSize) return;
-    submitResult(r.withinTolerance, r.score, {
-      type: 'species-profile',
-      commonName: data.commonName,
-      dimension: trueSize.dimension,
-      guessMetres: r.guessMetres,
-      trueMetres: r.trueMetres,
-      ratio: r.ratio,
-      withinTolerance: r.withinTolerance,
-      tolerance: SIZE_TOLERANCE,
-      sizeSource: trueSize.source,
-      sizeText: trueSize.text,
-    }, { guessMetres: r.guessMetres });
-  }, [hasSubmitted, trueSize, submitResult, data.commonName]);
+    progress.commitCheck(describeSize(item, r.guessMetres), r.withinTolerance, sizeMiss(r.guessMetres, r.trueMetres));
+  }, [items, progress]);
 
-  const aiPrimitiveData = React.useMemo(() => ({
-    commonName: data.commonName,
-    category,
-    gradeBand: data.gradeBand ?? 'unset',
-    dietType: data.diet?.type ?? 'unknown',
-    environment: data.habitat?.environment ?? 'unknown',
-    factCount: data.interestingFacts?.length ?? 0,
-    factTitles: (data.interestingFacts ?? []).map(f => f.title).join(', '),
-    biologicalNiche: data.biologicalNiche ?? 'unknown',
-    // The size stays out of the tutor's hands until the child has sized it up.
-    sizeActive: trueSize !== null,
-    sizeAnswered: sizeResult !== null,
-    sizeGuessClose: sizeResult ? sizeResult.withinTolerance : null,
-    realSize: sizeShown ? (trueSize?.text ?? stats?.height ?? stats?.length ?? '') : 'hidden until the child answers',
-  }), [data.commonName, category, data.gradeBand, data.diet, data.habitat,
-       data.interestingFacts, data.biologicalNiche, trueSize, sizeResult, sizeShown, stats?.height, stats?.length]);
+  finish.current = result => {
+    if (hasSubmitted || !trueSize || !sizeResult || progress.recordsEvaluation === false) return;
+    const r = sizeResult;
+    submitResult(result.passed, result.accuracy, {
+      type: 'species-profile', commonName: data.commonName, dimension: trueSize.dimension,
+      guessMetres: r.guessMetres, trueMetres: r.trueMetres, ratio: r.ratio, withinTolerance: r.withinTolerance,
+      tolerance: SIZE_TOLERANCE, sizeSource: trueSize.source, sizeText: trueSize.text,
+    }, { guessMetres: r.guessMetres, challengeResults: result.outcomes, learningResponses: result.learningResponses,
+      teachingAttempts: result.teachingAttempts, assistanceProvenance: result.assistanceProvenance },
+    undefined, result.diagnosisEvidence);
+  };
 
-  const { sendText } = useLuminaAI({
-    primitiveType: 'species-profile',
-    instanceId: resolvedInstanceId,
-    primitiveData: aiPrimitiveData,
-    gradeLevel: isPreReader ? 'kindergarten' : 'elementary',
+  useLayoutEffect(() => {
+    const item = items[0];
+    if (!item) return;
+    workspace.current = { ...sizeScene(item, sizeResult?.guessMetres ?? null, sizeShown, isPreReader) };
   });
 
-  // `silent` suppresses only the chat-transcript entry; the tutor still speaks.
+  /** A tap on "read it to me": a silent request to the tutor, never a learner turn. */
   const readAloud = React.useCallback((text: string) => {
     if (!text) return;
     SoundManager.tap();
-    sendText(
-      `[SPECIES_READ_ALOUD] The young learner tapped "read it to me" and cannot read the screen. `
-      + `Read this aloud, word for word, warmly and slowly: "${text}". Then wait.`,
-      { silent: true },
-    );
-  }, [sendText]);
-
-  const hasOrientedRef = React.useRef(false);
-  React.useEffect(() => {
-    if (hasOrientedRef.current) return;
-    hasOrientedRef.current = true;
-    sendText(
-      `[SPECIES_ORIENT] A ${isPreReader ? 'pre-reader who cannot read any text' : 'student'} just opened `
-      + `a card about the ${data.commonName}. `
-      + `${isPreReader
-        ? 'Say its name warmly, say one thing about it they can picture, and invite them to tap a picture or a fact to hear more.'
-        : 'Introduce it briefly and invite them to explore the sections.'}`
-      + `${trueSize
-        ? ` First, ask them: "How big is the ${data.commonName}? Drag to make it as big as you think, next to the child." `
-          + 'Never say how big it really is, and never give a size or a comparison, until they have let go.'
-        : ''}`,
-      { silent: true },
-    );
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sendText, isPreReader, data.commonName]);
+    progress.requestHear?.(`The learner tapped to hear this. Say only this, once, warmly and slowly: "${text}"`);
+  }, [progress]);
 
   // Handle on-demand image generation
   const handleGenerateImage = async () => {
@@ -300,15 +283,20 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
         {/* Size it up: the act comes before the profile's size. */}
         {trueSize && (
           <div className="p-6 pb-0 bg-slate-900/40">
-            <SizeItUp
-              name={data.commonName}
-              size={trueSize}
-              drawing={actDrawing}
-              preReader={isPreReader}
-              onDone={onSized}
-              say={(m) => sendText(m, { silent: true })}
-              comparison={stats?.heightComparison ?? null}
-            />
+            <PipDock />
+            <PipWorkspace>
+              <SizeItUp
+                key={tryKey}
+                open={progress.canAttempt !== false}
+                onHear={() => progress.requestHear?.(`The learner tapped to hear the question again. Say only this, once: "${sizeAsk(items[0])}"`)}
+                name={data.commonName}
+                size={trueSize}
+                drawing={actDrawing}
+                preReader={isPreReader}
+                onDone={onSized}
+                comparison={stats?.heightComparison ?? null}
+              />
+            </PipWorkspace>
           </div>
         )}
 
@@ -665,4 +653,6 @@ const SpeciesProfile: React.FC<SpeciesProfileProps> = ({ data, className = '' })
   );
 };
 
+/** Taught only on the shared tutor/JEV workspace (its boss: `speciesProfile.boss.ts`). */
+const SpeciesProfile = withWorkspaceOnly<SpeciesProfileProps>('species-profile', SpeciesProfileSurface, props => props.data.commonName);
 export default SpeciesProfile;

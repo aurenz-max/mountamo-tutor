@@ -1,0 +1,36 @@
+{
+ "source": "hand-written from lab/SpeciesProfileLab.tsx",
+ "primitiveId": "species-profile",
+ "evalMode": "size_it_up",
+ "data": {
+  "commonName": "African Elephant",
+  "scientificName": "Loxodonta africana",
+  "gradeBand": "3-5",
+  "category": "mammal",
+  "physicalStats": {
+   "height": "3 to 4 meters tall at the shoulder",
+   "heightComparison": "Taller than a basketball hoop",
+   "weight": "4,000 to 7,000 kilograms"
+  },
+  "diet": {
+   "type": "herbivore",
+   "description": "Eats grass, leaves, bark and fruit for up to 16 hours a day.",
+   "primaryFood": [
+    "Grass",
+    "Leaves",
+    "Bark",
+    "Fruit"
+   ]
+  },
+  "habitat": {
+   "location": "Africa",
+   "environment": "Savannas, grasslands and forests"
+  },
+  "interestingFacts": [
+   {
+    "title": "A nose that grabs",
+    "description": "Its trunk has about 40,000 muscles and can pick up a single peanut."
+   }
+  ]
+ }
+}
