@@ -4,6 +4,7 @@
  * Contains 4 simple machines and engineering concepts for K-5 STEM education.
  */
 
+import { leverLabCard } from '../../../primitives/visual-primitives/engineering/leverLab.card';
 import { ComponentDefinition } from '../../../types';
 import { rampLabCard } from '../../../primitives/visual-primitives/engineering/rampLab.card';
 import { trainYardCard } from '../../../primitives/visual-primitives/engineering/trainYard.card';
@@ -53,6 +54,7 @@ export const ENGINEERING_CATALOG: ComponentDefinition[] = [
           + 'x distance. Any fulcrum close enough to the rock passes; the next item asks for a different fulcrum spot. Grades 3-5.',
       },
     ],
+    ...bossEntry(leverLabCard),
   },
   {
     id: 'pulley-system-builder',

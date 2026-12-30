@@ -272,5 +272,6 @@
         }
       ]
     }
-  ]
+  ],
+  "serves": {"grades": ["K"], "subject": "MATHEMATICS", "action": ["choose", "count"], "mechanism": "a shape is its sides, not its turn", "summary": "The learner taps every triangle or square on a tray of shapes in other sizes and turns, which shows naming shapes by their sides whatever their size or turn."}
 }

@@ -38,7 +38,7 @@ const NO_BOSS = [
   'airfoil-lab', 'annotated-example', 'bio-compare-contrast', 'bio-process-animator', 'blueprint-canvas', 'bridge-builder',
   'character-web', 'dna-explorer', 'dot-plot', 'dump-truck-loader',
   'energy-cycle-engine', 'engine-explorer', 'evolution-timeline', 'excavator-arm-simulator', 'foundation-builder',
-  'hydraulics-lab', 'inheritance-lab', 'lever-lab', 
+  'hydraulics-lab', 'inheritance-lab', 
   'microscope-viewer', 'molecule-viewer', 'moon-phases-lab', 'paper-airplane-designer', 'passage-studio',
   'propulsion-timeline', 'protein-folder', 'pulley-system-builder', 'safety-lab', 'scale-comparator',
   'shape-strength-tester', 'tape-diagram', 'vehicle-design-studio', 'wheel-axle-explorer',

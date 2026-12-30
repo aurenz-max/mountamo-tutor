@@ -287,5 +287,6 @@
         }
       ]
     }
-  ]
+  ],
+  "serves": {"grades": ["1"], "subject": "SCIENCE", "action": ["place", "predict"], "mechanism": "nearer the light, the bigger the shadow", "summary": "The learner slides a thing or the lamp so its shadow fills a frame on the wall, then says if the shadow grows or shrinks, which shows that a shadow grows as the thing moves toward the light."}
 }
