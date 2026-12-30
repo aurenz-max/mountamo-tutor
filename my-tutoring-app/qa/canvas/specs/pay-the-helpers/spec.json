@@ -1,0 +1,273 @@
+{
+  "id": "pay-the-helpers",
+  "title": "Pay the Helpers",
+  "request": {
+    "topic": "Paying for work",
+    "grade": "kindergarten",
+    "objective": "Use play money to pay people for helping with a task."
+  },
+  "from": "k-audit 2026-12-30, night build (SS002-03-F)",
+  "program": "../../programs/pay-the-helpers.tsx",
+  "polish": [
+    "One new idea: people are paid for work, and the pay is what the job says.",
+    "coin-basket buys goods; here the money goes to a person for a job.",
+    "The miss on 1 gives a coin too few, on 2 swaps the two pays, on 3 pays for a job that was not done."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "count",
+      "choose"
+    ],
+    "mechanism": "a job that is done earns its pay",
+    "summary": "The child looks at which classroom jobs are done, counts out play coins and gives each helper the pay on the job card, and none for a job that is not done, which shows paying people for a service."
+  },
+  "problems": [
+    {
+      "params": {
+        "helpers": [
+          {
+            "id": "ana",
+            "pic": "👧🏽",
+            "name": "Ana",
+            "job": "pick up the leaves",
+            "mess": "🍂",
+            "pay": 3,
+            "done": true
+          }
+        ],
+        "coins": 6
+      },
+      "ask": "Ana cleaned up all the leaves. Pay her what the card says.",
+      "goal": "Ana has 3 coins.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#hand-ana"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#hand-ana"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#hand-ana"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#hand-ana"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#hand-ana"
+        }
+      ]
+    },
+    {
+      "params": {
+        "helpers": [
+          {
+            "id": "sam",
+            "pic": "👦🏿",
+            "name": "Sam",
+            "job": "put the crayons away",
+            "mess": "🖍️",
+            "pay": 2,
+            "done": true
+          },
+          {
+            "id": "mia",
+            "pic": "🧒🏻",
+            "name": "Mia",
+            "job": "put the balls away",
+            "mess": "⚽",
+            "pay": 4,
+            "done": true
+          }
+        ],
+        "coins": 8
+      },
+      "ask": "Two jobs are done. Pay each helper what the card says.",
+      "goal": "Sam has 2 coins and Mia has 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#hand-sam"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#hand-sam"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-6",
+          "to": "#hand-mia"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#hand-sam"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#hand-sam"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#hand-sam"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#hand-sam"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-6",
+          "to": "#hand-mia"
+        }
+      ]
+    },
+    {
+      "params": {
+        "helpers": [
+          {
+            "id": "mia",
+            "pic": "🧒🏻",
+            "name": "Mia",
+            "job": "pick up the paper",
+            "mess": "📄",
+            "pay": 3,
+            "done": true
+          },
+          {
+            "id": "ana",
+            "pic": "👧🏽",
+            "name": "Ana",
+            "job": "put the bears away",
+            "mess": "🧸",
+            "pay": 3,
+            "done": false
+          },
+          {
+            "id": "sam",
+            "pic": "👦🏿",
+            "name": "Sam",
+            "job": "pick up the leaves",
+            "mess": "🍂",
+            "pay": 2,
+            "done": true
+          }
+        ],
+        "coins": 9
+      },
+      "ask": "Look at each job. Pay only the helpers who finished.",
+      "goal": "Mia has 3 coins, Sam has 2 and Ana has none, because her job is not done.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#hand-sam"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#hand-sam"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#coin-1",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-2",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-3",
+          "to": "#hand-mia"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-4",
+          "to": "#hand-ana"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-5",
+          "to": "#hand-ana"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-6",
+          "to": "#hand-ana"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-7",
+          "to": "#hand-sam"
+        },
+        {
+          "do": "drag",
+          "target": "#coin-8",
+          "to": "#hand-sam"
+        }
+      ]
+    }
+  ]
+}

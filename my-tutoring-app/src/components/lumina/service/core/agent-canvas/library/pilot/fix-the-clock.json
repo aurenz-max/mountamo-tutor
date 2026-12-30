@@ -1,0 +1,542 @@
+{
+ "id": "fix-the-clock",
+ "title": "Fix the Clock",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "order",
+   "count"
+  ],
+  "mechanism": "the numbers go round from 1 to 12 at the top",
+  "summary": "The child counts from 1 to 12 round a clock face, writing each number in turn, then puts back numbers that fell off, which shows knowing the order of the numbers 1 to 12 round a clock."
+ },
+ "request": {
+  "topic": "Numbers on a clock",
+  "grade": "kindergarten",
+  "objective": "Count the numbers 1 to 12 in order around a clock face."
+ },
+ "source": "// The numbers round a clock (K math, time). A clock face with some of its numbers off.\n// params.mode 'tap': all the numbers are off and the places are bells; the child taps the places in clock order, and each\n//   tap writes the next number there, counting up from 1. params.start: numbers already written in tap mode (from 1 up). params.top: true leaves the 12 on.\n// params.mode 'place' (default): params.off lists the numbers that fell off; the child drags them back. params.spare:\n//   extra numbers that are not on a clock (13, 0).\n// Goal: every number 1 to 12 is in its place. A tap on a wrong place writes the number there all the same.\nfunction Display({ params, lumina }) {\n  const tap = params.mode === 'tap', start = Number(params.start) || 0, given = params.top === true ? 12 : 0;\n  const off = tap ? [] : (Array.isArray(params.off) ? params.off : [3, 6, 9]).map(Number), spare = Array.isArray(params.spare) ? params.spare.map(Number) : [];\n  const loose = tap ? [] : (Array.isArray(params.tray) ? params.tray.map(Number) : [...off, ...spare]);\n  const W = 680, H = 460, CX = tap ? 340 : 236, CY = 230, R = 212, svgRef = useRef(null);\n  const at = h => ({ x: CX + 166 * Math.sin((h * Math.PI) / 6), y: CY - 166 * Math.cos((h * Math.PI) / 6) });\n  const zones = {};\n  off.forEach(h => { const p = at(h); zones['hour-' + h] = { x: p.x - 30, y: p.y - 30, w: 60, h: 60 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 16, onDrop: (id, z) => { if (z) dd.inZone(z).forEach(o => { if (o !== id) dd.move(o, null); }); playSound('pop'); } });\n  const [order, setOrder] = useState(() => Array.from({ length: start }, (_, k) => k + 1)); // tap mode: the places tapped, in order\n  const written = h => { if (h === given) return h; if (tap) { const k = order.indexOf(h); return k < 0 ? null : k + 1; } if (!off.includes(h)) return h; const l = dd.inZone('hour-' + h); return l.length === 1 ? loose[Number(l[0].split('-')[1]) - 1] : null; };\n  const all = Array.from({ length: 12 }, (_, k) => k + 1), met = all.every(h => written(h) === h);\n  const wrote = all.map(h => written(h));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ roundTheClockFromTheTop: [12, ...all.slice(0, 11)].map(h => (written(h) == null ? 'empty' : written(h))), ...(tap ? { nextNumber: order.length < (given ? 11 : 12) ? order.length + 1 : 'all written' } : { looseNumbers: loose.filter((_, k) => !dd.at['num-' + (k + 1)]) }) });\n  }, [wrote.join(), met]);\n  const press = h => { if (!tap || h === given) return; const k = order.indexOf(h); if (k >= 0) { if (k >= start && k === order.length - 1) setOrder(o => o.slice(0, -1)); return; } playNote(['C4', 'D4', 'E4', 'F4', 'G4', 'A4', 'B4', 'C5', 'D5', 'E5', 'F5', 'G5'][Math.min(11, order.length)]); setOrder(o => [...o, h]); lumina.say(['one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'][Math.min(11, order.length)]); };\n  const num = (v, x, y) => <text x={x} y={y + 2} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"36\" fontWeight=\"800\" fill=\"#e2e8f0\">{v}</text>;\n  return (\n    <Panel title=\"Fix the Clock\" caption={tap ? 'Tap a place to write the next number. Tap the last one again to take it off.' : 'Drag a number to an empty place on the clock.'}>\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        <circle cx={CX} cy={CY} r={R + 10} fill=\"#7c4a1e\" /><circle cx={CX} cy={CY} r={R + 10} fill={Art.fill.wood} opacity=\"0.8\" stroke=\"#ffcf96\" strokeWidth=\"1.5\" /><circle cx={CX} cy={CY} r={R} fill=\"#16223a\" />\n        {Array.from({ length: 60 }, (_, k) => { const a = (k * Math.PI) / 30, r1 = k % 5 ? 204 : 197; return <path key={k} d={`M ${CX + 209 * Math.sin(a)} ${CY - 209 * Math.cos(a)} L ${CX + r1 * Math.sin(a)} ${CY - r1 * Math.cos(a)}`} stroke=\"#94a3b8\" strokeWidth={k % 5 ? 1.5 : 3} />; })}\n        {!tap && <g strokeLinecap=\"round\"><path d={`M ${CX} ${CY} L ${CX + 58} ${CY - 34}`} stroke=\"#e2e8f0\" strokeWidth=\"9\" /><path d={`M ${CX} ${CY} V ${CY - 104}`} stroke=\"#22d3ee\" strokeWidth=\"5\" /></g>}<circle cx={CX} cy={CY} r=\"9\" fill=\"#e2e8f0\" />\n        {[...all].sort((a, b) => ((a * 5) % 13) - ((b * 5) % 13)).map(h => { const p = at(h), v = written(h), empty = tap || off.includes(h); return <g key={h} {...(off.includes(h) ? dd.zone('hour-' + h) : { id: 'hour-' + h, onClick: () => press(h) })} style={{ cursor: tap ? 'pointer' : 'default' }}>\n          {empty && <circle cx={p.x} cy={p.y} r=\"29\" fill={dd.hover === 'hour-' + h ? '#334155' : '#0f172a'} stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeDasharray={v ? undefined : '6 5'} strokeOpacity={h === given ? 0 : 1} />}{v != null && !off.includes(h) && num(v, p.x, p.y)}</g>; })}\n        {!tap && <rect x=\"486\" y=\"18\" width=\"180\" height={H - 36} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />}\n        {loose.map((v, k) => { const id = 'num-' + (k + 1), z = zones[dd.at[id]], rows = Math.ceil(loose.length / 2), home = z ? { x: z.x + 30, y: z.y + 30 } : { x: 576 + (loose.length > 4 ? (k % 2 ? 42 : -42) : 0), y: loose.length > 4 ? 230 + (Math.floor(k / 2) - (rows - 1) / 2) * 78 : 230 + (k - (loose.length - 1) / 2) * 90 }, p = dd.pos(id, home); return (\n          <g key={id} {...dd.item(id)} transform={`translate(${p.x}, ${p.y})`}><circle r=\"31\" fill={dd.picked === id ? '#475569' : '#334155'} stroke=\"#94a3b8\" strokeWidth=\"2\" />{num(v, 0, 0)}</g>); })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "tap",
+    "start": 6
+   },
+   "ask": "The clock lost some numbers. Count round and tap where each one goes.",
+   "goal": "7 to 12 are written in order round to the top.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hour-7"
+    },
+    {
+     "do": "click",
+     "target": "#hour-8"
+    },
+    {
+     "do": "click",
+     "target": "#hour-9"
+    },
+    {
+     "do": "click",
+     "target": "#hour-10"
+    },
+    {
+     "do": "click",
+     "target": "#hour-11"
+    },
+    {
+     "do": "click",
+     "target": "#hour-12"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hour-12"
+    },
+    {
+     "do": "click",
+     "target": "#hour-11"
+    },
+    {
+     "do": "click",
+     "target": "#hour-10"
+    },
+    {
+     "do": "click",
+     "target": "#hour-9"
+    },
+    {
+     "do": "click",
+     "target": "#hour-8"
+    },
+    {
+     "do": "click",
+     "target": "#hour-7"
+    }
+   ],
+   "scene": {
+    "roundTheClockFromTheTop": [
+     "empty",
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty"
+    ],
+    "nextNumber": 7
+   },
+   "proofScene": {
+    "roundTheClockFromTheTop": [
+     12,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "nextNumber": "all written"
+   },
+   "missScene": {
+    "roundTheClockFromTheTop": [
+     7,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     12,
+     11,
+     10,
+     9,
+     8
+    ],
+    "nextNumber": "all written"
+   }
+  },
+  {
+   "params": {
+    "mode": "tap",
+    "top": true
+   },
+   "ask": "Only 12 is left! Count from 1 and tap where each number goes, all the way round.",
+   "goal": "1 to 11 are written in order round the clock, starting just after the 12.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hour-1"
+    },
+    {
+     "do": "click",
+     "target": "#hour-2"
+    },
+    {
+     "do": "click",
+     "target": "#hour-3"
+    },
+    {
+     "do": "click",
+     "target": "#hour-4"
+    },
+    {
+     "do": "click",
+     "target": "#hour-5"
+    },
+    {
+     "do": "click",
+     "target": "#hour-6",
+     "shot": "half"
+    },
+    {
+     "do": "click",
+     "target": "#hour-7"
+    },
+    {
+     "do": "click",
+     "target": "#hour-8"
+    },
+    {
+     "do": "click",
+     "target": "#hour-9"
+    },
+    {
+     "do": "click",
+     "target": "#hour-10"
+    },
+    {
+     "do": "click",
+     "target": "#hour-11"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hour-11"
+    },
+    {
+     "do": "click",
+     "target": "#hour-10"
+    },
+    {
+     "do": "click",
+     "target": "#hour-9"
+    },
+    {
+     "do": "click",
+     "target": "#hour-8"
+    },
+    {
+     "do": "click",
+     "target": "#hour-7"
+    },
+    {
+     "do": "click",
+     "target": "#hour-6"
+    },
+    {
+     "do": "click",
+     "target": "#hour-5"
+    },
+    {
+     "do": "click",
+     "target": "#hour-4"
+    },
+    {
+     "do": "click",
+     "target": "#hour-3"
+    },
+    {
+     "do": "click",
+     "target": "#hour-2"
+    },
+    {
+     "do": "click",
+     "target": "#hour-1"
+    }
+   ],
+   "scene": {
+    "roundTheClockFromTheTop": [
+     12,
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty"
+    ],
+    "nextNumber": 1
+   },
+   "proofScene": {
+    "roundTheClockFromTheTop": [
+     12,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "nextNumber": "all written"
+   },
+   "missScene": {
+    "roundTheClockFromTheTop": [
+     12,
+     11,
+     10,
+     9,
+     8,
+     7,
+     6,
+     5,
+     4,
+     3,
+     2,
+     1
+    ],
+    "nextNumber": "all written"
+   }
+  },
+  {
+   "params": {
+    "off": [
+     2,
+     5,
+     8,
+     11
+    ],
+    "tray": [
+     8,
+     11,
+     2,
+     5
+    ]
+   },
+   "ask": "Four numbers fell off. Put each one back.",
+   "goal": "2, 5, 8 and 11 are back in their places.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#num-1",
+     "to": "#hour-8"
+    },
+    {
+     "do": "drag",
+     "target": "#num-2",
+     "to": "#hour-11"
+    },
+    {
+     "do": "drag",
+     "target": "#num-3",
+     "to": "#hour-2"
+    },
+    {
+     "do": "drag",
+     "target": "#num-4",
+     "to": "#hour-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#num-1",
+     "to": "#hour-11"
+    },
+    {
+     "do": "drag",
+     "target": "#num-2",
+     "to": "#hour-8"
+    },
+    {
+     "do": "drag",
+     "target": "#num-3",
+     "to": "#hour-2"
+    },
+    {
+     "do": "drag",
+     "target": "#num-4",
+     "to": "#hour-5"
+    }
+   ],
+   "scene": {
+    "roundTheClockFromTheTop": [
+     12,
+     1,
+     "empty",
+     3,
+     4,
+     "empty",
+     6,
+     7,
+     "empty",
+     9,
+     10,
+     "empty"
+    ],
+    "looseNumbers": [
+     8,
+     11,
+     2,
+     5
+    ]
+   },
+   "proofScene": {
+    "roundTheClockFromTheTop": [
+     12,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "looseNumbers": []
+   },
+   "missScene": {
+    "roundTheClockFromTheTop": [
+     12,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     11,
+     9,
+     10,
+     8
+    ],
+    "looseNumbers": []
+   }
+  },
+  {
+   "params": {
+    "off": [
+     1,
+     2,
+     3,
+     4,
+     5
+    ],
+    "tray": [
+     4,
+     1,
+     13,
+     3,
+     5,
+     2
+    ]
+   },
+   "ask": "One whole side fell off, and one number is not from this clock. Fix it.",
+   "goal": "1 to 5 are back in order and 13 is left out.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#num-2",
+     "to": "#hour-1"
+    },
+    {
+     "do": "drag",
+     "target": "#num-6",
+     "to": "#hour-2"
+    },
+    {
+     "do": "drag",
+     "target": "#num-4",
+     "to": "#hour-3"
+    },
+    {
+     "do": "drag",
+     "target": "#num-1",
+     "to": "#hour-4"
+    },
+    {
+     "do": "drag",
+     "target": "#num-5",
+     "to": "#hour-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#num-5",
+     "to": "#hour-1"
+    },
+    {
+     "do": "drag",
+     "target": "#num-1",
+     "to": "#hour-2"
+    },
+    {
+     "do": "drag",
+     "target": "#num-4",
+     "to": "#hour-3"
+    },
+    {
+     "do": "drag",
+     "target": "#num-6",
+     "to": "#hour-4"
+    },
+    {
+     "do": "drag",
+     "target": "#num-2",
+     "to": "#hour-5"
+    }
+   ],
+   "scene": {
+    "roundTheClockFromTheTop": [
+     12,
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     "empty",
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "looseNumbers": [
+     4,
+     1,
+     13,
+     3,
+     5,
+     2
+    ]
+   },
+   "proofScene": {
+    "roundTheClockFromTheTop": [
+     12,
+     1,
+     2,
+     3,
+     4,
+     5,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "looseNumbers": [
+     13
+    ]
+   },
+   "missScene": {
+    "roundTheClockFromTheTop": [
+     12,
+     5,
+     4,
+     3,
+     2,
+     1,
+     6,
+     7,
+     8,
+     9,
+     10,
+     11
+    ],
+    "looseNumbers": [
+     13
+    ]
+   }
+  }
+ ]
+}
