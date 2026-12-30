@@ -11,7 +11,8 @@
  "polish": [
   "One idea: a design that fails is changed and tested again. The first screen already shows the failed test.",
   "Something that only looks nice (a ribbon, paint) is always on the tray, because a common first fix is to decorate.",
-  "A weak middle, then a heavier load, then a ball that rolls off the side (a new kind of trouble), then a wide river that needs two changes."
+  "A weak middle, then a heavier load, then a ball that rolls off the side (a new kind of trouble), then a wide river that needs two changes.",
+  "12-30 judge: the folds run from bank to bank, the strong way; the post stands on the river bed; only one change fits, so putting everything on no longer passes."
  ],
  "serves": {
   "grades": [
@@ -35,9 +36,10 @@
      "ribbon",
      "post",
      "fold"
-    ]
+    ],
+    "changes": 1
    },
-   "ask": "The bridge broke! Change it so the car can cross. Test it again.",
+   "ask": "The bridge broke! Make one change so the car can cross. Test it again.",
    "goal": "A post or folded paper is added.",
    "proof": [
     {
@@ -97,9 +99,10 @@
      "fold",
      "flag",
      "plank"
-    ]
+    ],
+    "changes": 1
    },
-   "ask": "A heavy truck broke this one. How can you make it stronger?",
+   "ask": "A heavy truck broke this one. What one change makes it stronger?",
    "goal": "A plank or folded paper is added.",
    "proof": [
     {
@@ -163,9 +166,10 @@
      "post",
      "rail",
      "plank"
-    ]
+    ],
+    "changes": 1
    },
-   "ask": "The bridge did not break, but the ball rolled off. What change will fix that?",
+   "ask": "The bridge did not break, but the ball rolled off. What one change fixes that?",
    "goal": "A side rail is added.",
    "proof": [
     {
@@ -212,8 +216,10 @@
     "parts": [
      "post",
      "ribbon",
-     "post2"
-    ]
+     "post2",
+     "flag"
+    ],
+    "changes": 2
    },
    "ask": "This river is wide. One change may not be enough. Keep testing!",
    "goal": "Both posts are under the bridge.",

@@ -10,7 +10,8 @@
  "program": "../../programs/shape-the-land.tsx",
  "polish": [
   "One idea: rain, wind and waves each change land in their own way. One storm, a stronger change from the same storm, two together, then rock, which hardly changes.",
-  "The hill keeps a dotted line where it began, so every change can be seen. The smooth button starts again."
+  "The hill keeps a dotted line where it began, so every change can be seen. The smooth button starts again.",
+  "12-30 judge: the ask says to match the card, so one wave is not yet the answer; the card has the shape of the big hill; the last ask says one time each."
  ],
  "serves": {
   "grades": [
@@ -87,7 +88,7 @@
      }
     ]
    },
-   "ask": "The side of this hill is gone. Was it rain, wind or waves? Make it happen.",
+   "ask": "The side of this hill is gone. Was it rain, wind or waves? Make your hill match.",
    "goal": "Waves, two times.",
    "proof": [
     {
@@ -198,7 +199,7 @@
      "waves"
     ]
    },
-   "ask": "Two different things changed this hill. Which two?",
+   "ask": "Two different storms hit this hill, one time each. Which two?",
    "goal": "Rain and waves.",
    "proof": [
     {

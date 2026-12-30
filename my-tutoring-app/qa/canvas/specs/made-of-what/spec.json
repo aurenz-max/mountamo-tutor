@@ -10,7 +10,8 @@
  "program": "../../programs/picture-sort.tsx",
  "polish": [
   "One idea: a thing and the stuff it is made of are different. The places are close looks at real wood, metal, plastic and cloth.",
-  "The pencil and the pen look alike but are made of different stuff; a sock and a shirt are different things made of the same stuff."
+  "The pencil and the pen look alike but are made of different stuff; a sock and a shirt are different things made of the same stuff.",
+  "12-30 judge: the bucket has a metal handle and a red door may be steel, so both are gone; the nut called a bolt is a wrench; plastic is drawn as toy bricks."
  ],
  "serves": {
   "grades": [
@@ -21,7 +22,7 @@
    "sort"
   ],
   "mechanism": "everyday things grouped by material",
-  "summary": "Match everyday things to what they are made of: a log, chair and pencil to wood, a spoon, key and can to metal, a bucket and toothbrush to plastic, a sock and scarf to cloth. Identifying common materials (wood, metal, plastic, fabric) in everyday objects."
+  "summary": "Match everyday things to what they are made of: a log, chair and pencil to wood, a spoon, key and can to metal, a frisbee and toothbrush to plastic, a sock and scarf to cloth. Identifying common materials (wood, metal, plastic, fabric) in everyday objects."
  },
  "problems": [
   {
@@ -103,7 +104,7 @@
     ],
     "things": [
      "spoon",
-     "bucket",
+     "frisbee",
      "ladder",
      "key",
      "brush"
@@ -117,7 +118,7 @@
     ]
    },
    "ask": "What is a key made of: metal, plastic or wood? Then sort them all.",
-   "goal": "Spoon and key at metal, bucket and toothbrush at plastic, ladder at wood.",
+   "goal": "Spoon and key at metal, frisbee and toothbrush at plastic, ladder at wood.",
    "proof": [
     {
      "do": "drag",
@@ -126,7 +127,7 @@
     },
     {
      "do": "drag",
-     "target": "#bucket",
+     "target": "#frisbee",
      "to": "#plastic"
     },
     {
@@ -157,7 +158,7 @@
     },
     {
      "do": "drag",
-     "target": "#bucket",
+     "target": "#frisbee",
      "to": "#metal"
     },
     {
@@ -262,20 +263,20 @@
      "plastic"
     ],
     "things": [
-     "door",
+     "table",
      "clip",
      "jeans",
      "bottle",
-     "nut",
+     "wrench2",
      "dress"
     ]
    },
    "ask": "Sort these six things by what they are made of.",
-   "goal": "Door at wood, paper clip and bolt at metal, jeans and dress at cloth, bottle at plastic.",
+   "goal": "Picnic table at wood, paper clip and wrench at metal, jeans and dress at cloth, bottle at plastic.",
    "proof": [
     {
      "do": "drag",
-     "target": "#door",
+     "target": "#table",
      "to": "#wood"
     },
     {
@@ -295,7 +296,7 @@
     },
     {
      "do": "drag",
-     "target": "#nut",
+     "target": "#wrench2",
      "to": "#metal"
     },
     {
@@ -311,7 +312,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#door",
+     "target": "#table",
      "to": "#metal"
     },
     {
@@ -331,7 +332,7 @@
     },
     {
      "do": "drag",
-     "target": "#nut",
+     "target": "#wrench2",
      "to": "#metal"
     },
     {

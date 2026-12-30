@@ -10,7 +10,8 @@
  "program": "../../programs/weather-chart.tsx",
  "polish": [
   "One idea: a journal keeps more than one thing about a day, the sky and how it feels. The sky and the feeling agree at first; then a sunny day that is cold and a cloudy day that is hot.",
-  "Clues to hot and cold are in the window: snow, a snowman, a swimsuit, ice cream."
+  "Clues to hot and cold are in the window: snow, a snowman, a swimsuit, ice cream.",
+  "12-30 judge: the snowy window shows only snow, so cloudy is not true of it; the words the tutor is given name only what is drawn."
  ],
  "serves": {
   "grades": [
@@ -37,7 +38,7 @@
      1
     ]
    },
-   "ask": "Monday is done. Write the sky, then hot or cold, for each day.",
+   "ask": "Monday is done. For each day, write the weather, then hot or cold.",
    "goal": "Snowy and cold, sunny and hot.",
    "proof": [
     {
@@ -188,7 +189,7 @@
     ],
     "feel": true
    },
-   "ask": "Four days. Write the sky and how each day feels.",
+   "ask": "Four days. Write the weather and how each day feels.",
    "goal": "Cloudy hot, sunny hot, sunny cold, snowy cold.",
    "proof": [
     {

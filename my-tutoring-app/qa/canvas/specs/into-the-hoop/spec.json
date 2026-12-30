@@ -10,7 +10,8 @@
  "program": "../../programs/push-the-ball.tsx",
  "polish": [
   "One idea at a time: which side to push from, then how big a push as well, then a pull, where the ball comes to the hand, then a far push again.",
-  "Tries are free. The dots are one step apart, so a miss shows how much more or less is needed."
+  "Tries are free. The dots are one step apart, so a miss shows how much more or less is needed.",
+  "12-30 judge: the pulling hand holds a rope that is tied to the ball and leads it, so a pull looks like a pull; the rope shows before a side is chosen."
  ],
  "serves": {
   "grades": [
