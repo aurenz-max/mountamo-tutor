@@ -1,0 +1,408 @@
+{
+ "id": "ways-to-make-five",
+ "title": "Ways to Make Five",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "one number splits into many pairs",
+  "summary": "The child splits 3, 4 or 5 ducks between two ponds and takes a photo of each split, a different one every time, until the album is full, which shows that one number breaks into pairs in many ways."
+ },
+ "request": {
+  "topic": "Splitting numbers up to 5",
+  "grade": "kindergarten",
+  "objective": "Decompose numbers up to 5 into pairs in more than one way, with objects and pictures."
+ },
+ "source": "// Every way to split a number (K math). Some ducks and two ponds. A tap sends a duck across to the other pond. The\n// camera takes a photo of how many are in each pond; the album has a place for each way asked for.\n// params.ducks: 2 to 5. params.photos: how many places the album has. params.have: [[left, right], ...] photos already\n//   in the album, which cannot be taken out. params.write: true prints a number sentence under each new photo with two\n//   question marks; a tap on one turns it to 0 and then counts up, and the child makes it match the photo.\n// Goal: the album is full, every photo is different (and every written pair matches its photo). The same split twice is\n//   the miss. Nothing shows a repeat.\nfunction Display({ params, lumina }) {\n  const ducks = Math.max(2, Math.min(5, Number(params.ducks) || 5)), places = Math.max(1, Math.min(6, Number(params.photos) || 3)), write = params.write === true;\n  const have = (Array.isArray(params.have) ? params.have : []).map(p => ({ l: Number(p[0]), r: Number(p[1]), old: true }));\n  const [side, setSide] = useState(() => Array.from({ length: ducks }, () => 0));\n  const [album, setAlbum] = useState(have);\n  const [flash, setFlash] = useState(0), [moved, setMoved] = useState(0);\n  const r = side.filter(Boolean).length, l = ducks - r;\n  const ways = new Set(album.map(p => p.l)).size;\n  const written = !write || album.every(p => p.old || (p.wl === p.l && p.wr === p.r));\n  const met = album.length === places && ways === places && written;\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ ducks, leftPond: l, rightPond: r, photosTaken: album.map(p => `${p.l} left and ${p.r} right` + (write && !p.old ? `, child wrote ${p.wl ?? 'nothing'} and ${p.wr ?? 'nothing'}` : '')), emptyPlacesInTheAlbum: places - album.length });\n  }, [side, album, met]);\n  const snap = () => { if (album.length >= places) return; playSound('pop'); setFlash(f => f + 1); setAlbum(a => [...a, { l, r, wl: null, wr: null }]); };\n  const take = k => { playSound('pop', { loud: 0.4 }); setAlbum(a => a.filter((_, j) => j !== k)); };\n  const count = (k, key) => { playSound('pop', { loud: 0.4 }); setAlbum(a => a.map((p, j) => (j === k ? { ...p, [key]: p[key] == null ? 0 : (p[key] + 1) % (ducks + 1) } : p))); };\n  const W = 680, PY = 236, PW = Math.min(150, 640 / places), PH = write ? 168 : 118, H = PY + PH + 20;\n  const duckAt = i => { const s = side[i], c = i % 3, row = Math.floor(i / 3); return { x: (s ? 466 : 90) + c * 62 + row * 30, y: 84 + row * 62 }; };\n  const pond = x => <g><ellipse cx={x} cy=\"116\" rx=\"142\" ry=\"86\" fill=\"#0c4a6e\" /><ellipse cx={x} cy=\"116\" rx=\"142\" ry=\"86\" fill={Art.fill.water} opacity=\"0.55\" stroke=\"#7dd3fc\" strokeWidth=\"2\" /></g>;\n  const dots = (v, x, y) => Array.from({ length: v }, (_, k) => <circle key={k} cx={x + ((k % 2) - (v > 1 ? 0.5 : 0)) * 17} cy={y + (Math.floor(k / 2) - (Math.ceil(v / 2) - 1) / 2) * 17} r=\"6.5\" fill=\"#fbbf24\" />);\n  return (\n    <Panel title=\"Duck Photos\" caption={write ? 'Tap a duck to send it across. Tap the camera. Tap a number to change it.' : 'Tap a duck to send it across. Tap the camera to take a photo.'}>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        <rect x=\"6\" y=\"6\" width={W - 12} height=\"216\" rx=\"16\" fill=\"#14532d\" /><rect x=\"6\" y=\"6\" width={W - 12} height=\"216\" rx=\"16\" fill={Art.fill.shade} />\n        {pond(152)}{pond(528)}\n        {side.map((_, i) => { const p = duckAt(i); return <g key={i} id={'duck-' + (i + 1)} onClick={() => { playSound('splash', { loud: 0.4 }); setMoved(m => m + 1); setSide(s => s.map((v, j) => (j === i ? 1 - v : v))); }} style={{ cursor: 'pointer', transform: `translate(${p.x}px, ${p.y}px)`, transition: 'transform 0.5s' }}><circle r=\"29\" fill=\"transparent\" /><Drawn lift textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"50\">🦆</Drawn></g>; })}\n        <g id=\"camera\" onClick={snap} style={{ cursor: 'pointer' }} opacity={album.length >= places ? 0.35 : 1}><circle cx=\"340\" cy=\"116\" r=\"42\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" /><Drawn lift x=\"340\" y=\"116\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"54\">📷</Drawn></g>\n        <Art.Burst x={340} y={116} kind=\"sparkle\" play={flash || null} size={0.9} />\n        {Array.from({ length: places }, (_, k) => { const p = album[k], x = W / 2 + (k - places / 2) * PW + 5, w = PW - 10, m = x + w / 2; return (\n          <g key={k} id={'photo-' + (k + 1)}>\n            <rect x={x} y={PY} width={w} height=\"106\" rx=\"10\" fill={p ? '#e2e8f0' : 'transparent'} stroke={p ? '#f8fafc' : '#64748b'} strokeWidth=\"2.5\" strokeDasharray={p ? undefined : '6 5'} />\n            {p && <g onClick={() => { if (!p.old) take(k); }} style={{ cursor: p.old ? 'default' : 'pointer' }}><rect x={x + 7} y={PY + 7} width={w - 14} height=\"92\" rx=\"6\" fill=\"#0c4a6e\" /><path d={`M ${m} ${PY + 7} v 92`} stroke=\"#14532d\" strokeWidth=\"8\" />{dots(p.l, m - w * 0.23, PY + 53)}{dots(p.r, m + w * 0.23, PY + 53)}</g>}\n            {p && !p.old && <g id={'undo-' + (k + 1)} onClick={() => take(k)} style={{ cursor: 'pointer' }}><circle cx={x + w - 10} cy={PY + 10} r=\"22\" fill=\"transparent\" /><circle cx={x + w - 10} cy={PY + 10} r=\"15\" fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"1.5\" /><path d={`M ${x + w - 14} ${PY + 6} l 8 8 m 0 -8 l -8 8`} stroke=\"#e2e8f0\" strokeWidth=\"2.5\" strokeLinecap=\"round\" /></g>}\n            {write && p && ['wl', 'wr'].map((key, j) => { const bx = m + (j ? 1 : -1) * w * 0.25; return <g key={key} id={(j ? 'right-' : 'left-') + (k + 1)} onClick={() => { if (!p.old) count(k, key); }} style={{ cursor: p.old ? 'default' : 'pointer' }}><rect x={bx - 23} y={PY + 114} width=\"46\" height=\"48\" rx=\"10\" fill={p.old ? 'transparent' : '#334155'} stroke={p.old ? 'none' : '#94a3b8'} strokeWidth=\"2\" /><text x={bx} y={PY + 139} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"28\" fontWeight=\"800\" fill=\"#e2e8f0\">{p.old ? (j ? p.r : p.l) : p[key] == null ? '?' : p[key]}</text></g>; })}\n            {write && p && <text x={m} y={PY + 139} textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"22\" fontWeight=\"800\" fill=\"#94a3b8\">+</text>}\n          </g>); })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "ducks": 3,
+    "photos": 2
+   },
+   "ask": "Take 2 photos of the 3 ducks. Make each photo different.",
+   "goal": "Two different splits of 3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#camera",
+     "shot": "first-photo"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#camera",
+     "shot": "first-photo"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    }
+   ],
+   "scene": {
+    "ducks": 3,
+    "leftPond": 3,
+    "rightPond": 0,
+    "photosTaken": [],
+    "emptyPlacesInTheAlbum": 2
+   },
+   "proofScene": {
+    "ducks": 3,
+    "leftPond": 1,
+    "rightPond": 2,
+    "photosTaken": [
+     "2 left and 1 right",
+     "1 left and 2 right"
+    ],
+    "emptyPlacesInTheAlbum": 0
+   },
+   "missScene": {
+    "ducks": 3,
+    "leftPond": 2,
+    "rightPond": 1,
+    "photosTaken": [
+     "2 left and 1 right",
+     "2 left and 1 right"
+    ],
+    "emptyPlacesInTheAlbum": 0
+   }
+  },
+  {
+   "params": {
+    "ducks": 4,
+    "photos": 3
+   },
+   "ask": "Now 4 ducks. Take 3 different photos.",
+   "goal": "Three different splits of 4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#camera",
+     "shot": "first-photo"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#camera",
+     "shot": "first-photo"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    }
+   ],
+   "scene": {
+    "ducks": 4,
+    "leftPond": 4,
+    "rightPond": 0,
+    "photosTaken": [],
+    "emptyPlacesInTheAlbum": 3
+   },
+   "proofScene": {
+    "ducks": 4,
+    "leftPond": 1,
+    "rightPond": 3,
+    "photosTaken": [
+     "3 left and 1 right",
+     "2 left and 2 right",
+     "1 left and 3 right"
+    ],
+    "emptyPlacesInTheAlbum": 0
+   },
+   "missScene": {
+    "ducks": 4,
+    "leftPond": 2,
+    "rightPond": 2,
+    "photosTaken": [
+     "3 left and 1 right",
+     "2 left and 2 right",
+     "2 left and 2 right"
+    ],
+    "emptyPlacesInTheAlbum": 0
+   }
+  },
+  {
+   "params": {
+    "ducks": 5,
+    "photos": 4
+   },
+   "ask": "Now 5 ducks. Take 4 different photos.",
+   "goal": "Four different splits of 5.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#camera",
+     "shot": "first-photo"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#camera",
+     "shot": "first-photo"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    }
+   ],
+   "scene": {
+    "ducks": 5,
+    "leftPond": 5,
+    "rightPond": 0,
+    "photosTaken": [],
+    "emptyPlacesInTheAlbum": 4
+   },
+   "proofScene": {
+    "ducks": 5,
+    "leftPond": 1,
+    "rightPond": 4,
+    "photosTaken": [
+     "4 left and 1 right",
+     "3 left and 2 right",
+     "2 left and 3 right",
+     "1 left and 4 right"
+    ],
+    "emptyPlacesInTheAlbum": 0
+   },
+   "missScene": {
+    "ducks": 5,
+    "leftPond": 2,
+    "rightPond": 3,
+    "photosTaken": [
+     "4 left and 1 right",
+     "3 left and 2 right",
+     "2 left and 3 right",
+     "2 left and 3 right"
+    ],
+    "emptyPlacesInTheAlbum": 0
+   }
+  },
+  {
+   "params": {
+    "ducks": 5,
+    "photos": 6,
+    "have": [
+     [
+      5,
+      0
+     ],
+     [
+      4,
+      1
+     ],
+     [
+      2,
+      3
+     ],
+     [
+      0,
+      5
+     ]
+    ]
+   },
+   "ask": "Four photos of 5 ducks are done. Take the 2 that are missing.",
+   "goal": "The two splits not in the album: 3 and 2, and 1 and 4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#camera",
+     "shot": "first-photo"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-4"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#duck-1"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#camera",
+     "shot": "first-photo"
+    },
+    {
+     "do": "click",
+     "target": "#duck-3"
+    },
+    {
+     "do": "click",
+     "target": "#duck-2"
+    },
+    {
+     "do": "click",
+     "target": "#camera"
+    }
+   ],
+   "scene": {
+    "ducks": 5,
+    "leftPond": 5,
+    "rightPond": 0,
+    "photosTaken": [
+     "5 left and 0 right",
+     "4 left and 1 right",
+     "2 left and 3 right",
+     "0 left and 5 right"
+    ],
+    "emptyPlacesInTheAlbum": 2
+   },
+   "proofScene": {
+    "ducks": 5,
+    "leftPond": 1,
+    "rightPond": 4,
+    "photosTaken": [
+     "5 left and 0 right",
+     "4 left and 1 right",
+     "2 left and 3 right",
+     "0 left and 5 right",
+     "3 left and 2 right",
+     "1 left and 4 right"
+    ],
+    "emptyPlacesInTheAlbum": 0
+   },
+   "missScene": {
+    "ducks": 5,
+    "leftPond": 4,
+    "rightPond": 1,
+    "photosTaken": [
+     "5 left and 0 right",
+     "4 left and 1 right",
+     "2 left and 3 right",
+     "0 left and 5 right",
+     "2 left and 3 right",
+     "4 left and 1 right"
+    ],
+    "emptyPlacesInTheAlbum": 0
+   }
+  }
+ ]
+}

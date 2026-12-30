@@ -1,0 +1,465 @@
+{
+  "id": "write-the-ways",
+  "title": "Write the Ways",
+  "request": {
+    "topic": "Pairs that make 5",
+    "grade": "kindergarten",
+    "objective": "Decompose numbers up to 5 into pairs and record each pair with numbers."
+  },
+  "from": "k-audit 2026-12-30, night build (OPS001-02-B)",
+  "program": "../../programs/duck-ways.tsx",
+  "polish": [
+    "One new idea on top of ways-to-make-five: the split is written down as two numbers.",
+    "The miss takes the same split twice.",
+    "At most three new photos a problem, so there is not too much tapping."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "each split is written as a pair of numbers",
+    "summary": "The child splits up to 5 ducks between two ponds, takes a photo of each split and writes the two numbers under it (5 is 4 + 1), a different pair each time, which shows decomposing a number into pairs and recording each one."
+  },
+  "problems": [
+    {
+      "params": {
+        "ducks": 3,
+        "photos": 2,
+        "write": true
+      },
+      "ask": "Take 2 different photos of the 3 ducks. Write how many are in each pond.",
+      "goal": "Two different splits of 3, each with its two numbers.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#right-1"
+        },
+        {
+          "do": "click",
+          "target": "#right-1",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#right-1"
+        },
+        {
+          "do": "click",
+          "target": "#right-1",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ducks": 4,
+        "photos": 2,
+        "write": true
+      },
+      "ask": "Now there are 4 ducks. Take 2 different photos and write the numbers.",
+      "goal": "Two different splits of 4, each with its two numbers.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#right-1"
+        },
+        {
+          "do": "click",
+          "target": "#right-1",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#left-1"
+        },
+        {
+          "do": "click",
+          "target": "#right-1"
+        },
+        {
+          "do": "click",
+          "target": "#right-1"
+        },
+        {
+          "do": "click",
+          "target": "#right-1",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#left-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        },
+        {
+          "do": "click",
+          "target": "#right-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ducks": 5,
+        "photos": 4,
+        "have": [
+          [
+            5,
+            0
+          ],
+          [
+            2,
+            3
+          ]
+        ],
+        "write": true
+      },
+      "ask": "Two photos of 5 ducks are done. Take 2 new ones and write the numbers.",
+      "goal": "Two more splits of 5 that are not in the album yet, each written.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-3"
+        },
+        {
+          "do": "click",
+          "target": "#left-3"
+        },
+        {
+          "do": "click",
+          "target": "#left-3"
+        },
+        {
+          "do": "click",
+          "target": "#left-3"
+        },
+        {
+          "do": "click",
+          "target": "#left-3"
+        },
+        {
+          "do": "click",
+          "target": "#right-3"
+        },
+        {
+          "do": "click",
+          "target": "#right-3",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-4"
+        },
+        {
+          "do": "click",
+          "target": "#left-4"
+        },
+        {
+          "do": "click",
+          "target": "#left-4"
+        },
+        {
+          "do": "click",
+          "target": "#left-4"
+        },
+        {
+          "do": "click",
+          "target": "#right-4"
+        },
+        {
+          "do": "click",
+          "target": "#right-4"
+        },
+        {
+          "do": "click",
+          "target": "#right-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-3"
+        },
+        {
+          "do": "click",
+          "target": "#left-3"
+        },
+        {
+          "do": "click",
+          "target": "#left-3"
+        },
+        {
+          "do": "click",
+          "target": "#left-3"
+        },
+        {
+          "do": "click",
+          "target": "#right-3"
+        },
+        {
+          "do": "click",
+          "target": "#right-3"
+        },
+        {
+          "do": "click",
+          "target": "#right-3",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#left-4"
+        },
+        {
+          "do": "click",
+          "target": "#left-4"
+        },
+        {
+          "do": "click",
+          "target": "#left-4"
+        },
+        {
+          "do": "click",
+          "target": "#left-4"
+        },
+        {
+          "do": "click",
+          "target": "#right-4"
+        },
+        {
+          "do": "click",
+          "target": "#right-4"
+        },
+        {
+          "do": "click",
+          "target": "#right-4"
+        }
+      ]
+    }
+  ]
+}

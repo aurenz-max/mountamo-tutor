@@ -1,0 +1,287 @@
+{
+  "id": "ways-to-make-five",
+  "title": "Ways to Make Five",
+  "request": {
+    "topic": "Splitting numbers up to 5",
+    "grade": "kindergarten",
+    "objective": "Decompose numbers up to 5 into pairs in more than one way, with objects and pictures."
+  },
+  "from": "k-audit 2026-12-30, night build (OPS001-01-D)",
+  "program": "../../programs/duck-ways.tsx",
+  "polish": [
+    "One new idea: the same number splits in more than one way (parts-and-whole gives the split to make).",
+    "The miss takes the same split twice. Nothing on screen says a photo is a repeat.",
+    "The last problem gives four of the six ways to split 5, so the child must look for the ones that are missing."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "one number splits into many pairs",
+    "summary": "The child splits 3, 4 or 5 ducks between two ponds and takes a photo of each split, a different one every time, until the album is full, which shows that one number breaks into pairs in many ways."
+  },
+  "problems": [
+    {
+      "params": {
+        "ducks": 3,
+        "photos": 2
+      },
+      "ask": "Take 2 photos of the 3 ducks. Make each photo different.",
+      "goal": "Two different splits of 3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ducks": 4,
+        "photos": 3
+      },
+      "ask": "Now 4 ducks. Take 3 different photos.",
+      "goal": "Three different splits of 4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ducks": 5,
+        "photos": 4
+      },
+      "ask": "Now 5 ducks. Take 4 different photos.",
+      "goal": "Four different splits of 5.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#camera",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        }
+      ]
+    },
+    {
+      "params": {
+        "ducks": 5,
+        "photos": 6,
+        "have": [
+          [
+            5,
+            0
+          ],
+          [
+            4,
+            1
+          ],
+          [
+            2,
+            3
+          ],
+          [
+            0,
+            5
+          ]
+        ]
+      },
+      "ask": "Four photos of 5 ducks are done. Take the 2 that are missing.",
+      "goal": "The two splits not in the album: 3 and 2, and 1 and 4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-4"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#duck-1"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#camera",
+          "shot": "first-photo"
+        },
+        {
+          "do": "click",
+          "target": "#duck-3"
+        },
+        {
+          "do": "click",
+          "target": "#duck-2"
+        },
+        {
+          "do": "click",
+          "target": "#camera"
+        }
+      ]
+    }
+  ]
+}
