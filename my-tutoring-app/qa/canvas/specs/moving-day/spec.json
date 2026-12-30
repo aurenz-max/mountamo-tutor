@@ -12,9 +12,7 @@
     "knows": "Measuring a length by laying same-sized units end to end with no gaps, and comparing two lengths."
   },
   "serves": {
-    "grades": [
-      "1"
-    ],
+    "grades": ["K", "1"],
     "subject": "MATHEMATICS",
     "action": [
       "measure",
