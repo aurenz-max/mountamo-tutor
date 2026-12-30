@@ -21,7 +21,7 @@ function Display({ params, lumina }) {
   const GROWN = { hen: ['hen', 'hen'], dog: ['dog', 'dog'], cat: ['cat', 'cat'], sheep: ['sheep', 'sheep'], duck: ['duck', 'duck'], frog: ['frog', 'frog'], fish: ['fish', 'fish'], horse: ['horse', 'horse'], owl: ['owl', 'owl'] };
   const kind = KINDS[params.kind] ? params.kind : 'bean', K = KINDS[kind], grown = (Array.isArray(params.parents) ? params.parents : []).filter(g => GROWN[g]).slice(0, 3), ready = Array.isArray(params.ready) ? params.ready : [];
   const [t, setT] = useState(0), [seen, setSeen] = useState(0), [rec, setRec] = useState(() => K[1].map((s, i) => (ready.includes(i + 1) ? s[1] : 0))), [heart, setHeart] = useState(null);
-  const H = 560, now = [t, rec, heart].join('|'), top = 288;
+  const H = 544, now = [t, rec, heart].join('|'), top = 288;
   useEffect(() => {
     lumina.goal(rec.every((r, i) => r === K[1][i][1]) && (!grown.length || heart === K[2]));
     lumina.scene({ watching: K[0], time: `page ${t + 1} of 4`, standsBesideTheBlocks: `${K[1][t][1]} block${K[1][t][1] > 1 ? 's' : ''} tall now`, album: rec.map((r, i) => `page ${i + 1}: ${r ? `${r} blocks filled` : 'empty'}`), ...(grown.length ? { grownUps: grown.map(g => GROWN[g][0]), theHeartIsOn: heart ? GROWN[heart][0] : 'none' } : {}) });

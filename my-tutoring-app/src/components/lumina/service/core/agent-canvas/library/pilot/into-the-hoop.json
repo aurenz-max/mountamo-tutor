@@ -87,7 +87,6 @@
      "steps": 2
     },
     "force": "push",
-    "hand": "down",
     "say": {
      "choices": [
       "small",
@@ -102,9 +101,13 @@
      }
     ]
    },
-   "ask": "Does it need a small, medium or big push? Get it into the hoop.",
-   "goal": "A medium push.",
+   "ask": "Does it need a small, medium or big push? Choose a side too, and get it in.",
+   "goal": "A medium push from the bottom.",
    "proof": [
+    {
+     "do": "click",
+     "target": "#hand-down"
+    },
     {
      "do": "click",
      "target": "#size-2"
@@ -121,6 +124,10 @@
    "miss": [
     {
      "do": "click",
+     "target": "#hand-down"
+    },
+    {
+     "do": "click",
      "target": "#size-1"
     },
     {
@@ -134,7 +141,7 @@
    ],
    "scene": {
     "hoop": "2 steps above the ball",
-    "theHand": "on the bottom side of the ball, ready to push",
+    "theHand": "not placed yet",
     "size": "not chosen yet",
     "lastTry": "not tried since the last change"
    },
@@ -167,34 +174,16 @@
   },
   {
    "params": {
-    "title": "Way and Size",
+    "title": "Pull It",
     "hoop": {
      "side": "left",
      "steps": 1
     },
-    "force": "push"
+    "force": "pull"
    },
-   "ask": "Now choose both: which side, and how hard?",
-   "goal": "A small push from the right.",
+   "ask": "This time the hand pulls with a rope. Get the ball into the hoop.",
+   "goal": "A small pull from the left.",
    "proof": [
-    {
-     "do": "click",
-     "target": "#hand-right"
-    },
-    {
-     "do": "click",
-     "target": "#size-1"
-    },
-    {
-     "do": "click",
-     "target": "#go"
-    },
-    {
-     "do": "wait",
-     "ms": 1300
-    }
-   ],
-   "miss": [
     {
      "do": "click",
      "target": "#hand-left"
@@ -212,6 +201,24 @@
      "ms": 1300
     }
    ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hand-right"
+    },
+    {
+     "do": "click",
+     "target": "#size-1"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
    "scene": {
     "hoop": "1 step to the left of the ball",
     "theHand": "not placed yet",
@@ -220,32 +227,32 @@
    },
    "proofScene": {
     "hoop": "1 step to the left of the ball",
-    "theHand": "on the right side of the ball, ready to push",
+    "theHand": "on the left side of the ball, ready to pull",
     "size": "small",
     "lastTry": "the ball went 1 step left"
    },
    "missScene": {
     "hoop": "1 step to the left of the ball",
-    "theHand": "on the left side of the ball, ready to push",
+    "theHand": "on the right side of the ball, ready to pull",
     "size": "small",
     "lastTry": "the ball went 1 step right"
    }
   },
   {
    "params": {
-    "title": "Pull It",
+    "title": "Far Away",
     "hoop": {
-     "side": "down",
+     "side": "right",
      "steps": 3
     },
-    "force": "pull"
+    "force": "push"
    },
-   "ask": "This time the hand pulls with a rope. Get the ball into the hoop.",
-   "goal": "A big pull from the bottom.",
+   "ask": "The rope is gone, so push again. The hoop is far away now.",
+   "goal": "A big push from the left.",
    "proof": [
     {
      "do": "click",
-     "target": "#hand-down"
+     "target": "#hand-left"
     },
     {
      "do": "click",
@@ -263,7 +270,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#hand-up"
+     "target": "#hand-right"
     },
     {
      "do": "click",
@@ -279,22 +286,22 @@
     }
    ],
    "scene": {
-    "hoop": "3 steps below the ball",
+    "hoop": "3 steps to the right of the ball",
     "theHand": "not placed yet",
     "size": "not chosen yet",
     "lastTry": "not tried since the last change"
    },
    "proofScene": {
-    "hoop": "3 steps below the ball",
-    "theHand": "on the bottom side of the ball, ready to pull",
+    "hoop": "3 steps to the right of the ball",
+    "theHand": "on the left side of the ball, ready to push",
     "size": "big",
-    "lastTry": "the ball went 3 steps down"
+    "lastTry": "the ball went 3 steps right"
    },
    "missScene": {
-    "hoop": "3 steps below the ball",
-    "theHand": "on the top side of the ball, ready to pull",
+    "hoop": "3 steps to the right of the ball",
+    "theHand": "on the right side of the ball, ready to push",
     "size": "big",
-    "lastTry": "the ball went 3 steps up"
+    "lastTry": "the ball went 3 steps left"
    }
   }
  ]

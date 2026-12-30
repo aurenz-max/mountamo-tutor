@@ -9,7 +9,7 @@
  "from": "k-audit 2026-12-30 batch 3, science (SCI001-01-C); written by Claude Code, no model call",
  "program": "../../programs/push-the-ball.tsx",
  "polish": [
-  "One idea at a time: which side to push from, then how big a push, then both, then a pull, where the ball comes to the hand.",
+  "One idea at a time: which side to push from, then how big a push as well, then a pull, where the ball comes to the hand, then a far push again.",
   "Tries are free. The dots are one step apart, so a miss shows how much more or less is needed."
  ],
  "serves": {
@@ -74,7 +74,6 @@
      "steps": 2
     },
     "force": "push",
-    "hand": "down",
     "say": {
      "choices": [
       "small",
@@ -89,9 +88,13 @@
      }
     ]
    },
-   "ask": "Does it need a small, medium or big push? Get it into the hoop.",
-   "goal": "A medium push.",
+   "ask": "Does it need a small, medium or big push? Choose a side too, and get it in.",
+   "goal": "A medium push from the bottom.",
    "proof": [
+    {
+     "do": "click",
+     "target": "#hand-down"
+    },
     {
      "do": "click",
      "target": "#size-2"
@@ -108,51 +111,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#size-1"
-    },
-    {
-     "do": "click",
-     "target": "#go"
-    },
-    {
-     "do": "wait",
-     "ms": 1300
-    }
-   ]
-  },
-  {
-   "params": {
-    "title": "Way and Size",
-    "hoop": {
-     "side": "left",
-     "steps": 1
-    },
-    "force": "push"
-   },
-   "ask": "Now choose both: which side, and how hard?",
-   "goal": "A small push from the right.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#hand-right"
-    },
-    {
-     "do": "click",
-     "target": "#size-1"
-    },
-    {
-     "do": "click",
-     "target": "#go"
-    },
-    {
-     "do": "wait",
-     "ms": 1300
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#hand-left"
+     "target": "#hand-down"
     },
     {
      "do": "click",
@@ -172,17 +131,65 @@
    "params": {
     "title": "Pull It",
     "hoop": {
-     "side": "down",
-     "steps": 3
+     "side": "left",
+     "steps": 1
     },
     "force": "pull"
    },
    "ask": "This time the hand pulls with a rope. Get the ball into the hoop.",
-   "goal": "A big pull from the bottom.",
+   "goal": "A small pull from the left.",
    "proof": [
     {
      "do": "click",
-     "target": "#hand-down"
+     "target": "#hand-left"
+    },
+    {
+     "do": "click",
+     "target": "#size-1"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hand-right"
+    },
+    {
+     "do": "click",
+     "target": "#size-1"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Far Away",
+    "hoop": {
+     "side": "right",
+     "steps": 3
+    },
+    "force": "push"
+   },
+   "ask": "The rope is gone, so push again. The hoop is far away now.",
+   "goal": "A big push from the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hand-left"
     },
     {
      "do": "click",
@@ -200,7 +207,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#hand-up"
+     "target": "#hand-right"
     },
     {
      "do": "click",

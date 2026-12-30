@@ -31,8 +31,8 @@
     "title": "Two Bridges",
     "round": "compare",
     "bridges": [
-     "wood",
-     "thin"
+     "thin",
+     "wood"
     ]
    },
    "ask": "Add bricks until one bridge breaks. Give the ribbon to the one that works better.",
@@ -95,8 +95,8 @@
     "title": "Same Paper",
     "round": "compare",
     "bridges": [
-     "paper",
-     "folded"
+     "folded",
+     "paper"
     ]
    },
    "ask": "Both are made of the same paper. Add bricks until one breaks. Which works better?",
@@ -147,8 +147,8 @@
     "title": "Which One Wins?",
     "round": "compare",
     "bridges": [
-     "cardpost",
-     "card"
+     "card",
+     "cardpost"
     ],
     "say": {
      "choices": [
