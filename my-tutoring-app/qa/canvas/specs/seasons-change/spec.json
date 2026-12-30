@@ -1,0 +1,442 @@
+{
+  "id": "seasons-change",
+  "title": "Seasons Change Things",
+  "request": {
+    "topic": "How the seasons change people, plants and animals",
+    "grade": "kindergarten",
+    "objective": "Place changes in plants, animals and people in the season they happen: sprouting, blooming, falling leaves; hatching, storing nuts, sleeping bears; mittens, swimming, planting."
+  },
+  "from": "k-audit 2026-12-30 batch 2 (new problems on year-wheel's program)",
+  "program": "../../programs/year-wheel.tsx",
+  "polish": [
+    "One new idea: seasons change plants, animals and people. Placing a holiday in its season on the ring was taught by year-wheel.",
+    "Shares year-wheel's program (qa/canvas/programs/year-wheel.tsx); its own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort",
+      "place"
+    ],
+    "mechanism": "each season changes what living things do",
+    "summary": "The child places pictures of how plants change (seeds sprout, sunflowers bloom, leaves fall), how animals change (chicks hatch, squirrels store nuts, bears sleep, ducks fly south) and what people do (mittens, swimming, planting, pumpkins) in their season on a ring of the year, which shows how seasonal changes affect people, plants and animals."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "events",
+        "shade": true,
+        "events": [
+          [
+            "🌱",
+            "seeds sprout",
+            "spring"
+          ],
+          [
+            "🌻",
+            "sunflowers bloom",
+            "summer"
+          ],
+          [
+            "🍂",
+            "leaves fall",
+            "autumn"
+          ],
+          [
+            "🌨️",
+            "snow on the garden",
+            "winter"
+          ]
+        ]
+      },
+      "ask": "Plants change through the year. Put each one in its season on the ring.",
+      "goal": "Sprouting in spring, sunflowers in summer, falling leaves in autumn, snow in winter.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "events",
+        "shade": true,
+        "events": [
+          [
+            "🐣",
+            "chicks hatch",
+            "spring"
+          ],
+          [
+            "🦋",
+            "butterflies fly",
+            "summer"
+          ],
+          [
+            "🐿️",
+            "squirrels store nuts",
+            "autumn"
+          ],
+          [
+            "🐻",
+            "bears sleep",
+            "winter"
+          ]
+        ]
+      },
+      "ask": "Animals change what they do through the year. Put each one in its season.",
+      "goal": "Chicks in spring, butterflies in summer, squirrels storing nuts in autumn, bears asleep in winter.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "events",
+        "shade": true,
+        "events": [
+          [
+            "🧤",
+            "wearing mittens",
+            "winter"
+          ],
+          [
+            "🏊",
+            "swimming outside",
+            "summer"
+          ],
+          [
+            "🌷",
+            "planting flowers",
+            "spring"
+          ],
+          [
+            "🎃",
+            "picking pumpkins",
+            "autumn"
+          ]
+        ]
+      },
+      "ask": "People do different things in each season. Put each one where it belongs.",
+      "goal": "Mittens in winter, swimming in summer, planting in spring, pumpkins in autumn.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "events",
+        "shade": true,
+        "events": [
+          [
+            "🐦",
+            "birds build nests",
+            "spring"
+          ],
+          [
+            "🍦",
+            "ice cream outside",
+            "summer"
+          ],
+          [
+            "🦆",
+            "ducks fly south",
+            "autumn"
+          ],
+          [
+            "🐻",
+            "bears sleep",
+            "winter"
+          ],
+          [
+            "🧥",
+            "warm coats on",
+            "winter"
+          ]
+        ]
+      },
+      "ask": "Plants, animals and people. Put each card in its season.",
+      "goal": "Nests in spring, ice cream in summer, ducks leaving in autumn, sleeping bears and warm coats in winter.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-6"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        }
+      ]
+    }
+  ]
+}

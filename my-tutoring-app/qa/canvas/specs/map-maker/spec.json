@@ -7,7 +7,7 @@
     "objective": "Turn a picture of a classroom or a town block into a map seen from above: put each legend symbol where its thing is in the picture, and read a finished map to find where a hidden thing is. (SS001-02-H, SS001-04-E, SS003-02-B, SS003-03-E)"
   },
   "from": "qa/curriculum-coverage/social-studies-k/audit.json family F07",
-  "program": "program.tsx",
+  "program": "../../programs/map-maker.tsx",
   "polish": [
     "Problem 4: the star gets its own legend column (it overlapped the chair) and the ball starts there under it, not in a tray over the back wall",
     "Eval heal 11-15: Panel title and one how-to caption (drag a symbol from the key onto the map / drag the ball into the picture), per the house look.",
