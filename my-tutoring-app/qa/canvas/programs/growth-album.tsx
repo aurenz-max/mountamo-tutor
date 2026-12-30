@@ -33,7 +33,7 @@ function Display({ params, lumina }) {
     return <Fit name={name} x={x} y={y} h={h} />; };
   const CW = 100, AX = i => 24 + i * (CW + 8), UB = 33, AY = top + 40;
   return (
-    <Panel title={params.title || 'Growth Album'} caption="Tap Next to let time go by. Tap a column to fill it as tall as the picture was.">
+    <Panel title={params.title || 'Growth Album'} caption="Tap Next to let time go by. Fill each page as many blocks as it is tall.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
         <Art.Defs /><rect width={W} height={H} fill="#0f172a" /><clipPath id="gaClip"><rect x="8" y="8" width={W - 16} height="272" rx="16" /></clipPath>
         <g clipPath="url(#gaClip)"><rect width={W} height="284" fill="#2578c0" /><path d={`M 0 200 Q 260 160 680 190 V 284 H 0 Z`} fill="#256b45" /><rect y={GY - 6} width={W} height="30" fill={kind === 'bean' ? '#6b4427' : '#3f9a4f'} />
@@ -43,9 +43,9 @@ function Display({ params, lumina }) {
         <g style={{ pointerEvents: 'none' }}>{[0, 1, 2, 3].map(i => <circle key={i} cx={366 + i * 26} cy="150" r="8" fill={i === t ? '#fbbf24' : '#0f172a'} stroke="#fef3c7" strokeWidth="2" />)}</g>
         {grown.map((g, i) => { const y = 14 + i * 88; return <g key={g} id={'parent-' + g} role="button" aria-label={GROWN[g][0]} onClick={() => { setHeart(h => (h === g ? null : g)); lumina.say(GROWN[g][0]); }} style={{ cursor: 'pointer' }}><rect x="482" y={y} width="180" height="82" rx="14" fill="#1b2a4c" fillOpacity="0.92" stroke={heart === g ? '#fff' : '#8fb4e8'} strokeWidth={heart === g ? 4 : 2} />{pic(GROWN[g][1], 530, y + 42, 68)}<g opacity={heart === g ? 1 : 0.28}>{pic('heart', 620, y + 42, 42)}</g></g>; })}
         <rect x="8" y={top} width={W - 16} height={H - top - 8} rx="16" fill="#f5e9d0" /><rect x="8" y={top} width={W - 16} height={H - top - 8} rx="16" fill="none" stroke="#c58a4e" strokeWidth="5" />
-        {K[1].map((s, i) => <g key={i}><text x={AX(i) * 1.42 + 62} y={top + 28} fontSize="19" fontWeight="800" textAnchor="middle" fill="#5f3413">{i + 1}</text>
-          <g style={{ pointerEvents: 'none' }} opacity={i <= seen ? 1 : 0}>{stand(i, AX(i) * 1.42 + 30, AY + MAXB * UB + 2, UB * (kind === 'bean' ? 0.9 : ['lamb', 'puppy', 'foal'].includes(kind) ? 0.34 : 0.5))}</g>
-          {Array.from({ length: MAXB }, (_, k) => <g key={k} id={`page${i + 1}-${k + 1}`} role="button" aria-label={`page ${i + 1}, ${k + 1} blocks`} onClick={() => { setRec(r => r.map((x, q) => (q === i ? (x === k + 1 ? 0 : k + 1) : x))); playDrum('tap', { loud: 0.35 }); }} style={{ cursor: 'pointer' }}><rect x={AX(i) * 1.42 + 58} y={AY + (MAXB - 1 - k) * UB} width="64" height={UB} rx="4" fill={k < rec[i] ? (k % 2 ? '#fbbf24' : '#f97316') : '#fffaf0'} stroke="#c58a4e" strokeWidth="1.5" /></g>)}</g>)}
+        {K[1].map((s, i) => <g key={i}><text x={AX(i) * 1.42 + 46} y={top + 28} fontSize="19" fontWeight="800" textAnchor="middle" fill="#5f3413">{i + 1}</text>
+          <g style={{ pointerEvents: 'none' }} opacity={i <= seen ? 1 : 0}>{stand(i, AX(i) * 1.42 + 96, AY - 5, 30 / s[1])}</g>
+          {Array.from({ length: MAXB }, (_, k) => <g key={k} id={`page${i + 1}-${k + 1}`} role="button" aria-label={`page ${i + 1}, ${k + 1} blocks`} onClick={() => { setRec(r => r.map((x, q) => (q === i ? (x === k + 1 ? 0 : k + 1) : x))); playDrum('tap', { loud: 0.35 }); }} style={{ cursor: 'pointer' }}><rect x={AX(i) * 1.42 + 16} y={AY + (MAXB - 1 - k) * UB} width="116" height={UB} rx="4" fill={k < rec[i] ? (k % 2 ? '#fbbf24' : '#f97316') : '#fffaf0'} stroke="#c58a4e" strokeWidth="1.5" /></g>)}</g>)}
       </svg>
     </Panel>
   );

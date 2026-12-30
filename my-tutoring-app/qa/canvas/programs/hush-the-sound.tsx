@@ -1,17 +1,17 @@
 // Hush the sound (K science). A bell or a drum on the left, a bunny on the right. Sound goes out from the bell in rings, and the
 // bunny hears what is left of it. The child plays the drum softly or hard, or puts something round the bell: thick soft stuff soaks
-// up sound, thin or hard stuff lets it through. Tap the bell to hear it now. Any choice that does the job is right.
+// up sound, thin stuff and stuff with holes lets it through. (No hard covers: a real lid over a bell blocks sound too.) Tap the bell to hear it now. Any choice that does the job is right.
 // params.source: 'bell' | 'drum'. params.covers: 2 to 5 keys of COVERS (none for a drum round). params.layers: how many fit round it (1 to 3).
-// params.job: 'sleep' (the bunny sleeps on) | 'wake' (the bunny hears it and gets up, with a cover on). params.title: the Panel's title.
+// params.loud: how loud the bell is, 5 (as it comes) to 7. params.job: 'sleep' (the bunny sleeps on) | 'wake' (the bunny hears it and gets up, with a cover on). params.title: the Panel's title.
 // params.say: { choices } cover names; params.wrong: [{ says, because }].
 function Display({ params, lumina }) {
-  const W = 680, H = 440, COVERS = { pillow: ['pillow', 'pillow', 3], foam: ['foam', 'sponge', 2.5], scarf: ['wool scarf', 'scarf', 2.5], coat: ['thick coat', 'coat', 3], paper: ['paper', 'paper', 0.3], lid: ['glass lid', 'lid', 0.4], net: ['net', 'net', 0], can: ['tin can', 'can', 0.4], leaf: ['leaf', 'leaf', 0.2] };
-  const covers = (Array.isArray(params.covers) ? params.covers : []).filter(c => COVERS[c]).slice(0, 5), drum = params.source === 'drum', layers = Math.max(1, Math.min(3, Number(params.layers) || 1)), job = params.job === 'wake' ? 'wake' : 'sleep';
+  const W = 680, H = 440, COVERS = { pillow: ['pillow', 'pillow', 3], foam: ['foam', 'sponge', 2.5], scarf: ['wool scarf', 'scarf', 2.5], coat: ['thick coat', 'coat', 3], paper: ['paper', 'paper', 0.3], net: ['net', 'net', 0], leaf: ['leaf', 'leaf', 0.2] };
+  const covers = (Array.isArray(params.covers) ? params.covers : []).filter(c => COVERS[c]).slice(0, 5), drum = params.source === 'drum', layers = Math.max(1, Math.min(3, Number(params.layers) || 1)), job = params.job === 'wake' ? 'wake' : 'sleep', bell = Math.max(5, Math.min(7, Number(params.loud) || 5));
   const svgRef = useRef(null), [hit, setHit] = useState(null), [run, setRun] = useState(0), [quiet, setQuiet] = useState(0);
   const dnd = useDragDrop({ svgRef, zones: { wrap: { x: 40, y: 50, w: 250, h: 230 } }, reach: 30, onDrop: (c, z) => { setRun(0); if (z) { const on = dnd.inZone('wrap').filter(o => o !== c); if (on.length >= layers) dnd.move(on[0], null); playSound('pop', { loud: 0.3 }); } } });
-  useEffect(() => { if (dnd.picked) lumina.say(COVERS[dnd.picked][0]); }, [dnd.picked]);
-  const on = dnd.inZone('wrap').filter(c => !(dnd.dragging && dnd.held === c)), base = drum ? { soft: 1, medium: 3, hard: 5 }[hit] || 0 : 5, level = Math.max(0, base - on.reduce((s, c) => s + COVERS[c][2], 0)), loud = level > 2.6;
-  const ring = h => { if (h) { setHit(h); setQuiet(n => (h === 'soft' ? Math.min(3, n + 1) : 0)); } const b = h ? { soft: 1, medium: 3, hard: 5 }[h] : 5, l = Math.max(0.3, h ? b : level) / 5; setRun(r => r + 1); if (drum) playDrum('big', { loud: l }); else [0, 220, 440, 660].forEach(d => setTimeout(() => playNote('E5', { voice: 'bell', loud: l * 0.8 }), d)); };
+  useEffect(() => { if (dnd.lifted) lumina.say(COVERS[dnd.lifted][0]); }, [dnd.lifted]);
+  const on = dnd.inZone('wrap').filter(c => !(dnd.dragging && dnd.held === c)), base = drum ? { soft: 1, medium: 3, hard: 5 }[hit] || 0 : bell, level = Math.max(0, base - on.reduce((s, c) => s + COVERS[c][2], 0)), loud = level > 2.6;
+  const ring = h => { if (h) { setHit(h); setQuiet(n => (h === 'soft' ? Math.min(3, n + 1) : 0)); } const b = h ? { soft: 1, medium: 3, hard: 5 }[h] : bell, l = Math.min(1, Math.max(0.3, h ? b : level) / 5); setRun(r => r + 1); if (drum) playDrum('big', { loud: l }); else [0, 220, 440, 660].forEach(d => setTimeout(() => playNote('E5', { voice: 'bell', loud: l * 0.8 }), d)); };
   const now = on.join() + hit + run + quiet;
   useEffect(() => {
     lumina.goal(job === 'sleep' ? (drum ? quiet >= 3 && !loud : !loud) : on.length > 0 && loud);
@@ -20,7 +20,7 @@ function Display({ params, lumina }) {
   useEffect(() => { const q = params.say; if (!q || !Array.isArray(q.choices)) return; const best = covers.filter(c => q.choices.includes(COVERS[c][0])).sort((a, b) => (COVERS[b][2] - COVERS[a][2]) * (job === 'sleep' ? 1 : -1))[0]; if (best) lumina.answer(COVERS[best][0], Array.isArray(params.wrong) ? params.wrong : [], q.choices); }, []);
   const pic = (name, x, y, s) => <Drawn thing={name} x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">⬜</Drawn>;
   const netArt = <g stroke="#e2e8f0" strokeWidth="2.5" fill="none"><rect x="-32" y="-28" width="64" height="56" rx="8" />{[-16, 0, 16].map(d => <path key={d} d={`M ${d} -28 V 28 M -32 ${d} H 32`} />)}</g>;
-  const SX = 166, gap = Math.min(120, (W - 30) / Math.max(1, covers.length)), rings = run ? Math.round(level * 1.4) : 0;
+  const SX = 166, gap = Math.min(120, (W - 30) / Math.max(1, covers.length)), rings = run ? Math.min(8, Math.round(level * 1.4)) : 0;
   const cover = (c, i) => { const held = dnd.held === c, k = on.indexOf(c), home = k >= 0 ? { x: SX + [0, -74, 74][k] * (on.length > 1 ? 1 : 0) + (on.length === 2 ? (k ? 0 : 60) : 0), y: 196 } : { x: W / 2 + (i - (covers.length - 1) / 2) * gap, y: 380 }, q = dnd.pos(c, home), big = k >= 0 ? (on.length === 1 ? 1.9 : 1.45) : 1;
     return <g key={c} {...dnd.item(c)} aria-label={COVERS[c][0]} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${q.x}px, ${q.y}px)`, transition: held && dnd.dragging ? 'none' : 'transform .25s ease-out' }}><circle r="44" fill="#fff" fillOpacity={held ? 0.16 : 0.001} stroke="#fff" strokeOpacity={held ? 0.9 : 0} strokeWidth="2.5" /><g style={{ pointerEvents: 'none' }} transform={`scale(${big})`}>{c === 'net' ? netArt : pic(COVERS[c][1], 0, 0, 72)}</g></g>; };
   return (
@@ -28,7 +28,7 @@ function Display({ params, lumina }) {
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <style>{`@keyframes hsRing{0%{opacity:0}25%{opacity:1}100%{opacity:.75}}@keyframes hsShake{25%{transform:rotate(4deg)}75%{transform:rotate(-4deg)}}`}</style>
         <Art.Defs /><rect width={W} height={H} fill="#0f172a" /><clipPath id="hsClip"><rect x="8" y="8" width={W - 16} height="302" rx="16" /></clipPath>
-        <g clipPath="url(#hsClip)" style={{ pointerEvents: 'none' }}><rect width={W} height="312" fill="#2b2f63" /><rect width={W} height="312" fill={Art.fill.shade} opacity="0.4" /><rect x="430" y="34" width="86" height="78" rx="6" fill="#0a0f2e" stroke="#c7b8f5" strokeWidth="5" /><Art.Moon x={474} y={70} r={18} /><rect y="262" width={W} height="50" fill="#6d4526" /><path d={`M 0 262 H ${W}`} stroke="#d9a066" strokeWidth="3" />
+        <g clipPath="url(#hsClip)" style={{ pointerEvents: 'none' }}><rect width={W} height="312" fill={job === 'wake' ? '#4f6fa8' : '#2b2f63'} /><rect width={W} height="312" fill={Art.fill.shade} opacity="0.4" /><rect x="430" y="34" width="86" height="78" rx="6" fill={job === 'wake' ? '#7cc4f5' : '#0a0f2e'} stroke="#c7b8f5" strokeWidth="5" />{job === 'wake' ? <Art.Sun x={474} y={72} r={15} /> : <Art.Moon x={474} y={70} r={18} />}<rect y="262" width={W} height="50" fill="#6d4526" /><path d={`M 0 262 H ${W}`} stroke="#d9a066" strokeWidth="3" />
           <rect x="90" y="246" width="152" height="18" rx="4" fill="#a86a30" stroke="#f0b574" strokeWidth="2" />
           <g key={'s' + run} style={run ? { animation: 'hsShake .15s linear 8', transformOrigin: `${SX}px 240px` } : undefined}>{drum ? pic('drum', SX, 190, 130) : pic('bell', SX, 186, 136)}</g></g>
         <rect {...dnd.zone('wrap')} x="40" y="50" width="250" height="230" rx="18" fill="transparent" stroke="#fff" strokeOpacity={dnd.held ? 0.75 : 0} strokeWidth="3" strokeDasharray="9 7" />

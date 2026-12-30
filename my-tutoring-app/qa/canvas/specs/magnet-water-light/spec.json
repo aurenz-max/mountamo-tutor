@@ -11,7 +11,8 @@
  "polish": [
   "One idea: a material shows what it is like when it is tested. One test per problem: a magnet, then a tub of water, then a flashlight whose light bounces off shiny things onto the wall.",
   "The child tests, sees what really happens, and sorts by what they saw. The bench is honest for every thing: nothing says whether a box is right.",
-  "A tap says a thing's name or a box's name; every box has a picture of what it means."
+  "A tap says a thing's name or a box's name; every box has a picture of what it means.",
+  "12-30 judge: the magnet in the box pictures hangs nothing by itself; a gold ring shows that not all metal sticks; the bucket with a steel handle and the spoon are gone."
  ],
  "serves": {
   "grades": [
@@ -38,11 +39,12 @@
      "nut",
      "sock",
      "clip",
+     "ring",
      "pencil"
     ]
    },
    "ask": "Which things stick to a magnet? Test them, then sort them.",
-   "goal": "Steel bolt and paper clip stick, sock and pencil do not.",
+   "goal": "Steel nut and paper clip stick; sock, pencil and gold ring do not.",
    "proof": [
     {
      "do": "drag",
@@ -72,6 +74,11 @@
     {
      "do": "drag",
      "target": "#pencil",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "drag",
+     "target": "#ring",
      "to": "#nomagnet"
     },
     {
@@ -108,6 +115,11 @@
     {
      "do": "drag",
      "target": "#pencil",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "drag",
+     "target": "#ring",
      "to": "#nomagnet"
     },
     {
@@ -228,7 +240,7 @@
      "teddy"
     ]
    },
-   "ask": "Which things bounce the light back? Test them, then sort them.",
+   "ask": "Which things shine when the light hits them? Test them, then sort them.",
    "goal": "Mirror and spoon shine back, brick and teddy bear do not.",
    "proof": [
     {
@@ -314,14 +326,14 @@
     ],
     "things": [
      "can",
-     "bucket",
+     "brush",
      "paper",
-     "spoon",
+     "clip",
      "log"
     ]
    },
    "ask": "No magnet this time. Which things would stick to one?",
-   "goal": "Can and metal spoon stick; plastic bucket, paper and log do not.",
+   "goal": "Can and paper clip stick; plastic toothbrush, paper and log do not.",
    "proof": [
     {
      "do": "drag",
@@ -330,7 +342,7 @@
     },
     {
      "do": "drag",
-     "target": "#bucket",
+     "target": "#brush",
      "to": "#nomagnet"
     },
     {
@@ -340,7 +352,7 @@
     },
     {
      "do": "drag",
-     "target": "#spoon",
+     "target": "#clip",
      "to": "#magnet"
     },
     {
@@ -361,7 +373,7 @@
     },
     {
      "do": "drag",
-     "target": "#bucket",
+     "target": "#brush",
      "to": "#magnet"
     },
     {
@@ -371,7 +383,7 @@
     },
     {
      "do": "drag",
-     "target": "#spoon",
+     "target": "#clip",
      "to": "#magnet"
     },
     {

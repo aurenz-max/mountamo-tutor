@@ -10,7 +10,8 @@
  "program": "../../programs/hush-the-sound.tsx",
  "polish": [
   "One idea at a time: a soft hit makes a soft sound; thick soft stuff soaks sound up; two layers soak up more; thin or hard stuff lets the sound through.",
-  "The child hears the change: every tap on the sound button plays at the loudness that gets through."
+  "The child hears the change: every tap on the sound button plays at the loudness that gets through.",
+  "12-30 judge: a hard cover blocks sound too, so the glass lid and the tin can are gone; the last bell is louder and needs both soft things; it is morning when Bunny should get up."
  ],
  "serves": {
   "grades": [
@@ -22,7 +23,7 @@
    "choose"
   ],
   "mechanism": "thick soft stuff soaks up sound",
-  "summary": "Play a drum softly or hard, then put a pillow, foam, paper or a glass lid round a ringing bell and hear how much sound still reaches a sleeping bunny. Sound energy with simple instruments and sound-blocking materials."
+  "summary": "Play a drum softly or hard, then put a pillow, foam, paper or a net round a ringing bell and hear how much sound still reaches a sleeping bunny. Sound energy with simple instruments and sound-blocking materials."
  },
  "problems": [
   {
@@ -77,7 +78,7 @@
     "covers": [
      "paper",
      "pillow",
-     "lid"
+     "net"
     ],
     "layers": 1,
     "job": "sleep",
@@ -85,21 +86,21 @@
      "choices": [
       "paper",
       "pillow",
-      "glass lid"
+      "net"
      ]
     },
     "wrong": [
      {
-      "says": "glass lid",
-      "because": "thinks hard and strong things stop sound best"
+      "says": "net",
+      "because": "thinks anything that goes round the bell stops the sound"
      },
      {
       "says": "paper",
-      "because": "thinks anything that covers the bell stops the sound"
+      "because": "thinks a thin cover is enough when the bell cannot be seen"
      }
     ]
    },
-   "ask": "What hushes the bell: paper, a pillow or a glass lid? Try it, so Bunny can sleep.",
+   "ask": "What hushes the bell: paper, a pillow or a net? Try it, so Bunny can sleep.",
    "goal": "The pillow.",
    "proof": [
     {
@@ -127,7 +128,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#lid",
+     "target": "#net",
      "to": "#wrap"
     },
     {
@@ -192,15 +193,16 @@
     "covers": [
      "leaf",
      "foam",
-     "can",
+     "paper",
      "net",
      "scarf"
     ],
     "layers": 2,
-    "job": "sleep"
+    "job": "sleep",
+    "loud": 7
    },
-   "ask": "Two things fit round the bell. Which two keep Bunny asleep?",
-   "goal": "Foam or the scarf, with anything.",
+   "ask": "This bell is louder. Two things fit round it. Which two keep Bunny asleep?",
+   "goal": "Foam and the scarf together.",
    "proof": [
     {
      "do": "drag",
@@ -224,7 +226,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#can",
+     "target": "#foam",
      "to": "#wrap"
     },
     {
