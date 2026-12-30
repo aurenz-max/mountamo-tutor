@@ -1,0 +1,363 @@
+{
+  "id": "make-the-land",
+  "title": "Make the Land",
+  "request": {
+    "topic": "Landforms",
+    "grade": "kindergarten",
+    "objective": "Recognize and describe basic landforms and natural features: hill, mountain, valley, lake and island."
+  },
+  "from": "k-audit 2026-12-30, night build (SS003-02-D)",
+  "program": "../../programs/land-shapes.tsx",
+  "polish": [
+    "One new idea: a landform is a shape of the land, and the child makes the shape.",
+    "Any land that has the landform is right; the goal reads the shape, not one drawing.",
+    "The miss makes a neighbour: a bump that reaches the edge for an island, a hill for a lake, one mountain for a valley.",
+    "The picture never names what was made."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a landform is a shape of land and water",
+    "summary": "The child shapes the land with a finger, raising it and digging it down until water comes in, to make a hill and a mountain, a lake, an island, and a valley between mountains, which shows knowing what each landform is."
+  },
+  "problems": [
+    {
+      "params": {
+        "start": [
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1,
+          1
+        ],
+        "make": [
+          "one-of-each"
+        ]
+      },
+      "ask": "Make one low hill and one tall mountain.",
+      "goal": "There is a separate middle top and a separate high top.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#at-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#at-5-3"
+        },
+        {
+          "do": "click",
+          "target": "#at-6-5"
+        },
+        {
+          "do": "click",
+          "target": "#at-7-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#at-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#at-5-2"
+        },
+        {
+          "do": "click",
+          "target": "#at-6-3"
+        },
+        {
+          "do": "click",
+          "target": "#at-7-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "make": [
+          "wide-lake"
+        ]
+      },
+      "ask": "Dig one lake, 3 dots wide. Keep land on both sides.",
+      "goal": "There is one stretch of water, three dots wide or more, with land on both sides.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#at-3-1"
+        },
+        {
+          "do": "click",
+          "target": "#at-4-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-5-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-6-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-7-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#at-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-3-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "make": [
+          "island-with-both"
+        ]
+      },
+      "ask": "This is all sea. Make one island with a tall mountain, a dip, and a low hill.",
+      "goal": "One piece of land with water on both sides has a high top and a middle top.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#at-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#at-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#at-4-1"
+        },
+        {
+          "do": "click",
+          "target": "#at-5-3"
+        },
+        {
+          "do": "click",
+          "target": "#at-6-5"
+        },
+        {
+          "do": "click",
+          "target": "#at-7-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#at-1-5"
+        },
+        {
+          "do": "click",
+          "target": "#at-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#at-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#at-4-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": [
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1,
+          1
+        ],
+        "make": [
+          "valley"
+        ]
+      },
+      "ask": "Make a valley: low land between two tall mountains.",
+      "goal": "Low land or water lies between two higher tops.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#at-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#at-3-5"
+        },
+        {
+          "do": "click",
+          "target": "#at-4-2"
+        },
+        {
+          "do": "click",
+          "target": "#at-5-1"
+        },
+        {
+          "do": "click",
+          "target": "#at-6-2"
+        },
+        {
+          "do": "click",
+          "target": "#at-7-5"
+        },
+        {
+          "do": "click",
+          "target": "#at-8-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#at-3-2"
+        },
+        {
+          "do": "click",
+          "target": "#at-4-4"
+        },
+        {
+          "do": "click",
+          "target": "#at-5-5"
+        },
+        {
+          "do": "click",
+          "target": "#at-6-4"
+        },
+        {
+          "do": "click",
+          "target": "#at-7-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": [
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ],
+        "make": [
+          "mountain",
+          "wide-lake"
+        ]
+      },
+      "ask": "Now make a tall mountain and one lake, 3 dots wide.",
+      "goal": "There is a high top, and one stretch of water three dots wide with land on both sides.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#at-2-4"
+        },
+        {
+          "do": "click",
+          "target": "#at-3-5"
+        },
+        {
+          "do": "click",
+          "target": "#at-4-3"
+        },
+        {
+          "do": "click",
+          "target": "#at-5-1"
+        },
+        {
+          "do": "click",
+          "target": "#at-6-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-7-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-8-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-9-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#at-2-4"
+        },
+        {
+          "do": "click",
+          "target": "#at-3-5"
+        },
+        {
+          "do": "click",
+          "target": "#at-4-3"
+        },
+        {
+          "do": "click",
+          "target": "#at-5-1"
+        },
+        {
+          "do": "click",
+          "target": "#at-7-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-8-0"
+        },
+        {
+          "do": "click",
+          "target": "#at-9-0"
+        }
+      ]
+    }
+  ]
+}
