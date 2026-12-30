@@ -13,7 +13,8 @@
   "Two materials, then two shapes of one paper, then a post that helps a weak bridge past a stronger one, then three designs.",
   "The ribbon goes on by a tap and comes off by a tap.",
   "12-30 judge: the ribbon counts only when the winner has held as many bricks as broke the other; a brick count shows by each bridge; folds run the strong way.",
-  "12-30, second reading: the asks say to load the bridges the same, and the ribbon counts for the last bridge standing when the bricks went on in turn."
+  "12-30, second reading: the asks say to load the bridges the same, and the ribbon counts for the last bridge standing when the bricks went on in turn.",
+  "12-30, third reading: problem 3 says until one breaks, as problems 1 and 2 do."
  ],
  "serves": {
   "grades": [
@@ -159,7 +160,7 @@
      ]
     }
    },
-   "ask": "Cardboard, or cardboard with a post: which works better? Load both the same, then give the ribbon.",
+   "ask": "Cardboard, or cardboard with a post: which works better? Load both the same until one breaks.",
    "goal": "Cardboard with a post.",
    "proof": [
     {

@@ -193,7 +193,7 @@
      ]
     }
    },
-   "ask": "Cardboard, or cardboard with a post: which works better? Load both the same, then give the ribbon.",
+   "ask": "Cardboard, or cardboard with a post: which works better? Load both the same until one breaks.",
    "goal": "Cardboard with a post.",
    "proof": [
     {
