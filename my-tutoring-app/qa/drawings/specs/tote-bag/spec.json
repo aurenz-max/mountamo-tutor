@@ -1,0 +1,23 @@
+{
+ "id": "tote-bag",
+ "words": [
+  "tote bag",
+  "cloth bag",
+  "shopping bag",
+  "reusable bag"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a cloth shopping bag with a green leaf on it",
+ "about": "You can use it again and again, so less is thrown away.",
+ "shows": [
+  "reuse",
+  "shopping",
+  "taking care of the earth"
+ ],
+ "lesson": {
+  "category": "thing",
+  "clue": "it is made of cloth and you carry your shopping in it again and again",
+  "stand_in": "🛍"
+ }
+}

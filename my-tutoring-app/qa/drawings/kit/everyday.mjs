@@ -1,6 +1,6 @@
 /** Pieces that several everyday drawings share: petals, a sunshade, a clock face, a puff of cloud. Use them with `Laid`. */
 import { at, circle, rad, round, rect } from './solids.mjs';
-import { paint } from './materials.mjs';
+import { M, paint } from './materials.mjs';
 import { mesh, oval, tube, turned, smooth } from './shapes.mjs';
 import { arc, written } from './laid.mjs';
 
@@ -87,4 +87,17 @@ export function onGlobe(m, R, outline, mat, { tilt = 0, turn = 0, from = [0, 0, 
   const p = pts.map(q => { const d = q[0] * e[0] + q[1] * e[1] + q[2] * e[2]; if (d > 0.13) { seen++; return q; } const f = q.map((v, i) => v - e[i] * (d - 0.13)), k = Math.hypot(...f); return f.map(v => v / k); });
   if (seen < 3) return;
   m.keep({ faces: [{ kind: 'cap', holes: [], n: e, p: p.map(q => m.point(q.map(v => v * R * lift))) }], mat, noShadow: true, ...more });
+}
+
+/** A sheet-metal road sign on a drilled steel post. `outline(k)`: its edge, `k` metres in from the rim, about (0, 0). `mark(z)` paints the face. */
+export function roadSign(m, { outline, y = 2, edge, face, rim = 0.045, low = 0.4, high = 0.45, mark }) {
+  m.part('post', () => {
+    m.ext({ pts: rect(-0.045, 0, 0.045, y + high), from: -0.12, to: -0.03, bevel: 0.008, mat: M.steel });
+    for (let i = 0; i < Math.floor((y - low) / 0.1); i++) m.paint({ p: circle(0.013, 12, 0, 0.09 + i * 0.1).map(q => [...q, -0.03]), n: [0, 0, 1], mat: M.gap });
+  });
+  m.part('sign', () => m.move(at(0, y), () => {
+    m.ext({ pts: outline(0), from: -0.03, to: 0, bevel: 0.006, mat: edge });
+    m.paint({ p: outline(rim).map(q => [...q, 0]), n: [0, 0, 1], mat: face });
+    mark?.(0);
+  }));
 }

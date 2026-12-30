@@ -155,6 +155,52 @@
    "named": "Admission ticket"
   },
   {
+   "id": "adobe-house-drawing",
+   "words": [
+    "adobe house",
+    "desert house",
+    "mud brick house",
+    "clay house"
+   ],
+   "emoji": [],
+   "subject": "a clay house with a flat roof in a hot, dry place",
+   "lesson": {
+    "category": "places",
+    "clue": "its thick clay walls stay cool in the hot sun",
+    "stand_in": "🏜"
+   },
+   "about": "Its thick clay walls keep the inside cool when the sun is hot.",
+   "kind": "building",
+   "shows": [
+    "homes",
+    "desert",
+    "hot places",
+    "climate"
+   ],
+   "parts": [
+    "halo",
+    "ground",
+    "walls",
+    "beams",
+    "windows",
+    "ladder",
+    "door",
+    "cactus"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b552b90de9104b51.svg",
+     "width": 1010,
+     "height": 757
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/adobe-house"
+   },
+   "named": "adobe house"
+  },
+  {
    "id": "amazed-face-drawing",
    "words": [
     "amazed",
@@ -855,6 +901,47 @@
     "spec": "my-tutoring-app/qa/drawings/specs/astronaut"
    },
    "named": "Waving astronaut"
+  },
+  {
+   "id": "avocado-drawing",
+   "words": [
+    "avocado"
+   ],
+   "emoji": [
+    "🥑"
+   ],
+   "subject": "half an avocado with its big brown seed",
+   "lesson": {
+    "category": "food",
+    "clue": "it is soft and green with one big round seed inside",
+    "stand_in": "🥑"
+   },
+   "about": "A soft green fruit with one big seed. It comes from Mexico.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "fruit",
+    "seed",
+    "letter A",
+    "Mexico"
+   ],
+   "parts": [
+    "halo",
+    "flesh",
+    "seed"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f6d46ec079f326cc.svg",
+     "width": 537,
+     "height": 707
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/avocado"
+   },
+   "named": "avocado half"
   },
   {
    "id": "axe-drawing",
@@ -7521,6 +7608,46 @@
    }
   },
   {
+   "id": "calendar-drawing",
+   "words": [
+    "calendar"
+   ],
+   "emoji": [
+    "📅"
+   ],
+   "subject": "a wall calendar with one day circled in red",
+   "lesson": {
+    "category": "school",
+    "clue": "it shows the days of the month",
+    "stand_in": "📅"
+   },
+   "about": "It shows the days of a month in rows of seven.",
+   "kind": "object",
+   "shows": [
+    "time",
+    "days and months",
+    "numbers",
+    "classroom"
+   ],
+   "parts": [
+    "halo",
+    "pages",
+    "rings"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "c0e89912f5da4b13.svg",
+     "width": 696,
+     "height": 723
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/calendar"
+   },
+   "named": "calendar"
+  },
+  {
    "id": "calm-face-drawing",
    "words": [
     "smile",
@@ -10800,6 +10927,57 @@
    "named": "Chocolate bar"
   },
   {
+   "id": "christmas-tree-drawing",
+   "words": [
+    "christmas tree"
+   ],
+   "emoji": [
+    "🎄"
+   ],
+   "subject": "a decorated Christmas tree with lights and a star on top",
+   "lesson": {
+    "category": "celebration",
+    "clue": "it has lights, ornaments and a star on top",
+    "stand_in": "🎄"
+   },
+   "about": "Families who keep Christmas put lights and ornaments on it in December.",
+   "kind": "object",
+   "shows": [
+    "celebrations",
+    "Christmas",
+    "December",
+    "winter"
+   ],
+   "parts": [
+    "halo",
+    "pot",
+    "trunk",
+    "needles",
+    "lights",
+    "star",
+    "ornaments",
+    "garland"
+   ],
+   "moves": "its lights twinkle",
+   "forms": {
+    "drawing": {
+     "file": "77b5728076dbbb2f.svg",
+     "width": 527,
+     "height": 775
+    },
+    "moving": {
+     "file": "c81db53da2e7127c.svg",
+     "width": 527,
+     "height": 775
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/christmas-tree"
+   },
+   "named": "Christmas tree"
+  },
+  {
    "id": "chrysalis-drawing",
    "words": [
     "chrysalis",
@@ -12265,6 +12443,48 @@
    }
   },
   {
+   "id": "covered-wagon-drawing",
+   "words": [
+    "covered wagon",
+    "pioneer wagon"
+   ],
+   "emoji": [],
+   "subject": "a wooden wagon with a round white cloth top",
+   "lesson": {
+    "category": "vehicle",
+    "clue": "long ago, horses pulled it and it had a big white cloth top",
+    "stand_in": "🐎"
+   },
+   "about": "Long ago, horses or oxen pulled families and their things in one.",
+   "kind": "machine",
+   "shows": [
+    "long ago",
+    "then and now",
+    "ways to travel",
+    "wheels"
+   ],
+   "parts": [
+    "halo",
+    "wheels",
+    "box",
+    "frame",
+    "inside",
+    "cloth"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4d68737cd7db4001.svg",
+     "width": 913,
+     "height": 583
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/covered-wagon"
+   },
+   "named": "covered wagon"
+  },
+  {
    "id": "cow-drawing",
    "words": [
     "cow"
@@ -12674,6 +12894,46 @@
    }
   },
   {
+   "id": "cracked-egg-drawing",
+   "words": [
+    "cracked egg",
+    "broken egg",
+    "egg shell"
+   ],
+   "emoji": [],
+   "subject": "an egg cracked open with its yolk running out",
+   "lesson": {
+    "category": "food",
+    "clue": "its shell broke and the yellow yolk came out",
+    "stand_in": "🥚"
+   },
+   "about": "Once an egg is cracked, it can't go back together.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "change",
+    "cooking"
+   ],
+   "parts": [
+    "halo",
+    "shell",
+    "white",
+    "yolk"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8601e25df7949176.svg",
+     "width": 888,
+     "height": 606
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/cracked-egg"
+   },
+   "named": "cracked egg"
+  },
+  {
    "id": "crane-truck-drawing",
    "words": [
     "crane",
@@ -13061,6 +13321,92 @@
     "spec": "my-tutoring-app/qa/drawings/specs/croissant"
    },
    "named": "Croissant"
+  },
+  {
+   "id": "crossing-sign-drawing",
+   "words": [
+    "crossing sign",
+    "crosswalk sign",
+    "school crossing sign",
+    "pedestrian crossing sign",
+    "walk sign"
+   ],
+   "emoji": [
+    "🚸"
+   ],
+   "subject": "a yellow diamond crossing sign with two children walking",
+   "lesson": {
+    "category": "place",
+    "clue": "it shows where people walk across the road",
+    "stand_in": "🚸"
+   },
+   "about": "It tells drivers that people walk across the road here.",
+   "kind": "sign",
+   "shows": [
+    "road safety",
+    "diamond",
+    "signs and symbols",
+    "crossing the street"
+   ],
+   "parts": [
+    "halo",
+    "post",
+    "sign"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2321bbcf966c2dc9.svg",
+     "width": 492,
+     "height": 828
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/crossing-sign"
+   },
+   "named": "pedestrian crossing sign"
+  },
+  {
+   "id": "crown-drawing",
+   "words": [
+    "crown",
+    "king's crown"
+   ],
+   "emoji": [
+    "👑"
+   ],
+   "subject": "a gold crown with red and blue jewels",
+   "lesson": {
+    "category": "clothes",
+    "clue": "a king or a queen wears it",
+    "stand_in": "👑"
+   },
+   "about": "A king or a queen wears one.",
+   "kind": "object",
+   "shows": [
+    "fairy tales",
+    "letter C",
+    "leaders",
+    "long ago"
+   ],
+   "parts": [
+    "halo",
+    "crown",
+    "velvet",
+    "jewels"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "78791a98dfad6244.svg",
+     "width": 766,
+     "height": 561
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/crown"
+   },
+   "named": "crown"
   },
   {
    "id": "cube-drawing",
@@ -13573,6 +13919,49 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Worried girl"
+  },
+  {
+   "id": "curry-drawing",
+   "words": [
+    "curry",
+    "curry and rice",
+    "curry with rice"
+   ],
+   "emoji": [
+    "🍛"
+   ],
+   "subject": "a plate of curry and white rice",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a warm, spicy stew you eat with rice",
+    "stand_in": "🍛"
+   },
+   "about": "A warm, spicy stew. Many people in India eat it with rice.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "India",
+    "culture"
+   ],
+   "parts": [
+    "halo",
+    "bowl",
+    "curry",
+    "rice",
+    "leaves"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "dfb5cf2287d57864.svg",
+     "width": 1023,
+     "height": 536
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/curry"
+   },
+   "named": "curry and rice"
   },
   {
    "id": "cylinder-drawing",
@@ -14880,6 +15269,49 @@
    "named": "Dinner plate"
   },
   {
+   "id": "diya-drawing",
+   "words": [
+    "diya",
+    "diwali lamp",
+    "clay lamp"
+   ],
+   "emoji": [],
+   "subject": "a small painted clay lamp with a flame, for Diwali",
+   "lesson": {
+    "category": "celebration",
+    "clue": "a small clay dish with a flame that families light at Diwali",
+    "stand_in": "🪔"
+   },
+   "about": "Families who keep Diwali light rows of these small lamps.",
+   "kind": "object",
+   "shows": [
+    "celebrations",
+    "Diwali",
+    "light",
+    "culture"
+   ],
+   "parts": [
+    "halo",
+    "petals",
+    "lamp",
+    "pattern",
+    "wick",
+    "flame"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "48b22da238fcd6cf.svg",
+     "width": 991,
+     "height": 755
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/diya"
+   },
+   "named": "diya lamp"
+  },
+  {
    "id": "doctor-drawing",
    "words": [
     "doctor"
@@ -16087,6 +16519,48 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/dump-truck"
    }
+  },
+  {
+   "id": "dumplings-drawing",
+   "words": [
+    "dumplings",
+    "dumpling",
+    "potstickers"
+   ],
+   "emoji": [
+    "🥟"
+   ],
+   "subject": "three folded dumplings on a blue plate",
+   "lesson": {
+    "category": "food",
+    "clue": "it is soft dough folded round a filling",
+    "stand_in": "🥟"
+   },
+   "about": "Soft dough folded round meat or vegetables. Many people in China eat them.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "China",
+    "Lunar New Year",
+    "culture"
+   ],
+   "parts": [
+    "halo",
+    "plate",
+    "dumpling"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8225f82dfc7b1490.svg",
+     "width": 1045,
+     "height": 514
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/dumplings"
+   },
+   "named": "dumplings"
   },
   {
    "id": "eagle-drawing",
@@ -17453,6 +17927,46 @@
    }
   },
   {
+   "id": "exit-sign-drawing",
+   "words": [
+    "exit sign",
+    "exit"
+   ],
+   "emoji": [],
+   "subject": "a lit exit sign hanging from the ceiling",
+   "lesson": {
+    "category": "place",
+    "clue": "it shines over the door that goes outside",
+    "stand_in": "🚪"
+   },
+   "about": "It shines over a door that leads out, so people can find the way out.",
+   "kind": "sign",
+   "shows": [
+    "safety signs",
+    "signs and symbols",
+    "reading words around us",
+    "fire safety"
+   ],
+   "parts": [
+    "halo",
+    "ceiling plate",
+    "rods",
+    "sign"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0d6180aa86b541eb.svg",
+     "width": 843,
+     "height": 587
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/exit-sign"
+   },
+   "named": "exit sign"
+  },
+  {
    "id": "eyeball-drawing",
    "words": [
     "eyeball",
@@ -18441,6 +18955,50 @@
    }
   },
   {
+   "id": "fire-helmet-drawing",
+   "words": [
+    "fire helmet",
+    "firefighter helmet",
+    "fireman hat",
+    "firefighter hat"
+   ],
+   "emoji": [],
+   "subject": "a red firefighter helmet with a gold shield on the front",
+   "lesson": {
+    "category": "clothes",
+    "clue": "it keeps a firefighter's head safe",
+    "stand_in": "🚒"
+   },
+   "about": "A hard hat that keeps a firefighter's head safe from heat and falling things.",
+   "kind": "object",
+   "shows": [
+    "community helpers",
+    "firefighter",
+    "fire safety",
+    "clothes"
+   ],
+   "parts": [
+    "halo",
+    "brim",
+    "dome",
+    "ribs",
+    "band",
+    "shield"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "0143d6c1d8104455.svg",
+     "width": 868,
+     "height": 583
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fire-helmet"
+   },
+   "named": "firefighter helmet"
+  },
+  {
    "id": "fire-truck-drawing",
    "words": [
     "fire truck",
@@ -18658,6 +19216,51 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Firefighter"
+  },
+  {
+   "id": "fireworks-drawing",
+   "words": [
+    "fireworks",
+    "firework"
+   ],
+   "emoji": [
+    "🎆"
+   ],
+   "subject": "bright fireworks bursting in the night sky",
+   "lesson": {
+    "category": "celebration",
+    "clue": "they go boom and light up the night sky",
+    "stand_in": "🎆"
+   },
+   "about": "They fly up and burst into sparks on the Fourth of July and at New Year.",
+   "kind": "object",
+   "shows": [
+    "celebrations",
+    "Independence Day",
+    "New Year",
+    "night"
+   ],
+   "parts": [
+    "sparks"
+   ],
+   "moves": "they burst and fade",
+   "forms": {
+    "drawing": {
+     "file": "b854ac590a0f271a.svg",
+     "width": 691,
+     "height": 648
+    },
+    "moving": {
+     "file": "e0ec54623cf214c0.svg",
+     "width": 698,
+     "height": 659
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/fireworks"
+   },
+   "named": "fireworks"
   },
   {
    "id": "fish-drawing",
@@ -19198,6 +19801,94 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/flashlight"
    }
+  },
+  {
+   "id": "flatbread-drawing",
+   "words": [
+    "flatbread",
+    "naan",
+    "pita",
+    "tortillas",
+    "roti"
+   ],
+   "emoji": [
+    "🫓"
+   ],
+   "subject": "a stack of round flatbreads with brown spots",
+   "lesson": {
+    "category": "food",
+    "clue": "it is thin, round bread",
+    "stand_in": "🫓"
+   },
+   "about": "Thin, round bread. People in many countries make it: naan, roti, pita and tortillas.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "bread",
+    "culture",
+    "circle"
+   ],
+   "parts": [
+    "halo",
+    "board",
+    "bread",
+    "spots"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1e854787eceaa4a3.svg",
+     "width": 1057,
+     "height": 656
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/flatbread"
+   },
+   "named": "stack of tortillas"
+  },
+  {
+   "id": "flip-flops-drawing",
+   "words": [
+    "flip flops",
+    "sandals",
+    "flip flop",
+    "sandal"
+   ],
+   "emoji": [
+    "🩴"
+   ],
+   "subject": "a pair of flip-flops",
+   "lesson": {
+    "category": "clothes",
+    "clue": "you wear them on your feet when it is hot",
+    "stand_in": "🩴"
+   },
+   "about": "Open shoes that let your feet stay cool on a hot day.",
+   "kind": "object",
+   "shows": [
+    "clothes",
+    "summer",
+    "hot places",
+    "beach"
+   ],
+   "parts": [
+    "halo",
+    "sole",
+    "strap"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "48a0473ea9a4f750.svg",
+     "width": 610,
+     "height": 505
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/flip-flops"
+   },
+   "named": "flip-flops"
   },
   {
    "id": "fly-drawing",
@@ -20932,6 +21623,52 @@
    }
   },
   {
+   "id": "gavel-drawing",
+   "words": [
+    "gavel",
+    "judge hammer"
+   ],
+   "emoji": [],
+   "subject": "a judge's wooden gavel and its round block",
+   "lesson": {
+    "category": "thing",
+    "clue": "a judge taps it to make the room quiet",
+    "stand_in": "🔨"
+   },
+   "about": "A judge taps it on the block so people in the room listen.",
+   "kind": "object",
+   "shows": [
+    "community helpers",
+    "judge",
+    "rules and laws",
+    "leaders"
+   ],
+   "parts": [
+    "halo",
+    "handle",
+    "block",
+    "head"
+   ],
+   "moves": "it taps the block",
+   "forms": {
+    "drawing": {
+     "file": "ef0a5dfe8ae6acdb.svg",
+     "width": 775,
+     "height": 609
+    },
+    "moving": {
+     "file": "1c6cda3164772404.svg",
+     "width": 780,
+     "height": 650
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/gavel"
+   },
+   "named": "gavel"
+  },
+  {
    "id": "gear-drawing",
    "words": [
     "gear",
@@ -22559,6 +23296,57 @@
     "spec": "my-tutoring-app/qa/drawings/specs/gold-medal"
    },
    "named": "First-place medal"
+  },
+  {
+   "id": "grandfather-clock-drawing",
+   "words": [
+    "grandfather clock",
+    "tall clock",
+    "old clock"
+   ],
+   "emoji": [],
+   "subject": "a tall wooden clock with a swinging pendulum",
+   "lesson": {
+    "category": "home",
+    "clue": "it is tall, it goes tick tock, and something swings inside it",
+    "stand_in": "🕰"
+   },
+   "about": "Long ago, families told the time by a tall clock like this one.",
+   "kind": "object",
+   "shows": [
+    "long ago",
+    "then and now",
+    "time",
+    "home"
+   ],
+   "parts": [
+    "halo",
+    "case",
+    "head",
+    "top",
+    "pendulum",
+    "door",
+    "face",
+    "hands"
+   ],
+   "moves": "its pendulum swings",
+   "forms": {
+    "drawing": {
+     "file": "ff42da6463cf1f1e.svg",
+     "width": 301,
+     "height": 789
+    },
+    "moving": {
+     "file": "f8a179e431630525.svg",
+     "width": 301,
+     "height": 789
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/grandfather-clock"
+   },
+   "named": "grandfather clock"
   },
   {
    "id": "grandfather-drawing",
@@ -25459,6 +26247,56 @@
    "named": "Steaming hot spring"
   },
   {
+   "id": "hourglass-drawing",
+   "words": [
+    "hourglass",
+    "sand timer",
+    "egg timer"
+   ],
+   "emoji": [
+    "⏳",
+    "⌛"
+   ],
+   "subject": "a wooden hourglass with sand running through it",
+   "lesson": {
+    "category": "thing",
+    "clue": "sand runs through it to show how long",
+    "stand_in": "⏳"
+   },
+   "about": "Sand runs from the top to the bottom, and then the time is up.",
+   "kind": "object",
+   "shows": [
+    "time",
+    "measuring",
+    "long ago"
+   ],
+   "parts": [
+    "halo",
+    "frame",
+    "glass",
+    "sand"
+   ],
+   "moves": "its sand runs down",
+   "calm": true,
+   "forms": {
+    "drawing": {
+     "file": "28febc6162b72ca9.svg",
+     "width": 514,
+     "height": 835
+    },
+    "moving": {
+     "file": "0b69fb1a2e9a2715.svg",
+     "width": 514,
+     "height": 835
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/hourglass"
+   },
+   "named": "hourglass"
+  },
+  {
    "id": "house-drawing",
    "words": [
     "house",
@@ -27200,6 +28038,93 @@
     "spec": "my-tutoring-app/qa/drawings/specs/keyboard"
    },
    "named": "Computer keyboard"
+  },
+  {
+   "id": "kilt-drawing",
+   "words": [
+    "kilt",
+    "plaid skirt"
+   ],
+   "emoji": [],
+   "subject": "a red plaid kilt with a leather belt",
+   "lesson": {
+    "category": "clothes",
+    "clue": "it is plaid, it has folds, and people in Scotland wear it",
+    "stand_in": "👗"
+   },
+   "about": "A pleated plaid wrap. Many people in Scotland wear one on special days.",
+   "kind": "object",
+   "shows": [
+    "clothes",
+    "Scotland",
+    "culture",
+    "patterns"
+   ],
+   "parts": [
+    "halo",
+    "inside",
+    "cloth",
+    "plaid",
+    "edge",
+    "belt",
+    "pin"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "f83639714882469e.svg",
+     "width": 594,
+     "height": 609
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/kilt"
+   },
+   "named": "kilt"
+  },
+  {
+   "id": "kimono-drawing",
+   "words": [
+    "kimono",
+    "robe"
+   ],
+   "emoji": [
+    "👘"
+   ],
+   "subject": "a blue kimono with flowers and a wide red sash",
+   "lesson": {
+    "category": "clothes",
+    "clue": "it is long, with very wide sleeves and a big sash",
+    "stand_in": "👘"
+   },
+   "about": "A long robe with wide sleeves. Many people in Japan wear one on special days.",
+   "kind": "object",
+   "shows": [
+    "clothes",
+    "Japan",
+    "celebrations",
+    "culture"
+   ],
+   "parts": [
+    "halo",
+    "sleeves",
+    "lining",
+    "body",
+    "collar",
+    "sash"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "63507adea1c42807.svg",
+     "width": 855,
+     "height": 776
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/kimono"
+   },
+   "named": "kimono"
   },
   {
    "id": "king-drawing",
@@ -29846,6 +30771,52 @@
    }
   },
   {
+   "id": "log-cabin-drawing",
+   "words": [
+    "log cabin",
+    "cabin",
+    "snowy cabin"
+   ],
+   "emoji": [],
+   "subject": "a log cabin in the snow with smoke coming from its chimney",
+   "lesson": {
+    "category": "places",
+    "clue": "its walls are logs and its fire keeps you warm in the snow",
+    "stand_in": "🏠"
+   },
+   "about": "Thick logs and a fire keep the people inside warm in the snow.",
+   "kind": "building",
+   "shows": [
+    "homes",
+    "snow",
+    "cold places",
+    "forest",
+    "climate"
+   ],
+   "parts": [
+    "halo",
+    "chimney",
+    "smoke",
+    "snow",
+    "walls",
+    "roof",
+    "windows",
+    "door"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "db115aa35b8149bf.svg",
+     "width": 908,
+     "height": 900
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/log-cabin"
+   },
+   "named": "log cabin"
+  },
+  {
    "id": "log-drawing",
    "words": [
     "log"
@@ -30723,6 +31694,47 @@
    "named": "Young man"
   },
   {
+   "id": "mango-drawing",
+   "words": [
+    "mango"
+   ],
+   "emoji": [
+    "🥭"
+   ],
+   "subject": "a ripe red and yellow mango with a leaf",
+   "lesson": {
+    "category": "food",
+    "clue": "it is a sweet orange fruit from hot places, with one big flat seed",
+    "stand_in": "🥭"
+   },
+   "about": "A sweet fruit with a big flat seed. It grows where it is hot.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "fruit",
+    "letter M",
+    "hot places"
+   ],
+   "parts": [
+    "halo",
+    "fruit",
+    "stem",
+    "leaf"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "372412787da314f7.svg",
+     "width": 658,
+     "height": 687
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/mango"
+   },
+   "named": "mango"
+  },
+  {
    "id": "map-drawing",
    "words": [
     "map",
@@ -31100,6 +32112,51 @@
     "spec": "my-tutoring-app/qa/drawings/specs/megaphone"
    },
    "named": "Megaphone"
+  },
+  {
+   "id": "menorah-drawing",
+   "words": [
+    "menorah",
+    "hanukkah candles",
+    "hanukkiah"
+   ],
+   "emoji": [
+    "🕎"
+   ],
+   "subject": "a gold menorah with nine lit candles",
+   "lesson": {
+    "category": "celebration",
+    "clue": "it holds nine candles in a row",
+    "stand_in": "🕎"
+   },
+   "about": "Families who keep Hanukkah light one more candle each night.",
+   "kind": "object",
+   "shows": [
+    "celebrations",
+    "Hanukkah",
+    "counting",
+    "candles"
+   ],
+   "parts": [
+    "halo",
+    "foot",
+    "arms",
+    "cups",
+    "candles",
+    "flames"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8c350d2b19e9953e.svg",
+     "width": 742,
+     "height": 744
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/menorah"
+   },
+   "named": "menorah"
   },
   {
    "id": "mia-sad-drawing",
@@ -33233,6 +34290,53 @@
    }
   },
   {
+   "id": "noodle-bowl-drawing",
+   "words": [
+    "noodles",
+    "bowl of noodles",
+    "noodle soup",
+    "ramen"
+   ],
+   "emoji": [
+    "🍜"
+   ],
+   "subject": "a bowl of noodle soup with an egg and chopsticks",
+   "lesson": {
+    "category": "food",
+    "clue": "they are long and soft, in hot soup, and you can eat them with chopsticks",
+    "stand_in": "🍜"
+   },
+   "about": "Long noodles in hot soup. You can eat them with chopsticks.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "Asia",
+    "culture",
+    "letter N"
+   ],
+   "parts": [
+    "halo",
+    "bowl",
+    "soup",
+    "noodles",
+    "chopsticks",
+    "greens",
+    "egg"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "06f37435e2b1d21c.svg",
+     "width": 976,
+     "height": 775
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/noodle-bowl"
+   },
+   "named": "bowl of ramen"
+  },
+  {
    "id": "nose-drawing",
    "words": [
     "nose"
@@ -34966,6 +36070,51 @@
    "named": "A painter"
   },
   {
+   "id": "pajamas-drawing",
+   "words": [
+    "pajamas",
+    "pyjamas",
+    "pjs",
+    "sleepwear"
+   ],
+   "emoji": [],
+   "subject": "a striped pajama shirt and pants",
+   "lesson": {
+    "category": "clothes",
+    "clue": "you put them on to go to sleep",
+    "stand_in": "🛌"
+   },
+   "about": "Soft clothes you put on to go to sleep.",
+   "kind": "object",
+   "shows": [
+    "clothes",
+    "bedtime",
+    "routines",
+    "patterns"
+   ],
+   "parts": [
+    "halo",
+    "pants",
+    "sleeves",
+    "neck",
+    "shirt",
+    "trim",
+    "pocket"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "761c420b65b277d3.svg",
+     "width": 564,
+     "height": 802
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pajamas"
+   },
+   "named": "pajamas"
+  },
+  {
    "id": "pan-drawing",
    "words": [
     "pan",
@@ -35404,6 +36553,56 @@
     "spec": "my-tutoring-app/qa/drawings/specs/paper"
    },
    "named": "Document"
+  },
+  {
+   "id": "paper-lantern-drawing",
+   "words": [
+    "paper lantern",
+    "red lantern",
+    "chinese lantern"
+   ],
+   "emoji": [
+    "🏮"
+   ],
+   "subject": "a red paper lantern with gold ends and a tassel",
+   "lesson": {
+    "category": "celebration",
+    "clue": "it is red, it glows, and it hangs up at a festival",
+    "stand_in": "🏮"
+   },
+   "about": "Its warm light hangs over streets at Lunar New Year and other festivals.",
+   "kind": "object",
+   "shows": [
+    "celebrations",
+    "Lunar New Year",
+    "light",
+    "culture"
+   ],
+   "parts": [
+    "halo",
+    "paper",
+    "ends",
+    "tassel",
+    "cord"
+   ],
+   "moves": "it sways",
+   "forms": {
+    "drawing": {
+     "file": "ed4c2290a325c377.svg",
+     "width": 616,
+     "height": 902
+    },
+    "moving": {
+     "file": "813e138ef1ff7faa.svg",
+     "width": 713,
+     "height": 904
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/paper-lantern"
+   },
+   "named": "Chinese lantern"
   },
   {
    "id": "paperclip-drawing",
@@ -37670,6 +38869,65 @@
    }
   },
   {
+   "id": "pinata-drawing",
+   "words": [
+    "pinata",
+    "piñata"
+   ],
+   "emoji": [
+    "🪅"
+   ],
+   "subject": "a striped donkey piñata hanging from a rope",
+   "lesson": {
+    "category": "celebration",
+    "clue": "it is full of candy and you break it open at a party",
+    "stand_in": "🪅"
+   },
+   "about": "It is full of candy. Children take turns to break it open at a party.",
+   "kind": "object",
+   "shows": [
+    "celebrations",
+    "birthday",
+    "party",
+    "culture",
+    "Mexico"
+   ],
+   "parts": [
+    "halo",
+    "legs",
+    "tail",
+    "rope",
+    "body",
+    "ears",
+    "neck",
+    "head"
+   ],
+   "moves": "it swings",
+   "forms": {
+    "drawing": {
+     "file": "c024643d7643b29a.svg",
+     "width": 852,
+     "height": 978
+    },
+    "moving": {
+     "file": "b27f61c5d46cfc72.webp",
+     "width": 478,
+     "height": 480,
+     "box": [
+      -540.6,
+      -538.9,
+      981,
+      984
+     ]
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/pinata"
+   },
+   "named": "donkey pinata"
+  },
+  {
    "id": "pine-tree-drawing",
    "words": [
     "pine tree",
@@ -38135,6 +39393,47 @@
    "named": "Polar bear"
   },
   {
+   "id": "police-badge-drawing",
+   "words": [
+    "police badge",
+    "badge",
+    "officer badge"
+   ],
+   "emoji": [],
+   "subject": "a gold police badge with a star",
+   "lesson": {
+    "category": "thing",
+    "clue": "a police officer pins it on a shirt",
+    "stand_in": "⭐"
+   },
+   "about": "A police officer wears it on the chest to show who they are.",
+   "kind": "object",
+   "shows": [
+    "community helpers",
+    "police officer",
+    "star",
+    "symbols"
+   ],
+   "parts": [
+    "halo",
+    "shield",
+    "ring",
+    "star"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "be936ae34636f961.svg",
+     "width": 636,
+     "height": 790
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/police-badge"
+   },
+   "named": "police badge"
+  },
+  {
    "id": "police-car-drawing",
    "words": [
     "police car"
@@ -38182,6 +39481,90 @@
     "spec": "my-tutoring-app/qa/drawings/specs/police-car"
    },
    "named": "Police car"
+  },
+  {
+   "id": "police-hat-drawing",
+   "words": [
+    "police hat",
+    "police cap",
+    "officer hat"
+   ],
+   "emoji": [],
+   "subject": "a dark blue police hat with a shiny visor and a gold badge",
+   "lesson": {
+    "category": "clothes",
+    "clue": "an officer who keeps us safe wears it",
+    "stand_in": "🚓"
+   },
+   "about": "A police officer wears it, so people know who can help.",
+   "kind": "object",
+   "shows": [
+    "community helpers",
+    "police officer",
+    "clothes",
+    "safety"
+   ],
+   "parts": [
+    "halo",
+    "visor",
+    "band",
+    "crown",
+    "strap",
+    "badge"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "2bec92be0163e5fc.svg",
+     "width": 889,
+     "height": 623
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/police-hat"
+   },
+   "named": "police hat"
+  },
+  {
+   "id": "poncho-drawing",
+   "words": [
+    "poncho"
+   ],
+   "emoji": [],
+   "subject": "a striped wool poncho with a fringe",
+   "lesson": {
+    "category": "clothes",
+    "clue": "it is one warm cloth with a hole for your head",
+    "stand_in": "🧣"
+   },
+   "about": "One warm cloth with a hole for the head. People wear it in the cool mountains.",
+   "kind": "object",
+   "shows": [
+    "clothes",
+    "mountains",
+    "culture",
+    "patterns"
+   ],
+   "parts": [
+    "halo",
+    "inside",
+    "cloth",
+    "fringe",
+    "pattern",
+    "collar"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "13508c951c0bc340.svg",
+     "width": 848,
+     "height": 669
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/poncho"
+   },
+   "named": "poncho"
   },
   {
    "id": "poodle-drawing",
@@ -38623,6 +40006,52 @@
     "spec": "my-tutoring-app/qa/drawings/specs/potted-plant"
    },
    "named": "Potted foliage plant"
+  },
+  {
+   "id": "puddle-drawing",
+   "words": [
+    "puddle",
+    "puddle of water"
+   ],
+   "emoji": [],
+   "subject": "a puddle of rain water with drops falling in it",
+   "lesson": {
+    "category": "weather",
+    "clue": "rain leaves it on the ground and you can splash in it",
+    "stand_in": "💧"
+   },
+   "about": "Rain leaves it on the ground. The sun dries it up.",
+   "kind": "place",
+   "shows": [
+    "weather",
+    "rain",
+    "water"
+   ],
+   "parts": [
+    "halo",
+    "ground",
+    "water",
+    "rings",
+    "drops"
+   ],
+   "moves": "drops fall and make rings",
+   "forms": {
+    "drawing": {
+     "file": "486ee57113687653.svg",
+     "width": 1100,
+     "height": 650
+    },
+    "moving": {
+     "file": "a5614f0a425e243f.svg",
+     "width": 1100,
+     "height": 809
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/puddle"
+   },
+   "named": "rain puddle"
   },
   {
    "id": "pulley-drawing",
@@ -40364,6 +41793,48 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/red-circle"
    }
+  },
+  {
+   "id": "red-envelope-drawing",
+   "words": [
+    "red envelope",
+    "lucky money envelope",
+    "lucky envelope"
+   ],
+   "emoji": [
+    "🧧"
+   ],
+   "subject": "a red envelope with a gold circle",
+   "lesson": {
+    "category": "celebration",
+    "clue": "it is red, and it holds lucky money at Lunar New Year",
+    "stand_in": "🧧"
+   },
+   "about": "Families who keep Lunar New Year give children money in one, for good luck.",
+   "kind": "object",
+   "shows": [
+    "celebrations",
+    "Lunar New Year",
+    "culture"
+   ],
+   "parts": [
+    "halo",
+    "envelope",
+    "flap",
+    "seal"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "bc33473fee117ef6.svg",
+     "width": 566,
+     "height": 782
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/red-envelope"
+   },
+   "named": "red envelope"
   },
   {
    "id": "refrigerator-drawing",
@@ -42566,6 +44037,51 @@
    }
   },
   {
+   "id": "sari-drawing",
+   "words": [
+    "sari",
+    "saree"
+   ],
+   "emoji": [
+    "🥻"
+   ],
+   "subject": "a green sari with gold edges, draped over one shoulder",
+   "lesson": {
+    "category": "clothes",
+    "clue": "it is one long cloth wrapped round and over the shoulder",
+    "stand_in": "🥻"
+   },
+   "about": "One very long cloth, wrapped into a skirt and drawn over the shoulder. Many people in India wear one.",
+   "kind": "object",
+   "shows": [
+    "clothes",
+    "India",
+    "celebrations",
+    "culture"
+   ],
+   "parts": [
+    "halo",
+    "inside",
+    "skirt",
+    "sleeves",
+    "neck",
+    "blouse",
+    "drape"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "b5d4f9fd37cd6a6b.svg",
+     "width": 462,
+     "height": 828
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/sari"
+   },
+   "named": "sari"
+  },
+  {
    "id": "saturn-drawing",
    "words": [
     "saturn",
@@ -43860,6 +45376,46 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/seal"
    }
+  },
+  {
+   "id": "seed-drawing",
+   "words": [
+    "seed",
+    "seeds",
+    "sunflower seeds",
+    "sunflower seed"
+   ],
+   "emoji": [],
+   "subject": "three striped sunflower seeds",
+   "lesson": {
+    "category": "nature",
+    "clue": "you plant it and a flower grows",
+    "stand_in": "🌱"
+   },
+   "about": "Plant one, give it water, and a sunflower grows.",
+   "kind": "object",
+   "shows": [
+    "plants",
+    "life cycle",
+    "growing",
+    "letter S"
+   ],
+   "parts": [
+    "halo",
+    "seed"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "4bf3d6096ee91fb1.svg",
+     "width": 732,
+     "height": 557
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/seed"
+   },
+   "named": "sunflower seeds"
   },
   {
    "id": "seedling-drawing",
@@ -45238,6 +46794,56 @@
    }
   },
   {
+   "id": "siren-drawing",
+   "words": [
+    "siren",
+    "police light",
+    "emergency light",
+    "flashing light"
+   ],
+   "emoji": [
+    "🚨"
+   ],
+   "subject": "a red flashing emergency light",
+   "lesson": {
+    "category": "thing",
+    "clue": "it flashes on top of a fire truck",
+    "stand_in": "🚨"
+   },
+   "about": "It flashes on a fire truck, an ambulance or a police car so people move out of the way.",
+   "kind": "object",
+   "shows": [
+    "community helpers",
+    "safety",
+    "fire truck",
+    "police car"
+   ],
+   "parts": [
+    "halo",
+    "rays",
+    "base",
+    "dome"
+   ],
+   "moves": "it flashes",
+   "forms": {
+    "drawing": {
+     "file": "61cc86a6b01e949e.svg",
+     "width": 792,
+     "height": 685
+    },
+    "moving": {
+     "file": "6ef3f950d9011cfb.svg",
+     "width": 792,
+     "height": 685
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/siren"
+   },
+   "named": "siren light"
+  },
+  {
    "id": "sit-still-drawing",
    "words": [
     "sitting still",
@@ -45644,6 +47250,55 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/slide"
    }
+  },
+  {
+   "id": "smoke-alarm-drawing",
+   "words": [
+    "smoke alarm",
+    "smoke detector",
+    "fire alarm"
+   ],
+   "emoji": [],
+   "subject": "a round white smoke alarm with a red light, beeping",
+   "lesson": {
+    "category": "home",
+    "clue": "it beeps when there is a fire",
+    "stand_in": "🔔"
+   },
+   "about": "It smells smoke and beeps loudly, so people know to get out.",
+   "kind": "object",
+   "shows": [
+    "fire safety",
+    "home",
+    "safety",
+    "sounds"
+   ],
+   "parts": [
+    "halo",
+    "sound",
+    "base",
+    "shell",
+    "button",
+    "light"
+   ],
+   "moves": "its red light flashes and the sound comes out",
+   "forms": {
+    "drawing": {
+     "file": "2ec6e914ac7addc6.svg",
+     "width": 949,
+     "height": 585
+    },
+    "moving": {
+     "file": "527a159096a279bc.svg",
+     "width": 949,
+     "height": 585
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/smoke-alarm"
+   },
+   "named": "smoke detector"
   },
   {
    "id": "snail-drawing",
@@ -46460,6 +48115,47 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/soccer-ball"
    }
+  },
+  {
+   "id": "soccer-goal-drawing",
+   "words": [
+    "goal",
+    "soccer goal",
+    "goal net"
+   ],
+   "emoji": [],
+   "subject": "a white soccer goal with a net",
+   "lesson": {
+    "category": "play",
+    "clue": "you kick the ball into it to score",
+    "stand_in": "⚽"
+   },
+   "about": "You kick the ball into it to score.",
+   "kind": "object",
+   "shows": [
+    "sports",
+    "soccer",
+    "rectangle"
+   ],
+   "parts": [
+    "halo",
+    "net",
+    "grass",
+    "frame",
+    "posts"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "3f25c4c084cad639.svg",
+     "width": 931,
+     "height": 489
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/soccer-goal"
+   },
+   "named": "soccer goal"
   },
   {
    "id": "sock-drawing",
@@ -47841,6 +49537,93 @@
    }
   },
   {
+   "id": "stilt-house-drawing",
+   "words": [
+    "stilt house",
+    "house on stilts"
+   ],
+   "emoji": [],
+   "subject": "a wooden house on tall legs above the water",
+   "lesson": {
+    "category": "places",
+    "clue": "its long legs keep it above the water",
+    "stand_in": "🛖"
+   },
+   "about": "Its long legs keep it dry when the water rises.",
+   "kind": "building",
+   "shows": [
+    "homes",
+    "water",
+    "rainy places",
+    "climate"
+   ],
+   "parts": [
+    "halo",
+    "water",
+    "legs",
+    "floor",
+    "walls",
+    "roof",
+    "windows",
+    "door",
+    "ladder"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "137905f2533e4d91.svg",
+     "width": 876,
+     "height": 845
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/stilt-house"
+   },
+   "named": "stilt house"
+  },
+  {
+   "id": "stop-paddle-drawing",
+   "words": [
+    "stop paddle",
+    "crossing guard sign",
+    "hand held stop sign",
+    "lollipop sign"
+   ],
+   "emoji": [],
+   "subject": "a stop sign on a short wooden handle, held by a crossing guard",
+   "lesson": {
+    "category": "thing",
+    "clue": "a crossing guard holds it up to make cars wait",
+    "stand_in": "🛑"
+   },
+   "about": "A crossing guard holds it up so cars wait while children cross.",
+   "kind": "object",
+   "shows": [
+    "community helpers",
+    "crossing guard",
+    "road safety",
+    "octagon"
+   ],
+   "parts": [
+    "halo",
+    "handle",
+    "sign",
+    "screws"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "385e56e99df838ce.svg",
+     "width": 485,
+     "height": 790
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/stop-paddle"
+   },
+   "named": "stop sign paddle"
+  },
+  {
    "id": "stop-sign-drawing",
    "words": [
     "stop sign"
@@ -48109,6 +49892,49 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/strawberry"
    }
+  },
+  {
+   "id": "street-light-drawing",
+   "words": [
+    "street light",
+    "streetlight",
+    "lamp post",
+    "street lamp"
+   ],
+   "emoji": [],
+   "subject": "a tall street light, shining",
+   "lesson": {
+    "category": "place",
+    "clue": "it stands by the road and shines at night",
+    "stand_in": "💡"
+   },
+   "about": "It lights the road and the sidewalk at night.",
+   "kind": "object",
+   "shows": [
+    "town",
+    "safety",
+    "light",
+    "night"
+   ],
+   "parts": [
+    "halo",
+    "base",
+    "post",
+    "light",
+    "lantern"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "d9b28a6af2888d0b.svg",
+     "width": 227,
+     "height": 845
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/street-light"
+   },
+   "named": "street lamp"
   },
   {
    "id": "submarine-drawing",
@@ -48867,6 +50693,47 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Surprised girl"
+  },
+  {
+   "id": "sushi-drawing",
+   "words": [
+    "sushi"
+   ],
+   "emoji": [
+    "🍣"
+   ],
+   "subject": "three pieces of sushi on a wooden board",
+   "lesson": {
+    "category": "food",
+    "clue": "it is rice with fish or vegetables rolled up",
+    "stand_in": "🍣"
+   },
+   "about": "Rice with fish or vegetables. It comes from Japan.",
+   "kind": "food",
+   "shows": [
+    "food",
+    "Japan",
+    "culture"
+   ],
+   "parts": [
+    "halo",
+    "board",
+    "rolls",
+    "rice",
+    "fish"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8e47857a53df48db.svg",
+     "width": 1014,
+     "height": 456
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/sushi"
+   },
+   "named": "sushi"
   },
   {
    "id": "swim-drawing",
@@ -51892,6 +53759,48 @@
    }
   },
   {
+   "id": "tote-bag-drawing",
+   "words": [
+    "tote bag",
+    "cloth bag",
+    "shopping bag",
+    "reusable bag"
+   ],
+   "emoji": [],
+   "subject": "a cloth shopping bag with a green leaf on it",
+   "lesson": {
+    "category": "thing",
+    "clue": "it is made of cloth and you carry your shopping in it again and again",
+    "stand_in": "🛍"
+   },
+   "about": "You can use it again and again, so less is thrown away.",
+   "kind": "object",
+   "shows": [
+    "reuse",
+    "shopping",
+    "taking care of the earth"
+   ],
+   "parts": [
+    "halo",
+    "handles",
+    "inside",
+    "bag",
+    "leaf"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "5c0343ad9951454b.svg",
+     "width": 620,
+     "height": 916
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/tote-bag"
+   },
+   "named": "reusable tote bag"
+  },
+  {
    "id": "tractor-drawing",
    "words": [
     "tractor"
@@ -54514,6 +56423,91 @@
    "named": "Man walking"
   },
   {
+   "id": "warning-sign-drawing",
+   "words": [
+    "warning sign",
+    "danger sign",
+    "caution sign"
+   ],
+   "emoji": [
+    "⚠"
+   ],
+   "subject": "a yellow warning triangle with an exclamation mark",
+   "lesson": {
+    "category": "place",
+    "clue": "it tells you to look out",
+    "stand_in": "⚠"
+   },
+   "about": "It tells people to look out because something near can hurt them.",
+   "kind": "sign",
+   "shows": [
+    "safety signs",
+    "triangle",
+    "signs and symbols",
+    "danger"
+   ],
+   "parts": [
+    "halo",
+    "sign"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "015cec6ecf8f40b4.svg",
+     "width": 586,
+     "height": 532
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/warning-sign"
+   },
+   "named": "warning sign"
+  },
+  {
+   "id": "wash-tub-drawing",
+   "words": [
+    "wash tub",
+    "washtub",
+    "washboard"
+   ],
+   "emoji": [],
+   "subject": "a metal tub of soapy water with a washboard",
+   "lesson": {
+    "category": "home",
+    "clue": "long ago, people washed clothes in it by hand",
+    "stand_in": "🧺"
+   },
+   "about": "Long ago, people rubbed clothes on the bumpy board to wash them by hand.",
+   "kind": "object",
+   "shows": [
+    "long ago",
+    "then and now",
+    "home",
+    "chores"
+   ],
+   "parts": [
+    "halo",
+    "tub",
+    "water",
+    "board",
+    "suds",
+    "rim",
+    "handles"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "88629fd820384b0d.svg",
+     "width": 914,
+     "height": 757
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/wash-tub"
+   },
+   "named": "washboard and tub"
+  },
+  {
    "id": "washing-machine-drawing",
    "words": [
     "washing machine",
@@ -55167,6 +57161,58 @@
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/web"
    }
+  },
+  {
+   "id": "well-drawing",
+   "words": [
+    "well",
+    "water well",
+    "wishing well"
+   ],
+   "emoji": [],
+   "subject": "a stone well with a little roof and a bucket on a rope",
+   "lesson": {
+    "category": "places",
+    "clue": "long ago, people pulled up a bucket of water from it",
+    "stand_in": "🪣"
+   },
+   "about": "Long ago, people pulled up water from deep in the ground.",
+   "kind": "place",
+   "shows": [
+    "long ago",
+    "then and now",
+    "water",
+    "rhymes with bell"
+   ],
+   "parts": [
+    "halo",
+    "posts",
+    "hole",
+    "water",
+    "roller",
+    "bucket",
+    "stones",
+    "rim",
+    "roof"
+   ],
+   "moves": "the bucket comes up from the water",
+   "forms": {
+    "drawing": {
+     "file": "d98e0e07d5add6eb.svg",
+     "width": 647,
+     "height": 839
+    },
+    "moving": {
+     "file": "cd36ce065d913fd7.svg",
+     "width": 669,
+     "height": 839
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/well"
+   },
+   "named": "water well"
   },
   {
    "id": "whale-drawing",
@@ -57180,6 +59226,44 @@
    "named": "Hard hat"
   },
   {
+   "id": "yield-sign-drawing",
+   "words": [
+    "yield sign",
+    "give way sign"
+   ],
+   "emoji": [],
+   "subject": "a red and white yield sign, a triangle that points down",
+   "lesson": {
+    "category": "place",
+    "clue": "it tells drivers to let others go first",
+    "stand_in": "🔻"
+   },
+   "about": "Three equal sides with one corner at the bottom. It tells drivers to let others go first.",
+   "kind": "sign",
+   "shows": [
+    "road safety",
+    "triangle",
+    "signs and symbols"
+   ],
+   "parts": [
+    "halo",
+    "post",
+    "sign"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "1780142bb1b54bea.svg",
+     "width": 407,
+     "height": 704
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/yield-sign"
+   },
+   "named": "yield sign"
+  },
+  {
    "id": "yo-yo-drawing",
    "words": [
     "yo-yo",
@@ -57332,6 +59416,52 @@
     "spec": "my-tutoring-app/qa/drawings/people"
    },
    "named": "Girl licking lips"
+  },
+  {
+   "id": "yurt-drawing",
+   "words": [
+    "yurt",
+    "ger",
+    "round tent house"
+   ],
+   "emoji": [],
+   "subject": "a round white felt home with a wooden door",
+   "lesson": {
+    "category": "places",
+    "clue": "it is a round house you can fold up and move",
+    "stand_in": "⛺"
+   },
+   "about": "People on wide, windy grasslands can take it down and move it.",
+   "kind": "building",
+   "shows": [
+    "homes",
+    "grassland",
+    "windy places",
+    "climate",
+    "circle"
+   ],
+   "parts": [
+    "halo",
+    "grass",
+    "wall",
+    "ropes",
+    "band",
+    "door",
+    "roof",
+    "ring"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "c2916a0c457e1100.svg",
+     "width": 1114,
+     "height": 797
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/yurt"
+   },
+   "named": "yurt"
   },
   {
    "id": "zebra-drawing",

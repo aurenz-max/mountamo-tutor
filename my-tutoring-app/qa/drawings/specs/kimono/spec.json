@@ -1,0 +1,24 @@
+{
+ "id": "kimono",
+ "words": [
+  "kimono",
+  "robe"
+ ],
+ "emoji": [
+  "👘"
+ ],
+ "kind": "object",
+ "subject": "a blue kimono with flowers and a wide red sash",
+ "about": "A long robe with wide sleeves. Many people in Japan wear one on special days.",
+ "shows": [
+  "clothes",
+  "Japan",
+  "celebrations",
+  "culture"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "it is long, with very wide sleeves and a big sash",
+  "stand_in": "👘"
+ }
+}

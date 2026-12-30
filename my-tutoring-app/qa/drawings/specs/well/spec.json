@@ -1,0 +1,24 @@
+{
+ "id": "well",
+ "words": [
+  "well",
+  "water well",
+  "wishing well"
+ ],
+ "emoji": [],
+ "kind": "place",
+ "subject": "a stone well with a little roof and a bucket on a rope",
+ "about": "Long ago, people pulled up water from deep in the ground.",
+ "shows": [
+  "long ago",
+  "then and now",
+  "water",
+  "rhymes with bell"
+ ],
+ "moves": "the bucket comes up from the water",
+ "lesson": {
+  "category": "places",
+  "clue": "long ago, people pulled up a bucket of water from it",
+  "stand_in": "🪣"
+ }
+}

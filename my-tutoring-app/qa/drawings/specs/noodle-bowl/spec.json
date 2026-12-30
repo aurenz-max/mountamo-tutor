@@ -1,0 +1,26 @@
+{
+ "id": "noodle-bowl",
+ "words": [
+  "noodles",
+  "bowl of noodles",
+  "noodle soup",
+  "ramen"
+ ],
+ "emoji": [
+  "🍜"
+ ],
+ "kind": "food",
+ "subject": "a bowl of noodle soup with an egg and chopsticks",
+ "about": "Long noodles in hot soup. You can eat them with chopsticks.",
+ "shows": [
+  "food",
+  "Asia",
+  "culture",
+  "letter N"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "they are long and soft, in hot soup, and you can eat them with chopsticks",
+  "stand_in": "🍜"
+ }
+}

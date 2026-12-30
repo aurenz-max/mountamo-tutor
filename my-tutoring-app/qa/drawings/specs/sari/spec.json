@@ -1,0 +1,24 @@
+{
+ "id": "sari",
+ "words": [
+  "sari",
+  "saree"
+ ],
+ "emoji": [
+  "🥻"
+ ],
+ "kind": "object",
+ "subject": "a green sari with gold edges, draped over one shoulder",
+ "about": "One very long cloth, wrapped into a skirt and drawn over the shoulder. Many people in India wear one.",
+ "shows": [
+  "clothes",
+  "India",
+  "celebrations",
+  "culture"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "it is one long cloth wrapped round and over the shoulder",
+  "stand_in": "🥻"
+ }
+}

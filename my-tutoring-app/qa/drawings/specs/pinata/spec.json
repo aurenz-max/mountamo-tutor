@@ -1,0 +1,26 @@
+{
+ "id": "pinata",
+ "words": [
+  "pinata",
+  "piñata"
+ ],
+ "emoji": [
+  "🪅"
+ ],
+ "kind": "object",
+ "subject": "a striped donkey piñata hanging from a rope",
+ "about": "It is full of candy. Children take turns to break it open at a party.",
+ "shows": [
+  "celebrations",
+  "birthday",
+  "party",
+  "culture",
+  "Mexico"
+ ],
+ "moves": "it swings",
+ "lesson": {
+  "category": "celebration",
+  "clue": "it is full of candy and you break it open at a party",
+  "stand_in": "🪅"
+ }
+}

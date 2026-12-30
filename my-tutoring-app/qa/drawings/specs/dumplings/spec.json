@@ -1,0 +1,25 @@
+{
+ "id": "dumplings",
+ "words": [
+  "dumplings",
+  "dumpling",
+  "potstickers"
+ ],
+ "emoji": [
+  "🥟"
+ ],
+ "kind": "food",
+ "subject": "three folded dumplings on a blue plate",
+ "about": "Soft dough folded round meat or vegetables. Many people in China eat them.",
+ "shows": [
+  "food",
+  "China",
+  "Lunar New Year",
+  "culture"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is soft dough folded round a filling",
+  "stand_in": "🥟"
+ }
+}

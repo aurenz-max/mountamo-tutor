@@ -1,0 +1,24 @@
+{
+ "id": "christmas-tree",
+ "words": [
+  "christmas tree"
+ ],
+ "emoji": [
+  "🎄"
+ ],
+ "kind": "object",
+ "subject": "a decorated Christmas tree with lights and a star on top",
+ "about": "Families who keep Christmas put lights and ornaments on it in December.",
+ "shows": [
+  "celebrations",
+  "Christmas",
+  "December",
+  "winter"
+ ],
+ "moves": "its lights twinkle",
+ "lesson": {
+  "category": "celebration",
+  "clue": "it has lights, ornaments and a star on top",
+  "stand_in": "🎄"
+ }
+}

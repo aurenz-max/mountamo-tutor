@@ -1,0 +1,23 @@
+{
+ "id": "gavel",
+ "words": [
+  "gavel",
+  "judge hammer"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a judge's wooden gavel and its round block",
+ "about": "A judge taps it on the block so people in the room listen.",
+ "shows": [
+  "community helpers",
+  "judge",
+  "rules and laws",
+  "leaders"
+ ],
+ "moves": "it taps the block",
+ "lesson": {
+  "category": "thing",
+  "clue": "a judge taps it to make the room quiet",
+  "stand_in": "🔨"
+ }
+}
