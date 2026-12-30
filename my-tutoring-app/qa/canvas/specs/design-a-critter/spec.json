@@ -18,10 +18,7 @@
     "2026-12-24: New look: fur, feathers, scales, feet and mouths have real texture, the food is library drawings, and the four places are lit. Only the drawing changed; the task, sizes and touch areas are the same."
  ],
  "serves": {
-  "grades": [
-   "1",
-   "2"
-  ],
+  "grades": ["K", "1", "2"],
   "subject": "SCIENCE",
   "action": [
    "build",

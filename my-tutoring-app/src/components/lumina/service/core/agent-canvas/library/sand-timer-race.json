@@ -10,7 +10,7 @@
   "grades": [
    "K"
   ],
-  "summary": "The child flips sand timers to time animals and a tower-builder, then shows which was done first, which took longer, or how many timers a long walk needed."
+  "summary": "The child flips sand timers to time animals and a tower-builder, predicts whether one will finish before the sand runs out, then shows which was done first, which took longer, or how many timers a long walk needed."
  },
  "request": {
   "topic": "Timing activities with a sand timer",

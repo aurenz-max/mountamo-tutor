@@ -203,9 +203,7 @@
   "subject": "SCIENCE",
   "action": ["experiment"],
   "mechanism": "materials block light differently",
-  "grades": [
-   "1"
-  ],
+  "grades": ["K", "1"],
   "summary": "The learner puts a material in a beam of light to make a dark, faint or no shadow on the wall, which shows that materials block all, some or almost none of the light."
  }
 }
