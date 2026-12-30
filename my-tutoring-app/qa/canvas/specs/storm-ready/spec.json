@@ -1,0 +1,247 @@
+{
+ "id": "storm-ready",
+ "title": "Storm Ready",
+ "request": {
+  "topic": "Weather safety and simple weather predictions",
+  "grade": "kindergarten",
+  "objective": "Predict the weather from the sky and choose the safe thing to do."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-01-H); written by Claude Code, no model call",
+ "program": "../../programs/what-helps.tsx",
+ "polish": [
+  "One idea: the sky tells what is coming, so you can get safe. First read the sky, then pick the safe action; the frog in a pool under lightning, the dog beside rising water.",
+  "Standing under a tree in a thunderstorm is the tempting wrong choice.",
+  "The world answers what it is given: help changes it, anything else just sits there. No tick, no words.",
+  "A tap says a thing's name. Later problems have more things than worlds, so the last one cannot be got by leaving."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "predict",
+   "choose"
+  ],
+  "mechanism": "read the sky, then choose the safe action",
+  "summary": "Look at a dark towering sky, a grey icy sky and a clear sky and predict a thunderstorm, snow or sunshine; then choose the safe action: go inside when there is lightning, up to high ground when water rises, into the shade in great heat. Weather safety and basic weather predictions."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "What Is Coming?",
+    "worlds": [
+     "skyDark",
+     "skyClear"
+    ],
+    "things": [
+     "sunny",
+     "storm"
+    ]
+   },
+   "ask": "Look at each sky. What weather is coming?",
+   "goal": "Thunderstorm under the dark clouds, a sunny day under the clear sky.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#storm",
+     "to": "#skyDark"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#skyClear"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#skyDark"
+    },
+    {
+     "do": "drag",
+     "target": "#storm",
+     "to": "#skyClear"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Get Safe",
+    "worlds": [
+     "pool",
+     "blazing"
+    ],
+    "things": [
+     "tree",
+     "house",
+     "shade"
+    ]
+   },
+   "ask": "Lightning is flashing over the pool. It is very hot in the sand. What is safe?",
+   "goal": "Go inside for the lightning, sit in the shade for the heat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#house",
+     "to": "#pool"
+    },
+    {
+     "do": "drag",
+     "target": "#shade",
+     "to": "#blazing"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tree",
+     "to": "#pool"
+    },
+    {
+     "do": "drag",
+     "target": "#shade",
+     "to": "#blazing"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Is Coming?",
+    "worlds": [
+     "skyCold",
+     "skyDark"
+    ],
+    "things": [
+     "storm",
+     "sunny",
+     "snow"
+    ],
+    "say": "skyCold",
+    "choices": [
+     "storm",
+     "sunny",
+     "snow"
+    ],
+    "wrong": [
+     {
+      "says": "a thunderstorm",
+      "because": "thinks every cloudy sky brings a thunderstorm"
+     }
+    ]
+   },
+   "ask": "The pond is ice and the sky is grey. Is a thunderstorm, a sunny day or snow coming? Finish both skies.",
+   "goal": "Snow under the cold grey sky, thunderstorm under the dark clouds.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#snow",
+     "to": "#skyCold"
+    },
+    {
+     "do": "drag",
+     "target": "#storm",
+     "to": "#skyDark"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#skyCold"
+    },
+    {
+     "do": "drag",
+     "target": "#storm",
+     "to": "#skyDark"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Get Safe",
+    "worlds": [
+     "flood",
+     "pool",
+     "blazing"
+    ],
+    "things": [
+     "swim",
+     "hill",
+     "shade",
+     "tree",
+     "house"
+    ]
+   },
+   "ask": "Water is rising by Dog. What is the safe thing to do in each place?",
+   "goal": "High hill for rising water, inside the house for lightning, shade for great heat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hill",
+     "to": "#flood"
+    },
+    {
+     "do": "drag",
+     "target": "#house",
+     "to": "#pool"
+    },
+    {
+     "do": "drag",
+     "target": "#shade",
+     "to": "#blazing"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#swim",
+     "to": "#flood"
+    },
+    {
+     "do": "drag",
+     "target": "#tree",
+     "to": "#pool"
+    },
+    {
+     "do": "drag",
+     "target": "#shade",
+     "to": "#blazing"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}
