@@ -20,7 +20,7 @@ import { Type, type Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../aiClient';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
 import { CANVAS_PILOT } from './library/pilot';
-import awaitingJudge from './library/awaitingJudge.json';
+import awaitingJudge from './awaitingJudge.json';
 import { heldCanvasIds } from './pilotVotes';
 import { knownMisconceptions } from '../../misconceptions/registry';
 
@@ -95,7 +95,7 @@ export const isPreschoolLesson = (gradeLevel?: string | null, objectives?: Reado
  * less those voted down and not fixed since (`heldCanvasIds`). USER 2026-12-29: a missing vote never keeps a canvas from
  * a lesson; more checks belong where a canvas is made. Only the pilot student is asked to vote.
  *
- * `library/awaitingJudge.json` lists new canvases the independent judge has not passed yet (USER 2026-12-30: "run our
+ * `awaitingJudge.json` lists new canvases the independent judge has not passed yet (USER 2026-12-30: "run our
  * independent judge on them to make sure they work good"). They stay out until it does: delete an id to let one in.
  */
 export function canvasPool(_studentId?: string | null): Array<{ entry: CanvasLibraryEntry; pilot: boolean }> {
