@@ -1,0 +1,137 @@
+{
+  "id": "days-from-now",
+  "title": "Days From Now",
+  "request": {
+    "topic": "Counting days ahead",
+    "grade": "kindergarten",
+    "objective": "Count forward up to 7 days from any given day."
+  },
+  "from": "k-audit 2026-12-30, night build (TIME001-02-D)",
+  "program": "../../programs/class-calendar.tsx",
+  "polish": [
+    "One new idea: the day you stand on is not a hop, so counting starts on the next day.",
+    "The child chooses the day first and the frog hops to wherever the pad is, so the hops can be counted to test it.",
+    "The miss counts the starting day as one and stops a day short.",
+    "1 stays in a week, 2 turns into the next week, 3 is a whole week and lands on the same weekday, 4 starts late in the month."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "place"
+    ],
+    "mechanism": "one hop is one day later",
+    "summary": "The child counts forward up to 7 days from a given day on a calendar, into the next week when it needs to, puts a lily pad on that day and sees the frog hop there day by day, which shows counting days ahead from any day."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "ahead",
+        "first": 0,
+        "days": 30,
+        "from": 1,
+        "to": 14,
+        "start": 2,
+        "count": 3
+      },
+      "ask": "The frog will hop 3 days ahead. Put the lily pad on the day it lands on.",
+      "goal": "The lily pad is on Thursday the 5th.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pad",
+          "to": "#day-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pad",
+          "to": "#day-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "ahead",
+        "first": 0,
+        "days": 30,
+        "from": 1,
+        "to": 14,
+        "start": 6,
+        "count": 4
+      },
+      "ask": "Now 4 days ahead, into the next week. Where does the lily pad go?",
+      "goal": "The lily pad is on Tuesday the 10th.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pad",
+          "to": "#day-10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pad",
+          "to": "#day-9"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "ahead",
+        "first": 3,
+        "days": 30,
+        "from": 5,
+        "to": 18,
+        "start": 8,
+        "count": 7
+      },
+      "ask": "The frog hops 7 days ahead. Put the lily pad where it lands.",
+      "goal": "The lily pad is on Wednesday the 15th, one week later.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pad",
+          "to": "#day-15"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pad",
+          "to": "#day-14"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "ahead",
+        "first": 5,
+        "days": 31,
+        "start": 16,
+        "count": 6
+      },
+      "ask": "Find the frog. Where will it be in 6 days? Put the lily pad there.",
+      "goal": "The lily pad is on Friday the 22nd.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pad",
+          "to": "#day-22"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pad",
+          "to": "#day-21"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,685 @@
+{
+  "id": "city-suburb-country",
+  "title": "City, Suburb, Country",
+  "request": {
+    "topic": "Places where people live",
+    "grade": "kindergarten",
+    "objective": "Compare urban, suburban and rural places and the homes found in them."
+  },
+  "from": "k-audit 2026-12-30, night build (SS003-02-E)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: how close together people live changes the homes and what is around them.",
+    "Homes first (two places), then what is around them, then all three.",
+    "Things found everywhere, like cars and trees, are left out, because they would not sort.",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "homes and land fit how many people live there",
+    "summary": "The child puts homes, rides and sights where they belong, in the city with tall buildings, the suburb with houses and yards, or the country with farms, which shows comparing living environments and the homes in each."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "City, Suburb, Country",
+        "places": [
+          {
+            "id": "city",
+            "label": "City",
+            "say": "the city",
+            "bg": "street",
+            "pics": [
+              [
+                "🏢",
+                -46,
+                42,
+                74
+              ],
+              [
+                "🏢",
+                4,
+                40,
+                82
+              ],
+              [
+                "🏢",
+                52,
+                44,
+                70
+              ]
+            ]
+          },
+          {
+            "id": "country",
+            "label": "Country",
+            "say": "the country, with farms",
+            "bg": "field",
+            "pics": [
+              [
+                "🚜",
+                -34,
+                52,
+                56
+              ],
+              [
+                "🐄",
+                40,
+                58,
+                50
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "tower",
+            "say": "a tall building with many homes",
+            "pics": [
+              [
+                "🏢",
+                52,
+                42,
+                74
+              ]
+            ],
+            "fits": "city"
+          },
+          {
+            "id": "barn",
+            "say": "a farm house far from other houses",
+            "pics": [
+              [
+                "🏠",
+                78,
+                44,
+                40
+              ],
+              [
+                "🌾",
+                28,
+                50,
+                44
+              ]
+            ],
+            "fits": "country"
+          },
+          {
+            "id": "train",
+            "say": "a train with a stop on every corner",
+            "pics": [
+              [
+                "🚃",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "city"
+          },
+          {
+            "id": "field",
+            "say": "a big field with a cow",
+            "pics": [
+              [
+                "🐄",
+                52,
+                48,
+                60
+              ]
+            ],
+            "fits": "country"
+          }
+        ]
+      },
+      "ask": "Many people live close together in a city. Few live in the country. Sort.",
+      "goal": "The tall building and the train are in the city; the farm house and the field are in the country.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tower",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#barn",
+          "to": "#in-country"
+        },
+        {
+          "do": "drag",
+          "target": "#train",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#field",
+          "to": "#in-country"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tower",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#barn",
+          "to": "#in-country"
+        },
+        {
+          "do": "drag",
+          "target": "#train",
+          "to": "#in-country"
+        },
+        {
+          "do": "drag",
+          "target": "#field",
+          "to": "#in-country"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "City, Suburb, Country",
+        "places": [
+          {
+            "id": "city",
+            "label": "City",
+            "say": "the city",
+            "bg": "street",
+            "pics": [
+              [
+                "🏢",
+                -46,
+                42,
+                74
+              ],
+              [
+                "🏢",
+                4,
+                40,
+                82
+              ],
+              [
+                "🏢",
+                52,
+                44,
+                70
+              ]
+            ]
+          },
+          {
+            "id": "suburb",
+            "label": "Suburb",
+            "say": "a suburb, with houses and yards",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                -48,
+                52,
+                62
+              ],
+              [
+                "🏠",
+                34,
+                52,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "country",
+            "label": "Country",
+            "say": "the country, with farms",
+            "bg": "field",
+            "pics": [
+              [
+                "🚜",
+                -34,
+                52,
+                56
+              ],
+              [
+                "🐄",
+                40,
+                58,
+                50
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "yard",
+            "say": "houses side by side, each with a yard",
+            "pics": [
+              [
+                "🏠",
+                28,
+                36,
+                44
+              ],
+              [
+                "🏠",
+                76,
+                36,
+                44
+              ],
+              [
+                "🛝",
+                52,
+                64,
+                30
+              ]
+            ],
+            "fits": "suburb"
+          },
+          {
+            "id": "flat",
+            "say": "a home high up in a tall building",
+            "pics": [
+              [
+                "🏢",
+                52,
+                42,
+                76
+              ]
+            ],
+            "fits": "city"
+          },
+          {
+            "id": "farmhome",
+            "say": "a house beside the corn",
+            "pics": [
+              [
+                "🏠",
+                34,
+                46,
+                46
+              ],
+              [
+                "🌽",
+                80,
+                50,
+                36
+              ]
+            ],
+            "fits": "country"
+          },
+          {
+            "id": "taxi",
+            "say": "taxis on a busy street",
+            "pics": [
+              [
+                "🚕",
+                30,
+                54,
+                42
+              ],
+              [
+                "🚕",
+                76,
+                58,
+                42
+              ]
+            ],
+            "fits": "city"
+          },
+          {
+            "id": "hens",
+            "say": "hens and a tractor",
+            "pics": [
+              [
+                "🐔",
+                28,
+                54,
+                36
+              ],
+              [
+                "🚜",
+                72,
+                48,
+                52
+              ]
+            ],
+            "fits": "country"
+          }
+        ]
+      },
+      "ask": "A suburb is near the city, with houses and yards. Where does each go?",
+      "goal": "The yard house is in the suburb; the tall home and taxis in the city; the corn house and hens in the country.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yard",
+          "to": "#in-suburb"
+        },
+        {
+          "do": "drag",
+          "target": "#flat",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#farmhome",
+          "to": "#in-country"
+        },
+        {
+          "do": "drag",
+          "target": "#taxi",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#hens",
+          "to": "#in-country"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yard",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#flat",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#farmhome",
+          "to": "#in-country"
+        },
+        {
+          "do": "drag",
+          "target": "#taxi",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#hens",
+          "to": "#in-country"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "City, Suburb, Country",
+        "places": [
+          {
+            "id": "city",
+            "label": "City",
+            "say": "the city",
+            "bg": "street",
+            "pics": [
+              [
+                "🏢",
+                -46,
+                42,
+                74
+              ],
+              [
+                "🏢",
+                4,
+                40,
+                82
+              ],
+              [
+                "🏢",
+                52,
+                44,
+                70
+              ]
+            ]
+          },
+          {
+            "id": "suburb",
+            "label": "Suburb",
+            "say": "a suburb, with houses and yards",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                -48,
+                52,
+                62
+              ],
+              [
+                "🏠",
+                34,
+                52,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "country",
+            "label": "Country",
+            "say": "the country, with farms",
+            "bg": "field",
+            "pics": [
+              [
+                "🚜",
+                -34,
+                52,
+                56
+              ],
+              [
+                "🐄",
+                40,
+                58,
+                50
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "lift",
+            "say": "an elevator up to a home in the sky",
+            "pics": [
+              [
+                "🏢",
+                28,
+                44,
+                58
+              ],
+              [
+                "🛗",
+                78,
+                48,
+                44
+              ]
+            ],
+            "fits": "city"
+          },
+          {
+            "id": "row",
+            "say": "houses in a row, each with its own lawn",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                22,
+                44,
+                38
+              ],
+              [
+                "🏠",
+                52,
+                44,
+                38
+              ],
+              [
+                "🏠",
+                82,
+                44,
+                38
+              ]
+            ],
+            "fits": "suburb"
+          },
+          {
+            "id": "horse",
+            "say": "horses in a wide field",
+            "pics": [
+              [
+                "🐎",
+                34,
+                48,
+                46
+              ],
+              [
+                "🐎",
+                78,
+                54,
+                38
+              ]
+            ],
+            "fits": "country"
+          },
+          {
+            "id": "bike",
+            "say": "kids riding bikes past houses with yards",
+            "pics": [
+              [
+                "🏠",
+                24,
+                34,
+                40
+              ],
+              [
+                "🏠",
+                80,
+                34,
+                40
+              ],
+              [
+                "🚲",
+                52,
+                62,
+                40
+              ]
+            ],
+            "fits": "suburb"
+          },
+          {
+            "id": "silo",
+            "say": "wheat as far as you can see",
+            "pics": [
+              [
+                "🌾",
+                30,
+                46,
+                48
+              ],
+              [
+                "🌾",
+                76,
+                46,
+                48
+              ]
+            ],
+            "fits": "country"
+          },
+          {
+            "id": "sky",
+            "say": "tall buildings lit up at night",
+            "bg": "night",
+            "pics": [
+              [
+                "🏢",
+                28,
+                46,
+                58
+              ],
+              [
+                "🏢",
+                76,
+                42,
+                66
+              ]
+            ],
+            "fits": "city"
+          }
+        ]
+      },
+      "ask": "Listen to who lives where. City, suburb or country?",
+      "goal": "The elevator and the lights: city; the row with lawns and the bike ride: suburb; horses and wheat: country.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#row",
+          "to": "#in-suburb"
+        },
+        {
+          "do": "drag",
+          "target": "#horse",
+          "to": "#in-country",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#bike",
+          "to": "#in-suburb"
+        },
+        {
+          "do": "drag",
+          "target": "#silo",
+          "to": "#in-country"
+        },
+        {
+          "do": "drag",
+          "target": "#sky",
+          "to": "#in-city"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lift",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#row",
+          "to": "#in-suburb"
+        },
+        {
+          "do": "drag",
+          "target": "#horse",
+          "to": "#in-country"
+        },
+        {
+          "do": "drag",
+          "target": "#bike",
+          "to": "#in-country"
+        },
+        {
+          "do": "drag",
+          "target": "#silo",
+          "to": "#in-country"
+        },
+        {
+          "do": "drag",
+          "target": "#sky",
+          "to": "#in-city"
+        }
+      ]
+    }
+  ]
+}

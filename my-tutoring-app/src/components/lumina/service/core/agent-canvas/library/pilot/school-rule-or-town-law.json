@@ -1,0 +1,717 @@
+{
+ "id": "school-rule-or-town-law",
+ "title": "School Rule or Town Law?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "a rule is for one place, a law is for everyone",
+  "summary": "The child sorts real rules by where they belong: the classroom (raise your hand, put the crayons away) or the whole town (stop at the red light, pay before you take it home), which shows telling classroom rules from community laws."
+ },
+ "request": {
+  "topic": "Rules and laws",
+  "grade": "kindergarten",
+  "objective": "Tell classroom rules from community laws with real examples."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "School Rule or Town Law?",
+    "places": [
+     {
+      "id": "school",
+      "label": "School",
+      "say": "a rule at school",
+      "bg": "grass",
+      "pics": [
+       [
+        "🏫",
+        0,
+        44,
+        84
+       ]
+      ]
+     },
+     {
+      "id": "town",
+      "label": "Town",
+      "say": "a law for the whole town",
+      "bg": "street",
+      "pics": [
+       [
+        "🏢",
+        -70,
+        42,
+        70
+       ],
+       [
+        "🚓",
+        20,
+        62,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "hand",
+      "say": "raise your hand to talk",
+      "pics": [
+       [
+        "🙋",
+        52,
+        44,
+        66
+       ]
+      ],
+      "fits": "school"
+     },
+     {
+      "id": "red",
+      "say": "cars stop at a red light",
+      "pics": [
+       [
+        "🚦",
+        26,
+        38,
+        56
+       ],
+       [
+        "🚗",
+        72,
+        58,
+        46
+       ]
+      ],
+      "fits": "town"
+     },
+     {
+      "id": "crayon",
+      "say": "put the crayons back in the box",
+      "pics": [
+       [
+        "🖍️",
+        36,
+        40,
+        42
+       ],
+       [
+        "📦",
+        72,
+        52,
+        46
+       ]
+      ],
+      "fits": "school"
+     },
+     {
+      "id": "pay",
+      "say": "pay before you take it home",
+      "pics": [
+       [
+        "🛒",
+        38,
+        46,
+        54
+       ],
+       [
+        "🪙",
+        80,
+        34,
+        30
+       ]
+      ],
+      "fits": "town"
+     }
+    ]
+   },
+   "ask": "Is it a rule for our class, or a law for the whole town?",
+   "goal": "Hands and crayons are for school; the red light and paying are for the town.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hand",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#red",
+     "to": "#in-town"
+    },
+    {
+     "do": "drag",
+     "target": "#crayon",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#pay",
+     "to": "#in-town"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hand",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#red",
+     "to": "#in-town"
+    },
+    {
+     "do": "drag",
+     "target": "#crayon",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#pay",
+     "to": "#in-school"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a rule at school",
+     "a law for the whole town"
+    ],
+    "cards": [
+     "raise your hand to talk: not placed yet",
+     "cars stop at a red light: not placed yet",
+     "put the crayons back in the box: not placed yet",
+     "pay before you take it home: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a rule at school",
+     "a law for the whole town"
+    ],
+    "cards": [
+     "raise your hand to talk: in a rule at school",
+     "cars stop at a red light: in a law for the whole town",
+     "put the crayons back in the box: in a rule at school",
+     "pay before you take it home: in a law for the whole town"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a rule at school",
+     "a law for the whole town"
+    ],
+    "cards": [
+     "raise your hand to talk: in a rule at school",
+     "cars stop at a red light: in a law for the whole town",
+     "put the crayons back in the box: in a rule at school",
+     "pay before you take it home: in a rule at school"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "School Rule or Town Law?",
+    "places": [
+     {
+      "id": "school",
+      "label": "School",
+      "say": "a rule at school",
+      "bg": "grass",
+      "pics": [
+       [
+        "🏫",
+        0,
+        44,
+        84
+       ]
+      ]
+     },
+     {
+      "id": "town",
+      "label": "Town",
+      "say": "a law for the whole town",
+      "bg": "street",
+      "pics": [
+       [
+        "🏢",
+        -70,
+        42,
+        70
+       ],
+       [
+        "🚓",
+        20,
+        62,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "stop",
+      "say": "every driver stops at this sign",
+      "pics": [
+       [
+        "🛑",
+        28,
+        36,
+        46
+       ],
+       [
+        "🚙",
+        74,
+        58,
+        46
+       ]
+      ],
+      "fits": "town"
+     },
+     {
+      "id": "rug",
+      "say": "sit on the rug for story time",
+      "pics": [
+       [
+        ":rug",
+        52,
+        64,
+        74
+       ],
+       [
+        ":girl-sitting",
+        52,
+        38,
+        54
+       ]
+      ],
+      "fits": "school"
+     },
+     {
+      "id": "hush",
+      "say": "use a quiet voice in the classroom",
+      "pics": [
+       [
+        "🤫",
+        52,
+        44,
+        58
+       ]
+      ],
+      "fits": "school"
+     },
+     {
+      "id": "light",
+      "say": "never drive past a road closed sign",
+      "pics": [
+       [
+        "🚧",
+        30,
+        46,
+        48
+       ],
+       [
+        "🚚",
+        78,
+        54,
+        44
+       ]
+      ],
+      "fits": "town"
+     },
+     {
+      "id": "share",
+      "say": "share the blocks in the classroom",
+      "pics": [
+       [
+        ":girl-sitting",
+        24,
+        46,
+        46
+       ],
+       [
+        ":block",
+        52,
+        62,
+        22
+       ],
+       [
+        ":boy-sitting",
+        82,
+        46,
+        46
+       ]
+      ],
+      "fits": "school"
+     }
+    ]
+   },
+   "ask": "Sort these. Class rule or town law?",
+   "goal": "The two road signs are laws; the rug, the quiet voice and the blocks are class rules.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#stop",
+     "to": "#in-town"
+    },
+    {
+     "do": "drag",
+     "target": "#rug",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#hush",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#in-town"
+    },
+    {
+     "do": "drag",
+     "target": "#share",
+     "to": "#in-school"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#stop",
+     "to": "#in-town"
+    },
+    {
+     "do": "drag",
+     "target": "#rug",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#hush",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#share",
+     "to": "#in-school"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a rule at school",
+     "a law for the whole town"
+    ],
+    "cards": [
+     "every driver stops at this sign: not placed yet",
+     "sit on the rug for story time: not placed yet",
+     "use a quiet voice in the classroom: not placed yet",
+     "never drive past a road closed sign: not placed yet",
+     "share the blocks in the classroom: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a rule at school",
+     "a law for the whole town"
+    ],
+    "cards": [
+     "every driver stops at this sign: in a law for the whole town",
+     "sit on the rug for story time: in a rule at school",
+     "use a quiet voice in the classroom: in a rule at school",
+     "never drive past a road closed sign: in a law for the whole town",
+     "share the blocks in the classroom: in a rule at school"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a rule at school",
+     "a law for the whole town"
+    ],
+    "cards": [
+     "every driver stops at this sign: in a law for the whole town",
+     "sit on the rug for story time: in a rule at school",
+     "use a quiet voice in the classroom: in a rule at school",
+     "never drive past a road closed sign: in a rule at school",
+     "share the blocks in the classroom: in a rule at school"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "School Rule or Town Law?",
+    "places": [
+     {
+      "id": "school",
+      "label": "School",
+      "say": "a rule at school",
+      "bg": "grass",
+      "pics": [
+       [
+        "🏫",
+        0,
+        44,
+        84
+       ]
+      ]
+     },
+     {
+      "id": "town",
+      "label": "Town",
+      "say": "a law for the whole town",
+      "bg": "street",
+      "pics": [
+       [
+        "🏢",
+        -70,
+        42,
+        70
+       ],
+       [
+        "🚓",
+        20,
+        62,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "walk",
+      "say": "cars stop for people who are crossing",
+      "pics": [
+       [
+        "🚶",
+        28,
+        42,
+        52
+       ],
+       [
+        "🚗",
+        74,
+        56,
+        46
+       ]
+      ],
+      "fits": "town"
+     },
+     {
+      "id": "coat",
+      "say": "put your coat away in the classroom",
+      "pics": [
+       [
+        "🧥",
+        52,
+        46,
+        62
+       ]
+      ],
+      "fits": "school"
+     },
+     {
+      "id": "fire",
+      "say": "let the fire truck go first",
+      "pics": [
+       [
+        "🚒",
+        38,
+        46,
+        60
+       ],
+       [
+        "🚗",
+        86,
+        62,
+        30
+       ]
+      ],
+      "fits": "town"
+     },
+     {
+      "id": "book",
+      "say": "put the class books back on the shelf",
+      "pics": [
+       [
+        "📚",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "school"
+     },
+     {
+      "id": "litter",
+      "say": "no throwing trash in the river",
+      "pics": [
+       [
+        "🌊",
+        34,
+        48,
+        58
+       ],
+       [
+        "🥫",
+        78,
+        30,
+        28
+       ],
+       [
+        "📦",
+        74,
+        60,
+        30
+       ]
+      ],
+      "fits": "town"
+     },
+     {
+      "id": "line",
+      "say": "wait together by the classroom door",
+      "pics": [
+       [
+        "🚪",
+        80,
+        42,
+        56
+       ],
+       [
+        "👧🏽",
+        24,
+        48,
+        38
+       ],
+       [
+        "👦🏿",
+        50,
+        48,
+        38
+       ]
+      ],
+      "fits": "school"
+     }
+    ]
+   },
+   "ask": "Listen to each one. Who is it for: our class, or everyone in town?",
+   "goal": "Crossing, the fire truck and the river are for the town; the coat, books and line are for class.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#walk",
+     "to": "#in-town"
+    },
+    {
+     "do": "drag",
+     "target": "#coat",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#fire",
+     "to": "#in-town",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#book",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#litter",
+     "to": "#in-town"
+    },
+    {
+     "do": "drag",
+     "target": "#line",
+     "to": "#in-school"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#walk",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#coat",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#fire",
+     "to": "#in-town"
+    },
+    {
+     "do": "drag",
+     "target": "#book",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#litter",
+     "to": "#in-town"
+    },
+    {
+     "do": "drag",
+     "target": "#line",
+     "to": "#in-school"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a rule at school",
+     "a law for the whole town"
+    ],
+    "cards": [
+     "cars stop for people who are crossing: not placed yet",
+     "put your coat away in the classroom: not placed yet",
+     "let the fire truck go first: not placed yet",
+     "put the class books back on the shelf: not placed yet",
+     "no throwing trash in the river: not placed yet",
+     "wait together by the classroom door: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a rule at school",
+     "a law for the whole town"
+    ],
+    "cards": [
+     "cars stop for people who are crossing: in a law for the whole town",
+     "put your coat away in the classroom: in a rule at school",
+     "let the fire truck go first: in a law for the whole town",
+     "put the class books back on the shelf: in a rule at school",
+     "no throwing trash in the river: in a law for the whole town",
+     "wait together by the classroom door: in a rule at school"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a rule at school",
+     "a law for the whole town"
+    ],
+    "cards": [
+     "cars stop for people who are crossing: in a rule at school",
+     "put your coat away in the classroom: in a rule at school",
+     "let the fire truck go first: in a law for the whole town",
+     "put the class books back on the shelf: in a rule at school",
+     "no throwing trash in the river: in a law for the whole town",
+     "wait together by the classroom door: in a rule at school"
+    ]
+   }
+  }
+ ]
+}

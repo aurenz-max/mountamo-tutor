@@ -1,0 +1,177 @@
+{
+  "id": "mark-the-big-days",
+  "title": "Mark the Big Days",
+  "request": {
+    "topic": "Special events on a calendar",
+    "grade": "kindergarten",
+    "objective": "Identify and mark special events on a monthly calendar."
+  },
+  "from": "k-audit 2026-12-30, night build (TIME001-02-E)",
+  "program": "../../programs/class-calendar.tsx",
+  "polish": [
+    "One new idea: an event lives in one box of the month.",
+    "1 gives numbers, 2 gives the weekday and the week, 3 places one event from another that is already there.",
+    "The miss puts the right picture in the right column and the wrong week, or swaps the two."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a date is one box: a weekday column and a number",
+    "summary": "The child puts picture stickers for special events on a monthly calendar from their dates and weekdays (the party is on the 14th, the picnic is the last Friday), which shows marking and finding special events on a month calendar."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "mark",
+        "first": 3,
+        "days": 30,
+        "events": [
+          {
+            "id": "cake",
+            "pic": "🎂",
+            "name": "the birthday",
+            "day": 14
+          },
+          {
+            "id": "bus",
+            "pic": "🚌",
+            "name": "the bus trip",
+            "day": 9
+          }
+        ]
+      },
+      "ask": "The birthday is on the 14th. The bus trip is on the 9th. Mark them.",
+      "goal": "The cake is on the 14th and the bus on the 9th.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cake",
+          "to": "#day-14"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#day-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cake",
+          "to": "#day-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#day-14"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "mark",
+        "first": 5,
+        "days": 30,
+        "events": [
+          {
+            "id": "basket",
+            "pic": "🧺",
+            "name": "the picnic",
+            "day": 29
+          },
+          {
+            "id": "drum",
+            "pic": "🥁",
+            "name": "music day",
+            "day": 4
+          }
+        ]
+      },
+      "ask": "Music day is the first Monday. The picnic is the last Friday. Mark them.",
+      "goal": "The drum is on Monday the 4th and the picnic basket on Friday the 29th.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#drum",
+          "to": "#day-4"
+        },
+        {
+          "do": "drag",
+          "target": "#basket",
+          "to": "#day-29"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#drum",
+          "to": "#day-4"
+        },
+        {
+          "do": "drag",
+          "target": "#basket",
+          "to": "#day-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "mark",
+        "first": 1,
+        "days": 31,
+        "marks": [
+          {
+            "pic": "🎂",
+            "name": "birthday cake",
+            "day": 17
+          }
+        ],
+        "events": [
+          {
+            "id": "gift",
+            "pic": "🎁",
+            "name": "gift",
+            "day": 16
+          },
+          {
+            "id": "balloon",
+            "pic": "🎈",
+            "name": "balloon",
+            "day": 20
+          }
+        ]
+      },
+      "ask": "Find the cake. The gift goes the day before. The balloon goes on the very next Saturday.",
+      "goal": "The gift is on Tuesday the 16th and the balloon on Saturday the 20th.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#gift",
+          "to": "#day-16"
+        },
+        {
+          "do": "drag",
+          "target": "#balloon",
+          "to": "#day-20"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#gift",
+          "to": "#day-18"
+        },
+        {
+          "do": "drag",
+          "target": "#balloon",
+          "to": "#day-20"
+        }
+      ]
+    }
+  ]
+}
