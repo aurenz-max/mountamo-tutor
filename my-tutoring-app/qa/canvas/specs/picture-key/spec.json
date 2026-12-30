@@ -411,5 +411,6 @@
     }
    ]
   }
- ]
+ ],
+  "serves": {"grades": ["3"], "subject": "MATHEMATICS", "action": ["place", "count"], "mechanism": "each picture stands for the key", "summary": "The learner adds new votes to a scaled picture graph by its key, half pictures included, and reads how many and how many more, which shows reading and drawing scaled picture graphs."}
 }

@@ -1,0 +1,678 @@
+{
+ "id": "spread-out",
+ "title": "Spread Out",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place",
+   "count"
+  ],
+  "mechanism": "moving things does not change how many",
+  "summary": "The learner spreads a row of shells out or pushes it together to match a row of ladybugs and says how many, which shows that a longer row is not more."
+ },
+ "request": {
+  "topic": "Counting: moving things does not change how many",
+  "grade": "kindergarten",
+  "objective": "Count to tell how many: spread a row of shells out, or push it together, to match a row of ladybugs, then say how many shells are in the row, knowing that a longer row is not more (K.CC.B.4, K.CC.B.5)."
+ },
+ "source": "// Spread Out (K.CC.B.4, K.CC.B.5). A row of ladybugs sits on a leaf; the child's shells sit on a strip of sand below.\n// Rule: moving things apart (or together) does not change how many. Misrule: a longer row is more, so a row as long as\n// the ladybug row has as many as the ladybug row.\n// Two goals (params.mode):\n//   'match' (default): drag every shell into one row on the sand whose two ends line up under the ladybug row's ends.\n//          Key: the number of shells (the moves cannot change it). The misrule says the ladybug count.\n//   'same': shells start in a basket; put as many shells on the sand as there are ladybugs. Key: the ladybug count.\n//          The misrule lays shells close together until the row is as long as the ladybug row (a different count).\n// params.cover hides the ladybugs under a leaf; the ask then says how many are under it.\n// Nothing prints a count. The row is not checked for even spacing, only that its ends line up and no shell sits on another.\nfunction Display({ params, lumina }) {\n  const mode = params.mode === 'same' ? 'same' : 'match';\n  const cover = params.cover === true;\n  const topN = Number(params.topCount) || 5;\n  const topGap = Number(params.topGap) || 110;\n  const topX0 = Number(params.topX) || 100;\n  const myN = Number(params.myCount) || 5;\n  const myGap = Number(params.myGap) || 50;\n  const myX0 = Number(params.myX) || 60;\n  const start = mode === 'same' ? 'basket' : (params.start === 'ring' ? 'ring' : 'row');\n  const ringX = Number(params.ringX) || 520;\n\n  const R = 24, ROWY = 178, TOPY = 72, CLOSE = 50;\n  // Under a leaf the child lines up with the leaf's edges, which reach 34 past the hidden end ladybugs.\n  const TOL = cover ? 36 : 20;\n  const ringY = 300, ringR = 66;\n  const H = start === 'ring' ? 392 : start === 'basket' ? 372 : 236;\n  const topXs = Array.from({ length: topN }, (_, i) => topX0 + i * topGap);\n  const topMin = topXs[0], topMax = topXs[topN - 1];\n  const veins = Math.max(2, Math.round((topMax - topMin) / 70));\n\n  // Where each shell starts: on the row (x), in a ring, or in a basket slot.\n  const home = (i) => {\n    if (start === 'ring') { const a = -Math.PI / 2 + (2 * Math.PI * i) / myN; return { x: ringX + ringR * Math.cos(a), y: ringY + ringR * Math.sin(a) }; }\n    if (start === 'basket') return { x: 196 + (i % 6) * 58, y: 276 + Math.floor(i / 6) * 54 };\n    return { x: myX0 + i * myGap, y: ROWY };\n  };\n  // A shell is { row: true, x } on the sand row, or { row: false } at its start place.\n  const [shells, setShells] = useState(() => Array.from({ length: myN }, (_, i) => (start === 'row' ? { row: true, x: home(i).x } : { row: false })));\n  const [moves, setMoves] = useState(0);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  const onRow = shells.map((s, i) => (s.row ? s.x : null)).filter(x => x !== null);\n  const sorted = [...onRow].sort((a, b) => a - b);\n  const apart = sorted.every((x, k) => k === 0 || x - sorted[k - 1] >= 2 * R - 6);\n\n  useEffect(() => {\n    if (mode === 'same') {\n      const span = topMax - topMin;\n      const lengthMatched = Math.floor(span / CLOSE) + 1;\n      const misrules = [\n        { says: lengthMatched, because: 'thinks a longer row is more, so laid shells close together until the row was as long as the ladybug row' },\n      ].filter(m => m.says !== topN);\n      lumina.answer(topN, misrules);\n    } else {\n      const misrules = [\n        { says: topN, because: 'thinks a longer row is more, so a row as long as the ladybug row must have as many as the ladybugs' },\n      ].filter(m => m.says !== myN);\n      lumina.answer(myN, misrules);\n    }\n  }, []);\n\n  useEffect(() => {\n    const met = mode === 'same'\n      ? onRow.length === topN && apart\n      : onRow.length === myN && apart && Math.abs(sorted[0] - topMin) <= TOL && Math.abs(sorted[sorted.length - 1] - topMax) <= TOL;\n    lumina.goal(met);\n    const startWords = start === 'ring' ? 'in a ring' : start === 'basket' ? 'in a basket below the sand'\n      : (myGap >= 80 ? 'in a row, spread far apart' : 'in a row, close together') + (myX0 < 150 ? ', at the left' : myX0 > 300 ? ', at the right' : ', in the middle');\n    lumina.scene({\n      ladybugs: cover ? 'hidden under a big leaf; only the leaf shows' : (topGap >= 80 ? 'a row on a leaf, spread far apart' : 'a row on a leaf, close together') + (topX0 > 180 ? ', toward the right' : ', from near the left'),\n      yourShellsStarted: startWords,\n      shellsMovedSoFar: moves,\n      ...(mode === 'same' ? { anyShellsOnTheSand: onRow.length > 0 } : { allShellsInTheRow: onRow.length === myN }),\n      shellsSittingOnEachOther: !apart,\n    });\n  }, [shells, moves]);\n\n  const clampX = (x) => Math.max(R + 6, Math.min(680 - R - 6, x));\n  const grab = (i, e) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ i, sx: p.x, sy: p.y, x: p.x, y: p.y });\n  };\n  const move = (e) => { if (drag) { const p = svgPoint(svgRef.current, e); setDrag({ ...drag, x: p.x, y: p.y }); } };\n  const drop = (e) => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e), i = drag.i;\n    setDrag(null);\n    if (Math.hypot(p.x - drag.sx, p.y - drag.sy) < 8) return; // a tap is not a move\n    const toBasket = start === 'basket' && p.y > 236;\n    // A row that looks right is right: in 'match', a shell dropped near an end of the ladybug row (or of the leaf)\n    // snaps onto that end. The dropped shell keeps its place; a shell it lands on moves to the nearest free place,\n    // first toward the middle of the ladybug row, so a child can drop the end shell first without clearing the spot.\n    const SNAP = cover ? 60 : 30, MIN = 2 * R - 6, mid = (topMin + topMax) / 2;\n    let x = clampX(p.x);\n    if (mode === 'match' && !toBasket) {\n      if (Math.abs(x - topMin) <= SNAP) x = topMin;\n      else if (Math.abs(x - topMax) <= SNAP) x = topMax;\n    }\n    const next = shells.map((s, k) => (k !== i ? { ...s } : toBasket ? { row: false } : { row: true, x }));\n    if (!toBasket) {\n      const freeFor = (k, v) => v === clampX(v) && next.every((o, j) => j === k || !o.row || Math.abs(o.x - v) >= MIN);\n      next.forEach((o, k) => {\n        if (k === i || !o.row || Math.abs(o.x - x) >= MIN) return;\n        const dir = o.x <= mid ? 1 : -1;\n        for (let d = 2; d <= 680; d += 2) {\n          if (freeFor(k, o.x + dir * d)) { o.x = o.x + dir * d; break; }\n          if (freeFor(k, o.x - dir * d)) { o.x = o.x - dir * d; break; }\n        }\n      });\n    }\n    setShells(next);\n    setMoves(m => m + 1);\n  };\n  const where = (i) => {\n    if (drag && drag.i === i) return { x: drag.x, y: drag.y };\n    const s = shells[i];\n    return s.row ? { x: s.x, y: ROWY } : home(i);\n  };\n\n  const shell = (i) => {\n    const p = where(i), held = drag && drag.i === i;\n    return (\n      <g key={'s' + i} id={'shell-' + i} transform={`translate(${p.x}, ${p.y})`}\n        onPointerDown={e => grab(i, e)} style={{ cursor: held ? 'grabbing' : 'grab', touchAction: 'none' }}>\n        <circle r={R} fill={held ? '#c19a5c' : '#a37f49'} stroke=\"#fde68a\" strokeOpacity=\"0.6\" strokeWidth=\"1.5\" />\n        <Drawn y=\"2\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\">🐚</Drawn>\n      </g>\n    );\n  };\n  const order = Array.from({ length: myN }, (_, i) => i).sort((a, b) => (drag && drag.i === a ? 1 : 0) - (drag && drag.i === b ? 1 : 0));\n\n  return (\n    <Panel title=\"Spread Out\" caption=\"Drag a shell to move it.\">\n      <svg ref={svgRef} viewBox={`0 0 680 ${H}`} onPointerMove={move} onPointerUp={drop}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height={H} fill=\"#0f172a\" /><Art.Defs />\n\n        <rect x=\"16\" y=\"36\" width=\"648\" height=\"72\" rx=\"16\" fill=\"#123c2b\" stroke=\"#34d399\" strokeOpacity=\"0.5\" strokeWidth=\"2\" />\n        {!cover && topXs.map((x, i) => (\n          <Drawn key={'l' + i} x={x} y={TOPY + 2} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"40\" lift>🐞</Drawn>\n        ))}\n        {cover && (\n          <g pointerEvents=\"none\">\n            <rect x={topMin - 34} y=\"30\" width={topMax - topMin + 68} height=\"84\" rx=\"40\" fill=\"#15803d\" stroke=\"#4ade80\" strokeWidth=\"2.5\" />\n            <line x1={topMin - 20} y1={TOPY} x2={topMax + 20} y2={TOPY} stroke=\"#4ade80\" strokeWidth=\"2.5\" />\n            {Array.from({ length: veins }, (_, k) => {\n              const x = topMin + ((k + 0.5) * (topMax - topMin)) / veins;\n              return (\n                <g key={'v' + k}>\n                  <line x1={x} y1={TOPY} x2={x + 22} y2={TOPY - 28} stroke=\"#4ade80\" strokeWidth=\"1.5\" />\n                  <line x1={x} y1={TOPY} x2={x + 22} y2={TOPY + 28} stroke=\"#4ade80\" strokeWidth=\"1.5\" />\n                </g>\n              );\n            })}\n          </g>\n        )}\n\n        <rect x=\"16\" y=\"142\" width=\"648\" height=\"72\" rx=\"16\" fill=\"#8a6a3c\" stroke=\"#fde68a\" strokeWidth=\"1.5\" />\n        {start === 'basket' && (\n          <g pointerEvents=\"none\">\n            <rect x=\"160\" y=\"246\" width=\"356\" height=\"116\" rx=\"22\" fill={Art.fill.wood} stroke=\"#fdba74\" strokeWidth=\"2\" />\n            <path d=\"M 172 262 L 504 262 M 172 304 L 504 304 M 172 346 L 504 346\" stroke=\"#451a03\" strokeOpacity=\"0.6\" strokeWidth=\"2\" />\n          </g>\n        )}\n        {order.map(i => shell(i))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "topCount": 9,
+    "topGap": 50,
+    "topX": 230,
+    "myCount": 7,
+    "myGap": 90,
+    "myX": 50
+   },
+   "ask": "Nine ladybugs sit on the leaf. Put your shells in a row from under the first ladybug to under the last. How many shells are in your row?",
+   "goal": "The shells are pushed together into a row from under the first ladybug to under the last. Still 7 shells, though the ladybug row of 9 is just as long.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-6",
+     "dx": 40,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-5",
+     "dx": 63,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-4",
+     "dx": 87,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-3",
+     "dx": 110,
+     "dy": 0,
+     "shot": "pushing"
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "dx": 133,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "dx": 157,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": 180,
+     "dy": 0
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#shell-6",
+     "dx": 40,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-5",
+     "dx": 63,
+     "dy": 0
+    }
+   ],
+   "scene": {
+    "ladybugs": "a row on a leaf, close together, toward the right",
+    "yourShellsStarted": "in a row, spread far apart, at the left",
+    "shellsMovedSoFar": 0,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "proofScene": {
+    "ladybugs": "a row on a leaf, close together, toward the right",
+    "yourShellsStarted": "in a row, spread far apart, at the left",
+    "shellsMovedSoFar": 7,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "missScene": {
+    "ladybugs": "a row on a leaf, close together, toward the right",
+    "yourShellsStarted": "in a row, spread far apart, at the left",
+    "shellsMovedSoFar": 2,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 9,
+      "because": "thinks a longer row is more, so a row as long as the ladybug row must have as many as the ladybugs"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "topCount": 5,
+    "topGap": 110,
+    "topX": 120,
+    "myCount": 6,
+    "myGap": 50,
+    "myX": 360
+   },
+   "ask": "Five ladybugs sit on the leaf. Put your shells in a row from under the first ladybug to under the last. How many shells are in your row?",
+   "goal": "Six shells in a row as long as the row of 5 ladybugs. The rows are the same length but the shells are more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": -240,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "dx": -202,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "dx": -164,
+     "dy": 0,
+     "shot": "moving"
+    },
+    {
+     "do": "drag",
+     "target": "#shell-3",
+     "dx": -126,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-4",
+     "dx": -88,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-5",
+     "dx": -50,
+     "dy": 0
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": -240,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "dx": -202,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "dx": -164,
+     "dy": 0
+    }
+   ],
+   "scene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a row, close together, at the right",
+    "shellsMovedSoFar": 0,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "proofScene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a row, close together, at the right",
+    "shellsMovedSoFar": 6,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "missScene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a row, close together, at the right",
+    "shellsMovedSoFar": 3,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "thinks a longer row is more, so a row as long as the ladybug row must have as many as the ladybugs"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "topCount": 5,
+    "topGap": 110,
+    "topX": 120,
+    "myCount": 4,
+    "myGap": 50,
+    "myX": 280
+   },
+   "ask": "The same five ladybugs. Stretch your shells out under them. How many shells are in your row now?",
+   "goal": "Four shells in a row as long as the same row of 5 ladybugs. Same length again, but now the shells are fewer.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": -160,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-3",
+     "dx": 130,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "dx": -63,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "dx": 33,
+     "dy": 0
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": -160,
+     "dy": 0
+    }
+   ],
+   "scene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a row, close together, in the middle",
+    "shellsMovedSoFar": 0,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "proofScene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a row, close together, in the middle",
+    "shellsMovedSoFar": 4,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "missScene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a row, close together, in the middle",
+    "shellsMovedSoFar": 1,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "thinks a longer row is more, so a row as long as the ladybug row must have as many as the ladybugs"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "ring",
+    "topCount": 6,
+    "topGap": 100,
+    "topX": 80,
+    "myCount": 8,
+    "ringX": 520
+   },
+   "ask": "Six ladybugs sit on the leaf. Put all your shells in a row from under the first ladybug to under the last. How many shells are in your row?",
+   "goal": "All 8 shells from the ring now make a row from under the first ladybug to under the last. A ring or a row, still 8.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-6",
+     "dx": -374,
+     "dy": -122
+    },
+    {
+     "do": "drag",
+     "target": "#shell-5",
+     "dx": -322,
+     "dy": -169
+    },
+    {
+     "do": "drag",
+     "target": "#shell-7",
+     "dx": -250,
+     "dy": -75
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": -226,
+     "dy": -56,
+     "shot": "half-out"
+    },
+    {
+     "do": "drag",
+     "target": "#shell-4",
+     "dx": -154,
+     "dy": -188
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "dx": -130,
+     "dy": -75
+    },
+    {
+     "do": "drag",
+     "target": "#shell-3",
+     "dx": -58,
+     "dy": -169
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "dx": -6,
+     "dy": -122
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#shell-6",
+     "dx": -374,
+     "dy": -122
+    },
+    {
+     "do": "drag",
+     "target": "#shell-5",
+     "dx": -293,
+     "dy": -169
+    },
+    {
+     "do": "drag",
+     "target": "#shell-7",
+     "dx": -193,
+     "dy": -75
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": -140,
+     "dy": -56
+    },
+    {
+     "do": "drag",
+     "target": "#shell-4",
+     "dx": -40,
+     "dy": -188
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "dx": 13,
+     "dy": -75
+    }
+   ],
+   "scene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a ring",
+    "shellsMovedSoFar": 0,
+    "allShellsInTheRow": false,
+    "shellsSittingOnEachOther": false
+   },
+   "proofScene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a ring",
+    "shellsMovedSoFar": 8,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "missScene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a ring",
+    "shellsMovedSoFar": 6,
+    "allShellsInTheRow": false,
+    "shellsSittingOnEachOther": false
+   },
+   "spoken": {
+    "answer": 8,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "thinks a longer row is more, so a row as long as the ladybug row must have as many as the ladybugs"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "same",
+    "topCount": 7,
+    "topGap": 85,
+    "topX": 70,
+    "myCount": 12
+   },
+   "ask": "Put as many shells on the sand as there are ladybugs. How many shells is that?",
+   "goal": "Seven shells on the sand, as many as the 7 ladybugs, however far apart they sit. Laying shells close until the row is as long as the ladybug row gives 11.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": -116,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "dx": -94,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "dx": -72,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-3",
+     "dx": -50,
+     "dy": -98,
+     "shot": "some-out"
+    },
+    {
+     "do": "drag",
+     "target": "#shell-4",
+     "dx": -28,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-5",
+     "dx": -6,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-6",
+     "dx": 364,
+     "dy": -152
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": -126,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "dx": -134,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "dx": -142,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-3",
+     "dx": -150,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-4",
+     "dx": -158,
+     "dy": -98
+    },
+    {
+     "do": "drag",
+     "target": "#shell-5",
+     "dx": -166,
+     "dy": -98,
+     "shot": "close-row"
+    },
+    {
+     "do": "drag",
+     "target": "#shell-6",
+     "dx": 174,
+     "dy": -152
+    },
+    {
+     "do": "drag",
+     "target": "#shell-7",
+     "dx": 166,
+     "dy": -152
+    },
+    {
+     "do": "drag",
+     "target": "#shell-8",
+     "dx": 158,
+     "dy": -152
+    },
+    {
+     "do": "drag",
+     "target": "#shell-9",
+     "dx": 150,
+     "dy": -152
+    },
+    {
+     "do": "drag",
+     "target": "#shell-10",
+     "dx": 142,
+     "dy": -152
+    }
+   ],
+   "scene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a basket below the sand",
+    "shellsMovedSoFar": 0,
+    "anyShellsOnTheSand": false,
+    "shellsSittingOnEachOther": false
+   },
+   "proofScene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a basket below the sand",
+    "shellsMovedSoFar": 7,
+    "anyShellsOnTheSand": true,
+    "shellsSittingOnEachOther": false
+   },
+   "missScene": {
+    "ladybugs": "a row on a leaf, spread far apart, from near the left",
+    "yourShellsStarted": "in a basket below the sand",
+    "shellsMovedSoFar": 11,
+    "anyShellsOnTheSand": true,
+    "shellsSittingOnEachOther": false
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 11,
+      "because": "thinks a longer row is more, so laid shells close together until the row was as long as the ladybug row"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "cover": true,
+    "topCount": 5,
+    "topGap": 110,
+    "topX": 140,
+    "myCount": 6,
+    "myGap": 50,
+    "myX": 60
+   },
+   "ask": "Five ladybugs hide under the leaf. Put your shells in a row from one end of the leaf to the other. How many shells are in your row?",
+   "goal": "Six shells in a row as long as the leaf over 5 ladybugs. The rows match in length but there are 6 shells.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell-5",
+     "dx": 270,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-4",
+     "dx": 232,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-3",
+     "dx": 194,
+     "dy": 0,
+     "shot": "spreading"
+    },
+    {
+     "do": "drag",
+     "target": "#shell-2",
+     "dx": 156,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-1",
+     "dx": 118,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#shell-0",
+     "dx": 80,
+     "dy": 0
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#shell-5",
+     "dx": 270,
+     "dy": 0
+    }
+   ],
+   "scene": {
+    "ladybugs": "hidden under a big leaf; only the leaf shows",
+    "yourShellsStarted": "in a row, close together, at the left",
+    "shellsMovedSoFar": 0,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "proofScene": {
+    "ladybugs": "hidden under a big leaf; only the leaf shows",
+    "yourShellsStarted": "in a row, close together, at the left",
+    "shellsMovedSoFar": 6,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "missScene": {
+    "ladybugs": "hidden under a big leaf; only the leaf shows",
+    "yourShellsStarted": "in a row, close together, at the left",
+    "shellsMovedSoFar": 1,
+    "allShellsInTheRow": true,
+    "shellsSittingOnEachOther": false
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "thinks a longer row is more, so a row as long as the ladybug row must have as many as the ladybugs"
+     }
+    ]
+   }
+  }
+ ]
+}

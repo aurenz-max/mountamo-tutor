@@ -77,5 +77,6 @@
         { "do": "drag", "target": "#gear-small", "to": "#axle-1" }
       ]
     }
-  ]
+  ],
+  "serves": {"grades": ["2"], "subject": "SCIENCE", "action": ["choose", "experiment"], "mechanism": "a big gear pulls hard but turns slowly", "summary": "The learner fits a digger truck with a big or a small gear so it climbs a hill with its load and fuel, which shows that a big gear turns slowly but pulls hard and a small gear turns fast but pulls weakly."}
 }
