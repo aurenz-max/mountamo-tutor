@@ -67,7 +67,7 @@ export const BARE_CSS = '.lx-title, .lx-caption { display: none; } .lx-body { ma
 
 export function displayDocument(js: string, params: Record<string, unknown>, opts: { bare?: boolean } = {}): string {
   const bootstrap = `
-window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], drawn: [], pics: [], controls: {}, listening: false, voice: 0, heard: [], voiceHeard: [] };
+window.__lumina = { errors: [], scene: null, goal: null, answer: null, events: [], says: [], drawn: [], pics: [], controls: {}, listening: false, voice: 0, heard: [], voiceHeard: [], said: [] };
 function __post(kind, data) {
   try { var s = JSON.stringify(data); if (s.length > 4000) return; parent.postMessage({ source: 'lumina-display', kind: kind, data: data }, '*'); } catch (e) {}
 }
@@ -107,6 +107,12 @@ window.addEventListener('message', function (e) {
     if (!h.text) return;
     if (h.done) window.__lumina.heard.push(h.text);
     window.dispatchEvent(new CustomEvent('lumina-heard', { detail: h }));
+  } else if (m.kind === 'said' && m.data && typeof m.data === 'object') {
+    // The child's spoken answer the tutor credited (12-30): the kit's useSaid acts it out.
+    var sd = String(m.data.text || '').replace(/[^A-Za-z0-9' -]/g, ' ').replace(/\\s+/g, ' ').trim().toLowerCase().slice(0, 120);
+    if (!sd) return;
+    window.__lumina.said.push(sd);
+    window.dispatchEvent(new CustomEvent('lumina-said', { detail: { text: sd } }));
   } else if (m.kind === 'voiceHeard' && m.data && typeof m.data === 'object') {
     // How the child used their voice on a finished turn, as the decisions model heard it (12-13).
     var vh = { voice: String(m.data.voice), p: Math.max(0, Math.min(1, Number(m.data.p) || 0)) };
@@ -157,7 +163,7 @@ window.addEventListener('message', function (e) {
   window.addEventListener('message', function (e) {
     var m = e.data;
     if (e.source !== window.parent || !m || m.source !== 'lumina-host' || m.kind !== 'params') return;
-    window.__lumina.scene = null; window.__lumina.goal = null; window.__lumina.answer = null; window.__lumina.events = []; window.__lumina.says = []; window.__lumina.heard = []; window.__lumina.voiceHeard = []; window.__lumina.voice = 0;
+    window.__lumina.scene = null; window.__lumina.goal = null; window.__lumina.answer = null; window.__lumina.events = []; window.__lumina.says = []; window.__lumina.heard = []; window.__lumina.voiceHeard = []; window.__lumina.said = []; window.__lumina.voice = 0;
     show(m.data && typeof m.data === 'object' ? m.data : {});
   });
   // The page's own content, not its window: the window starts at 520 and would never get smaller, which left a black space under a wide picture on a phone.

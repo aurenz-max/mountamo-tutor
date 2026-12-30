@@ -77,7 +77,7 @@ const STEP_SCHEMA = {
   items: {
     type: 'object',
     properties: {
-      do: { type: 'string', enum: ['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'voiceHeard', 'draw', 'hold'] },
+      do: { type: 'string', enum: ['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'voiceHeard', 'said', 'draw', 'hold'] },
       target: { type: 'string', description: 'click and drag: a CSS selector for the element, such as #beam-2 (give your elements ids).' },
       to: { type: 'string', description: 'drag: a CSS selector for where it ends. Or use dx and dy.' },
       dx: { type: 'number', description: 'drag: page pixels moved right from the start.' },
@@ -162,6 +162,7 @@ Every canvas is shown: the child works the canvas and presses Check. Decide by t
 - When the ask offers words to choose from ("Which has more shaded: the first, the second, or are they the same?"), pass them as a third argument: lumina.answer('second', misrules, ['first', 'second', 'same']). The answer and every misrule are among them, and the ask says every one.
 - misrules (optional, at most 3): [{ says, because }], the wrong value a child holding one wrong rule would say, computed from params, and that wrong rule in a few words ("counted the shaded parts, not the parts in each whole"). List only wrong answers real children give.
 - When the child says ANY word a rule holds for, or uses a word in a sentence, pass the rule instead of a value: lumina.answer({ any: 'rhymes', with: 'cat' }, misrules), { any: 'same-sound', at: 'first', as: 'sun' }, { any: 'kind', is: 'animal' }, or { use: 'huge', means: 'very big', example: 'The elephant is huge.' }. Code writes what the tutor accepts. A misrule is a word that does not fit (cap for cat: same start, not a rhyme).
+- When the child tells a sentence of their own about the canvas (K grammar: who does what, a describing word, joining two ideas with and or but, a question, he, she or they), pass { tell, has, example }: lumina.answer({ tell: 'the dog', has: ['describes'], example: 'The big dog runs.' }). tell names what the sentence is about, has lists its parts ('who-does', 'describes', 'and', 'but', 'question', 'he', 'she', 'they'), and example is one right sentence the ask never says. The tutor judges the child's sentence on those parts; any wording that fits counts. Act it out with useSaid.
 - When many finished canvases are right (build a bridge that holds, split five any way), or the answer is a placement or an arrangement, do not call lumina.answer: the canvas is shown only.
 - The value never appears on the screen, in the ask or in the scene.
 
@@ -191,7 +192,7 @@ const readPath = (v: unknown): Array<[number, number]> => (Array.isArray(v) ? v 
 
 function readSteps(v: unknown): PlayStep[] {
   return arr(v).map((s): PlayStep => ({
-    do: (['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'voiceHeard', 'draw', 'hold'].includes(str(s.do)) ? str(s.do) : 'wait') as PlayStep['do'],
+    do: (['click', 'drag', 'set', 'press', 'wait', 'voice', 'hear', 'voiceHeard', 'said', 'draw', 'hold'].includes(str(s.do)) ? str(s.do) : 'wait') as PlayStep['do'],
     ...(str(s.target) ? { target: str(s.target) } : {}), ...(str(s.to) ? { to: str(s.to) } : {}),
     ...(num(s.dx) !== undefined ? { dx: num(s.dx) } : {}), ...(num(s.dy) !== undefined ? { dy: num(s.dy) } : {}),
     ...(str(s.label) ? { label: str(s.label) } : {}), ...(s.valueJson !== undefined ? { value: parseJson(String(s.valueJson)) } : {}),

@@ -37,9 +37,10 @@ export interface ProgressOptions<C> extends UseChallengeProgressOptions<C> {
   onItemOpened?: (index: number, retry: boolean) => void;
   /**
    * Once per challenge, when its success is committed. A spoken item has no check of the
-   * primitive's own, so this is where the primitive records its result.
+   * primitive's own, so this is where the primitive records its result. `response`: the answer that was credited,
+   * the learner's words for a spoken one.
    */
-  onSolved?: (index: number) => void;
+  onSolved?: (index: number, response?: string) => void;
   /**
    * Workspace only: the easier practice item a simplify lever opened was credited, spoken or checked. It records
    * nothing and never fires `onSolved`; the primitive shows the credit on its practice surface (VB-F1).
@@ -125,7 +126,7 @@ export function useWorkspaceProgressFor(primitiveId: string) {
       onCorrectionRetry: () => latest.current.onItemOpened?.(run.currentIndex, true),
       // Back from a practice item: the surface opens blank, as on a fresh item; the attempt count stays the item's.
       onPracticeClosed: (_item, index) => latest.current.onItemOpened?.(index, false),
-      onAffirmed: item => {
+      onAffirmed: (item, response) => {
         // A credited item has a result, however it was answered. A right Check records one in `commitCheck`; an answer
         // the tutor credited out loud had none unless the primitive remembered to record it in `onSolved` (44 spoken
         // primitives did, 4 did not, and agent-canvas finished a voice-only session on a blank results screen,
@@ -133,7 +134,7 @@ export function useWorkspaceProgressFor(primitiveId: string) {
         setResults(prev => prev.some(r => r.challengeId === item.id && r.correct) ? prev
           : [...prev.filter(r => r.challengeId !== item.id),
             underOwn(prev.find(r => r.challengeId === item.id), baseResult(item.id, Math.max(attemptCount.current, 1), misses.current))]);
-        latest.current.onSolved?.(latest.current.challenges.findIndex(c => latest.current.getChallengeId(c) === item.id));
+        latest.current.onSolved?.(latest.current.challenges.findIndex(c => latest.current.getChallengeId(c) === item.id), response);
       },
       onPracticeSolved: (practiceId, _response, source) => latest.current.onPracticeSolved?.(practiceId, source),
       onFinished: result => latest.current.onFinished?.(result),

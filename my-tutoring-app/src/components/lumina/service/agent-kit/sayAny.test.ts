@@ -54,4 +54,23 @@ describe('open spoken answers on a canvas', () => {
     expect(spokenIssues('Tell a sentence with the word huge.', r)).toEqual([]);
     expect(spokenIssues('x', { value: { use: 'huge', means: 'very big', example: 'The elephant is big.' } })).toContain('the example sentence does not use "huge"');
   });
+
+  it('judges a told sentence on its parts (K grammar)', () => {
+    const r = { value: { tell: 'the dog', has: ['describes'], example: 'The big dog runs.' } };
+    const s = readSpoken(r)!;
+    expect(s.open).toEqual({ tell: { about: 'the dog', has: ['describes'] }, example: 'The big dog runs.' });
+    const key = canvasSpokenKey(s);
+    expect(key.meaning?.idea).toContain('about the dog that has a describing word');
+    expect(key.meaning?.notIt).toContain('a sentence with no describing word');
+    expect(hearKeyOf(key, canvasSpokenMisses(s))).toBeUndefined();
+    expect(canvasSay(s)).toEqual({ correct: 'The big dog runs.', plainWrong: 'the dog' });
+    expect(spokenIssues('Tell me about the dog. Use a word that describes it.', r)).toEqual([]);
+    // A stored problem holds it as { tell: { about, has } } and reads back the same.
+    expect(readSpoken({ answer: s.answer, open: s.open })?.open).toEqual(s.open);
+    expect(spokenIssues('x', { value: { tell: 'the cat', has: ['but'], example: 'The cat sleeps and the dog runs.' } })).toContain('the example does not use "but"');
+    expect(spokenIssues('x', { value: { tell: 'the cat', has: ['question'], example: 'The cat sleeps.' } })[0]).toContain('not a question');
+    expect(spokenIssues('x', { value: { tell: 'the cat', has: ['who-does'], example: 'Can the cat sleep?' } })).toContain('the example is a question, and the ask is for a telling sentence');
+    expect(spokenIssues('Say: The big dog runs.', r)).toContain('the ask says the example sentence');
+    expect(readSpoken({ value: { tell: 'the dog', has: ['loud'], example: 'The dog barks.' } })).toBeNull();
+  });
 });

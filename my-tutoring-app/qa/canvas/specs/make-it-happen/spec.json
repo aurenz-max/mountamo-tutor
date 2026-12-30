@@ -1,0 +1,298 @@
+{
+ "id": "make-it-happen",
+ "title": "Make It Happen",
+ "request": {
+  "topic": "Building and saying sentences",
+  "grade": "kindergarten",
+  "objective": "Say a whole sentence about a pictured friend: who and what they do, a describing word, or two actions joined with and."
+ },
+ "from": "written by Claude Code (no model call) for the K grammar skills taught aloud, USER 2026-12-30",
+ "program": "program.tsx",
+ "polish": [
+  "Speaking is the point: the child tells a sentence and the tutor judges its parts (lumina.answer({ tell, has, example })); once credited, useSaid acts it out, so the friend named does what the words say.",
+  "A child who does not talk builds the same sentence from picture tiles, each said aloud on tap, in rows for who, how it looks and what it does. The strip of chosen tiles is the goal.",
+  "A full strip plays itself out whichever friend it names: the world answers, it never says right or wrong.",
+  "Order: who and what they do, then a describing word, then two actions joined with and."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a told sentence comes true",
+  "summary": "The child says or builds a sentence about a friend in the meadow (who and what it does, how it looks, or two things joined with and) and the friend acts it out, which is making simple sentences with nouns, verbs, describing words and and."
+ },
+ "problems": [
+  {
+   "params": {
+    "has": "who-does",
+    "friends": [
+     "frog",
+     "bear"
+    ],
+    "about": "frog",
+    "actions": [
+     "jumps",
+     "sleeps",
+     "dances",
+     "eats"
+    ]
+   },
+   "ask": "Make the frog do something. Tell it in a whole sentence. Say it, or tap a picture in each row.",
+   "goal": "The tiles say the frog and one thing it does.",
+   "proof": [
+    {
+     "do": "said",
+     "text": "the frog dances",
+     "shot": "said"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "click",
+     "target": "#who-frog"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#who-bear"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "has": "who-does",
+    "friends": [
+     "cat",
+     "dog",
+     "bunny"
+    ],
+    "about": "dog",
+    "actions": [
+     "waves",
+     "spins",
+     "hides",
+     "eats"
+    ]
+   },
+   "ask": "Make the dog do something. Tell it in a whole sentence. Say it, or tap a picture in each row.",
+   "goal": "The tiles say the dog and one thing it does.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#who-dog"
+    },
+    {
+     "do": "click",
+     "target": "#does-spins"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#who-dog"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "has": "describes",
+    "friends": [
+     "bear",
+     "fox"
+    ],
+    "about": "bear",
+    "looks": [
+     "happy",
+     "sad",
+     "big",
+     "little"
+    ],
+    "actions": [
+     "sleeps",
+     "dances",
+     "eats",
+     "waves"
+    ]
+   },
+   "ask": "Tell me about the bear. Use a word for how it looks, and what it does. Say it, or tap a picture in each row.",
+   "goal": "The tiles say how the bear looks, the bear, and what it does.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#look-happy"
+    },
+    {
+     "do": "click",
+     "target": "#who-bear"
+    },
+    {
+     "do": "click",
+     "target": "#does-dances"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#who-bear"
+    },
+    {
+     "do": "click",
+     "target": "#does-dances"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "has": "describes",
+    "friends": [
+     "lion",
+     "mouse"
+    ],
+    "about": "mouse",
+    "looks": [
+     "big",
+     "little",
+     "happy",
+     "sad"
+    ],
+    "actions": [
+     "hides",
+     "eats",
+     "jumps",
+     "waves"
+    ]
+   },
+   "ask": "Tell me about the mouse. Use a word for how it looks, and what it does. Say it, or tap a picture in each row.",
+   "goal": "The tiles say how the mouse looks, the mouse, and what it does.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#look-little"
+    },
+    {
+     "do": "click",
+     "target": "#who-mouse"
+    },
+    {
+     "do": "click",
+     "target": "#does-hides"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#look-little"
+    },
+    {
+     "do": "click",
+     "target": "#who-lion"
+    },
+    {
+     "do": "click",
+     "target": "#does-hides"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "has": "and",
+    "friends": [
+     "bunny",
+     "frog"
+    ],
+    "about": "bunny",
+    "actions": [
+     "jumps",
+     "dances",
+     "eats",
+     "waves"
+    ]
+   },
+   "ask": "Make the bunny do two things. Join them with and. Say it, or tap a picture in each row.",
+   "goal": "The tiles say the bunny and two different things it does.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#who-bunny"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "click",
+     "target": "#does-dances"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#who-bunny"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

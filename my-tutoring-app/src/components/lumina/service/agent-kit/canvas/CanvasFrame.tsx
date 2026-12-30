@@ -70,6 +70,11 @@ export interface CanvasFrameProps {
   voice?: CanvasVoiceSource;
   /** The page started or stopped listening, and may act on what it hears (the host asks the decisions model only then). */
   onHearing?: (on: boolean) => void;
+  /**
+   * The child's spoken answer the tutor credited (2026-12-30, K grammar): a new `n` posts `text` to the page, where the
+   * kit's `useSaid` acts it out ("the big dog runs" and the big dog runs). Only answers said out loud and credited.
+   */
+  said?: { n: number; text: string };
 }
 
 /**
@@ -103,7 +108,7 @@ async function fetchDrawn(name: string): Promise<{ file?: string; bytes?: ArrayB
 /** At most this often the page is told the child's loudness: ~15 a second is smooth for a picture and cheap. */
 const VOICE_EVERY_MS = 66;
 
-export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, roomy, locked, onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onSayPart, onError, voice, onHearing }) => {
+export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, swap, roomy, locked, onGoal, onScene, onAct, onWrongTry, onSay, onSayLetter, onSayPart, onError, voice, onHearing, said }) => {
   const frame = useRef<HTMLIFrameElement>(null);
   const [height, setHeight] = useState(520);
   const box = useRef<HTMLDivElement>(null);
@@ -175,6 +180,13 @@ export const CanvasFrame: React.FC<CanvasFrameProps> = ({ html, title, run = 0, 
     const offVoice = voice.subscribeVoiceHeard(h => { const v = voiceHeard(h); if (v) post('voiceHeard', v); });
     return () => { offLevel(); offHeard(); offVoice(); if (lastLevel > 0) post('voice', 0); };
   }, [hearing, voice]);
+  // A credited spoken answer, once per `n`. The page is running by then: the child heard the ask and answered it.
+  const saidSent = useRef(0);
+  useEffect(() => {
+    if (!said || said.n === saidSent.current) return;
+    saidSent.current = said.n;
+    frame.current?.contentWindow?.postMessage({ source: PARAMS_MESSAGE, kind: 'said', data: { text: heardText(said.text) || said.text } }, '*');
+  }, [said]);
   const hearingRef = useRef(onHearing);
   hearingRef.current = onHearing;
   useEffect(() => { hearingRef.current?.(hearing); }, [hearing]);

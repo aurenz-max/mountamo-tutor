@@ -126,6 +126,7 @@ async function playProof(html, proof, { amp = 0, land = 0, lift = 0, touch = fal
         if (step.do === 'wait') { await page.waitForTimeout(Math.min(6000, Number(step.ms) || 300)); continue; }
         if (step.do === 'press') { await page.keyboard.press(String(step.key ?? 'Enter')); continue; }
         if (step.do === 'set') { await page.evaluate(([l, v]) => window.__lumina.controls[l].set(v), [step.label, step.value]); continue; }
+        if (step.do === 'said') { await page.evaluate(t => window.postMessage({ source: 'lumina-host', kind: 'said', data: { text: t } }, '*'), String(step.text ?? '')); await page.waitForTimeout(80); continue; }
         if (step.do === 'hear') { await page.evaluate(t => window.postMessage({ source: 'lumina-host', kind: 'heard', data: { text: t, done: true } }, '*'), String(step.text ?? '')); await page.waitForTimeout(80); continue; }
         if (step.do === 'voiceHeard') { await page.evaluate(v => window.postMessage({ source: 'lumina-host', kind: 'voiceHeard', data: { voice: v, p: 0.9 } }, '*'), String(step.voice ?? 'soft')); await page.waitForTimeout(80); continue; }
         if (step.do === 'voice') { await page.evaluate(([v, ms]) => new Promise(done => { const post = x => window.postMessage({ source: 'lumina-host', kind: 'voice', data: x }, '*'); const t0 = performance.now(); const id = setInterval(() => { if (performance.now() - t0 >= ms) { clearInterval(id); post(0); done(); } else post(v); }, 60); post(v); }), [Number(step.level) || 0, Math.min(6000, Number(step.ms) || 1000)]); continue; }
