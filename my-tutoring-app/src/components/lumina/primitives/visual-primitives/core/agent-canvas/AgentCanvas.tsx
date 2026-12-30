@@ -121,8 +121,9 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
   /** Load the page fresh: nothing it reported before holds. */
   /** The problem the child has missed a pick on: Pip may now say the child agent's line for it. */
   const [missedOn, setMissedOn] = useState<string | null>(null);
-  /** The last spoken answer the tutor credited, for the page to act out (the kit's useSaid). */
-  const [said, setSaid] = useState<{ n: number; text: string } | undefined>(undefined);
+  /** The last spoken answer the tutor credited, for the page to act out (the kit's useSaid). Only the page of the problem
+   *  it answered gets it: a credit moves on at once, and the next problem's page is not told the last one's sentence. */
+  const [said, setSaid] = useState<{ n: number; text: string; itemId: string } | undefined>(undefined);
   /** True while Check commits: a credit then is the canvas's own, not words to act out. */
   const checking = useRef(false);
   const reload = () => { setRun(n => n + 1); setGoal(null); setScene(null); setPageError(null); setActs(0); sawUnmet.current = false; };
@@ -139,7 +140,10 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
     onItemOpened: (_index, retry) => { setVerdict(null); setFeedback(null); if (!retry) setTries([]); },
     onFinished: result => finish.current(result),
     // A spoken answer the tutor credited goes to the page, which may act it out ("the big dog runs").
-    onSolved: (_index, response) => { if (!checking.current && response?.trim()) setSaid(s => ({ n: (s?.n ?? 0) + 1, text: response })); },
+    onSolved: (index, response) => {
+      const itemId = challenges[index]?.id;
+      if (!checking.current && itemId && response?.trim()) setSaid(s => ({ n: (s?.n ?? 0) + 1, text: response, itemId }));
+    },
   });
   const { currentIndex, results: challengeResults, isComplete } = progress;
   const allChallengesComplete = isComplete || !!progress.practiceSummary;
@@ -351,7 +355,7 @@ const AgentCanvasSurface: React.FC<AgentCanvasProps> = ({ data, className, runti
                 onSay={word => { if (!locked) progress.requestHear?.(canvasHearRequest(word)); }}
                 onSayLetter={request => { if (!locked) progress.requestHear?.(canvasHearLetterRequest(request)); }}
                 onSayPart={line => { if (!locked) progress.requestHear?.(canvasHearPartRequest(line), line); }}
-                onWrongTry={what => { if (!locked) hands.current?.said(what); if (!locked && !wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${what}`); }} onError={setPageError} said={said} />
+                onWrongTry={what => { if (!locked) hands.current?.said(what); if (!locked && !wrongTries.current.has(current.id)) wrongTries.current.set(current.id, `the first choice on the canvas was wrong: ${what}`); }} onError={setPageError} said={said?.itemId === current.id ? said : undefined} />
               {pageError && <p className="text-sm text-rose-300">The canvas reported an error. Press Start over.</p>}
               {/* An explain item: the character and its wrong idea sit under the canvas the child talks about. */}
               {explain && (

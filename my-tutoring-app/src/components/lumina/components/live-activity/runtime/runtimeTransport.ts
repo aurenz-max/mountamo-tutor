@@ -105,12 +105,12 @@ export class RuntimeTransport {
     if (!this.closed) this.send({ type: 'runtime_state', state: this.packet() });
   }
   /** One entry for learner words: the outcome observer's context, and the advisory learner-turn observation. */
-  learnerText(text: string, finished: boolean) {
+  learnerText(text: string, finished: boolean, late = false) {
     if (this.closed) return;
     // The learner is speaking again before the lever announcement went out: they are trying, so the tutor
     // answers them, not the help. The change stays on screen and in the scene facts.
     if (text.trim() && this.afterTurn) this.dropAfterTurn('the learner spoke before it went out');
-    this.dialogue.learnerText(text, finished);
+    this.dialogue.learnerText(text, finished, late);
     if (this.learnerObserver.learnerText(text, finished)) this.runtime.learner.learnerFinished();
     // The learner said something about their success: leave room for the reply to it.
     if (this.solved && text.trim()) { this.solved.replied = false; this.armSolved(); }

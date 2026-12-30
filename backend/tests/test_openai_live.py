@@ -127,16 +127,22 @@ def test_the_childs_words_reach_the_client_before_the_tutors_answer():
     run(go)
 
 
-def test_a_late_transcript_neither_blocks_the_turn_nor_arrives_after_it(monkeypatch):
+def test_a_late_transcript_does_not_block_the_turn_and_arrives_after_it_marked_late(monkeypatch):
+    # 12-30 Make It Happen: "frog do a handstand" came back after the wait and was thrown away, so nothing judged the answer
+    # Pip had already praised. It is delivered after the reply, marked late, for the app to pair with that reply.
     monkeypatch.setattr(openai_live, "TRANSCRIPT_WAIT_S", 0.01)
 
     async def go(s, ws, server):
         await speak(s)
         await server({"type": "input_audio_buffer.committed", "item_id": "u1"}, created(), words("Yes!"), done())
         await asyncio.sleep(0.03)
-        await server(heard("five"))
         assert seen(s)[:2] == ["tutor:Yes!", "turn_complete"]
-        assert "child:five" not in seen(s)
+        await server(heard("five"))
+        late = [m for m in list(s.out._queue) if getattr(getattr(m, "server_content", None), "input_transcription", None)]
+        assert [m.server_content.input_transcription.text for m in late] == ["five"]
+        assert late[0].server_content.input_transcription.late is True
+        await server(heard("again"))
+        assert "child:again" not in seen(s)
     run(go)
 
 
