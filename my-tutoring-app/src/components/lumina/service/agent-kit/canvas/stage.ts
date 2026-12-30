@@ -22,7 +22,7 @@ export const STAGE_WIDTH = 720;
 
 /** One thing a child does. `target` and `to` are CSS selectors (or Playwright's text=...). */
 export interface PlayStep {
-  do: 'click' | 'drag' | 'set' | 'press' | 'wait' | 'voice' | 'hear' | 'voiceHeard' | 'draw' | 'hold';
+  do: 'click' | 'drag' | 'set' | 'press' | 'wait' | 'voice' | 'hear' | 'voiceHeard' | 'said' | 'draw' | 'hold';
   target?: string;
   /** drag: where it ends, as an element... */
   to?: string;
@@ -37,7 +37,7 @@ export interface PlayStep {
   ms?: number;
   /** voice: how loud the child is, 0-1 (the host's scale, `canvasVoice.ts`): about 0.25 is a soft voice, 0.8 a shout. */
   level?: number;
-  /** hear: what the child says, as the host passes it on once the child stops talking. */
+  /** hear: what the child says, as the host passes it on once the child stops talking. said: a spoken answer the tutor credited (the kit's useSaid). */
   text?: string;
   /** voiceHeard: how the decisions model heard the child's last turn ('soft', 'ordinary', 'loud', 'none'). */
   voice?: string;
@@ -177,7 +177,8 @@ export class CanvasStage {
         try { await this.act(page, step); } catch (e) { stepErrors.push(`step ${i + 1} (${describe(step)}): ${(e instanceof Error ? e.message : String(e)).split('\n')[0].slice(0, 200)}`); }
         await page.waitForTimeout(80);
         if (step.do === 'hear') heard = `step ${i + 1}, ${describe(step)}`;
-        else if (!['wait', 'voice', 'voiceHeard'].includes(step.do)) heard = null;
+        else if (!['wait', 'voice', 'voiceHeard', 'said'].includes(step.do)) heard = null;
+        if (step.do === 'said') await page.waitForTimeout(SETTLE_MS);
         if (step.do === 'hear') await page.waitForTimeout(SETTLE_MS);
         const now = (await snap()).goal;
         if (heard && now === true && goal !== true && !wordsMetGoal) wordsMetGoal = heard;
@@ -230,6 +231,10 @@ export class CanvasStage {
     if (step.do === 'voiceHeard') {
       const voice = ['soft', 'ordinary', 'loud', 'none'].includes(String(step.voice)) ? String(step.voice) : 'soft';
       await page.evaluate(v => { window.postMessage({ source: 'lumina-host', kind: 'voiceHeard', data: { voice: v, p: 0.9 } }, '*'); }, voice);
+      return;
+    }
+    if (step.do === 'said') {
+      await page.evaluate(text => { window.postMessage({ source: 'lumina-host', kind: 'said', data: { text } }, '*'); }, String(step.text ?? ''));
       return;
     }
     if (step.do === 'hear') {
