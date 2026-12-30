@@ -105,9 +105,10 @@
      "elbow",
      "hip",
      "knee"
-    ]
+    ],
+    "job": "sit"
    },
-   "ask": "The puppet is all curled up. Make every joint straight.",
+   "ask": "The puppet sat too long. Stretch it out: make every joint straight.",
    "goal": "Every joint is straight.",
    "proof": [
     {

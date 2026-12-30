@@ -4,10 +4,13 @@
 // params.places: 2 to 4 keys of PLACES, left to right. 'space' and 'earth' together make one picture, space on top.
 // params.things: 3 to 6 keys of THINGS. Each thing knows every place it fits, so some fit two.
 // params.say: the thing the spoken question is about (it must fit one place); params.wrong: [{ says, because }] for it.
+// params.moreThings: { key: [emoji or ':drawing', spoken name, 'places it fits'] } and params.morePlaces: { key: [label, spoken name, [one or two emoji
+// or ':drawing' for the picture at its top]] } bring a problem's own things and places; a label is 11 letters or fewer.
 // params.title: the Panel's title.
 function Display({ params, lumina }) {
   const W = 680, H = 470, TOP = 14, BOT = 322;
   // emoji (or a drawing's name), spoken name, every place it fits
+  const OWN = (o, n) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).filter(([, v]) => Array.isArray(v) && v.length >= n));
   const THINGS = {
     // animals: body covering, ways to move, food
     cat: ['🐈', 'cat', 'fur walk meat'], bear: ['🐻', 'bear', 'fur walk both forest'], rabbit: ['🐇', 'rabbit', 'fur walk plants'], bat: ['🦇', 'bat', 'fur fly'],
@@ -34,14 +37,16 @@ function Display({ params, lumina }) {
     // seasons
     sled: ['🛷', 'sled', 'winter'], snowman: ['⛄', 'snowman', 'winter'], glove: ['🧤', 'warm glove', 'winter'], swimsuit: ['🩱', 'swimsuit', 'summer'], icecream: ['🍦', 'ice cream', 'summer'], sunglasses: ['🕶️', 'sunglasses', 'summer'],
     pumpkin: ['🎃', 'pumpkin', 'fall'], leaves: ['🍂', 'falling leaves', 'fall'], acorn: ['🌰', 'acorn', 'fall'], seedling: ['🌱', 'new little plant', 'spring'], blossom: ['🌸', 'blossom', 'spring'], nest: ['🪺', 'nest with eggs', 'spring'], sunflower: ['🌻', 'tall sunflower', 'summer'], chick: ['🐤', 'baby chick', 'spring'],
+    ...OWN(params.moreThings, 3),
   };
-  const PLACES = {
+  const ownPlaces = OWN(params.morePlaces, 3), PLACES = {
     fur: ['Fur', 'fur'], feathers: ['Feathers', 'feathers'], scales: ['Scales', 'scales'], walk: ['Land', 'land'], fly: ['Air', 'air'], swim: ['Water', 'water'],
     plants: ['Plants', 'plants'], meat: ['Meat', 'meat'], both: ['Both', 'both'], space: ['Space', 'space'], earth: ['Earth', 'Earth'],
     measure: ['Measure', 'measuring'], cut: ['Cut', 'cutting'], build: ['Build', 'building'], digital: ['Digital', 'digital'],
     wood: ['Wood', 'wood'], metal: ['Metal', 'metal'], plastic: ['Plastic', 'plastic'], cloth: ['Cloth', 'cloth'],
     forest: ['Forest', 'the forest'], grass: ['Grassland', 'the grassland'], ocean: ['Ocean', 'the ocean'],
     winter: ['Winter', 'winter'], spring: ['Spring', 'spring'], summer: ['Summer', 'summer'], fall: ['Fall', 'fall'],
+    ...ownPlaces,
   };
   const asked = (Array.isArray(params.places) ? params.places : []).filter(p => PLACES[p]).slice(0, 4);
   const places = asked.length >= 2 ? asked : ['fur', 'feathers'];
@@ -111,9 +116,9 @@ function Display({ params, lumina }) {
   const HEAD = 116; // how tall the picture at the top of a shelf place is
   const place = (p, i) => {
     const b = box(i), over = dnd.hover === p, z = dnd.zone(p);
-    const art = world[p] ? world[p](b.w, b.h)
+    const own = ownPlaces[p] && ownPlaces[p][2], art = world[p] && !own ? world[p](b.w, b.h)
       : <g><rect width={b.w} height={b.h} fill="#1b2a4c" />
-        {patch[p] ? <svg width={b.w} height={HEAD}>{patch[p](b.w, HEAD)}<rect width={b.w} height={HEAD} fill={Art.fill.shade} opacity="0.5" /></svg>
+        {own ? <g>{[].concat(own).slice(0, 2).map((e, k, a) => <g key={k}>{pic(e, b.w / 2 + (k - (a.length - 1) / 2) * Math.min(76, b.w * 0.42), 74, Math.min(60, b.w * 0.42))}</g>)}</g> : patch[p] ? <svg width={b.w} height={HEAD}>{patch[p](b.w, HEAD)}<rect width={b.w} height={HEAD} fill={Art.fill.shade} opacity="0.5" /></svg>
           : food[p] ? <g><ellipse cx={b.w / 2} cy="88" rx={Math.min(92, b.w * 0.45)} ry="24" fill="#e2e8f0" /><ellipse cx={b.w / 2} cy="84" rx={Math.min(76, b.w * 0.37)} ry="17" fill="#b8c6da" />{food[p].map(([e, f]) => <g key={e}>{pic(e, b.w / 2 + (f - 0.5) * Math.min(150, b.w * 0.8), 72, 50)}</g>)}</g>
             : job[p] ? job[p](b.w) : null}
         <path d={`M 0 ${HEAD + 3} H ${b.w}`} stroke="#8fb4e8" strokeWidth="2" strokeOpacity="0.7" /></g>;
@@ -122,7 +127,7 @@ function Display({ params, lumina }) {
       <g clipPath={`url(#psClip${i})`} style={{ pointerEvents: 'none' }}>{art}</g>
       <rect width={b.w} height={b.h} rx="14" fill="none" stroke={over ? '#ffffff' : '#8fb4e8'} strokeWidth={over ? 4 : 2} style={{ pointerEvents: 'none' }} />
       <rect {...z} onClick={e => (dnd.picked ? z.onClick(e) : lumina.say(PLACES[p][1]))} width={b.w} height={b.h} fill="transparent" style={{ cursor: 'pointer' }} />
-      <g style={{ pointerEvents: 'none' }}><rect x={stacked ? 12 : b.w / 2 - 46} y="8" width="92" height="26" rx="13" fill="#0f172a" opacity="0.8" /><text x={stacked ? 58 : b.w / 2} y="26" textAnchor="middle" fontSize="16" fontWeight="700" fill="#e2e8f0">{PLACES[p][0]}</text></g>
+      <g style={{ pointerEvents: 'none' }}><rect x={stacked ? 12 : b.w / 2 - Math.max(46, PLACES[p][0].length * 5 + 9)} y="8" width={stacked ? 92 : 2 * Math.max(46, PLACES[p][0].length * 5 + 9)} height="26" rx="13" fill="#0f172a" opacity="0.8" /><text x={stacked ? 58 : b.w / 2} y="26" textAnchor="middle" fontSize="16" fontWeight="700" fill="#e2e8f0">{PLACES[p][0]}</text></g>
     </g>;
   };
 

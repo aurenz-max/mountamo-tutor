@@ -1,0 +1,312 @@
+{
+ "id": "water-three-ways",
+ "title": "Water Three Ways",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "cold and heat change water's form",
+  "summary": "Freeze, warm and boil a pot of water to turn it into ice, water or steam, and change it back again, for a penguin, a fish and a steam train. Exploring water as a solid, a liquid and a gas."
+ },
+ "request": {
+  "topic": "Water as ice, water and steam",
+  "grade": "kindergarten",
+  "objective": "Freeze, melt and boil water to make ice, water or steam for the one who needs it."
+ },
+ "source": "// Water three ways (K science). One to three glass pots of the same water. Under each are three settings: freeze, room, boil. Freeze\n// it and the water turns to hard ice; boil it and it goes up as steam; bring either back to the room and it is water again. The child\n// sets each pot so it holds what is needed: a picture shows who is waiting (a penguin who wants ice to stand on, a fish who needs water).\n// params.pots: 1 to 3 of { start: 'ice' | 'water' | 'steam', need: a key of NEEDS }. params.title: the Panel's title.\n// params.say: { from, to, choices } asks what the setting makes; params.wrong: [{ says, because }].\nfunction Display({ params, lumina }) {\n  const NEEDS = { ice: ['ice', 'ice cube', 'ice-cube'], water: ['water', 'a drop of water', 'water-drop'], steam: ['steam', 'steam', null], penguin: ['ice', 'penguin', 'penguin'], fish: ['water', 'fish', 'fish'], train: ['steam', 'steam train', 'steam-train'], juice: ['ice', 'warm juice', 'juice'], plant: ['water', 'dry plant', 'potted-plant'], shirt: ['steam', 'shirt', 'shirt'] };\n  const SET = { ice: ['freeze', 'cold'], water: ['room', 'room warm'], steam: ['boil', 'very hot'] }, ORDER = ['ice', 'water', 'steam'];\n  const given = (Array.isArray(params.pots) ? params.pots : []).filter(p => p && SET[p.start] && NEEDS[p.need]).slice(0, 3), pots = given.length ? given : [{ start: 'water', need: 'ice' }];\n  const [st, setSt] = useState(() => pots.map(p => p.start)), [was, setWas] = useState(() => pots.map(() => null)), now = st.join(), W = 680, H = 500, n = pots.length, CW = (W - 16) / n;\n  useEffect(() => { lumina.goal(pots.every((p, i) => st[i] === NEEDS[p.need][0])); lumina.scene({ pots: pots.map((p, i) => `pot ${i + 1}: set to ${SET[st[i]][0]}, ${{ ice: 'the water is hard ice', water: 'the water is runny', steam: 'the water boils and goes up as steam' }[st[i]]}${was[i] ? `; it was ${was[i]} before` : ''}; waiting for it: ${NEEDS[p.need][1]}`) }); }, [now]);\n  useEffect(() => { const q = params.say; if (q && SET[q.to] && Array.isArray(q.choices)) lumina.answer(q.to, Array.isArray(params.wrong) ? params.wrong : [], q.choices); }, []);\n  const set = (i, k) => { if (st[i] !== k) setWas(a => a.map((x, q) => (q === i ? st[i] : x))); setSt(a => a.map((x, q) => (q === i ? k : x))); lumina.say(SET[k][0]); if (k === 'steam') playSound('whoosh', { loud: 0.4 }); else playSound(k === 'ice' ? 'chime' : 'splash', { loud: 0.35 }); };\n  const pic = (name, x, y, s) => <Drawn thing={name} x={x} y={y} fontSize={s} textAnchor=\"middle\" dominantBaseline=\"middle\">⬜</Drawn>;\n  const puffs = (x, y, s, live, tint = '#f1f5f9') => [0, 1, 2, 3, 4].map(k => <circle key={k} className={live ? 'twPuff' : ''} cx={x + ((k * 29) % 56 - 26) * s} cy={y - (live ? 0 : (k * 17) % 34) * s} r={(13 + (k % 3) * 4) * s} fill={tint} fillOpacity=\"0.72\" style={live ? { animationDelay: `-${k * 0.5}s` } : undefined} />);\n  const icon = { ice: c => <g stroke={c} strokeWidth=\"5\" strokeLinecap=\"round\">{[0, 60, 120].map(a => <g key={a} transform={`rotate(${a})`}><path d=\"M 0 -20 V 20\" /><path d=\"M -6 -15 L 0 -9 L 6 -15 M -6 15 L 0 9 L 6 15\" strokeWidth=\"3\" fill=\"none\" /></g>)}</g>, water: c => <g><path d=\"M -20 -2 L 0 -20 L 20 -2\" stroke={c} strokeWidth=\"5\" fill=\"none\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /><path d=\"M -14 -4 V 18 H 14 V -4\" stroke={c} strokeWidth=\"5\" fill=\"none\" strokeLinejoin=\"round\" /></g>, steam: () => <g><path d=\"M 0 -22 Q 20 -2 14 10 Q 10 21 0 21 Q -12 21 -15 9 Q -16 0 -8 -8 Q -6 2 -1 0 Q 4 -8 0 -22 Z\" fill=\"#f97316\" stroke=\"#fed7aa\" strokeWidth=\"2\" /><path d=\"M 1 3 Q 9 11 5 16 Q -2 21 -6 14 Q -6 8 1 3 Z\" fill=\"#fde047\" /></g> };\n  const pot = (p, i) => { const x = 8 + CW * (i + 0.5), w = Math.min(176, CW - 28), k = st[i], y0 = 146, y1 = 286, lv = k === 'steam' ? 40 : 88;\n    return <g key={i}><rect x={x - CW / 2 + 4} y=\"8\" width={CW - 8} height=\"364\" rx=\"16\" fill={{ ice: '#1e4b7a', water: '#3b5f8a', steam: '#6b3a3f' }[k]} style={{ transition: 'fill .8s' }} /><rect x={x - CW / 2 + 4} y=\"8\" width={CW - 8} height=\"364\" rx=\"16\" fill={Art.fill.shade} opacity=\"0.4\" />\n      <rect x={x - w / 2 - 6} y={y1 + 4} width={w + 12} height=\"14\" rx=\"5\" fill=\"#64748b\" stroke=\"#cbd5e1\" strokeWidth=\"2\" />{k === 'steam' && [-0.28, 0, 0.28].map(f => <g key={f} transform={`translate(${x + f * w} ${y1 + 34}) scale(.8)`}>{icon.steam()}</g>)}{k === 'ice' && [-0.3, 0, 0.3].map(f => <g key={f} transform={`translate(${x + f * w} ${y1 + 34}) scale(.6)`}>{icon.ice('#bfe9ff')}</g>)}\n      <path d={`M ${x - w / 2} ${y0} H ${x + w / 2} L ${x + w / 2 - 8} ${y1} H ${x - w / 2 + 8} Z`} fill=\"#dbeafe\" fillOpacity=\"0.12\" stroke=\"#dbeafe\" strokeWidth=\"4\" strokeLinejoin=\"round\" />\n      {k === 'ice' ? <g><rect x={x - w / 2 + 9} y={y1 - lv - 6} width={w - 18} height={lv + 2} rx=\"5\" fill=\"#bfe9ff\" stroke=\"#fff\" strokeWidth=\"3\" /><path d={`M ${x - w * 0.3} ${y1 - lv + 12} l 30 -8 m -34 26 l 50 -14 M ${x + w * 0.1} ${y1 - 24} l 34 -10`} stroke=\"#fff\" strokeWidth=\"5\" strokeLinecap=\"round\" /></g>\n        : <g><rect x={x - w / 2 + 8} y={y1 - lv} width={w - 16} height={lv - 3} fill=\"#1d8fd0\" style={{ transition: 'all 1s' }} /><path className=\"twWave\" d={`M ${x - w / 2 + 8} ${y1 - lv} ${`q ${(w - 16) / 20} -7 ${(w - 16) / 10} 0 t ${(w - 16) / 10} 0 `.repeat(5)}`} stroke=\"#bae6fd\" strokeWidth=\"4\" fill=\"none\" />{k === 'steam' && [0, 1, 2, 3, 4, 5].map(b => <circle key={b} className=\"twBub\" cx={x - w * 0.32 + b * w * 0.13} cy={y1 - 10} r={4 + (b % 3) * 2} fill=\"none\" stroke=\"#e0f2fe\" strokeWidth=\"2.5\" style={{ animationDelay: `-${b * 0.17}s` }} />)}</g>}\n      {k === 'steam' && puffs(x, 176, 1, true)}\n      <g onClick={() => lumina.say(NEEDS[p.need][1])} style={{ cursor: 'pointer' }}><circle cx={x - CW / 2 + 48} cy=\"52\" r=\"38\" fill=\"#f5e9d0\" stroke=\"#c58a4e\" strokeWidth=\"4\" />{NEEDS[p.need][2] ? pic(NEEDS[p.need][2], x - CW / 2 + 48, 52, 50) : <g>{puffs(x - CW / 2 + 50, 62, 0.85, false, '#64748b')}</g>}</g></g>; };\n  return (\n    <Panel title={params.title || 'Water Three Ways'} caption=\"Tap the snowflake, the house or the fire to change how warm a pot is.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <style>{`.twPuff{animation:twPuff 2.5s ease-out infinite}@keyframes twPuff{from{opacity:0;transform:translateY(60px) scale(.5)}30%{opacity:.9}to{opacity:0;transform:translateY(-90px) scale(1.5)}}.twPuff{transform-box:fill-box;transform-origin:center}.twBub{animation:twBub .9s ease-in infinite}@keyframes twBub{to{transform:translateY(-30px);opacity:0}}.twWave{animation:twWave 1.4s ease-in-out infinite alternate}@keyframes twWave{to{transform:translateY(3px)}}`}</style>\n        <Art.Defs /><rect width={W} height={H} fill=\"#0f172a\" />{pots.map(pot)}\n        {pots.map((p, i) => ORDER.map((k, j) => { const bw = Math.min(92, (CW - 24) / 3), x = 8 + CW * (i + 0.5) + (j - 1) * (bw + 4), on = st[i] === k; return <g key={i + k} id={`${SET[k][0]}-${i + 1}`} role=\"button\" aria-label={SET[k][0]} onClick={() => set(i, k)} style={{ cursor: 'pointer' }}><rect x={x - bw / 2} y=\"384\" width={bw} height=\"104\" rx=\"14\" fill={on ? '#e2e8f0' : '#1b2a4c'} stroke={on ? '#fff' : '#8fb4e8'} strokeWidth={on ? 4 : 2} /><g transform={`translate(${x} 424)`} style={{ pointerEvents: 'none' }}>{icon[k](on ? '#1d4ed8' : '#bfe9ff')}</g><text x={x} y=\"474\" fontSize=\"17\" fontWeight=\"700\" textAnchor=\"middle\" fill={on ? '#0f172a' : '#e2e8f0'} style={{ pointerEvents: 'none' }}>{SET[k][0]}</text></g>; }))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Ice and Steam",
+    "pots": [
+     {
+      "start": "water",
+      "need": "ice"
+     },
+     {
+      "start": "water",
+      "need": "steam"
+     }
+    ]
+   },
+   "ask": "Both pots hold water. Make ice in one and steam in the other.",
+   "goal": "Left pot freezes, right pot boils.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#freeze-1"
+    },
+    {
+     "do": "click",
+     "target": "#boil-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#boil-1"
+    },
+    {
+     "do": "click",
+     "target": "#freeze-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "pots": [
+     "pot 1: set to room, the water is runny; waiting for it: ice cube",
+     "pot 2: set to room, the water is runny; waiting for it: steam"
+    ]
+   },
+   "proofScene": {
+    "pots": [
+     "pot 1: set to freeze, the water is hard ice; it was water before; waiting for it: ice cube",
+     "pot 2: set to boil, the water boils and goes up as steam; it was water before; waiting for it: steam"
+    ]
+   },
+   "missScene": {
+    "pots": [
+     "pot 1: set to boil, the water boils and goes up as steam; it was water before; waiting for it: ice cube",
+     "pot 2: set to freeze, the water is hard ice; it was water before; waiting for it: steam"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Change It Back",
+    "pots": [
+     {
+      "start": "ice",
+      "need": "water"
+     },
+     {
+      "start": "steam",
+      "need": "water"
+     }
+    ]
+   },
+   "ask": "This ice and this steam were water. Can you turn them back?",
+   "goal": "Both pots at room warmth.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#room-1"
+    },
+    {
+     "do": "click",
+     "target": "#room-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#boil-1"
+    },
+    {
+     "do": "click",
+     "target": "#freeze-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "pots": [
+     "pot 1: set to freeze, the water is hard ice; waiting for it: a drop of water",
+     "pot 2: set to boil, the water boils and goes up as steam; waiting for it: a drop of water"
+    ]
+   },
+   "proofScene": {
+    "pots": [
+     "pot 1: set to room, the water is runny; it was ice before; waiting for it: a drop of water",
+     "pot 2: set to room, the water is runny; it was steam before; waiting for it: a drop of water"
+    ]
+   },
+   "missScene": {
+    "pots": [
+     "pot 1: set to boil, the water boils and goes up as steam; it was ice before; waiting for it: a drop of water",
+     "pot 2: set to freeze, the water is hard ice; it was steam before; waiting for it: a drop of water"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Penguin and Fish",
+    "pots": [
+     {
+      "start": "water",
+      "need": "penguin"
+     },
+     {
+      "start": "ice",
+      "need": "fish"
+     }
+    ],
+    "say": {
+     "to": "steam",
+     "choices": [
+      "ice",
+      "steam"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "ice",
+      "because": "mixes up what freezing and boiling do"
+     }
+    ]
+   },
+   "ask": "If you boil water, do you get ice or steam? Now help the penguin and the fish.",
+   "goal": "Ice for the penguin, water for the fish.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#freeze-1"
+    },
+    {
+     "do": "click",
+     "target": "#room-2"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#boil-1"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "pots": [
+     "pot 1: set to room, the water is runny; waiting for it: penguin",
+     "pot 2: set to freeze, the water is hard ice; waiting for it: fish"
+    ]
+   },
+   "proofScene": {
+    "pots": [
+     "pot 1: set to freeze, the water is hard ice; it was water before; waiting for it: penguin",
+     "pot 2: set to room, the water is runny; it was ice before; waiting for it: fish"
+    ]
+   },
+   "missScene": {
+    "pots": [
+     "pot 1: set to boil, the water boils and goes up as steam; it was water before; waiting for it: penguin",
+     "pot 2: set to freeze, the water is hard ice; waiting for it: fish"
+    ]
+   },
+   "spoken": {
+    "answer": "steam",
+    "misrules": [
+     {
+      "says": "ice",
+      "because": "mixes up what freezing and boiling do"
+     }
+    ],
+    "choices": [
+     "ice",
+     "steam"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Three Pots",
+    "pots": [
+     {
+      "start": "steam",
+      "need": "juice"
+     },
+     {
+      "start": "ice",
+      "need": "train"
+     },
+     {
+      "start": "ice",
+      "need": "plant"
+     }
+    ]
+   },
+   "ask": "Three pots now. What does each one need: ice, water or steam?",
+   "goal": "Ice for the juice, steam for the train, water for the plant.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#freeze-1"
+    },
+    {
+     "do": "click",
+     "target": "#boil-2"
+    },
+    {
+     "do": "click",
+     "target": "#room-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#room-1"
+    },
+    {
+     "do": "click",
+     "target": "#room-2"
+    },
+    {
+     "do": "click",
+     "target": "#freeze-3"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "scene": {
+    "pots": [
+     "pot 1: set to boil, the water boils and goes up as steam; waiting for it: warm juice",
+     "pot 2: set to freeze, the water is hard ice; waiting for it: steam train",
+     "pot 3: set to freeze, the water is hard ice; waiting for it: dry plant"
+    ]
+   },
+   "proofScene": {
+    "pots": [
+     "pot 1: set to freeze, the water is hard ice; it was steam before; waiting for it: warm juice",
+     "pot 2: set to boil, the water boils and goes up as steam; it was ice before; waiting for it: steam train",
+     "pot 3: set to room, the water is runny; it was ice before; waiting for it: dry plant"
+    ]
+   },
+   "missScene": {
+    "pots": [
+     "pot 1: set to room, the water is runny; it was steam before; waiting for it: warm juice",
+     "pot 2: set to room, the water is runny; it was ice before; waiting for it: steam train",
+     "pot 3: set to freeze, the water is hard ice; waiting for it: dry plant"
+    ]
+   }
+  }
+ ]
+}

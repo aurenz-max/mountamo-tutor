@@ -1,0 +1,252 @@
+{
+ "id": "moon-shapes",
+ "title": "Moon Shapes",
+ "request": {
+  "topic": "Full moon, half moon and crescent moon",
+  "grade": "kindergarten",
+  "objective": "Make the full moon, the half moon and the crescent moon, first from a picture and then from the name."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-03-D); written by Claude Code, no model call",
+ "program": "../../programs/moon-shapes.tsx",
+ "polish": [
+  "One idea: the lit part of the moon has three shapes we name. Copy a half, then a crescent, then make them by name, then all three.",
+  "Any thin piece is a crescent and anything near half is a half: young hands do not need to be exact."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build"
+  ],
+  "mechanism": "the lit part of the moon has named shapes",
+  "summary": "Slide the dark part across the moon to make a full moon, a half moon and a crescent, from a card and then by name. Identifying and drawing the three main moon phases with a template."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Copy the Moon",
+    "moons": [
+     {
+      "make": "half",
+      "card": true
+     }
+    ],
+    "start": 1
+   },
+   "ask": "Make your moon look like the one on the card.",
+   "goal": "The moon is half lit.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#slide-1",
+     "dx": 95,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#slide-1",
+     "dx": 28,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Two More",
+    "moons": [
+     {
+      "make": "crescent",
+      "card": true
+     },
+     {
+      "make": "full",
+      "card": true
+     }
+    ],
+    "start": 0.6
+   },
+   "ask": "Now make these two moons. One is thin.",
+   "goal": "A crescent and a full moon.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#slide-1",
+     "dx": 76,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#slide-2",
+     "dx": -76,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#slide-1",
+     "dx": -76,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#slide-2",
+     "dx": 76,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "By Name",
+    "moons": [
+     {
+      "make": "crescent"
+     },
+     {
+      "make": "half"
+     }
+    ],
+    "start": 0.95,
+    "say": {
+     "choices": [
+      "crescent",
+      "half",
+      "full"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "half",
+      "because": "calls any part of a moon a half moon"
+     }
+    ]
+   },
+   "ask": "Which is the thinnest: crescent, half or full? Make both of these moons.",
+   "goal": "A crescent, then a half moon.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#slide-1",
+     "dx": 142,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#slide-2",
+     "dx": 85,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#slide-1",
+     "dx": 85,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#slide-2",
+     "dx": 142,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Three Moons",
+    "moons": [
+     {
+      "make": "half"
+     },
+     {
+      "make": "full"
+     },
+     {
+      "make": "crescent"
+     }
+    ],
+    "start": 0
+   },
+   "ask": "Make all three moons: half, full and crescent.",
+   "goal": "Half, full and crescent.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#slide-1",
+     "dx": -92,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#slide-2",
+     "dx": -182,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#slide-3",
+     "dx": -38,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#slide-1",
+     "dx": -38,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#slide-2",
+     "dx": -182,
+     "dy": 0
+    },
+    {
+     "do": "drag",
+     "target": "#slide-3",
+     "dx": -92,
+     "dy": 0
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  }
+ ]
+}

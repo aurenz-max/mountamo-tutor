@@ -1,0 +1,415 @@
+{
+ "id": "take-from-the-land",
+ "title": "Take From the Land",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "experiment"
+  ],
+  "mechanism": "using trees, water and rock changes the land",
+  "summary": "Take a tree, water or rock from the land to make a chair, a drink or a stone castle, see the stump or the lower lake it leaves, then plant new trees or use old paper again. Connecting natural resources to their everyday uses and their impact on the environment."
+ },
+ "request": {
+  "topic": "The things we use come from the land, and taking them changes it",
+  "grade": "kindergarten",
+  "objective": "Find which part of the land each thing is made from, see how taking it changes the land, and care for the land after."
+ },
+ "source": "// Take from the land (K science). A piece of land with trees, a lake and a rock, and cards that ask for things people use: a chair, a book,\n// a castle, a drink. The child finds what each is made from and takes it from the land, and the land changes: a stump is left, the lake goes\n// down, the rock is gone. Little trees can be planted where trees were cut, and old paper can be used again so no tree is cut.\n// params.orders: 1 to 3 of 'chair' | 'book' | 'house' | 'castle' | 'drink'. params.trees: 2 to 5. params.young: 0 to 3 little trees to plant. params.old: true puts a pile of old paper out.\n// params.keep: true when no place may be left bare (each cut tree has a little tree in its place). params.title: the Panel's title.\n// params.say: { order, choices } what a thing is made from: 'trees' | 'water' | 'rock'; params.wrong: [{ says, because }].\nfunction Display({ params, lumina }) {\n  const W = 680, H = 470, LAND = 306, R = 48;\n  // for each thing people use: what it is called, its drawing, the kinds of stuff that make it, the word for that stuff\n  const MAKE = { chair: ['a chair', 'chair', ['tree'], 'trees'], book: ['a book', 'book', ['tree', 'old'], 'trees'], house: ['a wooden house', 'house', ['tree'], 'trees'], castle: ['a stone castle', 'castle', ['rock'], 'rock'], drink: ['a drink', 'cup', ['water'], 'water'] };\n  const given = (Array.isArray(params.orders) ? params.orders : []).filter(o => MAKE[o]).slice(0, 3), orders = given.length ? given : ['chair'], num = (v, lo, hi, d) => (Number.isFinite(Number(v)) && v != null ? Math.max(lo, Math.min(hi, Number(v))) : d);\n  const nt = num(params.trees, 2, 5, 4), young = num(params.young, 0, 3, 0), old = params.old === true, keep = params.keep === true, svgRef = useRef(null);\n  const kind = t => t.split('-')[0], TX = i => 74 + i * (320 / Math.max(1, nt - 1)) * (nt > 1 ? 1 : 0), TY = i => 176 + (i % 2) * 34;\n  const trees = Array.from({ length: nt }, (_, i) => 'tree-' + (i + 1)), items = [...trees, 'water-1', 'rock-1', ...(old ? ['old-1'] : []), ...Array.from({ length: young }, (_, i) => 'young-' + (i + 1))];\n  const OX = i => 84 + i * 150, OY = 388, ZONES = { ...Object.fromEntries(orders.map((o, i) => ['card-' + (i + 1), { x: OX(i) - 66, y: OY - 66, w: 132, h: 132 }])), ...Object.fromEntries(trees.map((t, i) => ['spot-' + (i + 1), { x: TX(i) - 36, y: TY(i) + 10, w: 72, h: 60 }])) };\n  const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 22, onDrop: (t, z) => { if (!z) return; const spot = z.startsWith('spot'), bare = spot && dnd.at['tree-' + z.split('-')[1]]; if (spot !== (kind(t) === 'young') || (spot && !bare)) { dnd.move(t, null); return; } items.forEach(o => { if (o !== t && dnd.at[o] === z) dnd.move(o, null); }); playSound('pop', { loud: 0.35 }); } });\n  const NAME = { tree: 'tree', water: 'lake water', rock: 'rock', old: 'old paper', young: 'little tree' };\n  useEffect(() => { if (dnd.picked) lumina.say(NAME[kind(dnd.picked)]); }, [dnd.picked]);\n  const at = t => (dnd.dragging && dnd.held === t ? null : dnd.at[t] || null), on = z => items.find(t => at(t) === z), made = i => { const t = on('card-' + (i + 1)); return !!t && MAKE[orders[i]][2].includes(kind(t)); }, cut = trees.map(t => !!at(t)), grown = i => !!on('spot-' + (i + 1)) && cut[i], now = items.map(at).join();\n  useEffect(() => {\n    lumina.goal(orders.every((_, i) => made(i)) && (!keep || trees.every((_, i) => !cut[i] || grown(i))));\n    lumina.scene({ cards: orders.map((o, i) => { const t = on('card-' + (i + 1)); return `${MAKE[o][0]}: ${t ? `${NAME[kind(t)]} was brought${made(i) ? ', and it is made' : ', and nothing was made'}` : 'nothing brought yet'}`; }), theLand: { treesStanding: cut.filter(c => !c).length, stumps: trees.filter((_, i) => cut[i] && !grown(i)).length, littleTreesPlanted: trees.filter((_, i) => grown(i)).length, lake: at('water-1') ? 'lower than before' : 'full', bigRock: at('rock-1') ? 'gone, a hole is left' : 'there' }, ...(old ? { oldPaper: at('old-1') ? 'used' : 'waiting in the box' } : {}) });\n  }, [now]);\n  useEffect(() => { const q = params.say; if (q && MAKE[q.order] && Array.isArray(q.choices)) lumina.answer(MAKE[q.order][3], Array.isArray(params.wrong) ? params.wrong : [], q.choices); }, []);\n  const pic = (name, x, y, s, o = 1) => <g opacity={o}><Drawn thing={name} x={x} y={y} fontSize={s} textAnchor=\"middle\" dominantBaseline=\"middle\">⬜</Drawn></g>;\n  const YX = i => (old ? 596 : 560) + (young > 2 ? (i - 1) * 62 : (i - (young - 1) / 2) * 72), low = !!at('water-1') || (dnd.held === 'water-1' && dnd.dragging);\n  const HOME = t => { const [k, n] = t.split('-'), i = Number(n) - 1; return k === 'tree' ? { x: TX(i), y: TY(i) - 28 } : k === 'water' ? { x: 566, y: 226 } : k === 'rock' ? { x: 486, y: 128 } : k === 'old' ? { x: young ? 476 : 570, y: OY } : { x: YX(i), y: OY }; };\n  const item = t => { const k = kind(t), z = at(t), held = dnd.held === t, c = z && z.startsWith('card') ? Number(z.split('-')[1]) - 1 : -1, s = z && z.startsWith('spot') ? Number(z.split('-')[1]) - 1 : -1, ok = c >= 0 && made(c);\n    const home = c >= 0 ? { x: OX(c), y: OY } : s >= 0 ? { x: TX(s), y: TY(s) + 20 } : HOME(t), q = dnd.pos(t, home), size = { tree: 128, water: 50, rock: 76, old: 74, young: 62 }[k];\n    return <g key={t} {...dnd.item(t)} aria-label={NAME[k]} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${q.x}px, ${q.y}px)`, transition: held && dnd.dragging ? 'none' : 'transform .25s ease-out' }}><circle r={k === 'tree' && !z ? 52 : 40} fill=\"#fff\" fillOpacity={held ? 0.16 : 0.001} stroke=\"#fff\" strokeOpacity={held ? 0.9 : 0} strokeWidth=\"2.5\" />\n      <g style={{ pointerEvents: 'none' }}>{ok ? pic(MAKE[orders[c]][1], 0, 0, 90) : k === 'water' ? pic('bucket', 0, 0, c >= 0 ? 62 : size) : k === 'old' ? <g>{[8, 0, -8].map((d, j) => <g key={d} transform={`rotate(${j * 9 - 9})`}><rect x=\"-26\" y={d - 28} width=\"52\" height=\"60\" rx=\"3\" fill=\"#e2e8f0\" stroke=\"#94a3b8\" strokeWidth=\"2\" /><path d={`M -17 ${d - 14} h 34 M -17 ${d - 3} h 26 M -17 ${d + 8} h 32`} stroke=\"#64748b\" strokeWidth=\"3\" /></g>)}</g> : pic(k === 'young' ? 'seedling' : k, 0, 0, c >= 0 ? 80 : size)}</g></g>; };\n  return (\n    <Panel title={params.title || 'Take From the Land'} caption=\"Drag something from the land onto a card. Drag it back to undo.\">\n      <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <Art.Defs /><rect width={W} height={H} fill=\"#0f172a\" /><clipPath id=\"tlClip\"><rect x=\"8\" y=\"8\" width={W - 16} height={LAND - 8} rx=\"16\" /></clipPath>\n        <g clipPath=\"url(#tlClip)\" style={{ pointerEvents: 'none' }}><rect width={W} height={LAND} fill=\"#2f7fc6\" /><Art.Cloud x={250} y={44} s={0.6} /><path d=\"M 0 150 Q 200 108 430 138 T 680 128 V 310 H 0 Z\" fill=\"#3f9a4f\" /><path d=\"M 0 238 Q 240 210 680 242 V 310 H 0 Z\" fill=\"#348544\" />\n          <ellipse cx=\"566\" cy=\"236\" rx=\"100\" ry=\"44\" fill=\"#8a6a3c\" /><ellipse cx=\"566\" cy={low ? 246 : 236} rx={low ? 70 : 94} ry={low ? 25 : 39} fill=\"#1577ad\" stroke=\"#8fd0ff\" strokeWidth=\"3\" style={{ transition: 'all .6s' }} /><ellipse cx=\"486\" cy=\"152\" rx=\"40\" ry=\"14\" fill={at('rock-1') ? '#5b3a20' : '#2b6d39'} />\n          {trees.map((t, i) => <g key={t}>{(cut[i] || (dnd.held === t && dnd.dragging)) && <g><ellipse cx={TX(i)} cy={TY(i) + 48} rx=\"28\" ry=\"9\" fill=\"#1f5a30\" />{!grown(i) && <g><path d={`M ${TX(i) - 15} ${TY(i) + 22} V ${TY(i) + 48} H ${TX(i) + 15} V ${TY(i) + 22} Z`} fill=\"#8a5226\" /><ellipse cx={TX(i)} cy={TY(i) + 22} rx=\"15\" ry=\"6\" fill=\"#f0c48a\" stroke=\"#8a5226\" strokeWidth=\"2\" /><ellipse cx={TX(i)} cy={TY(i) + 22} rx=\"7\" ry=\"2.6\" fill=\"none\" stroke=\"#8a5226\" strokeWidth=\"1.5\" /></g>}</g>}</g>)}</g>\n        {young > 0 && trees.map((t, i) => { const z = 'spot-' + (i + 1); return <rect key={z} {...dnd.zone(z)} id={z} x={ZONES[z].x} y={ZONES[z].y} width=\"72\" height=\"60\" rx=\"12\" fill=\"transparent\" stroke=\"#fff\" strokeOpacity={cut[i] && dnd.held && kind(dnd.held) === 'young' ? 0.9 : 0} strokeWidth=\"3\" strokeDasharray=\"7 5\" style={{ pointerEvents: cut[i] ? 'auto' : 'none' }} />; })}\n        <rect x=\"8\" y=\"314\" width={W - 16} height=\"148\" rx=\"16\" fill=\"#22365e\" stroke=\"#8fb4e8\" strokeWidth=\"2\" style={{ pointerEvents: 'none' }} />\n        {orders.map((o, i) => { const z = 'card-' + (i + 1), pr = dnd.zone(z); return <g key={z}><rect {...pr} id={z} onClick={e => (dnd.picked ? pr.onClick(e) : lumina.say(MAKE[o][0]))} x={ZONES[z].x} y={ZONES[z].y} width=\"132\" height=\"132\" rx=\"14\" fill=\"#f5e9d0\" stroke={dnd.hover === z ? '#fff' : '#c58a4e'} strokeWidth={dnd.hover === z ? 6 : 4} style={{ cursor: 'pointer' }} /><g style={{ pointerEvents: 'none' }}>{!on(z) ? pic(MAKE[o][1], OX(i), OY, 90, 0.4) : !made(i) ? pic(MAKE[o][1], OX(i) + 40, OY - 42, 40, 0.55) : null}</g></g>; })}\n        {items.map(t => (dnd.held === t ? null : item(t)))}{items.map(t => (dnd.held === t ? item(t) : null))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Where Is It From?",
+    "orders": [
+     "castle",
+     "chair"
+    ],
+    "trees": 3
+   },
+   "ask": "What on this land can make a castle? What can make a chair?",
+   "goal": "Rock for the castle, a tree for the chair.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rock-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-2",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tree-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#rock-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "cards": [
+     "a stone castle: nothing brought yet",
+     "a chair: nothing brought yet"
+    ],
+    "theLand": {
+     "treesStanding": 3,
+     "stumps": 0,
+     "littleTreesPlanted": 0,
+     "lake": "full",
+     "bigRock": "there"
+    }
+   },
+   "proofScene": {
+    "cards": [
+     "a stone castle: rock was brought, and it is made",
+     "a chair: tree was brought, and it is made"
+    ],
+    "theLand": {
+     "treesStanding": 2,
+     "stumps": 1,
+     "littleTreesPlanted": 0,
+     "lake": "full",
+     "bigRock": "gone, a hole is left"
+    }
+   },
+   "missScene": {
+    "cards": [
+     "a stone castle: tree was brought, and nothing was made",
+     "a chair: rock was brought, and nothing was made"
+    ],
+    "theLand": {
+     "treesStanding": 2,
+     "stumps": 1,
+     "littleTreesPlanted": 0,
+     "lake": "full",
+     "bigRock": "gone, a hole is left"
+    }
+   }
+  },
+  {
+   "params": {
+    "title": "Three Things",
+    "orders": [
+     "drink",
+     "book",
+     "chair"
+    ],
+    "trees": 4,
+    "say": {
+     "order": "book",
+     "choices": [
+      "trees",
+      "water",
+      "rock"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "rock",
+      "because": "does not know that paper is made from wood"
+     }
+    ]
+   },
+   "ask": "What is the paper in a book made from: trees, water or rock? Make all three things.",
+   "goal": "Water for the drink, trees for the book and the chair.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#water-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-4",
+     "to": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#water-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#rock-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-4",
+     "to": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "cards": [
+     "a drink: nothing brought yet",
+     "a book: nothing brought yet",
+     "a chair: nothing brought yet"
+    ],
+    "theLand": {
+     "treesStanding": 4,
+     "stumps": 0,
+     "littleTreesPlanted": 0,
+     "lake": "full",
+     "bigRock": "there"
+    }
+   },
+   "proofScene": {
+    "cards": [
+     "a drink: lake water was brought, and it is made",
+     "a book: tree was brought, and it is made",
+     "a chair: tree was brought, and it is made"
+    ],
+    "theLand": {
+     "treesStanding": 2,
+     "stumps": 2,
+     "littleTreesPlanted": 0,
+     "lake": "lower than before",
+     "bigRock": "there"
+    }
+   },
+   "missScene": {
+    "cards": [
+     "a drink: lake water was brought, and it is made",
+     "a book: rock was brought, and nothing was made",
+     "a chair: tree was brought, and it is made"
+    ],
+    "theLand": {
+     "treesStanding": 3,
+     "stumps": 1,
+     "littleTreesPlanted": 0,
+     "lake": "lower than before",
+     "bigRock": "gone, a hole is left"
+    }
+   },
+   "spoken": {
+    "answer": "trees",
+    "misrules": [
+     {
+      "says": "rock",
+      "because": "does not know that paper is made from wood"
+     }
+    ],
+    "choices": [
+     "trees",
+     "water",
+     "rock"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Plant Again",
+    "orders": [
+     "house",
+     "chair"
+    ],
+    "trees": 4,
+    "young": 2,
+    "keep": true
+   },
+   "ask": "Make both things from trees. Then fix the land: leave no stumps.",
+   "goal": "Two trees cut, two little trees planted.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tree-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-3",
+     "to": "#card-2"
+    },
+    {
+     "do": "drag",
+     "target": "#young-1",
+     "to": "#spot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#young-2",
+     "to": "#spot-3"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tree-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-3",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "cards": [
+     "a wooden house: nothing brought yet",
+     "a chair: nothing brought yet"
+    ],
+    "theLand": {
+     "treesStanding": 4,
+     "stumps": 0,
+     "littleTreesPlanted": 0,
+     "lake": "full",
+     "bigRock": "there"
+    }
+   },
+   "proofScene": {
+    "cards": [
+     "a wooden house: tree was brought, and it is made",
+     "a chair: tree was brought, and it is made"
+    ],
+    "theLand": {
+     "treesStanding": 2,
+     "stumps": 0,
+     "littleTreesPlanted": 2,
+     "lake": "full",
+     "bigRock": "there"
+    }
+   },
+   "missScene": {
+    "cards": [
+     "a wooden house: tree was brought, and it is made",
+     "a chair: tree was brought, and it is made"
+    ],
+    "theLand": {
+     "treesStanding": 2,
+     "stumps": 2,
+     "littleTreesPlanted": 0,
+     "lake": "full",
+     "bigRock": "there"
+    }
+   }
+  },
+  {
+   "params": {
+    "title": "Keep the Trees",
+    "orders": [
+     "book",
+     "drink"
+    ],
+    "trees": 3,
+    "old": true,
+    "keep": true
+   },
+   "ask": "Make a book and a drink. This time, leave every tree standing.",
+   "goal": "Old paper for the book, water for the drink.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#old-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#water-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tree-2",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#water-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "cards": [
+     "a book: nothing brought yet",
+     "a drink: nothing brought yet"
+    ],
+    "theLand": {
+     "treesStanding": 3,
+     "stumps": 0,
+     "littleTreesPlanted": 0,
+     "lake": "full",
+     "bigRock": "there"
+    },
+    "oldPaper": "waiting in the box"
+   },
+   "proofScene": {
+    "cards": [
+     "a book: old paper was brought, and it is made",
+     "a drink: lake water was brought, and it is made"
+    ],
+    "theLand": {
+     "treesStanding": 3,
+     "stumps": 0,
+     "littleTreesPlanted": 0,
+     "lake": "lower than before",
+     "bigRock": "there"
+    },
+    "oldPaper": "used"
+   },
+   "missScene": {
+    "cards": [
+     "a book: tree was brought, and it is made",
+     "a drink: lake water was brought, and it is made"
+    ],
+    "theLand": {
+     "treesStanding": 2,
+     "stumps": 1,
+     "littleTreesPlanted": 0,
+     "lake": "lower than before",
+     "bigRock": "there"
+    },
+    "oldPaper": "waiting in the box"
+   }
+  }
+ ]
+}

@@ -1,0 +1,305 @@
+{
+ "id": "land-and-water",
+ "title": "Land and Water",
+ "request": {
+  "topic": "Mountains, hills, rivers, lakes and the ocean",
+  "grade": "kindergarten",
+  "objective": "Name landforms and bodies of water by how they look, and describe what each one is like."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-02-D); written by Claude Code, no model call",
+ "program": "../../programs/name-the-place.tsx",
+ "polish": [
+  "One idea: land and water come in kinds that can be told by their shape. Mountain, hill and river; then a lake against a river; then a coast with ocean, island and beach; then what each one is like, with no names.",
+  "The places stay quiet while the child has only name stickers."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "landforms and waters are told by their shape",
+  "summary": "Name a mountain, hill, river, lake, ocean, island and beach in a real scene, then match each to what it is like: water that moves along, water with land all round it. Identifying and describing common landforms and bodies of water."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "High and Low",
+    "scene": "valley",
+    "places": [
+     "mountain",
+     "hill",
+     "river"
+    ],
+    "stickers": [
+     "nhill",
+     "nriver",
+     "nmountain"
+    ]
+   },
+   "ask": "Look at this land. Put each name on its place.",
+   "goal": "Mountain, hill and river are named.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nhill",
+     "to": "#hill"
+    },
+    {
+     "do": "drag",
+     "target": "#nriver",
+     "to": "#river"
+    },
+    {
+     "do": "drag",
+     "target": "#nmountain",
+     "to": "#mountain"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#nhill",
+     "to": "#mountain"
+    },
+    {
+     "do": "drag",
+     "target": "#nriver",
+     "to": "#river"
+    },
+    {
+     "do": "drag",
+     "target": "#nmountain",
+     "to": "#hill"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "River or Lake",
+    "scene": "valley",
+    "stickers": [
+     "nlake",
+     "nmountain",
+     "nriver",
+     "nhill"
+    ],
+    "say": {
+     "sticker": "swan",
+     "choices": [
+      "river",
+      "lake"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "river",
+      "because": "calls any water on land a river"
+     }
+    ]
+   },
+   "ask": "Land goes all the way round this water. Is it a river or a lake? Name all four places.",
+   "goal": "The still water is the lake, the moving water is the river.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nlake",
+     "to": "#lake"
+    },
+    {
+     "do": "drag",
+     "target": "#nmountain",
+     "to": "#mountain"
+    },
+    {
+     "do": "drag",
+     "target": "#nriver",
+     "to": "#river"
+    },
+    {
+     "do": "drag",
+     "target": "#nhill",
+     "to": "#hill"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#nlake",
+     "to": "#river"
+    },
+    {
+     "do": "drag",
+     "target": "#nmountain",
+     "to": "#mountain"
+    },
+    {
+     "do": "drag",
+     "target": "#nriver",
+     "to": "#lake"
+    },
+    {
+     "do": "drag",
+     "target": "#nhill",
+     "to": "#hill"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "By the Sea",
+    "scene": "coast",
+    "places": [
+     "ocean",
+     "island",
+     "beach",
+     "river"
+    ],
+    "stickers": [
+     "nbeach",
+     "nocean",
+     "nriver",
+     "nisland"
+    ]
+   },
+   "ask": "Now we are by the sea. Put each name on its place.",
+   "goal": "Ocean, island, beach and river are named.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nbeach",
+     "to": "#beach"
+    },
+    {
+     "do": "drag",
+     "target": "#nocean",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#nriver",
+     "to": "#river"
+    },
+    {
+     "do": "drag",
+     "target": "#nisland",
+     "to": "#island"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#nbeach",
+     "to": "#island"
+    },
+    {
+     "do": "drag",
+     "target": "#nocean",
+     "to": "#river"
+    },
+    {
+     "do": "drag",
+     "target": "#nriver",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#nisland",
+     "to": "#beach"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Is It Like?",
+    "scene": "valley",
+    "stickers": [
+     "swan",
+     "climb",
+     "canoe",
+     "roll"
+    ]
+   },
+   "ask": "Tap a picture to hear a clue. Which place is it about?",
+   "goal": "Each clue is on its place.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#swan",
+     "to": "#lake"
+    },
+    {
+     "do": "drag",
+     "target": "#climb",
+     "to": "#mountain"
+    },
+    {
+     "do": "drag",
+     "target": "#canoe",
+     "to": "#river"
+    },
+    {
+     "do": "drag",
+     "target": "#roll",
+     "to": "#hill"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#swan",
+     "to": "#river"
+    },
+    {
+     "do": "drag",
+     "target": "#climb",
+     "to": "#hill"
+    },
+    {
+     "do": "drag",
+     "target": "#canoe",
+     "to": "#lake"
+    },
+    {
+     "do": "drag",
+     "target": "#roll",
+     "to": "#mountain"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

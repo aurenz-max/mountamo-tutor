@@ -29,8 +29,8 @@
    "params": {
     "title": "Air and Water",
     "places": [
-     "water",
-     "air"
+     "air",
+     "water"
     ],
     "find": "first"
    },
@@ -69,8 +69,8 @@
    "params": {
     "title": "Two Ramps",
     "places": [
-     "low",
-     "steep"
+     "steep",
+     "low"
     ],
     "find": "first",
     "say": {
@@ -122,8 +122,8 @@
     "title": "In the Way",
     "places": [
      "open",
-     "sandbag",
-     "wall"
+     "wall",
+     "sandbag"
     ],
     "find": "back"
    },

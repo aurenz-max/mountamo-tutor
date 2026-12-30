@@ -168,6 +168,11 @@
     "figures": [
      "sunflower"
     ],
+    "parts": [
+     "sunflower.roots",
+     "sunflower.leaves",
+     "sunflower.flower"
+    ],
     "jobs": [
      "light",
      "bee",

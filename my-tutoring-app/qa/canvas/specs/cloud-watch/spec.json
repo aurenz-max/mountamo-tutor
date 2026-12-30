@@ -1,0 +1,272 @@
+{
+ "id": "cloud-watch",
+ "title": "Cloud Watch",
+ "request": {
+  "topic": "Kinds of clouds and the weather they bring",
+  "grade": "kindergarten",
+  "objective": "Tell four kinds of cloud apart and match each to the weather it goes with."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-01-F); written by Claude Code, no model call",
+ "program": "../../programs/name-the-place.tsx",
+ "polish": [
+  "One idea: the shape of a cloud tells about the weather. Puffy against tall storm cloud, then flat and wispy too, then the weather each one brings.",
+  "Names are everyday words (puffy, flat, wispy, tall), not cumulus and stratus."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "predict"
+  ],
+  "mechanism": "cloud shapes go with kinds of weather",
+  "summary": "Name puffy, flat, wispy and tall storm clouds by their shape, then match each to its weather: a fair day, light rain, thunder, high ice. Identifying major cloud types and how they relate to weather."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Puffy or Tall",
+    "scene": "sky",
+    "places": [
+     "puffy",
+     "storm"
+    ],
+    "stickers": [
+     "nstorm",
+     "npuffy"
+    ]
+   },
+   "ask": "One cloud here is puffy and one is tall. Put each name on its cloud.",
+   "goal": "Puffy and tall are named.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nstorm",
+     "to": "#storm"
+    },
+    {
+     "do": "drag",
+     "target": "#npuffy",
+     "to": "#puffy"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#nstorm",
+     "to": "#puffy"
+    },
+    {
+     "do": "drag",
+     "target": "#npuffy",
+     "to": "#storm"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Four Clouds",
+    "scene": "sky",
+    "stickers": [
+     "nflat",
+     "npuffy",
+     "nwispy",
+     "nstorm"
+    ]
+   },
+   "ask": "A wispy cloud looks like thin hair. Name all four clouds.",
+   "goal": "All four clouds are named.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nflat",
+     "to": "#flat"
+    },
+    {
+     "do": "drag",
+     "target": "#npuffy",
+     "to": "#puffy"
+    },
+    {
+     "do": "drag",
+     "target": "#nwispy",
+     "to": "#wispy"
+    },
+    {
+     "do": "drag",
+     "target": "#nstorm",
+     "to": "#storm"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#nflat",
+     "to": "#wispy"
+    },
+    {
+     "do": "drag",
+     "target": "#npuffy",
+     "to": "#puffy"
+    },
+    {
+     "do": "drag",
+     "target": "#nwispy",
+     "to": "#flat"
+    },
+    {
+     "do": "drag",
+     "target": "#nstorm",
+     "to": "#storm"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Storm or Fair Day",
+    "scene": "sky",
+    "places": [
+     "puffy",
+     "flat",
+     "storm"
+    ],
+    "stickers": [
+     "thunder",
+     "play"
+    ],
+    "say": {
+     "sticker": "thunder",
+     "choices": [
+      "puffy cloud",
+      "tall storm cloud",
+      "flat grey cloud"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "flat grey cloud",
+      "because": "thinks every grey cloud brings thunder"
+     }
+    ]
+   },
+   "ask": "Which brings thunder: the puffy cloud, the flat grey cloud or the tall storm cloud? Place both pictures.",
+   "goal": "Lightning on the tall cloud, sun on the puffy cloud.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thunder",
+     "to": "#storm"
+    },
+    {
+     "do": "drag",
+     "target": "#play",
+     "to": "#puffy"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thunder",
+     "to": "#flat"
+    },
+    {
+     "do": "drag",
+     "target": "#play",
+     "to": "#puffy"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Will It Bring?",
+    "scene": "sky",
+    "stickers": [
+     "ice",
+     "drizzle",
+     "thunder",
+     "play"
+    ]
+   },
+   "ask": "Four clouds, four pictures. What goes with each cloud?",
+   "goal": "Each picture is on its cloud.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ice",
+     "to": "#wispy"
+    },
+    {
+     "do": "drag",
+     "target": "#drizzle",
+     "to": "#flat"
+    },
+    {
+     "do": "drag",
+     "target": "#thunder",
+     "to": "#storm"
+    },
+    {
+     "do": "drag",
+     "target": "#play",
+     "to": "#puffy"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ice",
+     "to": "#flat"
+    },
+    {
+     "do": "drag",
+     "target": "#drizzle",
+     "to": "#puffy"
+    },
+    {
+     "do": "drag",
+     "target": "#thunder",
+     "to": "#storm"
+    },
+    {
+     "do": "drag",
+     "target": "#play",
+     "to": "#wispy"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

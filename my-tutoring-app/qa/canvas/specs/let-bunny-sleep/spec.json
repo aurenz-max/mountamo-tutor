@@ -31,8 +31,8 @@
     "source": "drum",
     "job": "sleep"
    },
-   "ask": "Bunny is asleep. Play the drum, but do not wake Bunny.",
-   "goal": "A soft hit.",
+   "ask": "Play the drum three times, but do not wake Bunny.",
+   "goal": "Three soft hits.",
    "proof": [
     {
      "do": "click",
@@ -40,7 +40,23 @@
     },
     {
      "do": "wait",
-     "ms": 700
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#hit-soft"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    },
+    {
+     "do": "click",
+     "target": "#hit-soft"
+    },
+    {
+     "do": "wait",
+     "ms": 500
     }
    ],
    "miss": [

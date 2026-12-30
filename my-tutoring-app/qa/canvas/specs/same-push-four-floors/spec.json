@@ -29,8 +29,8 @@
    "params": {
     "title": "Ice and Rug",
     "lanes": [
-     "rug",
-     "ice"
+     "ice",
+     "rug"
     ],
     "find": "farthest",
     "toy": "box"

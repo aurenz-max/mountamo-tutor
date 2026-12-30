@@ -15,13 +15,13 @@ function Fit({ name, x, y, h }) {
   return <g ref={ref} transform={`translate(${x} ${y}) scale(${k ? k.s * h : h / 100}) translate(0 ${k ? -k.b : 0})`}><Drawn thing={name} x={0} y={0} fontSize="100" textAnchor="middle" dominantBaseline="middle">⬜</Drawn></g>;
 }
 function Display({ params, lumina }) {
-  const W = 680, B = 34, MAXB = 6, GY = 262, X = 200;
+  const W = 680, B = 34, MAXB = 6, GY = 262, X = 222;
   // spoken name, the drawing and the height in blocks for each of four times, the grown-up
   const KINDS = { chick: ['chick', [['chick', 1], ['chick', 2], ['hen', 3], ['hen', 4]], 'hen'], puppy: ['puppy', [['puppy', 1], ['puppy', 2], ['dog', 3], ['dog', 5]], 'dog'], kitten: ['kitten', [['kitten', 1], ['kitten', 2], ['cat', 3], ['cat', 3]], 'cat'], lamb: ['lamb', [['lamb', 2], ['lamb', 3], ['sheep', 4], ['sheep', 5]], 'sheep'], bean: ['bean plant', [[null, 1], [null, 2], [null, 4], [null, 6]], null], sam: ['baby', [['sam-baby', 2], ['sam-toddler', 3], ['sam-school', 4], ['sam-big', 6]], null], tadpole: ['tadpole', [['tadpole', 1], ['tadpole-legs', 1], ['froglet', 1], ['frog', 2]], 'frog'] };
   const GROWN = { hen: ['hen', 'hen'], dog: ['dog', 'dog'], cat: ['cat', 'cat'], sheep: ['sheep', 'sheep'], duck: ['duck', 'duck'], frog: ['frog', 'frog'], fish: ['fish', 'fish'], horse: ['horse', 'horse'], owl: ['owl', 'owl'] };
   const kind = KINDS[params.kind] ? params.kind : 'bean', K = KINDS[kind], grown = (Array.isArray(params.parents) ? params.parents : []).filter(g => GROWN[g]).slice(0, 3), ready = Array.isArray(params.ready) ? params.ready : [];
   const [t, setT] = useState(0), [seen, setSeen] = useState(0), [rec, setRec] = useState(() => K[1].map((s, i) => (ready.includes(i + 1) ? s[1] : 0))), [heart, setHeart] = useState(null);
-  const H = 560, now = [t, rec, heart].join('|'), top = 288;
+  const H = 528, now = [t, rec, heart].join('|'), top = 288;
   useEffect(() => {
     lumina.goal(rec.every((r, i) => r === K[1][i][1]) && (!grown.length || heart === K[2]));
     lumina.scene({ watching: K[0], time: `page ${t + 1} of 4`, standsBesideTheBlocks: `${K[1][t][1]} block${K[1][t][1] > 1 ? 's' : ''} tall now`, album: rec.map((r, i) => `page ${i + 1}: ${r ? `${r} blocks filled` : 'empty'}`), ...(grown.length ? { grownUps: grown.map(g => GROWN[g][0]), theHeartIsOn: heart ? GROWN[heart][0] : 'none' } : {}) });
@@ -44,7 +44,7 @@ function Display({ params, lumina }) {
         {grown.map((g, i) => { const y = 14 + i * 88; return <g key={g} id={'parent-' + g} role="button" aria-label={GROWN[g][0]} onClick={() => { setHeart(h => (h === g ? null : g)); lumina.say(GROWN[g][0]); }} style={{ cursor: 'pointer' }}><rect x="482" y={y} width="180" height="82" rx="14" fill="#1b2a4c" fillOpacity="0.92" stroke={heart === g ? '#fff' : '#8fb4e8'} strokeWidth={heart === g ? 4 : 2} />{pic(GROWN[g][1], 530, y + 42, 68)}<g opacity={heart === g ? 1 : 0.28}>{pic('heart', 620, y + 42, 42)}</g></g>; })}
         <rect x="8" y={top} width={W - 16} height={H - top - 8} rx="16" fill="#f5e9d0" /><rect x="8" y={top} width={W - 16} height={H - top - 8} rx="16" fill="none" stroke="#c58a4e" strokeWidth="5" />
         {K[1].map((s, i) => <g key={i}><text x={AX(i) * 1.42 + 62} y={top + 28} fontSize="19" fontWeight="800" textAnchor="middle" fill="#5f3413">{i + 1}</text>
-          <g style={{ pointerEvents: 'none' }} opacity={i <= seen ? 1 : 0}>{stand(i, AX(i) * 1.42 + 28, AY + MAXB * UB + 2, UB * 0.42)}</g>
+          <g style={{ pointerEvents: 'none' }} opacity={i <= seen ? 1 : 0}>{stand(i, AX(i) * 1.42 + 30, AY + MAXB * UB + 2, UB * (kind === 'bean' ? 0.9 : ['lamb', 'puppy', 'foal'].includes(kind) ? 0.34 : 0.5))}</g>
           {Array.from({ length: MAXB }, (_, k) => <g key={k} id={`page${i + 1}-${k + 1}`} role="button" aria-label={`page ${i + 1}, ${k + 1} blocks`} onClick={() => { setRec(r => r.map((x, q) => (q === i ? (x === k + 1 ? 0 : k + 1) : x))); playDrum('tap', { loud: 0.35 }); }} style={{ cursor: 'pointer' }}><rect x={AX(i) * 1.42 + 58} y={AY + (MAXB - 1 - k) * UB} width="64" height={UB} rx="4" fill={k < rec[i] ? (k % 2 ? '#fbbf24' : '#f97316') : '#fffaf0'} stroke="#c58a4e" strokeWidth="1.5" /></g>)}</g>)}
       </svg>
     </Panel>

@@ -7,15 +7,15 @@
 function Display({ params, lumina }) {
   const W = 680, H = 440, COVERS = { pillow: ['pillow', 'pillow', 3], foam: ['foam', 'sponge', 2.5], scarf: ['wool scarf', 'scarf', 2.5], coat: ['thick coat', 'coat', 3], paper: ['paper', 'paper', 0.3], lid: ['glass lid', 'lid', 0.4], net: ['net', 'net', 0], can: ['tin can', 'can', 0.4], leaf: ['leaf', 'leaf', 0.2] };
   const covers = (Array.isArray(params.covers) ? params.covers : []).filter(c => COVERS[c]).slice(0, 5), drum = params.source === 'drum', layers = Math.max(1, Math.min(3, Number(params.layers) || 1)), job = params.job === 'wake' ? 'wake' : 'sleep';
-  const svgRef = useRef(null), [hit, setHit] = useState(null), [run, setRun] = useState(0);
+  const svgRef = useRef(null), [hit, setHit] = useState(null), [run, setRun] = useState(0), [quiet, setQuiet] = useState(0);
   const dnd = useDragDrop({ svgRef, zones: { wrap: { x: 40, y: 50, w: 250, h: 230 } }, reach: 30, onDrop: (c, z) => { setRun(0); if (z) { const on = dnd.inZone('wrap').filter(o => o !== c); if (on.length >= layers) dnd.move(on[0], null); playSound('pop', { loud: 0.3 }); } } });
   useEffect(() => { if (dnd.picked) lumina.say(COVERS[dnd.picked][0]); }, [dnd.picked]);
   const on = dnd.inZone('wrap').filter(c => !(dnd.dragging && dnd.held === c)), base = drum ? { soft: 1, medium: 3, hard: 5 }[hit] || 0 : 5, level = Math.max(0, base - on.reduce((s, c) => s + COVERS[c][2], 0)), loud = level > 2.6;
-  const ring = h => { if (h) setHit(h); const b = h ? { soft: 1, medium: 3, hard: 5 }[h] : 5, l = Math.max(0.3, h ? b : level) / 5; setRun(r => r + 1); if (drum) playDrum('big', { loud: l }); else [0, 220, 440, 660].forEach(d => setTimeout(() => playNote('E5', { voice: 'bell', loud: l * 0.8 }), d)); };
-  const now = on.join() + hit + run;
+  const ring = h => { if (h) { setHit(h); setQuiet(n => (h === 'soft' ? Math.min(3, n + 1) : 0)); } const b = h ? { soft: 1, medium: 3, hard: 5 }[h] : 5, l = Math.max(0.3, h ? b : level) / 5; setRun(r => r + 1); if (drum) playDrum('big', { loud: l }); else [0, 220, 440, 660].forEach(d => setTimeout(() => playNote('E5', { voice: 'bell', loud: l * 0.8 }), d)); };
+  const now = on.join() + hit + run + quiet;
   useEffect(() => {
-    lumina.goal(job === 'sleep' ? (drum ? !!hit && !loud : !loud) : on.length > 0 && loud);
-    lumina.scene({ sound: drum ? 'a drum' : 'a bell that keeps ringing', ...(drum ? { lastHit: hit || 'not played yet' } : { roundTheBell: on.map(c => COVERS[c][0]), howManyFit: layers }), theBunny: run ? (loud ? 'heard the sound and is awake' : 'is still asleep') : 'is asleep; the sound was not played since the last change', onTheTray: covers.filter(c => !on.includes(c)).map(c => COVERS[c][0]) });
+    lumina.goal(job === 'sleep' ? (drum ? quiet >= 3 && !loud : !loud) : on.length > 0 && loud);
+    lumina.scene({ sound: drum ? 'a drum' : 'a bell that keeps ringing', ...(drum ? { lastHit: hit || 'not played yet', hitsSinceBunnyLastWoke: quiet } : { roundTheBell: on.map(c => COVERS[c][0]), howManyFit: layers }), theBunny: run ? (loud ? 'heard the sound and is awake' : 'is still asleep') : 'is asleep; the sound was not played since the last change', onTheTray: covers.filter(c => !on.includes(c)).map(c => COVERS[c][0]) });
   }, [now]);
   useEffect(() => { const q = params.say; if (!q || !Array.isArray(q.choices)) return; const best = covers.filter(c => q.choices.includes(COVERS[c][0])).sort((a, b) => (COVERS[b][2] - COVERS[a][2]) * (job === 'sleep' ? 1 : -1))[0]; if (best) lumina.answer(COVERS[best][0], Array.isArray(params.wrong) ? params.wrong : [], q.choices); }, []);
   const pic = (name, x, y, s) => <Drawn thing={name} x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">⬜</Drawn>;
@@ -33,6 +33,7 @@ function Display({ params, lumina }) {
           <g key={'s' + run} style={run ? { animation: 'hsShake .15s linear 8', transformOrigin: `${SX}px 240px` } : undefined}>{drum ? pic('drum', SX, 190, 130) : pic('bell', SX, 186, 136)}</g></g>
         <rect {...dnd.zone('wrap')} x="40" y="50" width="250" height="230" rx="18" fill="transparent" stroke="#fff" strokeOpacity={dnd.held ? 0.75 : 0} strokeWidth="3" strokeDasharray="9 7" />
         <g style={{ pointerEvents: 'none' }}>{Array.from({ length: rings }, (_, k) => <path key={k + '-' + run} d={`M ${SX + 96 + k * 30} ${168 - 26 - k * 6} Q ${SX + 124 + k * 34} 168 ${SX + 96 + k * 30} ${168 + 26 + k * 6}`} stroke="#c4b5fd" strokeWidth={3 + level * 0.8} fill="none" strokeLinecap="round" style={{ animation: `hsRing .6s ${k * 0.1}s ease-out both` }} />)}
+          {drum && [0, 1, 2].map(k => <circle key={k} cx={SX - 34 + k * 34} cy="70" r="11" fill={k < quiet ? '#c4b5fd' : '#1b2a4c'} stroke="#c4b5fd" strokeWidth="3" />)}
           <Buddy kind="bunny" x={560} y={276} size={0.88} mood={run && loud ? 'surprised' : 'sleepy'} act={run && loud ? 'jump' : 'sleep'} actKey={run} /></g>
         {!drum && covers.map((c, i) => (dnd.held === c ? null : on.includes(c) ? cover(c, i) : null))}
         <rect x="8" y="320" width={W - 16} height="112" rx="16" fill="#22365e" stroke="#8fb4e8" strokeWidth="2" style={{ pointerEvents: 'none' }} />

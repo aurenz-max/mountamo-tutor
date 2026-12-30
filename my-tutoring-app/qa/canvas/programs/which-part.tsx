@@ -16,13 +16,16 @@ function Display({ params, lumina }) {
     rabbit: { name: 'rabbit', art: ['rabbit', 400, 384], h: 226, y: 92, place: 'meadow', parts: { ears: ['long ears', 0.34, 0.12, 82, -132], legs: ['strong legs', 0.85, 0.8, 110, 58], nose: ['nose', 0.04, 0.52, -116, 58] } },
     giraffe: { name: 'giraffe', art: ['giraffe', 269, 400], h: 296, y: 28, place: 'meadow', parts: { neck: ['long neck', 0.4, 0.27, 104, -92], legs: ['legs', 0.88, 0.86, 116, 82] } },
     owl: { name: 'owl', art: ['owl', 327, 400], h: 272, y: 46, place: 'forest', parts: { eyes: ['big eyes', 0.38, 0.2, 124, -96], claws: ['claws', 0.32, 0.84, -122, 74] } },
-    sunflower: { name: 'sunflower', art: ['sunflower', 235, 400], h: 224, y: 14, place: 'soil', parts: { roots: ['roots', 0.5, 1.2, 128, 146], leaves: ['leaves', 0.2, 0.72, -126, 34], flower: ['flower', 0.62, 0.22, 122, -72] } },
+    sunflower: { name: 'sunflower', art: ['sunflower', 235, 400], h: 224, y: 14, place: 'soil', parts: { seeds: ['seeds', 0.5, 0.29, -128, -62], stem: ['stem', 0.52, 0.86, -128, 118], roots: ['roots', 0.5, 1.2, 128, 146], leaves: ['leaves', 0.2, 0.72, -126, 34], flower: ['flower', 0.86, 0.17, 122, -72] } },
+    seedling: { name: 'little plant', art: ['seedling', 378, 400], h: 210, y: 32, place: 'soil', parts: { roots: ['roots', 0.5, 1.14, 128, 134], stem: ['stem', 0.5, 0.5, -132, 10], leaves: ['leaves', 0.76, 0.12, 128, -74] } },
+    tree: { name: 'tree', art: ['tree', 333, 400], h: 224, y: 14, place: 'soil', parts: { roots: ['roots', 0.5, 1.2, 134, 146], stem: ['trunk', 0.5, 0.8, -140, 72], leaves: ['leaves', 0.82, 0.3, 142, -56] } },
   };
   // spoken words, drawing, the parts that do it ('figure.part', or a bare part for any figure). A null drawing is a name sticker.
   const JOBS = {
     hear: ['hear the bell', 'bell', 'ears'], see: ['look at the book', 'open-book', 'eyes'], smell: ['smell the flower', 'rose', 'nose'], eat: ['eat the apple', 'apple', 'mouth'],
     hold: ['hold the cup', 'cup', 'hand'], kick: ['kick the ball', 'soccer-ball', 'foot leg'], hug: ['hug the teddy', 'teddy-bear', 'arm hand'], pedal: ['pedal the bike', 'bike', 'leg foot knee'], shoe: ['walk in the shoe', 'shoe', 'foot leg'], draw: ['draw with a crayon', 'crayon', 'hand'], think: ['think about the puzzle', 'puzzle', 'head'],
     nhead: ['head', null, 'head'], narm: ['arm', null, 'arm'], nknee: ['knee', null, 'knee'], nfoot: ['foot', null, 'foot'], nhand: ['hand', null, 'hand'],
+    nroots: ['roots', null, 'roots'], nstem: ['stem', null, 'stem'], nleaves: ['leaves', null, 'leaves'], nflower: ['flower', null, 'flower'], nseeds: ['seeds', null, 'seeds'], straw: ['carry the water up, like a straw', 'cup', 'stem'], baby: ['grow into a new plant', 'seedling', 'seeds'],
     spotmouse: ['find a tiny mouse far away', 'mouse', 'eyes'], grab: ['grab a fish', 'fish', 'feet claws'], fly: ['fly up to the nest', 'nest', 'wings'],
     drink: ['drink the water', 'water-drop', 'trunk bill roots'], swim: ['push through the water', 'wave', 'duck.feet'], fox: ['know that a fox is coming', 'fox', 'ears'], hop: ['hop away fast', 'footprints', 'rabbit.legs'], carrot: ['smell out a carrot', 'carrot', 'nose'],
     treetop: ['reach the leaves at the top', 'tree', 'neck'], dark: ['see in the dark night', 'moon', 'eyes'], light: ['catch the sunlight', 'sun', 'leaves'], bee: ['call a bee to visit', 'bee', 'flower'],
@@ -78,7 +81,7 @@ function Display({ params, lumina }) {
         <g clipPath="url(#wpClip)" style={{ pointerEvents: 'none' }}>{figures.map((f, i) => <g key={f}>{ground(f, i)}{boxed(FIGURES[f].art, lay(f).x, lay(f).y, lay(f).h)}</g>)}{figures.length > 1 && <path d={`M ${W / 2} 4 V ${FH}`} stroke="#0f172a" strokeWidth="6" />}</g>
         {parts.map(p => { const g = geo(p), z = p.replace('.', '-'), pr = dnd.zone(z), d = Math.hypot(g.px - g.x, g.py - g.y) || 1, over = dnd.hover === z; return <g key={p}>
           <g style={{ pointerEvents: 'none' }}><path d={`M ${g.x + (g.px - g.x) * R / d} ${g.y + (g.py - g.y) * R / d} L ${g.px} ${g.py}`} stroke="#0f172a" strokeWidth="6" /><path d={`M ${g.x + (g.px - g.x) * R / d} ${g.y + (g.py - g.y) * R / d} L ${g.px} ${g.py}`} stroke="#fff" strokeWidth="3" /><circle cx={g.px} cy={g.py} r="6" fill="#fff" stroke="#0f172a" strokeWidth="2" /></g>
-          <circle {...pr} onClick={e => (dnd.picked ? pr.onClick(e) : lumina.say(partName(p)))} cx={g.x} cy={g.y} r={R} fill="#1b2a4c" fillOpacity="0.92" stroke={over ? '#fff' : '#bcd2ff'} strokeWidth={over ? 5 : 3} style={{ cursor: 'pointer' }} /></g>; })}
+          <circle {...pr} onClick={e => (dnd.picked ? pr.onClick(e) : jobs.every(j => JOBS[j][1]) ? lumina.say(partName(p)) : playSound('pop', { loud: 0.2 }))} cx={g.x} cy={g.y} r={R} fill="#1b2a4c" fillOpacity="0.92" stroke={over ? '#fff' : '#bcd2ff'} strokeWidth={over ? 5 : 3} style={{ cursor: 'pointer' }} /></g>; })}
         <rect x="8" y={TRAY - 50} width={W - 16} height="100" rx="16" fill="#22365e" stroke="#8fb4e8" strokeWidth="2" style={{ pointerEvents: 'none' }} />
         {jobs.map((j, i) => (dnd.held === j ? null : job(j, i)))}{jobs.map((j, i) => (dnd.held === j ? job(j, i) : null))}
       </svg>

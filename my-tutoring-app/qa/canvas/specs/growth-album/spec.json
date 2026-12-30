@@ -9,7 +9,7 @@
  "from": "k-audit 2026-12-30 batch 3, science (SCI002-01-E); written by Claude Code, no model call",
  "program": "../../programs/growth-album.tsx",
  "polish": [
-  "One idea: living things change as they grow, and a record shows how. A plant first, then a chick and who it will be, then a puppy, then a lamb with a taller start.",
+  "One idea: living things change as they grow, and a record shows how. A plant first, then a chick and who it will be, then a child, then a lamb with a taller start.",
   "The child sees one time at a time and fills the album page to the same number of blocks. The heart may be moved after watching."
  ],
  "serves": {
@@ -22,7 +22,7 @@
    "predict"
   ],
   "mechanism": "young living things grow to look like their parents",
-  "summary": "Let time go by, watch a bean plant, a chick or a puppy grow beside a wall of blocks, fill in each album page with how tall it was, and choose the grown-up it turns into. Observing and documenting growth changes in plants and animals, with parents and their young."
+  "summary": "Let time go by, watch a bean plant, a chick or a child grow beside a wall of blocks, fill in each album page with how tall it was, and choose the grown-up it turns into. Observing and documenting growth changes in plants and animals, with parents and their young."
  },
  "problems": [
   {
@@ -200,24 +200,15 @@
   },
   {
    "params": {
-    "title": "Puppy's Album",
-    "kind": "puppy",
-    "parents": [
-     "horse",
-     "cat",
-     "dog"
-    ]
+    "title": "Sam's Album",
+    "kind": "sam"
    },
-   "ask": "Who will this baby look like when it grows up? Keep its album.",
-   "goal": "Dog; 1, 2, 3, 5 blocks.",
+   "ask": "Now Sam grows up. Fill in the album: how tall is Sam each time?",
+   "goal": "2, 3, 4 and 6 blocks.",
    "proof": [
     {
      "do": "click",
-     "target": "#parent-dog"
-    },
-    {
-     "do": "click",
-     "target": "#page1-1"
+     "target": "#page1-2"
     },
     {
      "do": "click",
@@ -225,7 +216,7 @@
     },
     {
      "do": "click",
-     "target": "#page2-2"
+     "target": "#page2-3"
     },
     {
      "do": "click",
@@ -233,7 +224,7 @@
     },
     {
      "do": "click",
-     "target": "#page3-3"
+     "target": "#page3-4"
     },
     {
      "do": "click",
@@ -241,7 +232,7 @@
     },
     {
      "do": "click",
-     "target": "#page4-5"
+     "target": "#page4-6"
     },
     {
      "do": "wait",
@@ -251,11 +242,7 @@
    "miss": [
     {
      "do": "click",
-     "target": "#parent-dog"
-    },
-    {
-     "do": "click",
-     "target": "#page1-1"
+     "target": "#page1-2"
     },
     {
      "do": "click",
@@ -263,7 +250,7 @@
     },
     {
      "do": "click",
-     "target": "#page2-2"
+     "target": "#page2-3"
     },
     {
      "do": "click",
@@ -271,7 +258,7 @@
     },
     {
      "do": "click",
-     "target": "#page3-3"
+     "target": "#page3-4"
     },
     {
      "do": "click",
@@ -279,7 +266,7 @@
     },
     {
      "do": "click",
-     "target": "#page4-4"
+     "target": "#page4-5"
     },
     {
      "do": "wait",

@@ -24,8 +24,8 @@
    "params": {
     "title": "Ice and Rug",
     "lanes": [
-     "rug",
-     "ice"
+     "ice",
+     "rug"
     ],
     "find": "farthest",
     "toy": "box"
@@ -62,8 +62,8 @@
    ],
    "scene": {
     "lanes": [
-     "the rug lane",
-     "the ice lane"
+     "the ice lane",
+     "the rug lane"
     ],
     "theSamePushOnEveryLane": true,
     "pushes": 0,
@@ -71,8 +71,8 @@
    },
    "proofScene": {
     "lanes": [
-     "the rug lane: the box slid 2 steps",
-     "the ice lane: the box slid 10 steps"
+     "the ice lane: the box slid 10 steps",
+     "the rug lane: the box slid 2 steps"
     ],
     "theSamePushOnEveryLane": true,
     "pushes": 1,
@@ -80,8 +80,8 @@
    },
    "missScene": {
     "lanes": [
-     "the rug lane",
-     "the ice lane"
+     "the ice lane",
+     "the rug lane"
     ],
     "theSamePushOnEveryLane": true,
     "pushes": 0,

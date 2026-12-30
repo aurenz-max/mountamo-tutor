@@ -24,8 +24,8 @@
    "params": {
     "title": "Air and Water",
     "places": [
-     "water",
-     "air"
+     "air",
+     "water"
     ],
     "find": "first"
    },
@@ -61,8 +61,8 @@
    ],
    "scene": {
     "places": [
-     "water",
-     "air"
+     "air",
+     "water"
     ],
     "sameThingInEach": "a rock",
     "timesRun": 0,
@@ -70,8 +70,8 @@
    },
    "proofScene": {
     "places": [
-     "water: the rock took a little while to reach the bottom",
-     "air: the rock took hardly any time to reach the bottom"
+     "air: the rock took hardly any time to reach the bottom",
+     "water: the rock took a little while to reach the bottom"
     ],
     "sameThingInEach": "a rock",
     "timesRun": 1,
@@ -79,8 +79,8 @@
    },
    "missScene": {
     "places": [
-     "water",
-     "air"
+     "air",
+     "water"
     ],
     "sameThingInEach": "a rock",
     "timesRun": 0,
@@ -91,8 +91,8 @@
    "params": {
     "title": "Two Ramps",
     "places": [
-     "low",
-     "steep"
+     "steep",
+     "low"
     ],
     "find": "first",
     "say": {
@@ -140,8 +140,8 @@
    ],
    "scene": {
     "places": [
-     "low ramp",
-     "steep ramp"
+     "steep ramp",
+     "low ramp"
     ],
     "sameThingInEach": "a ball",
     "timesRun": 0,
@@ -149,8 +149,8 @@
    },
    "proofScene": {
     "places": [
-     "low ramp: the ball rolled 4 steps",
-     "steep ramp: the ball rolled 10 steps"
+     "steep ramp: the ball rolled 10 steps",
+     "low ramp: the ball rolled 4 steps"
     ],
     "sameThingInEach": "a ball",
     "timesRun": 1,
@@ -158,8 +158,8 @@
    },
    "missScene": {
     "places": [
-     "low ramp",
-     "steep ramp"
+     "steep ramp",
+     "low ramp"
     ],
     "sameThingInEach": "a ball",
     "timesRun": 0,
@@ -184,8 +184,8 @@
     "title": "In the Way",
     "places": [
      "open",
-     "sandbag",
-     "wall"
+     "wall",
+     "sandbag"
     ],
     "find": "back"
    },
@@ -230,8 +230,8 @@
    "scene": {
     "places": [
      "open floor",
-     "pillow",
-     "wall"
+     "wall",
+     "pillow"
     ],
     "sameThingInEach": "a ball",
     "timesRun": 0,
@@ -240,8 +240,8 @@
    "proofScene": {
     "places": [
      "open floor: the ball rolled 10 steps",
-     "pillow: the ball hit the pillow and stopped",
-     "wall: the ball hit the wall and came back"
+     "wall: the ball hit the wall and came back",
+     "pillow: the ball hit the pillow and stopped"
     ],
     "sameThingInEach": "a ball",
     "timesRun": 1,
@@ -250,8 +250,8 @@
    "missScene": {
     "places": [
      "open floor: the ball rolled 10 steps",
-     "pillow: the ball hit the pillow and stopped",
-     "wall: the ball hit the wall and came back"
+     "wall: the ball hit the wall and came back",
+     "pillow: the ball hit the pillow and stopped"
     ],
     "sameThingInEach": "a ball",
     "timesRun": 1,
