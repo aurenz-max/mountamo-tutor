@@ -5,8 +5,7 @@ import { aiAllowed } from '../../aiProvider/router';
 import { AIBudgetError, currentSource, spentOnToday, withSpendSource } from '../../spend/spendMeter';
 import { DIRECTOR_LABEL, directorDailyUsd, type DirectorReply } from '../director';
 import { MAX_WORDS } from '../plan';
-import { CANVAS_LIBRARY } from '../../core/agent-canvas/library';
-import { gradesFor } from '../../core/agent-canvas/canvasCandidates';
+import { canvasPool, canvasesMatchedFor, gradesFor } from '../../core/agent-canvas/canvasCandidates';
 import { pictureCardFor } from '../../picture-card/generate-picture-card';
 import { GO_WORDS, leaveProblems, type LeaveChoice, type LeaveRequest } from './leave';
 import { nextProblems, type NextChoice, type NextRequest } from './next';
@@ -138,10 +137,15 @@ async function ask<T>(tag: string, system: string, start: string, decl: Function
   }
 }
 
-/** Everything the tutor may pick: the grade's ready-made canvases, then the catalog, less what the request rules out. */
+/**
+ * Everything the tutor may pick: the ready-made canvases that teach this objective, then the catalog, less what the request
+ * rules out. The canvases are the ones the lesson's canvas finder matched when the lesson was planned (any grade it
+ * allows, voted or not); only when it has not run for this objective, every canvas of the grade.
+ */
 export function menuFor(req: Pick<PieceRequest, 'gradeLevel' | 'quick' | 'avoid' | 'topic' | 'objective'>): PieceOption[] {
   const at = gradesFor(null, req.gradeLevel);
-  const canvases = CANVAS_LIBRARY.filter(c => !at || c.grades.some(g => at.includes(g.toUpperCase()))).map(canvasOption);
+  const canvases = (canvasesMatchedFor(req.objective.text, req.gradeLevel)
+    ?? canvasPool(null).map(p => p.entry).filter(c => !at || c.grades.some(g => at.includes(g.toUpperCase())))).map(canvasOption);
   // The picture card: ready at once when the library has the lesson's thing, and not on the menu when it does not.
   const card = pictureCardFor(req.topic, [req.objective.text]);
   const catalog = pieceMenu(req.gradeLevel).filter(o => o.componentId !== 'picture-card' || card?.modes.some(m => m === o.evalMode));

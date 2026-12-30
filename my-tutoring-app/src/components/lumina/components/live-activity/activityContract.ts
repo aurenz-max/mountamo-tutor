@@ -110,6 +110,7 @@ import { machineProfileBoss } from '../../primitives/visual-primitives/engineeri
 import { speciesProfileBoss } from '../../primitives/biology-primitives/speciesProfile.boss';
 import { organismCardBoss } from '../../primitives/visual-primitives/biology/organismCard.boss';
 import { mediaPlayerBoss } from '../../primitives/mediaPlayer.boss';
+import { leverLabBoss } from '../../primitives/visual-primitives/engineering/leverLab.boss';
 import { conceptCardGridBoss } from '../../primitives/conceptCardGrid.boss';
 import { cellBuilderBoss } from '../../primitives/visual-primitives/biology/cellBuilder.boss';
 import { bodyWorkshopBoss } from '../../primitives/visual-primitives/biology/bodyWorkshop.boss';
@@ -312,6 +313,7 @@ export const LIVE_ADAPTERS = {
   'species-profile': bossAdapter(speciesProfileBoss),
   'organism-card': bossAdapter(organismCardBoss),
   'media-player': bossAdapter(mediaPlayerBoss),
+  'lever-lab': bossAdapter(leverLabBoss),
   'concept-card-grid': bossAdapter(conceptCardGridBoss),
   'cell-builder': bossAdapter(cellBuilderBoss),
   'body-workshop': bossAdapter(bodyWorkshopBoss),

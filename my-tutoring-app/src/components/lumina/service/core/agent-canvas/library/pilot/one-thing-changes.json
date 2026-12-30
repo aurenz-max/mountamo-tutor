@@ -1,0 +1,568 @@
+{
+ "id": "one-thing-changes",
+ "title": "Fair Test",
+ "serves": {
+  "grades": [
+   "4"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "choose"
+  ],
+  "mechanism": "a fair test changes one thing",
+  "summary": "The learner sets up two ramps or two plant pots so only the thing being tested is different, which shows planning a fair test that changes one variable and keeps the rest the same."
+ },
+ "request": {
+  "topic": "Planning a fair test: change one variable, keep the rest the same",
+  "grade": "grade 4",
+  "objective": "Plan a fair test in which only the variable being tested changes and every other condition is kept the same: set up two ramps (surface, height, car, start mark) or two plant pots (soil, water, plant, light) to test one named thing, and say how many things must change to make the test fair (3-5-ETS1-3)."
+ },
+ "source": "// One thing changes (3-5-ETS1-3, planning a fair test). Two set-ups side by side: ramp A and ramp B (or pot A and pot\n// B on the transfer item). Each has four parts: a surface (or soil), a height in blocks (or cups of water a day), a car\n// (or a plant) and a start mark (or a place in the light). The child leaves A alone and sets up B by hand: drags a mat\n// or a car from the shelf onto ramp B, drags B's top block up or down, drags B's car to a start mark.\n// The rule: a fair test changes one thing and keeps the rest the same.\n// Say and show: Check judges the set-up (the named thing differs between A and B, every other part is the same). The\n// said answer is how many things the child has to change on B to make the test fair, computed from the given set-up:\n// every other part that differs, plus the named thing when it does not differ yet.\n// Misrules, each computed from the given set-up: change everything so B wins (the count of B's parts that are not\n// already the \"winning\" choice: the miss builds that set-up), change only the thing being tested, and fix the other\n// parts but leave the thing tested the same (or, when it already differs, change it back too).\nfunction Display({ params, lumina }) {\n  // ---------- drawn parts (the night look) ----------\n  // One plain shape in its own colour, lit from above, with a bright line of its own hue.\n  const paint = (color, shape, o = {}) => <g key={o.key}><Art.Lit color={color} width={o.width || 1.8} glow={o.glow}>{shape}</Art.Lit>{React.cloneElement(shape, { fill: o.over || Art.fill.shade, style: { pointerEvents: 'none' } })}</g>;\n  const tyre = (cx, cy, r, key) => (\n    <g key={key} transform={`translate(${cx} ${cy})`} style={{ pointerEvents: 'none' }}>\n      <circle r={r} fill=\"#141b2b\" stroke=\"#8ea3c7\" strokeWidth={Math.max(1.2, r * 0.07)} />\n      <circle r={r * 0.86} fill=\"none\" stroke=\"#33415c\" strokeWidth={r * 0.16} strokeDasharray={`${r * 0.2} ${r * 0.14}`} />\n      <circle r={r * 0.6} fill={Art.fill.metal} stroke=\"#e2e8f0\" strokeWidth=\"1\" />\n      <circle r={r * 0.42} fill=\"#475569\" />\n      {r > 8 ? [0, 72, 144, 216, 288].map(a => <circle key={a} cy={-r * 0.3} r={r * 0.07} fill=\"#e2e8f0\" transform={`rotate(${a})`} />) : null}\n      <circle r={r * 0.15} fill=\"#e2e8f0\" />\n    </g>\n  );\n\n  const WORLDS = {\n    ramp: {\n      title: 'Ramp Test',\n      caption: 'Drag a mat or a car onto ramp B. Drag its top block up or down, or its car to a start mark.',\n      side: ['Ramp A', 'Ramp B'], sceneSide: ['rampA', 'rampB'],\n      shelf: ['Mats', 'Cars'],\n      name: { mat: 'surface', level: 'height', item: 'car', spot: 'start' },\n      sceneName: { mat: 'surface', level: 'blocksUnderRamp', item: 'car', spot: 'startMark' },\n      mats: [\n        { id: 'wood', label: 'wood', fill: '#b7791f', mark: '#7c4a12', w: 3, dash: '16 9' },\n        { id: 'carpet', label: 'carpet', fill: '#9d174d', mark: '#f9a8d4', w: 3, dash: '2 3' },\n        { id: 'sandpaper', label: 'sandpaper', fill: '#d6b370', mark: '#6b4f12', w: 4, dash: '1 6' },\n        { id: 'ice', label: 'ice', fill: '#bae6fd', mark: '#ffffff', w: 2, dash: '' },\n      ],\n      items: [\n        { id: 'redcar', label: 'red car' },\n        { id: 'jeep', label: 'jeep' },\n        { id: 'truck', label: 'truck' },\n        { id: 'racecar', label: 'race car' },\n      ],\n      spots: ['top', 'middle', 'low'],\n      best: { mat: 'ice', level: 6, item: 'racecar', spot: 'top' },\n      win: 'changed everything on ramp B to make its car win',\n      handle: 'car', place: 'start',\n    },\n    plant: {\n      title: 'Plant Test',\n      caption: 'Drag a soil bag or a seed onto pot B. Drag its water up or down, or the pot to a place.',\n      side: ['Pot A', 'Pot B'], sceneSide: ['potA', 'potB'],\n      shelf: ['Soil', 'Seeds'],\n      name: { mat: 'soil', level: 'water', item: 'plant', spot: 'light' },\n      sceneName: { mat: 'soil', level: 'cupsOfWaterADay', item: 'plant', spot: 'place' },\n      mats: [\n        { id: 'potting', label: 'potting', fill: '#4a2f1d', mark: '#7c5a3f', w: 4, dash: '2 5' },\n        { id: 'sand', label: 'sand', fill: '#e6c88f', mark: '#b08d4f', w: 3, dash: '1 4' },\n        { id: 'clay', label: 'clay', fill: '#b45309', mark: '#7c2d12', w: 3, dash: '10 6' },\n        { id: 'pebbles', label: 'pebbles', fill: '#9ca3af', mark: '#e5e7eb', w: 6, dash: '3 6' },\n      ],\n      items: [\n        { id: 'sunflower', label: 'sunflower', emoji: '🌻' },\n        { id: 'corn', label: 'corn', emoji: '🌽' },\n        { id: 'tomato', label: 'tomato', emoji: '🍅' },\n        { id: 'pumpkin', label: 'pumpkin', emoji: '🎃' },\n      ],\n      spots: ['sun', 'shade', 'dark'],\n      best: { mat: 'potting', level: 6, item: 'sunflower', spot: 'sun' },\n      win: 'changed everything for pot B to make its plant grow best',\n      handle: 'pot', place: 'place',\n    },\n  };\n  const world = params.world === 'plant' ? 'plant' : 'ramp';\n  const W = WORLDS[world];\n  const KEYS = ['mat', 'level', 'item', 'spot'];\n  const pick = (list, v, d) => (list.some(o => (o.id || o) === v) ? v : d);\n  const lvl = (v, d) => Math.max(1, Math.min(6, Math.round(Number(v)) || d));\n  const read = (mat, level, item, spot) => ({\n    mat: pick(W.mats, mat, W.mats[0].id),\n    level: lvl(level, 2),\n    item: pick(W.items, item, W.items[0].id),\n    spot: pick(W.spots, spot, W.spots[0]),\n  });\n  const A = read(params.aMat, params.aLevel, params.aItem, params.aSpot);\n  const B0 = read(params.bMat, params.bLevel, params.bItem, params.bSpot);\n  const tested = KEYS.find(k => W.name[k] === params.test) || 'mat';\n\n  const [B, setB] = useState(B0);\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    const diff = k => B0[k] !== A[k];\n    const others = KEYS.filter(k => k !== tested);\n    const key = others.filter(diff).length + (diff(tested) ? 0 : 1);\n    const misrules = [\n      { says: KEYS.filter(k => B0[k] !== W.best[k]).length, because: W.win },\n      { says: diff(tested) ? 0 : 1, because: 'changed only the thing being tested and left the other differences in' },\n      diff(tested)\n        ? { says: KEYS.filter(diff).length, because: 'made every part match, the thing being tested too, so nothing is tested' }\n        : { says: others.filter(diff).length, because: 'made the other parts match but did not change the thing being tested' },\n    ].filter((m, i, all) => Number.isInteger(m.says) && m.says >= 0 && m.says !== key && all.findIndex(x => x.says === m.says) === i);\n    lumina.answer(key, misrules);\n  }, []);\n\n  useEffect(() => {\n    const fair = KEYS.every(k => (k === tested ? B[k] !== A[k] : B[k] === A[k]));\n    lumina.goal(fair);\n    const describe = (s) => {\n      const o = {};\n      o[W.sceneName.mat] = W.mats.find(m => m.id === s.mat).label;\n      o[W.sceneName.level] = s.level;\n      o[W.sceneName.item] = W.items.find(m => m.id === s.item).label;\n      o[W.sceneName.spot] = s.spot;\n      return o;\n    };\n    const sc = { testing: W.name[tested] };\n    sc[W.sceneSide[0]] = describe(A);\n    sc[W.sceneSide[1]] = describe(B);\n    lumina.scene(sc);\n  }, [B]);\n\n  // Geometry. Two side cards (A at x 10, B at x 350), the shelf below.\n  const XA = 10, XB = 350, CW = 320, CT = 40, CH = 330;\n  const G = 340, BH = 30; // ramp: ground line and block height\n  const JB = 214, JU = 22; // plant: jug bottom and one cup\n  const SPOT_T = [0.15, 0.42, 0.7];\n  const PLACE_X = [64, 162, 262];\n  const ramp = (x0, h) => {\n    const T = { x: x0 + 76, y: G - BH * h }, E = { x: x0 + 306, y: G };\n    const dx = E.x - T.x, dy = E.y - T.y, L = Math.hypot(dx, dy);\n    return { T, E, dx, dy, nx: dy / L, ny: -dx / L, ang: Math.atan2(dy, dx) * 180 / Math.PI };\n  };\n  const spotXY = (x0, s, i) => {\n    if (world === 'plant') return { x: x0 + PLACE_X[i], y: 330 };\n    const g = ramp(x0, s.level), t = SPOT_T[i];\n    return { x: g.T.x + g.dx * t + g.nx * 20, y: g.T.y + g.dy * t + g.ny * 20 };\n  };\n  const inB = p => p.x > XB && p.x < XB + CW && p.y > CT && p.y < CT + CH;\n\n  const grab = (d, e) => {\n    e.stopPropagation();\n    try { svgRef.current.setPointerCapture(e.pointerId); } catch (err) { /* capture is a nicety */ }\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ ...d, x: p.x, y: p.y });\n  };\n  const levelAt = y => world === 'plant'\n    ? Math.max(1, Math.min(6, Math.ceil((JB - y) / JU)))\n    : Math.max(1, Math.min(6, Math.ceil((G - y) / BH)));\n  const move = e => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ ...drag, x: p.x, y: p.y });\n    if (drag.kind === 'level') {\n      const k = levelAt(p.y);\n      setB(b => (b.level === k ? b : { ...b, level: k }));\n    }\n  };\n  const drop = e => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e);\n    const d = drag;\n    setDrag(null);\n    if (d.kind === 'mat' && inB(p)) setB(b => ({ ...b, mat: d.value }));\n    if (d.kind === 'item' && inB(p)) setB(b => ({ ...b, item: d.value }));\n    if (d.kind === 'level') setB(b => ({ ...b, level: levelAt(p.y) }));\n    if (d.kind === 'spot' && inB(p)) {\n      setB(b => {\n        let best = 0, bd = Infinity;\n        W.spots.forEach((s, i) => { const q = spotXY(XB, b, i); const dd = Math.hypot(q.x - p.x, q.y - p.y); if (dd < bd) { bd = dd; best = i; } });\n        return { ...b, spot: W.spots[best] };\n      });\n    }\n  };\n\n  const matOf = id => W.mats.find(m => m.id === id);\n  const itemOf = id => W.items.find(m => m.id === id);\n  const emoji = (ch, x, y, size) => (\n    <g transform={`translate(${x}, ${y})`} style={{ pointerEvents: 'none' }}><Drawn x={0} y={0} fontSize={size * 1.25} textAnchor=\"middle\" dominantBaseline=\"central\">{ch}</Drawn></g>\n  );\n  // The four cars, drawn side on and facing right, wheels on y = 13, each with its own shape and colour.\n  const CARS = {\n    redcar: () => <g>{paint('#c01f2c', <path d=\"M -23 9 V 2 Q -23 -2 -18 -3 L -12 -4 L -6 -12 Q -5 -13 -3 -13 H 6 Q 8 -13 10 -11 L 15 -4 L 20 -2 Q 23 -1 23 3 V 9 Z\" />, { width: 1.4 })}<path d=\"M -8 -4 L -4 -10.5 H 1 V -4 Z M 3.5 -4 V -10.5 H 6.5 L 11 -4 Z\" fill=\"#17466b\" stroke=\"#a5dcff\" strokeWidth=\"0.9\" /><path d=\"M 2.2 -3 V 8\" stroke=\"#6b0f18\" /><circle cx=\"21\" cy=\"1.5\" r=\"1.7\" fill=\"#fff3b0\" />{tyre(-13, 8.5, 5.6)}{tyre(13, 8.5, 5.6)}</g>,\n    jeep: () => <g>{paint('#2563b8', <path d=\"M -20 8 V -13 Q -20 -15 -18 -15 H 4 L 9 -4 H 20 Q 22 -4 22 -2 V 8 Z\" />, { width: 1.4 })}<path d=\"M -16 -4 V -11.5 H -7 V -4 Z M -4.5 -4 V -11.5 H 2 L 5.4 -4 Z\" fill=\"#17466b\" stroke=\"#a5dcff\" strokeWidth=\"0.9\" /><path d=\"M -5.8 -3 V 7 M 9 -4 V 6\" stroke=\"#0d2c5c\" /><circle cx=\"-22\" cy=\"-1\" r=\"4.6\" fill=\"#141b2b\" stroke=\"#8ea3c7\" /><circle cx=\"20\" cy=\"0\" r=\"1.7\" fill=\"#fff3b0\" />{tyre(-12, 7, 6.6)}{tyre(13, 7, 6.6)}</g>,\n    truck: () => <g>{paint('#c98a12', <rect x=\"-25\" y=\"-18\" width=\"31\" height=\"24\" rx=\"1.5\" />, { width: 1.4 })}<path d=\"M -19 -15 V 3 M -12 -15 V 3 M -5 -15 V 3 M 2 -15 V 3\" stroke=\"#6b4708\" strokeWidth=\"1.2\" />{paint('#cbd5e1', <path d=\"M 7 6 V -11 H 15 Q 17 -11 18 -9 L 21 -2 L 24 0 V 6 Z\" />, { width: 1.4 })}<path d=\"M 10 -2 V -8 H 14.5 L 18 -2 Z\" fill=\"#17466b\" stroke=\"#a5dcff\" strokeWidth=\"0.9\" /><rect x=\"-25\" y=\"6\" width=\"49\" height=\"3\" fill=\"#33415c\" />{tyre(-17, 8.5, 5)}{tyre(-6, 8.5, 5)}{tyre(16, 8.5, 5)}</g>,\n    racecar: () => <g>{paint('#1f9a6a', <path d=\"M -20 7 V 1 L -10 -2 L -5 -7 H 2 L 6 -1 L 25 4 V 7 Z\" />, { width: 1.4 })}<path d=\"M -25 -9 H -14 V -6 H -25 Z M -20 -6 V 1\" fill=\"#1f9a6a\" stroke=\"#8ff0c4\" strokeWidth=\"1.2\" /><circle cx=\"-1\" cy=\"-7\" r=\"3.6\" fill=\"#f1f5f9\" stroke=\"#64748b\" /><path d=\"M 0 -7.5 H 3\" stroke=\"#17466b\" strokeWidth=\"2\" /><path d=\"M 20 9 H 27\" stroke=\"#8ff0c4\" strokeWidth=\"2\" /><path d=\"M -8 2.5 H 14\" stroke=\"#eafff5\" strokeWidth=\"1.6\" />{tyre(-13, 6.5, 6.8)}{tyre(15, 7.5, 5.6)}</g>,\n  };\n  const itemPic = (it, x, y, size) => (CARS[it.id]\n    ? <g transform={`translate(${x}, ${y}) scale(${size / 34})`} style={{ pointerEvents: 'none' }}>{CARS[it.id]()}</g>\n    : emoji(it.emoji, x, y, size));\n  const swatch = (m, x, y, w, h) => (\n    <g pointerEvents=\"none\">\n      <rect x={x} y={y} width={w} height={h} rx=\"6\" fill={m.fill} stroke={Art.line(m.fill)} strokeWidth=\"1.5\" /><rect x={x} y={y} width={w} height={h} rx=\"6\" fill={Art.fill.shade} opacity=\"0.7\" />\n      {[0.3, 0.7].map((f, i) => (\n        <line key={i} x1={x + 5} y1={y + h * f} x2={x + w - 5} y2={y + h * f} stroke={m.mark} strokeWidth={m.w} strokeDasharray={m.dash} strokeLinecap=\"round\" />\n      ))}\n    </g>\n  );\n\n  // --- The ramp world ------------------------------------------------------------------------------------------------\n  const rampSide = (x0, s, mine) => {\n    const g = ramp(x0, s.level), m = matOf(s.mat), it = itemOf(s.item);\n    const draggingSpot = mine && drag && drag.kind === 'spot';\n    const car = draggingSpot ? { x: drag.x, y: drag.y } : spotXY(x0, s, W.spots.indexOf(s.spot));\n    const blocks = [];\n    for (let k = 1; k <= 6; k++) {\n      const y = G - BH * k, filled = k <= s.level;\n      if (!filled && !mine) continue;\n      blocks.push(\n        <rect key={k} id={mine ? 'b-slot-' + k : undefined} x={x0 + 24} y={y} width=\"52\" height={BH} rx=\"3\"\n          fill={filled ? '#8f3a22' : 'none'} stroke={filled ? '#e89b80' : '#475569'} strokeWidth=\"2\" strokeDasharray={filled ? '' : '6 5'} pointerEvents=\"none\" />,\n        filled ? <rect key={'sh' + k} x={x0 + 24} y={y} width=\"52\" height={BH} rx=\"3\" fill={Art.fill.shade} pointerEvents=\"none\" /> : null,\n      );\n    }\n    return (\n      <g>\n        <line x1={x0 + 12} y1={G} x2={x0 + CW - 12} y2={G} stroke=\"#8ea3c7\" strokeWidth=\"3\" />\n        {blocks}\n        <line x1={g.T.x} y1={g.T.y} x2={g.E.x} y2={g.E.y} stroke=\"#c98d5c\" strokeWidth=\"24\" strokeLinecap=\"round\" /><line x1={g.T.x} y1={g.T.y} x2={g.E.x} y2={g.E.y} stroke=\"#5b3410\" strokeWidth=\"21\" strokeLinecap=\"round\" />\n        <line x1={g.T.x} y1={g.T.y} x2={g.E.x} y2={g.E.y} stroke={m.fill} strokeWidth=\"14\" strokeLinecap=\"round\" />\n        <line x1={g.T.x + 4} y1={g.T.y} x2={g.E.x - 4} y2={g.E.y} stroke={m.mark} strokeWidth={m.w} strokeDasharray={m.dash} strokeLinecap=\"round\" />\n        {W.spots.map((sp, i) => {\n          const t = SPOT_T[i], px = g.T.x + g.dx * t, py = g.T.y + g.dy * t;\n          const q = spotXY(x0, s, i);\n          return (\n            <g key={sp}>\n              <line x1={px - g.nx * 12} y1={py - g.ny * 12} x2={px + g.nx * 12} y2={py + g.ny * 12} stroke=\"#e2e8f0\" strokeWidth=\"3\" />\n              {mine ? <circle id={'b-start-' + sp} cx={q.x} cy={q.y} r=\"18\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" /> : null}\n            </g>\n          );\n        })}\n        {mine ? (\n          <g id=\"b-level\" onPointerDown={e => grab({ kind: 'level' }, e)} style={{ cursor: 'grab', touchAction: 'none' }}>\n            <rect x={x0 + 14} y={G - BH * s.level - 12} width=\"72\" height=\"54\" fill=\"#000\" fillOpacity=\"0\" />\n            {[0, 1, 2].map(i => <line key={i} x1={x0 + 38} y1={G - BH * s.level + 9 + i * 6} x2={x0 + 62} y2={G - BH * s.level + 9 + i * 6} stroke=\"#fde68a\" strokeWidth=\"2\" pointerEvents=\"none\" />)}\n          </g>\n        ) : null}\n        <g id={mine ? 'b-car' : undefined} onPointerDown={mine ? e => grab({ kind: 'spot' }, e) : undefined}\n          style={mine ? { cursor: 'grab', touchAction: 'none' } : undefined}\n          transform={`translate(${car.x}, ${car.y}) rotate(${draggingSpot ? 0 : g.ang})`}>\n          {mine ? <circle r=\"28\" fill=\"#000\" fillOpacity=\"0\" /> : null}\n          <line x1=\"-24\" y1=\"12\" x2=\"-24\" y2=\"-30\" stroke=\"#e2e8f0\" strokeWidth=\"2.5\" pointerEvents=\"none\" />\n          <path d=\"M -24 -30 L -4 -24 L -24 -18 Z\" fill=\"#22d3ee\" pointerEvents=\"none\" />\n          {itemPic(it, 4, 0, 34)}\n        </g>\n      </g>\n    );\n  };\n\n  // --- The plant world -----------------------------------------------------------------------------------------------\n  const plantSide = (x0, s, mine) => {\n    const m = matOf(s.mat), it = itemOf(s.item);\n    const draggingSpot = mine && drag && drag.kind === 'spot';\n    const pot = draggingSpot ? { x: drag.x, y: drag.y } : spotXY(x0, s, W.spots.indexOf(s.spot));\n    const marks = [];\n    for (let k = 1; k <= 6; k++) {\n      marks.push(<line key={'m' + k} x1={x0 + 136} y1={JB - JU * k} x2={x0 + 150} y2={JB - JU * k} stroke=\"#94a3b8\" strokeWidth=\"2\" pointerEvents=\"none\" />);\n      if (mine) marks.push(<rect key={'s' + k} id={'b-slot-' + k} x={x0 + 134} y={JB - JU * k} width=\"52\" height={JU} fill=\"none\" pointerEvents=\"none\" />);\n    }\n    return (\n      <g>\n        <rect x={x0 + 18} y=\"80\" width=\"94\" height=\"82\" rx=\"4\" fill=\"#2a6f9e\" stroke=\"#e2e8f0\" strokeWidth=\"3\" /><path d={`M ${x0 + 24} 150 L ${x0 + 52} 88 M ${x0 + 76} 156 L ${x0 + 104} 94`} stroke=\"#c7ebff\" strokeOpacity=\"0.35\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n        <line x1={x0 + 65} y1=\"80\" x2={x0 + 65} y2=\"162\" stroke=\"#e2e8f0\" strokeWidth=\"3\" />\n        {emoji('☀️', x0 + 44, 104, 30)}\n        <polygon points={`${x0 + 18},162 ${x0 + 112},162 ${x0 + 114},350 ${x0 + 18},350`} fill=\"#fde047\" fillOpacity=\"0.3\" pointerEvents=\"none\" />\n        <rect x={x0 + 216} y=\"168\" width=\"98\" height=\"182\" rx=\"4\" fill=\"#0a0f1c\" stroke=\"#c98d5c\" strokeWidth=\"3\" />\n        <text x={x0 + 265} y=\"192\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#94a3b8\">cupboard</text>\n        <rect x={x0 + 134} y={JB - JU * 6 - 8} width=\"52\" height={JU * 6 + 8} rx=\"6\" fill=\"#10203c\" stroke=\"#a5dcff\" strokeWidth=\"2\" />\n        <rect x={x0 + 136} y={JB - JU * s.level} width=\"48\" height={JU * s.level - 2} rx=\"3\" fill={Art.fill.water} pointerEvents=\"none\" />\n        {marks}\n        <text x={x0 + 160} y={JB + 22} textAnchor=\"middle\" fontSize=\"14\" fill=\"#cbd5e1\">water a day</text>\n        {mine ? W.spots.map((sp, i) => (\n          <rect key={sp} id={'b-place-' + sp} x={x0 + PLACE_X[i] - 38} y=\"282\" width=\"76\" height=\"70\" rx=\"8\" fill=\"none\" stroke=\"#475569\" strokeWidth=\"2\" strokeDasharray=\"6 5\" />\n        )) : null}\n        {mine ? (\n          <g id=\"b-level\" onPointerDown={e => grab({ kind: 'level' }, e)} style={{ cursor: 'grab', touchAction: 'none' }}>\n            <rect x={x0 + 124} y={JB - JU * s.level - 24} width=\"72\" height=\"48\" fill=\"#000\" fillOpacity=\"0\" />\n            <rect x={x0 + 140} y={JB - JU * s.level - 3} width=\"40\" height=\"6\" rx=\"3\" fill=\"#e0f2fe\" pointerEvents=\"none\" />\n          </g>\n        ) : null}\n        <g id={mine ? 'b-pot' : undefined} onPointerDown={mine ? e => grab({ kind: 'spot' }, e) : undefined}\n          style={mine ? { cursor: 'grab', touchAction: 'none' } : undefined} transform={`translate(${pot.x}, ${pot.y})`}>\n          {mine ? <rect x=\"-38\" y=\"-62\" width=\"76\" height=\"84\" fill=\"#000\" fillOpacity=\"0\" /> : null}\n          <polygon points=\"-28,-14 28,-14 21,22 -21,22\" fill={m.fill} stroke=\"#4d7fc4\" strokeWidth=\"4\" strokeLinejoin=\"round\" pointerEvents=\"none\" /><polygon points=\"-28,-14 28,-14 21,22 -21,22\" fill={Art.fill.shade} opacity=\"0.7\" pointerEvents=\"none\" />\n          {[-5, 4, 13].map((y, k) => (\n            <line key={'soil' + k} x1={-23 + k * 1.5} y1={y} x2={23 - k * 1.5} y2={y} stroke={m.mark} strokeWidth={m.w} strokeDasharray={m.dash} pointerEvents=\"none\" />\n          ))}\n          <ellipse cx=\"0\" cy=\"-14\" rx=\"28\" ry=\"7\" fill={m.fill} stroke=\"#9cc2f5\" strokeWidth=\"3\" pointerEvents=\"none\" />\n          {itemPic(it, 0, -38, 32)}\n        </g>\n        {s.spot === 'dark' && !draggingSpot ? <rect x={x0 + 218} y=\"200\" width=\"94\" height=\"148\" fill=\"#020617\" fillOpacity=\"0.45\" pointerEvents=\"none\" /> : null}\n      </g>\n    );\n  };\n\n  const side = (x0, s, i) => (\n    <g key={i}>\n      <rect id={i ? 'b-panel' : 'a-panel'} x={x0} y={CT} width={CW} height={CH} rx=\"14\" fill=\"#1e293b\" stroke={i ? '#64748b' : '#475569'} strokeWidth=\"2\" />\n      <text x={x0 + 16} y={CT + 26} fontSize=\"18\" fill=\"#e2e8f0\">{W.side[i]}</text>\n      {world === 'plant' ? plantSide(x0, s, !!i) : rampSide(x0, s, !!i)}\n    </g>\n  );\n\n  const shelfCard = (kind, o, x) => (\n    <g key={o.id} id={(kind === 'mat' ? 'mat-' : 'item-') + o.id} onPointerDown={e => grab({ kind, value: o.id }, e)} style={{ cursor: 'grab', touchAction: 'none' }}>\n      <rect x={x} y=\"424\" width=\"74\" height=\"104\" rx=\"12\" fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"2\" />\n      {kind === 'mat' ? swatch(o, x + 9, 438, 56, 44) : itemPic(o, x + 37, 462, 38)}\n      <text x={x + 37} y=\"512\" textAnchor=\"middle\" fontSize=\"14\" fill=\"#e2e8f0\" pointerEvents=\"none\">{o.label}</text>\n    </g>\n  );\n\n  const ghost = () => {\n    if (!drag || (drag.kind !== 'mat' && drag.kind !== 'item')) return null;\n    if (drag.kind === 'mat') return swatch(matOf(drag.value), drag.x - 28, drag.y - 22, 56, 44);\n    return <g pointerEvents=\"none\">{itemPic(itemOf(drag.value), drag.x, drag.y, 38)}</g>;\n  };\n\n  return (\n    <Panel title={W.title} caption={W.caption}>\n      <svg ref={svgRef} viewBox=\"0 28 680 518\" onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <Art.Defs />\n        <rect y=\"28\" width=\"680\" height=\"518\" fill=\"#0b1224\" />\n        {side(XA, A, 0)}\n        {side(XB, B, 1)}\n        <rect x=\"10\" y=\"388\" width=\"660\" height=\"152\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <text x=\"26\" y=\"412\" fontSize=\"16\" fill=\"#cbd5e1\">{W.shelf[0]}</text>\n        <text x=\"366\" y=\"412\" fontSize=\"16\" fill=\"#cbd5e1\">{W.shelf[1]}</text>\n        {W.mats.map((o, i) => shelfCard('mat', o, 24 + i * 80))}\n        {W.items.map((o, i) => shelfCard('item', o, 364 + i * 76))}\n        {ghost()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "world": "ramp",
+    "test": "surface",
+    "aMat": "wood",
+    "aLevel": 2,
+    "aItem": "redcar",
+    "aSpot": "top",
+    "bMat": "wood",
+    "bLevel": 2,
+    "bItem": "truck",
+    "bSpot": "top"
+   },
+   "ask": "Set up ramp B for a fair test of whether the surface changes how far a car rolls. How many things do you have to change on ramp B?",
+   "goal": "Ramp B has a new surface and the same height, car and start mark as ramp A: the truck is swapped for the red car and the wood for another surface. Two changes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-carpet",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#item-redcar",
+     "to": "#b-panel"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-ice",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-racecar",
+     "to": "#b-panel"
+    }
+   ],
+   "scene": {
+    "testing": "surface",
+    "rampA": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "top"
+    },
+    "rampB": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "truck",
+     "startMark": "top"
+    }
+   },
+   "proofScene": {
+    "testing": "surface",
+    "rampA": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "top"
+    },
+    "rampB": {
+     "surface": "carpet",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "top"
+    }
+   },
+   "missScene": {
+    "testing": "surface",
+    "rampA": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "top"
+    },
+    "rampB": {
+     "surface": "ice",
+     "blocksUnderRamp": 6,
+     "car": "race car",
+     "startMark": "top"
+    }
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "changed everything on ramp B to make its car win"
+     },
+     {
+      "says": 1,
+      "because": "changed only the thing being tested and left the other differences in"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "world": "ramp",
+    "test": "height",
+    "aMat": "carpet",
+    "aLevel": 3,
+    "aItem": "jeep",
+    "aSpot": "middle",
+    "bMat": "sandpaper",
+    "bLevel": 3,
+    "bItem": "jeep",
+    "bSpot": "low"
+   },
+   "ask": "Now test whether the height of the ramp changes how far a car rolls. Make ramp B a fair test. How many things do you have to change on ramp B?",
+   "goal": "Ramp B is a different height, with carpet, the jeep and the middle start mark like ramp A. Three changes: the surface, the start mark and the height.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-carpet",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-car",
+     "to": "#b-start-middle",
+     "shot": "matched"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-5"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-ice",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-racecar",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-car",
+     "to": "#b-start-top"
+    }
+   ],
+   "scene": {
+    "testing": "height",
+    "rampA": {
+     "surface": "carpet",
+     "blocksUnderRamp": 3,
+     "car": "jeep",
+     "startMark": "middle"
+    },
+    "rampB": {
+     "surface": "sandpaper",
+     "blocksUnderRamp": 3,
+     "car": "jeep",
+     "startMark": "low"
+    }
+   },
+   "proofScene": {
+    "testing": "height",
+    "rampA": {
+     "surface": "carpet",
+     "blocksUnderRamp": 3,
+     "car": "jeep",
+     "startMark": "middle"
+    },
+    "rampB": {
+     "surface": "carpet",
+     "blocksUnderRamp": 5,
+     "car": "jeep",
+     "startMark": "middle"
+    }
+   },
+   "missScene": {
+    "testing": "height",
+    "rampA": {
+     "surface": "carpet",
+     "blocksUnderRamp": 3,
+     "car": "jeep",
+     "startMark": "middle"
+    },
+    "rampB": {
+     "surface": "ice",
+     "blocksUnderRamp": 6,
+     "car": "race car",
+     "startMark": "top"
+    }
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "changed everything on ramp B to make its car win"
+     },
+     {
+      "says": 1,
+      "because": "changed only the thing being tested and left the other differences in"
+     },
+     {
+      "says": 2,
+      "because": "made the other parts match but did not change the thing being tested"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "world": "ramp",
+    "test": "surface",
+    "aMat": "wood",
+    "aLevel": 2,
+    "aItem": "redcar",
+    "aSpot": "middle",
+    "bMat": "carpet",
+    "bLevel": 5,
+    "bItem": "redcar",
+    "bSpot": "middle"
+   },
+   "ask": "A friend set up ramp B to test the surface, but the test is not fair. Make it fair. How many things do you have to change on ramp B?",
+   "goal": "Ramp B keeps its carpet and is lowered to the height of ramp A. One change: the height was the extra difference.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-ice",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-racecar",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-car",
+     "to": "#b-start-top"
+    }
+   ],
+   "scene": {
+    "testing": "surface",
+    "rampA": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "middle"
+    },
+    "rampB": {
+     "surface": "carpet",
+     "blocksUnderRamp": 5,
+     "car": "red car",
+     "startMark": "middle"
+    }
+   },
+   "proofScene": {
+    "testing": "surface",
+    "rampA": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "middle"
+    },
+    "rampB": {
+     "surface": "carpet",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "middle"
+    }
+   },
+   "missScene": {
+    "testing": "surface",
+    "rampA": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "middle"
+    },
+    "rampB": {
+     "surface": "ice",
+     "blocksUnderRamp": 6,
+     "car": "race car",
+     "startMark": "top"
+    }
+   },
+   "spoken": {
+    "answer": 1,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "changed everything on ramp B to make its car win"
+     },
+     {
+      "says": 0,
+      "because": "changed only the thing being tested and left the other differences in"
+     },
+     {
+      "says": 2,
+      "because": "made every part match, the thing being tested too, so nothing is tested"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "world": "ramp",
+    "test": "surface",
+    "aMat": "wood",
+    "aLevel": 2,
+    "aItem": "redcar",
+    "aSpot": "middle",
+    "bMat": "wood",
+    "bLevel": 5,
+    "bItem": "redcar",
+    "bSpot": "middle"
+   },
+   "ask": "Here is another try at testing the surface. Make ramp B a fair test. How many things do you have to change on ramp B?",
+   "goal": "Ramp B is lowered to the height of ramp A and gets a surface other than wood. Two changes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#mat-sandpaper",
+     "to": "#b-panel"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-ice",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-racecar",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-car",
+     "to": "#b-start-top"
+    }
+   ],
+   "scene": {
+    "testing": "surface",
+    "rampA": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "middle"
+    },
+    "rampB": {
+     "surface": "wood",
+     "blocksUnderRamp": 5,
+     "car": "red car",
+     "startMark": "middle"
+    }
+   },
+   "proofScene": {
+    "testing": "surface",
+    "rampA": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "middle"
+    },
+    "rampB": {
+     "surface": "sandpaper",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "middle"
+    }
+   },
+   "missScene": {
+    "testing": "surface",
+    "rampA": {
+     "surface": "wood",
+     "blocksUnderRamp": 2,
+     "car": "red car",
+     "startMark": "middle"
+    },
+    "rampB": {
+     "surface": "ice",
+     "blocksUnderRamp": 6,
+     "car": "race car",
+     "startMark": "top"
+    }
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "changed everything on ramp B to make its car win"
+     },
+     {
+      "says": 1,
+      "because": "changed only the thing being tested and left the other differences in"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "world": "plant",
+    "test": "light",
+    "aMat": "potting",
+    "aLevel": 2,
+    "aItem": "tomato",
+    "aSpot": "sun",
+    "bMat": "clay",
+    "bLevel": 4,
+    "bItem": "tomato",
+    "bSpot": "sun"
+   },
+   "ask": "Now test whether light changes how a plant grows. Make pot B a fair test. How many things do you have to change for pot B?",
+   "goal": "Pot B has potting soil and the same water as pot A, the same tomato, and sits out of the sun. Three changes: the soil, the water and the place.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mat-potting",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-2"
+    },
+    {
+     "do": "drag",
+     "target": "#b-pot",
+     "to": "#b-place-shade"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#mat-potting",
+     "to": "#b-panel"
+    },
+    {
+     "do": "drag",
+     "target": "#b-level",
+     "to": "#b-slot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#item-sunflower",
+     "to": "#b-panel"
+    }
+   ],
+   "scene": {
+    "testing": "light",
+    "potA": {
+     "soil": "potting",
+     "cupsOfWaterADay": 2,
+     "plant": "tomato",
+     "place": "sun"
+    },
+    "potB": {
+     "soil": "clay",
+     "cupsOfWaterADay": 4,
+     "plant": "tomato",
+     "place": "sun"
+    }
+   },
+   "proofScene": {
+    "testing": "light",
+    "potA": {
+     "soil": "potting",
+     "cupsOfWaterADay": 2,
+     "plant": "tomato",
+     "place": "sun"
+    },
+    "potB": {
+     "soil": "potting",
+     "cupsOfWaterADay": 2,
+     "plant": "tomato",
+     "place": "shade"
+    }
+   },
+   "missScene": {
+    "testing": "light",
+    "potA": {
+     "soil": "potting",
+     "cupsOfWaterADay": 2,
+     "plant": "tomato",
+     "place": "sun"
+    },
+    "potB": {
+     "soil": "potting",
+     "cupsOfWaterADay": 6,
+     "plant": "sunflower",
+     "place": "sun"
+    }
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 1,
+      "because": "changed only the thing being tested and left the other differences in"
+     },
+     {
+      "says": 2,
+      "because": "made the other parts match but did not change the thing being tested"
+     }
+    ]
+   }
+  }
+ ]
+}

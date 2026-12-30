@@ -367,5 +367,6 @@
     }
    ]
   }
- ]
+ ],
+  "serves": {"grades": ["1"], "subject": "MATHEMATICS", "action": ["place"], "mechanism": "the hour is the number the short hand passed", "summary": "The learner turns the long hand of a clock and watches the short hand move with it, then names the hour by the number the short hand has passed, which shows telling time to the hour."}
 }

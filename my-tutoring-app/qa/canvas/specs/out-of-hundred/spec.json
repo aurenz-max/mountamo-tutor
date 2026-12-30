@@ -172,5 +172,6 @@
    ],
    "missIs": "Stops at one whole: shades the first grid only."
   }
- ]
+ ],
+  "serves": {"grades": ["6"], "subject": "MATHEMATICS", "action": ["build", "count"], "mechanism": "percent as a rate per hundred", "summary": "The learner shades a hundred grid whose whole is worth an amount and says the amount shaded, which shows finding a percent of a quantity as a rate per 100."}
 }

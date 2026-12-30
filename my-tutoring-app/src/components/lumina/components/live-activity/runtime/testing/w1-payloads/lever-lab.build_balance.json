@@ -1,0 +1,67 @@
+{
+ "source": "built by leverChallenges (code only, no model call); title hand-written",
+ "primitiveId": "lever-lab",
+ "evalMode": "build_balance",
+ "data": {
+  "title": "Balance the Seesaw",
+  "description": "",
+  "challenges": [
+   {
+    "id": "lever-0",
+    "type": "build_balance",
+    "instruction": "Make the seesaw balance. A kid sits on the left. Seat kids on the right so the seesaw stays level when the blocks come away.",
+    "given": [
+     {
+      "seat": -3,
+      "weight": 2,
+      "icon": "🧑"
+     }
+    ],
+    "palette": [
+     1,
+     2,
+     3,
+     4
+    ]
+   },
+   {
+    "id": "lever-1",
+    "type": "build_balance",
+    "instruction": "Balance it a different way. A kid sits on the left again. Seat kids on the right in a new way so the seesaw stays level.",
+    "given": [
+     {
+      "seat": -3,
+      "weight": 2,
+      "icon": "🧑"
+     }
+    ],
+    "palette": [
+     1,
+     2,
+     3,
+     4
+    ],
+    "differentFrom": "lever-0"
+   },
+   {
+    "id": "lever-2",
+    "type": "build_balance",
+    "instruction": "Make the seesaw balance. A kid sits on the left. Seat kids on the right so the seesaw stays level when the blocks come away.",
+    "given": [
+     {
+      "seat": -2,
+      "weight": 3,
+      "icon": "🧒"
+     }
+    ],
+    "palette": [
+     1,
+     2,
+     3,
+     4
+    ]
+   }
+  ],
+  "challengeType": "build_balance"
+ }
+}

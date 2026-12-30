@@ -224,5 +224,6 @@
    ],
    "missIs": "Puts on two blocks and loses count."
   }
- ]
+ ],
+  "serves": {"grades": ["K"], "subject": "MATHEMATICS", "action": ["build", "count"], "mechanism": "each next number is one more", "summary": "The learner puts one more block on a tower or takes one off and says the new count, which shows that each next number name is one more."}
 }
