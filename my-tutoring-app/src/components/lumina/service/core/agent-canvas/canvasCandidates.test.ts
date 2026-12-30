@@ -170,6 +170,31 @@ describe('a lesson finds canvases beyond its own grade and the voted ones', () =
     expect(canvasesMatchedFor('Something never asked', 'kindergarten')).toBeNull();
   });
 
+  it('asks once more about grade-below canvases, drops only a plain no, and keeps them all when that call fails', async () => {
+    const answer = (verdict: boolean | 'fail') => generateContent.mockImplementation(async ({ contents }: { contents: string }) => {
+      if (contents.startsWith('Each objective below has canvases made for a younger child')) {
+        if (verdict === 'fail') throw new Error('down');
+        return { text: JSON.stringify({ verdicts: [{ objective: 1, canvas: pkPilot[0].id, same: verdict }] }) };
+      }
+      return { text: JSON.stringify({ matches: [{ objective: 1, canvases: [pkPilot[0].id, pkPilot[1].id].filter(id => contents.includes(`- ${id} (`)) }] }) };
+    });
+    answer(false);
+    expect(await offered()).toEqual([pkPilot[1].id]);
+    const check = generateContent.mock.calls.map(([c]) => c.contents as string).filter(c => c.startsWith('Each objective below'));
+    expect(check).toHaveLength(1);
+    expect(check[0]).toContain(`- ${pkPilot[0].id} (`);
+    answer(true);
+    expect((await offered()).sort()).toEqual([pkPilot[0].id, pkPilot[1].id].sort());
+    answer('fail');
+    expect((await offered()).sort()).toEqual([pkPilot[0].id, pkPilot[1].id].sort());
+  });
+
+  it('asks nothing more when its own grade matched', async () => {
+    nameFromChunk([kVoted[0].id, pkPilot[0].id]);
+    expect(await offered()).toEqual([kVoted[0].id]);
+    expect(generateContent.mock.calls.some(([c]) => (c.contents as string).startsWith('Each objective below'))).toBe(false);
+  });
+
   it('matches a big pool in parallel chunks and keeps the answers of the calls that came back', async () => {
     let calls = 0;
     generateContent.mockImplementation(async ({ contents }: { contents: string }) => {
