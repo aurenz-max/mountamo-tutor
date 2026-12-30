@@ -1,0 +1,243 @@
+{
+  "id": "tag-the-boxes",
+  "title": "Tag the Boxes",
+  "request": {
+    "topic": "Numbers 0 to 10",
+    "grade": "kindergarten",
+    "objective": "Count sets of 0 to 10 and match each to its written numeral."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-01-A)",
+  "program": "../../programs/nest-tags.tsx",
+  "polish": [
+    "One new idea for kindergarten: an empty box has a number too, 0.",
+    "birthday-candles goes from the numeral to the set; here the child counts the set and finds the numeral.",
+    "The miss is one off, a thing counted twice or skipped."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "place"
+    ],
+    "mechanism": "a numeral says how many",
+    "summary": "The child counts the things in three boxes, from none to 10, and hangs the numeral that says how many under each, with spare numerals left over, which shows counting and recognizing written numbers 0 to 10, zero included."
+  },
+  "problems": [
+    {
+      "params": {
+        "thing": "🍎",
+        "sets": [
+          3,
+          5,
+          2
+        ],
+        "tags": [
+          4,
+          2,
+          3,
+          5
+        ]
+      },
+      "ask": "Count the apples in each box. Give each box its number.",
+      "goal": "The boxes are tagged 3, 5, 2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-3",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-4",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#hook-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-4",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#hook-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "⭐",
+        "sets": [
+          4,
+          0,
+          6
+        ],
+        "tags": [
+          6,
+          1,
+          0,
+          4,
+          5
+        ]
+      },
+      "ask": "Count the stars. Give each box its number, even the empty box.",
+      "goal": "The boxes are tagged 4, 0, 6.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-4",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-3",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#hook-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-4",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#hook-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🐞",
+        "sets": [
+          7,
+          5,
+          8
+        ],
+        "tags": [
+          6,
+          8,
+          5,
+          7,
+          9
+        ],
+        "messy": true
+      },
+      "ask": "The ladybugs are all over! Count each box and give it its number.",
+      "goal": "The boxes are tagged 7, 5, 8.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-4",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-3",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#hook-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-4",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-3",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-5",
+          "to": "#hook-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🥚",
+        "sets": [
+          9,
+          0,
+          10
+        ],
+        "tags": [
+          8,
+          10,
+          0,
+          9,
+          1
+        ],
+        "messy": true
+      },
+      "ask": "Count the eggs in each box. Give each box its number.",
+      "goal": "The boxes are tagged 9, 0, 10.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tag-4",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-3",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#hook-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tag-1",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-3",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tag-2",
+          "to": "#hook-3"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,513 @@
+{
+  "id": "two-signs-one-box",
+  "title": "Two Signs, One Box",
+  "request": {
+    "topic": "Sorting by two attributes",
+    "grade": "kindergarten",
+    "objective": "Sort objects by two attributes at once (color and shape) and say the sorting rule."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-02-D, PTRN001-02-D)",
+  "program": "../../programs/two-way-sort.tsx",
+  "polish": [
+    "One new idea: a thing has to match two signs at once (sort-it-again uses one rule at a time).",
+    "The miss is right on the color and wrong on the other sign: the child who sorts by one attribute.",
+    "Problem 3 adds a difference that no sign asks about (size). Problem 4 runs the task backwards: the shapes are sorted and the child finds the signs.",
+    "Program shared with tall-and-wide (qa/canvas/programs/two-way-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a thing must match two signs at once",
+    "summary": "The child sorts shapes into a two by two shelf where each box has a color sign and a shape or size sign, so every shape must match both, then finds the missing signs for shapes that are already sorted, which shows classifying by two attributes at the same time and naming the rule."
+  },
+  "problems": [
+    {
+      "params": {
+        "cols": [
+          {
+            "key": "color",
+            "val": "red"
+          },
+          {
+            "key": "color",
+            "val": "blue"
+          }
+        ],
+        "rows": [
+          {
+            "key": "shape",
+            "val": "circle"
+          },
+          {
+            "key": "shape",
+            "val": "square"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "color": "blue",
+            "shape": "circle"
+          },
+          {
+            "id": "b",
+            "color": "red",
+            "shape": "square"
+          },
+          {
+            "id": "c",
+            "color": "red",
+            "shape": "circle"
+          },
+          {
+            "id": "d",
+            "color": "blue",
+            "shape": "square"
+          }
+        ]
+      },
+      "ask": "Put each shape in the box where both signs match.",
+      "goal": "Each shape is in the one box where its color and its shape both match the signs.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-2-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-1-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cols": [
+          {
+            "key": "color",
+            "val": "yellow"
+          },
+          {
+            "key": "color",
+            "val": "green"
+          }
+        ],
+        "rows": [
+          {
+            "key": "shape",
+            "val": "triangle"
+          },
+          {
+            "key": "shape",
+            "val": "circle"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "color": "green",
+            "shape": "triangle"
+          },
+          {
+            "id": "b",
+            "color": "yellow",
+            "shape": "circle"
+          },
+          {
+            "id": "c",
+            "color": "green",
+            "shape": "circle"
+          },
+          {
+            "id": "d",
+            "color": "yellow",
+            "shape": "triangle"
+          },
+          {
+            "id": "e",
+            "color": "green",
+            "shape": "triangle"
+          },
+          {
+            "id": "f",
+            "color": "yellow",
+            "shape": "circle"
+          }
+        ]
+      },
+      "ask": "Now sort these six shapes. Both signs must match.",
+      "goal": "All six shapes match their color sign and their shape sign.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#box-2-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#box-1-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cols": [
+          {
+            "key": "color",
+            "val": "blue"
+          },
+          {
+            "key": "color",
+            "val": "red"
+          }
+        ],
+        "rows": [
+          {
+            "key": "size",
+            "val": "small"
+          },
+          {
+            "key": "size",
+            "val": "big"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "color": "red",
+            "shape": "circle",
+            "size": "small"
+          },
+          {
+            "id": "b",
+            "color": "blue",
+            "shape": "square",
+            "size": "big"
+          },
+          {
+            "id": "c",
+            "color": "red",
+            "shape": "triangle",
+            "size": "big"
+          },
+          {
+            "id": "d",
+            "color": "blue",
+            "shape": "triangle",
+            "size": "small"
+          },
+          {
+            "id": "e",
+            "color": "red",
+            "shape": "square",
+            "size": "small"
+          },
+          {
+            "id": "f",
+            "color": "blue",
+            "shape": "circle",
+            "size": "big"
+          }
+        ]
+      },
+      "ask": "Look at the new signs. Sort the shapes by color and by size.",
+      "goal": "All six are sorted by color and size; their shape does not matter.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#box-2-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#box-1-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cols": [
+          {
+            "key": "color",
+            "val": "red"
+          },
+          {
+            "key": "color",
+            "val": "yellow"
+          }
+        ],
+        "rows": [
+          {
+            "key": "shape",
+            "val": "square"
+          },
+          {
+            "key": "shape",
+            "val": "circle"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "color": "red",
+            "shape": "square",
+            "size": "big"
+          },
+          {
+            "id": "b",
+            "color": "red",
+            "shape": "square",
+            "size": "small"
+          },
+          {
+            "id": "c",
+            "color": "yellow",
+            "shape": "square",
+            "size": "big"
+          },
+          {
+            "id": "d",
+            "color": "red",
+            "shape": "circle",
+            "size": "small"
+          },
+          {
+            "id": "e",
+            "color": "yellow",
+            "shape": "circle",
+            "size": "big"
+          },
+          {
+            "id": "f",
+            "color": "yellow",
+            "shape": "circle",
+            "size": "small"
+          }
+        ],
+        "blank": true,
+        "signs": [
+          {
+            "id": "sign-round",
+            "key": "shape",
+            "val": "circle"
+          },
+          {
+            "id": "sign-yellow",
+            "key": "color",
+            "val": "yellow"
+          },
+          {
+            "id": "sign-big",
+            "key": "size",
+            "val": "big"
+          },
+          {
+            "id": "sign-red",
+            "key": "color",
+            "val": "red"
+          },
+          {
+            "id": "sign-square",
+            "key": "shape",
+            "val": "square"
+          },
+          {
+            "id": "sign-small",
+            "key": "size",
+            "val": "small"
+          }
+        ]
+      },
+      "ask": "These shapes are sorted already. Find the four signs that fit.",
+      "goal": "The signs over the columns are red and yellow, and beside the rows square and round.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sign-red",
+          "to": "#top-1"
+        },
+        {
+          "do": "drag",
+          "target": "#sign-yellow",
+          "to": "#top-2"
+        },
+        {
+          "do": "drag",
+          "target": "#sign-square",
+          "to": "#side-1"
+        },
+        {
+          "do": "drag",
+          "target": "#sign-round",
+          "to": "#side-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sign-red",
+          "to": "#top-1"
+        },
+        {
+          "do": "drag",
+          "target": "#sign-yellow",
+          "to": "#top-2"
+        },
+        {
+          "do": "drag",
+          "target": "#sign-big",
+          "to": "#side-1"
+        },
+        {
+          "do": "drag",
+          "target": "#sign-small",
+          "to": "#side-2"
+        }
+      ]
+    }
+  ]
+}
