@@ -27,6 +27,7 @@ export const TUTOR_HIDES: Readonly<Record<string, readonly string[]>> = {
   'my-day-strip': ['belongsUnder'],
   'sticker-chart': ['fruitStillInPile', 'fruitInCrate'],
   'ten-and-some': ['numberCard'],
+  'vote-graph-questions': ['columns'],
   'who-has-more': ['leftTeddyHas', 'rightTeddyHas'],
   // Preschool and kindergarten: nothing to hide, and the guess hid a fact the tutor needs.
   'chick-pen': [],

@@ -4,6 +4,7 @@
 // awning colours go by position, and every place has one big and one small picture.
 // The child taps every service; a tapped place gets a cyan outline (their own mark) and a second tap takes it off.
 // Goal: exactly the services are picked. The said answer is how many services the street has.
+// params.find 'goods': the child taps every good instead, and says how many goods.
 // Params: places (6 or 7 kinds from KINDS, top row first; 6 = 3 + 3, 7 = 4 + 3).
 function Display({ params, lumina }) {
   const KINDS = {
@@ -36,18 +37,20 @@ function Display({ params, lumina }) {
 
   const services = list.filter(k => !KINDS[k].good).length;
   const goods = n - services;
+  const findGoods = params.find === 'goods';
 
   // The said answer: how many services. Same whatever the child taps.
   useEffect(() => {
+    const want = findGoods ? goods : services;
     const misrules = [
-      { says: goods, because: 'thinks only things you can hold are bought, so counts the goods' },
+      findGoods ? { says: services, because: 'counts the workers doing jobs, not the things to take home' } : { says: goods, because: 'thinks only things you can hold are bought, so counts the goods' },
       { says: n, because: 'counts every shop on the street, goods and services alike' },
-    ].filter((m, i, a) => m.says !== services && a.findIndex(x => x.says === m.says) === i);
-    lumina.answer(services, misrules);
+    ].filter((m, i, a) => m.says !== want && a.findIndex(x => x.says === m.says) === i);
+    lumina.answer(want, misrules);
   }, []);
 
   const [picked, setPicked] = useState(() => list.map(() => false));
-  const met = list.every((k, i) => picked[i] === !KINDS[k].good);
+  const met = list.every((k, i) => picked[i] === (findGoods ? KINDS[k].good : !KINDS[k].good));
 
   const whereOf = i => {
     const top = i < topCount;

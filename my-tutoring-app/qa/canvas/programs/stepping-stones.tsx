@@ -3,9 +3,12 @@ function Display({ params, lumina }) {
   // some stones missing. Loose numbered stones lie on the bank. The child drops a loose stone into each gap.
   // params.row: the numerals in walking order (ascending or descending). params.gaps: positions (from 0) that start
   // empty. params.bank: the numerals of the loose stones, in the order they lie on the bank.
+  // params.wrong: { position: numeral } stones that sit in the row with the wrong numeral on them, drawn like every other
+  //   stone. A loose stone dropped on one covers it; the child finds which stone is wrong.
   // Nothing shows whether a stone is the right one: the lesson's Check does that.
   const row = (Array.isArray(params.row) && params.row.length ? params.row : [1, 2, 3, 4, 5]).map(Number).slice(0, 11);
-  const gaps = (Array.isArray(params.gaps) ? params.gaps : [3]).map(Number).filter(i => i >= 0 && i < row.length);
+  const wrong = params.wrong && typeof params.wrong === 'object' ? Object.fromEntries(Object.entries(params.wrong).map(([k, v]) => [Number(k), Number(v)]).filter(([k]) => k >= 0 && k < row.length)) : {};
+  const gaps = [...(Array.isArray(params.gaps) ? params.gaps : Object.keys(wrong).length ? [] : [3]).map(Number), ...Object.keys(wrong).map(Number)].filter(i => i >= 0 && i < row.length);
   const bank = (Array.isArray(params.bank) && params.bank.length ? params.bank : [row[gaps[0]] ?? 4, 2, 6]).map(Number).slice(0, 6);
 
   const [put, setPut] = useState({}); // gap position -> bank index
@@ -30,7 +33,7 @@ function Display({ params, lumina }) {
     lumina.goal(goalMet);
     const onRow = new Set(Object.values(put));
     lumina.scene({
-      stonesInWalkingOrder: row.map((n, i) => (gaps.includes(i) ? (put[i] !== undefined ? String(bank[put[i]]) : 'empty') : String(n))).join(', '),
+      stonesInWalkingOrder: row.map((n, i) => (gaps.includes(i) ? (put[i] !== undefined ? String(bank[put[i]]) : wrong[i] !== undefined ? String(wrong[i]) : 'empty') : String(n))).join(', '),
       looseStonesOnBank: bank.filter((_, k) => !onRow.has(k)).join(', ') || 'none',
       frogStarts: 'left bank, walks right',
     });
@@ -78,6 +81,10 @@ function Display({ params, lumina }) {
     if (!gaps.includes(i)) return <g key={i} id={'stone-' + i}>{stone(x, SY, row[i])}</g>;
     const k = put[i];
     const held = drag && drag.from === i;
+    if (wrong[i] !== undefined) return <g key={i}>
+      <g id={'gap-' + i}>{k === undefined || held ? stone(x, SY, wrong[i]) : null}</g>
+      {k !== undefined && grabbable('placed-' + i, { k, from: i }, held ? drag.x : x, held ? drag.y : SY, bank[k])}
+    </g>;
     return <g key={i}>
       <ellipse id={'gap-' + i} cx={x} cy={SY} rx={RX} ry={R - 2} fill="#0b3a5c" stroke="#7dd3fc" strokeWidth="2.5" strokeDasharray="6 5" />
       {k !== undefined && grabbable('placed-' + i, { k, from: i }, held ? drag.x : x, held ? drag.y : SY, bank[k])}

@@ -5,22 +5,29 @@ function Display({ params, lumina }) {
   // params.length: how many knots the string has. params.gaps: the knot numbers (from 0) that start empty.
   // params.copy: true draws a full model string above and leaves every knot of the work string empty.
   // params.bowl: the colours in the bowl.
+  // A bead name can also give a shape and a size: 'red-square', 'blue-triangle', 'big-green', 'small-yellow-square'.
+  // params.make: every knot starts empty, with no model, and the child makes their own pattern whose part that repeats
+  //   is params.make beads long (2 for AB, 3 for ABC), with that many different beads; any such string meets the goal.
   const HEX = { red: '#ef4444', blue: '#3b82f6', green: '#22c55e', yellow: '#facc15' };
-  const core = (Array.isArray(params.core) && params.core.length ? params.core : ['red', 'blue']).filter(c => HEX[c]);
+  const look = name => { const w = String(name).split('-'); const colour = w.find(x => HEX[x]); if (!colour) return null; return { hex: HEX[colour], shape: w.includes('square') ? 'square' : w.includes('triangle') ? 'triangle' : 'circle', size: w.includes('small') ? 0.62 : 1 }; };
+  const make = [2, 3].includes(Number(params.make)) ? Number(params.make) : 0;
+  const core = (Array.isArray(params.core) && params.core.length ? params.core : ['red', 'blue']).filter(c => look(c));
   const length = Math.max(3, Math.min(8, Number(params.length) || 6));
   const copy = params.copy === true;
   const want = Array.from({ length }, (_, i) => core[i % core.length]);
-  const gaps = copy ? want.map((_, i) => i) : (Array.isArray(params.gaps) ? params.gaps : [length - 1]).filter(i => i >= 0 && i < length);
-  const bowl = (Array.isArray(params.bowl) ? params.bowl : ['red', 'blue', 'green']).filter(c => HEX[c]);
+  const gaps = copy || make ? want.map((_, i) => i) : (Array.isArray(params.gaps) ? params.gaps : [length - 1]).filter(i => i >= 0 && i < length);
+  const bowl = (Array.isArray(params.bowl) ? params.bowl : ['red', 'blue', 'green']).filter(c => look(c));
 
   const [put, setPut] = useState({}); // knot number -> colour threaded by the child
   const [drag, setDrag] = useState(null);
   const svgRef = useRef(null);
 
-  const goalMet = gaps.every(i => put[i] === want[i]);
+  // A made pattern: every knot filled, the first `make` beads all different, and each bead the same as the one `make` before it.
+  const madeOk = make > 0 && gaps.every(i => put[i]) && new Set(gaps.slice(0, make).map(i => put[i])).size === make && gaps.every(i => i < make || put[i] === put[i - make]);
+  const goalMet = make ? madeOk : gaps.every(i => put[i] === want[i]);
 
   useEffect(() => {
-    if (!copy && gaps.length === 1) {
+    if (!copy && !make && gaps.length === 1) {
       const g = gaps[0], beside = want[g > 0 ? g - 1 : g + 1];
       lumina.answer(want[g], beside !== want[g] ? [{ says: beside, because: 'copied the bead next to the empty knot' }] : []);
     }
@@ -28,6 +35,7 @@ function Display({ params, lumina }) {
   useEffect(() => {
     lumina.goal(goalMet);
     const row = want.map((c, i) => (gaps.includes(i) ? put[i] || 'empty' : c));
+    if (make) { lumina.scene({ string: row.join(', '), bowl: bowl.join(', '), task: `make your own pattern whose repeating part is ${make} beads` }); return; }
     lumina.scene(copy
       ? { topString: want.join(', '), bottomString: row.join(', '), bowl: bowl.join(', ') }
       : { string: row.join(', '), bowl: bowl.join(', ') });
@@ -48,11 +56,13 @@ function Display({ params, lumina }) {
     setPut(m => { const n = { ...m }; if (d.from !== undefined) delete n[d.from]; if (near !== undefined) n[near] = d.colour; return n; });
   };
 
-  const bead = (x, y, colour, r) => <g>
+  const bead = (x, y, colour, r0) => { const L = look(colour), r = r0 * L.size; return <g>
     <ellipse cx={x + 4} cy={y + r * 0.5} rx={r} ry={r * 0.72} fill="#000" opacity="0.38" style={{ pointerEvents: 'none' }} />
-    <circle cx={x} cy={y} r={r} fill={HEX[colour]} /><circle cx={x} cy={y} r={r} fill={Art.fill.sheen} style={{ pointerEvents: 'none' }} /><circle cx={x} cy={y} r={r - 1.2} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.8" style={{ pointerEvents: 'none' }} />
-    {[-1, 1].map(k => <ellipse key={k} cx={x + k * (r - 3)} cy={y} rx="2.6" ry="6" fill="#1a1208" fillOpacity="0.75" style={{ pointerEvents: 'none' }} />)}
-  </g>;
+    {L.shape === 'circle' ? <g><circle cx={x} cy={y} r={r} fill={L.hex} /><circle cx={x} cy={y} r={r} fill={Art.fill.sheen} style={{ pointerEvents: 'none' }} /><circle cx={x} cy={y} r={r - 1.2} fill="none" stroke="#fff" strokeOpacity="0.45" strokeWidth="1.8" style={{ pointerEvents: 'none' }} /></g>
+      : L.shape === 'square' ? <g><rect x={x - r * 0.9} y={y - r * 0.9} width={r * 1.8} height={r * 1.8} rx="4" fill={L.hex} /><rect x={x - r * 0.9} y={y - r * 0.9} width={r * 1.8} height={r * 1.8} rx="4" fill={Art.fill.sheen} stroke="#fff" strokeOpacity="0.45" strokeWidth="1.8" style={{ pointerEvents: 'none' }} /></g>
+      : <g><path d={`M ${x} ${y - r * 1.05} L ${x + r * 1.05} ${y + r * 0.8} L ${x - r * 1.05} ${y + r * 0.8} Z`} fill={L.hex} strokeLinejoin="round" /><path d={`M ${x} ${y - r * 1.05} L ${x + r * 1.05} ${y + r * 0.8} L ${x - r * 1.05} ${y + r * 0.8} Z`} fill={Art.fill.sheen} stroke="#fff" strokeOpacity="0.45" strokeWidth="1.8" strokeLinejoin="round" style={{ pointerEvents: 'none' }} /></g>}
+    {[-1, 1].map(k => <ellipse key={k} cx={x + k * (r - 3)} cy={y + (L.shape === 'triangle' ? r * 0.3 : 0)} rx="2.6" ry="6" fill="#1a1208" fillOpacity="0.75" style={{ pointerEvents: 'none' }} />)}
+  </g>; };
   // A twisted cotton cord with a knot at each end, lying on the table.
   const cord = y => <g strokeLinecap="round" style={{ pointerEvents: 'none' }}><path d={`M ${kx(0) - 48} ${y + 5} H ${kx(length - 1) + 54}`} stroke="#000" strokeOpacity="0.4" strokeWidth="6" /><path d={`M ${kx(0) - 50} ${y} H ${kx(length - 1) + 50}`} stroke="#e3cfa4" strokeWidth="6" /><path d={`M ${kx(0) - 50} ${y} H ${kx(length - 1) + 50}`} stroke="#8f7443" strokeWidth="6" strokeDasharray="2 7" strokeLinecap="butt" />{[kx(0) - 50, kx(length - 1) + 50].map(x => <circle key={x} cx={x} cy={y} r="6.5" fill="#e3cfa4" stroke="#8f7443" strokeWidth="1.5" />)}</g>;
   const grabbable = (id, what, body) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(what, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>{body}</g>;

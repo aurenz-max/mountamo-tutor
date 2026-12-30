@@ -1,0 +1,337 @@
+{
+  "id": "order-to-ten",
+  "title": "Order to Ten",
+  "request": {
+    "topic": "Ordering numbers to 10",
+    "grade": "kindergarten",
+    "objective": "Order three or more numbers up to 10 that are not next to each other, from least to greatest and from greatest to least."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on number-train's program)",
+  "program": "../../programs/number-train.tsx",
+  "polish": [
+    "One new idea for kindergarten: numbers to 10 that skip, in both directions. Ordering 1-5 one after another was taught by number-train (preschool).",
+    "Shares number-train's program (qa/canvas/programs/number-train.tsx) with no change to it; its play days are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "bigger numbers come later",
+    "summary": "The child couples numbered train cars that skip numbers (such as 1, 3, 6, 8, 10) in order from smallest to biggest, and from biggest to smallest, and leaves out a car that does not belong, which shows ordering three or more numbers up to 10."
+  },
+  "problems": [
+    {
+      "params": {
+        "order": [
+          2,
+          4,
+          5,
+          7,
+          9
+        ],
+        "gaps": [
+          1,
+          2,
+          3
+        ],
+        "yard": [
+          7,
+          4,
+          5
+        ]
+      },
+      "ask": "The numbers on this train skip some. Put the cars on from smallest to biggest.",
+      "goal": "Places 2-4 hold 4, 5, 7.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          1,
+          3,
+          6,
+          8,
+          10
+        ],
+        "gaps": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yard": [
+          8,
+          1,
+          10,
+          3,
+          6
+        ]
+      },
+      "ask": "Make the whole train, smallest number by the engine and biggest at the end.",
+      "goal": "1, 3, 6, 8, 10 from the engine back.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-4",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-4",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          10,
+          8,
+          7,
+          4,
+          2
+        ],
+        "gaps": [
+          0,
+          1,
+          2,
+          3,
+          4
+        ],
+        "yard": [
+          4,
+          10,
+          2,
+          7,
+          8
+        ]
+      },
+      "ask": "This train goes from biggest to smallest. Make the whole train, biggest by the engine.",
+      "goal": "10, 8, 7, 4, 2 from the engine back.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#car-4",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-0"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-4",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    },
+    {
+      "params": {
+        "order": [
+          3,
+          5,
+          6,
+          9,
+          10
+        ],
+        "gaps": [
+          2,
+          3,
+          4
+        ],
+        "yard": [
+          10,
+          6,
+          8,
+          9
+        ]
+      },
+      "ask": "Three cars came off. Put the right ones back, smallest to biggest. One car does not belong.",
+      "goal": "Places 3-5 hold 6, 9, 10; the 8 stays in the yard.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-0",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#car-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#car-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#car-3",
+          "to": "#place-4"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
+    }
+  ]
+}

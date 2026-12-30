@@ -1,0 +1,259 @@
+{
+  "id": "clock-day",
+  "title": "A Day of Clocks",
+  "request": {
+    "topic": "Whole hours in the day",
+    "grade": "kindergarten",
+    "objective": "Set a clock to a whole hour said aloud, and put clocks showing whole-hour times of daily activities in the order of the day."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on clock-shop's program)",
+  "program": "../../programs/clock-shop.tsx",
+  "polish": [
+    "One new idea for kindergarten: whole hours tied to the day's activities, and a time heard, not read. Half hours stay in clock-shop (grade 1).",
+    "Shares clock-shop's program; new params heard, clock pic and what, up to five clocks sorted by the hour of the day, firstWord and lastWord. clock-shop's own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order",
+      "build"
+    ],
+    "mechanism": "daily activities happen at whole hours",
+    "summary": "The child turns a shop clock to a whole hour a customer says aloud (no time written), and hangs clocks showing breakfast, the school bus, school, lunch, play, dinner and bedtime at whole hours in the order of the day, which shows matching spoken hours to an analog clock and sequencing daily activities by their times."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "set",
+        "hour": 4,
+        "minute": 0,
+        "start": {
+          "hour": 10,
+          "minute": 0
+        },
+        "heard": true
+      },
+      "ask": "A customer says: please set my clock to four o'clock.",
+      "goal": "The clock shows 4:00.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "set",
+        "hour": 9,
+        "minute": 0,
+        "start": {
+          "hour": 2,
+          "minute": 0
+        },
+        "heard": true
+      },
+      "ask": "Set this clock to nine o'clock.",
+      "goal": "The clock shows 9:00.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-18"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "order",
+        "clocks": [
+          {
+            "hour": 12,
+            "minute": 0,
+            "pic": "🥪",
+            "what": "lunch"
+          },
+          {
+            "hour": 7,
+            "minute": 0,
+            "pic": "🥣",
+            "what": "breakfast"
+          },
+          {
+            "hour": 15,
+            "minute": 0,
+            "pic": "🛝",
+            "what": "play outside"
+          },
+          {
+            "hour": 9,
+            "minute": 0,
+            "pic": "🏫",
+            "what": "school starts"
+          }
+        ],
+        "firstWord": "morning",
+        "lastWord": "afternoon"
+      },
+      "ask": "Hang the clocks in the order these things happen in a day, first thing first.",
+      "goal": "Hooks: breakfast 7:00, school 9:00, lunch 12:00, play 3:00.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#clock-1",
+          "to": "#hook-0"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-3",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-0",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-2",
+          "to": "#hook-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#clock-0",
+          "to": "#hook-0"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-2",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-1",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-3",
+          "to": "#hook-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "order",
+        "clocks": [
+          {
+            "hour": 20,
+            "minute": 0,
+            "pic": "🛏️",
+            "what": "bedtime"
+          },
+          {
+            "hour": 12,
+            "minute": 0,
+            "pic": "🥪",
+            "what": "lunch"
+          },
+          {
+            "hour": 7,
+            "minute": 0,
+            "pic": "🥣",
+            "what": "breakfast"
+          },
+          {
+            "hour": 18,
+            "minute": 0,
+            "pic": "🍽️",
+            "what": "dinner"
+          },
+          {
+            "hour": 8,
+            "minute": 0,
+            "pic": "🚌",
+            "what": "the school bus"
+          }
+        ],
+        "firstWord": "morning",
+        "lastWord": "night"
+      },
+      "ask": "Hang the five clocks in the order of the day, from breakfast to bedtime.",
+      "goal": "Hooks: breakfast 7:00, bus 8:00, lunch 12:00, dinner 6:00, bedtime 8:00 (the bus and bedtime clocks look the same).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#clock-2",
+          "to": "#hook-0"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-4",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-1",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-3",
+          "to": "#hook-3"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-0",
+          "to": "#hook-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#clock-1",
+          "to": "#hook-0"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-3",
+          "to": "#hook-1"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-2",
+          "to": "#hook-2"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-0",
+          "to": "#hook-3"
+        },
+        {
+          "do": "drag",
+          "target": "#clock-4",
+          "to": "#hook-4"
+        }
+      ]
+    }
+  ]
+}

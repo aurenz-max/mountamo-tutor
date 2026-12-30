@@ -5,8 +5,15 @@ function Display({ params, lumina }) {
   // params.kinds: the fruit of each chart row, top first. params.pile: the fruits, in pile order.
   // params.big: fruits drawn large. params.inCrate: true starts every fruit in the crate.
   // params.stickers: { row: [square, ...] } stickers already on the chart.
+  // params.fill 'crate' turns the task round: the chart is already made (params.stickers, which cannot be changed) and
+  //   the child taps fruit from the pile into the crate until the crate holds what the chart shows. params.most then
+  //   asks for one more tap: the kind the chart shows the most of (its picture at the start of the row).
+  // params.names: { emoji: name } for things that are not fruit (an umbrella, sunglasses).
   // Nothing shows whether the chart is right: the lesson's Check does that.
-  const NAME = { '🍎': 'apple', '🍌': 'banana', '🍇': 'grapes', '🍐': 'pear', '🍊': 'orange', '🍉': 'watermelon', '🍓': 'strawberry', '🍋': 'lemon' };
+  const NAME = { '🍎': 'apple', '🍌': 'banana', '🍇': 'grapes', '🍐': 'pear', '🍊': 'orange', '🍉': 'watermelon', '🍓': 'strawberry', '🍋': 'lemon',
+    ...(params.names && typeof params.names === 'object' ? params.names : {}) };
+  const toCrate = params.fill === 'crate';
+  const askMost = params.most === true;
   const kinds = (Array.isArray(params.kinds) && params.kinds.length ? params.kinds : ['🍎', '🍌']).slice(0, 3);
   const pile = (Array.isArray(params.pile) && params.pile.length ? params.pile : ['🍎', '🍎', '🍌']).slice(0, 10);
   const big = Array.isArray(params.big) ? params.big : [];
@@ -16,10 +23,17 @@ function Display({ params, lumina }) {
 
   const [crate, setCrate] = useState(() => (params.inCrate === true ? pile.map((_, i) => i) : [])); // pile indices in the crate, in the order moved
   const [stuck, setStuck] = useState(start); // 'row-square' -> true
+  const [most, setMost] = useState(null); // the row tapped as having the most (params.most)
 
   const want = kinds.map(k => pile.filter(f => f === k).length);
   const rowSquares = r => Array.from({ length: SQUARES }, (_, j) => j).filter(j => stuck[r + '-' + j]);
-  const goalMet = kinds.every((_, r) => { const s = rowSquares(r); return s.length === want[r] && s.every((j, k) => j === k); });
+  const chartCount = kinds.map((_, r) => rowSquares(r).length);
+  const crateCount = kinds.map(k => crate.filter(i => pile[i] === k).length);
+  const top = Math.max(...chartCount), mostRow = chartCount.indexOf(top);
+  const built = toCrate
+    ? kinds.every((_, r) => crateCount[r] === chartCount[r]) && crate.every(i => kinds.includes(pile[i]))
+    : kinds.every((_, r) => { const s = rowSquares(r); return s.length === want[r] && s.every((j, k) => j === k); });
+  const goalMet = built && (!askMost || most === mostRow);
 
   useEffect(() => {
     lumina.goal(goalMet);
@@ -30,11 +44,13 @@ function Display({ params, lumina }) {
       fruitStillInPile: left.length ? tally(left) : 'none',
       fruitInCrate: crate.length ? tally(crate.map(i => pile[i])) : 'none',
       chartRows: kinds.map((k, r) => `${NAME[k] || k}: stickers on squares ${rowSquares(r).map(j => j + 1).join(', ') || 'none'} of ${SQUARES}`).join('; '),
+      ...(toCrate ? { task: 'fill the crate to match the chart (the chart cannot be changed)' } : {}),
+      ...(askMost ? { rowTappedAsMost: most === null ? 'none' : (NAME[kinds[most]] || kinds[most]) } : {}),
     });
-  }, [crate, stuck, goalMet]);
+  }, [crate, stuck, most, goalMet]);
 
   const toggleFruit = i => setCrate(c => (c.includes(i) ? c.filter(x => x !== i) : [...c, i]));
-  const toggleSquare = (r, j) => setStuck(s => { const n = { ...s }; if (n[r + '-' + j]) delete n[r + '-' + j]; else n[r + '-' + j] = true; return n; });
+  const toggleSquare = (r, j) => !toCrate && setStuck(s => { const n = { ...s }; if (n[r + '-' + j]) delete n[r + '-' + j]; else n[r + '-' + j] = true; return n; });
 
   const W = 680, H = 360;
   const PILE = { x: 20, y: 20, w: 250, h: 180 }, CRATE = { x: 20, y: 216, w: 250, h: 124 };
@@ -54,7 +70,7 @@ function Display({ params, lumina }) {
   };
 
   return (
-    <Panel title="Sticker Chart" caption="Tap a fruit to put it in the crate. Tap a square to press a sticker on it, tap again to peel it off.">
+    <Panel title="Sticker Chart" caption={toCrate ? 'Tap ' + (params.names ? 'a thing' : 'a fruit') + ' to put it in the crate, tap it again to take it out.' + (askMost ? ' Tap a picture at the start of a row to choose it.' : '') : 'Tap ' + (params.names ? 'a thing' : 'a fruit') + ' to put it in the crate. Tap a square to press a sticker on it, tap again to peel it off.' + (askMost ? ' Tap a picture at the start of a row to choose it.' : '')}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect x="0" y="0" width={W} height={H} fill="#0f172a" /><Art.Defs />
         <ellipse cx={PILE.x + PILE.w / 2} cy={PILE.y + PILE.h - 12} rx={PILE.w / 2 - 6} ry="16" fill="#1e293b" stroke="#475569" />
@@ -64,7 +80,10 @@ function Display({ params, lumina }) {
         <text x={CRATE.x + CRATE.w - 10} y={CRATE.y + CRATE.h - 10} textAnchor="end" fontSize="15" fill="#fde68a">crate</text>
         <rect x={CH.x - 12} y={CH.y - 24} width={W - CH.x - 8} height={kinds.length * ROW + 34} rx="14" fill="#1e293b" stroke="#475569" strokeWidth="2" />
         {kinds.map((k, r) => <g key={'row' + r}>
-          <Drawn x={CH.x + 24} y={CH.y + r * ROW + SQ / 2 + 4} textAnchor="middle" dominantBaseline="middle" fontSize="38" lift>{k}</Drawn>
+          <g id={'kind-' + r} onClick={() => askMost && setMost(m => (m === r ? null : r))} style={{ cursor: askMost ? 'pointer' : 'default' }}>
+            {askMost && <circle cx={CH.x + 24} cy={CH.y + r * ROW + SQ / 2 + 2} r="27" fill={most === r ? '#334155' : 'transparent'} stroke={most === r ? '#e2e8f0' : '#475569'} strokeWidth={most === r ? 4 : 2} />}
+            <Drawn x={CH.x + 24} y={CH.y + r * ROW + SQ / 2 + 4} textAnchor="middle" dominantBaseline="middle" fontSize="38" lift>{k}</Drawn>
+          </g>
           {Array.from({ length: SQUARES }, (_, j) => {
             const x = CH.x + 58 + j * (SQ + 2), y = CH.y + r * ROW + 4;
             const on = stuck[r + '-' + j];

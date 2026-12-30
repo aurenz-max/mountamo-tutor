@@ -7,7 +7,7 @@
     "objective": "Put things in a long-ago scene, a today scene or a shelf for both, and pair each old thing with the new thing that does the same job, which shows how daily life changed and what stayed the same. (SS004-02-D, SS004-04-B)"
   },
   "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry then-and-now",
-  "program": "program.tsx",
+  "program": "../../programs/then-and-now.tsx",
   "polish": [
     "Written by Claude Code (no model call) from the hopper entry.",
     "The two scenes are columns of places; each row across is one job, drawn only as a dotted line joining the two places, so pairing is putting two cards on one line.",

@@ -1,0 +1,793 @@
+{
+  "id": "teen-split",
+  "title": "Ten and Some More",
+  "request": {
+    "topic": "Teen numbers as ten and some ones",
+    "grade": "kindergarten",
+    "objective": "Break a set of 16 to 19 apart into ten ones in a ten frame and some further ones, and say the number."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on ten-and-some's program)",
+  "program": "../../programs/ten-and-some.tsx",
+  "polish": [
+    "One new idea: split a given heap of 16-19 (no card to build). Building a teen number from a card was taught by ten-and-some.",
+    "Shares ten-and-some's program (qa/canvas/programs/ten-and-some.tsx) with no change to it."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "place"
+    ],
+    "mechanism": "a teen number is ten and some ones",
+    "summary": "The child breaks a heap of 16, 17, 18 or 19 counters apart into ten in a ten frame and the rest loose beside it, with no card to build from, and says how many in all, which shows decomposing numbers 16 to 19 into ten ones and some further ones."
+  },
+  "problems": [
+    {
+      "params": {
+        "n": 16,
+        "card": 0,
+        "frames": 1,
+        "color": "red"
+      },
+      "ask": "Fill the frame with counters and put the rest beside it. How many counters are there in all?",
+      "goal": "The basket is empty, the frame holds ten and 6 lie beside it: 16 is ten and 6 more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 18,
+        "card": 0,
+        "frames": 1,
+        "color": "blue"
+      },
+      "ask": "Sort these counters: ten in the frame, the rest beside it. How many is that?",
+      "goal": "The basket is empty, the frame holds ten and 8 lie beside it: 18 is ten and 8 more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-16",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-17",
+          "to": "#mat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-16",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-17",
+          "to": "#mat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 19,
+        "card": 0,
+        "frames": 1,
+        "color": "green"
+      },
+      "ask": "Put ten counters in the frame and the others beside it. How many counters are there?",
+      "goal": "The basket is empty, the frame holds ten and 9 lie beside it: 19 is ten and 9 more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-16",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-17",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-18",
+          "to": "#mat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-16",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-17",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-18",
+          "to": "#mat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "n": 17,
+        "card": 0,
+        "frames": 1,
+        "color": "amber"
+      },
+      "ask": "Here are more counters. Make ten in the frame and put the extra ones beside it. How many in all?",
+      "goal": "The basket is empty, the frame holds ten and 7 lie beside it: 17 is ten and 7 more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-16",
+          "to": "#mat"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c-0",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-1",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-2",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-3",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-4",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-5",
+          "to": "#frame-0"
+        },
+        {
+          "do": "drag",
+          "target": "#c-6",
+          "to": "#frame-0",
+          "shot": "frame-full"
+        },
+        {
+          "do": "drag",
+          "target": "#c-7",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-8",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-9",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-10",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-11",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-12",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-13",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-14",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-15",
+          "to": "#mat"
+        },
+        {
+          "do": "drag",
+          "target": "#c-16",
+          "to": "#mat"
+        }
+      ]
+    }
+  ]
+}

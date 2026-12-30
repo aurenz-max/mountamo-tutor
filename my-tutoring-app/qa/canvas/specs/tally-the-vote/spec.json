@@ -1,0 +1,550 @@
+{
+  "id": "tally-the-vote",
+  "title": "Tally the Vote",
+  "request": {
+    "topic": "Tally marks and class surveys",
+    "grade": "kindergarten",
+    "objective": "Record a class survey with tally marks (every fifth across), guess the winner before the votes are seen and check the guess, and add your own vote to the data."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on class-vote's program)",
+  "program": "../../programs/class-vote.tsx",
+  "polish": [
+    "One new idea: a tally mark stands for one vote (and five crossed). Sorting votes and finding the most were taught by class-vote.",
+    "Shares class-vote's program; the new params are record 'tally', guessFirst and yourVote, and class-vote's own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "predict"
+    ],
+    "mechanism": "tally marks record each vote",
+    "summary": "The child records a class survey by turning every vote into a tally mark (every fifth crosses the four), guesses the winner before the votes are turned over and then checks it, and adds their own vote to the data before finding the most, which shows recording data with tally marks, predicting and verifying, and placing a personal choice on a class chart."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class voted for a snack. Each vote becomes one tally mark.",
+        "choices": [
+          {
+            "id": "apple",
+            "pic": "🍎",
+            "name": "apples"
+          },
+          {
+            "id": "grape",
+            "pic": "🍇",
+            "name": "grapes"
+          }
+        ],
+        "votes": [
+          "grape",
+          "grape",
+          "grape",
+          "apple",
+          "apple",
+          "apple",
+          "grape"
+        ],
+        "record": "tally"
+      },
+      "ask": "Make a tally mark for every snack vote. Then tap the star under the snack that won.",
+      "goal": "All 7 votes are tally marks (apples 3, grapes 4) and the star under grapes is tapped.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-grape",
+          "shot": "tallied"
+        },
+        {
+          "do": "click",
+          "target": "#pick-grape"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-grape"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-apple"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-grape"
+        },
+        {
+          "do": "click",
+          "target": "#pick-apple"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class voted on what to play at recess. Every fifth tally mark goes across the four before it.",
+        "choices": [
+          {
+            "id": "slide",
+            "pic": "🛝",
+            "name": "the slide"
+          },
+          {
+            "id": "kite",
+            "pic": "🪁",
+            "name": "kites"
+          },
+          {
+            "id": "sand",
+            "pic": "🏖️",
+            "name": "the sandbox"
+          }
+        ],
+        "votes": [
+          "kite",
+          "slide",
+          "sand",
+          "kite",
+          "slide",
+          "slide",
+          "sand",
+          "kite",
+          "slide",
+          "slide",
+          "slide"
+        ],
+        "record": "tally"
+      },
+      "ask": "Make a tally mark for every recess vote. Then tap the star under the one that won.",
+      "goal": "All 11 votes are tally marks (slide 6, one bundle of five and one more; kites 3; sandbox 2) and the star under the slide is tapped.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-kite"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-kite"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-kite"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-8",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-9",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-10",
+          "to": "#col-slide",
+          "shot": "tallied"
+        },
+        {
+          "do": "click",
+          "target": "#pick-slide"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-kite"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-kite"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-sand"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-kite"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-8",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-9",
+          "to": "#col-slide"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-10",
+          "to": "#col-slide"
+        },
+        {
+          "do": "click",
+          "target": "#pick-kite"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class is voting for a class pet. The votes are face down until you guess.",
+        "choices": [
+          {
+            "id": "cat",
+            "pic": "🐱",
+            "name": "cats"
+          },
+          {
+            "id": "dog",
+            "pic": "🐶",
+            "name": "dogs"
+          }
+        ],
+        "votes": [
+          "cat",
+          "cat",
+          "cat",
+          "dog",
+          "dog",
+          "dog",
+          "dog",
+          "dog"
+        ],
+        "guessFirst": true
+      },
+      "ask": "Guess which pet will win and tap its star. Then sort the votes and tap the star under the pet that really won.",
+      "goal": "A guess is tapped first (it is not judged), all 8 votes are in their columns (dogs 5, cats 3) and the star under dogs is tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-cat",
+          "shot": "guessed"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-dog",
+          "shot": "sorted"
+        },
+        {
+          "do": "click",
+          "target": "#pick-dog"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-dog"
+        },
+        {
+          "do": "click",
+          "target": "#pick-cat"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class is voting on what to plant: sunflowers or carrots. Your card is the one with the hand up.",
+        "choices": [
+          {
+            "id": "sun",
+            "pic": "🌻",
+            "name": "sunflowers"
+          },
+          {
+            "id": "carrot",
+            "pic": "🥕",
+            "name": "carrots"
+          }
+        ],
+        "votes": [
+          "carrot",
+          "carrot",
+          "carrot",
+          "sun",
+          "sun",
+          "sun"
+        ],
+        "yourVote": true,
+        "record": "tally"
+      },
+      "ask": "Put your own vote in, then a tally mark for every other vote. Tap the star under the one that won.",
+      "goal": "The child's own card and all 6 votes are tally marks, and the star under the choice the child's vote made win is tapped (3 and 3 before the child votes).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-carrot"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-carrot"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-carrot"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-sun",
+          "shot": "tallied"
+        },
+        {
+          "do": "click",
+          "target": "#pick-sun"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-carrot"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-carrot"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-carrot"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-sun"
+        },
+        {
+          "do": "click",
+          "target": "#pick-tie"
+        }
+      ]
+    }
+  ]
+}

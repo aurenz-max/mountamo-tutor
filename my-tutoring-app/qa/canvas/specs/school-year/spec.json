@@ -1,0 +1,357 @@
+{
+  "id": "school-year",
+  "title": "Our School Year",
+  "request": {
+    "topic": "A class timeline of the school year",
+    "grade": "kindergarten",
+    "objective": "Build a class timeline of monthly school events by putting each event in its month."
+  },
+  "from": "k-audit 2026-12-30 batch 2 (new problems on year-wheel's program)",
+  "program": "../../programs/year-wheel.tsx",
+  "polish": [
+    "One new idea: each event goes in its month, not only its season (a fourth item on an event). Months in order were taught by year-wheel.",
+    "Shares year-wheel's program; the new event item is the month number."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "order",
+      "place"
+    ],
+    "mechanism": "school events happen in their months",
+    "summary": "The child builds a class timeline by putting school events (first day of school, costume parade, leaf walk, winter break, valentine cards, class birthday party, planting the class garden, last day of school) in their months on a ring of the year, which shows constructing a timeline of monthly school events."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "events",
+        "shade": true,
+        "events": [
+          [
+            "🏫",
+            "first day of school",
+            "autumn",
+            8
+          ],
+          [
+            "🎃",
+            "costume parade",
+            "autumn",
+            9
+          ],
+          [
+            "⛄",
+            "winter break",
+            "winter",
+            11
+          ],
+          [
+            "🏖️",
+            "last day of school",
+            "summer",
+            5
+          ]
+        ]
+      },
+      "ask": "Make our class timeline. Put each school day in its month on the ring.",
+      "goal": "First day in September, costume parade in October, winter break in December, last day in June.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-8"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-11"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-9"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-8"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-11"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "events",
+        "shade": true,
+        "events": [
+          [
+            "🍂",
+            "leaf walk",
+            "autumn",
+            10
+          ],
+          [
+            "❤️",
+            "valentine cards",
+            "winter",
+            1
+          ],
+          [
+            "🌷",
+            "class garden",
+            "spring",
+            3
+          ],
+          [
+            "🎂",
+            "class birthday party",
+            "spring",
+            2
+          ]
+        ]
+      },
+      "ask": "More days from our school year. Put each one in its month.",
+      "goal": "Leaf walk in November, valentine cards in February, class birthday party in March, class garden in April.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-10"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-10"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "events",
+        "shade": true,
+        "events": [
+          [
+            "🏫",
+            "first day of school",
+            "autumn",
+            8
+          ],
+          [
+            "⛄",
+            "winter break",
+            "winter",
+            11
+          ],
+          [
+            "❤️",
+            "valentine cards",
+            "winter",
+            1
+          ],
+          [
+            "🌷",
+            "class garden",
+            "spring",
+            3
+          ],
+          [
+            "🏖️",
+            "last day of school",
+            "summer",
+            5
+          ]
+        ]
+      },
+      "ask": "Put the whole school year on the ring, from the first day of school to the last.",
+      "goal": "Five school days each in its month, September to June.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-8"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-11"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-0"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-11"
+        },
+        {
+          "do": "click",
+          "target": "#card-1"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-8"
+        },
+        {
+          "do": "click",
+          "target": "#card-2"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-3"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-3"
+        },
+        {
+          "do": "click",
+          "target": "#card-4"
+        },
+        {
+          "do": "click",
+          "target": "#wedge-5"
+        }
+      ]
+    }
+  ]
+}
