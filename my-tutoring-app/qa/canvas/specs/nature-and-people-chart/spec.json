@@ -1,0 +1,504 @@
+{
+  "id": "nature-and-people-chart",
+  "title": "The T-Chart",
+  "request": {
+    "topic": "Natural and human-made",
+    "grade": "kindergarten",
+    "objective": "Sort pictures into natural and human-made on a T-chart."
+  },
+  "from": "k-audit 2026-12-30, night build (SS003-03-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: two sides of a chart. The kinds were met in find-the-nature and find-what-people-made.",
+    "The hard cards mix the two: a volcano and a factory both smoke; a bird made the nest and people made the hut.",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a chart keeps two kinds apart",
+    "summary": "The child sorts pictures of a place into the two sides of a chart, from nature (a mountain, a tree, a wave) and made by people (a road, a house, a lighthouse), which shows sorting natural and human-made features on a T-chart."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "The T-Chart",
+        "places": [
+          {
+            "id": "nature",
+            "label": "Nature",
+            "say": "from nature",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌿",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "people",
+            "label": "People",
+            "say": "made by people",
+            "bg": "room",
+            "pics": [
+              [
+                "🔨",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "mountain",
+            "say": "a mountain",
+            "pics": [
+              [
+                "⛰️",
+                52,
+                44,
+                70
+              ]
+            ],
+            "fits": "nature"
+          },
+          {
+            "id": "house",
+            "say": "a house",
+            "pics": [
+              [
+                "🏠",
+                52,
+                44,
+                64
+              ]
+            ],
+            "fits": "people"
+          },
+          {
+            "id": "tree",
+            "say": "a tree",
+            "pics": [
+              [
+                "🌳",
+                52,
+                42,
+                66
+              ]
+            ],
+            "fits": "nature"
+          },
+          {
+            "id": "road",
+            "say": "a road",
+            "pics": [
+              [
+                "🛣️",
+                52,
+                44,
+                66
+              ]
+            ],
+            "fits": "people"
+          }
+        ]
+      },
+      "ask": "Fill the chart. Nature on one side, made by people on the other.",
+      "goal": "The mountain and tree are nature; the house and road are made by people.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mountain",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#road",
+          "to": "#in-people"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mountain",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#road",
+          "to": "#in-nature"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "The T-Chart",
+        "places": [
+          {
+            "id": "nature",
+            "label": "Nature",
+            "say": "from nature",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌿",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "people",
+            "label": "People",
+            "say": "made by people",
+            "bg": "room",
+            "pics": [
+              [
+                "🔨",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "light",
+            "say": "a lighthouse",
+            "pics": [
+              [
+                ":lighthouse",
+                52,
+                42,
+                68
+              ]
+            ],
+            "fits": "people"
+          },
+          {
+            "id": "wave",
+            "say": "a wave in the sea",
+            "pics": [
+              [
+                "🌊",
+                52,
+                44,
+                66
+              ]
+            ],
+            "fits": "nature"
+          },
+          {
+            "id": "shell",
+            "say": "a shell",
+            "pics": [
+              [
+                "🐚",
+                52,
+                48,
+                52
+              ]
+            ],
+            "fits": "nature"
+          },
+          {
+            "id": "boat",
+            "say": "a sailboat",
+            "pics": [
+              [
+                "⛵",
+                52,
+                40,
+                62
+              ]
+            ],
+            "fits": "people"
+          },
+          {
+            "id": "rock",
+            "say": "a rock",
+            "pics": [
+              [
+                "🪨",
+                52,
+                48,
+                58
+              ]
+            ],
+            "fits": "nature"
+          }
+        ]
+      },
+      "ask": "These are all by the sea. Which side of the chart?",
+      "goal": "The wave, shell and rock are nature; the lighthouse and boat are made by people.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#wave",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#shell",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#boat",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#rock",
+          "to": "#in-nature"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#wave",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#shell",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#boat",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#rock",
+          "to": "#in-nature"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "The T-Chart",
+        "places": [
+          {
+            "id": "nature",
+            "label": "Nature",
+            "say": "from nature",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌿",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "people",
+            "label": "People",
+            "say": "made by people",
+            "bg": "room",
+            "pics": [
+              [
+                "🔨",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "rain",
+            "say": "a rain cloud",
+            "pics": [
+              [
+                "🌧️",
+                52,
+                44,
+                64
+              ]
+            ],
+            "fits": "nature"
+          },
+          {
+            "id": "door",
+            "say": "a door",
+            "pics": [
+              [
+                "🚪",
+                52,
+                42,
+                64
+              ]
+            ],
+            "fits": "people"
+          },
+          {
+            "id": "volcano",
+            "say": "a volcano",
+            "pics": [
+              [
+                "🌋",
+                52,
+                44,
+                68
+              ]
+            ],
+            "fits": "nature"
+          },
+          {
+            "id": "factory",
+            "say": "a factory",
+            "pics": [
+              [
+                "🏭",
+                52,
+                44,
+                66
+              ]
+            ],
+            "fits": "people"
+          },
+          {
+            "id": "nest",
+            "say": "a nest a bird made",
+            "pics": [
+              [
+                "🪺",
+                52,
+                48,
+                56
+              ]
+            ],
+            "fits": "nature"
+          },
+          {
+            "id": "hut",
+            "say": "a hut",
+            "pics": [
+              [
+                "🛖",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "people"
+          }
+        ]
+      },
+      "ask": "Look closely. Did people make it, or not?",
+      "goal": "The rain cloud, volcano and nest are nature; the door, factory and hut are made by people.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#rain",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#volcano",
+          "to": "#in-nature",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#factory",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#nest",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#hut",
+          "to": "#in-people"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rain",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#volcano",
+          "to": "#in-nature"
+        },
+        {
+          "do": "drag",
+          "target": "#factory",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#nest",
+          "to": "#in-people"
+        },
+        {
+          "do": "drag",
+          "target": "#hut",
+          "to": "#in-people"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,274 @@
+{
+  "id": "how-many-sleeps",
+  "title": "How Many Sleeps?",
+  "request": {
+    "topic": "Days between two events",
+    "grade": "kindergarten",
+    "objective": "Count the number of days between two marked events on a calendar."
+  },
+  "from": "k-audit 2026-12-30, night build (TIME001-02-F)",
+  "program": "../../programs/class-calendar.tsx",
+  "polish": [
+    "One new idea: from one day to the next is one sleep. Counting nights settles what to do with the first and last day.",
+    "The miss lights one moon too many, for the night after the second event: the child who counts both days.",
+    "1 is inside a week, 2 crosses into the next week, 3 is longer."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count"
+    ],
+    "mechanism": "from one day to the next is one sleep",
+    "summary": "The child lights the moon for every night between two marked events on a calendar, counts them and puts the number in the box, which shows counting the days from one event to another."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "sleeps",
+        "first": 0,
+        "days": 30,
+        "from": 1,
+        "to": 7,
+        "marks": [
+          {
+            "pic": "🚌",
+            "name": "bus trip",
+            "day": 2
+          },
+          {
+            "pic": "🎂",
+            "name": "birthday",
+            "day": 5
+          }
+        ],
+        "cards": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "ask": "Light each night from the bus trip to the birthday. How many sleeps? Put in the number.",
+      "goal": "The 3 nights after the 2nd, 3rd and 4th are lit and 3 is in the box.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#night-2"
+        },
+        {
+          "do": "click",
+          "target": "#night-3"
+        },
+        {
+          "do": "click",
+          "target": "#night-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#night-2"
+        },
+        {
+          "do": "click",
+          "target": "#night-3"
+        },
+        {
+          "do": "click",
+          "target": "#night-4"
+        },
+        {
+          "do": "click",
+          "target": "#night-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "sleeps",
+        "first": 0,
+        "days": 30,
+        "from": 1,
+        "to": 14,
+        "marks": [
+          {
+            "pic": "🎈",
+            "name": "balloon day",
+            "day": 6
+          },
+          {
+            "pic": "🧺",
+            "name": "picnic",
+            "day": 10
+          }
+        ],
+        "cards": [
+          5,
+          3,
+          4,
+          6
+        ]
+      },
+      "ask": "How many sleeps from the balloon to the picnic? Light each night and put in the number.",
+      "goal": "The 4 nights after the 6th, 7th, 8th and 9th are lit and 4 is in the box.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#night-6"
+        },
+        {
+          "do": "click",
+          "target": "#night-7"
+        },
+        {
+          "do": "click",
+          "target": "#night-8"
+        },
+        {
+          "do": "click",
+          "target": "#night-9"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#night-6"
+        },
+        {
+          "do": "click",
+          "target": "#night-7"
+        },
+        {
+          "do": "click",
+          "target": "#night-8"
+        },
+        {
+          "do": "click",
+          "target": "#night-9"
+        },
+        {
+          "do": "click",
+          "target": "#night-10"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "sleeps",
+        "first": 4,
+        "days": 30,
+        "from": 4,
+        "to": 17,
+        "marks": [
+          {
+            "pic": "🎁",
+            "name": "gift",
+            "day": 7
+          },
+          {
+            "pic": "🥁",
+            "name": "music day",
+            "day": 13
+          }
+        ],
+        "cards": [
+          7,
+          5,
+          8,
+          6
+        ]
+      },
+      "ask": "Now from the gift to music day. Light each night. How many sleeps? Put in the number.",
+      "goal": "The 6 nights from the 7th to the 12th are lit and 6 is in the box.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#night-7"
+        },
+        {
+          "do": "click",
+          "target": "#night-8"
+        },
+        {
+          "do": "click",
+          "target": "#night-9"
+        },
+        {
+          "do": "click",
+          "target": "#night-10"
+        },
+        {
+          "do": "click",
+          "target": "#night-11"
+        },
+        {
+          "do": "click",
+          "target": "#night-12"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#night-7"
+        },
+        {
+          "do": "click",
+          "target": "#night-8"
+        },
+        {
+          "do": "click",
+          "target": "#night-9"
+        },
+        {
+          "do": "click",
+          "target": "#night-10"
+        },
+        {
+          "do": "click",
+          "target": "#night-11"
+        },
+        {
+          "do": "click",
+          "target": "#night-12"
+        },
+        {
+          "do": "click",
+          "target": "#night-13"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ]
+    }
+  ]
+}

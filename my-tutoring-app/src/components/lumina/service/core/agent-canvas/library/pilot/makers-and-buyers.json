@@ -1,0 +1,741 @@
+{
+ "id": "makers-and-buyers",
+ "title": "Makers and Buyers",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "a producer makes it, a consumer uses it",
+  "summary": "The child sorts people by what they are doing with a thing: making or growing it to sell (a farmer with corn, a baker with bread) or buying and using it (a girl eating bread, a boy with a new ball), which shows telling producers from consumers."
+ },
+ "request": {
+  "topic": "Producers and consumers",
+  "grade": "kindergarten",
+  "objective": "Sort producers and consumers."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Makers and Buyers",
+    "places": [
+     {
+      "id": "make",
+      "label": "Makes it",
+      "say": "makes it or grows it",
+      "pics": [
+       [
+        "🔨",
+        0,
+        46,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "buy",
+      "label": "Uses it",
+      "say": "buys it or uses it",
+      "pics": [
+       [
+        ":open-hands",
+        0,
+        46,
+        72
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "farmer",
+      "say": "a farmer growing corn",
+      "pics": [
+       [
+        "🧑‍🌾",
+        32,
+        44,
+        58
+       ],
+       [
+        "🌽",
+        78,
+        48,
+        40
+       ]
+      ],
+      "fits": "make"
+     },
+     {
+      "id": "eatcorn",
+      "say": "a girl eating corn at the table",
+      "pics": [
+       [
+        "👧🏽",
+        34,
+        44,
+        58
+       ],
+       [
+        "🍽️",
+        78,
+        58,
+        38
+       ],
+       [
+        "🌽",
+        78,
+        54,
+        24
+       ]
+      ],
+      "fits": "buy"
+     },
+     {
+      "id": "baker",
+      "say": "a baker making bread",
+      "pics": [
+       [
+        "👩‍🍳",
+        32,
+        44,
+        58
+       ],
+       [
+        "🍞",
+        78,
+        52,
+        38
+       ]
+      ],
+      "fits": "make"
+     },
+     {
+      "id": "buybread",
+      "say": "a man buying bread at the store",
+      "pics": [
+       [
+        "🧔",
+        28,
+        44,
+        54
+       ],
+       [
+        "🛒",
+        76,
+        50,
+        46
+       ],
+       [
+        "🍞",
+        78,
+        36,
+        22
+       ]
+      ],
+      "fits": "buy"
+     }
+    ]
+   },
+   "ask": "Who makes it or grows it? Who buys it or uses it?",
+   "goal": "The farmer and the baker make; the girl and the man buy and use.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#farmer",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#eatcorn",
+     "to": "#in-buy"
+    },
+    {
+     "do": "drag",
+     "target": "#baker",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#buybread",
+     "to": "#in-buy"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#farmer",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#eatcorn",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#baker",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#buybread",
+     "to": "#in-buy"
+    }
+   ],
+   "scene": {
+    "places": [
+     "makes it or grows it",
+     "buys it or uses it"
+    ],
+    "cards": [
+     "a farmer growing corn: not placed yet",
+     "a girl eating corn at the table: not placed yet",
+     "a baker making bread: not placed yet",
+     "a man buying bread at the store: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "makes it or grows it",
+     "buys it or uses it"
+    ],
+    "cards": [
+     "a farmer growing corn: in makes it or grows it",
+     "a girl eating corn at the table: in buys it or uses it",
+     "a baker making bread: in makes it or grows it",
+     "a man buying bread at the store: in buys it or uses it"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "makes it or grows it",
+     "buys it or uses it"
+    ],
+    "cards": [
+     "a farmer growing corn: in makes it or grows it",
+     "a girl eating corn at the table: in makes it or grows it",
+     "a baker making bread: in makes it or grows it",
+     "a man buying bread at the store: in buys it or uses it"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Makers and Buyers",
+    "places": [
+     {
+      "id": "make",
+      "label": "Makes it",
+      "say": "makes it or grows it",
+      "pics": [
+       [
+        "🔨",
+        0,
+        46,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "buy",
+      "label": "Uses it",
+      "say": "buys it or uses it",
+      "pics": [
+       [
+        ":open-hands",
+        0,
+        46,
+        72
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "build",
+      "say": "a worker building a chair",
+      "pics": [
+       [
+        "👷",
+        28,
+        44,
+        54
+       ],
+       [
+        "🪑",
+        78,
+        48,
+        44
+       ],
+       [
+        "🔨",
+        54,
+        26,
+        22
+       ]
+      ],
+      "fits": "make"
+     },
+     {
+      "id": "sit",
+      "say": "a boy sitting on his new chair",
+      "pics": [
+       [
+        ":child-on-chair",
+        52,
+        42,
+        52
+       ]
+      ],
+      "fits": "buy"
+     },
+     {
+      "id": "paint",
+      "say": "a painter painting a picture to sell",
+      "pics": [
+       [
+        "🧑‍🎨",
+        30,
+        44,
+        56
+       ],
+       [
+        "🖼️",
+        78,
+        42,
+        40
+       ]
+      ],
+      "fits": "make"
+     },
+     {
+      "id": "ball",
+      "say": "a boy paying for a ball",
+      "pics": [
+       [
+        "👦🏿",
+        28,
+        42,
+        54
+       ],
+       [
+        "🪙",
+        60,
+        60,
+        24
+       ],
+       [
+        "⚽",
+        84,
+        46,
+        32
+       ]
+      ],
+      "fits": "buy"
+     },
+     {
+      "id": "milk",
+      "say": "a child drinking milk",
+      "pics": [
+       [
+        "🧒🏻",
+        32,
+        44,
+        56
+       ],
+       [
+        "🥛",
+        78,
+        50,
+        38
+       ]
+      ],
+      "fits": "buy"
+     }
+    ]
+   },
+   "ask": "Look at what each person is doing. Making it, or using it?",
+   "goal": "The builder and painter make; the sitting boy, the ball buyer and the milk drinker use.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#build",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#sit",
+     "to": "#in-buy"
+    },
+    {
+     "do": "drag",
+     "target": "#paint",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#ball",
+     "to": "#in-buy"
+    },
+    {
+     "do": "drag",
+     "target": "#milk",
+     "to": "#in-buy"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#build",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#sit",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#paint",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#ball",
+     "to": "#in-buy"
+    },
+    {
+     "do": "drag",
+     "target": "#milk",
+     "to": "#in-buy"
+    }
+   ],
+   "scene": {
+    "places": [
+     "makes it or grows it",
+     "buys it or uses it"
+    ],
+    "cards": [
+     "a worker building a chair: not placed yet",
+     "a boy sitting on his new chair: not placed yet",
+     "a painter painting a picture to sell: not placed yet",
+     "a boy paying for a ball: not placed yet",
+     "a child drinking milk: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "makes it or grows it",
+     "buys it or uses it"
+    ],
+    "cards": [
+     "a worker building a chair: in makes it or grows it",
+     "a boy sitting on his new chair: in buys it or uses it",
+     "a painter painting a picture to sell: in makes it or grows it",
+     "a boy paying for a ball: in buys it or uses it",
+     "a child drinking milk: in buys it or uses it"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "makes it or grows it",
+     "buys it or uses it"
+    ],
+    "cards": [
+     "a worker building a chair: in makes it or grows it",
+     "a boy sitting on his new chair: in makes it or grows it",
+     "a painter painting a picture to sell: in makes it or grows it",
+     "a boy paying for a ball: in buys it or uses it",
+     "a child drinking milk: in buys it or uses it"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Makers and Buyers",
+    "places": [
+     {
+      "id": "make",
+      "label": "Makes it",
+      "say": "makes it or grows it",
+      "pics": [
+       [
+        "🔨",
+        0,
+        46,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "buy",
+      "label": "Uses it",
+      "say": "buys it or uses it",
+      "pics": [
+       [
+        ":open-hands",
+        0,
+        46,
+        72
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "apples",
+      "say": "a farmer picking apples to sell",
+      "pics": [
+       [
+        "🧑‍🌾",
+        30,
+        44,
+        56
+       ],
+       [
+        ":apple-crate",
+        78,
+        54,
+        44
+       ]
+      ],
+      "fits": "make"
+     },
+     {
+      "id": "bakerbuys",
+      "say": "a baker shopping for a coat",
+      "pics": [
+       [
+        "👩‍🍳",
+        24,
+        42,
+        48
+       ],
+       [
+        "🛒",
+        74,
+        54,
+        50
+       ],
+       [
+        "🧥",
+        76,
+        30,
+        30
+       ]
+      ],
+      "fits": "buy"
+     },
+     {
+      "id": "pie",
+      "say": "a man baking a pie to sell",
+      "pics": [
+       [
+        "🧔",
+        30,
+        44,
+        56
+       ],
+       [
+        "🥧",
+        80,
+        52,
+        40
+       ]
+      ],
+      "fits": "make"
+     },
+     {
+      "id": "farmershops",
+      "say": "a farmer shopping for shoes",
+      "pics": [
+       [
+        "🧑‍🌾",
+        24,
+        42,
+        48
+       ],
+       [
+        "🛒",
+        74,
+        54,
+        50
+       ],
+       [
+        "👟",
+        76,
+        28,
+        28
+       ]
+      ],
+      "fits": "buy"
+     },
+     {
+      "id": "gift",
+      "say": "a woman paying for a gift",
+      "pics": [
+       [
+        "👩",
+        26,
+        42,
+        52
+       ],
+       [
+        "🪙",
+        60,
+        60,
+        24
+       ],
+       [
+        "🎁",
+        84,
+        44,
+        34
+       ]
+      ],
+      "fits": "buy"
+     },
+     {
+      "id": "sew",
+      "say": "a woman sewing a dress to sell",
+      "pics": [
+       [
+        "👵",
+        28,
+        44,
+        54
+       ],
+       [
+        "👗",
+        80,
+        46,
+        42
+       ],
+       [
+        "🧵",
+        54,
+        68,
+        20
+       ]
+      ],
+      "fits": "make"
+     }
+    ]
+   },
+   "ask": "Careful! A baker can be a buyer too. Look at what each one is doing.",
+   "goal": "The apple picker, the pie maker and the sewer make; the others buy or use.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#apples",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#bakerbuys",
+     "to": "#in-buy"
+    },
+    {
+     "do": "drag",
+     "target": "#pie",
+     "to": "#in-make",
+     "shot": "half"
+    },
+    {
+     "do": "drag",
+     "target": "#farmershops",
+     "to": "#in-buy"
+    },
+    {
+     "do": "drag",
+     "target": "#gift",
+     "to": "#in-buy"
+    },
+    {
+     "do": "drag",
+     "target": "#sew",
+     "to": "#in-make"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#apples",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#bakerbuys",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#pie",
+     "to": "#in-make"
+    },
+    {
+     "do": "drag",
+     "target": "#farmershops",
+     "to": "#in-buy"
+    },
+    {
+     "do": "drag",
+     "target": "#gift",
+     "to": "#in-buy"
+    },
+    {
+     "do": "drag",
+     "target": "#sew",
+     "to": "#in-make"
+    }
+   ],
+   "scene": {
+    "places": [
+     "makes it or grows it",
+     "buys it or uses it"
+    ],
+    "cards": [
+     "a farmer picking apples to sell: not placed yet",
+     "a baker shopping for a coat: not placed yet",
+     "a man baking a pie to sell: not placed yet",
+     "a farmer shopping for shoes: not placed yet",
+     "a woman paying for a gift: not placed yet",
+     "a woman sewing a dress to sell: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "makes it or grows it",
+     "buys it or uses it"
+    ],
+    "cards": [
+     "a farmer picking apples to sell: in makes it or grows it",
+     "a baker shopping for a coat: in buys it or uses it",
+     "a man baking a pie to sell: in makes it or grows it",
+     "a farmer shopping for shoes: in buys it or uses it",
+     "a woman paying for a gift: in buys it or uses it",
+     "a woman sewing a dress to sell: in makes it or grows it"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "makes it or grows it",
+     "buys it or uses it"
+    ],
+    "cards": [
+     "a farmer picking apples to sell: in makes it or grows it",
+     "a baker shopping for a coat: in makes it or grows it",
+     "a man baking a pie to sell: in makes it or grows it",
+     "a farmer shopping for shoes: in buys it or uses it",
+     "a woman paying for a gift: in buys it or uses it",
+     "a woman sewing a dress to sell: in makes it or grows it"
+    ]
+   }
+  }
+ ]
+}
