@@ -88,12 +88,46 @@ catalog domains before deciding nothing fits.
 | A primitive mode whose task is the action and whose scoring is the evidence | `specialist` | none; record what was read |
 | A primitive with the right world and hands but no mode for this task | `add-mode` | `/add-eval-modes` |
 | A specialist has the action but a defect or a cap blocks this grade | `repair` | `/eval-test eval-fix` (also `EVAL_TRACKER.md`) |
-| A canvas spec with the same action | `canvas-existing` | `/canvas-primitive` (add problems) |
+| A canvas spec with the same action | `canvas-existing` | `/canvas-primitive` (a sibling spec on its program, step 3b) |
 | Nothing has the action and a child can do it with taps, drags and values | `canvas-new` | `/canvas-primitive` |
 | Nothing has the action and it meets a convergence signal (step 5) | `native` | step 5 decides the target |
 | The curriculum text does not say what the learner does | `ambiguous` | `/curriculum curriculum-author`, user decision |
 
 A topic match is not a fit. Record `routeWhy` with the file read and what it showed.
+
+Judging is reading, not generating: the curriculum text on one side, specs, programs and catalog files on the other,
+and Claude decides whether working the thing *is doing the skill at this grade*. For a whole grade, one subagent per
+subject is enough if each gets that rule in the same words; read their borderline calls yourself. No app API call is
+needed to route, and the result is the baseline the production canvas finder is calibrated against.
+
+For every canvas fit, also record `reachable`: can a lesson for this grade get the canvas today? Two things hide a
+canvas that teaches the skill: its grade tags leave this grade out, or its `serves` summary does not name the skill.
+
+## 3a. Unhide what already teaches
+
+Before ranking any build, fix the hidden fits found in step 3:
+
+- **Grade tag too narrow**, and the canvas's problems are at this grade: add the grade.
+- **Summary does not name the skill**: fix the spec's `serves` summary so the finder can see it.
+- **A partial fit whose problems are mostly above the grade**: do not retag. It needs easier problems (step 3b).
+
+Re-run `canvas-check` on every touched spec. This often moves the score before anything is built.
+
+## 3b. Reach a new skill through an existing canvas
+
+A lesson shows only the first problems of a canvas (`MAX_PROBLEMS` in `agent-canvas.ts`, 5 today), so problems added
+to the end of an old canvas never reach a lesson for the new skill. For a `canvas-existing` family:
+
+- Write a **new sibling spec** with its own `serves` summary for the new skills, sharing the old canvas's program.
+- Move the program to `qa/canvas/programs/<name>.tsx`, so `canvas-ci` re-checks every spec that names it.
+- New behaviour is a **param off by default**: the old canvas keeps its problems, and anything built on it (preschool
+  play days included) shows what it showed.
+- After editing a shared program, re-run `canvas-check` on every spec that uses it before committing, or the gate
+  fails with STALE TIER ENTRY.
+- Every emoji shown needs a library drawing (`things.ts` `drawnThing`). A missing one waits on `/draw-picture`.
+
+Read each new spec's screenshots against the canvas bar before raising a level. A skill whose idea does not really fit
+the program goes back to `canvas-new`, with the reason.
 
 Levels are the panel's, one per subskill:
 
@@ -113,7 +147,7 @@ levels: a canvas whose problems reach three of five subskills covers three.
 Take every `canvas-new` and `canvas-existing` family that is below level 2 and order them:
 
 1. **Subskills covered.** A family with more members first.
-2. **Cost.** An existing program that reaches the family through new `params` before a new program.
+2. **Cost.** An existing program that reaches the family through a sibling spec and new `params` (step 3b) before a new program.
 3. **Strength of the brief.** The action is the idea itself and the evidence is computable from the world. A weak
    brief goes down the list, not into a build.
 4. **Position.** Earlier units and lower `difficulty_range` first, since later subskills build on them.
@@ -177,6 +211,10 @@ Level 1 is not coverage. Break the count down by unit and by route.
 Queue each convergence target, `add-mode` and `repair` with its
 executor skill. Finish with the report path and the top of each list.
 
+After unhiding, filling and building, re-judge only the changed rows with the same rule. Keep each row's old verdict
+under `before`, mark a skill sent back for a new canvas `sentBack`, and report before and after against the first
+score of the scope.
+
 ## The two K atlases
 
 K Language Arts (191 requirements, `qa/curriculum-coverage/`) and K Mathematics (166 requirements,
@@ -202,5 +240,7 @@ When working inside an atlas:
 - **A canvas for every gap.** Run step 5 before the build list is final. Ten literacy canvases with no word
   library, no mic and no levers is ten fixed worksheets.
 - **A native primitive for one idea.** One world and one goal is a canvas.
+- **Problems appended to an old canvas for a new skill.** A lesson never reaches them; write a sibling spec.
+- **Spending app API calls to find coverage that reading can find.**
 - **Counting routed as covered.** Level 1 is not progress, and a catalog match or an endpoint pass is not level 2.
 - **Writing the audit into curriculum.** No `target_primitive` edits, no manifest rules, no stored mapping.
