@@ -1,0 +1,470 @@
+{
+ "id": "the-town-jar",
+ "title": "The Town Jar",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "build",
+   "count"
+  ],
+  "mechanism": "everyone pays a little for what everyone shares",
+  "summary": "The child collects a tax coin from every house into the town jar and spends the coins on things the whole town shares, such as a playground, a fire truck and a library, and not on things for one house, which shows how taxes pay for community services."
+ },
+ "request": {
+  "topic": "Taxes pay for community services",
+  "grade": "kindergarten",
+  "objective": "Show how taxes help pay for community services."
+ },
+ "source": "// How taxes pay for things everyone shares (K social studies). Each house in town has a tax coin. A tap on a house sends\n// its coin to the town jar. A tap on a thing the town could have puts one coin from the jar on it; when every coin\n// place is full, it is built for the whole town. A tap on a coin that was put there takes it back to the jar.\n// params.houses: how many (1 coin each). params.things: [{ id, pic, name, cost, own? }]; own: true is a thing one family\n//   buys for itself. params.buy: how many shared things to pay for.\n// Goal: every house has given, that many shared things are fully paid, from the jar, and no coin is on a thing one family buys for itself.\nfunction Display({ params, lumina }) {\n  const houses = Math.min(8, Number(params.houses) || 4), things = (Array.isArray(params.things) ? params.things : [{ id: 'park', pic: '🛝', name: 'a playground', cost: 4 }]).slice(0, 4), buy = Number(params.buy) || 1;\n  const [given, setGiven] = useState(() => Array(houses).fill(false)), [paid, setPaid] = useState(() => things.map(() => 0)), [bump, setBump] = useState(0);\n  const spent = paid.reduce((a, b) => a + b, 0), jar = given.filter(Boolean).length - spent;\n  const built = things.map((t, k) => paid[k] === t.cost), met = things.filter((t, k) => built[k] && !t.own).length >= buy && things.every((t, k) => !t.own || paid[k] === 0) && given.every(Boolean);\n  useEffect(() => { lumina.goal(met); lumina.scene({ housesThatPaid: given.filter(Boolean).length + ' of ' + houses, coinsInTheTownJar: jar, things: things.map((t, k) => `${t.name}: ${paid[k]} of ${t.cost} coins${built[k] ? ', built' : ''}`) }); }, [given, paid, met]);\n  const give = k => { if (given[k]) { if (jar > 0) setGiven(g => g.map((v, j) => (j === k ? false : v))); return; } playSound('chime', { loud: 0.4 }); setBump(b => b + 1); setGiven(g => g.map((v, j) => (j === k ? true : v))); };\n  const pay = k => { lumina.say(things[k].name.replace(/^(a|an|the) /, '')); if (built[k] || jar < 1) return; playSound('pop'); setPaid(p => p.map((v, j) => (j === k ? v + 1 : v))); };\n  const back = (k, e) => { e.stopPropagation(); playSound('pop', { loud: 0.4 }); setPaid(p => p.map((v, j) => (j === k ? Math.max(0, v - 1) : v))); };\n  const W = 680, H = 450, n = things.length, CW = Math.min(210, 650 / n), hx = k => W / 2 + (k - (houses - 1) / 2) * Math.min(84, 640 / houses), cx = k => W / 2 + (k - (n - 1) / 2) * CW;\n  const coin = (x, y, r) => <g><circle cx={x} cy={y} r={r} fill=\"#f59e0b\" /><circle cx={x} cy={y} r={r} fill={Art.fill.sheen} stroke=\"#fde68a\" strokeWidth=\"2\" /></g>;\n  const pic = (e, x, y, s, o) => <Drawn lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} opacity={o}>{e}</Drawn>;\n  return (\n    <Panel title=\"The Town Jar\" caption=\"Tap a house to give its coin. Tap a thing to put a coin on it. Tap a coin to take it back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs /><rect x=\"8\" y=\"8\" width={W - 16} height=\"118\" rx=\"14\" fill=\"#1f4d2b\" /><rect x=\"8\" y=\"8\" width={W - 16} height=\"118\" rx=\"14\" fill={Art.fill.shade} />\n        {given.map((g, k) => <g key={k} id={'house-' + (k + 1)} onClick={() => give(k)} style={{ cursor: 'pointer' }}><rect x={hx(k) - 38} y=\"12\" width=\"76\" height=\"110\" fill=\"transparent\" />{pic('🏠', hx(k), 52, 62)}{g ? <circle cx={hx(k)} cy=\"104\" r=\"12\" fill=\"none\" stroke=\"#fde68a\" strokeOpacity=\"0.5\" strokeWidth=\"2\" strokeDasharray=\"4 4\" /> : coin(hx(k), 104, 13)}</g>)}\n        <g id=\"jar\"><path d=\"M 262 150 H 418 V 160 Q 432 168 432 184 V 226 Q 432 240 416 240 H 264 Q 248 240 248 226 V 184 Q 248 168 262 160 Z\" fill=\"#93c5fd\" fillOpacity=\"0.14\" stroke=\"#bfdbfe\" strokeWidth=\"2.5\" />{Array.from({ length: jar }, (_, k) => <Art.Bounce key={k} play={k === jar - 1 ? bump || null : null} kind=\"squash\">{coin(275 + (k % 5) * 33, 220 - Math.floor(k / 5) * 32, 14)}</Art.Bounce>)}</g>\n        {things.map((t, k) => { const slots = Math.min(5, t.cost), rows = Math.ceil(t.cost / 5), x = cx(k); return <g key={t.id} id={'thing-' + t.id} onClick={() => pay(k)} style={{ cursor: 'pointer' }}>\n          <rect x={x - CW / 2 + 5} y=\"258\" width={CW - 10} height=\"184\" rx=\"14\" fill={built[k] ? '#24344f' : '#1e293b'} stroke=\"#64748b\" strokeWidth=\"2\" />{t.own && pic('🏠', x + CW / 2 - 34, 288, 46)}\n          {pic(t.pic, x, 326, 92, built[k] ? 1 : 0.75)}\n          {Array.from({ length: t.cost }, (_, q) => { const sx = x + ((q % 5) - (Math.min(slots, t.cost - Math.floor(q / 5) * 5) - 1) / 2) * 37, sy = 412 - (rows - 1) * 14 + Math.floor(q / 5) * 28; return q < paid[k] ? <g key={q} id={'coin-' + t.id + '-' + (q + 1)} onClick={e => back(k, e)}><circle cx={sx} cy={sy} r=\"18\" fill=\"transparent\" />{coin(sx, sy, 13)}</g> : <circle key={q} cx={sx} cy={sy} r=\"12\" fill=\"#0f172a\" stroke=\"#fbbf24\" strokeWidth=\"2\" strokeDasharray=\"4 4\" />; })}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "houses": 4,
+    "things": [
+     {
+      "id": "playground",
+      "pic": "🛝",
+      "name": "a playground",
+      "cost": 4
+     },
+     {
+      "id": "tv",
+      "pic": "📺",
+      "name": "a TV for one house",
+      "own": true,
+      "cost": 2
+     }
+    ],
+    "buy": 1
+   },
+   "ask": "Every house gives one tax coin. Buy the thing the whole town can share.",
+   "goal": "All 4 coins are on the playground and none on the TV for one house.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#house-1"
+    },
+    {
+     "do": "click",
+     "target": "#house-2"
+    },
+    {
+     "do": "click",
+     "target": "#house-3"
+    },
+    {
+     "do": "click",
+     "target": "#house-4",
+     "shot": "jar"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#house-1"
+    },
+    {
+     "do": "click",
+     "target": "#house-2"
+    },
+    {
+     "do": "click",
+     "target": "#house-3"
+    },
+    {
+     "do": "click",
+     "target": "#house-4",
+     "shot": "jar"
+    },
+    {
+     "do": "click",
+     "target": "#thing-tv"
+    },
+    {
+     "do": "click",
+     "target": "#thing-tv"
+    }
+   ],
+   "scene": {
+    "housesThatPaid": "0 of 4",
+    "coinsInTheTownJar": 0,
+    "things": [
+     "a playground: 0 of 4 coins",
+     "a TV for one house: 0 of 2 coins"
+    ]
+   },
+   "proofScene": {
+    "housesThatPaid": "4 of 4",
+    "coinsInTheTownJar": 0,
+    "things": [
+     "a playground: 4 of 4 coins, built",
+     "a TV for one house: 0 of 2 coins"
+    ]
+   },
+   "missScene": {
+    "housesThatPaid": "4 of 4",
+    "coinsInTheTownJar": 2,
+    "things": [
+     "a playground: 0 of 4 coins",
+     "a TV for one house: 2 of 2 coins, built"
+    ]
+   }
+  },
+  {
+   "params": {
+    "houses": 6,
+    "things": [
+     {
+      "id": "bed",
+      "pic": "🛏️",
+      "name": "a bed for one house",
+      "own": true,
+      "cost": 2
+     },
+     {
+      "id": "library",
+      "pic": "🏛️",
+      "name": "a library",
+      "cost": 2
+     },
+     {
+      "id": "firetruck",
+      "pic": "🚒",
+      "name": "a fire truck",
+      "cost": 4
+     }
+    ],
+    "buy": 2
+   },
+   "ask": "More houses, more coins. Buy two things the whole town shares.",
+   "goal": "The library and the fire truck are paid; the bed for one house is not.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#house-1"
+    },
+    {
+     "do": "click",
+     "target": "#house-2"
+    },
+    {
+     "do": "click",
+     "target": "#house-3"
+    },
+    {
+     "do": "click",
+     "target": "#house-4"
+    },
+    {
+     "do": "click",
+     "target": "#house-5"
+    },
+    {
+     "do": "click",
+     "target": "#house-6",
+     "shot": "jar"
+    },
+    {
+     "do": "click",
+     "target": "#thing-library"
+    },
+    {
+     "do": "click",
+     "target": "#thing-library"
+    },
+    {
+     "do": "click",
+     "target": "#thing-firetruck"
+    },
+    {
+     "do": "click",
+     "target": "#thing-firetruck"
+    },
+    {
+     "do": "click",
+     "target": "#thing-firetruck"
+    },
+    {
+     "do": "click",
+     "target": "#thing-firetruck"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#house-1"
+    },
+    {
+     "do": "click",
+     "target": "#house-2"
+    },
+    {
+     "do": "click",
+     "target": "#house-3"
+    },
+    {
+     "do": "click",
+     "target": "#house-4"
+    },
+    {
+     "do": "click",
+     "target": "#house-5"
+    },
+    {
+     "do": "click",
+     "target": "#house-6",
+     "shot": "jar"
+    },
+    {
+     "do": "click",
+     "target": "#thing-bed"
+    },
+    {
+     "do": "click",
+     "target": "#thing-bed"
+    },
+    {
+     "do": "click",
+     "target": "#thing-firetruck"
+    },
+    {
+     "do": "click",
+     "target": "#thing-firetruck"
+    },
+    {
+     "do": "click",
+     "target": "#thing-firetruck"
+    },
+    {
+     "do": "click",
+     "target": "#thing-firetruck"
+    }
+   ],
+   "scene": {
+    "housesThatPaid": "0 of 6",
+    "coinsInTheTownJar": 0,
+    "things": [
+     "a bed for one house: 0 of 2 coins",
+     "a library: 0 of 2 coins",
+     "a fire truck: 0 of 4 coins"
+    ]
+   },
+   "proofScene": {
+    "housesThatPaid": "6 of 6",
+    "coinsInTheTownJar": 0,
+    "things": [
+     "a bed for one house: 0 of 2 coins",
+     "a library: 2 of 2 coins, built",
+     "a fire truck: 4 of 4 coins, built"
+    ]
+   },
+   "missScene": {
+    "housesThatPaid": "6 of 6",
+    "coinsInTheTownJar": 0,
+    "things": [
+     "a bed for one house: 2 of 2 coins, built",
+     "a library: 0 of 2 coins",
+     "a fire truck: 4 of 4 coins, built"
+    ]
+   }
+  },
+  {
+   "params": {
+    "houses": 7,
+    "things": [
+     {
+      "id": "light",
+      "pic": "🚦",
+      "name": "a traffic light",
+      "cost": 3
+     },
+     {
+      "id": "trash",
+      "pic": "🗑️",
+      "name": "trash cans",
+      "cost": 2
+     },
+     {
+      "id": "tv",
+      "pic": "📺",
+      "name": "a TV for one house",
+      "own": true,
+      "cost": 2
+     },
+     {
+      "id": "playground",
+      "pic": "🛝",
+      "name": "a playground",
+      "cost": 4
+     }
+    ],
+    "buy": 2
+   },
+   "ask": "You choose! Every house gives. Buy two things for everyone in town.",
+   "goal": "Two of the traffic light, the trash cans and the playground are paid, and nothing for one house.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#house-1"
+    },
+    {
+     "do": "click",
+     "target": "#house-2"
+    },
+    {
+     "do": "click",
+     "target": "#house-3"
+    },
+    {
+     "do": "click",
+     "target": "#house-4"
+    },
+    {
+     "do": "click",
+     "target": "#house-5"
+    },
+    {
+     "do": "click",
+     "target": "#house-6"
+    },
+    {
+     "do": "click",
+     "target": "#house-7",
+     "shot": "jar"
+    },
+    {
+     "do": "click",
+     "target": "#thing-light"
+    },
+    {
+     "do": "click",
+     "target": "#thing-light"
+    },
+    {
+     "do": "click",
+     "target": "#thing-light"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#house-1"
+    },
+    {
+     "do": "click",
+     "target": "#house-2"
+    },
+    {
+     "do": "click",
+     "target": "#house-3"
+    },
+    {
+     "do": "click",
+     "target": "#house-4"
+    },
+    {
+     "do": "click",
+     "target": "#house-5"
+    },
+    {
+     "do": "click",
+     "target": "#house-6"
+    },
+    {
+     "do": "click",
+     "target": "#house-7",
+     "shot": "jar"
+    },
+    {
+     "do": "click",
+     "target": "#thing-tv"
+    },
+    {
+     "do": "click",
+     "target": "#thing-tv"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    },
+    {
+     "do": "click",
+     "target": "#thing-playground"
+    }
+   ],
+   "scene": {
+    "housesThatPaid": "0 of 7",
+    "coinsInTheTownJar": 0,
+    "things": [
+     "a traffic light: 0 of 3 coins",
+     "trash cans: 0 of 2 coins",
+     "a TV for one house: 0 of 2 coins",
+     "a playground: 0 of 4 coins"
+    ]
+   },
+   "proofScene": {
+    "housesThatPaid": "7 of 7",
+    "coinsInTheTownJar": 0,
+    "things": [
+     "a traffic light: 3 of 3 coins, built",
+     "trash cans: 0 of 2 coins",
+     "a TV for one house: 0 of 2 coins",
+     "a playground: 4 of 4 coins, built"
+    ]
+   },
+   "missScene": {
+    "housesThatPaid": "7 of 7",
+    "coinsInTheTownJar": 1,
+    "things": [
+     "a traffic light: 0 of 3 coins",
+     "trash cans: 0 of 2 coins",
+     "a TV for one house: 2 of 2 coins, built",
+     "a playground: 4 of 4 coins, built"
+    ]
+   }
+  }
+ ]
+}

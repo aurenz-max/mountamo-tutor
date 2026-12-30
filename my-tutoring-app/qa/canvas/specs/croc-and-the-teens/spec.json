@@ -1,0 +1,253 @@
+{
+  "id": "croc-and-the-teens",
+  "title": "The Croc and the Teens",
+  "request": {
+    "topic": "Comparing teen numbers",
+    "grade": "kindergarten",
+    "objective": "Compare two numbers from 11 to 20 using tens and ones."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-03-G)",
+  "program": "../../programs/hungry-croc.tsx",
+  "polish": [
+    "One new idea: both numbers have one ten, so the ones decide. The sign itself comes from hungry-croc.",
+    "Problem 2 holds a pair with two tens (20 and 19), where more loose ones is not the greater number: that is its miss.",
+    "Blocks on problems 1 and 2, a number to choose on 3, plain signs on 4."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "choose"
+    ],
+    "mechanism": "the tens match, so the ones decide",
+    "summary": "The child compares two numbers from 11 to 20 drawn as ten rods and loose ones, sees that when the tens are the same the ones decide, and turns the sign to the greater number, which shows comparing teen numbers by place value."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "The Croc and the Teens",
+        "rows": [
+          {
+            "a": 18,
+            "b": 14
+          },
+          {
+            "a": 13,
+            "b": 16
+          },
+          {
+            "a": 12,
+            "b": 15
+          }
+        ],
+        "show": "blocks",
+        "mouth": "croc",
+        "drag": true
+      },
+      "ask": "Look at the tens, then the ones. Put in the croc that eats the greater number.",
+      "goal": "Every row is true: 18 > 14, 13 < 16, 12 < 15.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-3",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-4",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "The Croc and the Teens",
+        "rows": [
+          {
+            "a": 19,
+            "b": 20
+          },
+          {
+            "a": 17,
+            "b": 20
+          },
+          {
+            "a": 15,
+            "b": 11
+          }
+        ],
+        "show": "blocks",
+        "mouth": "croc",
+        "drag": true
+      },
+      "ask": "Careful! Count the tens first. Which croc goes in each row?",
+      "goal": "Every row is true: 19 < 20, 17 < 20, 15 > 11.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-4",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "The Croc and the Teens",
+        "rows": [
+          {
+            "a": 16,
+            "b": null,
+            "sign": "<"
+          },
+          {
+            "a": null,
+            "b": 14,
+            "sign": "<"
+          }
+        ],
+        "cards": [
+          15,
+          12,
+          18,
+          16
+        ],
+        "mouth": "croc"
+      },
+      "ask": "Each croc eats the bigger number. Find a number that fits.",
+      "goal": "A number greater than 16 is in the top row and a number less than 14 in the bottom row.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "The Croc and the Teens",
+        "rows": [
+          {
+            "a": 12,
+            "b": 17
+          },
+          {
+            "a": 20,
+            "b": 13
+          },
+          {
+            "a": 19,
+            "b": 11
+          }
+        ],
+        "mouth": "sign",
+        "drag": true
+      },
+      "ask": "No blocks now. Put in the sign that opens to the greater number.",
+      "goal": "Every row is true: 12 < 17, 20 > 13, 19 > 11.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-4",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-3",
+          "to": "#place-3"
+        }
+      ]
+    }
+  ]
+}

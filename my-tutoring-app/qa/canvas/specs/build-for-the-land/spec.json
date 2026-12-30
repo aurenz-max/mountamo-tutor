@@ -1,0 +1,195 @@
+{
+  "id": "build-for-the-land",
+  "title": "Build for the Land",
+  "request": {
+    "topic": "Structures and natural features",
+    "grade": "kindergarten",
+    "objective": "Explain how human-made structures help people use natural features: bridges cross rivers and tunnels go through mountains."
+  },
+  "from": "k-audit 2026-12-30, night build (SS003-03-F)",
+  "program": "../../programs/road-to-the-sea.tsx",
+  "polish": [
+    "One new idea: what people build fits the land it is on.",
+    "The car is a test: it stops where the road is still blocked, and it is never needed for a right answer.",
+    "The miss swaps two structures.",
+    "The last problem has no road: it is about using wind, water and light, not getting across."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place",
+      "experiment"
+    ],
+    "mechanism": "each structure answers one natural feature",
+    "summary": "The child gives a road what it needs to get past a river, a mountain and the sea (a bridge, a tunnel, a ferry), drives a car to try it, and puts a windmill on the windy hill and a lighthouse on the rocks, which shows how what people build helps them use nature."
+  },
+  "problems": [
+    {
+      "params": {
+        "parts": [
+          "river",
+          "mountain"
+        ],
+        "things": [
+          "tunnel",
+          "ladder",
+          "bridge"
+        ]
+      },
+      "ask": "The car must get across. What does each place need?",
+      "goal": "A bridge is on the river and a tunnel is in the mountain.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-bridge",
+          "to": "#land-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-tunnel",
+          "to": "#land-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-tunnel",
+          "to": "#land-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-bridge",
+          "to": "#land-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": [
+          "sea",
+          "mountain",
+          "river"
+        ],
+        "things": [
+          "bridge",
+          "tent",
+          "tunnel",
+          "ferry"
+        ]
+      },
+      "ask": "This road is longer, and the sea is wide. Help the car.",
+      "goal": "The tunnel, the ferry and the bridge are each where they help.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-ferry",
+          "to": "#land-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-tunnel",
+          "to": "#land-2"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-bridge",
+          "to": "#land-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-bridge",
+          "to": "#land-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-tunnel",
+          "to": "#land-2"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-ferry",
+          "to": "#land-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": [
+          "stream",
+          "rocks",
+          "windy-hill"
+        ],
+        "things": [
+          "windmill",
+          "dam",
+          "ladder",
+          "lighthouse"
+        ],
+        "go": false
+      },
+      "ask": "Boats hit the dark rocks. The wind blows. The river runs fast. What can we build on each?",
+      "goal": "The dam is on the river, the lighthouse on the rocks and the windmill on the windy hill.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-dam",
+          "to": "#land-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-lighthouse",
+          "to": "#land-2"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-windmill",
+          "to": "#land-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-windmill",
+          "to": "#land-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-lighthouse",
+          "to": "#land-2"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-dam",
+          "to": "#land-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "parts": [
+          "river",
+          "mountain"
+        ],
+        "things": [
+          "tunnel",
+          "bridge"
+        ]
+      },
+      "ask": "Mo thinks people build bridges and tunnels just for fun. Tell Mo how they help.",
+      "goal": "The learner explains that a bridge gets people over water and a tunnel gets them through a mountain.",
+      "teach": {
+        "character": "Mo",
+        "holds": "Bridges and tunnels are only there to look nice.",
+        "idea": "A bridge gets you over the water and a tunnel gets you through the mountain.",
+        "presses": [
+          "What would happen without them?"
+        ]
+      }
+    }
+  ]
+}

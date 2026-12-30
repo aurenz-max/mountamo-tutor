@@ -1,0 +1,395 @@
+{
+  "id": "the-town-jar",
+  "title": "The Town Jar",
+  "request": {
+    "topic": "Taxes pay for community services",
+    "grade": "kindergarten",
+    "objective": "Show how taxes help pay for community services."
+  },
+  "from": "k-audit 2026-12-30, night build (SS001-03-I)",
+  "program": "../../programs/town-taxes.tsx",
+  "polish": [
+    "One new idea: everyone gives a little, and together it buys what everyone shares.",
+    "A thing with a small house on its card is for one family; the town jar is not for that. Buying it is the miss.",
+    "Problem 3 leaves a real choice: more than one pair of things fits the coins."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "build",
+      "count"
+    ],
+    "mechanism": "everyone pays a little for what everyone shares",
+    "summary": "The child collects a tax coin from every house into the town jar and spends the coins on things the whole town shares, such as a playground, a fire truck and a library, and not on things for one house, which shows how taxes pay for community services."
+  },
+  "problems": [
+    {
+      "params": {
+        "houses": 4,
+        "things": [
+          {
+            "id": "playground",
+            "pic": "🛝",
+            "name": "a playground",
+            "cost": 4
+          },
+          {
+            "id": "tv",
+            "pic": "📺",
+            "name": "a TV for one house",
+            "own": true,
+            "cost": 2
+          }
+        ],
+        "buy": 1
+      },
+      "ask": "Every house gives one tax coin. Buy the thing the whole town can share.",
+      "goal": "All 4 coins are on the playground and none on the TV for one house.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#house-1"
+        },
+        {
+          "do": "click",
+          "target": "#house-2"
+        },
+        {
+          "do": "click",
+          "target": "#house-3"
+        },
+        {
+          "do": "click",
+          "target": "#house-4",
+          "shot": "jar"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#house-1"
+        },
+        {
+          "do": "click",
+          "target": "#house-2"
+        },
+        {
+          "do": "click",
+          "target": "#house-3"
+        },
+        {
+          "do": "click",
+          "target": "#house-4",
+          "shot": "jar"
+        },
+        {
+          "do": "click",
+          "target": "#thing-tv"
+        },
+        {
+          "do": "click",
+          "target": "#thing-tv"
+        }
+      ]
+    },
+    {
+      "params": {
+        "houses": 6,
+        "things": [
+          {
+            "id": "bed",
+            "pic": "🛏️",
+            "name": "a bed for one house",
+            "own": true,
+            "cost": 2
+          },
+          {
+            "id": "library",
+            "pic": "🏛️",
+            "name": "a library",
+            "cost": 2
+          },
+          {
+            "id": "firetruck",
+            "pic": "🚒",
+            "name": "a fire truck",
+            "cost": 4
+          }
+        ],
+        "buy": 2
+      },
+      "ask": "More houses, more coins. Buy two things the whole town shares.",
+      "goal": "The library and the fire truck are paid; the bed for one house is not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#house-1"
+        },
+        {
+          "do": "click",
+          "target": "#house-2"
+        },
+        {
+          "do": "click",
+          "target": "#house-3"
+        },
+        {
+          "do": "click",
+          "target": "#house-4"
+        },
+        {
+          "do": "click",
+          "target": "#house-5"
+        },
+        {
+          "do": "click",
+          "target": "#house-6",
+          "shot": "jar"
+        },
+        {
+          "do": "click",
+          "target": "#thing-library"
+        },
+        {
+          "do": "click",
+          "target": "#thing-library"
+        },
+        {
+          "do": "click",
+          "target": "#thing-firetruck"
+        },
+        {
+          "do": "click",
+          "target": "#thing-firetruck"
+        },
+        {
+          "do": "click",
+          "target": "#thing-firetruck"
+        },
+        {
+          "do": "click",
+          "target": "#thing-firetruck"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#house-1"
+        },
+        {
+          "do": "click",
+          "target": "#house-2"
+        },
+        {
+          "do": "click",
+          "target": "#house-3"
+        },
+        {
+          "do": "click",
+          "target": "#house-4"
+        },
+        {
+          "do": "click",
+          "target": "#house-5"
+        },
+        {
+          "do": "click",
+          "target": "#house-6",
+          "shot": "jar"
+        },
+        {
+          "do": "click",
+          "target": "#thing-bed"
+        },
+        {
+          "do": "click",
+          "target": "#thing-bed"
+        },
+        {
+          "do": "click",
+          "target": "#thing-firetruck"
+        },
+        {
+          "do": "click",
+          "target": "#thing-firetruck"
+        },
+        {
+          "do": "click",
+          "target": "#thing-firetruck"
+        },
+        {
+          "do": "click",
+          "target": "#thing-firetruck"
+        }
+      ]
+    },
+    {
+      "params": {
+        "houses": 7,
+        "things": [
+          {
+            "id": "light",
+            "pic": "🚦",
+            "name": "a traffic light",
+            "cost": 3
+          },
+          {
+            "id": "trash",
+            "pic": "🗑️",
+            "name": "trash cans",
+            "cost": 2
+          },
+          {
+            "id": "tv",
+            "pic": "📺",
+            "name": "a TV for one house",
+            "own": true,
+            "cost": 2
+          },
+          {
+            "id": "playground",
+            "pic": "🛝",
+            "name": "a playground",
+            "cost": 4
+          }
+        ],
+        "buy": 2
+      },
+      "ask": "You choose! Every house gives. Buy two things for everyone in town.",
+      "goal": "Two of the traffic light, the trash cans and the playground are paid, and nothing for one house.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#house-1"
+        },
+        {
+          "do": "click",
+          "target": "#house-2"
+        },
+        {
+          "do": "click",
+          "target": "#house-3"
+        },
+        {
+          "do": "click",
+          "target": "#house-4"
+        },
+        {
+          "do": "click",
+          "target": "#house-5"
+        },
+        {
+          "do": "click",
+          "target": "#house-6"
+        },
+        {
+          "do": "click",
+          "target": "#house-7",
+          "shot": "jar"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light"
+        },
+        {
+          "do": "click",
+          "target": "#thing-light"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#house-1"
+        },
+        {
+          "do": "click",
+          "target": "#house-2"
+        },
+        {
+          "do": "click",
+          "target": "#house-3"
+        },
+        {
+          "do": "click",
+          "target": "#house-4"
+        },
+        {
+          "do": "click",
+          "target": "#house-5"
+        },
+        {
+          "do": "click",
+          "target": "#house-6"
+        },
+        {
+          "do": "click",
+          "target": "#house-7",
+          "shot": "jar"
+        },
+        {
+          "do": "click",
+          "target": "#thing-tv"
+        },
+        {
+          "do": "click",
+          "target": "#thing-tv"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        },
+        {
+          "do": "click",
+          "target": "#thing-playground"
+        }
+      ]
+    }
+  ]
+}
