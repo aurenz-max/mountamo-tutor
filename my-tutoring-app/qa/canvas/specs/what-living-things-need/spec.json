@@ -12,7 +12,8 @@
   "One idea: plants and animals stay alive with water, light, food and air, and you can see which one is missing. Every world shows what it already has, so guessing 'water' for everything fails.",
   "The dark cupboard plant sits in wet soil: it needs light, not more water.",
   "The world answers what it is given: help changes it, anything else just sits there. No tick, no words.",
-  "A tap says a thing's name. Later problems have more things than worlds, so the last one cannot be got by leaving."
+  "A tap says a thing's name. Later problems have more things than worlds, so the last one cannot be got by leaving.",
+  "12-30, second reading: the tank shows a lamp and food, and the ask says the fish has them, so air is the one thing missing."
  ],
  "serves": {
   "grades": [
@@ -137,7 +138,6 @@
     ],
     "say": "fish",
     "choices": [
-     "sun",
      "can",
      "bubbles"
     ],
@@ -145,14 +145,10 @@
      {
       "says": "water",
       "because": "thinks a fish only needs water, and it already has that"
-     },
-     {
-      "says": "light",
-      "because": "gives an animal what a plant needs"
      }
     ]
    },
-   "ask": "What is the fish missing: light, water or air? Then help the plant.",
+   "ask": "This fish has light and food. Is it missing water or air? Then help the plant.",
    "goal": "The fish gets air bubbles, the dry plant gets water.",
    "proof": [
     {

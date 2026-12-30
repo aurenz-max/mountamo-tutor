@@ -11,7 +11,8 @@
  "polish": [
   "One idea: a push sends a thing away from you and a pull brings it to you. Then the second idea alone: it rolls or it slides. Then both.",
   "The person stands on a different side in each lane, so push does not always mean right.",
-  "A tap on a thing says its name."
+  "A tap on a thing says its name.",
+  "12-30, second reading: no arrows on the buttons to match to the flag, the friend on them stands on the same side as in the lane, and a ball is pushed instead of a wagon with a handle."
  ],
  "serves": {
   "grades": [
@@ -23,7 +24,7 @@
    "experiment"
   ],
   "mechanism": "push moves it away, pull brings it near",
-  "summary": "Tap push or pull to get a wagon, a box or a ball to its flag, watch it go away from the person or come to them, and mark whether it rolled or slid. Identifying push, pull, roll and slide with everyday objects."
+  "summary": "Tap push or pull to get a ball, a sled or a box to its flag, watch it go away from the person or come to them, and mark whether it rolled or slid. Identifying push, pull, roll and slide with everyday objects."
  },
  "problems": [
   {
@@ -31,7 +32,7 @@
     "title": "Push or Pull",
     "lanes": [
      {
-      "thing": "wagon",
+      "thing": "ball",
       "person": "left",
       "flag": "right"
      },
@@ -54,8 +55,8 @@
      }
     ]
    },
-   "ask": "Get each thing to its flag. The wagon on top: push or pull?",
-   "goal": "Wagon pushed to the right, sled pulled to the left.",
+   "ask": "Get each thing to its flag. The ball on top: push or pull?",
+   "goal": "Ball pushed to the right, sled pulled to the left.",
    "proof": [
     {
      "do": "click",

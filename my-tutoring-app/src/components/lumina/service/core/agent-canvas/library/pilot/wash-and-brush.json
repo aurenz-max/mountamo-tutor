@@ -28,6 +28,7 @@
     "tools": [
      "towel",
      "water",
+     "soap",
      "scrub"
     ]
    },
@@ -74,6 +75,7 @@
     "onTheTray": [
      "towel",
      "water",
+     "soap",
      "scrub"
     ]
    },
@@ -86,6 +88,7 @@
     "onTheTray": [
      "towel",
      "water",
+     "soap",
      "scrub"
     ]
    },
@@ -98,6 +101,7 @@
     "onTheTray": [
      "towel",
      "water",
+     "soap",
      "scrub"
     ]
    }

@@ -3,8 +3,8 @@
 // each bridge a brick at a time until it breaks, and puts the ribbon on the one that works better. The bridges bend and break the
 // way their stuff and shape would: thin paper bends, folded paper is stiff, wood is strong, and a post under the middle helps.
 // params.round: 'predict' | 'compare'. params.bridges: 2 or 3 keys of BRIDGES. params.bricks: how many bricks one test puts on (predict, 1 to 3).
-// In a compare round the ribbon counts once every weaker bridge has been loaded until it broke and the winner has held as many bricks as
-// broke them: the test is the evidence. In a predict round what was seen can be marked only after the test.
+// In a compare round the ribbon counts once every weaker bridge has been loaded until it broke and the winner still stands with as many
+// bricks as the others held (a child who loads them in turn can stop when the last of the others breaks): the test is the evidence. In a predict round what was seen can be marked only after the test.
 // params.title: the Panel's title. params.say: { choices } the bridge names the ask offers; params.wrong: [{ says, because }].
 // A sheet folded like a fan, its folds running from bank to bank: that is the way folding makes paper stiff.
 function Pleats({ x1, x2, y, sag = 0, n = 6, d = 4.4 }) {
@@ -24,9 +24,9 @@ function Display({ params, lumina }) {
   const best = Math.max(...bridges.map(b => BRIDGES[b][2]));
   const now = JSON.stringify([on, guess, saw, ribbon]);
   useEffect(() => {
-    lumina.goal(predict ? bridges.every(b => guess[b] && count(b) > 0 && saw[b] === (load > BRIDGES[b][2] ? 'falls' : 'holds')) : !!ribbon && BRIDGES[ribbon][2] === best && bridges.every(b => BRIDGES[b][2] === best || broke(b)) && count(ribbon) > Math.max(...bridges.filter(b => b !== ribbon).map(b => BRIDGES[b][2])));
-    lumina.scene({ bridges: bridges.map(b => `the ${BRIDGES[b][0]} bridge: ${count(b) ? `${count(b)} brick${count(b) > 1 ? 's' : ''} put on, ${broke(b) ? 'it broke and fell in the water' : 'it is still standing'}` : 'no bricks yet'}`),
-      ...(predict ? { bricksInATest: load, theChildsGuess: bridges.map(b => `${BRIDGES[b][0]}: ${guess[b] || 'no guess yet'}`), theChildsRecord: bridges.map(b => `${BRIDGES[b][0]}: ${saw[b] || 'not marked yet'}`) } : { ribbonIsOn: ribbon ? `the ${BRIDGES[ribbon][0]} bridge` : 'none' }) });
+    lumina.goal(predict ? bridges.every(b => guess[b] && count(b) > 0 && saw[b] === (load > BRIDGES[b][2] ? 'falls' : 'holds')) : !!ribbon && BRIDGES[ribbon][2] === best && bridges.every(b => BRIDGES[b][2] === best || broke(b)) && count(ribbon) >= Math.max(1, ...bridges.filter(b => b !== ribbon).map(b => BRIDGES[b][2])));
+    lumina.scene({ bridges: bridges.map(b => `the bridge made of ${BRIDGES[b][0]}: ${count(b) ? `${count(b)} brick${count(b) > 1 ? 's' : ''} put on, ${broke(b) ? 'it broke and fell in the water' : 'it is still standing'}` : 'no bricks yet'}`),
+      ...(predict ? { bricksInATest: load, theChildsGuess: bridges.map(b => `${BRIDGES[b][0]}: ${guess[b] || 'no guess yet'}`), theChildsRecord: bridges.map(b => `${BRIDGES[b][0]}: ${saw[b] || 'not marked yet'}`) } : { ribbonIsOn: ribbon ? `the bridge made of ${BRIDGES[ribbon][0]}` : 'none' }) });
   }, [now]);
   useEffect(() => {
     const q = params.say;

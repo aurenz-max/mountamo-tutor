@@ -16,7 +16,7 @@ function Display({ params, lumina }) {
     lumina.goal(met);
     lumina.scene({ places: ['left', 'middle', 'right'].slice(0, n).map((w, k) => `${w} box: ${onHook(k) === null ? 'no tag yet' : 'tag ' + onHook(k)}`), tagsLeft: tags.filter((_, k) => !dd.at['tag-' + (k + 1)]) });
   }, [dd.at, met]);
-  useEffect(() => { if (dd.picked) lumina.say(WORDS[tags[Number(dd.picked.split('-')[1]) - 1]]); }, [dd.picked]);
+  useEffect(() => { if (dd.lifted) lumina.say(WORDS[tags[Number(dd.lifted.split('-')[1]) - 1]]); }, [dd.lifted]);
   const SPOTS = [[-62, -52], [10, -60], [60, -34], [-26, -18], [30, 0], [-70, 6], [66, 30], [-14, 36], [-60, 54], [24, 58]];
   const spot = (k, v, s) => { if (messy) return SPOTS[(k * 3 + s * 2) % 10]; const row = Math.floor(k / 5), rows = Math.ceil(v / 5), inRow = Math.min(5, v - row * 5); return [((k % 5) - (Math.min(5, v) - 1) / 2) * 38 + (inRow < 0 ? 0 : 0), (row - (rows - 1) / 2) * 56]; };
   return (

@@ -12,7 +12,8 @@
   "One idea: each part of the body has a name and a job. Names first, then the four parts of the face, then arms, hands, legs and feet, then all together.",
   "A tap says a picture's job or a part's name, so nothing has to be read.",
   "More than one part may be right: a hug takes arms or hands, a kick takes a foot or a leg.",
-  "12-30 judge: a dragged sticker says its name; the spare arm place is gone from the last problem."
+  "12-30 judge: a dragged sticker says its name; the spare arm place is gone from the last problem.",
+  "12-30, second reading: a body part can hold two jobs, since a foot both kicks and wears the shoe."
  ],
  "serves": {
   "grades": [
@@ -197,9 +198,10 @@
      "hold",
      "hug",
      "shoe"
-    ]
+    ],
+    "share": true
    },
-   "ask": "Which part does each job? Give every picture to a body part.",
+   "ask": "Which part does each job? Give every picture to a body part. One part can do two jobs.",
    "goal": "Ball and shoe on a foot or leg, cup on hands, teddy on arms or hands.",
    "proof": [
     {
