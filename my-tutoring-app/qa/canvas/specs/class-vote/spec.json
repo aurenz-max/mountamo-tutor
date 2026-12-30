@@ -7,7 +7,7 @@
     "objective": "Count a class vote by putting each vote in a picture graph and choose the winner, or see a tie; plan turns on a shared swing so everyone has a turn before anyone has a second. (SS001-02-E, SS001-03-E, SS001-05-H, SS002-04-D)"
   },
   "from": "qa/curriculum-coverage/social-studies-k/audit.json family F17",
-  "program": "program.tsx",
+  "program": "../../programs/class-vote.tsx",
   "polish": [
     "Turns: Ben and Cal were drawn with two emoji that render as the same face; each child now has a distinct face",
     "Vote cards widened so the choice picture reads at the same size as the face",
