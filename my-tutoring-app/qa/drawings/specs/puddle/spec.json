@@ -1,0 +1,22 @@
+{
+ "id": "puddle",
+ "words": [
+  "puddle",
+  "puddle of water"
+ ],
+ "emoji": [],
+ "kind": "place",
+ "subject": "a puddle of rain water with drops falling in it",
+ "about": "Rain leaves it on the ground. The sun dries it up.",
+ "shows": [
+  "weather",
+  "rain",
+  "water"
+ ],
+ "moves": "drops fall and make rings",
+ "lesson": {
+  "category": "weather",
+  "clue": "rain leaves it on the ground and you can splash in it",
+  "stand_in": "💧"
+ }
+}

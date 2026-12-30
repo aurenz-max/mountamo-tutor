@@ -1,0 +1,23 @@
+{
+ "id": "diya",
+ "words": [
+  "diya",
+  "diwali lamp",
+  "clay lamp"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a small painted clay lamp with a flame, for Diwali",
+ "about": "Families who keep Diwali light rows of these small lamps.",
+ "shows": [
+  "celebrations",
+  "Diwali",
+  "light",
+  "culture"
+ ],
+ "lesson": {
+  "category": "celebration",
+  "clue": "a small clay dish with a flame that families light at Diwali",
+  "stand_in": "🪔"
+ }
+}

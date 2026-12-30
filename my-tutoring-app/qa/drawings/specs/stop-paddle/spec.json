@@ -1,0 +1,24 @@
+{
+ "id": "stop-paddle",
+ "words": [
+  "stop paddle",
+  "crossing guard sign",
+  "hand held stop sign",
+  "lollipop sign"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a stop sign on a short wooden handle, held by a crossing guard",
+ "about": "A crossing guard holds it up so cars wait while children cross.",
+ "shows": [
+  "community helpers",
+  "crossing guard",
+  "road safety",
+  "octagon"
+ ],
+ "lesson": {
+  "category": "thing",
+  "clue": "a crossing guard holds it up to make cars wait",
+  "stand_in": "🛑"
+ }
+}

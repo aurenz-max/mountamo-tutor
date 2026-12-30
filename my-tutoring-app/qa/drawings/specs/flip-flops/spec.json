@@ -1,0 +1,26 @@
+{
+ "id": "flip-flops",
+ "words": [
+  "flip flops",
+  "sandals",
+  "flip flop",
+  "sandal"
+ ],
+ "emoji": [
+  "🩴"
+ ],
+ "kind": "object",
+ "subject": "a pair of flip-flops",
+ "about": "Open shoes that let your feet stay cool on a hot day.",
+ "shows": [
+  "clothes",
+  "summer",
+  "hot places",
+  "beach"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you wear them on your feet when it is hot",
+  "stand_in": "🩴"
+ }
+}

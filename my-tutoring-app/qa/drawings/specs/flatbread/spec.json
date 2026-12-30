@@ -1,0 +1,27 @@
+{
+ "id": "flatbread",
+ "words": [
+  "flatbread",
+  "naan",
+  "pita",
+  "tortillas",
+  "roti"
+ ],
+ "emoji": [
+  "🫓"
+ ],
+ "kind": "food",
+ "subject": "a stack of round flatbreads with brown spots",
+ "about": "Thin, round bread. People in many countries make it: naan, roti, pita and tortillas.",
+ "shows": [
+  "food",
+  "bread",
+  "culture",
+  "circle"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is thin, round bread",
+  "stand_in": "🫓"
+ }
+}

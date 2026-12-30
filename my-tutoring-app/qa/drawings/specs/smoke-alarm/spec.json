@@ -1,0 +1,24 @@
+{
+ "id": "smoke-alarm",
+ "words": [
+  "smoke alarm",
+  "smoke detector",
+  "fire alarm"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a round white smoke alarm with a red light, beeping",
+ "about": "It smells smoke and beeps loudly, so people know to get out.",
+ "shows": [
+  "fire safety",
+  "home",
+  "safety",
+  "sounds"
+ ],
+ "moves": "its red light flashes and the sound comes out",
+ "lesson": {
+  "category": "home",
+  "clue": "it beeps when there is a fire",
+  "stand_in": "🔔"
+ }
+}

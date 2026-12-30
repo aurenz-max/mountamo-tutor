@@ -1,0 +1,24 @@
+{
+ "id": "grandfather-clock",
+ "words": [
+  "grandfather clock",
+  "tall clock",
+  "old clock"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a tall wooden clock with a swinging pendulum",
+ "about": "Long ago, families told the time by a tall clock like this one.",
+ "shows": [
+  "long ago",
+  "then and now",
+  "time",
+  "home"
+ ],
+ "moves": "its pendulum swings",
+ "lesson": {
+  "category": "home",
+  "clue": "it is tall, it goes tick tock, and something swings inside it",
+  "stand_in": "🕰"
+ }
+}

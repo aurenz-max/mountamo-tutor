@@ -1,0 +1,21 @@
+{
+ "id": "poncho",
+ "words": [
+  "poncho"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a striped wool poncho with a fringe",
+ "about": "One warm cloth with a hole for the head. People wear it in the cool mountains.",
+ "shows": [
+  "clothes",
+  "mountains",
+  "culture",
+  "patterns"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "it is one warm cloth with a hole for your head",
+  "stand_in": "🧣"
+ }
+}

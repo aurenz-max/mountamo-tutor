@@ -1,0 +1,26 @@
+{
+ "id": "paper-lantern",
+ "words": [
+  "paper lantern",
+  "red lantern",
+  "chinese lantern"
+ ],
+ "emoji": [
+  "🏮"
+ ],
+ "kind": "object",
+ "subject": "a red paper lantern with gold ends and a tassel",
+ "about": "Its warm light hangs over streets at Lunar New Year and other festivals.",
+ "shows": [
+  "celebrations",
+  "Lunar New Year",
+  "light",
+  "culture"
+ ],
+ "moves": "it sways",
+ "lesson": {
+  "category": "celebration",
+  "clue": "it is red, it glows, and it hangs up at a festival",
+  "stand_in": "🏮"
+ }
+}

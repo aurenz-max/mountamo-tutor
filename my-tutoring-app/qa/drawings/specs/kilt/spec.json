@@ -1,0 +1,22 @@
+{
+ "id": "kilt",
+ "words": [
+  "kilt",
+  "plaid skirt"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a red plaid kilt with a leather belt",
+ "about": "A pleated plaid wrap. Many people in Scotland wear one on special days.",
+ "shows": [
+  "clothes",
+  "Scotland",
+  "culture",
+  "patterns"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "it is plaid, it has folds, and people in Scotland wear it",
+  "stand_in": "👗"
+ }
+}

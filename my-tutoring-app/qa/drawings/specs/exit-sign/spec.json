@@ -1,0 +1,22 @@
+{
+ "id": "exit-sign",
+ "words": [
+  "exit sign",
+  "exit"
+ ],
+ "emoji": [],
+ "kind": "sign",
+ "subject": "a lit exit sign hanging from the ceiling",
+ "about": "It shines over a door that leads out, so people can find the way out.",
+ "shows": [
+  "safety signs",
+  "signs and symbols",
+  "reading words around us",
+  "fire safety"
+ ],
+ "lesson": {
+  "category": "place",
+  "clue": "it shines over the door that goes outside",
+  "stand_in": "🚪"
+ }
+}

@@ -1,0 +1,27 @@
+{
+ "id": "siren",
+ "words": [
+  "siren",
+  "police light",
+  "emergency light",
+  "flashing light"
+ ],
+ "emoji": [
+  "🚨"
+ ],
+ "kind": "object",
+ "subject": "a red flashing emergency light",
+ "about": "It flashes on a fire truck, an ambulance or a police car so people move out of the way.",
+ "shows": [
+  "community helpers",
+  "safety",
+  "fire truck",
+  "police car"
+ ],
+ "moves": "it flashes",
+ "lesson": {
+  "category": "thing",
+  "clue": "it flashes on top of a fire truck",
+  "stand_in": "🚨"
+ }
+}

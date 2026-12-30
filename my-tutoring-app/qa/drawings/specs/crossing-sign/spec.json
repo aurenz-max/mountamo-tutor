@@ -1,0 +1,27 @@
+{
+ "id": "crossing-sign",
+ "words": [
+  "crossing sign",
+  "crosswalk sign",
+  "school crossing sign",
+  "pedestrian crossing sign",
+  "walk sign"
+ ],
+ "emoji": [
+  "🚸"
+ ],
+ "kind": "sign",
+ "subject": "a yellow diamond crossing sign with two children walking",
+ "about": "It tells drivers that people walk across the road here.",
+ "shows": [
+  "road safety",
+  "diamond",
+  "signs and symbols",
+  "crossing the street"
+ ],
+ "lesson": {
+  "category": "place",
+  "clue": "it shows where people walk across the road",
+  "stand_in": "🚸"
+ }
+}

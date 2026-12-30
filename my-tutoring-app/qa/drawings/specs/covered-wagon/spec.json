@@ -1,0 +1,22 @@
+{
+ "id": "covered-wagon",
+ "words": [
+  "covered wagon",
+  "pioneer wagon"
+ ],
+ "emoji": [],
+ "kind": "machine",
+ "subject": "a wooden wagon with a round white cloth top",
+ "about": "Long ago, horses or oxen pulled families and their things in one.",
+ "shows": [
+  "long ago",
+  "then and now",
+  "ways to travel",
+  "wheels"
+ ],
+ "lesson": {
+  "category": "vehicle",
+  "clue": "long ago, horses pulled it and it had a big white cloth top",
+  "stand_in": "🐎"
+ }
+}

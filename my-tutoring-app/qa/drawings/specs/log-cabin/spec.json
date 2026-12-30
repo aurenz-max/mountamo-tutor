@@ -1,0 +1,24 @@
+{
+ "id": "log-cabin",
+ "words": [
+  "log cabin",
+  "cabin",
+  "snowy cabin"
+ ],
+ "emoji": [],
+ "kind": "building",
+ "subject": "a log cabin in the snow with smoke coming from its chimney",
+ "about": "Thick logs and a fire keep the people inside warm in the snow.",
+ "shows": [
+  "homes",
+  "snow",
+  "cold places",
+  "forest",
+  "climate"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "its walls are logs and its fire keeps you warm in the snow",
+  "stand_in": "🏠"
+ }
+}
