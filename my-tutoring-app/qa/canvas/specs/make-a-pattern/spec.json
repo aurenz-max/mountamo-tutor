@@ -1,0 +1,395 @@
+{
+  "id": "make-a-pattern",
+  "title": "Make a Pattern",
+  "request": {
+    "topic": "Creating patterns",
+    "grade": "kindergarten",
+    "objective": "Create an original AB pattern with two elements and an ABC pattern with three, and say what repeats."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on bead-string's program)",
+  "program": "../../programs/bead-string.tsx",
+  "polish": [
+    "One new idea: the child makes the pattern; any string whose part repeats is right. Extending a given pattern was taught by finish-the-pattern and bead-string.",
+    "Shares bead-string's program; the new param is make (the length of the part that repeats)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a pattern is a part that repeats",
+    "summary": "The child makes their own bead pattern on an empty string with no model: two colours that take turns, three colours that repeat, and two shapes that take turns, choosing the beads themselves, which shows creating original AB and ABC patterns with colours and shapes."
+  },
+  "build": "open",
+  "problems": [
+    {
+      "params": {
+        "make": 2,
+        "length": 6,
+        "bowl": [
+          "red",
+          "blue",
+          "green",
+          "yellow"
+        ]
+      },
+      "ask": "Make your own pattern with two colours that take turns. Fill every knot.",
+      "goal": "Six beads in an AB pattern of two different colours (any two).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-5"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bowl-yellow",
+            "to": "#knot-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-blue",
+            "to": "#knot-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-yellow",
+            "to": "#knot-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-blue",
+            "to": "#knot-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-yellow",
+            "to": "#knot-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-blue",
+            "to": "#knot-5"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "make": 3,
+        "length": 6,
+        "bowl": [
+          "red",
+          "blue",
+          "green",
+          "yellow"
+        ]
+      },
+      "ask": "Make your own pattern with three colours that repeat. Fill every knot.",
+      "goal": "Six beads in an ABC pattern of three different colours.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow",
+          "to": "#knot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-5"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bowl-green",
+            "to": "#knot-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-red",
+            "to": "#knot-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-blue",
+            "to": "#knot-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-green",
+            "to": "#knot-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-red",
+            "to": "#knot-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-blue",
+            "to": "#knot-5"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow",
+          "to": "#knot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow",
+          "to": "#knot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow",
+          "to": "#knot-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "make": 2,
+        "length": 8,
+        "bowl": [
+          "green-square",
+          "green-triangle",
+          "green",
+          "red-triangle"
+        ]
+      },
+      "ask": "Make your own pattern of shapes that take turns. Fill every knot.",
+      "goal": "Eight beads in an AB pattern of two different beads.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-green-square",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-triangle",
+          "to": "#knot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-square",
+          "to": "#knot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-triangle",
+          "to": "#knot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-square",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-triangle",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-square",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-triangle",
+          "to": "#knot-7"
+        }
+      ],
+      "also": [
+        [
+          {
+            "do": "drag",
+            "target": "#bowl-green",
+            "to": "#knot-0"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-red-triangle",
+            "to": "#knot-1"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-green",
+            "to": "#knot-2"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-red-triangle",
+            "to": "#knot-3"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-green",
+            "to": "#knot-4"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-red-triangle",
+            "to": "#knot-5"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-green",
+            "to": "#knot-6"
+          },
+          {
+            "do": "drag",
+            "target": "#bowl-red-triangle",
+            "to": "#knot-7"
+          }
+        ]
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-green-square",
+          "to": "#knot-0"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-triangle",
+          "to": "#knot-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-triangle",
+          "to": "#knot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-square",
+          "to": "#knot-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-square",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-triangle",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-triangle",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green-square",
+          "to": "#knot-7"
+        }
+      ]
+    }
+  ]
+}
