@@ -1,0 +1,205 @@
+{
+  "id": "more-to-ten",
+  "title": "Which Number Is More",
+  "request": {
+    "topic": "Comparing numerals to 10",
+    "grade": "kindergarten",
+    "objective": "Compare two written numerals between 1 and 10 and choose the greater or the smaller, however big each is printed."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on lion-wants-more's program)",
+  "program": "../../programs/lion-wants-more.tsx",
+  "polish": [
+    "One new idea for kindergarten: numerals up to 10, two at a time. Comparing numerals to 5 was taught by lion-wants-more (preschool).",
+    "Shares lion-wants-more's program (qa/canvas/programs/lion-wants-more.tsx) with no change to it; its play days are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a numeral names how many",
+    "summary": "The child compares two written numerals between 1 and 10 (and then three or four) and gives a hungry friend the greater or the smaller one, even when the smaller number is printed bigger, which shows comparing two written numerals between 1 and 10."
+  },
+  "problems": [
+    {
+      "params": {
+        "numbers": [
+          4,
+          7
+        ],
+        "want": 7,
+        "friend": "lion"
+      },
+      "ask": "Lion is very hungry. Give Lion the bigger number.",
+      "goal": "7 on the plate.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "numbers": [
+          9,
+          6
+        ],
+        "want": 6,
+        "friend": "bunny"
+      },
+      "ask": "Bunny is not very hungry. Give Bunny the smaller number.",
+      "goal": "6 on the plate.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "numbers": [
+          8,
+          10
+        ],
+        "want": 10,
+        "friend": "bear",
+        "sizes": [
+          1.4,
+          0.7
+        ]
+      },
+      "ask": "One number is printed big. Which number is really more? Give it to Bear.",
+      "goal": "10 on the plate (printed small).",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "numbers": [
+          5,
+          9,
+          3
+        ],
+        "want": 9,
+        "friend": "dog"
+      },
+      "ask": "Give Dog the biggest number.",
+      "goal": "9 on the plate.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-0",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    },
+    {
+      "params": {
+        "numbers": [
+          6,
+          10,
+          2,
+          8
+        ],
+        "want": 2,
+        "friend": "cat"
+      },
+      "ask": "Kitty wants the smallest number. Find it.",
+      "goal": "2 on the plate.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#plate"
+        },
+        {
+          "do": "wait",
+          "ms": 300
+        }
+      ]
+    }
+  ]
+}

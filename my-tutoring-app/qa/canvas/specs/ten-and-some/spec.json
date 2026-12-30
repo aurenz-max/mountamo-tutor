@@ -7,7 +7,7 @@
     "grade": "kindergarten",
     "objective": "Compose and decompose numbers from 11 to 19 into ten ones and some further ones, using a ten frame and loose counters, and say the number (K.NBT.A.1)."
   },
-  "program": "program.tsx",
+  "program": "../../programs/ten-and-some.tsx",
   "polish": [
     "Written by Claude Code (no model call). A DI canvas (DI_CANVAS_ROADMAP.md wave 5, ten-and-some), adapted from ten-first (ten frames, counters filling in order) with the tiles and keypad dropped: the child drags each counter from a basket into a ten frame or onto a dashed mat beside it.",
     "Two kinds of problem. Card (14, 20): a numeral card names the number and the basket holds spare counters, so Check carries the rule (a full ten and 4 loose, not 1 in the frame and 4 loose) and speech checks the child reads the card as one number. Count (17, 11, 10): no card, every counter must leave the basket, so speech carries the rule (the total) and Check carries the move.",
