@@ -32,6 +32,7 @@ import { speciesProfileBoss } from '../../primitives/biology-primitives/speciesP
 import { organismCardBoss } from '../../primitives/visual-primitives/biology/organismCard.boss';
 import { mediaPlayerBoss } from '../../primitives/mediaPlayer.boss';
 import { leverLabBoss } from '../../primitives/visual-primitives/engineering/leverLab.boss';
+import { compareContrastBoss } from '../../primitives/visual-primitives/biology/compareContrast.boss';
 import { conceptCardGridBoss } from '../../primitives/conceptCardGrid.boss';
 import type { Boss } from './boss';
 import { diWordProblemSetupBoss } from '../../primitives/visual-primitives/direct-instruction/diWordProblemSetup.boss';
@@ -505,6 +506,7 @@ export const LIVE_JOURNEYS: Record<LivePrimitiveId, LiveJourney> = {
   'organism-card': bossJourney(organismCardBoss),
   'media-player': bossJourney(mediaPlayerBoss),
   'lever-lab': bossJourney(leverLabBoss),
+  'bio-compare-contrast': bossJourney(compareContrastBoss),
   'concept-card-grid': bossJourney(conceptCardGridBoss),
   'cell-builder': bossJourney(cellBuilderBoss),
   'body-workshop': bossJourney(bodyWorkshopBoss),
