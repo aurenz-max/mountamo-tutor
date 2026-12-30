@@ -1,0 +1,213 @@
+{
+  "id": "ten-and-ones-sentence",
+  "title": "Ten and Some, in Numbers",
+  "request": {
+    "topic": "Teen numbers as ten and ones",
+    "grade": "kindergarten",
+    "objective": "Compose and decompose numbers 11 to 19 with an equation, such as 14 = 10 + 4."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-05-F)",
+  "program": "../../programs/number-sentence.tsx",
+  "polish": [
+    "One new idea: writing the ten and the ones as an equation. ten-and-some builds the number with things.",
+    "The miss copies the whole teen number, or takes the 1 in 14 for one.",
+    "Two ten frames on problems 1 and 2, none on 3; on 4 both parts are missing."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a teen number is ten and some ones",
+    "summary": "The child finishes number sentences that take a teen number apart and put it together, such as 14 = 10 + _ and _ = 10 + 7, reading a full ten frame and some more, which shows a number from 11 to 19 as a ten and ones in an equation."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Ten and Some",
+        "strips": [
+          [
+            14,
+            "=",
+            10,
+            "+",
+            null
+          ]
+        ],
+        "cards": [
+          1,
+          14,
+          4,
+          10
+        ],
+        "picture": {
+          "kind": "frame",
+          "cells": 20,
+          "full": 14
+        }
+      },
+      "ask": "14 is ten and how many more?",
+      "goal": "4 is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-1-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Ten and Some",
+        "strips": [
+          [
+            null,
+            "=",
+            10,
+            "+",
+            7
+          ]
+        ],
+        "cards": [
+          7,
+          17,
+          11,
+          10
+        ],
+        "picture": {
+          "kind": "frame",
+          "cells": 20,
+          "full": 17
+        }
+      },
+      "ask": "Ten and 7 more. What number is that?",
+      "goal": "17 is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-1-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Ten and Some",
+        "strips": [
+          [
+            12,
+            "=",
+            10,
+            "+",
+            null
+          ],
+          [
+            null,
+            "=",
+            10,
+            "+",
+            9
+          ]
+        ],
+        "cards": [
+          2,
+          1,
+          19,
+          11,
+          9
+        ],
+        "picture": null
+      },
+      "ask": "No counters now. Finish both number sentences.",
+      "goal": "2 finishes the first and 19 the second.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Ten and Some",
+        "strips": [
+          [
+            16,
+            "=",
+            null,
+            "+",
+            null
+          ]
+        ],
+        "cards": [
+          1,
+          6,
+          16,
+          10
+        ],
+        "picture": null
+      },
+      "ask": "Break 16 into a ten and some ones.",
+      "goal": "10 and 6 are in the empty places.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1-5"
+        }
+      ]
+    }
+  ]
+}

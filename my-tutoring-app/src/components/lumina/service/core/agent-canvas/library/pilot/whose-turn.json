@@ -1,0 +1,514 @@
+{
+ "id": "whose-turn",
+ "title": "Whose Turn?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a fair plan gives everyone the same number of turns",
+  "summary": "The child makes a plan for taking turns on something everyone wants, putting faces on the turns so each child gets the same number, and fixes a plan when some turns are taken or a child is away, which shows solving a sharing problem with a fair schedule."
+ },
+ "request": {
+  "topic": "Solving classroom problems fairly",
+  "grade": "kindergarten",
+  "objective": "Create simple solutions for classroom problems, such as a schedule for sharing."
+ },
+ "source": "// A plan for taking turns (K social studies). One thing everyone wants, a row of turns, and the children who want it. The\n// child puts a face card on each turn. params.thing: { pic, name }. params.kids: [{ pic, name }] (2 or 3).\n// params.turns: how many turns. params.set: { \"1\": 0 } turns already planned (turn number: which child) that stay.\n// params.away: { \"2\": 1 } a turn a child cannot take, shown as that child's face crossed out over the turn.\n// Goal: every turn has a child, all have the same number of turns, and nobody has a turn while away. Any such plan is\n// right. The said answer is how many turns each child gets.\nfunction Display({ params, lumina }) {\n  const kids = (Array.isArray(params.kids) ? params.kids : [{ pic: '👧🏽', name: 'Ana' }, { pic: '👦🏿', name: 'Sam' }]).slice(0, 3), turns = Number(params.turns) || 4, thing = params.thing || { pic: '🛝', name: 'the slide' };\n  const set = params.set || {}, away = params.away || {}, each = turns / kids.length, W = 680, H = 420, TW = Math.min(118, 640 / turns), svgRef = useRef(null), tx = t => W / 2 + (t - 0.5 - turns / 2) * TW;\n  const zones = {}; for (let t = 1; t <= turns; t++) if (set[t] == null) zones['turn-' + t] = { x: tx(t) - TW / 2 + 4, y: 148, w: TW - 8, h: 104 };\n  const dd = useDragDrop({ svgRef, zones, reach: 24, onDrop: (id, z) => { if (z) dd.inZone(z).forEach(o => { if (o !== id) dd.move(o, null); }); playSound('pop'); } });\n  const list = Array.from({ length: turns }, (_, k) => k + 1), cards = [];\n  // One more card each than a fair share, so an unfair plan can be made.\n  kids.forEach((_, c) => { const used = Object.values(set).filter(v => v === c).length; for (let q = 0; q < Math.max(1, Math.ceil(each) + 1 - used); q++) cards.push({ id: `card-${c + 1}-${q + 1}`, c, q }); });\n  const who = t => { if (set[t] != null) return set[t]; const l = dd.inZone('turn-' + t); return l.length === 1 ? cards.find(x => x.id === l[0]).c : null; };\n  const plan = list.map(who), met = plan.every((c, k) => c != null && away[k + 1] !== c) && kids.every((_, c) => plan.filter(x => x === c).length === each);\n  useEffect(() => { lumina.answer(each, [{ says: turns, because: 'gives every turn to each child' }, { says: kids.length, because: 'says how many children there are' }, { says: each + 1, because: 'does not share the turns out evenly' }].filter((r, i, a) => r.says !== each && a.findIndex(x => x.says === r.says) === i)); }, []);\n  useEffect(() => { lumina.goal(met); lumina.scene({ everyoneWants: thing.name, plan: list.map(t => `turn ${t}: ${plan[t - 1] == null ? 'nobody yet' : kids[plan[t - 1]].name}${away[t] != null ? ` (${kids[away[t]].name} is away then)` : ''}`) }); }, [dd.at, met]);\n  useEffect(() => { if (dd.picked) lumina.say(kids[Number(dd.picked.split('-')[1]) - 1].name); }, [dd.picked]);\n  const pic = (e, x, y, s) => <Drawn lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} style={{ pointerEvents: 'none' }}>{e}</Drawn>;\n  return (\n    <Panel title=\"Whose Turn?\" caption=\"Drag a face onto a turn. Drag it off to change the plan.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs /><Art.Glow x={W / 2} y={66} r={90} color=\"#fbbf24\" />{pic(thing.pic, W / 2, 66, 100)}\n        <rect x={tx(1) - TW / 2 - 6} y=\"132\" width={turns * TW + 12} height=\"130\" rx=\"16\" fill=\"#16223a\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {list.map(t => <g key={t}>\n          <rect {...(zones['turn-' + t] ? dd.zone('turn-' + t) : { id: 'set-' + t })} x={tx(t) - TW / 2 + 4} y=\"148\" width={TW - 8} height=\"104\" rx=\"12\" fill={dd.hover === 'turn-' + t ? '#334155' : set[t] != null ? '#1e293b' : '#0f172a'} stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeDasharray={set[t] != null ? undefined : '6 5'} />\n          <text x={away[t] != null ? tx(t) - TW * 0.3 : tx(t)} y=\"170\" textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#cbd5e1\">{t}</text>{set[t] != null && pic(kids[set[t]].pic, tx(t), 212, 58)}\n          {away[t] != null && <g><circle cx={tx(t) + TW * 0.28} cy=\"144\" r=\"28\" fill=\"#0f172a\" stroke=\"#fb7185\" strokeWidth=\"2.5\" />{pic(kids[away[t]].pic, tx(t) + TW * 0.28, 144, 42)}<path d={`M ${tx(t) + TW * 0.28 - 19} 163 l 38 -38`} stroke=\"#fb7185\" strokeWidth=\"4\" /></g>}\n        </g>)}\n        <rect x=\"16\" y=\"290\" width={W - 32} height=\"118\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : b.q - a.q)).map(({ id, c, q }) => { const z = zones[dd.at[id]], home = z ? { x: z.x + z.w / 2, y: 212 } : { x: W / 2 + (c - (kids.length - 1) / 2) * 205 + (q - 1) * 34, y: 350 }, p = dd.pos(id, home); return (\n          <g key={id} {...dd.item(id)} transform={`translate(${p.x}, ${p.y})`}><rect x=\"-34\" y=\"-38\" width=\"68\" height=\"76\" rx=\"12\" fill={dd.picked === id ? '#475569' : z ? 'transparent' : '#334155'} stroke={z ? 'none' : '#94a3b8'} strokeWidth=\"2\" />{pic(kids[c].pic, 0, 0, 58)}</g>); })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "thing": {
+     "pic": "🛝",
+     "name": "the slide"
+    },
+    "kids": [
+     {
+      "pic": "👧🏽",
+      "name": "Ana"
+     },
+     {
+      "pic": "👦🏿",
+      "name": "Sam"
+     }
+    ],
+    "turns": 4
+   },
+   "ask": "Ana and Sam both want the slide. Fill every turn so it is fair. How many turns each?",
+   "goal": "Ana and Sam have 2 turns each, in any order.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-1-1",
+     "to": "#turn-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-1",
+     "to": "#turn-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-2",
+     "to": "#turn-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-2",
+     "to": "#turn-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-1-1",
+     "to": "#turn-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-2",
+     "to": "#turn-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-3",
+     "to": "#turn-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-1",
+     "to": "#turn-4"
+    }
+   ],
+   "scene": {
+    "everyoneWants": "the slide",
+    "plan": [
+     "turn 1: nobody yet",
+     "turn 2: nobody yet",
+     "turn 3: nobody yet",
+     "turn 4: nobody yet"
+    ]
+   },
+   "proofScene": {
+    "everyoneWants": "the slide",
+    "plan": [
+     "turn 1: Ana",
+     "turn 2: Sam",
+     "turn 3: Ana",
+     "turn 4: Sam"
+    ]
+   },
+   "missScene": {
+    "everyoneWants": "the slide",
+    "plan": [
+     "turn 1: Ana",
+     "turn 2: Ana",
+     "turn 3: Ana",
+     "turn 4: Sam"
+    ]
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 4,
+      "because": "gives every turn to each child"
+     },
+     {
+      "says": 3,
+      "because": "does not share the turns out evenly"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "thing": {
+     "pic": "🚲",
+     "name": "the bike"
+    },
+    "kids": [
+     {
+      "pic": "🧒🏻",
+      "name": "Mia"
+     },
+     {
+      "pic": "👧🏽",
+      "name": "Ana"
+     },
+     {
+      "pic": "👦🏿",
+      "name": "Sam"
+     }
+    ],
+    "turns": 6
+   },
+   "ask": "Mia, Ana and Sam all want the bike. Fill every turn so it is fair. How many turns each?",
+   "goal": "Each of the three children has 2 turns, in any order.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-1-1",
+     "to": "#turn-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-1",
+     "to": "#turn-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3-1",
+     "to": "#turn-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-2",
+     "to": "#turn-4"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-2",
+     "to": "#turn-5"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3-2",
+     "to": "#turn-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-1-1",
+     "to": "#turn-1"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-1",
+     "to": "#turn-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3-1",
+     "to": "#turn-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-2",
+     "to": "#turn-4"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-2",
+     "to": "#turn-5"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-3",
+     "to": "#turn-6"
+    }
+   ],
+   "scene": {
+    "everyoneWants": "the bike",
+    "plan": [
+     "turn 1: nobody yet",
+     "turn 2: nobody yet",
+     "turn 3: nobody yet",
+     "turn 4: nobody yet",
+     "turn 5: nobody yet",
+     "turn 6: nobody yet"
+    ]
+   },
+   "proofScene": {
+    "everyoneWants": "the bike",
+    "plan": [
+     "turn 1: Mia",
+     "turn 2: Ana",
+     "turn 3: Sam",
+     "turn 4: Mia",
+     "turn 5: Ana",
+     "turn 6: Sam"
+    ]
+   },
+   "missScene": {
+    "everyoneWants": "the bike",
+    "plan": [
+     "turn 1: Mia",
+     "turn 2: Ana",
+     "turn 3: Sam",
+     "turn 4: Mia",
+     "turn 5: Ana",
+     "turn 6: Mia"
+    ]
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "gives every turn to each child"
+     },
+     {
+      "says": 3,
+      "because": "says how many children there are"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "thing": {
+     "pic": "🥁",
+     "name": "the drum"
+    },
+    "kids": [
+     {
+      "pic": "👦🏿",
+      "name": "Sam"
+     },
+     {
+      "pic": "🧒🏻",
+      "name": "Mia"
+     },
+     {
+      "pic": "👧🏽",
+      "name": "Ana"
+     }
+    ],
+    "turns": 6,
+    "set": {
+     "1": 0,
+     "2": 0
+    }
+   },
+   "ask": "Sam is on the plan already. Fill the rest so it is fair. How many turns each?",
+   "goal": "Mia and Ana have 2 turns each and Sam has no more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-2-1",
+     "to": "#turn-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3-1",
+     "to": "#turn-4"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-2",
+     "to": "#turn-5"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3-2",
+     "to": "#turn-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-2-1",
+     "to": "#turn-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3-1",
+     "to": "#turn-4"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-1",
+     "to": "#turn-5"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-2",
+     "to": "#turn-6"
+    }
+   ],
+   "scene": {
+    "everyoneWants": "the drum",
+    "plan": [
+     "turn 1: Sam",
+     "turn 2: Sam",
+     "turn 3: nobody yet",
+     "turn 4: nobody yet",
+     "turn 5: nobody yet",
+     "turn 6: nobody yet"
+    ]
+   },
+   "proofScene": {
+    "everyoneWants": "the drum",
+    "plan": [
+     "turn 1: Sam",
+     "turn 2: Sam",
+     "turn 3: Mia",
+     "turn 4: Ana",
+     "turn 5: Mia",
+     "turn 6: Ana"
+    ]
+   },
+   "missScene": {
+    "everyoneWants": "the drum",
+    "plan": [
+     "turn 1: Sam",
+     "turn 2: Sam",
+     "turn 3: Mia",
+     "turn 4: Ana",
+     "turn 5: Sam",
+     "turn 6: Mia"
+    ]
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "gives every turn to each child"
+     },
+     {
+      "says": 3,
+      "because": "says how many children there are"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "thing": {
+     "pic": "💻",
+     "name": "the computer"
+    },
+    "kids": [
+     {
+      "pic": "👧🏽",
+      "name": "Ana"
+     },
+     {
+      "pic": "🧒🏻",
+      "name": "Mia"
+     },
+     {
+      "pic": "👦🏿",
+      "name": "Sam"
+     }
+    ],
+    "turns": 6,
+    "set": {
+     "1": 1
+    },
+    "away": {
+     "2": 0,
+     "6": 2
+    }
+   },
+   "ask": "A crossed-out child is away for that turn. Fill every turn so it is fair. How many each?",
+   "goal": "Each child has 2 turns, Ana not on turn 2 and Sam not on turn 6.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#card-3-1",
+     "to": "#turn-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-1",
+     "to": "#turn-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3-2",
+     "to": "#turn-4"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-1",
+     "to": "#turn-5"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-2",
+     "to": "#turn-6"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#card-1-1",
+     "to": "#turn-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3-1",
+     "to": "#turn-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1-2",
+     "to": "#turn-4"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2-1",
+     "to": "#turn-5"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3-2",
+     "to": "#turn-6"
+    }
+   ],
+   "scene": {
+    "everyoneWants": "the computer",
+    "plan": [
+     "turn 1: Mia",
+     "turn 2: nobody yet (Ana is away then)",
+     "turn 3: nobody yet",
+     "turn 4: nobody yet",
+     "turn 5: nobody yet",
+     "turn 6: nobody yet (Sam is away then)"
+    ]
+   },
+   "proofScene": {
+    "everyoneWants": "the computer",
+    "plan": [
+     "turn 1: Mia",
+     "turn 2: Sam (Ana is away then)",
+     "turn 3: Ana",
+     "turn 4: Sam",
+     "turn 5: Mia",
+     "turn 6: Ana (Sam is away then)"
+    ]
+   },
+   "missScene": {
+    "everyoneWants": "the computer",
+    "plan": [
+     "turn 1: Mia",
+     "turn 2: Ana (Ana is away then)",
+     "turn 3: Sam",
+     "turn 4: Ana",
+     "turn 5: Mia",
+     "turn 6: Sam (Sam is away then)"
+    ]
+   },
+   "spoken": {
+    "answer": 2,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "gives every turn to each child"
+     },
+     {
+      "says": 3,
+      "because": "says how many children there are"
+     }
+    ]
+   }
+  }
+ ]
+}

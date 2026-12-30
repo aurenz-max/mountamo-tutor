@@ -1,0 +1,202 @@
+{
+  "id": "finish-the-sentence-to-5",
+  "title": "Finish the Number Sentence",
+  "request": {
+    "topic": "Missing numbers within 5",
+    "grade": "kindergarten",
+    "objective": "Solve missing number problems within 5, such as 3 + _ = 5 and 5 - _ = 2."
+  },
+  "from": "k-audit 2026-12-30, night build (OPS001-03-E)",
+  "program": "../../programs/number-sentence.tsx",
+  "polish": [
+    "One new idea: the empty place can be in the middle or at the start, not only after the equals sign.",
+    "The miss adds or copies the numbers that are printed: the child who reads every sentence as \"do the sum\".",
+    "The five frame is a tool: the child puts counters in or takes them out, and it is never judged. Problem 1 starts it filled.",
+    "Program shared with take-away-mystery, ten-and-ones-sentence and fact-family-house."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "both sides of the equals sign are one amount",
+    "summary": "The child finds the missing number in number sentences within 5, such as 3 + _ = 5, _ + 1 = 4 and 5 - _ = 2, with counters in a frame to work it out, which shows solving for the unknown number."
+  },
+  "problems": [
+    {
+      "params": {
+        "strips": [
+          [
+            3,
+            "+",
+            null,
+            "=",
+            5
+          ]
+        ],
+        "cards": [
+          5,
+          2,
+          3,
+          4
+        ],
+        "picture": {
+          "kind": "frame",
+          "cells": 5,
+          "full": 3
+        }
+      },
+      "ask": "3 and how many more make 5? Fill the empty place.",
+      "goal": "2 is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "strips": [
+          [
+            null,
+            "+",
+            1,
+            "=",
+            4
+          ]
+        ],
+        "cards": [
+          5,
+          1,
+          4,
+          3
+        ],
+        "picture": {
+          "kind": "frame",
+          "cells": 5
+        }
+      },
+      "ask": "Some number and 1 more make 4. What is the number?",
+      "goal": "3 is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-1-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "strips": [
+          [
+            5,
+            "-",
+            null,
+            "=",
+            2
+          ]
+        ],
+        "cards": [
+          2,
+          3,
+          5,
+          4
+        ],
+        "picture": {
+          "kind": "frame",
+          "cells": 5,
+          "full": 5
+        }
+      },
+      "ask": "There are 5. Some go away and 2 are left. How many go away?",
+      "goal": "3 is in the empty place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-1-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "strips": [
+          [
+            1,
+            "+",
+            null,
+            "=",
+            5
+          ],
+          [
+            4,
+            "-",
+            null,
+            "=",
+            1
+          ]
+        ],
+        "cards": [
+          1,
+          3,
+          5,
+          4
+        ],
+        "picture": null
+      },
+      "ask": "Finish both. One adds and one takes away.",
+      "goal": "4 finishes the first and 3 the second.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2-3"
+        }
+      ]
+    }
+  ]
+}

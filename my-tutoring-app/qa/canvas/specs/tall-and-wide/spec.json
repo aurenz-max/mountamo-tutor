@@ -1,0 +1,462 @@
+{
+  "id": "tall-and-wide",
+  "title": "Tall and Wide",
+  "request": {
+    "topic": "Measurable attributes",
+    "grade": "kindergarten",
+    "objective": "Classify objects using two measurable attributes at once (height and width, weight and size)."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-01-G)",
+  "program": "../../programs/two-way-sort.tsx",
+  "polish": [
+    "One new idea: two measurable attributes of one thing are separate, so wide can be short and big can be light.",
+    "Weight is seen on the spring a box stands on: a heavy box squashes it. The boxes look alike otherwise, so size cannot stand in for weight.",
+    "The miss puts the last thing right on one sign and wrong on the other."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort",
+      "measure"
+    ],
+    "mechanism": "height, width, size and weight vary separately",
+    "summary": "The child sorts blocks into boxes signed tall or short and wide or narrow, then wrapped boxes that stand on springs by big or small and heavy or light, so big does not mean heavy, which shows classifying by two measurable attributes at the same time."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Tall and Wide",
+        "cols": [
+          {
+            "key": "wide",
+            "val": "wide"
+          },
+          {
+            "key": "wide",
+            "val": "narrow"
+          }
+        ],
+        "rows": [
+          {
+            "key": "tall",
+            "val": "tall"
+          },
+          {
+            "key": "tall",
+            "val": "short"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "tall": "tall",
+            "wide": "narrow"
+          },
+          {
+            "id": "b",
+            "tall": "short",
+            "wide": "wide"
+          },
+          {
+            "id": "c",
+            "tall": "tall",
+            "wide": "wide"
+          },
+          {
+            "id": "d",
+            "tall": "short",
+            "wide": "narrow"
+          }
+        ]
+      },
+      "ask": "Put each block where both signs match. How tall? How wide?",
+      "goal": "Each block matches its height sign and its width sign.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-2-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-1-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Tall and Wide",
+        "cols": [
+          {
+            "key": "wide",
+            "val": "narrow"
+          },
+          {
+            "key": "wide",
+            "val": "wide"
+          }
+        ],
+        "rows": [
+          {
+            "key": "tall",
+            "val": "short"
+          },
+          {
+            "key": "tall",
+            "val": "tall"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "tall": "short",
+            "wide": "wide"
+          },
+          {
+            "id": "b",
+            "tall": "tall",
+            "wide": "narrow"
+          },
+          {
+            "id": "c",
+            "tall": "short",
+            "wide": "narrow"
+          },
+          {
+            "id": "d",
+            "tall": "tall",
+            "wide": "wide"
+          },
+          {
+            "id": "e",
+            "tall": "tall",
+            "wide": "narrow"
+          },
+          {
+            "id": "f",
+            "tall": "short",
+            "wide": "wide"
+          }
+        ]
+      },
+      "ask": "The signs moved. Sort all six blocks.",
+      "goal": "All six blocks match their height sign and their width sign.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#box-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#box-2-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Big and Heavy",
+        "cols": [
+          {
+            "key": "size",
+            "val": "big"
+          },
+          {
+            "key": "size",
+            "val": "small"
+          }
+        ],
+        "rows": [
+          {
+            "key": "weight",
+            "val": "heavy"
+          },
+          {
+            "key": "weight",
+            "val": "light"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "size": "small",
+            "weight": "heavy"
+          },
+          {
+            "id": "b",
+            "size": "big",
+            "weight": "light"
+          },
+          {
+            "id": "c",
+            "size": "big",
+            "weight": "heavy"
+          },
+          {
+            "id": "d",
+            "size": "small",
+            "weight": "light"
+          }
+        ]
+      },
+      "ask": "A heavy present squashes its spring. Sort by size and by weight.",
+      "goal": "Each box matches its size sign and its weight sign, read from its spring.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-2-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-1-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Big and Heavy",
+        "cols": [
+          {
+            "key": "size",
+            "val": "small"
+          },
+          {
+            "key": "size",
+            "val": "big"
+          }
+        ],
+        "rows": [
+          {
+            "key": "weight",
+            "val": "light"
+          },
+          {
+            "key": "weight",
+            "val": "heavy"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "size": "big",
+            "weight": "light"
+          },
+          {
+            "id": "b",
+            "size": "small",
+            "weight": "heavy"
+          },
+          {
+            "id": "c",
+            "size": "big",
+            "weight": "heavy"
+          },
+          {
+            "id": "d",
+            "size": "small",
+            "weight": "light"
+          },
+          {
+            "id": "e",
+            "size": "small",
+            "weight": "heavy"
+          },
+          {
+            "id": "f",
+            "size": "big",
+            "weight": "light"
+          }
+        ]
+      },
+      "ask": "Now sort six presents. Watch the springs!",
+      "goal": "All six boxes match their size sign and their weight sign.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#box-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#box-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#box-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#box-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#box-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#box-2-2"
+        }
+      ]
+    }
+  ]
+}

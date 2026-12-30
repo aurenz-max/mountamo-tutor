@@ -1,0 +1,342 @@
+{
+  "id": "whose-turn",
+  "title": "Whose Turn?",
+  "request": {
+    "topic": "Solving classroom problems fairly",
+    "grade": "kindergarten",
+    "objective": "Create simple solutions for classroom problems, such as a schedule for sharing."
+  },
+  "from": "k-audit 2026-12-30, night build (SS001-05-H)",
+  "program": "../../programs/fair-turns.tsx",
+  "polish": [
+    "One new idea: a plan is fair when everyone has the same number of turns. Any order is right.",
+    "The miss gives one child an extra turn.",
+    "Problem 3 starts from a plan that is already lopsided; problem 4 has a child who is away for one turn."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a fair plan gives everyone the same number of turns",
+    "summary": "The child makes a plan for taking turns on something everyone wants, putting faces on the turns so each child gets the same number, and fixes a plan when some turns are taken or a child is away, which shows solving a sharing problem with a fair schedule."
+  },
+  "problems": [
+    {
+      "params": {
+        "thing": {
+          "pic": "🛝",
+          "name": "the slide"
+        },
+        "kids": [
+          {
+            "pic": "👧🏽",
+            "name": "Ana"
+          },
+          {
+            "pic": "👦🏿",
+            "name": "Sam"
+          }
+        ],
+        "turns": 4
+      },
+      "ask": "Ana and Sam both want the slide. Fill every turn so it is fair. How many turns each?",
+      "goal": "Ana and Sam have 2 turns each, in any order.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1-1",
+          "to": "#turn-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-1",
+          "to": "#turn-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-2",
+          "to": "#turn-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-2",
+          "to": "#turn-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1-1",
+          "to": "#turn-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-2",
+          "to": "#turn-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-3",
+          "to": "#turn-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-1",
+          "to": "#turn-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": {
+          "pic": "🚲",
+          "name": "the bike"
+        },
+        "kids": [
+          {
+            "pic": "🧒🏻",
+            "name": "Mia"
+          },
+          {
+            "pic": "👧🏽",
+            "name": "Ana"
+          },
+          {
+            "pic": "👦🏿",
+            "name": "Sam"
+          }
+        ],
+        "turns": 6
+      },
+      "ask": "Mia, Ana and Sam all want the bike. Fill every turn so it is fair. How many turns each?",
+      "goal": "Each of the three children has 2 turns, in any order.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-1-1",
+          "to": "#turn-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-1",
+          "to": "#turn-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3-1",
+          "to": "#turn-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-2",
+          "to": "#turn-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-2",
+          "to": "#turn-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3-2",
+          "to": "#turn-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1-1",
+          "to": "#turn-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-1",
+          "to": "#turn-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3-1",
+          "to": "#turn-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-2",
+          "to": "#turn-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-2",
+          "to": "#turn-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-3",
+          "to": "#turn-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": {
+          "pic": "🥁",
+          "name": "the drum"
+        },
+        "kids": [
+          {
+            "pic": "👦🏿",
+            "name": "Sam"
+          },
+          {
+            "pic": "🧒🏻",
+            "name": "Mia"
+          },
+          {
+            "pic": "👧🏽",
+            "name": "Ana"
+          }
+        ],
+        "turns": 6,
+        "set": {
+          "1": 0,
+          "2": 0
+        }
+      },
+      "ask": "Sam is on the plan already. Fill the rest so it is fair. How many turns each?",
+      "goal": "Mia and Ana have 2 turns each and Sam has no more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2-1",
+          "to": "#turn-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3-1",
+          "to": "#turn-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-2",
+          "to": "#turn-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3-2",
+          "to": "#turn-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2-1",
+          "to": "#turn-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3-1",
+          "to": "#turn-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-1",
+          "to": "#turn-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-2",
+          "to": "#turn-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": {
+          "pic": "💻",
+          "name": "the computer"
+        },
+        "kids": [
+          {
+            "pic": "👧🏽",
+            "name": "Ana"
+          },
+          {
+            "pic": "🧒🏻",
+            "name": "Mia"
+          },
+          {
+            "pic": "👦🏿",
+            "name": "Sam"
+          }
+        ],
+        "turns": 6,
+        "set": {
+          "1": 1
+        },
+        "away": {
+          "2": 0,
+          "6": 2
+        }
+      },
+      "ask": "A crossed-out child is away for that turn. Fill every turn so it is fair. How many each?",
+      "goal": "Each child has 2 turns, Ana not on turn 2 and Sam not on turn 6.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3-1",
+          "to": "#turn-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-1",
+          "to": "#turn-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3-2",
+          "to": "#turn-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-1",
+          "to": "#turn-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-2",
+          "to": "#turn-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1-1",
+          "to": "#turn-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3-1",
+          "to": "#turn-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1-2",
+          "to": "#turn-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2-1",
+          "to": "#turn-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3-2",
+          "to": "#turn-6"
+        }
+      ]
+    }
+  ]
+}
