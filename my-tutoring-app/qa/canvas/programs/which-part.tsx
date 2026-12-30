@@ -1,7 +1,7 @@
 // Which part does it? (K science). A child, an animal or a plant stands on the stage, and a round place hangs off each part. The
 // tray holds jobs: a bell to hear, a ball to kick, water to drink. The child gives each job to the part that does it. A job may
 // be done by more than one part (hands and arms both hug). Name stickers work the same way: the part it names is the part it goes on.
-// params.figures: 1 or 2 keys of FIGURES. params.parts: which parts hang a place, as 'figure.part'. params.jobs: 2 to 5 keys of JOBS.
+// params.figures: 1 or 2 keys of FIGURES. params.parts: which parts hang a place, as 'figure.part'. params.jobs: 2 to 5 keys of JOBS. params.share: true lets a part hold more than one job.
 // params.title: the Panel's title. params.say: the job the spoken question is about; params.choices: the parts the ask names;
 // params.wrong: [{ says, because }].
 function Display({ params, lumina }) {
@@ -42,7 +42,7 @@ function Display({ params, lumina }) {
   const geo = p => { const [f, q] = p.split('.'), l = lay(f), [, px, py, dx, dy] = FIGURES[f].parts[q]; return { px: l.x + px * l.w, py: l.y + py * l.h, x: Math.min(l.cx + PW / 2 - R - 14, Math.max(l.cx - PW / 2 + R + 14, l.cx + dx * (l.k < 1 ? 0.96 : 1))), y: Math.min(FH - R - 4, Math.max(R + 6, l.cy + dy * l.k)) }; };
   const svgRef = useRef(null);
   const ZONES = Object.fromEntries(parts.map(p => { const g = geo(p); return [p.replace('.', '-'), { x: g.x - R, y: g.y - R, w: R * 2, h: R * 2 }]; }));
-  const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 26, onDrop: (j, z) => { if (z) { jobs.forEach(o => { if (o !== j && dnd.at[o] === z && jobs.length <= parts.length) dnd.move(o, null); }); playSound('pop', { loud: 0.35 }); } } });
+  const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 26, onDrop: (j, z) => { if (z) { jobs.forEach(o => { if (o !== j && dnd.at[o] === z && jobs.length <= parts.length && !params.share) dnd.move(o, null); }); playSound('pop', { loud: 0.35 }); } } });
   useEffect(() => { if (dnd.lifted) lumina.say(JOBS[dnd.lifted][0]); }, [dnd.lifted]);
   const at = j => (dnd.dragging && dnd.held === j ? null : (dnd.at[j] || '').replace('-', '.') || null);
   const now = jobs.map(at).join();

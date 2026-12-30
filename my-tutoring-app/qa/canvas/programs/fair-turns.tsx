@@ -16,7 +16,7 @@ function Display({ params, lumina }) {
   const plan = list.map(who), met = plan.every((c, k) => c != null && away[k + 1] !== c) && kids.every((_, c) => plan.filter(x => x === c).length === each);
   useEffect(() => { lumina.answer(each, [{ says: turns, because: 'gives every turn to each child' }, { says: kids.length, because: 'says how many children there are' }, { says: each + 1, because: 'does not share the turns out evenly' }].filter((r, i, a) => r.says !== each && a.findIndex(x => x.says === r.says) === i)); }, []);
   useEffect(() => { lumina.goal(met); lumina.scene({ everyoneWants: thing.name, plan: list.map(t => `turn ${t}: ${plan[t - 1] == null ? 'nobody yet' : kids[plan[t - 1]].name}${away[t] != null ? ` (${kids[away[t]].name} is away then)` : ''}`) }); }, [dd.at, met]);
-  useEffect(() => { if (dd.picked) lumina.say(kids[Number(dd.picked.split('-')[1]) - 1].name); }, [dd.picked]);
+  useEffect(() => { if (dd.lifted) lumina.say(kids[Number(dd.lifted.split('-')[1]) - 1].name); }, [dd.lifted]);
   const pic = (e, x, y, s) => <Drawn lift x={x} y={y} textAnchor="middle" dominantBaseline="middle" fontSize={s} style={{ pointerEvents: 'none' }}>{e}</Drawn>;
   return (
     <Panel title="Whose Turn?" caption="Drag a face onto a turn. Drag it off to change the plan.">

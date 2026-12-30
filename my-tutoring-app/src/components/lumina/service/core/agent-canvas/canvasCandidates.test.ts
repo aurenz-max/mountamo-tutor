@@ -2,10 +2,12 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PRESCHOOL_LESSON, canvasPool, canvasesMatchedFor, findCanvas, gradeBelow, gradesFor, isPreschoolLesson, practiceCandidates, preschoolRun, type CanvasOffer } from './canvasCandidates';
 import { CANVAS_LIBRARY } from './library';
 import { CANVAS_PILOT } from './library/pilot';
-import awaitingJudge from './awaitingJudge.json';
+import heldList from './awaitingJudge.json';
 import { UNIVERSAL_CATALOG, applyCanvasPicks, withCanvasOffers } from '../../manifest/generate-manifest';
 import { flattenManifestToLayout } from '../../manifest/flattenManifest';
 import type { ExhibitManifest } from '../../../types';
+
+const awaitingJudge: string[] = heldList; // typed here, because an empty list in JSON has no element type
 
 vi.mock('./pilotVotes', async (orig) => ({ ...(await orig<typeof import('./pilotVotes')>()), heldCanvasIds: () => held }));
 // Generated ids come from the model; only the schema's reply is faked, and code's own filters run for real.

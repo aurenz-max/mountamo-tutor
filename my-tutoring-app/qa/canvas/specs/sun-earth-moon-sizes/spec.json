@@ -86,7 +86,7 @@
         "round": "row",
         "wide": "earth"
       },
-      "ask": "How many Moons fit across the Earth, from edge to edge?",
+      "ask": "About how many Moons fit across the Earth, from edge to edge?",
       "goal": "Four Moons.",
       "proof": [
         {

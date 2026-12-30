@@ -20,7 +20,7 @@ function Display({ params, lumina }) {
   };
   const svgRef = useRef(null), [stirred, setStirred] = useState(0);
   const dnd = useDragDrop({ svgRef, zones: { bowl: { x: CX - 130, y: 120, w: 260, h: 170 } }, reach: 40, onDrop: (j, z) => { setStirred(0); if (z) { const inb = dnd.inZone('bowl').filter(o => o !== j); if (inb.length >= 2) dnd.move(inb[0], null); playSound(STUFF[j][1] === 'wet' ? 'splash' : 'pop', { loud: 0.35 }); } } });
-  useEffect(() => { if (dnd.picked) lumina.say(STUFF[dnd.picked][0]); }, [dnd.picked]);
+  useEffect(() => { if (dnd.lifted) lumina.say(STUFF[dnd.lifted][0]); }, [dnd.lifted]);
   const bowl = dnd.inZone('bowl').filter(j => !(dnd.dragging && dnd.held === j)), out = bowl.length === 2 ? make(bowl[0], bowl[1]) : null, now = bowl.join() + stirred;
   useEffect(() => {
     lumina.goal(!!out && stirred > 0 && (out[0] === job || (job === 'apart' && out[0] === 'sunk')));

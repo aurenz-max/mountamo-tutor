@@ -11,7 +11,8 @@
  "polish": [
   "One idea: a tool is something that solves a problem. The tool works in front of the child: light fills the cave, the tiny bug looks big, the pumpkins roll.",
   "The world answers what it is given: help changes it, anything else just sits there. No tick, no words.",
-  "A tap says a thing's name. Later problems have more things than worlds, so the last one cannot be got by leaving."
+  "A tap says a thing's name. Later problems have more things than worlds, so the last one cannot be got by leaving.",
+  "12-30, second reading: a spoon replaces the broom, which could have reached the teddy."
  ],
  "serves": {
   "grades": [
@@ -81,7 +82,7 @@
      "bug"
     ],
     "things": [
-     "broom",
+     "spoon",
      "lens",
      "ladder"
     ]
@@ -107,7 +108,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#broom",
+     "target": "#spoon",
      "to": "#shelf"
     },
     {
