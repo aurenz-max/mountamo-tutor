@@ -1,0 +1,230 @@
+{
+ "id": "let-bunny-sleep",
+ "title": "Let Bunny Sleep",
+ "request": {
+  "topic": "Soft and loud sounds, and stuff that blocks sound",
+  "grade": "kindergarten",
+  "objective": "Make a sound soft or loud, and choose the material that blocks it."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-03-F); written by Claude Code, no model call",
+ "program": "../../programs/hush-the-sound.tsx",
+ "polish": [
+  "One idea at a time: a soft hit makes a soft sound; thick soft stuff soaks sound up; two layers soak up more; thin or hard stuff lets the sound through.",
+  "The child hears the change: every tap on the sound button plays at the loudness that gets through."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "choose"
+  ],
+  "mechanism": "thick soft stuff soaks up sound",
+  "summary": "Play a drum softly or hard, then put a pillow, foam, paper or a glass lid round a ringing bell and hear how much sound still reaches a sleeping bunny. Sound energy with simple instruments and sound-blocking materials."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Play It Softly",
+    "source": "drum",
+    "job": "sleep"
+   },
+   "ask": "Bunny is asleep. Play the drum, but do not wake Bunny.",
+   "goal": "A soft hit.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hit-soft"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hit-hard"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "The Bell Rings On",
+    "source": "bell",
+    "covers": [
+     "paper",
+     "pillow",
+     "lid"
+    ],
+    "layers": 1,
+    "job": "sleep",
+    "say": {
+     "choices": [
+      "paper",
+      "pillow",
+      "glass lid"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "glass lid",
+      "because": "thinks hard and strong things stop sound best"
+     },
+     {
+      "says": "paper",
+      "because": "thinks anything that covers the bell stops the sound"
+     }
+    ]
+   },
+   "ask": "What hushes the bell: paper, a pillow or a glass lid? Try it, so Bunny can sleep.",
+   "goal": "The pillow.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    },
+    {
+     "do": "drag",
+     "target": "#pillow",
+     "to": "#wrap"
+    },
+    {
+     "do": "click",
+     "target": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lid",
+     "to": "#wrap"
+    },
+    {
+     "do": "click",
+     "target": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Hear It Through",
+    "source": "bell",
+    "covers": [
+     "foam",
+     "net",
+     "coat"
+    ],
+    "layers": 1,
+    "job": "wake"
+   },
+   "ask": "Time to get up! Cover the bell, but let Bunny still hear it.",
+   "goal": "The net.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#net",
+     "to": "#wrap"
+    },
+    {
+     "do": "click",
+     "target": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coat",
+     "to": "#wrap"
+    },
+    {
+     "do": "click",
+     "target": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Two Layers",
+    "source": "bell",
+    "covers": [
+     "leaf",
+     "foam",
+     "can",
+     "net",
+     "scarf"
+    ],
+    "layers": 2,
+    "job": "sleep"
+   },
+   "ask": "Two things fit round the bell. Which two keep Bunny asleep?",
+   "goal": "Foam or the scarf, with anything.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#foam",
+     "to": "#wrap"
+    },
+    {
+     "do": "drag",
+     "target": "#scarf",
+     "to": "#wrap"
+    },
+    {
+     "do": "click",
+     "target": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#can",
+     "to": "#wrap"
+    },
+    {
+     "do": "drag",
+     "target": "#net",
+     "to": "#wrap"
+    },
+    {
+     "do": "click",
+     "target": "#ring"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}

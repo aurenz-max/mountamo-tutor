@@ -1,0 +1,268 @@
+{
+ "id": "wash-and-brush",
+ "title": "Wash and Brush",
+ "request": {
+  "topic": "Keeping clean: washing hands and brushing teeth",
+  "grade": "kindergarten",
+  "objective": "Do the steps of washing hands and brushing teeth so that the germs are really gone."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-03-D); written by Claude Code, no model call",
+ "program": "../../programs/clean-up.tsx",
+ "polish": [
+  "One idea: getting clean takes steps, and each does its own job. Half the hand wash is done first, then the whole wash, then teeth, then a wash with things that do not belong.",
+  "The world is honest: soap needs water, germs only come off with scrubbing and a rinse, and a towel dries."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "order",
+   "experiment"
+  ],
+  "mechanism": "soap, scrubbing and rinsing take germs away",
+  "summary": "Use water, soap, scrubbing, a rinse and a towel on muddy hands, and toothpaste, a brush and water on teeth, until the germs are gone. Practicing health and hygiene: handwashing, dental care and daily routines."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Soap Is On",
+    "what": "hands",
+    "start": "soapy",
+    "tools": [
+     "towel",
+     "water",
+     "scrub"
+    ]
+   },
+   "ask": "The soap is on. Finish washing so the germs are gone and the hands are dry.",
+   "goal": "Scrub, water, towel.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#scrub",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Muddy Hands",
+    "what": "hands",
+    "start": "dirty",
+    "tools": [
+     "towel",
+     "soap",
+     "scrub",
+     "water"
+    ]
+   },
+   "ask": "These hands played in mud. Wash them, from start to end.",
+   "goal": "Water, soap, scrub, water, towel.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#soap",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#scrub",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Brush Your Teeth",
+    "what": "teeth",
+    "tools": [
+     "rinse",
+     "brush",
+     "paste"
+    ],
+    "say": {
+     "choices": [
+      "water",
+      "brush"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "water",
+      "because": "washes the toothpaste off before it has worked"
+     }
+    ]
+   },
+   "ask": "After the toothpaste, what comes next: brush or water? Get the teeth clean.",
+   "goal": "Toothpaste, brush, water.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#paste",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#brush",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#rinse",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#paste",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#rinse",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Before Lunch",
+    "what": "hands",
+    "start": "dirty",
+    "tools": [
+     "paint",
+     "scrub",
+     "water",
+     "glove",
+     "towel",
+     "soap"
+    ]
+   },
+   "ask": "Time for lunch! Get these hands clean. You will not need everything.",
+   "goal": "Water, soap, scrub, water, towel.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#soap",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#scrub",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#scrub",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,203 @@
+{
+ "id": "puppet-joints",
+ "title": "Bend the Puppet",
+ "request": {
+  "topic": "Joints: where the body bends, stretches and turns",
+  "grade": "kindergarten",
+  "objective": "Find the joints and bend or straighten them to make the body move."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-03-C); written by Claude Code, no model call",
+ "program": "../../programs/puppet-joints.tsx",
+ "polish": [
+  "One idea: the body bends only at its joints, and each joint has a name. One named joint, then a pose to copy, then straightening, then working out the joint a job needs.",
+  "A tap says the joint's name every time."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "choose"
+  ],
+  "mechanism": "the body bends only at its joints",
+  "summary": "Tap a puppet's neck, shoulder, elbow, hip or knee to bend it or make it straight, copy a pose, and choose the joints it needs to sit down or drink. Body movements (bending, stretching, rotating) and the joints that make them."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Find the Elbow",
+    "pose": [
+     "elbow"
+    ],
+    "job": "drink"
+   },
+   "ask": "The puppet is thirsty. Bend only its elbow to lift the cup.",
+   "goal": "The elbow is bent.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#joint-elbow"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#joint-shoulder"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Copy the Pose",
+    "pose": [
+     "shoulder",
+     "knee"
+    ],
+    "card": true
+   },
+   "ask": "Look at the card. Bend the same joints on your puppet.",
+   "goal": "Shoulder and knee are bent.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#joint-shoulder"
+    },
+    {
+     "do": "click",
+     "target": "#joint-knee"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#joint-elbow"
+    },
+    {
+     "do": "click",
+     "target": "#joint-hip"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Stretch It Out",
+    "pose": [],
+    "start": [
+     "neck",
+     "elbow",
+     "hip",
+     "knee"
+    ]
+   },
+   "ask": "The puppet is all curled up. Make every joint straight.",
+   "goal": "Every joint is straight.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#joint-neck"
+    },
+    {
+     "do": "click",
+     "target": "#joint-elbow"
+    },
+    {
+     "do": "click",
+     "target": "#joint-hip"
+    },
+    {
+     "do": "click",
+     "target": "#joint-knee"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#joint-elbow"
+    },
+    {
+     "do": "click",
+     "target": "#joint-knee"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Sit Down",
+    "pose": [
+     "hip",
+     "knee"
+    ],
+    "job": "sit",
+    "say": {
+     "choices": [
+      "elbow",
+      "knee",
+      "neck"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "neck",
+      "because": "has not linked sitting with the legs"
+     }
+    ]
+   },
+   "ask": "Which joint does it need to sit: elbow, knee or neck? Bend that one and one more.",
+   "goal": "Hip and knee are bent.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#joint-hip"
+    },
+    {
+     "do": "click",
+     "target": "#joint-knee"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#joint-knee"
+    },
+    {
+     "do": "click",
+     "target": "#joint-elbow"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,315 @@
+{
+ "id": "power-it-up",
+ "title": "Power It Up",
+ "request": {
+  "topic": "Sun, batteries and electricity make things work",
+  "grade": "kindergarten",
+  "objective": "Give each thing the power it runs on, and tell what that power turns into."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-03-D); written by Claude Code, no model call",
+ "program": "../../programs/power-up.tsx",
+ "polish": [
+  "One idea: a thing works when it gets the power it was made for. Battery and plug, then the sun as well, then what the power turns into: light, heat, sound or moving, then both together with new things.",
+  "A right power makes the thing come on, a wrong one does nothing. A radio takes a battery or a plug."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place",
+   "experiment"
+  ],
+  "mechanism": "power turns into light, heat, sound or motion",
+  "summary": "Give a flashlight a battery, a toaster a plug and a plant the sun, see each one come on, and show what the power turned into: light, heat, sound or moving. Matching energy sources to devices, and simple energy transfer."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Battery or Plug",
+    "things": [
+     "lamp",
+     "robot",
+     "toaster"
+    ]
+   },
+   "ask": "Nothing is on! Give each thing the power it needs.",
+   "goal": "Plug to lamp and toaster, battery to robot.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-lamp"
+    },
+    {
+     "do": "drag",
+     "target": "#battery",
+     "to": "#in-robot"
+    },
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-toaster"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#battery",
+     "to": "#in-lamp"
+    },
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-robot"
+    },
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-toaster"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Sun Power",
+    "things": [
+     "plant",
+     "flashlight",
+     "solar",
+     "washer"
+    ],
+    "say": {
+     "thing": "plant",
+     "choices": [
+      "battery",
+      "sun",
+      "wall plug"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "battery",
+      "because": "thinks all power comes from a battery"
+     },
+     {
+      "says": "wall plug",
+      "because": "thinks everything that needs power is plugged in"
+     }
+    ]
+   },
+   "ask": "What does a plant grow with: battery, sun or wall plug? Power up all four.",
+   "goal": "Sun to plant and roof panel, battery to flashlight, plug to washing machine.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#in-plant"
+    },
+    {
+     "do": "drag",
+     "target": "#battery",
+     "to": "#in-flashlight"
+    },
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#in-solar"
+    },
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-washer"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-plant"
+    },
+    {
+     "do": "drag",
+     "target": "#battery",
+     "to": "#in-flashlight"
+    },
+    {
+     "do": "drag",
+     "target": "#battery",
+     "to": "#in-solar"
+    },
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-washer"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Does It Turn Into?",
+    "things": [
+     "lamp",
+     "car"
+    ],
+    "gives": true
+   },
+   "ask": "Power each thing. Then show what the power turns into.",
+   "goal": "Plug to light, battery to moving.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-lamp"
+    },
+    {
+     "do": "drag",
+     "target": "#battery",
+     "to": "#in-car"
+    },
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#out-lamp"
+    },
+    {
+     "do": "drag",
+     "target": "#moves",
+     "to": "#out-car"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-lamp"
+    },
+    {
+     "do": "drag",
+     "target": "#battery",
+     "to": "#in-car"
+    },
+    {
+     "do": "drag",
+     "target": "#heat",
+     "to": "#out-lamp"
+    },
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#out-car"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Power and What It Gives",
+    "things": [
+     "radio",
+     "rock",
+     "fan"
+    ],
+    "gives": true
+   },
+   "ask": "Three new things. Give each its power. What does the power turn into?",
+   "goal": "Radio to sound, sun to a warm rock, fan plug to moving.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-radio"
+    },
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#in-rock"
+    },
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-fan"
+    },
+    {
+     "do": "drag",
+     "target": "#sound",
+     "to": "#out-radio"
+    },
+    {
+     "do": "drag",
+     "target": "#heat",
+     "to": "#out-rock"
+    },
+    {
+     "do": "drag",
+     "target": "#moves",
+     "to": "#out-fan"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-radio"
+    },
+    {
+     "do": "drag",
+     "target": "#battery",
+     "to": "#in-rock"
+    },
+    {
+     "do": "drag",
+     "target": "#plug",
+     "to": "#in-fan"
+    },
+    {
+     "do": "drag",
+     "target": "#moves",
+     "to": "#out-radio"
+    },
+    {
+     "do": "drag",
+     "target": "#heat",
+     "to": "#out-rock"
+    },
+    {
+     "do": "drag",
+     "target": "#heat",
+     "to": "#out-fan"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  }
+ ]
+}

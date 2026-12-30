@@ -19,23 +19,22 @@ function Display({ params, lumina }) {
 
   const pic = (name, x, y, s, flip) => <g transform={flip ? `translate(${2 * x} 0) scale(-1 1)` : ''}><Drawn thing={name} x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">⬜</Drawn></g>;
   const lane = (l, i) => {
-    const s = side(l), T = THINGS[l.thing], act = last[i] || 'push', x = MID + at[i] * STEP, px = x + s * 96, fx = MID + goalAt(l) * STEP, spin = l.thing === 'ball' || l.thing === 'pumpkin';
+    const s = side(l), T = THINGS[l.thing], act = last[i], x = MID + at[i] * STEP, px = x + s * 96, fx = MID + goalAt(l) * STEP, spin = l.thing === 'ball' || l.thing === 'pumpkin';
     return <g><clipPath id={'pp' + i}><rect x="8" y="4" width={W - 16} height={LH - 8} rx="16" /></clipPath><g clipPath={`url(#pp${i})`} style={{ pointerEvents: 'none' }}><rect width={W} height={LH} fill="#2578c0" /><path d={`M 0 92 Q 220 62 420 88 T 680 80 V ${LH} H 0 Z`} fill="#256b45" /><rect y="138" width={W} height={LH - 138} fill="#94a3b8" /><rect y="138" width={W} height={LH - 138} fill={Art.fill.shade} opacity="0.5" /><path d={`M 0 138 H ${W}`} stroke="#e2e8f0" strokeWidth="3" />
       <g><path d={`M ${fx} 150 V 30`} stroke="#fef3c7" strokeWidth="6" strokeLinecap="round" /><path d={`M ${fx + 3} 30 l 42 15 l -42 16 Z`} fill="#fbbf24" stroke="#fef3c7" strokeWidth="2" /><ellipse cx={fx} cy="156" rx="52" ry="9" fill="none" stroke="#fbbf24" strokeWidth="4" strokeDasharray="9 6" /></g>
-      <g style={{ transform: `translateX(${px}px)`, transition: 'transform .9s ease-in-out' }}>{act === 'pull' ? <g>{pic('worker-pulling', 0, 102, 112, s < 0 ? false : true)}</g> : <g>{pic('child-pushing', 0, 108, 112, s < 0)}</g>}</g>
-      {act === 'pull' && <path d={`M ${s * -46} 112 H ${s * 66}`} stroke="#fde68a" strokeWidth="5" strokeLinecap="round" style={{ transform: `translateX(${x}px)`, transition: 'transform .9s ease-in-out' }} />}
+      <g style={{ transform: `translateX(${px}px)`, transition: 'transform .9s ease-in-out' }}>{act === 'pull' ? <g>{pic('worker-pulling', 0, 102, 112, s < 0 ? false : true)}</g> : act ? <g>{pic('child-pushing', 0, 108, 112, s < 0)}</g> : <g>{pic('child-standing', 0, 104, 92, false)}</g>}</g>
+      {act === 'pull' && <path d={`M ${s * 34} 116 H ${s * 78}`} stroke="#fde68a" strokeWidth="5" strokeLinecap="round" style={{ transform: `translateX(${x}px)`, transition: 'transform .9s ease-in-out' }} />}
       <g style={{ transform: `translateX(${x}px)`, transition: 'transform .9s ease-in-out' }}><g style={{ transform: `translateY(118px) rotate(${spin ? at[i] * 360 : 0}deg)`, transition: 'transform .9s ease-in-out' }}>{pic(T[0], 0, 0, T[3])}</g></g></g>
       <rect id={'thing-' + (i + 1)} x={x - 46} y="66" width="92" height="96" fill="transparent" onClick={() => lumina.say(T[1])} style={{ cursor: 'pointer' }} /></g>;
   };
   const btn = (id, x, w, label, art, on, click) => <g id={id} role="button" aria-label={label} onClick={click} style={{ cursor: 'pointer' }}><rect x={x} y="6" width={w} height="64" rx="16" fill={on ? '#e2e8f0' : '#1b2a4c'} stroke={on ? '#fff' : label === 'Push' || label === 'Pull' ? '#fbbf24' : '#8fb4e8'} strokeWidth="3" /><g style={{ pointerEvents: 'none' }} transform={`translate(${x + 40} 38)`}>{art}</g><text x={x + w - 14} y="46" fontSize="21" fontWeight="800" textAnchor="end" fill={on ? '#0f172a' : '#e2e8f0'} style={{ pointerEvents: 'none' }}>{label}</text></g>;
-  const arrow = (away, c) => <g><rect x="-6" y="-12" width="24" height="24" rx="3" fill="#94a3b8" transform={away ? 'translate(-26 0)' : 'translate(10 0)'} /><path d={away ? 'M -4 0 H 24 m -11 -10 l 11 10 l -11 10' : 'M 12 0 H -24 m 11 -10 l -11 10 l 11 10'} stroke={c} strokeWidth="6" fill="none" strokeLinecap="round" strokeLinejoin="round" /></g>;
   const BWD = marks ? 148 : 190;
   return (
     <Panel title={params.title || 'Push or Pull'} caption={marks ? 'Tap Push or Pull to move it. Then tap how it moved.' : 'Tap Push or Pull to move it to the flag.'}>
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>
         <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         {lanes.map((l, i) => <g key={i} transform={`translate(0 ${i * (LH + BH)})`}>{lane(l, i)}<g transform={`translate(${marks ? 14 : 140} ${LH})`}>
-          {btn('push-' + (i + 1), 0, BWD, 'Push', arrow(true, '#fbbf24'), false, () => go(i, 'push'))}{btn('pull-' + (i + 1), BWD + 14, BWD, 'Pull', arrow(false, '#fbbf24'), false, () => go(i, 'pull'))}
+          {btn('push-' + (i + 1), 0, BWD, 'Push', pic('child-pushing', 0, 0, 58, true), false, () => go(i, 'push'))}{btn('pull-' + (i + 1), BWD + 14, BWD, 'Pull', pic('worker-pulling', 0, 0, 58, true), false, () => go(i, 'pull'))}
           {marks && [['rolls', 'Rolls', <g key="r"><circle r="15" fill="#38bdf8" stroke="#0f172a" strokeWidth="2" /><path d="M 0 0 L 10 -9" stroke="#0f172a" strokeWidth="3" /><path d="M 22 -6 A 23 23 0 0 0 -4 -23" stroke="#fbbf24" strokeWidth="4" fill="none" strokeLinecap="round" /></g>], ['slides', 'Slides', <g key="s"><rect x="-4" y="-14" width="26" height="25" fill="#d6a463" stroke="#0f172a" strokeWidth="1.5" /><path d="M -28 -6 h 16 M -30 3 h 18 M -28 17 H 28" stroke="#fbbf24" strokeWidth="4" strokeLinecap="round" /></g>]].map(([k, label, art], j) => <g key={k}>{btn(k + '-' + (i + 1), 2 * BWD + 42 + j * 162, 152, label, art, saw[i] === k, () => { setSaw(a => a.map((x, q) => (q === i ? (x === k ? null : k) : x))); lumina.say('it ' + k); })}</g>)}
         </g></g>)}
       </svg>

@@ -33,9 +33,9 @@ function Display({ params, lumina }) {
   const bx = X(N) + 6;
   return (
     <Panel title={params.title || 'Domino Chain'} caption="Drag a domino to a place in the row. Tap the hand to push the first one.">
-      <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
+      <svg ref={svgRef} {...dnd.svg} viewBox={`0 76 ${W} ${H - 76}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
         <style>{`@keyframes dcFall{to{transform:rotate(var(--a))}}@keyframes dcRoll{to{transform:translateX(var(--d))}}@keyframes dcPush{40%{transform:translateX(22px)}}@keyframes dcRing{0%,100%{transform:rotate(0)}25%{transform:rotate(16deg)}75%{transform:rotate(-16deg)}}`}</style>
-        <Art.Defs /><rect width={W} height={H} fill="#0f172a" /><clipPath id="dcClip"><rect x="8" y="4" width={W - 16} height="264" rx="16" /></clipPath>
+        <Art.Defs /><rect width={W} height={H} fill="#0f172a" /><clipPath id="dcClip"><rect x="8" y="84" width={W - 16} height="184" rx="16" /></clipPath>
         <g clipPath="url(#dcClip)" style={{ pointerEvents: 'none' }}><rect width={W} height="272" fill="#4b3a78" /><rect width={W} height="272" fill={Art.fill.shade} opacity="0.4" /><rect y={F} width={W} height="44" fill="#8a5226" /><path d={`M 0 ${F} H ${W}`} stroke="#f0b574" strokeWidth="4" />{Array.from({ length: N }, (_, p) => <path key={p} d={`M ${X(p) - P * 0.3} ${F + 13} h ${P * 0.6}`} stroke={board[p] ? '#5f3413' : '#fde68a'} strokeWidth="5" strokeLinecap="round" />)}</g>
         {Object.keys(ZONES).map(z => <rect key={z} {...dnd.zone(z)} x={ZONES[z].x} y={ZONES[z].y} width={P} height="140" rx="6" fill="#fff" fillOpacity={dnd.hover === z ? 0.22 : 0} />)}
         <g style={{ pointerEvents: 'none' }}>{fixed.map(p => <g key={p} transform={`translate(${X(p)} ${F})`}>{inPlay('domino', p)}</g>)}
