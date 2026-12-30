@@ -1,0 +1,389 @@
+{
+  "id": "count-big-and-small",
+  "title": "Count Big and Small",
+  "request": {
+    "topic": "Counting things of different sizes",
+    "grade": "kindergarten",
+    "objective": "Count objects of different sizes and in different arrangements and keep the count: a big thing is still one, and moving things does not change how many."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on spread-out's program)",
+  "program": "../../programs/spread-out.tsx",
+  "polish": [
+    "One new idea: things of different sizes count one each. That moving things does not change how many was taught by spread-out.",
+    "Shares spread-out's program (qa/canvas/programs/spread-out.tsx); the new params are topSizes and shellSizes. spread-out's own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "place"
+    ],
+    "mechanism": "a big thing still counts one",
+    "summary": "The child puts as many shells on the sand as there are ladybugs when some ladybugs are big and some small, and lines up big and small shells under a row of ladybugs of mixed sizes and says how many, which shows counting conservation across objects of different sizes and different arrangements."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "same",
+        "topCount": 6,
+        "topGap": 100,
+        "topX": 90,
+        "topSizes": [
+          1.5,
+          0.7,
+          1.5,
+          0.7,
+          1.0,
+          1.5
+        ],
+        "myCount": 10
+      },
+      "ask": "Some ladybugs are big and some are small. Put as many shells on the sand as there are ladybugs. How many shells is that?",
+      "goal": "6 shells on the sand, none on another.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -136,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -118,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -100,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -82,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -64,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": -46,
+          "dy": -98
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -136,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -118,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -100,
+          "dy": -98
+        }
+      ]
+    },
+    {
+      "params": {
+        "topCount": 5,
+        "topGap": 70,
+        "topX": 50,
+        "topSizes": [
+          0.7,
+          0.7,
+          0.7,
+          0.7,
+          0.7
+        ],
+        "myCount": 5,
+        "myGap": 66,
+        "myX": 380,
+        "shellSizes": [
+          1.2,
+          1.2,
+          1.2,
+          1.2,
+          1.2
+        ]
+      },
+      "ask": "Your shells are big and the ladybugs are small. Put your shells in a row from under the first ladybug to under the last. How many shells are in your row?",
+      "goal": "All 5 shells in a row whose ends line up under the 5 small ladybugs.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -330,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -326,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -322,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -318,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -314,
+          "dy": 0
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -330,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -326,
+          "dy": 0
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -322,
+          "dy": 0
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "same",
+        "topCount": 8,
+        "topGap": 60,
+        "topX": 130,
+        "topSizes": [
+          0.7,
+          1.5,
+          0.7,
+          0.7,
+          1.5,
+          0.7,
+          1.5,
+          0.7
+        ],
+        "myCount": 10
+      },
+      "ask": "Put as many shells on the sand as there are ladybugs, big and small. How many shells is that?",
+      "goal": "8 shells on the sand, none on another.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -146,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -132,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -118,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -104,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -90,
+          "dy": -98,
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": -76,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-6",
+          "dx": 286,
+          "dy": -152
+        },
+        {
+          "do": "drag",
+          "target": "#shell-7",
+          "dx": 300,
+          "dy": -152
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -146,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -132,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -118,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -104,
+          "dy": -98
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -90,
+          "dy": -98
+        }
+      ]
+    },
+    {
+      "params": {
+        "start": "ring",
+        "topCount": 7,
+        "topGap": 85,
+        "topX": 75,
+        "topSizes": [
+          1.4,
+          0.7,
+          1.0,
+          1.4,
+          0.7,
+          1.0,
+          1.4
+        ],
+        "myCount": 7,
+        "ringX": 520,
+        "shellSizes": [
+          0.7,
+          1.3,
+          0.7,
+          1.3,
+          0.7,
+          1.3,
+          1.0
+        ]
+      },
+      "ask": "Big and small ladybugs, big and small shells. Put all your shells in a row from under the first ladybug to under the last. How many shells are in your row?",
+      "goal": "All 7 shells in a row whose ends line up under the ladybug row.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -445,
+          "dy": -56
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -412,
+          "dy": -81
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -339,
+          "dy": -137
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -219,
+          "dy": -181,
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#shell-4",
+          "dx": -76,
+          "dy": -181
+        },
+        {
+          "do": "drag",
+          "target": "#shell-5",
+          "dx": 44,
+          "dy": -137
+        },
+        {
+          "do": "drag",
+          "target": "#shell-6",
+          "dx": 117,
+          "dy": -81
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell-0",
+          "dx": -445,
+          "dy": -56
+        },
+        {
+          "do": "drag",
+          "target": "#shell-1",
+          "dx": -412,
+          "dy": -81
+        },
+        {
+          "do": "drag",
+          "target": "#shell-2",
+          "dx": -339,
+          "dy": -137
+        },
+        {
+          "do": "drag",
+          "target": "#shell-3",
+          "dx": -219,
+          "dy": -181
+        }
+      ]
+    }
+  ]
+}
