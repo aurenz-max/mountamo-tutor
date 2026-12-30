@@ -6,12 +6,13 @@
     "grade": "kindergarten",
     "objective": "Show how daily tasks were done long ago and how they are done today."
   },
-  "from": "k-audit 2026-12-30, night build (SS004-04-E)",
+  "from": "k-audit 2026-12-30, night build (SS004-02-A, SS004-02-D)",
   "program": "../../programs/scene-sort.tsx",
   "polish": [
     "One new idea: long ago people did the same jobs without electric power, and some families still do.",
     "Washing and light, then travel and letters, then cooking and water.",
-    "Each job comes twice, so the child compares the two ways."
+    "Each job comes twice, so the child compares the two ways.",
+    "2026-12-30: pictures drawn for these words replace stand-ins (a new library drawing for each); the task is the same."
   ],
   "serves": {
     "grades": [
@@ -35,10 +36,10 @@
             "say": "long ago",
             "pics": [
               [
-                "🕰️",
+                ":grandfather-clock",
                 0,
-                46,
-                66
+                48,
+                60
               ]
             ]
           },
@@ -75,23 +76,17 @@
             "say": "clothes washed by hand in a tub",
             "pics": [
               [
-                "🪣",
-                38,
-                48,
-                50
-              ],
-              [
-                "🧼",
-                80,
-                58,
-                30
+                ":wash-tub",
+                52,
+                46,
+                66
               ]
             ],
             "fits": "ago"
           },
           {
             "id": "lamp",
-            "say": "a lamp you turn on with a switch",
+            "say": "a light you turn on with a switch",
             "pics": [
               [
                 "💡",
@@ -117,7 +112,7 @@
           }
         ]
       },
-      "ask": "Long ago there was no electric power. How did people wash and light a room?",
+      "ask": "Families wash clothes and light their rooms. Which way is from long ago?",
       "goal": "Tub and candle: long ago; machine and lamp: today.",
       "proof": [
         {
@@ -174,10 +169,10 @@
             "say": "long ago",
             "pics": [
               [
-                "🕰️",
+                ":grandfather-clock",
                 0,
-                46,
-                66
+                48,
+                60
               ]
             ]
           },
@@ -252,7 +247,7 @@
           }
         ]
       },
-      "ask": "Long ago nobody had a car or a phone. Which way is from long ago?",
+      "ask": "People travel and send news. Which way is from long ago, and which is today?",
       "goal": "Horse and feather: long ago; car and video call: today.",
       "proof": [
         {
@@ -309,10 +304,10 @@
             "say": "long ago",
             "pics": [
               [
-                "🕰️",
+                ":grandfather-clock",
                 0,
-                46,
-                66
+                48,
+                60
               ]
             ]
           },
@@ -359,13 +354,13 @@
           },
           {
             "id": "fridge",
-            "say": "an electric stove cooks the eggs",
+            "say": "a toaster makes toast in a minute",
             "pics": [
               [
-                "🍳",
+                ":toaster",
                 52,
                 46,
-                56
+                58
               ]
             ],
             "fits": "today"
@@ -375,18 +370,18 @@
             "say": "water carried home from a well",
             "pics": [
               [
-                "🪣",
+                ":well",
                 52,
-                46,
-                56
+                44,
+                72
               ]
             ],
             "fits": "ago"
           }
         ]
       },
-      "ask": "Long ago no home had a tap or an electric stove. Some still do not. Which is which?",
-      "goal": "Fire and well: long ago; tap and stove: today.",
+      "ask": "Homes need water and heat for cooking. Which way is from long ago?",
+      "goal": "Fire and well: long ago; tap and toaster: today.",
       "proof": [
         {
           "do": "drag",

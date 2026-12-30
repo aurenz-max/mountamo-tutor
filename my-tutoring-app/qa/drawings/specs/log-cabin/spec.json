@@ -2,12 +2,11 @@
  "id": "log-cabin",
  "words": [
   "log cabin",
-  "cabin",
-  "snowy cabin"
+  "cabin"
  ],
  "emoji": [],
  "kind": "building",
- "subject": "a log cabin in the snow with smoke coming from its chimney",
+ "subject": "a log cabin with smoke coming from its chimney",
  "about": "Thick logs and a fire keep the people inside warm in the snow.",
  "shows": [
   "homes",

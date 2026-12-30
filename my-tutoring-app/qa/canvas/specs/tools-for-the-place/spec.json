@@ -1,0 +1,471 @@
+{
+  "id": "tools-for-the-place",
+  "title": "Tools for the Place",
+  "request": {
+    "topic": "How people live in different places",
+    "grade": "kindergarten",
+    "objective": "Compare how people use tools and machines to live in snowy, dry and watery places."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS003-02-I)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: people make tools for the problems of the place they live in.",
+    "Snow and desert, then water, then the same job done three ways.",
+    "The words tell the job the tool does."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "tools people use to live in a place",
+    "summary": "The child places what people use (a sled, a camel, a canoe, a deep well, a wood stove, a house on legs) in the snowy, dry or watery place where it solves a problem, which shows comparing how people adapt to different environments."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Tools for the Place",
+        "places": [
+          {
+            "id": "snow",
+            "label": "Snowy",
+            "say": "a cold and snowy place",
+            "bg": "snow",
+            "pics": [
+              [
+                "❄️",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "dry",
+            "label": "Hot and dry",
+            "say": "a hot and dry place",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "sled",
+            "say": "slide heavy loads across the ice",
+            "pics": [
+              [
+                ":sled",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "camel",
+            "say": "carry loads for days without a drink",
+            "pics": [
+              [
+                ":camel",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "dry"
+          },
+          {
+            "id": "fire",
+            "say": "burn logs all day to stay warm",
+            "pics": [
+              [
+                "🔥",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "well",
+            "say": "dig down deep to find a drink",
+            "pics": [
+              [
+                ":well",
+                52,
+                46,
+                68
+              ]
+            ],
+            "fits": "dry"
+          }
+        ]
+      },
+      "ask": "People find ways to live in hard places. Where would each one help the most?",
+      "goal": "Sled and fire: snowy; camel and well: hot and dry.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#camel",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#well",
+          "to": "#in-dry"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#camel",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#well",
+          "to": "#in-dry"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Tools for the Place",
+        "places": [
+          {
+            "id": "water",
+            "label": "Water",
+            "say": "a place with rivers all around",
+            "bg": "water",
+            "pics": [
+              [
+                ":river-park",
+                0,
+                46,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "dry",
+            "label": "Hot and dry",
+            "say": "a hot and dry place",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "boat",
+            "say": "paddle to school in the morning",
+            "pics": [
+              [
+                ":canoe",
+                52,
+                46,
+                68
+              ]
+            ],
+            "fits": "water"
+          },
+          {
+            "id": "jar",
+            "say": "a clay jar to save every drop to drink",
+            "pics": [
+              [
+                ":clay-pot",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "dry"
+          },
+          {
+            "id": "legs",
+            "say": "build homes up high on legs",
+            "pics": [
+              [
+                ":stilt-house",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "water"
+          },
+          {
+            "id": "shade",
+            "say": "a wide hat to carry your own shade",
+            "pics": [
+              [
+                ":hat",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "dry"
+          }
+        ]
+      },
+      "ask": "One place has rivers all around, and one has almost no water. What helps where?",
+      "goal": "Paddling and homes on legs: water; clay jar and wide hat: hot and dry.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#boat",
+          "to": "#in-water"
+        },
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#legs",
+          "to": "#in-water"
+        },
+        {
+          "do": "drag",
+          "target": "#shade",
+          "to": "#in-dry"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#boat",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#jar",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#legs",
+          "to": "#in-water"
+        },
+        {
+          "do": "drag",
+          "target": "#shade",
+          "to": "#in-dry"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Tools for the Place",
+        "places": [
+          {
+            "id": "snow",
+            "label": "Snowy",
+            "say": "a cold and snowy place",
+            "bg": "snow",
+            "pics": [
+              [
+                "❄️",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "dry",
+            "label": "Hot and dry",
+            "say": "a hot and dry place",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "water",
+            "label": "Water",
+            "say": "a place with rivers all around",
+            "bg": "water",
+            "pics": [
+              [
+                ":river-park",
+                0,
+                46,
+                72
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "sled",
+            "say": "a ride that slides",
+            "pics": [
+              [
+                ":sled",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "canoe",
+            "say": "a ride that floats",
+            "pics": [
+              [
+                ":canoe",
+                52,
+                46,
+                68
+              ]
+            ],
+            "fits": "water"
+          },
+          {
+            "id": "camel",
+            "say": "a ride that walks on soft sand",
+            "pics": [
+              [
+                ":camel",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "dry"
+          },
+          {
+            "id": "ice",
+            "say": "a shelter built where no trees grow",
+            "pics": [
+              [
+                ":igloo",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "net",
+            "say": "catch supper from the river bank",
+            "pics": [
+              [
+                "🎣",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "water"
+          }
+        ]
+      },
+      "ask": "People everywhere need rides, homes and food. Where does each way work best?",
+      "goal": "Sliding and the ice shelter: snowy; camel: hot and dry; floating and fishing: water.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#canoe",
+          "to": "#in-water"
+        },
+        {
+          "do": "drag",
+          "target": "#camel",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#net",
+          "to": "#in-water"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#canoe",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#camel",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#net",
+          "to": "#in-water"
+        }
+      ]
+    }
+  ]
+}

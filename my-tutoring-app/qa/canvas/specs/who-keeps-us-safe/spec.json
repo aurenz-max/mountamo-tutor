@@ -1,0 +1,467 @@
+{
+  "id": "who-keeps-us-safe",
+  "title": "Who Keeps Us Safe?",
+  "request": {
+    "topic": "People who keep us safe and keep order",
+    "grade": "kindergarten",
+    "objective": "Tell what police officers, crossing guards, judges and principals do to keep people safe and things fair."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS001-01-G)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: each leader has a job that keeps people safe and things fair.",
+    "Two leaders, then three, then four.",
+    "The words tell the problem, never the name of the helper."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "the job each safety leader does",
+    "summary": "The child gives each job (stop cars for the children, find a lost child, decide in a court, look after the whole school) to the crossing guard, police officer, principal or judge by their hat, sign or place, which shows recognizing authority figures and their duties."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Who Keeps Us Safe?",
+        "places": [
+          {
+            "id": "police",
+            "label": "Police",
+            "say": "a police officer",
+            "pics": [
+              [
+                ":police-hat",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "guard",
+            "label": "Guard",
+            "say": "a crossing guard",
+            "pics": [
+              [
+                ":stop-paddle",
+                0,
+                48,
+                54
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "speed",
+            "say": "a car drives much too fast",
+            "pics": [
+              [
+                ":race-car",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "police"
+          },
+          {
+            "id": "walk",
+            "say": "children need to walk over the road",
+            "pics": [
+              [
+                ":girl-walking",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "guard"
+          },
+          {
+            "id": "stolen",
+            "say": "someone took a bike that is not theirs",
+            "pics": [
+              [
+                "🚲",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "police"
+          },
+          {
+            "id": "cars",
+            "say": "hold up a stop sign by the school",
+            "pics": [
+              [
+                "🏫",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "guard"
+          }
+        ]
+      },
+      "ask": "Listen to each job. Does a police officer do it, or a crossing guard?",
+      "goal": "Fast car and taken bike: police officer; walking over and holding cars: crossing guard.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#speed",
+          "to": "#in-police"
+        },
+        {
+          "do": "drag",
+          "target": "#walk",
+          "to": "#in-guard"
+        },
+        {
+          "do": "drag",
+          "target": "#stolen",
+          "to": "#in-police"
+        },
+        {
+          "do": "drag",
+          "target": "#cars",
+          "to": "#in-guard"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#speed",
+          "to": "#in-guard"
+        },
+        {
+          "do": "drag",
+          "target": "#walk",
+          "to": "#in-guard"
+        },
+        {
+          "do": "drag",
+          "target": "#stolen",
+          "to": "#in-police"
+        },
+        {
+          "do": "drag",
+          "target": "#cars",
+          "to": "#in-guard"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Who Keeps Us Safe?",
+        "places": [
+          {
+            "id": "police",
+            "label": "Police",
+            "say": "a police officer",
+            "pics": [
+              [
+                ":police-hat",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "guard",
+            "label": "Guard",
+            "say": "a crossing guard",
+            "pics": [
+              [
+                ":stop-paddle",
+                0,
+                48,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "head",
+            "label": "Principal",
+            "say": "a principal, who leads a school",
+            "pics": [
+              [
+                "🏫",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "rules",
+            "say": "make sure the classes have good rules",
+            "pics": [
+              [
+                ":open-book",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "head"
+          },
+          {
+            "id": "lost",
+            "say": "a child is lost in the big city",
+            "pics": [
+              [
+                ":sad-boy-light",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "police"
+          },
+          {
+            "id": "drill",
+            "say": "plan the fire drill for every class",
+            "pics": [
+              [
+                ":smoke-alarm",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "head"
+          },
+          {
+            "id": "walk",
+            "say": "hold up a sign so the cars wait",
+            "pics": [
+              [
+                "🚗",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "guard"
+          }
+        ]
+      },
+      "ask": "Now a principal helps too. Whose job is each one?",
+      "goal": "Lost child: police officer; sign for the cars: crossing guard; rules and fire drill: principal.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#rules",
+          "to": "#in-head"
+        },
+        {
+          "do": "drag",
+          "target": "#lost",
+          "to": "#in-police"
+        },
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#in-head"
+        },
+        {
+          "do": "drag",
+          "target": "#walk",
+          "to": "#in-guard"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rules",
+          "to": "#in-head"
+        },
+        {
+          "do": "drag",
+          "target": "#lost",
+          "to": "#in-head"
+        },
+        {
+          "do": "drag",
+          "target": "#drill",
+          "to": "#in-head"
+        },
+        {
+          "do": "drag",
+          "target": "#walk",
+          "to": "#in-guard"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Who Keeps Us Safe?",
+        "places": [
+          {
+            "id": "police",
+            "label": "Police",
+            "say": "a police officer",
+            "pics": [
+              [
+                ":police-hat",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "guard",
+            "label": "Guard",
+            "say": "a crossing guard",
+            "pics": [
+              [
+                ":stop-paddle",
+                0,
+                48,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "judge",
+            "label": "Judge",
+            "say": "a judge, who leads a court",
+            "pics": [
+              [
+                ":gavel",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "fire",
+            "label": "Firefighter",
+            "say": "a firefighter",
+            "pics": [
+              [
+                ":fire-helmet",
+                0,
+                46,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "fair",
+            "say": "hear both sides and decide what is fair",
+            "pics": [
+              [
+                ":talking",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "judge"
+          },
+          {
+            "id": "smoke",
+            "say": "a fire starts in a kitchen",
+            "pics": [
+              [
+                "🔥",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "fire"
+          },
+          {
+            "id": "truck",
+            "say": "a driver goes through a red light",
+            "pics": [
+              [
+                "🚦",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "police"
+          },
+          {
+            "id": "rain",
+            "say": "help the first grade over the street",
+            "pics": [
+              [
+                ":girl-walking",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "guard"
+          }
+        ]
+      },
+      "ask": "Four helpers! Listen to each job. Who does it?",
+      "goal": "Red light: police officer; first grade: crossing guard; what is fair: judge; fire: firefighter.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fair",
+          "to": "#in-judge"
+        },
+        {
+          "do": "drag",
+          "target": "#smoke",
+          "to": "#in-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#truck",
+          "to": "#in-police"
+        },
+        {
+          "do": "drag",
+          "target": "#rain",
+          "to": "#in-guard"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fair",
+          "to": "#in-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#smoke",
+          "to": "#in-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#truck",
+          "to": "#in-police"
+        },
+        {
+          "do": "drag",
+          "target": "#rain",
+          "to": "#in-guard"
+        }
+      ]
+    }
+  ]
+}

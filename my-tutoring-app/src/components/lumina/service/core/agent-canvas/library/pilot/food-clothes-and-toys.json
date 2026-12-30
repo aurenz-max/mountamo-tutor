@@ -1,0 +1,630 @@
+{
+ "id": "food-clothes-and-toys",
+ "title": "Things from Many Lands",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "kinds of cultural things",
+  "summary": "The child sorts things from many countries (a kimono, dumplings, nesting dolls, a sari, a kilt, sushi, a yurt) into food, clothing, toys and homes by what people do with them, which shows that every culture has the same kinds of things."
+ },
+ "request": {
+  "topic": "Things from around the world",
+  "grade": "kindergarten",
+  "objective": "Sort things from different cultures into food, clothing, toys and homes."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Things from Many Lands",
+    "places": [
+     {
+      "id": "food",
+      "label": "Food",
+      "say": "food to eat",
+      "pics": [
+       [
+        "🥪",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "wear",
+      "label": "Clothing",
+      "say": "clothes to wear",
+      "pics": [
+       [
+        "👕",
+        0,
+        46,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "kimono",
+      "say": "a kimono from Japan",
+      "pics": [
+       [
+        "👘",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "wear"
+     },
+     {
+      "id": "dump",
+      "say": "dumplings from China",
+      "pics": [
+       [
+        ":dumplings",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "food"
+     },
+     {
+      "id": "kilt",
+      "say": "a kilt from Scotland",
+      "pics": [
+       [
+        ":kilt",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "wear"
+     },
+     {
+      "id": "taco",
+      "say": "a taco from Mexico",
+      "pics": [
+       [
+        "🌮",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "food"
+     }
+    ]
+   },
+   "ask": "These come from all over the world! Do people eat each one, or wear it?",
+   "goal": "Dumplings and taco: food; kimono and kilt: clothing.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#kimono",
+     "to": "#in-wear"
+    },
+    {
+     "do": "drag",
+     "target": "#dump",
+     "to": "#in-food"
+    },
+    {
+     "do": "drag",
+     "target": "#kilt",
+     "to": "#in-wear"
+    },
+    {
+     "do": "drag",
+     "target": "#taco",
+     "to": "#in-food"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#kimono",
+     "to": "#in-wear"
+    },
+    {
+     "do": "drag",
+     "target": "#dump",
+     "to": "#in-food"
+    },
+    {
+     "do": "drag",
+     "target": "#kilt",
+     "to": "#in-food"
+    },
+    {
+     "do": "drag",
+     "target": "#taco",
+     "to": "#in-food"
+    }
+   ],
+   "scene": {
+    "places": [
+     "food to eat",
+     "clothes to wear"
+    ],
+    "cards": [
+     "a kimono from Japan: not placed yet",
+     "dumplings from China: not placed yet",
+     "a kilt from Scotland: not placed yet",
+     "a taco from Mexico: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "food to eat",
+     "clothes to wear"
+    ],
+    "cards": [
+     "a kimono from Japan: in clothes to wear",
+     "dumplings from China: in food to eat",
+     "a kilt from Scotland: in clothes to wear",
+     "a taco from Mexico: in food to eat"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "food to eat",
+     "clothes to wear"
+    ],
+    "cards": [
+     "a kimono from Japan: in clothes to wear",
+     "dumplings from China: in food to eat",
+     "a kilt from Scotland: in food to eat",
+     "a taco from Mexico: in food to eat"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Things from Many Lands",
+    "places": [
+     {
+      "id": "food",
+      "label": "Food",
+      "say": "food to eat",
+      "pics": [
+       [
+        "🥪",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "wear",
+      "label": "Clothing",
+      "say": "clothes to wear",
+      "pics": [
+       [
+        "👕",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "play",
+      "label": "Toys",
+      "say": "toys to play with",
+      "pics": [
+       [
+        "🧸",
+        0,
+        46,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "dolls",
+      "say": "nesting dolls from Russia",
+      "pics": [
+       [
+        "🪆",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "play"
+     },
+     {
+      "id": "sari",
+      "say": "a sari from India",
+      "pics": [
+       [
+        "🥻",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "wear"
+     },
+     {
+      "id": "sushi",
+      "say": "sushi from Japan",
+      "pics": [
+       [
+        ":sushi",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "food"
+     },
+     {
+      "id": "kite",
+      "say": "a kite from China",
+      "pics": [
+       [
+        "🪁",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "play"
+     },
+     {
+      "id": "bread",
+      "say": "naan from India",
+      "pics": [
+       [
+        "🫓",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "food"
+     }
+    ]
+   },
+   "ask": "Now there are toys too. What do people do with each one?",
+   "goal": "Sushi and naan: food; sari: clothing; dolls and kite: toys.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#dolls",
+     "to": "#in-play"
+    },
+    {
+     "do": "drag",
+     "target": "#sari",
+     "to": "#in-wear"
+    },
+    {
+     "do": "drag",
+     "target": "#sushi",
+     "to": "#in-food"
+    },
+    {
+     "do": "drag",
+     "target": "#kite",
+     "to": "#in-play"
+    },
+    {
+     "do": "drag",
+     "target": "#bread",
+     "to": "#in-food"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#dolls",
+     "to": "#in-wear"
+    },
+    {
+     "do": "drag",
+     "target": "#sari",
+     "to": "#in-wear"
+    },
+    {
+     "do": "drag",
+     "target": "#sushi",
+     "to": "#in-food"
+    },
+    {
+     "do": "drag",
+     "target": "#kite",
+     "to": "#in-play"
+    },
+    {
+     "do": "drag",
+     "target": "#bread",
+     "to": "#in-food"
+    }
+   ],
+   "scene": {
+    "places": [
+     "food to eat",
+     "clothes to wear",
+     "toys to play with"
+    ],
+    "cards": [
+     "nesting dolls from Russia: not placed yet",
+     "a sari from India: not placed yet",
+     "sushi from Japan: not placed yet",
+     "a kite from China: not placed yet",
+     "naan from India: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "food to eat",
+     "clothes to wear",
+     "toys to play with"
+    ],
+    "cards": [
+     "nesting dolls from Russia: in toys to play with",
+     "a sari from India: in clothes to wear",
+     "sushi from Japan: in food to eat",
+     "a kite from China: in toys to play with",
+     "naan from India: in food to eat"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "food to eat",
+     "clothes to wear",
+     "toys to play with"
+    ],
+    "cards": [
+     "nesting dolls from Russia: in clothes to wear",
+     "a sari from India: in clothes to wear",
+     "sushi from Japan: in food to eat",
+     "a kite from China: in toys to play with",
+     "naan from India: in food to eat"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Things from Many Lands",
+    "places": [
+     {
+      "id": "food",
+      "label": "Food",
+      "say": "food to eat",
+      "pics": [
+       [
+        "🥪",
+        0,
+        46,
+        56
+       ]
+      ]
+     },
+     {
+      "id": "wear",
+      "label": "Clothing",
+      "say": "clothes to wear",
+      "pics": [
+       [
+        "👕",
+        0,
+        46,
+        56
+       ]
+      ]
+     },
+     {
+      "id": "play",
+      "label": "Toys",
+      "say": "toys to play with",
+      "pics": [
+       [
+        "🧸",
+        0,
+        46,
+        56
+       ]
+      ]
+     },
+     {
+      "id": "home",
+      "label": "Homes",
+      "say": "homes to live in",
+      "pics": [
+       [
+        "🏠",
+        0,
+        46,
+        56
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "yurt",
+      "say": "a yurt from Mongolia",
+      "pics": [
+       [
+        ":yurt",
+        52,
+        46,
+        64
+       ]
+      ],
+      "fits": "home"
+     },
+     {
+      "id": "poncho",
+      "say": "a poncho from Peru",
+      "pics": [
+       [
+        ":poncho",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "wear"
+     },
+     {
+      "id": "noodle",
+      "say": "ramen from Japan",
+      "pics": [
+       [
+        "🍜",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "food"
+     },
+     {
+      "id": "top",
+      "say": "a spinning top from Japan",
+      "pics": [
+       [
+        ":top",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "play"
+     },
+     {
+      "id": "stilt",
+      "say": "a stilt house from Thailand",
+      "pics": [
+       [
+        ":stilt-house",
+        52,
+        46,
+        64
+       ]
+      ],
+      "fits": "home"
+     }
+    ]
+   },
+   "ask": "Food, clothing, toys and homes! Every land has its own. Where does each one go?",
+   "goal": "Ramen: food; poncho: clothing; top: toys; yurt and stilt house: homes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#yurt",
+     "to": "#in-home"
+    },
+    {
+     "do": "drag",
+     "target": "#poncho",
+     "to": "#in-wear"
+    },
+    {
+     "do": "drag",
+     "target": "#noodle",
+     "to": "#in-food"
+    },
+    {
+     "do": "drag",
+     "target": "#top",
+     "to": "#in-play"
+    },
+    {
+     "do": "drag",
+     "target": "#stilt",
+     "to": "#in-home"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#yurt",
+     "to": "#in-home"
+    },
+    {
+     "do": "drag",
+     "target": "#poncho",
+     "to": "#in-home"
+    },
+    {
+     "do": "drag",
+     "target": "#noodle",
+     "to": "#in-food"
+    },
+    {
+     "do": "drag",
+     "target": "#top",
+     "to": "#in-play"
+    },
+    {
+     "do": "drag",
+     "target": "#stilt",
+     "to": "#in-home"
+    }
+   ],
+   "scene": {
+    "places": [
+     "food to eat",
+     "clothes to wear",
+     "toys to play with",
+     "homes to live in"
+    ],
+    "cards": [
+     "a yurt from Mongolia: not placed yet",
+     "a poncho from Peru: not placed yet",
+     "ramen from Japan: not placed yet",
+     "a spinning top from Japan: not placed yet",
+     "a stilt house from Thailand: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "food to eat",
+     "clothes to wear",
+     "toys to play with",
+     "homes to live in"
+    ],
+    "cards": [
+     "a yurt from Mongolia: in homes to live in",
+     "a poncho from Peru: in clothes to wear",
+     "ramen from Japan: in food to eat",
+     "a spinning top from Japan: in toys to play with",
+     "a stilt house from Thailand: in homes to live in"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "food to eat",
+     "clothes to wear",
+     "toys to play with",
+     "homes to live in"
+    ],
+    "cards": [
+     "a yurt from Mongolia: in homes to live in",
+     "a poncho from Peru: in homes to live in",
+     "ramen from Japan: in food to eat",
+     "a spinning top from Japan: in toys to play with",
+     "a stilt house from Thailand: in homes to live in"
+    ]
+   }
+  }
+ ]
+}

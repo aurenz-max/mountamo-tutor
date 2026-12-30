@@ -1,0 +1,471 @@
+{
+  "id": "homes-for-the-weather",
+  "title": "Made for the Weather",
+  "request": {
+    "topic": "Homes and clothes that fit the weather",
+    "grade": "kindergarten",
+    "objective": "Match kinds of climate to the homes and clothes that suit them, by what each one does."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS005-02-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: people build and dress for the weather where they live.",
+    "Snowy and dry, then dry and rainy, then all three.",
+    "The spoken words tell what the home or the clothes do; the child works out the weather."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "homes and clothes that fit a climate",
+    "summary": "The child sorts homes and clothes (a house up on legs, thick mud walls, thick log walls, a fur coat, a wide hat, rubber boots) into a snowy place, a hot dry place and a rainy place by what each one is good for, which shows matching climate to housing and clothing."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Made for the Weather",
+        "places": [
+          {
+            "id": "snow",
+            "label": "Snowy",
+            "say": "a cold and snowy place",
+            "bg": "snow",
+            "pics": [
+              [
+                "❄️",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "dry",
+            "label": "Hot and dry",
+            "say": "a hot and dry place",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "adobe",
+            "say": "a house of thick mud keeps the heat out",
+            "pics": [
+              [
+                ":adobe-house",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "dry"
+          },
+          {
+            "id": "igloo",
+            "say": "a round shelter that stays warm inside",
+            "pics": [
+              [
+                ":igloo",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "hat",
+            "say": "a wide hat makes shade for a face",
+            "pics": [
+              [
+                ":hat",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "dry"
+          },
+          {
+            "id": "coat",
+            "say": "a thick coat with a furry hood",
+            "pics": [
+              [
+                "🧥",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "snow"
+          }
+        ]
+      },
+      "ask": "People build and dress for the weather. Which place is each one good for?",
+      "goal": "Mud house and wide hat: hot and dry; snow shelter and coat: snowy.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#adobe",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#igloo",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-snow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#adobe",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#igloo",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-snow"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Made for the Weather",
+        "places": [
+          {
+            "id": "dry",
+            "label": "Hot and dry",
+            "say": "a hot and dry place",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "wet",
+            "label": "Rainy",
+            "say": "a place where it rains and rains",
+            "bg": "water",
+            "pics": [
+              [
+                "🌧️",
+                0,
+                46,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "stilt",
+            "say": "a house on tall legs stays above water",
+            "pics": [
+              [
+                ":stilt-house",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "wet"
+          },
+          {
+            "id": "glass",
+            "say": "dark glasses for bright sun on the sand",
+            "pics": [
+              [
+                "🕶️",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "dry"
+          },
+          {
+            "id": "boots",
+            "say": "rubber boots keep feet from the mud",
+            "pics": [
+              [
+                ":boot",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "wet"
+          },
+          {
+            "id": "adobe",
+            "say": "a mud house that keeps the hot sun out",
+            "pics": [
+              [
+                ":adobe-house",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "dry"
+          }
+        ]
+      },
+      "ask": "Now one place floods and one place has no rain. What is each one good for?",
+      "goal": "House on legs and rubber boots: rainy; dark glasses and mud house: hot and dry.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#stilt",
+          "to": "#in-wet"
+        },
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#boots",
+          "to": "#in-wet"
+        },
+        {
+          "do": "drag",
+          "target": "#adobe",
+          "to": "#in-dry"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#stilt",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#glass",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#boots",
+          "to": "#in-wet"
+        },
+        {
+          "do": "drag",
+          "target": "#adobe",
+          "to": "#in-dry"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Made for the Weather",
+        "places": [
+          {
+            "id": "snow",
+            "label": "Snowy",
+            "say": "a cold and snowy place",
+            "bg": "snow",
+            "pics": [
+              [
+                "❄️",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "dry",
+            "label": "Hot and dry",
+            "say": "a hot and dry place",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "wet",
+            "label": "Rainy",
+            "say": "a place where it rains and rains",
+            "bg": "water",
+            "pics": [
+              [
+                "🌧️",
+                0,
+                46,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "stilt",
+            "say": "a house the river can flow under",
+            "pics": [
+              [
+                ":stilt-house",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "wet"
+          },
+          {
+            "id": "log",
+            "say": "thick log walls hold the heat in",
+            "pics": [
+              [
+                ":log-cabin",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "gloves",
+            "say": "a wool glove so fingers do not freeze",
+            "pics": [
+              [
+                "🧤",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "adobe",
+            "say": "a mud house, cool in the burning sun",
+            "pics": [
+              [
+                ":adobe-house",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "dry"
+          },
+          {
+            "id": "umb",
+            "say": "a big umbrella to stay dry on a walk",
+            "pics": [
+              [
+                "☂️",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "wet"
+          }
+        ]
+      },
+      "ask": "Three places now. Which place is each home and each thing to wear made for?",
+      "goal": "Log house and gloves: snowy; mud house: hot and dry; house on legs and umbrella: rainy.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#stilt",
+          "to": "#in-wet"
+        },
+        {
+          "do": "drag",
+          "target": "#log",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#gloves",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#adobe",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#umb",
+          "to": "#in-wet"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#stilt",
+          "to": "#in-wet"
+        },
+        {
+          "do": "drag",
+          "target": "#log",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#gloves",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#adobe",
+          "to": "#in-dry"
+        },
+        {
+          "do": "drag",
+          "target": "#umb",
+          "to": "#in-wet"
+        }
+      ]
+    }
+  ]
+}

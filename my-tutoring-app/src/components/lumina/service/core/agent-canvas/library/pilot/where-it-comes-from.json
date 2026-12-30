@@ -1,0 +1,579 @@
+{
+ "id": "where-it-comes-from",
+ "title": "Where Is It From?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "foods and clothes and their countries",
+  "summary": "The child places traditional foods and clothes (sushi, a kimono, tacos, a sari, naan, curry) with Japan, Mexico or India by name, which shows connecting them to their countries of origin."
+ },
+ "request": {
+  "topic": "Foods and clothes and their countries",
+  "grade": "kindergarten",
+  "objective": "Match traditional foods and clothes to the country they come from."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Where Is It From?",
+    "places": [
+     {
+      "id": "japan",
+      "label": "Japan",
+      "say": "Japan, islands of rice, fish and robes",
+      "bg": "grass",
+      "pics": [
+       [
+        ":mountain",
+        0,
+        46,
+        70
+       ]
+      ]
+     },
+     {
+      "id": "mexico",
+      "label": "Mexico",
+      "say": "Mexico, where corn and avocados grow",
+      "bg": "sand",
+      "pics": [
+       [
+        "🌵",
+        0,
+        46,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "sushi",
+      "say": "sushi, made of rice and fish",
+      "pics": [
+       [
+        ":sushi",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "japan"
+     },
+     {
+      "id": "taco",
+      "say": "a taco in a corn tortilla",
+      "pics": [
+       [
+        "🌮",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "mexico"
+     },
+     {
+      "id": "kimono",
+      "say": "a kimono, a long silk robe",
+      "pics": [
+       [
+        "👘",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "japan"
+     },
+     {
+      "id": "guac",
+      "say": "guacamole, made with avocado",
+      "pics": [
+       [
+        "🥑",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "mexico"
+     }
+    ]
+   },
+   "ask": "Tap each country to hear about it. Where is each food and each dress from?",
+   "goal": "Sushi and kimono: Japan; taco and guacamole: Mexico.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sushi",
+     "to": "#in-japan"
+    },
+    {
+     "do": "drag",
+     "target": "#taco",
+     "to": "#in-mexico"
+    },
+    {
+     "do": "drag",
+     "target": "#kimono",
+     "to": "#in-japan"
+    },
+    {
+     "do": "drag",
+     "target": "#guac",
+     "to": "#in-mexico"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sushi",
+     "to": "#in-japan"
+    },
+    {
+     "do": "drag",
+     "target": "#taco",
+     "to": "#in-mexico"
+    },
+    {
+     "do": "drag",
+     "target": "#kimono",
+     "to": "#in-mexico"
+    },
+    {
+     "do": "drag",
+     "target": "#guac",
+     "to": "#in-mexico"
+    }
+   ],
+   "scene": {
+    "places": [
+     "Japan, islands of rice, fish and robes",
+     "Mexico, where corn and avocados grow"
+    ],
+    "cards": [
+     "sushi, made of rice and fish: not placed yet",
+     "a taco in a corn tortilla: not placed yet",
+     "a kimono, a long silk robe: not placed yet",
+     "guacamole, made with avocado: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "Japan, islands of rice, fish and robes",
+     "Mexico, where corn and avocados grow"
+    ],
+    "cards": [
+     "sushi, made of rice and fish: in Japan, islands of rice, fish and robes",
+     "a taco in a corn tortilla: in Mexico, where corn and avocados grow",
+     "a kimono, a long silk robe: in Japan, islands of rice, fish and robes",
+     "guacamole, made with avocado: in Mexico, where corn and avocados grow"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "Japan, islands of rice, fish and robes",
+     "Mexico, where corn and avocados grow"
+    ],
+    "cards": [
+     "sushi, made of rice and fish: in Japan, islands of rice, fish and robes",
+     "a taco in a corn tortilla: in Mexico, where corn and avocados grow",
+     "a kimono, a long silk robe: in Mexico, where corn and avocados grow",
+     "guacamole, made with avocado: in Mexico, where corn and avocados grow"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Where Is It From?",
+    "places": [
+     {
+      "id": "india",
+      "label": "India",
+      "say": "India, with spices and long bright cloth",
+      "bg": "grass",
+      "pics": [
+       [
+        "🐘",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "japan",
+      "label": "Japan",
+      "say": "Japan, islands of rice, fish and robes",
+      "bg": "grass",
+      "pics": [
+       [
+        ":mountain",
+        0,
+        46,
+        70
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "sari",
+      "say": "a sari, one long cloth to wrap",
+      "pics": [
+       [
+        "🥻",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "india"
+     },
+     {
+      "id": "sushi",
+      "say": "sushi, made of rice and fish",
+      "pics": [
+       [
+        ":sushi",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "japan"
+     },
+     {
+      "id": "naan",
+      "say": "naan, warm bread for spicy curry",
+      "pics": [
+       [
+        "🫓",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "india"
+     },
+     {
+      "id": "kimono",
+      "say": "a kimono, a long robe with a sash",
+      "pics": [
+       [
+        "👘",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "japan"
+     }
+    ]
+   },
+   "ask": "India or Japan? Tap each one and listen. Where is each food and each dress from?",
+   "goal": "Sari and naan: India; sushi and kimono: Japan.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sari",
+     "to": "#in-india"
+    },
+    {
+     "do": "drag",
+     "target": "#sushi",
+     "to": "#in-japan"
+    },
+    {
+     "do": "drag",
+     "target": "#naan",
+     "to": "#in-india"
+    },
+    {
+     "do": "drag",
+     "target": "#kimono",
+     "to": "#in-japan"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sari",
+     "to": "#in-japan"
+    },
+    {
+     "do": "drag",
+     "target": "#sushi",
+     "to": "#in-japan"
+    },
+    {
+     "do": "drag",
+     "target": "#naan",
+     "to": "#in-india"
+    },
+    {
+     "do": "drag",
+     "target": "#kimono",
+     "to": "#in-japan"
+    }
+   ],
+   "scene": {
+    "places": [
+     "India, with spices and long bright cloth",
+     "Japan, islands of rice, fish and robes"
+    ],
+    "cards": [
+     "a sari, one long cloth to wrap: not placed yet",
+     "sushi, made of rice and fish: not placed yet",
+     "naan, warm bread for spicy curry: not placed yet",
+     "a kimono, a long robe with a sash: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "India, with spices and long bright cloth",
+     "Japan, islands of rice, fish and robes"
+    ],
+    "cards": [
+     "a sari, one long cloth to wrap: in India, with spices and long bright cloth",
+     "sushi, made of rice and fish: in Japan, islands of rice, fish and robes",
+     "naan, warm bread for spicy curry: in India, with spices and long bright cloth",
+     "a kimono, a long robe with a sash: in Japan, islands of rice, fish and robes"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "India, with spices and long bright cloth",
+     "Japan, islands of rice, fish and robes"
+    ],
+    "cards": [
+     "a sari, one long cloth to wrap: in Japan, islands of rice, fish and robes",
+     "sushi, made of rice and fish: in Japan, islands of rice, fish and robes",
+     "naan, warm bread for spicy curry: in India, with spices and long bright cloth",
+     "a kimono, a long robe with a sash: in Japan, islands of rice, fish and robes"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Where Is It From?",
+    "places": [
+     {
+      "id": "mexico",
+      "label": "Mexico",
+      "say": "Mexico, where corn and avocados grow",
+      "bg": "sand",
+      "pics": [
+       [
+        "🌵",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "india",
+      "label": "India",
+      "say": "India, with spices and long bright cloth",
+      "bg": "grass",
+      "pics": [
+       [
+        "🐘",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "japan",
+      "label": "Japan",
+      "say": "Japan, islands of rice, fish and robes",
+      "bg": "grass",
+      "pics": [
+       [
+        ":mountain",
+        0,
+        46,
+        70
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "curry",
+      "say": "curry, cooked with many spices",
+      "pics": [
+       [
+        "🍛",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "india"
+     },
+     {
+      "id": "sushi",
+      "say": "sushi, made of rice and fish",
+      "pics": [
+       [
+        ":sushi",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "japan"
+     },
+     {
+      "id": "sari",
+      "say": "a sari wrapped over a shoulder",
+      "pics": [
+       [
+        "🥻",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "india"
+     },
+     {
+      "id": "taco",
+      "say": "a taco in a corn tortilla",
+      "pics": [
+       [
+        "🌮",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "mexico"
+     },
+     {
+      "id": "kimono",
+      "say": "a kimono, a long silk robe",
+      "pics": [
+       [
+        "👘",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "japan"
+     }
+    ]
+   },
+   "ask": "Three countries now! Where is each food and each dress from?",
+   "goal": "Taco: Mexico; curry and sari: India; sushi and kimono: Japan.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#curry",
+     "to": "#in-india"
+    },
+    {
+     "do": "drag",
+     "target": "#sushi",
+     "to": "#in-japan"
+    },
+    {
+     "do": "drag",
+     "target": "#sari",
+     "to": "#in-india"
+    },
+    {
+     "do": "drag",
+     "target": "#taco",
+     "to": "#in-mexico"
+    },
+    {
+     "do": "drag",
+     "target": "#kimono",
+     "to": "#in-japan"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#curry",
+     "to": "#in-japan"
+    },
+    {
+     "do": "drag",
+     "target": "#sushi",
+     "to": "#in-japan"
+    },
+    {
+     "do": "drag",
+     "target": "#sari",
+     "to": "#in-india"
+    },
+    {
+     "do": "drag",
+     "target": "#taco",
+     "to": "#in-mexico"
+    },
+    {
+     "do": "drag",
+     "target": "#kimono",
+     "to": "#in-japan"
+    }
+   ],
+   "scene": {
+    "places": [
+     "Mexico, where corn and avocados grow",
+     "India, with spices and long bright cloth",
+     "Japan, islands of rice, fish and robes"
+    ],
+    "cards": [
+     "curry, cooked with many spices: not placed yet",
+     "sushi, made of rice and fish: not placed yet",
+     "a sari wrapped over a shoulder: not placed yet",
+     "a taco in a corn tortilla: not placed yet",
+     "a kimono, a long silk robe: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "Mexico, where corn and avocados grow",
+     "India, with spices and long bright cloth",
+     "Japan, islands of rice, fish and robes"
+    ],
+    "cards": [
+     "curry, cooked with many spices: in India, with spices and long bright cloth",
+     "sushi, made of rice and fish: in Japan, islands of rice, fish and robes",
+     "a sari wrapped over a shoulder: in India, with spices and long bright cloth",
+     "a taco in a corn tortilla: in Mexico, where corn and avocados grow",
+     "a kimono, a long silk robe: in Japan, islands of rice, fish and robes"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "Mexico, where corn and avocados grow",
+     "India, with spices and long bright cloth",
+     "Japan, islands of rice, fish and robes"
+    ],
+    "cards": [
+     "curry, cooked with many spices: in Japan, islands of rice, fish and robes",
+     "sushi, made of rice and fish: in Japan, islands of rice, fish and robes",
+     "a sari wrapped over a shoulder: in India, with spices and long bright cloth",
+     "a taco in a corn tortilla: in Mexico, where corn and avocados grow",
+     "a kimono, a long silk robe: in Japan, islands of rice, fish and robes"
+    ]
+   }
+  }
+ ]
+}

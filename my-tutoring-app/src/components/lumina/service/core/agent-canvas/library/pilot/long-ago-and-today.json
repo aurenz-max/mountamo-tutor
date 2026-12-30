@@ -29,10 +29,10 @@
       "say": "long ago",
       "pics": [
        [
-        "🕰️",
+        ":grandfather-clock",
         0,
-        46,
-        66
+        48,
+        60
        ]
       ]
      },
@@ -69,23 +69,17 @@
       "say": "clothes washed by hand in a tub",
       "pics": [
        [
-        "🪣",
-        38,
-        48,
-        50
-       ],
-       [
-        "🧼",
-        80,
-        58,
-        30
+        ":wash-tub",
+        52,
+        46,
+        66
        ]
       ],
       "fits": "ago"
      },
      {
       "id": "lamp",
-      "say": "a lamp you turn on with a switch",
+      "say": "a light you turn on with a switch",
       "pics": [
        [
         "💡",
@@ -111,7 +105,7 @@
      }
     ]
    },
-   "ask": "Long ago there was no electric power. How did people wash and light a room?",
+   "ask": "Families wash clothes and light their rooms. Which way is from long ago?",
    "goal": "Tub and candle: long ago; machine and lamp: today.",
    "proof": [
     {
@@ -165,7 +159,7 @@
     "cards": [
      "a machine washes the clothes: not placed yet",
      "clothes washed by hand in a tub: not placed yet",
-     "a lamp you turn on with a switch: not placed yet",
+     "a light you turn on with a switch: not placed yet",
      "a candle to light the whole room: not placed yet"
     ]
    },
@@ -177,7 +171,7 @@
     "cards": [
      "a machine washes the clothes: in today",
      "clothes washed by hand in a tub: in long ago",
-     "a lamp you turn on with a switch: in today",
+     "a light you turn on with a switch: in today",
      "a candle to light the whole room: in long ago"
     ]
    },
@@ -189,7 +183,7 @@
     "cards": [
      "a machine washes the clothes: in today",
      "clothes washed by hand in a tub: in long ago",
-     "a lamp you turn on with a switch: in today",
+     "a light you turn on with a switch: in today",
      "a candle to light the whole room: in today"
     ]
    }
@@ -204,10 +198,10 @@
       "say": "long ago",
       "pics": [
        [
-        "🕰️",
+        ":grandfather-clock",
         0,
-        46,
-        66
+        48,
+        60
        ]
       ]
      },
@@ -282,7 +276,7 @@
      }
     ]
    },
-   "ask": "Long ago nobody had a car or a phone. Which way is from long ago?",
+   "ask": "People travel and send news. Which way is from long ago, and which is today?",
    "goal": "Horse and feather: long ago; car and video call: today.",
    "proof": [
     {
@@ -375,10 +369,10 @@
       "say": "long ago",
       "pics": [
        [
-        "🕰️",
+        ":grandfather-clock",
         0,
-        46,
-        66
+        48,
+        60
        ]
       ]
      },
@@ -425,13 +419,13 @@
      },
      {
       "id": "fridge",
-      "say": "an electric stove cooks the eggs",
+      "say": "a toaster makes toast in a minute",
       "pics": [
        [
-        "🍳",
+        ":toaster",
         52,
         46,
-        56
+        58
        ]
       ],
       "fits": "today"
@@ -441,18 +435,18 @@
       "say": "water carried home from a well",
       "pics": [
        [
-        "🪣",
+        ":well",
         52,
-        46,
-        56
+        44,
+        72
        ]
       ],
       "fits": "ago"
      }
     ]
    },
-   "ask": "Long ago no home had a tap or an electric stove. Some still do not. Which is which?",
-   "goal": "Fire and well: long ago; tap and stove: today.",
+   "ask": "Homes need water and heat for cooking. Which way is from long ago?",
+   "goal": "Fire and well: long ago; tap and toaster: today.",
    "proof": [
     {
      "do": "drag",
@@ -505,7 +499,7 @@
     "cards": [
      "water comes out of the kitchen tap: not placed yet",
      "every meal cooked over a wood fire: not placed yet",
-     "an electric stove cooks the eggs: not placed yet",
+     "a toaster makes toast in a minute: not placed yet",
      "water carried home from a well: not placed yet"
     ]
    },
@@ -517,7 +511,7 @@
     "cards": [
      "water comes out of the kitchen tap: in today",
      "every meal cooked over a wood fire: in long ago",
-     "an electric stove cooks the eggs: in today",
+     "a toaster makes toast in a minute: in today",
      "water carried home from a well: in long ago"
     ]
    },
@@ -529,7 +523,7 @@
     "cards": [
      "water comes out of the kitchen tap: in today",
      "every meal cooked over a wood fire: in long ago",
-     "an electric stove cooks the eggs: in today",
+     "a toaster makes toast in a minute: in today",
      "water carried home from a well: in today"
     ]
    }

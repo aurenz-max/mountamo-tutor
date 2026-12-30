@@ -1,0 +1,474 @@
+{
+  "id": "whose-job-is-it",
+  "title": "Whose Job Is It?",
+  "request": {
+    "topic": "My jobs at home and at school",
+    "grade": "kindergarten",
+    "objective": "Tell which jobs are a kindergartner's own at home and at school, and which are a grown-up's."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS001-01-E)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: some jobs are mine to do, and people count on me.",
+    "Mine or a grown-up's, then home or school, then all three.",
+    "The words tell the job and why it matters."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a child's own jobs and a grown-up's jobs",
+    "summary": "The child sorts jobs into their own (put toys away, hang up a coat, feed the pet) and a grown-up's (use the hot stove, drive), then into jobs at home and jobs at school, which shows identifying personal responsibilities."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Whose Job Is It?",
+        "places": [
+          {
+            "id": "me",
+            "label": "Me",
+            "say": "a job for me",
+            "pics": [
+              [
+                ":child",
+                0,
+                46,
+                72
+              ]
+            ]
+          },
+          {
+            "id": "grown",
+            "label": "Grown-up",
+            "say": "a job for a grown-up",
+            "pics": [
+              [
+                ":woman",
+                0,
+                46,
+                72
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "toys",
+            "say": "put my bear away so no one trips",
+            "pics": [
+              [
+                "🧸",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "me"
+          },
+          {
+            "id": "stove",
+            "say": "fry eggs, because the stove is hot",
+            "pics": [
+              [
+                "🍳",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "grown"
+          },
+          {
+            "id": "coat",
+            "say": "hang up my coat so it stays clean",
+            "pics": [
+              [
+                "🧥",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "me"
+          },
+          {
+            "id": "car",
+            "say": "drive the car to the store",
+            "pics": [
+              [
+                "🚗",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "grown"
+          }
+        ]
+      },
+      "ask": "Some jobs are yours, and some are for a grown-up. Whose job is each one?",
+      "goal": "Bear and coat: me; stove and car: a grown-up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#toys",
+          "to": "#in-me"
+        },
+        {
+          "do": "drag",
+          "target": "#stove",
+          "to": "#in-grown"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-me"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#in-grown"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#toys",
+          "to": "#in-grown"
+        },
+        {
+          "do": "drag",
+          "target": "#stove",
+          "to": "#in-grown"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-me"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#in-grown"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Whose Job Is It?",
+        "places": [
+          {
+            "id": "home",
+            "label": "Home",
+            "say": "my job at home",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                0,
+                46,
+                64
+              ]
+            ]
+          },
+          {
+            "id": "school",
+            "label": "School",
+            "say": "my job at school",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏫",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "cat",
+            "say": "feed our cat so she grows strong",
+            "pics": [
+              [
+                "🐱",
+                38,
+                44,
+                52
+              ],
+              [
+                ":bowl",
+                80,
+                62,
+                34
+              ]
+            ],
+            "fits": "home"
+          },
+          {
+            "id": "hand",
+            "say": "raise my hand so others get a turn",
+            "pics": [
+              [
+                ":raised-hand",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "bed",
+            "say": "make my bed so my room is neat",
+            "pics": [
+              [
+                "🛏️",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "home"
+          },
+          {
+            "id": "line",
+            "say": "walk in line so we all stay safe",
+            "pics": [
+              [
+                ":girl-walking",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "school"
+          }
+        ]
+      },
+      "ask": "These are all your jobs! Do you do each one at home or at school?",
+      "goal": "Cat and bed: home; hand and line: school.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#hand",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#line",
+          "to": "#in-school"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#hand",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#line",
+          "to": "#in-home"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Whose Job Is It?",
+        "places": [
+          {
+            "id": "home",
+            "label": "Me at home",
+            "say": "my job at home",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                0,
+                46,
+                64
+              ]
+            ]
+          },
+          {
+            "id": "school",
+            "label": "Me at school",
+            "say": "my job at school",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏫",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "grown",
+            "label": "Grown-up",
+            "say": "a job for a grown-up",
+            "pics": [
+              [
+                ":woman",
+                0,
+                46,
+                72
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "medicine",
+            "say": "give medicine, so no one takes too much",
+            "pics": [
+              [
+                "💊",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "grown"
+          },
+          {
+            "id": "teeth",
+            "say": "brush my teeth so they stay strong",
+            "pics": [
+              [
+                "🪥",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "home"
+          },
+          {
+            "id": "listen",
+            "say": "listen so my class can hear the teacher",
+            "pics": [
+              [
+                "📖",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "knife",
+            "say": "cut bread with a sharp knife",
+            "pics": [
+              [
+                ":kitchen-knife",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "grown"
+          },
+          {
+            "id": "art",
+            "say": "put paints back so friends find them",
+            "pics": [
+              [
+                "🎨",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "school"
+          }
+        ]
+      },
+      "ask": "Your jobs at home, your jobs at school, and a grown-up's jobs. Sort them all.",
+      "goal": "Teeth: me at home; listening and paints: me at school; medicine and sharp knife: a grown-up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#medicine",
+          "to": "#in-grown"
+        },
+        {
+          "do": "drag",
+          "target": "#teeth",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#listen",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#knife",
+          "to": "#in-grown"
+        },
+        {
+          "do": "drag",
+          "target": "#art",
+          "to": "#in-school"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#medicine",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#teeth",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#listen",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#knife",
+          "to": "#in-grown"
+        },
+        {
+          "do": "drag",
+          "target": "#art",
+          "to": "#in-school"
+        }
+      ]
+    }
+  ]
+}

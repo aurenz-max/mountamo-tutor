@@ -1,0 +1,20 @@
+{
+ "id": "rectangle",
+ "words": [
+  "rectangle"
+ ],
+ "emoji": [],
+ "kind": "shape",
+ "subject": "a green rectangle",
+ "about": "Four corners, two long sides and two short sides.",
+ "shows": [
+  "shapes",
+  "rectangle",
+  "colors"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it has two long sides and two short sides",
+  "stand_in": "🟩"
+ }
+}

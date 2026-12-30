@@ -32,7 +32,7 @@
         "⚡",
         0,
         46,
-        66
+        54
        ]
       ]
      },
@@ -207,7 +207,7 @@
         "⚡",
         0,
         46,
-        66
+        54
        ]
       ]
      },
@@ -237,10 +237,16 @@
       "say": "a whole soccer game",
       "pics": [
        [
+        ":soccer-goal",
+        50,
+        42,
+        76
+       ],
+       [
         "⚽",
-        52,
-        46,
-        60
+        76,
+        66,
+        24
        ]
       ],
       "fits": "long"
@@ -292,7 +298,7 @@
      }
     ]
    },
-   "ask": "The pictures look alike. Listen! Which are quick and which are long?",
+   "ask": "Listen to each one! Which are quick, and which go on for a long time?",
    "goal": "One kick and one page are quick; a whole game and a whole book are long.",
    "proof": [
     {
@@ -388,7 +394,7 @@
         "⚡",
         0,
         46,
-        66
+        54
        ]
       ]
      },
@@ -480,7 +486,7 @@
      }
     ]
    },
-   "ask": "Think how long you would be doing each one. Quick, or long?",
+   "ask": "Think how long each one takes from start to end. Quick, or long?",
    "goal": "A bite and a bell are quick; a tree, a train trip and baking are long.",
    "proof": [
     {

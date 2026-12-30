@@ -1,0 +1,469 @@
+{
+  "id": "jobs-for-the-town",
+  "title": "Jobs for the Town",
+  "request": {
+    "topic": "People who work for the town",
+    "grade": "kindergarten",
+    "objective": "Match people who work for the government to the duty each one does for everybody."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS001-03-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: some people work for the whole town, and everyone shares what they do.",
+    "Two workers, then three, then four.",
+    "The words tell the duty, and the child finds the worker."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "government jobs and their duties",
+    "summary": "The child gives each duty (bring letters to every home, put out fires, take trash away, lead the town meeting, decide about the law) to the person who does it for the whole town, and tells apart the work of a shopkeeper, which shows matching helpers with their government roles."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Jobs for the Town",
+        "places": [
+          {
+            "id": "mail",
+            "label": "Mail carrier",
+            "say": "a mail carrier",
+            "pics": [
+              [
+                ":mail-carrier",
+                0,
+                46,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "fire",
+            "label": "Firefighter",
+            "say": "a firefighter",
+            "pics": [
+              [
+                ":firefighter",
+                0,
+                46,
+                74
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "letter",
+            "say": "pick up cards from the box on the corner",
+            "pics": [
+              [
+                "📮",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mail"
+          },
+          {
+            "id": "hose",
+            "say": "save people from a burning house",
+            "pics": [
+              [
+                "🔥",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "fire"
+          },
+          {
+            "id": "box",
+            "say": "carry a package to Grandma",
+            "pics": [
+              [
+                "📦",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mail"
+          },
+          {
+            "id": "alarm",
+            "say": "come fast when an alarm rings",
+            "pics": [
+              [
+                ":smoke-alarm",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "fire"
+          }
+        ]
+      },
+      "ask": "These people work for the whole town. Whose job is each one?",
+      "goal": "Cards and package: mail carrier; burning house and alarm: firefighter.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#letter",
+          "to": "#in-mail"
+        },
+        {
+          "do": "drag",
+          "target": "#hose",
+          "to": "#in-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#box",
+          "to": "#in-mail"
+        },
+        {
+          "do": "drag",
+          "target": "#alarm",
+          "to": "#in-fire"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#letter",
+          "to": "#in-mail"
+        },
+        {
+          "do": "drag",
+          "target": "#hose",
+          "to": "#in-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#box",
+          "to": "#in-fire"
+        },
+        {
+          "do": "drag",
+          "target": "#alarm",
+          "to": "#in-fire"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Jobs for the Town",
+        "places": [
+          {
+            "id": "police",
+            "label": "Police",
+            "say": "a police officer",
+            "pics": [
+              [
+                ":police-badge",
+                0,
+                46,
+                64
+              ]
+            ]
+          },
+          {
+            "id": "trash",
+            "label": "Trash crew",
+            "say": "the trash crew",
+            "bg": "street",
+            "pics": [
+              [
+                ":trash-truck",
+                0,
+                46,
+                70
+              ]
+            ]
+          },
+          {
+            "id": "mail",
+            "label": "Mail carrier",
+            "say": "a mail carrier",
+            "pics": [
+              [
+                ":mail-carrier",
+                0,
+                46,
+                74
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "bins",
+            "say": "empty the bin at every house",
+            "pics": [
+              [
+                "🗑️",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "trash"
+          },
+          {
+            "id": "law",
+            "say": "make sure drivers stop for a red light",
+            "pics": [
+              [
+                "🚦",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "police"
+          },
+          {
+            "id": "news",
+            "say": "pick up letters from the corner box",
+            "pics": [
+              [
+                "📮",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mail"
+          },
+          {
+            "id": "clean",
+            "say": "keep the streets clean and not smelly",
+            "pics": [
+              [
+                ":broom",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "trash"
+          }
+        ]
+      },
+      "ask": "Who does each job for the town?",
+      "goal": "Drivers: police officer; bins and clean streets: trash crew; letter: mail carrier.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bins",
+          "to": "#in-trash"
+        },
+        {
+          "do": "drag",
+          "target": "#law",
+          "to": "#in-police"
+        },
+        {
+          "do": "drag",
+          "target": "#news",
+          "to": "#in-mail"
+        },
+        {
+          "do": "drag",
+          "target": "#clean",
+          "to": "#in-trash"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bins",
+          "to": "#in-trash"
+        },
+        {
+          "do": "drag",
+          "target": "#law",
+          "to": "#in-trash"
+        },
+        {
+          "do": "drag",
+          "target": "#news",
+          "to": "#in-mail"
+        },
+        {
+          "do": "drag",
+          "target": "#clean",
+          "to": "#in-trash"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Jobs for the Town",
+        "places": [
+          {
+            "id": "mayor",
+            "label": "Mayor",
+            "say": "the mayor, who leads the town",
+            "pics": [
+              [
+                "🏛️",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "judge",
+            "label": "Judge",
+            "say": "a judge, who leads a court",
+            "pics": [
+              [
+                ":gavel",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "shop",
+            "label": "Shopkeeper",
+            "say": "a shopkeeper, who works for a store",
+            "bg": "street",
+            "pics": [
+              [
+                ":store",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "mail",
+            "label": "Mail carrier",
+            "say": "a mail carrier",
+            "pics": [
+              [
+                ":mail-carrier",
+                0,
+                46,
+                70
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "meet",
+            "say": "lead the big town meeting",
+            "pics": [
+              [
+                ":talking",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mayor"
+          },
+          {
+            "id": "fair",
+            "say": "decide if someone broke the law",
+            "pics": [
+              [
+                ":open-book",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "judge"
+          },
+          {
+            "id": "stamp",
+            "say": "bring a package to your door",
+            "pics": [
+              [
+                "📦",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mail"
+          },
+          {
+            "id": "sell",
+            "say": "sell shoes to people who buy them",
+            "pics": [
+              [
+                "👟",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "shop"
+          }
+        ]
+      },
+      "ask": "Three of these people work for the whole town. One works for a store. Who does what?",
+      "goal": "Meeting: mayor; broken law: judge; package: mail carrier; selling shoes: shopkeeper.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#meet",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#fair",
+          "to": "#in-judge"
+        },
+        {
+          "do": "drag",
+          "target": "#stamp",
+          "to": "#in-mail"
+        },
+        {
+          "do": "drag",
+          "target": "#sell",
+          "to": "#in-shop"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#meet",
+          "to": "#in-judge"
+        },
+        {
+          "do": "drag",
+          "target": "#fair",
+          "to": "#in-judge"
+        },
+        {
+          "do": "drag",
+          "target": "#stamp",
+          "to": "#in-mail"
+        },
+        {
+          "do": "drag",
+          "target": "#sell",
+          "to": "#in-shop"
+        }
+      ]
+    }
+  ]
+}

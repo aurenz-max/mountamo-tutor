@@ -1,0 +1,580 @@
+{
+ "id": "jobs-for-the-town",
+ "title": "Jobs for the Town",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "government jobs and their duties",
+  "summary": "The child gives each duty (bring letters to every home, put out fires, take trash away, lead the town meeting, decide about the law) to the person who does it for the whole town, and tells apart the work of a shopkeeper, which shows matching helpers with their government roles."
+ },
+ "request": {
+  "topic": "People who work for the town",
+  "grade": "kindergarten",
+  "objective": "Match people who work for the government to the duty each one does for everybody."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Jobs for the Town",
+    "places": [
+     {
+      "id": "mail",
+      "label": "Mail carrier",
+      "say": "a mail carrier",
+      "pics": [
+       [
+        ":mail-carrier",
+        0,
+        46,
+        74
+       ]
+      ]
+     },
+     {
+      "id": "fire",
+      "label": "Firefighter",
+      "say": "a firefighter",
+      "pics": [
+       [
+        ":firefighter",
+        0,
+        46,
+        74
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "letter",
+      "say": "pick up cards from the box on the corner",
+      "pics": [
+       [
+        "📮",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "mail"
+     },
+     {
+      "id": "hose",
+      "say": "save people from a burning house",
+      "pics": [
+       [
+        "🔥",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "fire"
+     },
+     {
+      "id": "box",
+      "say": "carry a package to Grandma",
+      "pics": [
+       [
+        "📦",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "mail"
+     },
+     {
+      "id": "alarm",
+      "say": "come fast when an alarm rings",
+      "pics": [
+       [
+        ":smoke-alarm",
+        52,
+        46,
+        62
+       ]
+      ],
+      "fits": "fire"
+     }
+    ]
+   },
+   "ask": "These people work for the whole town. Whose job is each one?",
+   "goal": "Cards and package: mail carrier; burning house and alarm: firefighter.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#letter",
+     "to": "#in-mail"
+    },
+    {
+     "do": "drag",
+     "target": "#hose",
+     "to": "#in-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#box",
+     "to": "#in-mail"
+    },
+    {
+     "do": "drag",
+     "target": "#alarm",
+     "to": "#in-fire"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#letter",
+     "to": "#in-mail"
+    },
+    {
+     "do": "drag",
+     "target": "#hose",
+     "to": "#in-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#box",
+     "to": "#in-fire"
+    },
+    {
+     "do": "drag",
+     "target": "#alarm",
+     "to": "#in-fire"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a mail carrier",
+     "a firefighter"
+    ],
+    "cards": [
+     "pick up cards from the box on the corner: not placed yet",
+     "save people from a burning house: not placed yet",
+     "carry a package to Grandma: not placed yet",
+     "come fast when an alarm rings: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a mail carrier",
+     "a firefighter"
+    ],
+    "cards": [
+     "pick up cards from the box on the corner: in a mail carrier",
+     "save people from a burning house: in a firefighter",
+     "carry a package to Grandma: in a mail carrier",
+     "come fast when an alarm rings: in a firefighter"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a mail carrier",
+     "a firefighter"
+    ],
+    "cards": [
+     "pick up cards from the box on the corner: in a mail carrier",
+     "save people from a burning house: in a firefighter",
+     "carry a package to Grandma: in a firefighter",
+     "come fast when an alarm rings: in a firefighter"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Jobs for the Town",
+    "places": [
+     {
+      "id": "police",
+      "label": "Police",
+      "say": "a police officer",
+      "pics": [
+       [
+        ":police-badge",
+        0,
+        46,
+        64
+       ]
+      ]
+     },
+     {
+      "id": "trash",
+      "label": "Trash crew",
+      "say": "the trash crew",
+      "bg": "street",
+      "pics": [
+       [
+        ":trash-truck",
+        0,
+        46,
+        70
+       ]
+      ]
+     },
+     {
+      "id": "mail",
+      "label": "Mail carrier",
+      "say": "a mail carrier",
+      "pics": [
+       [
+        ":mail-carrier",
+        0,
+        46,
+        74
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "bins",
+      "say": "empty the bin at every house",
+      "pics": [
+       [
+        "🗑️",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "trash"
+     },
+     {
+      "id": "law",
+      "say": "make sure drivers stop for a red light",
+      "pics": [
+       [
+        "🚦",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "police"
+     },
+     {
+      "id": "news",
+      "say": "pick up letters from the corner box",
+      "pics": [
+       [
+        "📮",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "mail"
+     },
+     {
+      "id": "clean",
+      "say": "keep the streets clean and not smelly",
+      "pics": [
+       [
+        ":broom",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "trash"
+     }
+    ]
+   },
+   "ask": "Who does each job for the town?",
+   "goal": "Drivers: police officer; bins and clean streets: trash crew; letter: mail carrier.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bins",
+     "to": "#in-trash"
+    },
+    {
+     "do": "drag",
+     "target": "#law",
+     "to": "#in-police"
+    },
+    {
+     "do": "drag",
+     "target": "#news",
+     "to": "#in-mail"
+    },
+    {
+     "do": "drag",
+     "target": "#clean",
+     "to": "#in-trash"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bins",
+     "to": "#in-trash"
+    },
+    {
+     "do": "drag",
+     "target": "#law",
+     "to": "#in-trash"
+    },
+    {
+     "do": "drag",
+     "target": "#news",
+     "to": "#in-mail"
+    },
+    {
+     "do": "drag",
+     "target": "#clean",
+     "to": "#in-trash"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a police officer",
+     "the trash crew",
+     "a mail carrier"
+    ],
+    "cards": [
+     "empty the bin at every house: not placed yet",
+     "make sure drivers stop for a red light: not placed yet",
+     "pick up letters from the corner box: not placed yet",
+     "keep the streets clean and not smelly: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a police officer",
+     "the trash crew",
+     "a mail carrier"
+    ],
+    "cards": [
+     "empty the bin at every house: in the trash crew",
+     "make sure drivers stop for a red light: in a police officer",
+     "pick up letters from the corner box: in a mail carrier",
+     "keep the streets clean and not smelly: in the trash crew"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a police officer",
+     "the trash crew",
+     "a mail carrier"
+    ],
+    "cards": [
+     "empty the bin at every house: in the trash crew",
+     "make sure drivers stop for a red light: in the trash crew",
+     "pick up letters from the corner box: in a mail carrier",
+     "keep the streets clean and not smelly: in the trash crew"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Jobs for the Town",
+    "places": [
+     {
+      "id": "mayor",
+      "label": "Mayor",
+      "say": "the mayor, who leads the town",
+      "pics": [
+       [
+        "🏛️",
+        0,
+        46,
+        60
+       ]
+      ]
+     },
+     {
+      "id": "judge",
+      "label": "Judge",
+      "say": "a judge, who leads a court",
+      "pics": [
+       [
+        ":gavel",
+        0,
+        46,
+        58
+       ]
+      ]
+     },
+     {
+      "id": "shop",
+      "label": "Shopkeeper",
+      "say": "a shopkeeper, who works for a store",
+      "bg": "street",
+      "pics": [
+       [
+        ":store",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "mail",
+      "label": "Mail carrier",
+      "say": "a mail carrier",
+      "pics": [
+       [
+        ":mail-carrier",
+        0,
+        46,
+        70
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "meet",
+      "say": "lead the big town meeting",
+      "pics": [
+       [
+        ":talking",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "mayor"
+     },
+     {
+      "id": "fair",
+      "say": "decide if someone broke the law",
+      "pics": [
+       [
+        ":open-book",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "judge"
+     },
+     {
+      "id": "stamp",
+      "say": "bring a package to your door",
+      "pics": [
+       [
+        "📦",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "mail"
+     },
+     {
+      "id": "sell",
+      "say": "sell shoes to people who buy them",
+      "pics": [
+       [
+        "👟",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "shop"
+     }
+    ]
+   },
+   "ask": "Three of these people work for the whole town. One works for a store. Who does what?",
+   "goal": "Meeting: mayor; broken law: judge; package: mail carrier; selling shoes: shopkeeper.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#meet",
+     "to": "#in-mayor"
+    },
+    {
+     "do": "drag",
+     "target": "#fair",
+     "to": "#in-judge"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp",
+     "to": "#in-mail"
+    },
+    {
+     "do": "drag",
+     "target": "#sell",
+     "to": "#in-shop"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#meet",
+     "to": "#in-judge"
+    },
+    {
+     "do": "drag",
+     "target": "#fair",
+     "to": "#in-judge"
+    },
+    {
+     "do": "drag",
+     "target": "#stamp",
+     "to": "#in-mail"
+    },
+    {
+     "do": "drag",
+     "target": "#sell",
+     "to": "#in-shop"
+    }
+   ],
+   "scene": {
+    "places": [
+     "the mayor, who leads the town",
+     "a judge, who leads a court",
+     "a shopkeeper, who works for a store",
+     "a mail carrier"
+    ],
+    "cards": [
+     "lead the big town meeting: not placed yet",
+     "decide if someone broke the law: not placed yet",
+     "bring a package to your door: not placed yet",
+     "sell shoes to people who buy them: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the mayor, who leads the town",
+     "a judge, who leads a court",
+     "a shopkeeper, who works for a store",
+     "a mail carrier"
+    ],
+    "cards": [
+     "lead the big town meeting: in the mayor, who leads the town",
+     "decide if someone broke the law: in a judge, who leads a court",
+     "bring a package to your door: in a mail carrier",
+     "sell shoes to people who buy them: in a shopkeeper, who works for a store"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the mayor, who leads the town",
+     "a judge, who leads a court",
+     "a shopkeeper, who works for a store",
+     "a mail carrier"
+    ],
+    "cards": [
+     "lead the big town meeting: in a judge, who leads a court",
+     "decide if someone broke the law: in a judge, who leads a court",
+     "bring a package to your door: in a mail carrier",
+     "sell shoes to people who buy them: in a shopkeeper, who works for a store"
+    ]
+   }
+  }
+ ]
+}
