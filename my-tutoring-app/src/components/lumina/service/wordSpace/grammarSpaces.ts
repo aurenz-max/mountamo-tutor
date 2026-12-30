@@ -15,7 +15,7 @@
  * - a word the grade knows later, or a longer word, adds a little.
  */
 import 'server-only';
-import { knownByForGrade, type LexWord } from './lexicon';
+import { knownByForGrade, lexWord, type LexWord } from './lexicon';
 import { nounPool } from './categorySpaces';
 import type { WordSpaceItem } from './pick';
 import {
@@ -27,7 +27,8 @@ export type GrammarFrame =
   | 'a_an' | 'a_the'
   | 'he_she' | 'he_she_they' | 'possessive' | 'subject_object'
   | 'present_agreement' | 'be_ing'
-  | 'past_regular' | 'past_irregular' | 'future_will';
+  | 'past_regular' | 'past_irregular' | 'future_will'
+  | 'and_but' | 'how_fast' | 'how_loud';
 
 export interface FramePayload {
   frame: GrammarFrame;
@@ -267,6 +268,122 @@ function tenseSpace(grade: string, frame: 'past_regular' | 'past_irregular' | 'f
   });
 }
 
+// ── joining words ───────────────────────────────────────────────────────────
+
+/**
+ * Foods a child names in "I like ...", as plurals ("apples"): countable ones only, so the sentence never says "I like
+ * breads" or "I like jams". Each must be in the word library with a picture at this grade, or it is left out.
+ */
+const LIKEABLE = ['apple', 'pear', 'banana', 'carrot', 'cookie', 'egg', 'lemon', 'peach', 'cherry', 'strawberry', 'cupcake',
+  'sandwich', 'taco', 'doughnut', 'pickle', 'potato', 'tomato', 'melon', 'bagel'];
+const likeables = (grade: string) => {
+  const allowed = knownByForGrade(grade);
+  return LIKEABLE.flatMap((w) => {
+    const x = lexWord(w), pl = pluralOf(w);
+    return x?.emoji && allowed.has(x.knownBy) && pl && !pl.irregular ? [{ w, many: pl.form, emoji: x.emoji }] : [];
+  });
+};
+
+/**
+ * What an animal can do, and one thing it plainly cannot (a fact a five-year-old knows). Hand-checked; each animal must
+ * be in the word library with a picture, or it is left out.
+ */
+const ABLE: ReadonlyArray<{ w: string; can: readonly [string, string]; not: string }> = [
+  { w: 'duck', can: ['swim', 'fly'], not: 'talk' }, { w: 'bird', can: ['fly', 'sing'], not: 'swim' },
+  { w: 'dog', can: ['run', 'bark'], not: 'fly' }, { w: 'frog', can: ['jump', 'swim'], not: 'fly' },
+  { w: 'cat', can: ['run', 'climb'], not: 'fly' }, { w: 'horse', can: ['run', 'jump'], not: 'fly' },
+  { w: 'fish', can: ['swim', 'eat'], not: 'walk' }, { w: 'bee', can: ['fly', 'buzz'], not: 'swim' },
+  { w: 'snail', can: ['crawl', 'hide'], not: 'run' }, { w: 'cow', can: ['walk', 'eat'], not: 'fly' },
+];
+
+/**
+ * and vs but (LA004-01-I, LA004-02-H): two ideas, joined. "and" when the second idea goes the same way as the first,
+ * "but" when it turns ("I like apples ... I do not like pears"). The turn is carried by "not" in the sentence; the
+ * picture shows both things.
+ */
+function andButSpace(grade: string): FrameItem[] {
+  const foods = likeables(grade);
+  const pairs = foods.flatMap((a, i) => foods.filter((b, j) => j !== i && (hash(a.w + b.w) % 5 === 0)).map((b) => [a, b] as const));
+  const likes = pairs.flatMap(([a, b]): FrameItem[] => [
+    { beta: r2(famBeta(lexWord(a.w)!) / 2), structure: 'and:like', key: 'and', words: [a.w, b.w], payload: {
+      frame: 'and_but', group: 'and', sentence: `I like ${a.many} ... I like ${b.many}.`, answer: 'and', wrong: ['but'],
+      emoji: `${a.emoji}${b.emoji}`, pictureLabel: `${a.w} next to ${b.w}`, menuAlways: false,
+      miss: 'says "but" when the second idea goes the same way as the first',
+      rule: 'Both parts say I like them, so we join them with and.' } },
+    { beta: r2(0.3 + famBeta(lexWord(a.w)!) / 2), structure: 'but:like', key: 'but', words: [a.w, b.w], payload: {
+      frame: 'and_but', group: 'but', sentence: `I like ${a.many} ... I do not like ${b.many}.`, answer: 'but', wrong: ['and'],
+      emoji: `${a.emoji}${b.emoji}`, pictureLabel: `${a.w} next to ${b.w}`, menuAlways: false,
+      miss: 'says "and" when the second idea turns the other way',
+      rule: 'The second part is different, so we join them with but.' } },
+  ]);
+  const able = ABLE.flatMap((x) => {
+    const lw = lexWord(x.w);
+    if (!lw?.emoji || !knownByForGrade(grade).has(lw.knownBy)) return [];
+    return [
+      { beta: r2(0.2 + famBeta(lw)), structure: 'and:can', key: 'and', words: [`${x.w}:can`], payload: {
+        frame: 'and_but' as const, group: 'and', sentence: `The ${x.w} can ${x.can[0]} ... it can ${x.can[1]}.`, answer: 'and', wrong: ['but'],
+        emoji: lw.emoji, pictureLabel: x.w, menuAlways: false,
+        miss: 'says "but" when the second idea goes the same way as the first',
+        rule: `The ${x.w} can do both, so we join them with and.` } },
+      { beta: r2(0.5 + famBeta(lw)), structure: 'but:can', key: 'but', words: [`${x.w}:cannot`], payload: {
+        frame: 'and_but' as const, group: 'but', sentence: `The ${x.w} can ${x.can[0]} ... it can not ${x.not}.`, answer: 'but', wrong: ['and'],
+        emoji: lw.emoji, pictureLabel: x.w, menuAlways: false,
+        miss: 'says "and" when the second idea turns the other way',
+        rule: `The ${x.w} can do one but not the other, so we join them with but.` } },
+    ];
+  });
+  return [...likes, ...able];
+}
+
+// ── how words (adverbs) ─────────────────────────────────────────────────────
+
+/**
+ * How a pictured thing does its action, by a fact a five-year-old knows (a snail is slow, a lion's roar is loud).
+ * Hand-checked; a word not in the library with a picture is left out. The menu is said on every tier: without it a
+ * child who says "slow" or "fast" has said the right idea in a describing word, which the frame does not teach.
+ */
+const HOW: ReadonlyArray<{ frame: 'how_fast' | 'how_loud'; group: string; w: string; does: string; tail: string; beta: number }> = [
+  { frame: 'how_fast', group: 'slowly', w: 'snail', does: 'moves', tail: 'across the leaf', beta: 0 },
+  { frame: 'how_fast', group: 'slowly', w: 'turtle', does: 'walks', tail: 'to the pond', beta: 0 },
+  { frame: 'how_fast', group: 'slowly', w: 'worm', does: 'crawls', tail: 'in the dirt', beta: 0.2 },
+  { frame: 'how_fast', group: 'slowly', w: 'cloud', does: 'drifts', tail: 'across the sky', beta: 0.4 },
+  { frame: 'how_fast', group: 'slowly', w: 'feather', does: 'falls', tail: 'to the ground', beta: 0.3 },
+  { frame: 'how_fast', group: 'slowly', w: 'leaf', does: 'floats', tail: 'down from the tree', beta: 0.3 },
+  { frame: 'how_fast', group: 'quickly', w: 'rabbit', does: 'hops', tail: 'across the grass', beta: 0.1 },
+  { frame: 'how_fast', group: 'quickly', w: 'horse', does: 'runs', tail: 'across the field', beta: 0.1 },
+  { frame: 'how_fast', group: 'quickly', w: 'rocket', does: 'flies', tail: 'into the sky', beta: 0 },
+  { frame: 'how_fast', group: 'quickly', w: 'train', does: 'goes', tail: 'down the track', beta: 0.2 },
+  { frame: 'how_fast', group: 'quickly', w: 'car', does: 'zooms', tail: 'down the road', beta: 0 },
+  { frame: 'how_fast', group: 'quickly', w: 'deer', does: 'runs', tail: 'into the woods', beta: 0.2 },
+  { frame: 'how_loud', group: 'loudly', w: 'lion', does: 'roars', tail: 'at the zoo', beta: 0 },
+  { frame: 'how_loud', group: 'loudly', w: 'tiger', does: 'roars', tail: 'in the jungle', beta: 0.1 },
+  { frame: 'how_loud', group: 'loudly', w: 'drum', does: 'bangs', tail: 'at the parade', beta: 0.2 },
+  { frame: 'how_loud', group: 'loudly', w: 'rooster', does: 'crows', tail: 'in the morning', beta: 0.2 },
+  { frame: 'how_loud', group: 'loudly', w: 'trumpet', does: 'toots', tail: 'in the band', beta: 0.3 },
+  { frame: 'how_loud', group: 'loudly', w: 'bell', does: 'rings', tail: 'at school', beta: 0.3 },
+  { frame: 'how_loud', group: 'quietly', w: 'mouse', does: 'tiptoes', tail: 'past the cat', beta: 0.1 },
+  { frame: 'how_loud', group: 'quietly', w: 'owl', does: 'flies', tail: 'at night', beta: 0.3 },
+  { frame: 'how_loud', group: 'quietly', w: 'baby', does: 'sleeps', tail: 'in bed', beta: 0 },
+  { frame: 'how_loud', group: 'quietly', w: 'butterfly', does: 'flies', tail: 'over the flowers', beta: 0.2 },
+  { frame: 'how_loud', group: 'quietly', w: 'fish', does: 'swims', tail: 'in the pond', beta: 0.3 },
+  { frame: 'how_loud', group: 'quietly', w: 'cat', does: 'creeps', tail: 'up to the bird', beta: 0.2 },
+];
+const HOW_OTHER: Readonly<Record<string, string>> = { slowly: 'quickly', quickly: 'slowly', loudly: 'quietly', quietly: 'loudly' };
+
+function howSpace(frame: 'how_fast' | 'how_loud', grade: string): FrameItem[] {
+  const allowed = knownByForGrade(grade);
+  return HOW.filter((h) => h.frame === frame).flatMap((h): FrameItem[] => {
+    const lw = lexWord(h.w);
+    if (!lw?.emoji || !allowed.has(lw.knownBy)) return [];
+    const other = HOW_OTHER[h.group];
+    return [{ beta: r2(h.beta + famBeta(lw)), structure: `${h.group}`, key: h.group, words: [h.w], payload: {
+      frame, group: h.group, sentence: `The ${h.w} ${h.does} ... ${h.tail}.`, answer: h.group, wrong: [other],
+      emoji: lw.emoji, pictureLabel: h.w, menuAlways: true,
+      miss: `says "${other}" for how the ${h.w} ${h.does}`,
+      rule: `The word ${h.group} tells how the ${h.w} ${h.does}.` } }];
+  });
+}
+
 /** Every item a frame allows at this grade. */
 export function grammarSpace(frame: GrammarFrame, grade: string): FrameItem[] {
   switch (frame) {
@@ -279,6 +396,8 @@ export function grammarSpace(frame: GrammarFrame, grade: string): FrameItem[] {
     case 'present_agreement': return agreementSpace(grade);
     case 'be_ing': return beIngSpace(grade);
     case 'past_regular': case 'past_irregular': case 'future_will': return tenseSpace(grade, frame);
+    case 'and_but': return andButSpace(grade);
+    case 'how_fast': case 'how_loud': return howSpace(frame, grade);
   }
 }
 
