@@ -1,0 +1,421 @@
+{
+  "id": "weather-shop-chart",
+  "title": "Weather Shop Chart",
+  "request": {
+    "topic": "How the weather changes what people buy",
+    "grade": "kindergarten",
+    "objective": "Make a picture chart of what a shop sold on a rainy, a sunny and a snowy day, find what sold the most each day, and use the rainy-day chart to stock the shop for rain."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on sticker-chart's program)",
+  "program": "../../programs/sticker-chart.tsx",
+  "polish": [
+    "One new idea: the same shop sells different things in different weather, read off the chart. Making a sticker chart was taught by sticker-chart.",
+    "Shares sticker-chart's program; uses params names, most and fill 'crate'."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "count",
+      "build"
+    ],
+    "mechanism": "weather changes demand",
+    "summary": "The child makes a sticker chart of what a shop sold on a rainy day, a sunny day and a snowy day (umbrellas, sunglasses, ice cream, mittens), taps what sold the most each day, and stocks the shop for the next rainy day from the chart, which shows using a pictograph to see how the weather changes what people want to buy."
+  },
+  "problems": [
+    {
+      "params": {
+        "kinds": [
+          "☂️",
+          "🕶️"
+        ],
+        "pile": [
+          "☂️",
+          "☂️",
+          "🕶️",
+          "☂️",
+          "☂️",
+          "☂️"
+        ],
+        "names": {
+          "☂️": "umbrella",
+          "🕶️": "sunglasses",
+          "🍦": "ice cream",
+          "🧤": "mittens"
+        }
+      },
+      "ask": "It rained all day. These are the things the shop sold. Make a sticker chart of them.",
+      "goal": "The umbrella row has 5 stickers and the sunglasses row 1, from the start of each row.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#sq-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-4"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#sq-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-2"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-3"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kinds": [
+          "☂️",
+          "🕶️",
+          "🍦"
+        ],
+        "pile": [
+          "🕶️",
+          "🍦",
+          "🕶️",
+          "🍦",
+          "☂️",
+          "🕶️",
+          "🍦",
+          "🕶️",
+          "🍦",
+          "🍦"
+        ],
+        "names": {
+          "☂️": "umbrella",
+          "🕶️": "sunglasses",
+          "🍦": "ice cream",
+          "🧤": "mittens"
+        },
+        "most": true
+      },
+      "ask": "Today was hot and sunny. Make a chart of what the shop sold, then tap the thing that sold the most.",
+      "goal": "Umbrella 1, sunglasses 4, ice cream 5 stickers, and the ice cream row is tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#sq-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-3"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-4",
+          "shot": "charted"
+        },
+        {
+          "do": "click",
+          "target": "#kind-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#sq-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-2"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-3"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-4"
+        },
+        {
+          "do": "click",
+          "target": "#kind-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kinds": [
+          "☂️",
+          "🍦",
+          "🧤"
+        ],
+        "pile": [
+          "🧤",
+          "☂️",
+          "🧤",
+          "🧤",
+          "🍦",
+          "🧤",
+          "☂️"
+        ],
+        "names": {
+          "☂️": "umbrella",
+          "🕶️": "sunglasses",
+          "🍦": "ice cream",
+          "🧤": "mittens"
+        },
+        "most": true
+      },
+      "ask": "Today was cold and snowy. Make a chart of what the shop sold, then tap the thing that sold the most.",
+      "goal": "Umbrella 2, ice cream 1, mittens 4 stickers, and the mittens row is tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#sq-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-3",
+          "shot": "charted"
+        },
+        {
+          "do": "click",
+          "target": "#kind-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#sq-0-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-0-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-1-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-0"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-1"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-2"
+        },
+        {
+          "do": "click",
+          "target": "#sq-2-3"
+        },
+        {
+          "do": "click",
+          "target": "#kind-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kinds": [
+          "☂️",
+          "🕶️",
+          "🍦"
+        ],
+        "pile": [
+          "🕶️",
+          "☂️",
+          "🍦",
+          "☂️",
+          "🕶️",
+          "☂️",
+          "🍦",
+          "☂️",
+          "☂️",
+          "🕶️"
+        ],
+        "names": {
+          "☂️": "umbrella",
+          "🕶️": "sunglasses",
+          "🍦": "ice cream",
+          "🧤": "mittens"
+        },
+        "stickers": {
+          "0": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "1": [
+            0
+          ],
+          "2": [
+            0
+          ]
+        },
+        "fill": "crate"
+      },
+      "ask": "Tomorrow it will rain again. The chart shows what sold on the last rainy day. Fill the shop's crate to match it.",
+      "goal": "The crate holds 5 umbrellas, 1 sunglasses and 1 ice cream.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-5"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-7"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-4"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-9"
+        }
+      ]
+    }
+  ]
+}
