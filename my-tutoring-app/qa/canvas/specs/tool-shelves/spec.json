@@ -1,0 +1,350 @@
+{
+ "id": "tool-shelves",
+ "title": "Tool Shelves",
+ "request": {
+  "topic": "Tools and what they are for",
+  "grade": "kindergarten",
+  "objective": "Sort tools by what they do: measuring, cutting, building, digital."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI004-02-C); written by Claude Code, no model call",
+ "program": "../../programs/picture-sort.tsx",
+ "polish": [
+  "One idea: tools go together by the job they do, not by how they look. Each shelf shows the job (a length being measured, paper cut in two, a house being built, a screen).",
+  "The thermometer and the clock measure too, and a saw cuts although it is used for building; these are the ones a child sorts by look or by place.",
+  "Four shelves come only in the last two problems."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "tools grouped by the job they do",
+  "summary": "Put tools on shelves for measuring, cutting, building and digital jobs: a ruler, clock and thermometer measure, scissors and a saw cut, a hammer and wrench build, a computer and camera are digital. Sorting and categorising tools by their main function."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Tool Shelves",
+    "places": [
+     "cut",
+     "measure"
+    ],
+    "things": [
+     "scissors",
+     "ruler",
+     "axe",
+     "thermometer"
+    ]
+   },
+   "ask": "Which tools cut, and which tools measure?",
+   "goal": "Scissors and axe cut, ruler and thermometer measure.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#scissors",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#ruler",
+     "to": "#measure"
+    },
+    {
+     "do": "drag",
+     "target": "#axe",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#thermometer",
+     "to": "#measure"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#scissors",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#ruler",
+     "to": "#measure"
+    },
+    {
+     "do": "drag",
+     "target": "#axe",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#thermometer",
+     "to": "#cut"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Tool Shelves",
+    "places": [
+     "build",
+     "digital",
+     "measure"
+    ],
+    "things": [
+     "computer",
+     "hammer",
+     "clock",
+     "phone",
+     "wrench"
+    ],
+    "say": "clock",
+    "wrong": [
+     {
+      "says": "digital",
+      "because": "thinks anything with numbers is a digital tool"
+     }
+    ]
+   },
+   "ask": "What is a clock for: building, digital or measuring? Then sort the tools.",
+   "goal": "Clock measures, hammer and wrench build, computer and phone are digital.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#computer",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#hammer",
+     "to": "#build"
+    },
+    {
+     "do": "drag",
+     "target": "#clock",
+     "to": "#measure"
+    },
+    {
+     "do": "drag",
+     "target": "#phone",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#wrench",
+     "to": "#build"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#computer",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#hammer",
+     "to": "#build"
+    },
+    {
+     "do": "drag",
+     "target": "#clock",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#phone",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#wrench",
+     "to": "#build"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Tool Shelves",
+    "places": [
+     "measure",
+     "cut",
+     "build",
+     "digital"
+    ],
+    "things": [
+     "saw",
+     "camera",
+     "setsquare",
+     "hammer"
+    ]
+   },
+   "ask": "Put each tool on the shelf for its job.",
+   "goal": "Saw cuts, camera is digital, corner ruler measures, hammer builds.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#saw",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#camera",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#setsquare",
+     "to": "#measure"
+    },
+    {
+     "do": "drag",
+     "target": "#hammer",
+     "to": "#build"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#saw",
+     "to": "#build"
+    },
+    {
+     "do": "drag",
+     "target": "#camera",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#setsquare",
+     "to": "#build"
+    },
+    {
+     "do": "drag",
+     "target": "#hammer",
+     "to": "#cut"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Tool Shelves",
+    "places": [
+     "digital",
+     "build",
+     "measure",
+     "cut"
+    ],
+    "things": [
+     "thermometer",
+     "knife",
+     "mouse",
+     "wrench",
+     "scissors",
+     "ruler"
+    ]
+   },
+   "ask": "Tidy all the tools. What is each one for?",
+   "goal": "Thermometer and ruler measure, knife and scissors cut, computer mouse is digital, wrench builds.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thermometer",
+     "to": "#measure"
+    },
+    {
+     "do": "drag",
+     "target": "#knife",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#mouse",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#wrench",
+     "to": "#build"
+    },
+    {
+     "do": "drag",
+     "target": "#scissors",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#ruler",
+     "to": "#measure"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thermometer",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#knife",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#mouse",
+     "to": "#digital"
+    },
+    {
+     "do": "drag",
+     "target": "#wrench",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#scissors",
+     "to": "#cut"
+    },
+    {
+     "do": "drag",
+     "target": "#ruler",
+     "to": "#build"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

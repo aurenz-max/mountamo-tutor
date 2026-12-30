@@ -1,0 +1,389 @@
+{
+ "id": "press-and-rub",
+ "title": "Press It, Rub It",
+ "request": {
+  "topic": "Building materials: hard or soft, rough or smooth",
+  "grade": "kindergarten",
+  "objective": "Sort building materials by pressing them (hard or soft) and rubbing them (rough or smooth)."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI004-01-B); written by Claude Code, no model call",
+ "program": "../../programs/test-bench.tsx",
+ "polish": [
+  "One idea: builders choose stuff by how it feels. A press shows hard or soft; a finger rubbed across shows rough or smooth, drawn as a bumpy or a flat line.",
+  "The child tests, sees what really happens, and sorts by what they saw. The bench is honest for every thing: nothing says whether a box is right.",
+  "A tap says a thing's name or a box's name; every box has a picture of what it means."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "sort"
+  ],
+  "mechanism": "materials sorted by feel",
+  "summary": "Press building materials under a weight to find the hard and the soft ones, rub them to find the rough and the smooth ones, and sort brick, log, foam, carpet, glass and rock. Exploring and sorting building materials by physical properties."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Press Test",
+    "test": "press",
+    "bins": [
+     "soft",
+     "hard"
+    ],
+    "things": [
+     "brick",
+     "sponge",
+     "log",
+     "mat"
+    ]
+   },
+   "ask": "Press each building material. Is it soft or hard?",
+   "goal": "Foam and foam mat soft, brick and log hard.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sponge",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#hard"
+    },
+    {
+     "do": "drag",
+     "target": "#sponge",
+     "to": "#soft"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#hard"
+    },
+    {
+     "do": "drag",
+     "target": "#mat",
+     "to": "#soft"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#hard"
+    },
+    {
+     "do": "drag",
+     "target": "#sponge",
+     "to": "#hard"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#soft"
+    },
+    {
+     "do": "drag",
+     "target": "#mat",
+     "to": "#soft"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Rub Test",
+    "test": "rub",
+    "bins": [
+     "rough",
+     "smooth"
+    ],
+    "things": [
+     "window",
+     "brick",
+     "mat",
+     "rock"
+    ]
+   },
+   "ask": "Rub each one. Is it rough or smooth?",
+   "goal": "Brick and rock rough, window glass and foam mat smooth.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#window",
+     "to": "#smooth"
+    },
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#rough"
+    },
+    {
+     "do": "drag",
+     "target": "#mat",
+     "to": "#smooth"
+    },
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#rough"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#window",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#window",
+     "to": "#smooth"
+    },
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#rough"
+    },
+    {
+     "do": "drag",
+     "target": "#mat",
+     "to": "#rough"
+    },
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#smooth"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Rub Test",
+    "test": "rub",
+    "bins": [
+     "smooth",
+     "rough"
+    ],
+    "things": [
+     "rug",
+     "door",
+     "log",
+     "nut"
+    ],
+    "say": "rug",
+    "wrong": [
+     {
+      "says": "smooth",
+      "because": "thinks soft things are always smooth"
+     }
+    ]
+   },
+   "ask": "Carpet is soft. Is it smooth or rough? Rub it, then sort them all.",
+   "goal": "Carpet and log rough, door and steel bolt smooth.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rug",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#rug",
+     "to": "#rough"
+    },
+    {
+     "do": "drag",
+     "target": "#door",
+     "to": "#smooth"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#rough"
+    },
+    {
+     "do": "drag",
+     "target": "#nut",
+     "to": "#smooth"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rug",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#rug",
+     "to": "#smooth"
+    },
+    {
+     "do": "drag",
+     "target": "#door",
+     "to": "#smooth"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#rough"
+    },
+    {
+     "do": "drag",
+     "target": "#nut",
+     "to": "#smooth"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Hard or Soft",
+    "test": "press",
+    "bench": false,
+    "bins": [
+     "hard",
+     "soft"
+    ],
+    "things": [
+     "rock",
+     "rug",
+     "window",
+     "pillow",
+     "door"
+    ]
+   },
+   "ask": "A floor for a nap should be soft. Which of these are soft, and which are hard?",
+   "goal": "Carpet and pillow soft; rock, window glass and door hard.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#hard"
+    },
+    {
+     "do": "drag",
+     "target": "#rug",
+     "to": "#soft"
+    },
+    {
+     "do": "drag",
+     "target": "#window",
+     "to": "#hard"
+    },
+    {
+     "do": "drag",
+     "target": "#pillow",
+     "to": "#soft"
+    },
+    {
+     "do": "drag",
+     "target": "#door",
+     "to": "#hard"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#hard"
+    },
+    {
+     "do": "drag",
+     "target": "#rug",
+     "to": "#hard"
+    },
+    {
+     "do": "drag",
+     "target": "#window",
+     "to": "#hard"
+    },
+    {
+     "do": "drag",
+     "target": "#pillow",
+     "to": "#soft"
+    },
+    {
+     "do": "drag",
+     "target": "#door",
+     "to": "#soft"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

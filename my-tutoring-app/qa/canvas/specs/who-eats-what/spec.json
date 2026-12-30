@@ -1,0 +1,359 @@
+{
+ "id": "who-eats-what",
+ "title": "Who Eats What?",
+ "request": {
+  "topic": "Plant eaters, meat eaters and animals that eat both; animal homes",
+  "grade": "kindergarten",
+  "objective": "Sort animals by what they eat (plants, meat or both) and by the habitat they live in (forest, grassland, ocean)."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-01-G); written by Claude Code, no model call",
+ "program": "../../programs/picture-sort.tsx",
+ "polish": [
+  "One idea: living things can be grouped by what they eat; the last problem groups the same kinds of animals by home.",
+  "The food groups are plates of real food. The words herbivore, carnivore and omnivore are said in the asks, one each, after the child has the idea.",
+  "The bear, the pig and the hen eat both, which a child who only knows 'bears are fierce' puts with the meat eaters."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "animals grouped by food and by habitat",
+  "summary": "Sort animals onto a plate of plants, a plate of meat or a plate with both (herbivore, carnivore, omnivore), say what a bear eats, then put animals in the forest, the grassland or the ocean where they live. Sorting living things by eating habits and habitats."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Plants or Meat",
+    "places": [
+     "plants",
+     "meat"
+    ],
+    "things": [
+     "rabbit",
+     "lion",
+     "cow",
+     "wolf"
+    ]
+   },
+   "ask": "Which animals eat plants, and which eat meat?",
+   "goal": "Rabbit and cow at plants, lion and wolf at meat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#lion",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#cow",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#wolf",
+     "to": "#meat"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#lion",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#cow",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#wolf",
+     "to": "#meat"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Plants, Meat or Both",
+    "places": [
+     "meat",
+     "both",
+     "plants"
+    ],
+    "things": [
+     "bear",
+     "horse",
+     "owl",
+     "goat",
+     "crocodile"
+    ],
+    "say": "bear",
+    "wrong": [
+     {
+      "says": "meat",
+      "because": "thinks a big strong animal only eats meat"
+     }
+    ]
+   },
+   "ask": "What does a bear eat: plants, meat or both? Then sort them all.",
+   "goal": "Bear at both, horse and goat at plants, owl and crocodile at meat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bear",
+     "to": "#both"
+    },
+    {
+     "do": "drag",
+     "target": "#horse",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#goat",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#crocodile",
+     "to": "#meat"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bear",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#horse",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#goat",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#crocodile",
+     "to": "#meat"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Plants, Meat or Both",
+    "places": [
+     "plants",
+     "both",
+     "meat"
+    ],
+    "things": [
+     "pig",
+     "elephant",
+     "eagle",
+     "hen",
+     "snake",
+     "giraffe"
+    ]
+   },
+   "ask": "Omnivores eat both plants and meat. Herbivores eat plants. Carnivores eat meat. Sort the animals.",
+   "goal": "Pig and hen at both, elephant and giraffe at plants, eagle and snake at meat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pig",
+     "to": "#both"
+    },
+    {
+     "do": "drag",
+     "target": "#elephant",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#eagle",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#hen",
+     "to": "#both"
+    },
+    {
+     "do": "drag",
+     "target": "#snake",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#giraffe",
+     "to": "#plants"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pig",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#elephant",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#eagle",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#hen",
+     "to": "#plants"
+    },
+    {
+     "do": "drag",
+     "target": "#snake",
+     "to": "#meat"
+    },
+    {
+     "do": "drag",
+     "target": "#giraffe",
+     "to": "#plants"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Where Is Home?",
+    "places": [
+     "forest",
+     "grass",
+     "ocean"
+    ],
+    "things": [
+     "whale",
+     "deer",
+     "zebra",
+     "squirrel",
+     "octopus"
+    ]
+   },
+   "ask": "Now sort by home. Who lives in the forest, the grassland or the ocean?",
+   "goal": "Whale and octopus in the ocean, deer and squirrel in the forest, zebra in the grassland.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#whale",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#deer",
+     "to": "#forest"
+    },
+    {
+     "do": "drag",
+     "target": "#zebra",
+     "to": "#grass"
+    },
+    {
+     "do": "drag",
+     "target": "#squirrel",
+     "to": "#forest"
+    },
+    {
+     "do": "drag",
+     "target": "#octopus",
+     "to": "#ocean"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#whale",
+     "to": "#ocean"
+    },
+    {
+     "do": "drag",
+     "target": "#deer",
+     "to": "#forest"
+    },
+    {
+     "do": "drag",
+     "target": "#zebra",
+     "to": "#forest"
+    },
+    {
+     "do": "drag",
+     "target": "#squirrel",
+     "to": "#grass"
+    },
+    {
+     "do": "drag",
+     "target": "#octopus",
+     "to": "#ocean"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}
