@@ -1,0 +1,34 @@
+{
+ "source": "built by leverChallenges (code only, no model call); title hand-written",
+ "primitiveId": "lever-lab",
+ "evalMode": "build_lift",
+ "data": {
+  "title": "Lift the Rock",
+  "description": "",
+  "challenges": [
+   {
+    "id": "lever-0",
+    "type": "build_lift",
+    "instruction": "Build a lever that lifts the rock. The rock weighs 4 and the helper weighs 2. Put the fulcrum under the bar, then put the helper on the bar.",
+    "rockWeight": 4,
+    "pusherWeight": 2
+   },
+   {
+    "id": "lever-1",
+    "type": "build_lift",
+    "instruction": "Lift the rock again, with the fulcrum in a different place.",
+    "rockWeight": 4,
+    "pusherWeight": 2,
+    "differentFrom": "lever-0"
+   },
+   {
+    "id": "lever-2",
+    "type": "build_lift",
+    "instruction": "Build a lever that lifts the rock. The rock weighs 6 and the helper weighs 3. Put the fulcrum under the bar, then put the helper on the bar.",
+    "rockWeight": 6,
+    "pusherWeight": 3
+   }
+  ],
+  "challengeType": "build_lift"
+ }
+}

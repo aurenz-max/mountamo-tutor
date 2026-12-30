@@ -3,10 +3,11 @@
 /**
  * Lever Lab open builds: `build_balance` (seat kids so the seesaw stays level) and `build_lift` (place a fulcrum and
  * a helper so the rock comes up). The scene is one svg held still by blocks while the learner builds; "I'm done!"
- * takes the blocks away and the code judge (`leverLabBuild.ts`) decides how the bar moves. Try again keeps the build;
- * Start over clears it. Rendered by LeverLab when the payload carries `challenges`; older payloads keep the sandbox.
+ * takes the blocks away and the code judge (`leverLabBuild.ts`) decides how the bar moves. On the shared tutor runtime
+ * (its boss: `leverLab.boss.ts`): moving on, and Try again (which keeps the build), are the tutor's. Start over clears it.
  */
-import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { withWorkspaceOnly } from '../../../components/live-activity/runtime/withTeachingWorkspace';
+import React, { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import {
   LuminaCard, LuminaCardContent, LuminaCardHeader, LuminaCardTitle, LuminaBadge, LuminaPrompt,
   LuminaButton, LuminaActionButton, LuminaFeedbackCard, LuminaDrawn, LuminaDrawnSvg,
@@ -16,9 +17,12 @@ import Art from '../../../things/placeArt';
 import { usePrimitiveEvaluation, type PrimitiveEvaluationResult } from '../../../evaluation';
 import type { LeverLabMetrics } from '../../../evaluation/types';
 import type { DiagnosisEvidence } from '../../../evaluation/diagnosis/types';
-import { useChallengeProgress } from '../../../hooks/useChallengeProgress';
-import { usePhaseResults, type PhaseConfig } from '../../../hooks/usePhaseResults';
-import PhaseSummaryPanel from '../../../components/PhaseSummaryPanel';
+import type { TeachingWorkspace } from '../../../components/live-activity/runtime/useTeachingWorkspace';
+import type { TeachingEvaluationResult } from '../../../components/live-activity/runtime/useWorkspaceRunner';
+import { useWorkspaceProgressFor } from '../../../components/live-activity/runtime/useWorkspaceProgress';
+import { PipDock, PipWorkspace } from '../../../pip/WorkspacePip';
+import { leverLabBoss } from './leverLab.boss';
+import { describeLeverBuild, fulcrumTarget, leverScene, seatTarget, spotTarget } from './leverLabWorkspace';
 import { SoundManager } from '../../../utils/SoundManager';
 import { useBuildWatcher } from '../../build-layer/buildLayer';
 import {
@@ -38,10 +42,7 @@ export interface LeverBuildData {
   onEvaluationSubmit?: (result: PrimitiveEvaluationResult<LeverLabMetrics>) => void;
 }
 
-const PHASES: Record<string, PhaseConfig> = {
-  build_balance: { label: 'Balance the seesaw', icon: '⚖️', accentColor: 'orange' },
-  build_lift: { label: 'Lift the rock', icon: '🪨', accentColor: 'amber' },
-};
+const useLeverProgress = useWorkspaceProgressFor('lever-lab');
 
 const W = 640, H = 320, BEAM_Y = 170, GROUND_Y = 272;
 // Seesaw: seats every 56 units from the middle.
@@ -69,19 +70,27 @@ function Kid({ x, weight, icon, color, set, onTap, ...rest }: { x: number; weigh
   );
 }
 
-const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ data, className }) => {
+type LeverBuildProps = { data: LeverBuildData; className?: string; runtimePlanItemId?: string; runtimeEvalMode?: string };
+
+const LeverBuildSurface: React.FC<LeverBuildProps> = ({ data, className, runtimePlanItemId }) => {
   const { title, description, challenges, instanceId, skillId, subskillId, objectiveId, exhibitId, onEvaluationSubmit } = data;
 
-  const { currentIndex, results, isComplete, recordResult, incrementAttempts, advance } = useChallengeProgress({
-    challenges, getChallengeId: (c) => c.id,
+  const instanceRef = useRef(instanceId || `lever-lab-${Date.now()}`);
+  const workspace = useRef<TeachingWorkspace | null>(null);
+  const finish = useRef<(r: TeachingEvaluationResult) => void>(() => {});
+  const opened = useRef<(retry: boolean) => void>(() => {});
+  const progress = useLeverProgress({
+    challenges, getChallengeId: (c) => c.id, instanceId: instanceId || instanceRef.current, objectiveId, planItemId: runtimePlanItemId,
+    workspace, assignment: (c) => leverLabBoss.assignment!(c),
+    // Try again keeps the build (the bar goes back on its blocks); a new item opens an empty scene.
+    onItemOpened: (_index, retry) => opened.current(!!retry),
+    onFinished: (r) => finish.current(r),
   });
-  const phaseResults = usePhaseResults({ challenges, results, isComplete, getChallengeType: (c) => c.type, phaseConfig: PHASES,
-    getScore: (rs) => Math.round(rs.reduce((s, r) => s + (r.score ?? 0), 0) / Math.max(1, rs.length)) });
+  const currentIndex = progress.currentIndex;
   const ch = challenges[currentIndex] ?? null;
   const isBalance = ch?.type === 'build_balance';
 
-  const instanceRef = useRef(instanceId || `lever-lab-${Date.now()}`);
-  const { submitResult, hasSubmitted, submittedResult, elapsedMs } = usePrimitiveEvaluation<LeverLabMetrics>({
+  const { submitResult, hasSubmitted } = usePrimitiveEvaluation<LeverLabMetrics>({
     primitiveType: 'lever-lab', instanceId: instanceId || instanceRef.current, skillId, subskillId, objectiveId, exhibitId,
     onSubmit: onEvaluationSubmit as ((r: PrimitiveEvaluationResult) => void) | undefined,
   });
@@ -92,68 +101,57 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
   const [pusherAt, setPusherAt] = useState<number | null>(null);
   const [weight, setWeight] = useState<number>(ch?.palette?.[0] ?? 1);
   const [verdict, setVerdict] = useState<LeverVerdict | null>(null);
-  const [misses, setMisses] = useState(0);
   const passedKeys = useRef<Record<string, string>>({});
   const observations = useRef<Array<{ itemId: string; challenge: string; observed: string; miss: string }>>([]);
   const missCounts = useRef<Record<string, number>>({});
-  // The summary waits for "See results", so the last item's verdict stays on screen until the learner moves on.
-  const [showResults, setShowResults] = useState(false);
   const svgRef = useRef<SVGSVGElement>(null);
 
-  // A new item opens an empty scene.
-  useEffect(() => {
-    setPlaced([]); setFulcrum(null); setPusherAt(null); setVerdict(null); setMisses(0);
-    setWeight(ch?.palette?.[0] ?? 1);
-  }, [ch?.id, ch?.palette]);
+  opened.current = (retry) => {
+    setVerdict(null);
+    if (retry) return;
+    setPlaced([]); setFulcrum(null); setPusherAt(null);
+    setWeight(challenges[progress.currentIndex]?.palette?.[0] ?? 1);
+  };
 
   const checked = verdict !== null;
   const passed = !!verdict?.pass;
-  const building = !!ch && !checked && !showResults;
+  const building = !!ch && !checked && progress.canAttempt !== false;
   const hasWork = isBalance ? placed.length > 0 : fulcrum !== null || pusherAt !== null;
   const ready = isBalance ? placed.length > 0 : fulcrum !== null && pusherAt !== null;
 
-  const describeBuild = useCallback((): string => {
-    if (!ch) return '';
-    if (isBalance) return placed.length ? `Right side: ${[...placed].sort((a, b) => a.seat - b.seat).map(k => `weight ${k.weight} at seat ${k.seat}`).join(', ')}` : 'Right side empty';
-    return `Fulcrum at ${fulcrum ?? 'none'}, helper (weight ${ch.pusherWeight}) at ${pusherAt ?? 'none'}; rock (weight ${ch.rockWeight}) at 0`;
-  }, [ch, isBalance, placed, fulcrum, pusherAt]);
+  const describeBuild = useCallback((): string => (ch ? describeLeverBuild(ch, { placed, fulcrum, pusherAt }) : ''), [ch, placed, fulcrum, pusherAt]);
 
   const handleDone = () => {
-    if (!ch || !ready) return;
+    if (!ch || !ready || !building) return;
     const prev = ch.differentFrom ? passedKeys.current[ch.differentFrom] : undefined;
     const v = isBalance
       ? judgeBalance(ch.given ?? [], placed, prev)
       : judgeLift(ch.rockWeight ?? 1, ch.pusherWeight ?? 1, { fulcrum, pusherAt }, prev !== undefined ? Number(prev) : undefined);
     if (!v) return;
-    incrementAttempts();
     setVerdict(v);
     if (v.pass) {
       SoundManager.playCorrect();
       passedKeys.current[ch.id] = isBalance ? seatingKey(placed) : String(fulcrum);
-      recordResult({ challengeId: ch.id, correct: true, attempts: misses + 1, score: misses === 0 ? 100 : misses === 1 ? 67 : 33, misses });
     } else {
       SoundManager.playIncorrect();
-      setMisses(m => m + 1);
       missCounts.current[v.miss!] = (missCounts.current[v.miss!] ?? 0) + 1;
       observations.current.push({ itemId: ch.id, challenge: ch.instruction, observed: describeBuild(), miss: v.miss! });
     }
+    progress.commitCheck(describeBuild(), v.pass, v.miss ?? undefined);
   };
 
-  const tryAgain = () => { SoundManager.tap(); setVerdict(null); };
-  const startOver = () => { SoundManager.tap(); setPlaced([]); setFulcrum(null); setPusherAt(null); setVerdict(null); };
-  const next = () => { SoundManager.navigate(); if (!advance()) setShowResults(true); };
+  const startOver = () => { if (!building) return; SoundManager.tap(); setPlaced([]); setFulcrum(null); setPusherAt(null); };
 
-  // Submit once every item has a result.
-  useEffect(() => {
-    if (!isComplete || hasSubmitted || !challenges.length) return;
-    const solved = results.filter(r => r.correct);
-    const firstTry = results.filter(r => r.correct && (r.misses as number) === 0).length;
-    const accuracy = Math.round(results.reduce((s, r) => s + (r.score ?? 0), 0) / challenges.length);
+  // The record, once the runtime has finished every item.
+  finish.current = (result) => {
+    if (hasSubmitted || !challenges.length || progress.recordsEvaluation === false) return;
+    const firstTry = result.firstTryCount;
+    const accuracy = result.accuracy;
     const modes = Array.from(new Set(challenges.map(c => c.type)));
     const metrics: LeverLabMetrics = {
       type: 'lever-lab', evalMode: modes.length === 1 ? modes[0] : 'mixed', accuracy,
-      challengesTotal: challenges.length, challengesSolved: solved.length, firstTryCorrect: firstTry,
-      totalAttempts: results.reduce((s, r) => s + r.attempts, 0), misses: { ...missCounts.current },
+      challengesTotal: challenges.length, challengesSolved: result.solvedCount, firstTryCorrect: firstTry,
+      totalAttempts: challenges.length + observations.current.length, misses: { ...missCounts.current },
     };
     const obs = observations.current;
     const evidence: DiagnosisEvidence | undefined = obs.length ? {
@@ -165,8 +163,16 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
       observed: obs.map(o => `${o.observed} -> ${o.miss}`).join('; ').slice(0, 2000),
       priorAttempts: obs.slice(0, 12).map(o => ({ challenge: o.challenge, observed: `${o.observed} (${o.miss})` })),
     } : undefined;
-    submitResult(solved.length === challenges.length, accuracy, metrics, { results, builds: passedKeys.current }, undefined, evidence);
-  }, [isComplete, hasSubmitted, challenges, results, submitResult]);
+    submitResult(result.passed, accuracy, metrics, { builds: passedKeys.current, challengeResults: result.outcomes,
+      learningResponses: result.learningResponses, teachingAttempts: result.teachingAttempts, assistanceProvenance: result.assistanceProvenance },
+    undefined, evidence ?? result.diagnosisEvidence);
+  };
+
+  // What the tutor is shown, republished every render.
+  useLayoutEffect(() => {
+    if (!ch) return;
+    workspace.current = { ...leverScene(ch, { placed, fulcrum, pusherAt }, checked) };
+  });
 
   // The live line (shared build layer). Every weight and seat is a number, so the line may say none; it may not say
   // whether the bar will tip, since that is what "I'm done!" shows.
@@ -234,7 +240,7 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
           {/* Empty right seats: ghost targets (help, not work). */}
           {building && Array.from({ length: SEATS }, (_, i) => i + 1).filter(d => !placed.some(k => k.seat === d)).map(d => (
             // The whole column above a seat is the tap target, so it stays finger-sized at phone width.
-            <g key={`t${d}`} data-aid data-seat={d} style={{ cursor: 'pointer' }} onClick={() => tapSeat(d)}>
+            <g key={`t${d}`} data-aid data-seat={d} data-pip-object={seatTarget(d)} style={{ cursor: 'pointer' }} onClick={() => tapSeat(d)}>
               <rect x={seatX(d) - 27} y={BEAM_Y - 92} width={54} height={84} fill="transparent" style={{ pointerEvents: 'all' }} />
               <circle cx={seatX(d)} cy={BEAM_Y - 30} r={20} fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.35)" strokeDasharray="4 4" />
             </g>
@@ -265,7 +271,7 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
           <text x={26} y={-16} textAnchor="middle" fontSize={12} fontWeight={700} fill="white">{ch!.rockWeight}</text>
         </g>
         {building && Array.from({ length: LIFT_BAR }, (_, i) => i + 1).filter(p => p !== pusherAt && p !== fulcrum).map(p => (
-          <g key={`s${p}`} data-aid data-spot={p} style={{ cursor: 'pointer' }} onClick={() => tapSpot(p)}>
+          <g key={`s${p}`} data-aid data-spot={p} data-pip-object={spotTarget(p)} style={{ cursor: 'pointer' }} onClick={() => tapSpot(p)}>
             <rect x={barX(p) - 25} y={BEAM_Y - 92} width={50} height={84} fill="transparent" style={{ pointerEvents: 'all' }} />
             <circle cx={barX(p)} cy={BEAM_Y - 28} r={18} fill="rgba(255,255,255,0.04)" stroke="rgba(255,255,255,0.35)" strokeDasharray="4 4" />
           </g>
@@ -275,7 +281,7 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
         )}
       </g>
       {building && Array.from({ length: LIFT_BAR - 1 }, (_, i) => i + 1).filter(p => p !== fulcrum && p !== pusherAt).map(p => (
-        <rect key={`f${p}`} data-aid data-fulcrum-slot={p} x={barX(p) - 24} y={BEAM_Y + 12} width={48} height={GROUND_Y - BEAM_Y - 14}
+        <rect key={`f${p}`} data-aid data-fulcrum-slot={p} data-pip-object={fulcrumTarget(p)} x={barX(p) - 24} y={BEAM_Y + 12} width={48} height={GROUND_Y - BEAM_Y - 14}
           rx={6} fill="rgba(255,255,255,0.03)" stroke="rgba(255,255,255,0.2)" strokeDasharray="4 4" style={{ cursor: 'pointer' }}
           onClick={() => tapFulcrumSlot(p)} />
       ))}
@@ -293,18 +299,14 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
       <LuminaCardHeader className="pb-3">
         <div className="flex items-center justify-between">
           <LuminaCardTitle className="text-lg">{title}</LuminaCardTitle>
-          {!showResults && <LuminaBadge>{currentIndex + 1} / {challenges.length}</LuminaBadge>}
+          <LuminaBadge>{Math.min(currentIndex + 1, challenges.length)} / {challenges.length}</LuminaBadge>
         </div>
         {description && <p className="text-sm text-slate-400 mt-1">{description}</p>}
       </LuminaCardHeader>
       <LuminaCardContent className="space-y-4">
-        {showResults && phaseResults.length > 0 && (
-          <PhaseSummaryPanel phases={phaseResults}
-            overallScore={submittedResult?.score ?? Math.round(results.reduce((s, r) => s + (r.score ?? 0), 0) / Math.max(1, challenges.length))}
-            durationMs={elapsedMs} heading="Lever Lab Complete!" celebrationMessage="You built levers that work!" />
-        )}
-        {ch && !showResults && (
-          <>
+        <PipDock />
+        {ch && (
+          <PipWorkspace className="space-y-4">
             <LuminaPrompt>
               <p className="text-slate-100">{ch.instruction}</p>
               <p className="mt-1 text-xs text-slate-400">
@@ -353,25 +355,18 @@ const LeverBuild: React.FC<{ data: LeverBuildData; className?: string }> = ({ da
               </LuminaFeedbackCard>
             )}
 
-            <div className="flex flex-wrap justify-center gap-3">
-              {passed ? (
-                <LuminaActionButton action="next" onClick={next}>
-                  {currentIndex + 1 < challenges.length ? 'Next →' : 'See results →'}
-                </LuminaActionButton>
-              ) : checked ? (
-                <LuminaActionButton action="retry" onClick={tryAgain}>Try again</LuminaActionButton>
-              ) : (
-                <>
-                  <LuminaButton disabled={!hasWork} onClick={startOver}>Start over</LuminaButton>
-                  <LuminaActionButton action="check" disabled={!ready} onClick={handleDone}>I&apos;m done!</LuminaActionButton>
-                </>
-              )}
-            </div>
-          </>
+            {!checked && (
+              <div className="flex flex-wrap justify-center gap-3">
+                <LuminaButton disabled={!hasWork || !building} onClick={startOver}>Start over</LuminaButton>
+                <LuminaActionButton action="check" disabled={!ready || !building} onClick={handleDone}>I&apos;m done!</LuminaActionButton>
+              </div>
+            )}
+          </PipWorkspace>
         )}
       </LuminaCardContent>
     </LuminaCard>
   );
 };
 
-export default LeverBuild;
+/** The open builds are taught only on the shared tutor workspace (its boss: `leverLab.boss.ts`). */
+export default withWorkspaceOnly<LeverBuildProps>('lever-lab', LeverBuildSurface, props => props.data.title);
