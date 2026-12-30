@@ -1,0 +1,666 @@
+{
+  "id": "who-helps-with-what",
+  "title": "Who Helps With What We Need",
+  "request": {
+    "topic": "Helpers and needs",
+    "grade": "kindergarten",
+    "objective": "Match community helpers and jobs to the basic needs they help fulfill: food, shelter and health."
+  },
+  "from": "k-audit 2026-12-30, night build (SS002-01-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: work helps people get what they need.",
+    "Two needs first, then three. Each worker is shown with the thing they work on.",
+    "The hard ones: the truck driver who brings vegetables, the painter of a house wall, the dentist.",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a job meets a need",
+    "summary": "The child puts workers with the need their work meets, food, a home or staying well (a farmer, a baker, a builder, a painter, a doctor), which shows matching jobs to basic needs."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Who Helps With What We Need",
+        "places": [
+          {
+            "id": "food",
+            "label": "Food",
+            "say": "food",
+            "pics": [
+              [
+                "🍎",
+                -30,
+                48,
+                48
+              ],
+              [
+                "🥕",
+                28,
+                48,
+                50
+              ]
+            ]
+          },
+          {
+            "id": "home",
+            "label": "Home",
+            "say": "a home",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                0,
+                46,
+                74
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "farmer",
+            "say": "a farmer picking carrots",
+            "pics": [
+              [
+                "🧑‍🌾",
+                32,
+                44,
+                58
+              ],
+              [
+                "🥕",
+                78,
+                50,
+                40
+              ]
+            ],
+            "fits": "food"
+          },
+          {
+            "id": "builder",
+            "say": "a builder with bricks",
+            "pics": [
+              [
+                "👷",
+                32,
+                44,
+                58
+              ],
+              [
+                "🧱",
+                78,
+                54,
+                42
+              ]
+            ],
+            "fits": "home"
+          },
+          {
+            "id": "baker",
+            "say": "a baker with bread",
+            "pics": [
+              [
+                "👩‍🍳",
+                32,
+                44,
+                58
+              ],
+              [
+                "🍞",
+                78,
+                52,
+                40
+              ]
+            ],
+            "fits": "food"
+          },
+          {
+            "id": "painter",
+            "say": "a painter painting a house",
+            "pics": [
+              [
+                "🏠",
+                72,
+                44,
+                54
+              ],
+              [
+                "🧑‍🎨",
+                26,
+                46,
+                52
+              ]
+            ],
+            "fits": "home"
+          }
+        ]
+      },
+      "ask": "We all need food and a home. Which one does each worker help with?",
+      "goal": "The farmer and baker help with food; the builder and painter with a home.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#farmer",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#builder",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#baker",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#painter",
+          "to": "#in-home"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#farmer",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#builder",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#baker",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#painter",
+          "to": "#in-food"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Who Helps With What We Need",
+        "places": [
+          {
+            "id": "food",
+            "label": "Food",
+            "say": "food",
+            "pics": [
+              [
+                "🍎",
+                -30,
+                48,
+                48
+              ],
+              [
+                "🥕",
+                28,
+                48,
+                50
+              ]
+            ]
+          },
+          {
+            "id": "home",
+            "label": "Home",
+            "say": "a home",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                0,
+                46,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "health",
+            "label": "Health",
+            "say": "health, staying well",
+            "pics": [
+              [
+                "🩹",
+                -28,
+                46,
+                50
+              ],
+              [
+                "❤️",
+                30,
+                46,
+                46
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "doctor",
+            "say": "a doctor",
+            "pics": [
+              [
+                "🧑‍⚕️",
+                32,
+                44,
+                58
+              ],
+              [
+                "🩺",
+                78,
+                48,
+                40
+              ]
+            ],
+            "fits": "health"
+          },
+          {
+            "id": "milk",
+            "say": "a farmer with a cow for milk",
+            "pics": [
+              [
+                "🧑‍🌾",
+                28,
+                44,
+                54
+              ],
+              [
+                "🐄",
+                76,
+                50,
+                48
+              ]
+            ],
+            "fits": "food"
+          },
+          {
+            "id": "door",
+            "say": "a worker putting in a door",
+            "pics": [
+              [
+                "👷",
+                30,
+                44,
+                56
+              ],
+              [
+                "🚪",
+                78,
+                44,
+                52
+              ]
+            ],
+            "fits": "home"
+          },
+          {
+            "id": "tooth",
+            "say": "a dentist looking after teeth",
+            "pics": [
+              [
+                "🧑‍⚕️",
+                30,
+                44,
+                54
+              ],
+              [
+                "🦷",
+                78,
+                48,
+                38
+              ]
+            ],
+            "fits": "health"
+          },
+          {
+            "id": "truck",
+            "say": "a man bringing food to the store",
+            "pics": [
+              [
+                "🧔",
+                24,
+                44,
+                50
+              ],
+              [
+                "🚚",
+                74,
+                52,
+                48
+              ],
+              [
+                "🍎",
+                50,
+                70,
+                18
+              ]
+            ],
+            "fits": "food"
+          }
+        ]
+      },
+      "ask": "Now three needs: food, a home, and staying well. Sort the workers.",
+      "goal": "The doctor and dentist help us stay well, the farmer and driver bring food, the door worker helps with a home.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#doctor",
+          "to": "#in-health"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#tooth",
+          "to": "#in-health"
+        },
+        {
+          "do": "drag",
+          "target": "#truck",
+          "to": "#in-food"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#doctor",
+          "to": "#in-health"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#tooth",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#truck",
+          "to": "#in-food"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Who Helps With What We Need",
+        "places": [
+          {
+            "id": "food",
+            "label": "Food",
+            "say": "food",
+            "pics": [
+              [
+                "🍎",
+                -30,
+                48,
+                48
+              ],
+              [
+                "🥕",
+                28,
+                48,
+                50
+              ]
+            ]
+          },
+          {
+            "id": "home",
+            "label": "Home",
+            "say": "a home",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                0,
+                46,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "health",
+            "label": "Health",
+            "say": "health, staying well",
+            "pics": [
+              [
+                "🩹",
+                -28,
+                46,
+                50
+              ],
+              [
+                "❤️",
+                30,
+                46,
+                46
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "fisher",
+            "say": "someone catching fish",
+            "pics": [
+              [
+                "🧔",
+                24,
+                44,
+                46
+              ],
+              [
+                "🎣",
+                62,
+                36,
+                40
+              ],
+              [
+                "🐟",
+                86,
+                62,
+                26
+              ]
+            ],
+            "fits": "food"
+          },
+          {
+            "id": "roof",
+            "say": "a worker fixing a roof",
+            "pics": [
+              [
+                "👷",
+                20,
+                44,
+                42
+              ],
+              [
+                "🪜",
+                52,
+                46,
+                50
+              ],
+              [
+                "🏠",
+                82,
+                44,
+                42
+              ]
+            ],
+            "fits": "home"
+          },
+          {
+            "id": "shot",
+            "say": "a doctor giving medicine",
+            "pics": [
+              [
+                "🧑‍⚕️",
+                32,
+                44,
+                56
+              ],
+              [
+                "💊",
+                78,
+                50,
+                32
+              ]
+            ],
+            "fits": "health"
+          },
+          {
+            "id": "cook",
+            "say": "a cook making soup",
+            "pics": [
+              [
+                "🧑‍🍳",
+                32,
+                44,
+                56
+              ],
+              [
+                "🍲",
+                78,
+                54,
+                40
+              ]
+            ],
+            "fits": "food"
+          },
+          {
+            "id": "window",
+            "say": "a worker putting in a window",
+            "pics": [
+              [
+                "👷",
+                30,
+                44,
+                56
+              ],
+              [
+                "🪟",
+                80,
+                46,
+                44
+              ]
+            ],
+            "fits": "home"
+          },
+          {
+            "id": "bandage",
+            "say": "a nurse putting on a bandage",
+            "pics": [
+              [
+                "👩‍⚕️",
+                32,
+                44,
+                56
+              ],
+              [
+                "🩹",
+                78,
+                50,
+                34
+              ]
+            ],
+            "fits": "health"
+          }
+        ]
+      },
+      "ask": "Listen to each job. Which need does it help with?",
+      "goal": "The fisher and cook: food; the roof and window workers: home; the doctor and the nurse: health.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fisher",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#roof",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#shot",
+          "to": "#in-health",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#cook",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#window",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#bandage",
+          "to": "#in-health"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fisher",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#roof",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#shot",
+          "to": "#in-health"
+        },
+        {
+          "do": "drag",
+          "target": "#cook",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#window",
+          "to": "#in-health"
+        },
+        {
+          "do": "drag",
+          "target": "#bandage",
+          "to": "#in-health"
+        }
+      ]
+    }
+  ]
+}

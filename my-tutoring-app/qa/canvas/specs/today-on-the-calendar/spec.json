@@ -1,0 +1,134 @@
+{
+  "id": "today-on-the-calendar",
+  "title": "Today on the Calendar",
+  "request": {
+    "topic": "Days of the week on a calendar",
+    "grade": "kindergarten",
+    "objective": "Identify today's day of the week on a calendar."
+  },
+  "from": "k-audit 2026-12-30, night build (TIME001-02-B)",
+  "program": "../../programs/class-calendar.tsx",
+  "polish": [
+    "One new idea: today is the first day that is not crossed out, and its name is at the top of its column.",
+    "Problem 1 is one week, 2 is a month, 3 turns the corner from Saturday to the next row.",
+    "The miss gets the date right and names the day before.",
+    "Program shared with days-from-now, mark-the-big-days and how-many-sleeps."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "today is the day after the crossed-out days",
+    "summary": "The child finds today on a class calendar where the days that are over are crossed out, puts the sun on it and the star on the day of the week over its column, which shows identifying today and its weekday on a calendar."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "today",
+        "first": 0,
+        "days": 30,
+        "from": 1,
+        "to": 7,
+        "over": 3
+      },
+      "ask": "Crossed-out days are over. Put the sun on today and the star on its day name.",
+      "goal": "The sun is on the 4th and the star on Wednesday.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#day-4"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#name-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#day-4"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#name-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "today",
+        "first": 2,
+        "days": 30,
+        "over": 16
+      },
+      "ask": "Here is the whole month. The sun goes on today. The star goes on its day name.",
+      "goal": "The sun is on the 17th and the star on Thursday.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#day-17"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#name-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#day-17"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#name-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "today",
+        "first": 1,
+        "days": 31,
+        "over": 20
+      },
+      "ask": "Another month. Where is today, and what day of the week is it? Put the sun and star.",
+      "goal": "The sun is on the 21st, at the start of the next row, and the star on Sunday.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#day-21"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#name-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#day-21"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#name-7"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,686 @@
+{
+ "id": "safe-or-not-safe",
+ "title": "Safe or Not Safe",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "some choices can hurt someone",
+  "summary": "The child sorts little pictures of what children do at home, at school and around town (sitting on a chair or standing on a table, climbing on a roof, wearing a bike helmet) into safe and not safe, which shows telling safe from unsafe behavior."
+ },
+ "request": {
+  "topic": "Safe and unsafe choices",
+  "grade": "kindergarten",
+  "objective": "Sort safe and unsafe behaviors at home, at school and in the community."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Safe or Not Safe",
+    "places": [
+     {
+      "id": "safe",
+      "label": "Safe",
+      "say": "safe",
+      "bg": "grass",
+      "pics": [
+       [
+        "👍",
+        0,
+        46,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "unsafe",
+      "label": "Not safe",
+      "say": "not safe",
+      "bg": "street",
+      "pics": [
+       [
+        "🚧",
+        0,
+        46,
+        70
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "knife",
+      "say": "reaching for a sharp knife",
+      "bg": "room",
+      "pics": [
+       [
+        ":child-reaching",
+        36,
+        44,
+        58
+       ],
+       [
+        "🔪",
+        82,
+        34,
+        38
+       ]
+      ],
+      "fits": "unsafe"
+     },
+     {
+      "id": "wash",
+      "say": "washing hands with soap",
+      "bg": "room",
+      "pics": [
+       [
+        "👧🏾",
+        30,
+        44,
+        58
+       ],
+       [
+        "🧼",
+        76,
+        50,
+        38
+       ]
+      ],
+      "fits": "safe"
+     },
+     {
+      "id": "fire",
+      "say": "sitting much too close to a fire",
+      "bg": "grass",
+      "pics": [
+       [
+        ":girl-sitting",
+        30,
+        50,
+        52
+       ],
+       [
+        "🔥",
+        74,
+        50,
+        48
+       ]
+      ],
+      "fits": "unsafe"
+     },
+     {
+      "id": "bears",
+      "say": "putting the toys away in a basket",
+      "bg": "room",
+      "pics": [
+       [
+        ":child-standing",
+        24,
+        44,
+        58
+       ],
+       [
+        "🧸",
+        62,
+        28,
+        28
+       ],
+       [
+        "🧺",
+        74,
+        56,
+        48
+       ]
+      ],
+      "fits": "safe"
+     }
+    ]
+   },
+   "ask": "Look at what each child is doing. Could someone get hurt? Sort safe and not safe.",
+   "goal": "Washing hands and putting toys away are safe; the knife and the fire are not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#knife",
+     "to": "#in-unsafe"
+    },
+    {
+     "do": "drag",
+     "target": "#wash",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#fire",
+     "to": "#in-unsafe"
+    },
+    {
+     "do": "drag",
+     "target": "#bears",
+     "to": "#in-safe"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#knife",
+     "to": "#in-unsafe"
+    },
+    {
+     "do": "drag",
+     "target": "#wash",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#fire",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#bears",
+     "to": "#in-safe"
+    }
+   ],
+   "scene": {
+    "places": [
+     "safe",
+     "not safe"
+    ],
+    "cards": [
+     "reaching for a sharp knife: not placed yet",
+     "washing hands with soap: not placed yet",
+     "sitting much too close to a fire: not placed yet",
+     "putting the toys away in a basket: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "safe",
+     "not safe"
+    ],
+    "cards": [
+     "reaching for a sharp knife: in not safe",
+     "washing hands with soap: in safe",
+     "sitting much too close to a fire: in not safe",
+     "putting the toys away in a basket: in safe"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "safe",
+     "not safe"
+    ],
+    "cards": [
+     "reaching for a sharp knife: in not safe",
+     "washing hands with soap: in safe",
+     "sitting much too close to a fire: in safe",
+     "putting the toys away in a basket: in safe"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Safe or Not Safe",
+    "places": [
+     {
+      "id": "safe",
+      "label": "Safe",
+      "say": "safe",
+      "bg": "grass",
+      "pics": [
+       [
+        "👍",
+        0,
+        46,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "unsafe",
+      "label": "Not safe",
+      "say": "not safe",
+      "bg": "street",
+      "pics": [
+       [
+        "🚧",
+        0,
+        46,
+        70
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "sit",
+      "say": "sitting on a chair",
+      "bg": "room",
+      "pics": [
+       [
+        ":child-on-chair",
+        52,
+        42,
+        54
+       ]
+      ],
+      "fits": "safe"
+     },
+     {
+      "id": "stand",
+      "say": "standing up on a table",
+      "bg": "room",
+      "pics": [
+       [
+        ":picnic-table",
+        52,
+        64,
+        54
+       ],
+       [
+        ":child-cheering",
+        52,
+        30,
+        44
+       ]
+      ],
+      "fits": "unsafe"
+     },
+     {
+      "id": "walk",
+      "say": "walking inside",
+      "bg": "room",
+      "pics": [
+       [
+        ":girl-walking",
+        52,
+        42,
+        52
+       ]
+      ],
+      "fits": "safe"
+     },
+     {
+      "id": "throw",
+      "say": "throwing a hard block at someone",
+      "bg": "room",
+      "pics": [
+       [
+        ":child-throwing",
+        26,
+        44,
+        50
+       ],
+       [
+        ":block",
+        57,
+        26,
+        18
+       ],
+       [
+        ":girl-standing",
+        84,
+        46,
+        50
+       ]
+      ],
+      "fits": "unsafe"
+     },
+     {
+      "id": "read",
+      "say": "reading a book",
+      "bg": "room",
+      "pics": [
+       [
+        ":boy-with-book",
+        52,
+        42,
+        52
+       ]
+      ],
+      "fits": "safe"
+     }
+    ]
+   },
+   "ask": "Now we are at school. Sort what is safe and what is not safe.",
+   "goal": "Sitting, walking and reading are safe; standing on a table and throwing a block are not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sit",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#stand",
+     "to": "#in-unsafe"
+    },
+    {
+     "do": "drag",
+     "target": "#walk",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#throw",
+     "to": "#in-unsafe"
+    },
+    {
+     "do": "drag",
+     "target": "#read",
+     "to": "#in-safe"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sit",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#stand",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#walk",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#throw",
+     "to": "#in-unsafe"
+    },
+    {
+     "do": "drag",
+     "target": "#read",
+     "to": "#in-safe"
+    }
+   ],
+   "scene": {
+    "places": [
+     "safe",
+     "not safe"
+    ],
+    "cards": [
+     "sitting on a chair: not placed yet",
+     "standing up on a table: not placed yet",
+     "walking inside: not placed yet",
+     "throwing a hard block at someone: not placed yet",
+     "reading a book: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "safe",
+     "not safe"
+    ],
+    "cards": [
+     "sitting on a chair: in safe",
+     "standing up on a table: in not safe",
+     "walking inside: in safe",
+     "throwing a hard block at someone: in not safe",
+     "reading a book: in safe"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "safe",
+     "not safe"
+    ],
+    "cards": [
+     "sitting on a chair: in safe",
+     "standing up on a table: in safe",
+     "walking inside: in safe",
+     "throwing a hard block at someone: in not safe",
+     "reading a book: in safe"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Safe or Not Safe",
+    "places": [
+     {
+      "id": "safe",
+      "label": "Safe",
+      "say": "safe",
+      "bg": "grass",
+      "pics": [
+       [
+        "👍",
+        0,
+        46,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "unsafe",
+      "label": "Not safe",
+      "say": "not safe",
+      "bg": "street",
+      "pics": [
+       [
+        "🚧",
+        0,
+        46,
+        70
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "roof",
+      "say": "climbing up on a roof",
+      "bg": "grass",
+      "pics": [
+       [
+        "🏠",
+        52,
+        60,
+        46
+       ],
+       [
+        ":child-cheering",
+        58,
+        25,
+        30
+       ]
+      ],
+      "fits": "unsafe"
+     },
+     {
+      "id": "helmet",
+      "say": "wearing a helmet to ride a bike",
+      "bg": "grass",
+      "pics": [
+       [
+        ":sam-helmet",
+        34,
+        64,
+        84
+       ],
+       [
+        "🚲",
+        80,
+        56,
+        40
+       ]
+      ],
+      "fits": "safe"
+     },
+     {
+      "id": "ball",
+      "say": "running into the road after a ball",
+      "bg": "street",
+      "pics": [
+       [
+        "🏃",
+        28,
+        46,
+        50
+       ],
+       [
+        "⚽",
+        54,
+        70,
+        18
+       ],
+       [
+        "🚗",
+        82,
+        52,
+        40
+       ]
+      ],
+      "fits": "unsafe"
+     },
+     {
+      "id": "kite",
+      "say": "flying a kite in a field",
+      "bg": "grass",
+      "pics": [
+       [
+        ":child-kite",
+        34,
+        46,
+        46
+       ],
+       [
+        "🪁",
+        80,
+        28,
+        36
+       ]
+      ],
+      "fits": "safe"
+     },
+     {
+      "id": "vest",
+      "say": "getting a life jacket for the boat ride",
+      "bg": "sand",
+      "pics": [
+       [
+        ":boy-standing",
+        28,
+        44,
+        58
+       ],
+       [
+        ":life-jacket",
+        74,
+        46,
+        46
+       ]
+      ],
+      "fits": "safe"
+     }
+    ]
+   },
+   "ask": "We are out in town. Sort what is safe and what is not safe.",
+   "goal": "The helmet, the kite and the life jacket are safe; the roof and the road are not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#roof",
+     "to": "#in-unsafe"
+    },
+    {
+     "do": "drag",
+     "target": "#helmet",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#ball",
+     "to": "#in-unsafe"
+    },
+    {
+     "do": "drag",
+     "target": "#kite",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#vest",
+     "to": "#in-safe"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#roof",
+     "to": "#in-unsafe"
+    },
+    {
+     "do": "drag",
+     "target": "#helmet",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#ball",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#kite",
+     "to": "#in-safe"
+    },
+    {
+     "do": "drag",
+     "target": "#vest",
+     "to": "#in-safe"
+    }
+   ],
+   "scene": {
+    "places": [
+     "safe",
+     "not safe"
+    ],
+    "cards": [
+     "climbing up on a roof: not placed yet",
+     "wearing a helmet to ride a bike: not placed yet",
+     "running into the road after a ball: not placed yet",
+     "flying a kite in a field: not placed yet",
+     "getting a life jacket for the boat ride: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "safe",
+     "not safe"
+    ],
+    "cards": [
+     "climbing up on a roof: in not safe",
+     "wearing a helmet to ride a bike: in safe",
+     "running into the road after a ball: in not safe",
+     "flying a kite in a field: in safe",
+     "getting a life jacket for the boat ride: in safe"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "safe",
+     "not safe"
+    ],
+    "cards": [
+     "climbing up on a roof: in not safe",
+     "wearing a helmet to ride a bike: in safe",
+     "running into the road after a ball: in safe",
+     "flying a kite in a field: in safe",
+     "getting a life jacket for the boat ride: in safe"
+    ]
+   }
+  }
+ ]
+}

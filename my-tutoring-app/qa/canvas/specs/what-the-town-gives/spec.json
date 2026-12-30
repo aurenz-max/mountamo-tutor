@@ -1,0 +1,519 @@
+{
+  "id": "what-the-town-gives",
+  "title": "What the Town Gives Us",
+  "request": {
+    "topic": "Community services",
+    "grade": "kindergarten",
+    "objective": "Sort community services into safety, education and recreation."
+  },
+  "from": "k-audit 2026-12-30, night build (SS001-04-D)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a town service has a job, and services with the same job go together.",
+    "Problem 1 has two jobs, then all three.",
+    "The hard ones are things a child knows from somewhere else: a museum is for learning, a hospital and a traffic light both keep people safe.",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "each service does one job for everyone",
+    "summary": "The child sorts the things a town gives everyone (fire trucks, a school, a library, a park, a swimming pool) into safety, learning and fun, which shows grouping community services into categories."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "What the Town Gives Us",
+        "places": [
+          {
+            "id": "safety",
+            "label": "Safety",
+            "say": "keeps us safe",
+            "pics": [
+              [
+                "🛡️",
+                0,
+                46,
+                70
+              ]
+            ]
+          },
+          {
+            "id": "play",
+            "label": "Fun",
+            "say": "a place for fun",
+            "pics": [
+              [
+                "🎈",
+                -28,
+                44,
+                62
+              ],
+              [
+                "⚽",
+                26,
+                56,
+                48
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "truck",
+            "say": "a fire truck",
+            "pics": [
+              [
+                "🚒",
+                52,
+                46,
+                72
+              ]
+            ],
+            "fits": "safety"
+          },
+          {
+            "id": "park",
+            "say": "the playground",
+            "pics": [
+              [
+                "🛝",
+                52,
+                44,
+                66
+              ]
+            ],
+            "fits": "play"
+          },
+          {
+            "id": "police",
+            "say": "a police car",
+            "pics": [
+              [
+                "🚓",
+                52,
+                48,
+                68
+              ]
+            ],
+            "fits": "safety"
+          },
+          {
+            "id": "pool",
+            "say": "the swimming pool",
+            "pics": [
+              [
+                "🏊",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "play"
+          }
+        ]
+      },
+      "ask": "What does each one do for the town? Keep us safe, or give us fun?",
+      "goal": "The fire truck and police car keep us safe; the playground and pool are for fun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#truck",
+          "to": "#in-safety"
+        },
+        {
+          "do": "drag",
+          "target": "#park",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#police",
+          "to": "#in-safety"
+        },
+        {
+          "do": "drag",
+          "target": "#pool",
+          "to": "#in-play"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#truck",
+          "to": "#in-safety"
+        },
+        {
+          "do": "drag",
+          "target": "#park",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#police",
+          "to": "#in-safety"
+        },
+        {
+          "do": "drag",
+          "target": "#pool",
+          "to": "#in-safety"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "What the Town Gives Us",
+        "places": [
+          {
+            "id": "safety",
+            "label": "Safety",
+            "say": "keeps us safe",
+            "pics": [
+              [
+                "🛡️",
+                0,
+                46,
+                70
+              ]
+            ]
+          },
+          {
+            "id": "learn",
+            "label": "Learning",
+            "say": "helps us learn",
+            "pics": [
+              [
+                "📖",
+                0,
+                48,
+                76
+              ]
+            ]
+          },
+          {
+            "id": "play",
+            "label": "Fun",
+            "say": "a place for fun",
+            "pics": [
+              [
+                "🎈",
+                -28,
+                44,
+                62
+              ],
+              [
+                "⚽",
+                26,
+                56,
+                48
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "school",
+            "say": "the school",
+            "pics": [
+              [
+                "🏫",
+                52,
+                44,
+                70
+              ]
+            ],
+            "fits": "learn"
+          },
+          {
+            "id": "light",
+            "say": "the traffic light",
+            "pics": [
+              [
+                "🚦",
+                52,
+                42,
+                64
+              ]
+            ],
+            "fits": "safety"
+          },
+          {
+            "id": "picnic",
+            "say": "the picnic park",
+            "pics": [
+              [
+                ":picnic-table",
+                52,
+                50,
+                66
+              ]
+            ],
+            "fits": "play"
+          },
+          {
+            "id": "books",
+            "say": "the library, full of books",
+            "pics": [
+              [
+                "📚",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "learn play"
+          },
+          {
+            "id": "hospital",
+            "say": "the hospital, when you are hurt",
+            "pics": [
+              [
+                "🏥",
+                52,
+                44,
+                70
+              ]
+            ],
+            "fits": "safety"
+          }
+        ]
+      },
+      "ask": "Now there are three jobs: safety, learning and fun. Sort them.",
+      "goal": "The school and library are for learning, the light and hospital for safety, the picnic park for fun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#school",
+          "to": "#in-learn"
+        },
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-safety"
+        },
+        {
+          "do": "drag",
+          "target": "#picnic",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#books",
+          "to": "#in-learn"
+        },
+        {
+          "do": "drag",
+          "target": "#hospital",
+          "to": "#in-safety"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#school",
+          "to": "#in-learn"
+        },
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#picnic",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#books",
+          "to": "#in-learn"
+        },
+        {
+          "do": "drag",
+          "target": "#hospital",
+          "to": "#in-safety"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "What the Town Gives Us",
+        "places": [
+          {
+            "id": "safety",
+            "label": "Safety",
+            "say": "keeps us safe",
+            "pics": [
+              [
+                "🛡️",
+                0,
+                46,
+                70
+              ]
+            ]
+          },
+          {
+            "id": "learn",
+            "label": "Learning",
+            "say": "helps us learn",
+            "pics": [
+              [
+                "📖",
+                0,
+                48,
+                76
+              ]
+            ]
+          },
+          {
+            "id": "play",
+            "label": "Fun",
+            "say": "a place for fun",
+            "pics": [
+              [
+                "🎈",
+                -28,
+                44,
+                62
+              ],
+              [
+                "⚽",
+                26,
+                56,
+                48
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "museum",
+            "say": "the museum where you find things out",
+            "pics": [
+              [
+                "🏛️",
+                52,
+                44,
+                70
+              ]
+            ],
+            "fits": "learn play"
+          },
+          {
+            "id": "fighter",
+            "say": "a firefighter",
+            "pics": [
+              [
+                "👨‍🚒",
+                52,
+                44,
+                64
+              ]
+            ],
+            "fits": "safety"
+          },
+          {
+            "id": "stadium",
+            "say": "the stadium for ball games",
+            "pics": [
+              [
+                "🏟️",
+                52,
+                46,
+                68
+              ]
+            ],
+            "fits": "play"
+          },
+          {
+            "id": "stop",
+            "say": "the stop sign",
+            "pics": [
+              [
+                "🛑",
+                52,
+                42,
+                58
+              ]
+            ],
+            "fits": "safety"
+          },
+          {
+            "id": "ride",
+            "say": "the carousel in the park",
+            "pics": [
+              [
+                "🎠",
+                52,
+                44,
+                64
+              ]
+            ],
+            "fits": "play"
+          }
+        ]
+      },
+      "ask": "Five things for everyone. Which job does each one do?",
+      "goal": "The museum: learning; firefighter and stop sign: safety; ball field and carousel: fun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#museum",
+          "to": "#in-learn"
+        },
+        {
+          "do": "drag",
+          "target": "#fighter",
+          "to": "#in-safety"
+        },
+        {
+          "do": "drag",
+          "target": "#stadium",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#stop",
+          "to": "#in-safety"
+        },
+        {
+          "do": "drag",
+          "target": "#ride",
+          "to": "#in-play"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#museum",
+          "to": "#in-learn"
+        },
+        {
+          "do": "drag",
+          "target": "#fighter",
+          "to": "#in-safety"
+        },
+        {
+          "do": "drag",
+          "target": "#stadium",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#stop",
+          "to": "#in-learn"
+        },
+        {
+          "do": "drag",
+          "target": "#ride",
+          "to": "#in-play"
+        }
+      ]
+    }
+  ]
+}

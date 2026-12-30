@@ -1,0 +1,522 @@
+{
+  "id": "grow-it-or-make-it",
+  "title": "Grow It or Make It",
+  "request": {
+    "topic": "Goods we make and goods we grow",
+    "grade": "kindergarten",
+    "objective": "Sort goods into those people make and those people grow."
+  },
+  "from": "k-audit 2026-12-30, night build (SS002-03-H)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: the things we buy are grown or made.",
+    "Food is on both sides on problem 3 (an apple is grown, a pie is made from it), so \"food is grown\" does not work.",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "some goods come from plants, some from hands",
+    "summary": "The child sorts goods by where they come from: grown from a plant (carrots, apples, pumpkins, flowers) or made by hands (a scarf, a chair, a kite), and then foods that are made from something grown, which shows telling goods we grow from goods we make."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Grow It or Make It",
+        "places": [
+          {
+            "id": "grow",
+            "label": "We grow it",
+            "say": "we grow it",
+            "bg": "field",
+            "pics": [
+              [
+                "🌱",
+                0,
+                48,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "make",
+            "label": "We make it",
+            "say": "we make it",
+            "bg": "room",
+            "pics": [
+              [
+                "✂️",
+                -28,
+                46,
+                50
+              ],
+              [
+                "🧵",
+                28,
+                48,
+                50
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "carrot",
+            "say": "a carrot",
+            "pics": [
+              [
+                "🥕",
+                52,
+                44,
+                56
+              ]
+            ],
+            "fits": "grow"
+          },
+          {
+            "id": "scarf",
+            "say": "a scarf",
+            "pics": [
+              [
+                "🧣",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "apple",
+            "say": "an apple",
+            "pics": [
+              [
+                "🍎",
+                52,
+                44,
+                52
+              ]
+            ],
+            "fits": "grow"
+          },
+          {
+            "id": "kite",
+            "say": "a kite",
+            "pics": [
+              [
+                "🪁",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "make"
+          }
+        ]
+      },
+      "ask": "Did it grow, or did people make it?",
+      "goal": "The carrot and apple grew; the scarf and kite were made.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#carrot",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#scarf",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#apple",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-make"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#carrot",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#scarf",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#apple",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-make"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Grow It or Make It",
+        "places": [
+          {
+            "id": "grow",
+            "label": "We grow it",
+            "say": "we grow it",
+            "bg": "field",
+            "pics": [
+              [
+                "🌱",
+                0,
+                48,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "make",
+            "label": "We make it",
+            "say": "we make it",
+            "bg": "room",
+            "pics": [
+              [
+                "✂️",
+                -28,
+                46,
+                50
+              ],
+              [
+                "🧵",
+                28,
+                48,
+                50
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "sock",
+            "say": "a sock",
+            "pics": [
+              [
+                "🧦",
+                52,
+                44,
+                56
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "pumpkin",
+            "say": "a pumpkin",
+            "pics": [
+              [
+                "🎃",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "grow"
+          },
+          {
+            "id": "chair",
+            "say": "a chair",
+            "pics": [
+              [
+                "🪑",
+                52,
+                44,
+                60
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "tulip",
+            "say": "a tulip",
+            "pics": [
+              [
+                "🌷",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "grow"
+          },
+          {
+            "id": "corn",
+            "say": "corn",
+            "pics": [
+              [
+                "🌽",
+                52,
+                44,
+                56
+              ]
+            ],
+            "fits": "grow"
+          }
+        ]
+      },
+      "ask": "Sort these goods. We grow it, or we make it?",
+      "goal": "The pumpkin, tulip and corn grew; the sock and chair were made.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sock",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#pumpkin",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#chair",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#tulip",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#corn",
+          "to": "#in-grow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sock",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#pumpkin",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#chair",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#tulip",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#corn",
+          "to": "#in-grow"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Grow It or Make It",
+        "places": [
+          {
+            "id": "grow",
+            "label": "We grow it",
+            "say": "we grow it",
+            "bg": "field",
+            "pics": [
+              [
+                "🌱",
+                0,
+                48,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "make",
+            "label": "We make it",
+            "say": "we make it",
+            "bg": "room",
+            "pics": [
+              [
+                "✂️",
+                -28,
+                46,
+                50
+              ],
+              [
+                "🧵",
+                28,
+                48,
+                50
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "berries",
+            "say": "strawberries",
+            "pics": [
+              [
+                "🍓",
+                52,
+                46,
+                50
+              ]
+            ],
+            "fits": "grow"
+          },
+          {
+            "id": "cake",
+            "say": "a cake",
+            "pics": [
+              [
+                "🎂",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "wheat",
+            "say": "wheat",
+            "pics": [
+              [
+                "🌾",
+                52,
+                42,
+                60
+              ]
+            ],
+            "fits": "grow"
+          },
+          {
+            "id": "bread",
+            "say": "bread",
+            "pics": [
+              [
+                "🍞",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "potato",
+            "say": "a potato",
+            "pics": [
+              [
+                "🥔",
+                52,
+                46,
+                50
+              ]
+            ],
+            "fits": "grow"
+          },
+          {
+            "id": "pizza",
+            "say": "a pizza",
+            "pics": [
+              [
+                "🍕",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "make"
+          }
+        ]
+      },
+      "ask": "All food! Which did a farmer grow, and which did a cook make?",
+      "goal": "Strawberries, wheat and the potato grew; the cake, bread and pizza were made.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#berries",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#cake",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#wheat",
+          "to": "#in-grow",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#potato",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-make"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#berries",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#cake",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#wheat",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#potato",
+          "to": "#in-grow"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-make"
+        }
+      ]
+    }
+  ]
+}

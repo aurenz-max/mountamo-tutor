@@ -1,0 +1,607 @@
+{
+  "id": "school-rule-or-town-law",
+  "title": "School Rule or Town Law?",
+  "request": {
+    "topic": "Rules and laws",
+    "grade": "kindergarten",
+    "objective": "Tell classroom rules from community laws with real examples."
+  },
+  "from": "k-audit 2026-12-30, night build (SS001-03-D)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a classroom rule is for one room, and a law is for everyone in the town.",
+    "Every card is a good thing to do, so good and bad cannot sort them.",
+    "The harder cards could look like either: a line to wait in at school, a road by the school.",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a rule is for one place, a law is for everyone",
+    "summary": "The child sorts real rules by where they belong: the classroom (raise your hand, put the crayons away) or the whole town (stop at the red light, pay before you take it home), which shows telling classroom rules from community laws."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "School Rule or Town Law?",
+        "places": [
+          {
+            "id": "school",
+            "label": "School",
+            "say": "a rule at school",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏫",
+                0,
+                44,
+                84
+              ]
+            ]
+          },
+          {
+            "id": "town",
+            "label": "Town",
+            "say": "a law for the whole town",
+            "bg": "street",
+            "pics": [
+              [
+                "🏢",
+                -70,
+                42,
+                70
+              ],
+              [
+                "🚓",
+                20,
+                62,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "hand",
+            "say": "raise your hand to talk",
+            "pics": [
+              [
+                "🙋",
+                52,
+                44,
+                66
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "red",
+            "say": "cars stop at a red light",
+            "pics": [
+              [
+                "🚦",
+                26,
+                38,
+                56
+              ],
+              [
+                "🚗",
+                72,
+                58,
+                46
+              ]
+            ],
+            "fits": "town"
+          },
+          {
+            "id": "crayon",
+            "say": "put the crayons back in the box",
+            "pics": [
+              [
+                "🖍️",
+                36,
+                40,
+                42
+              ],
+              [
+                "📦",
+                72,
+                52,
+                46
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "pay",
+            "say": "pay before you take it home",
+            "pics": [
+              [
+                "🛒",
+                38,
+                46,
+                54
+              ],
+              [
+                "🪙",
+                80,
+                34,
+                30
+              ]
+            ],
+            "fits": "town"
+          }
+        ]
+      },
+      "ask": "Is it a rule for our class, or a law for the whole town?",
+      "goal": "Hands and crayons are for school; the red light and paying are for the town.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#red",
+          "to": "#in-town"
+        },
+        {
+          "do": "drag",
+          "target": "#crayon",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#pay",
+          "to": "#in-town"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#red",
+          "to": "#in-town"
+        },
+        {
+          "do": "drag",
+          "target": "#crayon",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#pay",
+          "to": "#in-school"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "School Rule or Town Law?",
+        "places": [
+          {
+            "id": "school",
+            "label": "School",
+            "say": "a rule at school",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏫",
+                0,
+                44,
+                84
+              ]
+            ]
+          },
+          {
+            "id": "town",
+            "label": "Town",
+            "say": "a law for the whole town",
+            "bg": "street",
+            "pics": [
+              [
+                "🏢",
+                -70,
+                42,
+                70
+              ],
+              [
+                "🚓",
+                20,
+                62,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "stop",
+            "say": "every driver stops at this sign",
+            "pics": [
+              [
+                "🛑",
+                28,
+                36,
+                46
+              ],
+              [
+                "🚙",
+                74,
+                58,
+                46
+              ]
+            ],
+            "fits": "town"
+          },
+          {
+            "id": "rug",
+            "say": "sit on the rug for story time",
+            "pics": [
+              [
+                ":rug",
+                52,
+                64,
+                74
+              ],
+              [
+                ":girl-sitting",
+                52,
+                38,
+                54
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "hush",
+            "say": "use a quiet voice in the classroom",
+            "pics": [
+              [
+                "🤫",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "light",
+            "say": "never drive past a road closed sign",
+            "pics": [
+              [
+                "🚧",
+                30,
+                46,
+                48
+              ],
+              [
+                "🚚",
+                78,
+                54,
+                44
+              ]
+            ],
+            "fits": "town"
+          },
+          {
+            "id": "share",
+            "say": "share the blocks in the classroom",
+            "pics": [
+              [
+                ":girl-sitting",
+                24,
+                46,
+                46
+              ],
+              [
+                ":block",
+                52,
+                62,
+                22
+              ],
+              [
+                ":boy-sitting",
+                82,
+                46,
+                46
+              ]
+            ],
+            "fits": "school"
+          }
+        ]
+      },
+      "ask": "Sort these. Class rule or town law?",
+      "goal": "The two road signs are laws; the rug, the quiet voice and the blocks are class rules.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#stop",
+          "to": "#in-town"
+        },
+        {
+          "do": "drag",
+          "target": "#rug",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#hush",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-town"
+        },
+        {
+          "do": "drag",
+          "target": "#share",
+          "to": "#in-school"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#stop",
+          "to": "#in-town"
+        },
+        {
+          "do": "drag",
+          "target": "#rug",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#hush",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#share",
+          "to": "#in-school"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "School Rule or Town Law?",
+        "places": [
+          {
+            "id": "school",
+            "label": "School",
+            "say": "a rule at school",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏫",
+                0,
+                44,
+                84
+              ]
+            ]
+          },
+          {
+            "id": "town",
+            "label": "Town",
+            "say": "a law for the whole town",
+            "bg": "street",
+            "pics": [
+              [
+                "🏢",
+                -70,
+                42,
+                70
+              ],
+              [
+                "🚓",
+                20,
+                62,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "walk",
+            "say": "cars stop for people who are crossing",
+            "pics": [
+              [
+                "🚶",
+                28,
+                42,
+                52
+              ],
+              [
+                "🚗",
+                74,
+                56,
+                46
+              ]
+            ],
+            "fits": "town"
+          },
+          {
+            "id": "coat",
+            "say": "put your coat away in the classroom",
+            "pics": [
+              [
+                "🧥",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "fire",
+            "say": "let the fire truck go first",
+            "pics": [
+              [
+                "🚒",
+                38,
+                46,
+                60
+              ],
+              [
+                "🚗",
+                86,
+                62,
+                30
+              ]
+            ],
+            "fits": "town"
+          },
+          {
+            "id": "book",
+            "say": "put the class books back on the shelf",
+            "pics": [
+              [
+                "📚",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "litter",
+            "say": "no throwing trash in the river",
+            "pics": [
+              [
+                "🌊",
+                34,
+                48,
+                58
+              ],
+              [
+                "🥫",
+                78,
+                30,
+                28
+              ],
+              [
+                "📦",
+                74,
+                60,
+                30
+              ]
+            ],
+            "fits": "town"
+          },
+          {
+            "id": "line",
+            "say": "wait together by the classroom door",
+            "pics": [
+              [
+                "🚪",
+                80,
+                42,
+                56
+              ],
+              [
+                "👧🏽",
+                24,
+                48,
+                38
+              ],
+              [
+                "👦🏿",
+                50,
+                48,
+                38
+              ]
+            ],
+            "fits": "school"
+          }
+        ]
+      },
+      "ask": "Listen to each one. Who is it for: our class, or everyone in town?",
+      "goal": "Crossing, the fire truck and the river are for the town; the coat, books and line are for class.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#walk",
+          "to": "#in-town"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-town",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#book",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#litter",
+          "to": "#in-town"
+        },
+        {
+          "do": "drag",
+          "target": "#line",
+          "to": "#in-school"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#walk",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-town"
+        },
+        {
+          "do": "drag",
+          "target": "#book",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#litter",
+          "to": "#in-town"
+        },
+        {
+          "do": "drag",
+          "target": "#line",
+          "to": "#in-school"
+        }
+      ]
+    }
+  ]
+}

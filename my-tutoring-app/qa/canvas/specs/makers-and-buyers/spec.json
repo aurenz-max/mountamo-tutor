@@ -1,0 +1,631 @@
+{
+  "id": "makers-and-buyers",
+  "title": "Makers and Buyers",
+  "request": {
+    "topic": "Producers and consumers",
+    "grade": "kindergarten",
+    "objective": "Sort producers and consumers."
+  },
+  "from": "k-audit 2026-12-30, night build (SS002-03-B)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: someone makes a thing and someone else uses it.",
+    "The same thing is on both sides (bread, corn, a chair), so the child must look at what the person does.",
+    "On the last problem a baker and a farmer are shopping: a person is a maker or a buyer by what they do.",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a producer makes it, a consumer uses it",
+    "summary": "The child sorts people by what they are doing with a thing: making or growing it to sell (a farmer with corn, a baker with bread) or buying and using it (a girl eating bread, a boy with a new ball), which shows telling producers from consumers."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Makers and Buyers",
+        "places": [
+          {
+            "id": "make",
+            "label": "Makes it",
+            "say": "makes it or grows it",
+            "pics": [
+              [
+                "🔨",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "buy",
+            "label": "Uses it",
+            "say": "buys it or uses it",
+            "pics": [
+              [
+                ":open-hands",
+                0,
+                46,
+                72
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "farmer",
+            "say": "a farmer growing corn",
+            "pics": [
+              [
+                "🧑‍🌾",
+                32,
+                44,
+                58
+              ],
+              [
+                "🌽",
+                78,
+                48,
+                40
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "eatcorn",
+            "say": "a girl eating corn at the table",
+            "pics": [
+              [
+                "👧🏽",
+                34,
+                44,
+                58
+              ],
+              [
+                "🍽️",
+                78,
+                58,
+                38
+              ],
+              [
+                "🌽",
+                78,
+                54,
+                24
+              ]
+            ],
+            "fits": "buy"
+          },
+          {
+            "id": "baker",
+            "say": "a baker making bread",
+            "pics": [
+              [
+                "👩‍🍳",
+                32,
+                44,
+                58
+              ],
+              [
+                "🍞",
+                78,
+                52,
+                38
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "buybread",
+            "say": "a man buying bread at the store",
+            "pics": [
+              [
+                "🧔",
+                28,
+                44,
+                54
+              ],
+              [
+                "🛒",
+                76,
+                50,
+                46
+              ],
+              [
+                "🍞",
+                78,
+                36,
+                22
+              ]
+            ],
+            "fits": "buy"
+          }
+        ]
+      },
+      "ask": "Who makes it or grows it? Who buys it or uses it?",
+      "goal": "The farmer and the baker make; the girl and the man buy and use.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#farmer",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#eatcorn",
+          "to": "#in-buy"
+        },
+        {
+          "do": "drag",
+          "target": "#baker",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#buybread",
+          "to": "#in-buy"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#farmer",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#eatcorn",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#baker",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#buybread",
+          "to": "#in-buy"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Makers and Buyers",
+        "places": [
+          {
+            "id": "make",
+            "label": "Makes it",
+            "say": "makes it or grows it",
+            "pics": [
+              [
+                "🔨",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "buy",
+            "label": "Uses it",
+            "say": "buys it or uses it",
+            "pics": [
+              [
+                ":open-hands",
+                0,
+                46,
+                72
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "build",
+            "say": "a worker building a chair",
+            "pics": [
+              [
+                "👷",
+                28,
+                44,
+                54
+              ],
+              [
+                "🪑",
+                78,
+                48,
+                44
+              ],
+              [
+                "🔨",
+                54,
+                26,
+                22
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "sit",
+            "say": "a boy sitting on his new chair",
+            "pics": [
+              [
+                ":child-on-chair",
+                52,
+                42,
+                52
+              ]
+            ],
+            "fits": "buy"
+          },
+          {
+            "id": "paint",
+            "say": "a painter painting a picture to sell",
+            "pics": [
+              [
+                "🧑‍🎨",
+                30,
+                44,
+                56
+              ],
+              [
+                "🖼️",
+                78,
+                42,
+                40
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "ball",
+            "say": "a boy paying for a ball",
+            "pics": [
+              [
+                "👦🏿",
+                28,
+                42,
+                54
+              ],
+              [
+                "🪙",
+                60,
+                60,
+                24
+              ],
+              [
+                "⚽",
+                84,
+                46,
+                32
+              ]
+            ],
+            "fits": "buy"
+          },
+          {
+            "id": "milk",
+            "say": "a child drinking milk",
+            "pics": [
+              [
+                "🧒🏻",
+                32,
+                44,
+                56
+              ],
+              [
+                "🥛",
+                78,
+                50,
+                38
+              ]
+            ],
+            "fits": "buy"
+          }
+        ]
+      },
+      "ask": "Look at what each person is doing. Making it, or using it?",
+      "goal": "The builder and painter make; the sitting boy, the ball buyer and the milk drinker use.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#build",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#sit",
+          "to": "#in-buy"
+        },
+        {
+          "do": "drag",
+          "target": "#paint",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#in-buy"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#in-buy"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#build",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#sit",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#paint",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#in-buy"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#in-buy"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Makers and Buyers",
+        "places": [
+          {
+            "id": "make",
+            "label": "Makes it",
+            "say": "makes it or grows it",
+            "pics": [
+              [
+                "🔨",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "buy",
+            "label": "Uses it",
+            "say": "buys it or uses it",
+            "pics": [
+              [
+                ":open-hands",
+                0,
+                46,
+                72
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "apples",
+            "say": "a farmer picking apples to sell",
+            "pics": [
+              [
+                "🧑‍🌾",
+                30,
+                44,
+                56
+              ],
+              [
+                ":apple-crate",
+                78,
+                54,
+                44
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "bakerbuys",
+            "say": "a baker shopping for a coat",
+            "pics": [
+              [
+                "👩‍🍳",
+                24,
+                42,
+                48
+              ],
+              [
+                "🛒",
+                74,
+                54,
+                50
+              ],
+              [
+                "🧥",
+                76,
+                30,
+                30
+              ]
+            ],
+            "fits": "buy"
+          },
+          {
+            "id": "pie",
+            "say": "a man baking a pie to sell",
+            "pics": [
+              [
+                "🧔",
+                30,
+                44,
+                56
+              ],
+              [
+                "🥧",
+                80,
+                52,
+                40
+              ]
+            ],
+            "fits": "make"
+          },
+          {
+            "id": "farmershops",
+            "say": "a farmer shopping for shoes",
+            "pics": [
+              [
+                "🧑‍🌾",
+                24,
+                42,
+                48
+              ],
+              [
+                "🛒",
+                74,
+                54,
+                50
+              ],
+              [
+                "👟",
+                76,
+                28,
+                28
+              ]
+            ],
+            "fits": "buy"
+          },
+          {
+            "id": "gift",
+            "say": "a woman paying for a gift",
+            "pics": [
+              [
+                "👩",
+                26,
+                42,
+                52
+              ],
+              [
+                "🪙",
+                60,
+                60,
+                24
+              ],
+              [
+                "🎁",
+                84,
+                44,
+                34
+              ]
+            ],
+            "fits": "buy"
+          },
+          {
+            "id": "sew",
+            "say": "a woman sewing a dress to sell",
+            "pics": [
+              [
+                "👵",
+                28,
+                44,
+                54
+              ],
+              [
+                "👗",
+                80,
+                46,
+                42
+              ],
+              [
+                "🧵",
+                54,
+                68,
+                20
+              ]
+            ],
+            "fits": "make"
+          }
+        ]
+      },
+      "ask": "Careful! A baker can be a buyer too. Look at what each one is doing.",
+      "goal": "The apple picker, the pie maker and the sewer make; the others buy or use.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#apples",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#bakerbuys",
+          "to": "#in-buy"
+        },
+        {
+          "do": "drag",
+          "target": "#pie",
+          "to": "#in-make",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#farmershops",
+          "to": "#in-buy"
+        },
+        {
+          "do": "drag",
+          "target": "#gift",
+          "to": "#in-buy"
+        },
+        {
+          "do": "drag",
+          "target": "#sew",
+          "to": "#in-make"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#apples",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#bakerbuys",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#pie",
+          "to": "#in-make"
+        },
+        {
+          "do": "drag",
+          "target": "#farmershops",
+          "to": "#in-buy"
+        },
+        {
+          "do": "drag",
+          "target": "#gift",
+          "to": "#in-buy"
+        },
+        {
+          "do": "drag",
+          "target": "#sew",
+          "to": "#in-make"
+        }
+      ]
+    }
+  ]
+}
