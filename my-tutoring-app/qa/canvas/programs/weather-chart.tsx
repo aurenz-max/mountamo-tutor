@@ -6,7 +6,7 @@
 function Display({ params, lumina }) {
   const W = 680, NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
   // the symbol that records it, hot or cold (or neither), what is seen
-  const SKIES = { sunny: ['sunny', 'hot', 'a bright sun, a flower and a sunhat on the wall'], cloudy: ['cloudy', '', 'grey clouds all over the sky and dry ground'], rainy: ['rainy', '', 'rain falling and puddles'], snowy: ['snowy', 'cold', 'snow falling on white ground'], windy: ['windy', '', 'a tree bending and leaves blowing past'], coldsun: ['sunny', 'cold', 'a bright sun over snow on the ground and a snowman'], hotcloud: ['cloudy', 'hot', 'clouds, and a child in a swimsuit with an ice cream'] };
+  const SKIES = { sunny: ['sunny', 'hot', 'a bright sun, a tulip and sunglasses'], cloudy: ['cloudy', '', 'grey clouds all over the sky and dry ground'], rainy: ['rainy', '', 'rain falling and puddles'], snowy: ['snowy', 'cold', 'snow falling on white ground'], windy: ['windy', '', 'a tree bending and leaves blowing past'], coldsun: ['sunny', 'cold', 'a bright sun over snow on the ground and a snowman'], hotcloud: ['cloudy', 'hot', 'clouds, a swimsuit and a fan'] };
   const SYMS = ['sunny', 'cloudy', 'rainy', 'snowy', 'windy'], FEEL = ['hot', 'cold'];
   const given = (Array.isArray(params.days) ? params.days : []).filter(d => SKIES[d]).slice(0, 5), days = given.length >= 3 ? given : ['sunny', 'rainy', 'cloudy'];
   const feel = params.feel === true, ready = Array.isArray(params.ready) ? params.ready : [];
@@ -18,7 +18,7 @@ function Display({ params, lumina }) {
   const ZONES = Object.fromEntries(days.flatMap((_, i) => rows.map(r => [cell(i, r), box(i, r)])));
   const tray = feel ? [...SYMS, ...FEEL] : SYMS;
   const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 26, onDrop: (t, z) => { dnd.move(t, null); if (z && (FEEL.includes(t) ? 'feel' : 'sky') === z.split('-')[0]) { setPut(p => ({ ...p, [z]: t })); playSound('pop', { loud: 0.35 }); } } });
-  useEffect(() => { if (dnd.picked) lumina.say(dnd.picked); }, [dnd.picked]);
+  useEffect(() => { if (dnd.lifted) lumina.say(dnd.lifted); }, [dnd.lifted]);
   const now = JSON.stringify(put);
   useEffect(() => {
     lumina.goal(days.every((_, i) => rows.every(r => put[cell(i, r)] === right(i, r))));
@@ -40,21 +40,21 @@ function Display({ params, lumina }) {
     windy: <g stroke="#7dd3fc" strokeWidth="5" fill="none" strokeLinecap="round"><path d="M -28 -6 H 10 q 13 -1 11 -12 q -4 -9 -13 -4" /><path d="M -28 6 H 20 q 12 2 9 13 q -5 8 -13 2" /><path d="M -20 18 H 2" /></g>,
     hot: <g>{pic('hot-face', 0, 0, 48)}</g>, cold: <g>{pic('cold-face', 0, 0, 48)}</g>,
   })[s];
-  const sky = (d, w) => { const g = 108, snow = d === 'snowy' || d === 'coldsun', grey = ['cloudy', 'rainy', 'snowy'].includes(d);
-    return <g><rect width={w} height={WIN} fill={grey ? '#566a88' : d === 'windy' ? '#3b7fae' : '#1c86d8'} />
+  const sky = (d, w) => { const g = 108, snow = d === 'snowy' || d === 'coldsun', grey = ['cloudy', 'rainy'].includes(d) || (d === 'snowy' && !feel);
+    return <g><rect width={w} height={WIN} fill={grey ? '#566a88' : d === 'snowy' ? '#7f93b3' : d === 'windy' ? '#3b7fae' : '#1c86d8'} />
       {(d === 'sunny' || d === 'coldsun') && <Art.Sun x={w * 0.72} y={34} r={16} />}{(grey || d === 'hotcloud') && <g>{cloudy(w * 0.3, 32, 0.62, d === 'hotcloud' ? '#e2e8f0' : '#94a3b8')}{cloudy(w * 0.72, 26, 0.6, d === 'hotcloud' ? '#f1f5f9' : '#a8b5c8')}{d !== 'hotcloud' && cloudy(w * 0.5, 44, 0.66, '#b6c2d3')}</g>}
       <path d={`M 0 ${g} Q ${w / 2} ${g - 10} ${w} ${g} V ${WIN} H 0 Z`} fill={snow ? '#f1f5f9' : '#3f9a4f'} />
       {d === 'rainy' && <g>{Array.from({ length: 16 }, (_, k) => <path key={k} className="wcRain" d={`M ${(k * 31) % w} 46 l -4 13`} stroke="#bfdbfe" strokeWidth="2.5" strokeLinecap="round" style={{ animationDelay: `-${(k * 0.17) % 0.9}s` }} />)}<ellipse cx={w * 0.4} cy="126" rx="26" ry="6" fill="#7dd3fc" /></g>}
-      {d === 'snowy' && <g>{Array.from({ length: 16 }, (_, k) => <circle key={k} className="wcSnow" cx={(k * 29) % w} cy="48" r={2 + (k % 2)} fill="#fff" style={{ animationDelay: `-${(k * 0.4) % 3}s` }} />)}{pic('pine-tree', w * 0.3, 90, 48)}</g>}
+      {d === 'snowy' && <g>{Array.from({ length: 16 }, (_, k) => <circle key={k} className="wcSnow" cx={(k * 29) % w} cy={feel ? 14 : 48} r={2 + (k % 2)} fill="#fff" style={{ animationDelay: `-${(k * 0.4) % 3}s` }} />)}{pic('pine-tree', w * 0.3, 90, 48)}</g>}
       {d === 'windy' && <g><g transform={`translate(${w * 0.3} 118) skewX(-24)`}><path d="M -4 0 L -3 -34 H 3 L 4 0 Z" fill="#8a5226" /><ellipse cy="-46" rx="23" ry="20" fill="#37b24d" stroke="#8ce99a" strokeWidth="1.5" /></g>{[0, 1, 2, 3].map(k => <g key={k} className="wcLeaf" style={{ animationDelay: `-${k * 0.5}s` }}><path d={`M 0 ${40 + k * 18} q 6 -9 13 0 q -7 7 -13 0 Z`} fill="#fbbf24" /></g>)}<path d={`M ${w * 0.4} 30 h 34 q 9 -1 7 -9 M ${w * 0.45} 58 h 42 q 9 2 6 10`} stroke="#e0f2fe" strokeWidth="3.5" fill="none" strokeLinecap="round" /></g>}
-      {d === 'sunny' && <g>{pic('tulip', w * 0.24, 106, 38)}{pic('sunglasses', w * 0.62, 118, 34)}</g>}{d === 'coldsun' && pic('snowman', w * 0.32, 96, 54)}{d === 'cloudy' && pic('tree', w * 0.32, 92, 52)}{d === 'hotcloud' && <g>{pic('swimsuit', w * 0.3, 96, 42)}{pic('ice-cream', w * 0.68, 100, 38)}</g>}</g>; };
+      {d === 'sunny' && <g>{pic('tulip', w * 0.24, 106, 38)}{pic('sunglasses', w * 0.62, 118, 34)}</g>}{d === 'coldsun' && pic('snowman', w * 0.32, 96, 54)}{d === 'cloudy' && pic('tree', w * 0.32, 92, 52)}{d === 'hotcloud' && <g>{pic('swimsuit', w * 0.3, 96, 42)}{pic('fan', w * 0.7, 96, 46)}</g>}</g>; };
   const gap = Math.min(112, (W - 30) / tray.length);
   const token = (t, i) => { const held = dnd.held === t, q = dnd.pos(t, { x: W / 2 + (i - (tray.length - 1) / 2) * gap, y: TRAY });
     return <g key={t} {...dnd.item(t)} aria-label={t} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${q.x}px, ${q.y}px)` }}><circle r="38" fill="#1b2a4c" stroke={held ? '#fff' : '#8fb4e8'} strokeWidth={held ? 4 : 2} /><g style={{ pointerEvents: 'none' }}>{symbol(t)}</g></g>; };
   return (
     <Panel title={params.title || 'Weather Chart'} caption="Drag a symbol to a day on the chart. Tap a symbol to hear it.">
       <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>
-        <style>{`.wcRain{animation:wcRain .8s linear infinite}@keyframes wcRain{to{transform:translate(-16px,62px)}}.wcSnow{animation:wcSnow 3s linear infinite}@keyframes wcSnow{to{transform:translate(8px,64px)}}.wcLeaf{animation:wcLeaf 2s linear infinite}@keyframes wcLeaf{from{transform:translate(-20px,0)}to{transform:translate(${CW}px,16px)}}`}</style>
+        <style>{`.wcRain{animation:wcRain .8s linear infinite}@keyframes wcRain{to{transform:translate(-16px,62px)}}.wcSnow{animation:wcSnow 3s linear infinite}@keyframes wcSnow{to{transform:translate(8px,${feel ? 98 : 64}px)}}.wcLeaf{animation:wcLeaf 2s linear infinite}@keyframes wcLeaf{from{transform:translate(-20px,0)}to{transform:translate(${CW}px,16px)}}`}</style>
         <Art.Defs /><rect width={W} height={H} fill="#0f172a" />
         {days.map((d, i) => { const x = 12 + CW * i + 5, w = CW - 10; return <g key={i}><text x={x + w / 2} y="26" fontSize="17" fontWeight="700" fill="#e2e8f0" textAnchor="middle">{NAMES[i]}</text>
           <g transform={`translate(${x} ${TOP})`}><clipPath id={'wc' + i}><rect width={w} height={WIN} rx="10" /></clipPath><g clipPath={`url(#wc${i})`}>{sky(d, w)}</g><path d={`M ${w / 2} 0 V ${WIN} M 0 ${WIN * 0.5} H ${w}`} stroke="#c58a4e" strokeWidth="0" /><rect width={w} height={WIN} rx="10" fill="none" stroke="#c58a4e" strokeWidth="6" /></g>

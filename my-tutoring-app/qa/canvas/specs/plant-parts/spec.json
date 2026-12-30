@@ -10,7 +10,8 @@
  "program": "../../programs/which-part.tsx",
  "polish": [
   "One idea: plants are made of the same few parts. A seedling's three, a sunflower's five, the same parts on a tree, then what each part does.",
-  "A sticker says its word when it is picked up; a place on a plant stays quiet, so the child has to know the part."
+  "A sticker says its word when it is picked up; a place on a plant stays quiet, so the child has to know the part.",
+  "12-30 judge: the straw and the water drop both said drink; the stem now holds the flower up. The ask names a new sunflower. A big tree has thick roots. A dragged sticker says its name."
  ],
  "serves": {
   "grades": [
@@ -232,7 +233,7 @@
     "jobs": [
      "baby",
      "light",
-     "straw",
+     "tall",
      "drink"
     ],
     "say": "baby",
@@ -248,8 +249,8 @@
      }
     ]
    },
-   "ask": "What can grow into a new plant: roots, seeds or leaves? Give every part its job.",
-   "goal": "New plant on seeds, sun on leaves, cup on stem, water on roots.",
+   "ask": "What can grow into a new sunflower: roots, seeds or leaves? Give every part its job.",
+   "goal": "New plant on seeds, sun on leaves, sunflower held up on stem, water on roots.",
    "proof": [
     {
      "do": "drag",
@@ -263,7 +264,7 @@
     },
     {
      "do": "drag",
-     "target": "#straw",
+     "target": "#tall",
      "to": "#sunflower-stem"
     },
     {
@@ -289,7 +290,7 @@
     },
     {
      "do": "drag",
-     "target": "#straw",
+     "target": "#tall",
      "to": "#sunflower-stem"
     },
     {

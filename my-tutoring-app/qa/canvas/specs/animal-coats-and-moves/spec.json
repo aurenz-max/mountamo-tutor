@@ -12,7 +12,8 @@
   "One idea: animals can be grouped by one thing about their bodies. First by covering, then by how they move, then the same kinds of animals again with a case that fools the eye.",
   "The coverings are drawn as a close look at real fur, feathers and scales, so the child matches what is on the animal, not a word. Taps say every name.",
   "An animal put in the air or the water moves there only if it can: a cow comes down to the bottom of the sky. Nothing says right or wrong.",
-  "The bat (fur, and it flies) and the penguin (feathers, and it cannot fly) are the tempting cases: a flying animal is not always a bird."
+  "The bat (fur, and it flies) and the penguin (feathers, and it cannot fly) are the tempting cases: a flying animal is not always a bird.",
+  "12-30 judge: a bee can stand on land, so the ask says where each one mostly moves."
  ],
  "serves": {
   "grades": [
@@ -202,7 +203,7 @@
      "eagle"
     ]
    },
-   "ask": "How does each animal get around: on land, in the air or in water?",
+   "ask": "Where does each animal mostly move: on land, in the air or in water?",
    "goal": "Horse on land, butterfly and eagle in the air, whale in the water.",
    "proof": [
     {
@@ -273,7 +274,7 @@
      "bee"
     ]
    },
-   "ask": "Put each animal in a place where it can move.",
+   "ask": "Where do these animals mostly move: in water, in the air or on land?",
    "goal": "Penguin in water or on land, bat and bee in the air, cow on land, octopus in water.",
    "proof": [
     {

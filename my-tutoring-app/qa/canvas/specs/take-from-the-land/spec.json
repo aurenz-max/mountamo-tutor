@@ -10,7 +10,8 @@
  "program": "../../programs/take-from-the-land.tsx",
  "polish": [
   "One idea: what we use comes from trees, water and rock, and the land shows what was taken. Three things from three places, then plant again where trees were cut, then use old paper so no tree is cut.",
-  "A cut tree leaves a stump, the lake drops, the rock leaves a hole: the land keeps the mark until the child does something about it."
+  "A cut tree leaves a stump, the lake drops, the rock leaves a hole: the land keeps the mark until the child does something about it.",
+  "12-30 judge: a castle can be made of wood, so the ask is about this castle's walls; a ladder shows its wood where the house did not; one bucket lowers the lake only a little."
  ],
  "serves": {
   "grades": [
@@ -34,7 +35,7 @@
     ],
     "trees": 3
    },
-   "ask": "What on this land can make a castle? What can make a chair?",
+   "ask": "What are this castle's walls made from? And the chair? Bring each one.",
    "goal": "Rock for the castle, a tree for the chair.",
    "proof": [
     {
@@ -142,7 +143,7 @@
    "params": {
     "title": "Plant Again",
     "orders": [
-     "house",
+     "ladder",
      "chair"
     ],
     "trees": 4,

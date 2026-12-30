@@ -489,7 +489,7 @@ function Buddy({ id, kind, x, y, size, mood, act, actKey, talking, color, onClic
 // ---------------------------------------------------------------------------------------------------------------
 /**
  * useDragDrop({ svgRef, zones: { id: { x, y, w, h } }, reach, start, onDrop(item, zone, point) }) gives
- * { at: { item: zone|null }, held, hover, item(id) -> props for the item's <g> (id, pointer and tap handlers),
+ * { at: { item: zone|null }, held, lifted (just picked up, by drag or tap), hover, item(id) -> props for the item's <g> (id, pointer and tap handlers),
  *   zone(id) -> props for a zone's shape (id, tap handler), svg -> props for the <svg>, pos(id, home) -> where to draw it,
  *   inZone(zone) -> items there in the order they came, move(item, zone|null) }.
  */
@@ -547,7 +547,9 @@ function useDragDrop(opts) {
   };
   const pos = (id, home) => (drag && drag.id === id ? { x: drag.x, y: drag.y } : home);
   const inZone = (z) => order.filter((x) => at[x] === z);
-  return { at, held: drag ? drag.id : picked, picked, dragging: !!drag, hover: drag ? zoneAt(drag) : null, item, zone, svg, pos, inZone, move };
+  // What the child has just picked up, by a drag that has begun to move or by a tap: say its name when this changes.
+  const lifted = !drag ? picked : Math.abs(drag.x - drag.x0) + Math.abs(drag.y - drag.y0) >= 12 ? drag.id : null;
+  return { at, held: drag ? drag.id : picked, picked, lifted, dragging: !!drag, hover: drag ? zoneAt(drag) : null, item, zone, svg, pos, inZone, move };
 }
 
 // ---------------------------------------------------------------------------------------------------------------
@@ -1308,7 +1310,7 @@ export const SDK_REFERENCE = `- Panel({ title, caption, children }): the frame e
 - useVoice({ soft, loud }): the child's voice, for a canvas worked by speaking up or speaking softly: { level 0-1, band 'quiet'|'soft'|'loud', ms (time in this band now), softMs, loudMs, reset }. The lesson shows the child it is listening while the hook is mounted. Count time in a band (ms, softMs, loudMs), never a single frame. The level is smoothed and the band holds through the short gaps between words, so a child saying a few words softly is one soft stretch; prefer softMs/loudMs (time added up across tries) over ms for a goal a child reaches by talking.
 - useVoiceHeard((voice, p) => ...): after each of the child's turns, how they used their voice as the lesson's decisions model heard it: voice is 'soft', 'ordinary', 'loud' or 'none'. Judge a soft or loud voice on this, never on useVoice's level (the mic's gain control flattens it); use useVoice only to draw the voice.
 - useHeard((text, done) => ...): what the child said, lower case, while the hook is mounted; done is false while they are still talking. heardWord(text, ['red', 'blue']) is the first of those words said (a plural counts), or null. Every word the child can say also has a picture to tap, so a child who does not talk can still do the task.
-- useDragDrop({ svgRef, zones: { id: { x, y, w, h } }, reach: 40 }): things the child puts into places, for young hands. A drop lands in the zone under it or the nearest within reach; a tap on a thing picks it up and a tap on a zone puts it there. Returns { at: { item: zone|null }, held, hover, item(id), zone(id), svg, pos(id, home), inZone(zone), move }: spread {...dnd.svg} on the <svg ref={svgRef}>, {...dnd.item('apple')} on each thing's <g> (drawn at dnd.pos('apple', home)), {...dnd.zone('basket')} on each zone's shape. Draw a held or picked thing a little bigger; never colour a zone by whether the thing belongs there.
+- useDragDrop({ svgRef, zones: { id: { x, y, w, h } }, reach: 40 }): things the child puts into places, for young hands. A drop lands in the zone under it or the nearest within reach; a tap on a thing picks it up and a tap on a zone puts it there. Returns { at: { item: zone|null }, held, lifted, hover, item(id), zone(id), svg, pos(id, home), inZone(zone), move }: name a picture as it is picked up, by drag or by tap, with useEffect(() => { if (dnd.lifted) lumina.say(...); }, [dnd.lifted]); spread {...dnd.svg} on the <svg ref={svgRef}>, {...dnd.item('apple')} on each thing's <g> (drawn at dnd.pos('apple', home)), {...dnd.zone('basket')} on each zone's shape. Draw a held or picked thing a little bigger; never colour a zone by whether the thing belongs there.
 - useDraw({ svgRef }): finger drawing: { strokes, drawing, svg, path(stroke), clear, undo }; spread {...draw.svg} on the <svg ref={svgRef}> and draw each stroke as <path d={draw.path(s)} />. shapeOf(stroke) names it: { kind: 'dot'|'line'|'circle'|'square'|'triangle'|'zigzag'|'loop'|'scribble', dir: 'down'|'across'|'slant' (a line), closed, corners, box, center, from, to }. crossOf(s1, s2) is the crossing point of a down line and an across line, or null. encloses(stroke, {x, y}) tells whether a closed stroke goes round a point. Judge what was drawn with these in lumina.goal; never redraw the child's line as a perfect shape.
 - useDragDrop also takes onDrop(item, zone, point): the point where it was let go, for a thing placed anywhere along a line or on a floor.
 - settleStack(drops, groundY): blocks that stand or fall like real ones. drops is [{ id, x (middle), w, h, shape: 'box'|'ball'|'cone' }] in the order the child let them go; it returns where each ends up ({ id, x, y (bottom), w, h, shape, fell, on }) and .height, how high the standing stack reaches. A block lands on what is under it and falls off when its middle is not over what holds it, or when it is put on a ball or a cone. Draw a fallen block lying on its side on the floor.

@@ -11,7 +11,8 @@
  "polish": [
   "One idea: builders choose stuff by how it feels. A press shows hard or soft; a finger rubbed across shows rough or smooth, drawn as a bumpy or a flat line.",
   "The child tests, sees what really happens, and sorts by what they saw. The bench is honest for every thing: nothing says whether a box is right.",
-  "A tap says a thing's name or a box's name; every box has a picture of what it means."
+  "A tap says a thing's name or a box's name; every box has a picture of what it means.",
+  "12-30 judge: the carpet looked smooth, so the question is about bark; the press and the finger now touch the thing; the rub no longer draws the same mark as the Rough box."
  ],
  "serves": {
   "grades": [
@@ -128,11 +129,11 @@
      "window",
      "brick",
      "mat",
-     "rock"
+     "rope"
     ]
    },
    "ask": "Rub each one. Is it rough or smooth?",
-   "goal": "Brick and rock rough, window glass and foam mat smooth.",
+   "goal": "Brick and rope rough, window glass and foam mat smooth.",
    "proof": [
     {
      "do": "drag",
@@ -161,7 +162,7 @@
     },
     {
      "do": "drag",
-     "target": "#rock",
+     "target": "#rope",
      "to": "#rough"
     },
     {
@@ -197,7 +198,7 @@
     },
     {
      "do": "drag",
-     "target": "#rock",
+     "target": "#rope",
      "to": "#smooth"
     },
     {
@@ -215,25 +216,25 @@
      "rough"
     ],
     "things": [
-     "rug",
-     "door",
      "log",
+     "door",
+     "rock",
      "nut"
     ],
-    "say": "rug",
+    "say": "log",
     "wrong": [
      {
       "says": "smooth",
-      "because": "thinks soft things are always smooth"
+      "because": "thinks all wood is smooth, like a painted door"
      }
     ]
    },
-   "ask": "Carpet is soft. Is it smooth or rough? Rub it, then sort them all.",
-   "goal": "Carpet and log rough, door and steel bolt smooth.",
+   "ask": "The bark on a log: is it smooth or rough? Rub it, then sort them all.",
+   "goal": "Log and rock rough, door and steel nut smooth.",
    "proof": [
     {
      "do": "drag",
-     "target": "#rug",
+     "target": "#log",
      "to": "#bench"
     },
     {
@@ -243,7 +244,7 @@
     },
     {
      "do": "drag",
-     "target": "#rug",
+     "target": "#log",
      "to": "#rough"
     },
     {
@@ -253,7 +254,7 @@
     },
     {
      "do": "drag",
-     "target": "#log",
+     "target": "#rock",
      "to": "#rough"
     },
     {
@@ -269,7 +270,7 @@
    "miss": [
     {
      "do": "drag",
-     "target": "#rug",
+     "target": "#log",
      "to": "#bench"
     },
     {
@@ -279,7 +280,7 @@
     },
     {
      "do": "drag",
-     "target": "#rug",
+     "target": "#log",
      "to": "#smooth"
     },
     {
@@ -289,7 +290,7 @@
     },
     {
      "do": "drag",
-     "target": "#log",
+     "target": "#rock",
      "to": "#rough"
     },
     {

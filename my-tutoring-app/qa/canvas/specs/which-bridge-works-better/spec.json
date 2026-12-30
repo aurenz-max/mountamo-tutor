@@ -11,7 +11,8 @@
  "polish": [
   "One idea: the test, not the look, says which design works better. Both bridges get the same bricks, one at a time.",
   "Two materials, then two shapes of one paper, then a post that helps a weak bridge past a stronger one, then three designs.",
-  "The ribbon goes on by a tap and comes off by a tap."
+  "The ribbon goes on by a tap and comes off by a tap.",
+  "12-30 judge: the ribbon counts only when the winner has held as many bricks as broke the other; a brick count shows by each bridge; folds run the strong way."
  ],
  "serves": {
   "grades": [
@@ -35,7 +36,7 @@
      "wood"
     ]
    },
-   "ask": "Add bricks until one bridge breaks. Give the ribbon to the one that works better.",
+   "ask": "Put bricks on both until one bridge breaks. Give the ribbon to the better one.",
    "goal": "The wood bridge.",
    "proof": [
     {
@@ -99,7 +100,7 @@
      "paper"
     ]
    },
-   "ask": "Both are made of the same paper. Add bricks until one breaks. Which works better?",
+   "ask": "Same paper, two bridges. Put bricks on both until one breaks. Which works better?",
    "goal": "The folded paper bridge.",
    "proof": [
     {
@@ -157,7 +158,7 @@
      ]
     }
    },
-   "ask": "Cardboard, or cardboard with a post: which works better? Break one, then give the ribbon.",
+   "ask": "Cardboard, or cardboard with a post: which works better? Test both, then give the ribbon.",
    "goal": "Cardboard with a post.",
    "proof": [
     {

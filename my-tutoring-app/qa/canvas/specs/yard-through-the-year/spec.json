@@ -10,7 +10,8 @@
  "program": "../../programs/picture-sort.tsx",
  "polish": [
   "One idea: the same yard looks different in each season and people do different things there. The place is one tree in one yard, four times.",
-  "Both halves of the skill are in it: what the land does (new plants, blossom, falling leaves, acorns) and what people do (sledding, swimming, wearing gloves)."
+  "Both halves of the skill are in it: what the land does (new plants, blossom, falling leaves, acorns) and what people do (sledding, swimming, wearing gloves).",
+  "12-30 judge: sunflowers bloom into fall, so it is gone; the ask and the picture name no longer say the word fall."
  ],
  "serves": {
   "grades": [
@@ -192,7 +193,7 @@
     "wrong": [
      {
       "says": "winter",
-      "because": "thinks the leaves fall because it is already snowing"
+      "because": "thinks the leaves drop because it is already snowing"
      },
      {
       "says": "spring",
@@ -200,7 +201,7 @@
      }
     ]
    },
-   "ask": "When do the leaves fall: winter, spring, summer or fall? Then sort them all.",
+   "ask": "When do leaves turn orange and drop: winter, spring, summer or fall? Then sort them all.",
    "goal": "Snowman winter, blossom spring, sunglasses summer, falling leaves fall.",
    "proof": [
     {
@@ -267,14 +268,13 @@
     "things": [
      "chick",
      "sled",
-     "sunflower",
      "pumpkin",
      "swimsuit",
      "seedling"
     ]
    },
    "ask": "Put each picture in the season it belongs to.",
-   "goal": "Chick and little plant in spring, sled in winter, sunflower and swimsuit in summer, pumpkin in fall.",
+   "goal": "Chick and little plant in spring, sled in winter, swimsuit in summer, pumpkin in fall.",
    "proof": [
     {
      "do": "drag",
@@ -285,11 +285,6 @@
      "do": "drag",
      "target": "#sled",
      "to": "#winter"
-    },
-    {
-     "do": "drag",
-     "target": "#sunflower",
-     "to": "#summer"
     },
     {
      "do": "drag",
@@ -321,11 +316,6 @@
      "do": "drag",
      "target": "#sled",
      "to": "#winter"
-    },
-    {
-     "do": "drag",
-     "target": "#sunflower",
-     "to": "#fall"
     },
     {
      "do": "drag",

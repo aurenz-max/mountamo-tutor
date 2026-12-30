@@ -10,7 +10,8 @@
  "program": "../../programs/which-part.tsx",
  "polish": [
   "One idea: living things use their own parts and senses to get what they need. One animal, then two, then a plant, then two living things that need the same water and get it with different parts.",
-  "A tap says a picture's job or a part's name, so nothing has to be read."
+  "A tap says a picture's job or a part's name, so nothing has to be read.",
+  "12-30 judge: rabbits smell foxes too, so the fox is heard; the hop goes over a log, and only the rabbit has a place for legs; the owl grabs a mouse."
  ],
  "serves": {
   "grades": [
@@ -49,7 +50,7 @@
     ]
    },
    "ask": "The mouse is far away. What finds it: wings, claws or eyes? Give every part its job.",
-   "goal": "Mouse on eyes, fish on claws, nest on wings.",
+   "goal": "Mouse on eyes, fish on claws, cloud on wings.",
    "proof": [
     {
      "do": "drag",
@@ -105,10 +106,16 @@
      "treetop",
      "hop",
      "carrot"
+    ],
+    "parts": [
+     "rabbit.ears",
+     "rabbit.legs",
+     "rabbit.nose",
+     "giraffe.neck"
     ]
    },
    "ask": "How do they eat and stay safe? Give each picture to a part.",
-   "goal": "Fox on rabbit's ears, tracks on its legs, carrot on its nose, treetop on giraffe's neck.",
+   "goal": "Fox on rabbit's ears, log on its legs, carrot on its nose, treetop on giraffe's neck.",
    "proof": [
     {
      "do": "drag",
@@ -144,7 +151,7 @@
     {
      "do": "drag",
      "target": "#treetop",
-     "to": "#giraffe-legs"
+     "to": "#giraffe-neck"
     },
     {
      "do": "drag",
@@ -246,11 +253,11 @@
     "jobs": [
      "dark",
      "drink",
-     "grab"
+     "catch"
     ]
    },
    "ask": "Night is dark, and the pond is low. Which part helps with each thing?",
-   "goal": "Moon on owl's eyes, water on elephant's trunk, fish on owl's claws.",
+   "goal": "Moon on owl's eyes, water on elephant's trunk, mouse on owl's claws.",
    "proof": [
     {
      "do": "drag",
@@ -264,7 +271,7 @@
     },
     {
      "do": "drag",
-     "target": "#grab",
+     "target": "#catch",
      "to": "#owl-claws"
     },
     {
@@ -285,7 +292,7 @@
     },
     {
      "do": "drag",
-     "target": "#grab",
+     "target": "#catch",
      "to": "#owl-eyes"
     },
     {
