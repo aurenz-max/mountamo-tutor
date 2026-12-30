@@ -26,6 +26,8 @@ export const diSpokenPracticeCard = defineCard<SpokenPracticeMiss>({
     verb_tense: { ...SPOKEN, misses: ['other_form'] },
     joining_word: { ...SPOKEN, misses: ['other_form'] },
     how_word: { ...SPOKEN, misses: ['other_form'] },
+    who_did: { ...SPOKEN, misses: ['other_form'] },
+    whole_sentence: { ...SPOKEN, misses: ['other_form'] },
   },
   words: {
     job: 'answer each ask with a short word or phrase, or on explain items one idea in their own words',

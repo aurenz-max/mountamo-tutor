@@ -11,7 +11,7 @@
 import { Type, type Schema } from '../aiProvider/aiTypes';
 import { ai } from '../aiClient';
 import { mulberry32, tierPick } from '../wordSpace/pick';
-import { filledSentence, grammarSpace, type FrameItem, type GrammarFrame } from '../wordSpace/grammarSpaces';
+import { filledSentence, grammarSpace, type FrameItem, type FramePayload, type GrammarFrame } from '../wordSpace/grammarSpaces';
 import { clampGradeToK2 } from '../scopeContext';
 import {
   deriveResponseClass, HOW_TO_PLAY, type GrammarFrameMode, type GrammarModel, type SpokenPracticeItem,
@@ -46,6 +46,12 @@ export const MODE_FRAMES: Record<GrammarFrameMode, ReadonlyArray<{ frame: Gramma
   how_word: [
     { frame: 'how_fast', doc: 'quickly or slowly for how a pictured animal or thing moves' },
     { frame: 'how_loud', doc: 'loudly or quietly for how a pictured animal or thing sounds' },
+  ],
+  who_did: [
+    { frame: 'who_did_what', doc: 'who did the action and what they did, in a heard sentence (subject and action)' },
+  ],
+  whole_sentence: [
+    { frame: 'sentence_or_not', doc: 'whether heard words make a whole sentence (who plus what they do) or leave one out (fragments)' },
   ],
 };
 
@@ -87,18 +93,20 @@ const shuffle = <T,>(list: T[], rand: () => number): T[] => {
   return list;
 };
 
-function askFor(sentence: string, menu: readonly string[] | null, mode: GrammarFrameMode): string {
+function askFor(p: Pick<FramePayload, 'sentence' | 'question'>, menu: readonly string[] | null, mode: GrammarFrameMode): string {
+  if (mode === 'whole_sentence') return `Look at this picture, then listen to these words: "${p.sentence}" ${p.question}`;
+  if (p.question) return `Look at this picture, then listen. ${p.sentence} ${p.question}`;
   const tail = menu ? `What word fits: ${menu[0]} or ${menu[1]}?` : 'What word fits?';
   // The joining-word mode's answer is "and", so its opener cannot say "and".
   const opener = mode === 'joining_word' ? 'Look at this picture, then listen.' : 'Look at this picture and listen.';
-  return `${opener} ${sentence} ${tail}`;
+  return `${opener} ${p.sentence} ${tail}`;
 }
 
 function toItem(it: FrameItem, mode: GrammarFrameMode, id: string, menuSpoken: boolean, rand: () => number): SpokenPracticeItem {
   const p = it.payload;
   const menu = rand() < 0.5 ? [p.answer, p.wrong[0]] : [p.wrong[0], p.answer];
   const spoken = menuSpoken || p.menuAlways;
-  const ask = askFor(p.sentence, spoken ? menu : null, mode);
+  const ask = askFor(p, spoken ? menu : null, mode);
   return {
     id, targetId: `${p.frame}:${it.structure}:${it.words.join('+')}`,
     mode, action: mode, answerKind: 'voice',
@@ -107,7 +115,7 @@ function toItem(it: FrameItem, mode: GrammarFrameMode, id: string, menuSpoken: b
     stimulusText: p.pictureLabel, stimulusEmoji: p.emoji, stimulusCount: 0,
     ...(spoken ? { choices: menu } : {}),
     ask, howToPlay: HOW_TO_PLAY[mode],
-    expectedAnswer: p.answer, alternates: [], acceptRule: '',
+    expectedAnswer: p.answer, alternates: p.alsoAccept ?? [], acceptRule: '',
     signatureError: `The learner ${p.miss}.`,
     correctionBody: `${filledSentence(p, p.answer)} ${p.rule}`,
     grammar: { frame: p.frame, sentence: p.sentence, wrong: p.wrong, menu, miss: p.miss, ...(p.noun ? { noun: p.noun } : {}), models: [] },
@@ -162,7 +170,7 @@ export function buildGrammarFrameItems(
     const rot = <T,>(list: T[]) => list.length ? list[k % list.length] : undefined;
     // One solved sentence for each side of the contrast: the item's own group and the group of its likeliest wrong
     // form, each with other words, so the card shows the rule and never this item's answer in this sentence.
-    const contrast = all.find((it) => it.payload.answer === own.payload.wrong[0])?.payload.group
+    const contrast = all.find((it) => it.payload.answer === own.payload.wrong[0] && it.payload.group !== own.payload.group)?.payload.group
       ?? all.find((it) => it.payload.group !== own.payload.group)?.payload.group;
     const models: GrammarModel[] = [own.payload.group, contrast].flatMap((g) => {
       const m = rot(all.filter((it) => it.payload.group === g && free(it, own)).sort((a, b) => a.beta - b.beta).slice(0, 4));

@@ -22,6 +22,8 @@ describe('DI Spoken Practice mode definitions', () => {
       ['verb_tense', 3.0],
       ['joining_word', 2.5],
       ['how_word', 2.5],
+      ['who_did', 2.5],
+      ['whole_sentence', 2.5],
     ]);
     expect(Object.keys(DI_SPOKEN_PRACTICE_TYPE_DOCS)).toEqual(
       DI_SPOKEN_PRACTICE_CHALLENGE_TYPES,

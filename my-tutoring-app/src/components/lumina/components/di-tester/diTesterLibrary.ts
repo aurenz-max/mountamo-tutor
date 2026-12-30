@@ -154,6 +154,8 @@ export const DI_TESTER_PRESENTATION: Record<DiPrimitiveId, PrimitivePresentation
       verb_tense: { objective: 'Differentiate between present and past tense using regular -ed endings' },
       joining_word: { objective: 'Connect ideas using simple conjunctions (and, but) in guided storytelling' },
       how_word: { objective: 'Use basic adverbs (quickly, slowly, loudly) to modify actions through movement activities' },
+      who_did: { objective: 'Identify subject and action in spoken sentences through interactive games and songs' },
+      whole_sentence: { objective: 'Distinguish between complete sentences and fragments using picture-word prompts' },
     },
   },
   'di-worked-procedure': {

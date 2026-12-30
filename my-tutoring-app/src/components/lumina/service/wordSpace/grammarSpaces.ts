@@ -28,7 +28,8 @@ export type GrammarFrame =
   | 'he_she' | 'he_she_they' | 'possessive' | 'subject_object'
   | 'present_agreement' | 'be_ing'
   | 'past_regular' | 'past_irregular' | 'future_will'
-  | 'and_but' | 'how_fast' | 'how_loud';
+  | 'and_but' | 'how_fast' | 'how_loud'
+  | 'who_did_what' | 'sentence_or_not';
 
 export interface FramePayload {
   frame: GrammarFrame;
@@ -50,6 +51,10 @@ export interface FramePayload {
   rule: string;
   /** A person word the child might say back instead of a pronoun. */
   noun?: string;
+  /** Frames with no gap: the question said after the whole sentence ("Who chased?"), in place of "What word fits?". */
+  question?: string;
+  /** Other ways to say the answer ("the cat" for "cat"). */
+  alsoAccept?: string[];
 }
 
 export type FrameItem = WordSpaceItem<FramePayload>;
@@ -384,6 +389,96 @@ function howSpace(frame: 'how_fast' | 'how_loud', grade: string): FrameItem[] {
   });
 }
 
+// ── who did what (subject and action) ───────────────────────────────────────
+
+/**
+ * Who did what (LA004-02-A): a heard sentence where one animal does something to another ("The cat chased the dog."),
+ * then "Who chased?" (the doer) or "What did the cat do?" (the action). The likely miss is the other animal: the one
+ * the action was done to. Both animals are in the picture, in an order that does not follow the sentence. Both
+ * choices are in the sentence itself, so the whole menu is always said.
+ */
+const DID: ReadonlyArray<{ past: string; ing: string; beta: number }> = [
+  { past: 'chased', ing: 'chasing', beta: 0 }, { past: 'hugged', ing: 'hugging', beta: 0 },
+  { past: 'pushed', ing: 'pushing', beta: 0.1 }, { past: 'followed', ing: 'following', beta: 0.2 },
+  { past: 'licked', ing: 'licking', beta: 0.1 }, { past: 'pulled', ing: 'pulling', beta: 0.1 },
+  { past: 'tickled', ing: 'tickling', beta: 0.2 }, { past: 'helped', ing: 'helping', beta: 0.2 },
+  { past: 'bumped', ing: 'bumping', beta: 0.2 }, { past: 'found', ing: 'finding', beta: 0.3 },
+];
+const DOERS = ['cat', 'dog', 'frog', 'duck', 'bear', 'pig', 'cow', 'mouse', 'rabbit', 'fox', 'lion', 'hen', 'horse', 'sheep'];
+
+function whoDidSpace(grade: string): FrameItem[] {
+  const allowed = knownByForGrade(grade);
+  const pets = DOERS.map((w) => lexWord(w)).filter((x): x is LexWord => !!x?.emoji && allowed.has(x.knownBy));
+  return pets.flatMap((a) => pets.filter((b) => b.w !== a.w).flatMap((b) => DID
+    .filter((v) => hash(a.w + v.past + b.w) % 7 === 0)
+    .flatMap((v): FrameItem[] => {
+      const sentence = `The ${a.w} ${v.past} the ${b.w}.`;
+      const emoji = hash(a.w + b.w) % 2 ? `${a.emoji}${b.emoji}` : `${b.emoji}${a.emoji}`;
+      const base = { frame: 'who_did_what' as const, sentence, emoji, pictureLabel: 'two animals together', menuAlways: true };
+      const fam = (famBeta(a) + famBeta(b)) / 2;
+      return [
+        { beta: r2(v.beta + fam), structure: 'who', key: a.w, words: [`${a.w}>${v.past}>${b.w}`], payload: {
+          ...base, group: 'who', answer: a.w, wrong: [b.w], question: `Who ${v.past}?`, alsoAccept: [`the ${a.w}`],
+          miss: `names the ${b.w}, the one it was done to, not the one who did it`,
+          rule: `The ${a.w} did the ${v.ing}, so the ${a.w} is who.` } },
+        { beta: r2(0.4 + v.beta + fam), structure: 'did', key: v.past, words: [`${a.w}>${v.past}>${b.w}`], payload: {
+          ...base, group: 'did', answer: v.past, wrong: [b.w], question: `What did the ${a.w} do?`,
+          alsoAccept: [`${v.past} the ${b.w}`, `it ${v.past} the ${b.w}`],
+          miss: 'names an animal instead of the action',
+          rule: `${cap(v.past)} is what the ${a.w} did.` } },
+      ];
+    })));
+}
+
+// ── whole sentence or not (complete sentences and fragments) ────────────────
+
+/**
+ * Whole sentence or not (LA004-02-D): the tutor says a few words about the pictured animal and the child says yes or
+ * no. A whole sentence tells who and what they do; a fragment leaves one out ("The big dog." has no action; "Runs to
+ * the park." has no who). Easiest is the fragment with no action word at all.
+ */
+const TELLS: ReadonlyArray<{ w: string; does: string; tail: string; adj: string }> = [
+  { w: 'dog', does: 'runs', tail: 'to the park', adj: 'big' },
+  { w: 'cat', does: 'sleeps', tail: 'on the bed', adj: 'little' },
+  { w: 'bird', does: 'sings', tail: 'in the tree', adj: 'little' },
+  { w: 'frog', does: 'jumps', tail: 'into the pond', adj: 'green' },
+  { w: 'duck', does: 'swims', tail: 'in the lake', adj: 'yellow' },
+  { w: 'bear', does: 'eats', tail: 'the honey', adj: 'big' },
+  { w: 'pig', does: 'rolls', tail: 'in the mud', adj: 'pink' },
+  { w: 'horse', does: 'runs', tail: 'across the field', adj: 'brown' },
+  { w: 'fish', does: 'swims', tail: 'in the bowl', adj: 'orange' },
+  { w: 'cow', does: 'eats', tail: 'the grass', adj: 'big' },
+  { w: 'rabbit', does: 'hops', tail: 'over the log', adj: 'soft' },
+  { w: 'monkey', does: 'climbs', tail: 'up the tree', adj: 'funny' },
+  { w: 'bee', does: 'buzzes', tail: 'around the flower', adj: 'busy' },
+  { w: 'lion', does: 'roars', tail: 'at the zoo', adj: 'big' },
+];
+
+function wholeSentenceSpace(grade: string): FrameItem[] {
+  const allowed = knownByForGrade(grade);
+  return TELLS.flatMap((t): FrameItem[] => {
+    const lw = lexWord(t.w);
+    if (!lw?.emoji || !allowed.has(lw.knownBy)) return [];
+    const whole = `The ${t.w} ${t.does} ${t.tail}.`;
+    const base = { frame: 'sentence_or_not' as const, emoji: lw.emoji, pictureLabel: t.w, menuAlways: true,
+      question: 'Is that a whole sentence: yes or no?' };
+    const no = (structure: string, sentence: string, beta: number, lacks: string): FrameItem => ({
+      beta: r2(beta + famBeta(lw)), structure, key: 'no', words: [`${t.w}:${structure}`], payload: {
+        ...base, group: 'no', sentence, answer: 'no', wrong: ['yes'],
+        miss: 'says yes to words that leave out who or what they do',
+        rule: `It does not tell ${lacks}. "${whole}" is a whole sentence.` } });
+    return [
+      { beta: r2(0.2 + famBeta(lw)), structure: 'whole', key: 'yes', words: [`${t.w}:whole`], payload: {
+        ...base, group: 'yes', sentence: whole, answer: 'yes', wrong: ['no'],
+        miss: 'says no to a sentence that tells who and what they do',
+        rule: `It tells who, the ${t.w}, and what the ${t.w} does. That makes a whole sentence.` } },
+      no('no_action', `The ${t.adj} ${t.w}.`, 0, `what the ${t.w} does`),
+      no('no_action_place', `The ${t.w} ${t.tail.startsWith('the ') ? 'and ' + t.tail : t.tail}.`, 0.3, `what the ${t.w} does`),
+      no('no_who', `${cap(t.does)} ${t.tail}.`, 0.5, 'who does it'),
+    ];
+  });
+}
+
 /** Every item a frame allows at this grade. */
 export function grammarSpace(frame: GrammarFrame, grade: string): FrameItem[] {
   switch (frame) {
@@ -398,6 +493,8 @@ export function grammarSpace(frame: GrammarFrame, grade: string): FrameItem[] {
     case 'past_regular': case 'past_irregular': case 'future_will': return tenseSpace(grade, frame);
     case 'and_but': return andButSpace(grade);
     case 'how_fast': case 'how_loud': return howSpace(frame, grade);
+    case 'who_did_what': return whoDidSpace(grade);
+    case 'sentence_or_not': return wholeSentenceSpace(grade);
   }
 }
 
