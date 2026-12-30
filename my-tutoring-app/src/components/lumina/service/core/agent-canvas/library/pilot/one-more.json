@@ -1,0 +1,420 @@
+{
+ "id": "one-more",
+ "title": "Block Tower",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "count"
+  ],
+  "mechanism": "each next number is one more",
+  "summary": "The learner puts one more block on a tower or takes one off and says the new count, which shows that each next number name is one more."
+ },
+ "request": {
+  "topic": "One more and one less",
+  "grade": "kindergarten",
+  "objective": "Understand that each successive number name refers to a quantity that is one larger: put one more block on a tower (or take one off) and say the new count (K.CC.B.4c)."
+ },
+ "source": "// One more (K.CC.B.4c). A tower of blocks stands on a plate; loose blocks sit in a tray beside it. The child drags a\n// loose block onto the tower (it lands on top) or drags the top block off (it goes back to the tray). The rule: one\n// more is the next counting number, and one less is the number before. No count is printed: the child counts the\n// tower. The loose blocks are another colour, so the block the child added stays visible as the \"one more\".\n// Modes: `more` (put one on, say how many now), `less` (take one off, say how many now), `make` (build to a number the\n// tutor names, say how many were put on: the converse, where Check carries the rule because adding the named number\n// fails). Goal: the tower holds exactly start + 1 (or start - 1); adding several blocks fails.\nfunction Display({ params, lumina }) {\n  const n = Math.max(1, Number(params.start) || 3);\n  const mode = params.mode === 'less' ? 'less' : params.mode === 'make' ? 'make' : 'more';\n  const loose = Math.max(2, Number(params.loose) || 5);\n  const side = params.side === 'right' ? 'right' : 'left';\n  const COLOURS = { blue: '#38bdf8', green: '#4ade80', purple: '#a78bfa', red: '#f87171', teal: '#2dd4bf', orange: '#fb923c' };\n  const colourName = COLOURS[params.color] ? params.color : 'blue';\n  const towerFill = COLOURS[colourName];\n  const LOOSE_FILL = '#fbbf24';\n  const target = mode === 'less' ? n - 1 : n + 1;\n\n  const [tower, setTower] = useState(() => Array.from({ length: n }, (_, i) => 't' + i));\n  const [pile, setPile] = useState(() => Array.from({ length: loose }, (_, i) => 'p' + i));\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  useEffect(() => {\n    const key = mode === 'make' ? 1 : target;\n    const raw = mode === 'more'\n      ? [\n          { says: n, because: 'kept the old number and did not count on to the next one' },\n          { says: n + 2, because: 'started again from one and lost count, counting a block twice' },\n        ]\n      : mode === 'less'\n        ? [\n            { says: n, because: 'kept the old number' },\n            { says: n + 1, because: 'said the next number up: one more, not one less' },\n          ]\n        : [{ says: target, because: 'put on as many blocks as the number asked for, not counting on from the blocks already there' }];\n    lumina.answer(key, raw.filter((m, i, all) => m.says > 0 && m.says !== key && all.findIndex(x => x.says === m.says) === i));\n  }, []);\n\n  useEffect(() => {\n    const putOn = tower.filter(k => k[0] === 'p').length;\n    const takenOff = n - tower.filter(k => k[0] === 't').length;\n    lumina.goal(tower.length === target);\n    lumina.scene({\n      towerBlocksAtStart: n,\n      towerColour: colourName,\n      looseBlocks: 'yellow, in a tray on the ' + (side === 'left' ? 'right' : 'left'),\n      yellowBlocksPutOnTheTower: putOn,\n      towerBlocksTakenOff: takenOff,\n    });\n  }, [tower, pile]);\n\n  // Layout: the stage is sized for the starting tower and two blocks of headroom; a taller tower squeezes its blocks\n  // to fit (the same for every overbuild, so it says nothing about the goal).\n  const S0 = Math.min(46, Math.floor(440 / (n + 2)));\n  const GROUND = Math.max(230, 40 + (n + 2) * S0 + 10);\n  const S = Math.min(S0, Math.floor((GROUND - 24) / Math.max(1, tower.length)));\n  const BW = 66, CUBE = 50;\n  const VW = 680, VH = GROUND + 46;\n  const TX = side === 'left' ? 210 : 470;\n  const PX = side === 'left' ? 470 : 210;\n  const TRAY = { x: PX - 105, y: GROUND - 146, w: 210, h: 146 };\n  const pileAt = i => ({ x: PX - 62 + (i % 3) * 62, y: GROUND - 42 - Math.floor(i / 3) * 62 });\n\n  const fillOf = k => (k[0] === 'p' ? LOOSE_FILL : towerFill);\n  // A block goes on when it is let go on top of the tower, and off when it is put in the tray. Let go anywhere else,\n  // it goes back where it came from.\n  const topY = GROUND - tower.length * S;\n  const onTop = p => Math.abs(p.x - TX) < 75 && p.y > topY - 90 && p.y < topY + 2 * S;\n  const inTray = p => p.x > TRAY.x - 20 && p.x < TRAY.x + TRAY.w + 20 && p.y > TRAY.y - 40 && p.y < GROUND + 30;\n\n  const grab = (key, from, e) => {\n    if (svgRef.current) svgRef.current.setPointerCapture(e.pointerId);\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ key, from, x: p.x, y: p.y });\n  };\n  const move = e => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e);\n    setDrag({ ...drag, x: p.x, y: p.y });\n  };\n  const drop = e => {\n    if (!drag) return;\n    const p = svgPoint(svgRef.current, e), d = drag;\n    setDrag(null);\n    if (d.from === 'pile' && onTop(p)) {\n      setPile(ps => ps.filter(k => k !== d.key));\n      setTower(t => (t.includes(d.key) ? t : [...t, d.key]));\n    } else if (d.from === 'tower' && inTray(p)) {\n      setTower(t => t.filter(k => k !== d.key));\n      setPile(ps => (ps.includes(d.key) ? ps : [...ps, d.key]));\n    }\n  };\n\n  const shown = tower.filter(k => !(drag && drag.key === k));\n  const topKey = tower.length ? tower[tower.length - 1] : null;\n\n  const towerBlock = (k, i) => {\n    const y = GROUND - (i + 1) * S, isTop = k === topKey;\n    const block = <rect x={TX - BW / 2} y={y} width={BW} height={S} rx=\"5\" fill={fillOf(k)} stroke=\"#f8fafc\" strokeOpacity=\"0.55\" strokeWidth=\"1.5\" />;\n    if (!isTop) return <g key={k}>{block}</g>;\n    return (\n      <g key={k} id=\"tower-top\" onPointerDown={e => grab(k, 'tower', e)} style={{ cursor: 'grab', touchAction: 'none' }}>\n        <rect x={TX - 50} y={y - Math.max(0, 48 - S)} width=\"100\" height={Math.max(48, S)} fill=\"transparent\" />\n        {block}\n      </g>\n    );\n  };\n\n  const pileBlock = (k, i) => {\n    const c = pileAt(i);\n    return (\n      <g key={k} id={'cube-' + k} onPointerDown={e => grab(k, 'pile', e)} style={{ cursor: 'grab', touchAction: 'none' }}>\n        <rect x={c.x - CUBE / 2} y={c.y - CUBE / 2} width={CUBE} height={CUBE} rx=\"7\" fill={fillOf(k)} stroke=\"#f8fafc\" strokeOpacity=\"0.55\" strokeWidth=\"1.5\" />\n      </g>\n    );\n  };\n\n  return (\n    <Panel title=\"Block Tower\" caption=\"Drag a block onto the tower, or drag the top block off.\">\n      <svg ref={svgRef} viewBox={`0 0 ${VW} ${VH}`} onPointerMove={move} onPointerUp={drop} onPointerCancel={drop}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={VW} height={VH} fill=\"#0f172a\" /><Art.Defs />\n        <rect id=\"pile\" x={TRAY.x} y={TRAY.y} width={TRAY.w} height={TRAY.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <line x1=\"20\" y1={GROUND + 14} x2={VW - 20} y2={GROUND + 14} stroke=\"#64748b\" strokeWidth=\"3\" />\n        <rect x={TX - 62} y={GROUND} width=\"124\" height=\"14\" rx=\"5\" fill={Art.fill.metal} stroke=\"#cbd5e1\" strokeWidth=\"1\" />\n        {shown.map((k, i) => towerBlock(k, i))}\n        {pile.map((k, i) => (drag && drag.key === k ? null : pileBlock(k, i)))}\n        {drag && drag.x !== undefined && (\n          <rect x={drag.x - BW / 2} y={drag.y - Math.max(S, 40) / 2} width={drag.from === 'tower' ? BW : CUBE} height={drag.from === 'tower' ? S : CUBE}\n            rx=\"6\" fill={fillOf(drag.key)} stroke=\"#e2e8f0\" strokeWidth=\"2\" pointerEvents=\"none\" />\n        )}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "mode": "more",
+    "start": 3,
+    "loose": 5,
+    "side": "left",
+    "color": "blue"
+   },
+   "ask": "Put one more block on the tower. How many blocks are in the tower now?",
+   "goal": "The tower has 4 blocks: 3 and one more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p1",
+     "to": "#tower-top"
+    }
+   ],
+   "scene": {
+    "towerBlocksAtStart": 3,
+    "towerColour": "blue",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 0,
+    "towerBlocksTakenOff": 0
+   },
+   "proofScene": {
+    "towerBlocksAtStart": 3,
+    "towerColour": "blue",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 1,
+    "towerBlocksTakenOff": 0
+   },
+   "missScene": {
+    "towerBlocksAtStart": 3,
+    "towerColour": "blue",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 2,
+    "towerBlocksTakenOff": 0
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 3,
+      "because": "kept the old number and did not count on to the next one"
+     },
+     {
+      "says": 5,
+      "because": "started again from one and lost count, counting a block twice"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "more",
+    "start": 9,
+    "loose": 4,
+    "side": "right",
+    "color": "green"
+   },
+   "ask": "Here is a taller tower. Put one more block on it. How many blocks now?",
+   "goal": "The tower has 10 blocks: 9 and one more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p1",
+     "to": "#tower-top"
+    }
+   ],
+   "scene": {
+    "towerBlocksAtStart": 9,
+    "towerColour": "green",
+    "looseBlocks": "yellow, in a tray on the left",
+    "yellowBlocksPutOnTheTower": 0,
+    "towerBlocksTakenOff": 0
+   },
+   "proofScene": {
+    "towerBlocksAtStart": 9,
+    "towerColour": "green",
+    "looseBlocks": "yellow, in a tray on the left",
+    "yellowBlocksPutOnTheTower": 1,
+    "towerBlocksTakenOff": 0
+   },
+   "missScene": {
+    "towerBlocksAtStart": 9,
+    "towerColour": "green",
+    "looseBlocks": "yellow, in a tray on the left",
+    "yellowBlocksPutOnTheTower": 2,
+    "towerBlocksTakenOff": 0
+   },
+   "spoken": {
+    "answer": 10,
+    "misrules": [
+     {
+      "says": 9,
+      "because": "kept the old number and did not count on to the next one"
+     },
+     {
+      "says": 11,
+      "because": "started again from one and lost count, counting a block twice"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "more",
+    "start": 6,
+    "loose": 5,
+    "side": "left",
+    "color": "purple"
+   },
+   "ask": "Put one more block on this tower. How many blocks are there now?",
+   "goal": "The tower has 7 blocks: 6 and one more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#tower-top",
+     "to": "#pile"
+    }
+   ],
+   "scene": {
+    "towerBlocksAtStart": 6,
+    "towerColour": "purple",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 0,
+    "towerBlocksTakenOff": 0
+   },
+   "proofScene": {
+    "towerBlocksAtStart": 6,
+    "towerColour": "purple",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 1,
+    "towerBlocksTakenOff": 0
+   },
+   "missScene": {
+    "towerBlocksAtStart": 6,
+    "towerColour": "purple",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 0,
+    "towerBlocksTakenOff": 0
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "kept the old number and did not count on to the next one"
+     },
+     {
+      "says": 8,
+      "because": "started again from one and lost count, counting a block twice"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "less",
+    "start": 7,
+    "loose": 5,
+    "side": "left",
+    "color": "purple"
+   },
+   "ask": "Now take a block off the top. How many blocks are in the tower now?",
+   "goal": "The tower has 6 blocks: one less than 7.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tower-top",
+     "to": "#pile"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "scene": {
+    "towerBlocksAtStart": 7,
+    "towerColour": "purple",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 0,
+    "towerBlocksTakenOff": 0
+   },
+   "proofScene": {
+    "towerBlocksAtStart": 7,
+    "towerColour": "purple",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 0,
+    "towerBlocksTakenOff": 1
+   },
+   "missScene": {
+    "towerBlocksAtStart": 7,
+    "towerColour": "purple",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 1,
+    "towerBlocksTakenOff": 0
+   },
+   "spoken": {
+    "answer": 6,
+    "misrules": [
+     {
+      "says": 7,
+      "because": "kept the old number"
+     },
+     {
+      "says": 8,
+      "because": "said the next number up: one more, not one less"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "make",
+    "start": 5,
+    "loose": 6,
+    "side": "right",
+    "color": "orange"
+   },
+   "ask": "Make the tower six blocks tall. How many blocks did you put on?",
+   "goal": "The tower has 6 blocks: one yellow block was put on the 5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p1",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p2",
+     "to": "#tower-top",
+     "shot": "three-on"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p3",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p4",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p5",
+     "to": "#tower-top"
+    }
+   ],
+   "scene": {
+    "towerBlocksAtStart": 5,
+    "towerColour": "orange",
+    "looseBlocks": "yellow, in a tray on the left",
+    "yellowBlocksPutOnTheTower": 0,
+    "towerBlocksTakenOff": 0
+   },
+   "proofScene": {
+    "towerBlocksAtStart": 5,
+    "towerColour": "orange",
+    "looseBlocks": "yellow, in a tray on the left",
+    "yellowBlocksPutOnTheTower": 1,
+    "towerBlocksTakenOff": 0
+   },
+   "missScene": {
+    "towerBlocksAtStart": 5,
+    "towerColour": "orange",
+    "looseBlocks": "yellow, in a tray on the left",
+    "yellowBlocksPutOnTheTower": 6,
+    "towerBlocksTakenOff": 0
+   },
+   "spoken": {
+    "answer": 1,
+    "misrules": [
+     {
+      "says": 6,
+      "because": "put on as many blocks as the number asked for, not counting on from the blocks already there"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "mode": "more",
+    "start": 10,
+    "loose": 4,
+    "side": "left",
+    "color": "red"
+   },
+   "ask": "This is a big tower. Put one more block on it. How many blocks is it now?",
+   "goal": "The tower has 11 blocks: 10 and one more.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cube-p0",
+     "to": "#tower-top"
+    },
+    {
+     "do": "drag",
+     "target": "#cube-p1",
+     "to": "#tower-top"
+    }
+   ],
+   "scene": {
+    "towerBlocksAtStart": 10,
+    "towerColour": "red",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 0,
+    "towerBlocksTakenOff": 0
+   },
+   "proofScene": {
+    "towerBlocksAtStart": 10,
+    "towerColour": "red",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 1,
+    "towerBlocksTakenOff": 0
+   },
+   "missScene": {
+    "towerBlocksAtStart": 10,
+    "towerColour": "red",
+    "looseBlocks": "yellow, in a tray on the right",
+    "yellowBlocksPutOnTheTower": 2,
+    "towerBlocksTakenOff": 0
+   },
+   "spoken": {
+    "answer": 11,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "kept the old number and did not count on to the next one"
+     },
+     {
+      "says": 12,
+      "because": "started again from one and lost count, counting a block twice"
+     }
+    ]
+   }
+  }
+ ]
+}

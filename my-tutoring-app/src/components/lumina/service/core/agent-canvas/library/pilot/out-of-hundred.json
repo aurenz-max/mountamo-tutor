@@ -1,0 +1,466 @@
+{
+ "id": "out-of-hundred",
+ "title": "Percent Grid",
+ "serves": {
+  "grades": [
+   "6"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "count"
+  ],
+  "mechanism": "percent as a rate per hundred",
+  "summary": "The learner shades a hundred grid whose whole is worth an amount and says the amount shaded, which shows finding a percent of a quantity as a rate per 100."
+ },
+ "request": {
+  "topic": "Percent of a quantity",
+  "grade": "grade 6",
+  "objective": "Find a percent of a quantity as a rate per 100: shade a hundred grid whose whole is worth a given amount and say the amount shaded (6.RP.A.3c)."
+ },
+ "source": "// A percent is that many out of each hundred of the whole (6.RP.A.3c). A hundred grid is one whole, and the whole is\n// worth a printed amount (a brace over the grid: \"whole = 80\"). A card shows a percent to shade (or, on the inverse\n// problem, an amount to shade). The child shades squares by tapping or dragging: a tap fills every square up to that one,\n// column by column, so the child works in squares and columns of ten. The child says the amount shaded (or the percent).\n// Nothing prints the amount shaded, a count of squares, or the value of one square or one column.\nfunction Display({ params, lumina }) {\n  const whole = Number(params.whole ?? 80);\n  const grids = Math.max(1, Math.min(2, Number(params.grids ?? 1)));\n  const amountMode = params.amount !== undefined && params.amount !== null;\n  const percent = Number(params.percent ?? 50);\n  const amount = Number(params.amount ?? 0);\n  const squaresWanted = amountMode ? Math.round(amount * 100 / whole) : percent;\n  const card = amountMode ? String(amount) : percent + '%';\n  const max = grids * 100;\n\n  const [count, setCount] = useState(0); // squares shaded, filled in order: grid, column, row\n  const painting = useRef(false);\n\n  useEffect(() => {\n    let key, cands;\n    if (amountMode) {\n      key = squaresWanted;\n      cands = [\n        { says: amount, because: 'took the amount as the percent, not as that many out of each hundred of the whole' },\n      ];\n    } else {\n      key = percent * whole / 100;\n      cands = [\n        { says: percent, because: 'took the percent as the amount, not as that many out of each hundred of the whole' },\n        percent > 100 ? { says: whole, because: 'stopped at one whole: thought a percent cannot be more than the whole' } : null,\n        percent > 100 ? { says: (percent - 100) * whole / 100, because: 'counted only the part past the first whole' } : null,\n      ];\n    }\n    const misrules = cands.filter((c, i, all) => c && c.says !== key && all.findIndex(x => x && x.says === c.says) === i).slice(0, 3);\n    lumina.answer(key, misrules);\n  }, []);\n\n  useEffect(() => {\n    lumina.goal(count === squaresWanted);\n    const inGrid = Array.from({ length: grids }, (_, g) => Math.max(0, Math.min(100, count - g * 100)));\n    lumina.scene({\n      card: card, cardIs: amountMode ? 'an amount to shade' : 'a percent to shade',\n      grids: grids, squaresInEachGrid: 100, eachGridIsOneWholeWorth: whole,\n      shadedSquaresInEachGrid: inGrid,\n      fullColumnsInEachGrid: inGrid.map(n => Math.floor(n / 10)),\n    });\n  }, [count]);\n\n  const tapTo = idx => setCount(c => (c === idx + 1 ? idx : idx + 1));\n  const paintTo = idx => setCount(idx + 1);\n\n  const W = 680;\n  const one = grids === 1;\n  const CELL = one ? 46 : 32;\n  const S = CELL * 10;\n  const PY = one ? 58 : 136;\n  const H = PY + S + (one ? 8 : 22);\n  const gx = g => (one ? 212 : 10 + g * (S + 12));\n\n  const brace = g => {\n    const x = gx(g), y = PY - 14;\n    return (\n      <g key={'brace' + g} pointerEvents=\"none\">\n        <path d={`M ${x + 2} ${y + 8} L ${x + 2} ${y} L ${x + S - 2} ${y} L ${x + S - 2} ${y + 8}`} stroke=\"#94a3b8\" strokeWidth=\"2.5\" fill=\"none\" />\n        <rect x={x + S / 2 - 78} y={y - 34} width=\"156\" height=\"34\" rx=\"8\" fill=\"#0f172a\" />\n        <text x={x + S / 2} y={y - 10} textAnchor=\"middle\" fontSize=\"22\" fontWeight=\"600\" fill=\"#e2e8f0\">{'whole = ' + whole}</text>\n      </g>\n    );\n  };\n\n  const grid = g => {\n    const x = gx(g);\n    return (\n      <g key={'grid' + g}>\n        {Array.from({ length: 100 }, (_, k) => {\n          const c = Math.floor(k / 10), r = k % 10, idx = g * 100 + k, on = idx < count;\n          return (\n            <rect key={k} id={`cell-${g}-${c}-${r}`} x={x + c * CELL} y={PY + r * CELL} width={CELL} height={CELL}\n              fill={on ? '#22d3ee' : '#1e293b'} stroke=\"#475569\" strokeWidth=\"1\"\n              onPointerDown={e => { e.currentTarget.releasePointerCapture && e.currentTarget.releasePointerCapture(e.pointerId); painting.current = true; tapTo(idx); }}\n              onPointerEnter={e => { if (painting.current && e.buttons) paintTo(idx); }}\n              style={{ cursor: 'pointer' }} />\n          );\n        })}\n        {Array.from({ length: 9 }, (_, c) => (\n          <line key={'cl' + c} x1={x + (c + 1) * CELL} y1={PY} x2={x + (c + 1) * CELL} y2={PY + S} stroke=\"#64748b\" strokeWidth=\"1.5\" pointerEvents=\"none\" />\n        ))}\n        <rect x={x} y={PY} width={S} height={S} fill=\"none\" stroke=\"#cbd5e1\" strokeWidth=\"3\" pointerEvents=\"none\" />\n      </g>\n    );\n  };\n\n  const cardLabel = amountMode ? 'shade squares worth' : 'shade';\n  const cardBox = one\n    ? { x: 20, y: PY + 40, w: 170, h: 110 }\n    : { x: W / 2 - 85, y: 8, w: 170, h: 74 };\n\n  return (\n    <Panel title=\"Percent Grid\" caption=\"Tap a square to shade up to it, or drag across the squares. Tap the last shaded square to take it back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} onPointerUp={() => { painting.current = false; }} onPointerLeave={() => { painting.current = false; }}\n        style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" />\n        <rect x={cardBox.x} y={cardBox.y} width={cardBox.w} height={cardBox.h} rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {one && <text x={cardBox.x + cardBox.w / 2} y={cardBox.y + 30} textAnchor=\"middle\" fontSize={amountMode ? 15 : 18} fill=\"#cbd5e1\">{cardLabel}</text>}\n        <text x={cardBox.x + cardBox.w / 2} y={cardBox.y + (one ? 84 : 52)} textAnchor=\"middle\" fontSize={one ? 44 : 36} fontWeight=\"700\" fill=\"#e2e8f0\">{card}</text>\n        {!one && <text x={cardBox.x - 14} y={cardBox.y + 46} textAnchor=\"end\" fontSize=\"18\" fill=\"#cbd5e1\">{cardLabel}</text>}\n        {Array.from({ length: grids }, (_, g) => brace(g))}\n        {Array.from({ length: grids }, (_, g) => grid(g))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "percent": 50,
+    "whole": 80
+   },
+   "ask": "Shade the percent on the card. What amount of the whole did you shade?",
+   "goal": "50 of the 100 squares are shaded; the whole is worth 80, so the amount shaded is 40.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-1-9"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-4-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-3-9"
+    }
+   ],
+   "scene": {
+    "card": "50%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 80,
+    "shadedSquaresInEachGrid": [
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0
+    ]
+   },
+   "proofScene": {
+    "card": "50%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 80,
+    "shadedSquaresInEachGrid": [
+     50
+    ],
+    "fullColumnsInEachGrid": [
+     5
+    ]
+   },
+   "missScene": {
+    "card": "50%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 80,
+    "shadedSquaresInEachGrid": [
+     40
+    ],
+    "fullColumnsInEachGrid": [
+     4
+    ]
+   },
+   "spoken": {
+    "answer": 40,
+    "misrules": [
+     {
+      "says": 50,
+      "because": "took the percent as the amount, not as that many out of each hundred of the whole"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "percent": 20,
+    "whole": 100
+   },
+   "ask": "Shade the percent on the card. What amount is shaded?",
+   "goal": "20 of the 100 squares are shaded; the whole is worth 100, so the amount is 20 (the misrule agrees here).",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-9"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-1"
+    }
+   ],
+   "scene": {
+    "card": "20%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 100,
+    "shadedSquaresInEachGrid": [
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0
+    ]
+   },
+   "proofScene": {
+    "card": "20%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 100,
+    "shadedSquaresInEachGrid": [
+     20
+    ],
+    "fullColumnsInEachGrid": [
+     2
+    ]
+   },
+   "missScene": {
+    "card": "20%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 100,
+    "shadedSquaresInEachGrid": [
+     2
+    ],
+    "fullColumnsInEachGrid": [
+     0
+    ]
+   },
+   "spoken": {
+    "answer": 20
+   }
+  },
+  {
+   "params": {
+    "percent": 20,
+    "whole": 50
+   },
+   "ask": "Shade the percent on the card. What amount is that now?",
+   "goal": "20 of the 100 squares are shaded; the whole is worth 50, so the amount is 10.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-1-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-9"
+    }
+   ],
+   "scene": {
+    "card": "20%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 50,
+    "shadedSquaresInEachGrid": [
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0
+    ]
+   },
+   "proofScene": {
+    "card": "20%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 50,
+    "shadedSquaresInEachGrid": [
+     20
+    ],
+    "fullColumnsInEachGrid": [
+     2
+    ]
+   },
+   "missScene": {
+    "card": "20%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 50,
+    "shadedSquaresInEachGrid": [
+     10
+    ],
+    "fullColumnsInEachGrid": [
+     1
+    ]
+   },
+   "spoken": {
+    "answer": 10,
+    "misrules": [
+     {
+      "says": 20,
+      "because": "took the percent as the amount, not as that many out of each hundred of the whole"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "percent": 10,
+    "whole": 30
+   },
+   "ask": "Shade the percent on the card. What amount of the whole is that?",
+   "goal": "10 of the 100 squares are shaded; the whole is worth 30, so the amount is 3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-4"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-0-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-2"
+    }
+   ],
+   "scene": {
+    "card": "10%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 30,
+    "shadedSquaresInEachGrid": [
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0
+    ]
+   },
+   "proofScene": {
+    "card": "10%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 30,
+    "shadedSquaresInEachGrid": [
+     10
+    ],
+    "fullColumnsInEachGrid": [
+     1
+    ]
+   },
+   "missScene": {
+    "card": "10%",
+    "cardIs": "a percent to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 30,
+    "shadedSquaresInEachGrid": [
+     3
+    ],
+    "fullColumnsInEachGrid": [
+     0
+    ]
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "took the percent as the amount, not as that many out of each hundred of the whole"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "amount": 10,
+    "whole": 40
+   },
+   "ask": "Shade the amount on the card. What percent of the whole is shaded?",
+   "goal": "25 of the 100 squares are shaded: 10 of a whole worth 40 is 25 out of each hundred.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-1-9"
+    },
+    {
+     "do": "click",
+     "target": "#cell-0-2-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-0-9"
+    }
+   ],
+   "scene": {
+    "card": "10",
+    "cardIs": "an amount to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 40,
+    "shadedSquaresInEachGrid": [
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0
+    ]
+   },
+   "proofScene": {
+    "card": "10",
+    "cardIs": "an amount to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 40,
+    "shadedSquaresInEachGrid": [
+     25
+    ],
+    "fullColumnsInEachGrid": [
+     2
+    ]
+   },
+   "missScene": {
+    "card": "10",
+    "cardIs": "an amount to shade",
+    "grids": 1,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 40,
+    "shadedSquaresInEachGrid": [
+     10
+    ],
+    "fullColumnsInEachGrid": [
+     1
+    ]
+   },
+   "spoken": {
+    "answer": 25,
+    "misrules": [
+     {
+      "says": 10,
+      "because": "took the amount as the percent, not as that many out of each hundred of the whole"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "percent": 150,
+    "whole": 20,
+    "grids": 2
+   },
+   "ask": "Each grid is one whole. Shade the percent on the card. What amount is shaded in all?",
+   "goal": "150 squares are shaded: one full grid and 50 squares of the next; each whole is worth 20, so the amount is 30.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-0-9-9",
+     "shot": "whole"
+    },
+    {
+     "do": "click",
+     "target": "#cell-1-4-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-0-9-9"
+    }
+   ],
+   "scene": {
+    "card": "150%",
+    "cardIs": "a percent to shade",
+    "grids": 2,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 20,
+    "shadedSquaresInEachGrid": [
+     0,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     0,
+     0
+    ]
+   },
+   "proofScene": {
+    "card": "150%",
+    "cardIs": "a percent to shade",
+    "grids": 2,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 20,
+    "shadedSquaresInEachGrid": [
+     100,
+     50
+    ],
+    "fullColumnsInEachGrid": [
+     10,
+     5
+    ]
+   },
+   "missScene": {
+    "card": "150%",
+    "cardIs": "a percent to shade",
+    "grids": 2,
+    "squaresInEachGrid": 100,
+    "eachGridIsOneWholeWorth": 20,
+    "shadedSquaresInEachGrid": [
+     100,
+     0
+    ],
+    "fullColumnsInEachGrid": [
+     10,
+     0
+    ]
+   },
+   "spoken": {
+    "answer": 30,
+    "misrules": [
+     {
+      "says": 150,
+      "because": "took the percent as the amount, not as that many out of each hundred of the whole"
+     },
+     {
+      "says": 20,
+      "because": "stopped at one whole: thought a percent cannot be more than the whole"
+     },
+     {
+      "says": 10,
+      "because": "counted only the part past the first whole"
+     }
+    ]
+   }
+  }
+ ]
+}

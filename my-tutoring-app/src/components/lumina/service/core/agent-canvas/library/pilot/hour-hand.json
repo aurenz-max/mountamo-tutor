@@ -1,0 +1,614 @@
+{
+ "id": "hour-hand",
+ "title": "Turn the Clock",
+ "serves": {
+  "grades": [
+   "1"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "the hour is the number the short hand passed",
+  "summary": "The learner turns the long hand of a clock and watches the short hand move with it, then names the hour by the number the short hand has passed, which shows telling time to the hour."
+ },
+ "request": {
+  "topic": "Telling time to the hour and half hour on an analog clock",
+  "grade": "grade 1",
+  "objective": "Tell the hour on an analog clock by the number the short hand has passed, not the number it is nearest, while turning the long hand and watching the short hand move with it (1.MD.B.3)."
+ },
+ "source": "// Hour hand (1.MD.B.3). A clock face with numbers, ticks and two hands, and no digital readout. The child turns the\n// long hand (drag its knob, or tap an arrow for five minutes) and the short hand creeps along with it. The ask names a\n// place for the long hand, never the hour. The rule: the hour is the number the short hand has passed, not the number\n// it is nearest. Say and show: the hour is one sayable number; Check judges that the clock shows the target time.\n// Transfer (`oldClock`): an old clock beside the child's has lost its long hand; the child sets their own clock to the\n// same time (within five minutes) by turning the long hand until the short hands agree, then names the hour.\nfunction Display({ params, lumina }) {\n  const parse = (s, d) => {\n    const m = /^(\\d{1,2}):(\\d{2})$/.exec(String(s ?? ''));\n    return m ? (Number(m[1]) % 12) * 60 + Number(m[2]) : d;\n  };\n  const start = parse(params.start, 240), target = parse(params.target, 270);\n  const oldClock = params.oldClock === true || params.oldClock === 'true';\n  // How many minutes before the old clock's time still match it (the short hand past the hour, not yet at the next).\n  const early = Number.isFinite(Number(params.early)) ? Number(params.early) : 5;\n  const DAY = 720, mod = (v, n) => ((v % n) + n) % n;\n\n  const [total, setTotal] = useState(start);\n  const [held, setHeld] = useState(false);\n  const last = useRef(0);\n  const svgRef = useRef(null);\n\n  const hourName = (h) => (h === 0 ? 12 : h);\n  const passed = (t) => hourName(Math.floor(mod(t, DAY) / 60));\n\n  useEffect(() => {\n    const key = passed(target), min = mod(target, 60);\n    const nearest = hourName(mod(Math.round(mod(target, DAY) / 60), 12));\n    const misrules = [\n      { says: nearest, because: 'named the number the short hand is nearest or heading to, not the one it has passed' },\n      !oldClock && min % 5 === 0 ? { says: min === 0 ? 12 : min / 5, because: 'read the number the long hand points to' } : null,\n      min > 0 && min < 30 ? { says: hourName(mod(key - 1, 12)), because: 'took the number before the one the short hand has just passed' } : null,\n    ].filter((m, i, all) => m && m.says !== key && all.findIndex(x => x && x.says === m.says) === i).slice(0, 3);\n    lumina.answer(key, misrules);\n  }, []);\n\n  const shown = Math.round(total);\n  useEffect(() => {\n    const delta = mod(shown - target + DAY / 2, DAY) - DAY / 2;\n    lumina.goal(!held && (oldClock ? delta >= -early && delta <= 5 : delta === 0));\n    const handFacts = (t) => {\n      const min = mod(t, 60), h = Math.floor(mod(t, DAY) / 60);\n      return min === 0 ? { shortHandOn: hourName(h) } : { shortHandBetween: [hourName(h), hourName(mod(h + 1, 12))] };\n    };\n    const min = mod(shown, 60);\n    lumina.scene({\n      yourClockLongHandPointsAt: min % 5 === 0 ? (min === 0 ? 12 : min / 5) : 'between two numbers',\n      yourClock: handFacts(shown),\n      ...(oldClock ? { oldClockHasLongHand: false, oldClock: handFacts(target) } : {}),\n      digitalReadout: false,\n    });\n  }, [shown, held]);\n\n  // Layout: one clock in the middle, or the child's clock on the left and the old clock on the right.\n  const C = oldClock ? { x: 210, y: 200, r: 145 } : { x: 340, y: 200, r: 150 };\n  const O = { x: 520, y: 200, r: 120 };\n  const polar = (c, minutes, len) => {\n    const a = (minutes / 60) * 2 * Math.PI;\n    return { x: c.x + Math.sin(a) * len, y: c.y - Math.cos(a) * len };\n  };\n  const angleMin = (p) => {\n    const a = Math.atan2(p.x - C.x, -(p.y - C.y));\n    return mod((a * 180) / Math.PI, 360) / 6;\n  };\n\n  const down = (e) => {\n    e.currentTarget.setPointerCapture(e.pointerId);\n    last.current = angleMin(svgPoint(svgRef.current, e));\n    setHeld(true);\n  };\n  const move = (e) => {\n    if (!held) return;\n    const m = angleMin(svgPoint(svgRef.current, e));\n    let d = m - last.current;\n    if (d > 30) d -= 60;\n    if (d <= -30) d += 60;\n    last.current = m;\n    setTotal((t) => t + d);\n  };\n  const up = () => {\n    if (!held) return;\n    setHeld(false);\n    setTotal((t) => Math.round(t / 5) * 5);\n  };\n  const turn = (by) => setTotal((t) => Math.round(t / 5) * 5 + by);\n\n  const face = (c) => (\n    <g>\n      <circle cx={c.x} cy={c.y} r={c.r + 8} fill=\"#334155\" stroke=\"#64748b\" strokeWidth=\"3\" />\n      <circle cx={c.x} cy={c.y} r={c.r} fill=\"#f1f5f9\" />\n      {Array.from({ length: 60 }, (_, i) => {\n        const big = i % 5 === 0, a = polar(c, i, c.r - 3), b = polar(c, i, c.r - (big ? 16 : 9));\n        return <line key={i} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke=\"#334155\" strokeWidth={big ? 3.5 : 1.5} />;\n      })}\n    </g>\n  );\n  const numerals = (c, idPrefix) => (\n    <g pointerEvents=\"none\">\n      {Array.from({ length: 12 }, (_, i) => {\n        const n = i + 1, p = polar(c, n * 5, c.r * 0.7);\n        return (\n          <text key={n} id={idPrefix ? idPrefix + n : undefined} x={p.x} y={p.y} textAnchor=\"middle\" dominantBaseline=\"central\"\n            fontSize={c.r > 130 ? 27 : 23} fontWeight=\"700\" fill=\"#0f172a\">{n}</text>\n        );\n      })}\n    </g>\n  );\n  const shortHand = (c, t) => {\n    const tip = polar(c, (mod(t, DAY) / DAY) * 60, c.r * 0.5);\n    return <line x1={c.x} y1={c.y} x2={tip.x} y2={tip.y} stroke=\"#0f172a\" strokeWidth=\"11\" strokeLinecap=\"round\" pointerEvents=\"none\" />;\n  };\n\n  const longLen = C.r * 0.97;\n  const longTip = polar(C, mod(total, 60), longLen);\n  const arrow = (id, x, sign, label, by, anchor, lx) => (\n    <g>\n      <g id={id} onPointerDown={() => turn(by)} style={{ cursor: 'pointer' }}>\n        <circle cx={x} cy=\"392\" r=\"26\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />\n        <text x={x} y=\"393\" textAnchor=\"middle\" dominantBaseline=\"central\" fontSize=\"30\" fill=\"#e2e8f0\">{sign}</text>\n      </g>\n      <text x={lx} y=\"393\" textAnchor={anchor} dominantBaseline=\"central\" fontSize=\"16\" fill=\"#cbd5e1\">{label}</text>\n    </g>\n  );\n\n  return (\n    <Panel title=\"Turn the Clock\" caption=\"Drag the long hand around the clock, or tap an arrow to turn it.\">\n      <svg ref={svgRef} viewBox=\"0 0 680 424\" style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width=\"680\" height=\"424\" fill=\"#0f172a\" />\n\n        {oldClock && <text x={C.x} y=\"24\" textAnchor=\"middle\" fontSize=\"17\" fill=\"#cbd5e1\">Your clock</text>}\n        {face(C)}\n        {shortHand(C, shown)}\n        <line x1={C.x} y1={C.y} x2={longTip.x} y2={longTip.y} stroke=\"#0e7490\" strokeWidth=\"6\" strokeLinecap=\"round\" pointerEvents=\"none\" />\n        <circle cx={C.x} cy={C.y} r=\"9\" fill=\"#0f172a\" pointerEvents=\"none\" />\n        {numerals(C, 'num-')}\n        <g id=\"minute-tip\" onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={up} style={{ cursor: held ? 'grabbing' : 'grab', touchAction: 'none' }}>\n          <circle cx={longTip.x} cy={longTip.y} r=\"28\" fill=\"transparent\" />\n          <circle cx={longTip.x} cy={longTip.y} r=\"13\" fill=\"#22d3ee\" stroke=\"#0e7490\" strokeWidth=\"3\" />\n        </g>\n\n        {arrow('back', C.x - 62, '↺', 'back', -5, 'end', C.x - 98)}\n        {arrow('forward', C.x + 62, '↻', 'forward', 5, 'start', C.x + 98)}\n\n        {oldClock && (\n          <g pointerEvents=\"none\">\n            <text x={O.x} y=\"54\" textAnchor=\"middle\" fontSize=\"17\" fill=\"#cbd5e1\">Old clock</text>\n            {face(O)}\n            {shortHand(O, target)}\n            {numerals(O, null)}\n            <circle cx={O.x} cy={O.y} r=\"8\" fill=\"#0f172a\" />\n          </g>\n        )}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "start": "2:00",
+    "target": "3:00"
+   },
+   "ask": "Turn the long hand forward one whole turn, back to the 12. What hour is it now?",
+   "goal": "The clock shows 3:00: the long hand went once round and the short hand moved from the 2 to the 3. The hour is three.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-6"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-9"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-12"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-9"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-6"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-12"
+    }
+   ],
+   "scene": {
+    "yourClockLongHandPointsAt": 12,
+    "yourClock": {
+     "shortHandOn": 2
+    },
+    "digitalReadout": false
+   },
+   "proofScene": {
+    "yourClockLongHandPointsAt": 12,
+    "yourClock": {
+     "shortHandOn": 3
+    },
+    "digitalReadout": false
+   },
+   "missScene": {
+    "yourClockLongHandPointsAt": 12,
+    "yourClock": {
+     "shortHandOn": 1
+    },
+    "digitalReadout": false
+   },
+   "spoken": {
+    "answer": 3,
+    "misrules": [
+     {
+      "says": 12,
+      "because": "read the number the long hand points to"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "4:00",
+    "target": "4:30"
+   },
+   "ask": "Turn the long hand forward to the 6. What hour is it now?",
+   "goal": "The clock shows 4:30: the short hand is halfway from the 4 to the 5 and has passed only the 4. The hour is four.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    }
+   ],
+   "scene": {
+    "yourClockLongHandPointsAt": 12,
+    "yourClock": {
+     "shortHandOn": 4
+    },
+    "digitalReadout": false
+   },
+   "proofScene": {
+    "yourClockLongHandPointsAt": 6,
+    "yourClock": {
+     "shortHandBetween": [
+      4,
+      5
+     ]
+    },
+    "digitalReadout": false
+   },
+   "missScene": {
+    "yourClockLongHandPointsAt": 12,
+    "yourClock": {
+     "shortHandOn": 5
+    },
+    "digitalReadout": false
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "named the number the short hand is nearest or heading to, not the one it has passed"
+     },
+     {
+      "says": 6,
+      "because": "read the number the long hand points to"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "4:20",
+    "target": "4:50"
+   },
+   "ask": "Turn the long hand forward to the 10. What hour is it now?",
+   "goal": "The clock shows 4:50: the short hand is close to the 5 but has not reached it; it has passed the 4. The hour is four.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    },
+    {
+     "do": "click",
+     "target": "#forward"
+    }
+   ],
+   "scene": {
+    "yourClockLongHandPointsAt": 4,
+    "yourClock": {
+     "shortHandBetween": [
+      4,
+      5
+     ]
+    },
+    "digitalReadout": false
+   },
+   "proofScene": {
+    "yourClockLongHandPointsAt": 10,
+    "yourClock": {
+     "shortHandBetween": [
+      4,
+      5
+     ]
+    },
+    "digitalReadout": false
+   },
+   "missScene": {
+    "yourClockLongHandPointsAt": 12,
+    "yourClock": {
+     "shortHandOn": 5
+    },
+    "digitalReadout": false
+   },
+   "spoken": {
+    "answer": 4,
+    "misrules": [
+     {
+      "says": 5,
+      "because": "named the number the short hand is nearest or heading to, not the one it has passed"
+     },
+     {
+      "says": 10,
+      "because": "read the number the long hand points to"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "4:40",
+    "target": "5:10"
+   },
+   "ask": "Turn the long hand forward, past the 12, on to the 2. What hour is it now?",
+   "goal": "The clock shows 5:10: the short hand is close to the 5 and has just passed it. The hour is five.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-11"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    },
+    {
+     "do": "click",
+     "target": "#back"
+    }
+   ],
+   "scene": {
+    "yourClockLongHandPointsAt": 8,
+    "yourClock": {
+     "shortHandBetween": [
+      4,
+      5
+     ]
+    },
+    "digitalReadout": false
+   },
+   "proofScene": {
+    "yourClockLongHandPointsAt": 2,
+    "yourClock": {
+     "shortHandBetween": [
+      5,
+      6
+     ]
+    },
+    "digitalReadout": false
+   },
+   "missScene": {
+    "yourClockLongHandPointsAt": 2,
+    "yourClock": {
+     "shortHandBetween": [
+      4,
+      5
+     ]
+    },
+    "digitalReadout": false
+   },
+   "spoken": {
+    "answer": 5,
+    "misrules": [
+     {
+      "says": 2,
+      "because": "read the number the long hand points to"
+     },
+     {
+      "says": 4,
+      "because": "took the number before the one the short hand has just passed"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "11:00",
+    "target": "11:40"
+   },
+   "ask": "Turn the long hand forward to the 8. What hour is it now?",
+   "goal": "The clock shows 11:40: the short hand is nearer the 12 but has passed only the 11. The hour is eleven.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-6"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-6"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-9"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-12"
+    }
+   ],
+   "scene": {
+    "yourClockLongHandPointsAt": 12,
+    "yourClock": {
+     "shortHandOn": 11
+    },
+    "digitalReadout": false
+   },
+   "proofScene": {
+    "yourClockLongHandPointsAt": 8,
+    "yourClock": {
+     "shortHandBetween": [
+      11,
+      12
+     ]
+    },
+    "digitalReadout": false
+   },
+   "missScene": {
+    "yourClockLongHandPointsAt": 12,
+    "yourClock": {
+     "shortHandOn": 12
+    },
+    "digitalReadout": false
+   },
+   "spoken": {
+    "answer": 11,
+    "misrules": [
+     {
+      "says": 12,
+      "because": "named the number the short hand is nearest or heading to, not the one it has passed"
+     },
+     {
+      "says": 8,
+      "because": "read the number the long hand points to"
+     }
+    ]
+   }
+  },
+  {
+   "params": {
+    "start": "7:05",
+    "target": "7:40",
+    "oldClock": true,
+    "early": 15
+   },
+   "ask": "The old clock has lost its long hand. Set your clock to about the same time. What hour is it?",
+   "goal": "Your clock shows 7:25 to 7:45: like the old clock, the short hand has passed the 7 and is past halfway to the 8 but clearly short of it. The hour is seven.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-4"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-7",
+     "shot": "past-half"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-4"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-7"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-10"
+    },
+    {
+     "do": "drag",
+     "target": "#minute-tip",
+     "to": "#num-12"
+    }
+   ],
+   "scene": {
+    "yourClockLongHandPointsAt": 1,
+    "yourClock": {
+     "shortHandBetween": [
+      7,
+      8
+     ]
+    },
+    "oldClockHasLongHand": false,
+    "oldClock": {
+     "shortHandBetween": [
+      7,
+      8
+     ]
+    },
+    "digitalReadout": false
+   },
+   "proofScene": {
+    "yourClockLongHandPointsAt": 8,
+    "yourClock": {
+     "shortHandBetween": [
+      7,
+      8
+     ]
+    },
+    "oldClockHasLongHand": false,
+    "oldClock": {
+     "shortHandBetween": [
+      7,
+      8
+     ]
+    },
+    "digitalReadout": false
+   },
+   "missScene": {
+    "yourClockLongHandPointsAt": 12,
+    "yourClock": {
+     "shortHandOn": 8
+    },
+    "oldClockHasLongHand": false,
+    "oldClock": {
+     "shortHandBetween": [
+      7,
+      8
+     ]
+    },
+    "digitalReadout": false
+   },
+   "spoken": {
+    "answer": 7,
+    "misrules": [
+     {
+      "says": 8,
+      "because": "named the number the short hand is nearest or heading to, not the one it has passed"
+     }
+    ]
+   }
+  }
+ ]
+}

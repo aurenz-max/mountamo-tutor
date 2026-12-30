@@ -51,5 +51,6 @@
    "proof": [ { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#top-plus" }, { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ],
    "miss": [ { "do": "click", "target": "#bottom-plus" }, { "do": "click", "target": "#bottom-plus" } ]
   }
- ]
+ ],
+  "serves": {"grades": ["3"], "subject": "MATHEMATICS", "action": ["count", "choose"], "mechanism": "a fraction counts equal spaces", "summary": "The learner counts the equal spaces from 0 to 1 and from 0 to a dot on a number line, which shows naming a fraction as a point on the number line."}
 }

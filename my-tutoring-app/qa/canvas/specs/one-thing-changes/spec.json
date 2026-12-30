@@ -268,5 +268,6 @@
     }
    ]
   }
- ]
+ ],
+  "serves": {"grades": ["4"], "subject": "SCIENCE", "action": ["experiment", "choose"], "mechanism": "a fair test changes one thing", "summary": "The learner sets up two ramps or two plant pots so only the thing being tested is different, which shows planning a fair test that changes one variable and keeps the rest the same."}
 }

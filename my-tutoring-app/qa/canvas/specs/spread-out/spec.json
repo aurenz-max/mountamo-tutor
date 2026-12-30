@@ -499,5 +499,6 @@
         }
       ]
     }
-  ]
+  ],
+  "serves": {"grades": ["K"], "subject": "MATHEMATICS", "action": ["place", "count"], "mechanism": "moving things does not change how many", "summary": "The learner spreads a row of shells out or pushes it together to match a row of ladybugs and says how many, which shows that a longer row is not more."}
 }
