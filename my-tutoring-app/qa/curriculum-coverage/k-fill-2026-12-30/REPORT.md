@@ -23,7 +23,7 @@ A lesson shows at most five problems of a canvas, in order, so a problem added t
 reaches a lesson about the new skill. Each new skill set is its own spec with its own summary, sharing the old
 canvas's program (moved to `qa/canvas/programs/`, so the gate re-checks every spec that uses it). New behaviour is a
 param that is off by default: every old canvas has the same problems and passes its check again, and preschool play days
-(block-ruler, lion-wants-more, number-train) show what they showed. All 25 new canvases are in the pilot tier.
+(block-ruler, lion-wants-more, number-train) show what they showed. All 20 new canvases are in the pilot tier.
 
 | New canvas | Program | Skills |
 |---|---|---|
