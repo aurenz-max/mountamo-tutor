@@ -2,7 +2,7 @@ function Display({ params, lumina }) {
   // Make It Happen (kindergarten grammar, 2026-12-30): the child tells a sentence and the world acts it out. Two or
   // three animal friends stand in a meadow. The ask names one of them and what the sentence must have: who and what
   // they do, a word for how it looks, or two things joined with and. The child says the sentence out loud (the tutor
-  // judges it against lumina.answer({ tell, has, example }); once credited, the kit's useSaid hands it here and the
+  // judges it against lumina.answer({ tell, has, example }); the words the child says (useHeard) reach the page at once and the
   // friend does what the words say: "the happy bear sleeps" and the bear smiles and sleeps). A child who does not talk
   // builds the same sentence with picture tiles (each tile says its word), and the strip of tiles is the goal.
   // params.friends: kinds on stage (bear, dog, cat, bunny, frog, lion, mouse, fox). params.about: the one to tell about.
@@ -12,11 +12,11 @@ function Display({ params, lumina }) {
   const ALIAS = { bunny: ['bunny', 'rabbit'], dog: ['dog', 'puppy'], cat: ['cat', 'kitty', 'kitten'], bear: ['bear', 'teddy'], frog: ['frog'], lion: ['lion'], mouse: ['mouse'], fox: ['fox'] };
   const ACTS = {
     jumps: { act: 'jump', pic: '🤸', words: ['jump', 'jumps', 'jumped', 'jumping', 'hop', 'hops'] },
-    dances: { act: 'dance', pic: '💃', words: ['dance', 'dances', 'danced', 'dancing'] },
+    dances: { act: 'dance', pic: '💃', words: ['dance', 'dances', 'danced', 'dancing', 'sing', 'sings', 'play', 'plays', 'wiggle', 'wiggles'] },
     sleeps: { act: 'sleep', pic: '😴', words: ['sleep', 'sleeps', 'slept', 'sleeping', 'naps', 'nap'] },
     eats: { act: 'eat', pic: '🍽️', words: ['eat', 'eats', 'ate', 'eating'] },
     waves: { act: 'wave', pic: '👋', words: ['wave', 'waves', 'waved', 'waving'] },
-    spins: { act: 'spin', pic: '🌀', words: ['spin', 'spins', 'spun', 'spinning', 'twirls'] },
+    spins: { act: 'spin', pic: '🌀', words: ['spin', 'spins', 'spun', 'spinning', 'twirl', 'twirls', 'flip', 'flips', 'handstand', 'cartwheel', 'somersault', 'tumble', 'tumbles', 'roll', 'rolls'] },
     hides: { act: 'hide', pic: '🙈', words: ['hide', 'hides', 'hid', 'hiding'] },
   };
   const LOOKS = {
@@ -36,7 +36,7 @@ function Display({ params, lumina }) {
 
   // The sentence the hands built: { who, look, does, does2 }. A tile tap fills its slot; a strip tap empties it.
   const [strip, setStrip] = useState({ who: null, look: null, does: null, does2: null });
-  // What the stage is acting out: from a full strip, or from the credited spoken sentence (useSaid).
+  // What the stage is acting out: from a full strip, or from the sentence the child said (useHeard).
   const [show, setShow] = useState(null);
   const [play, setPlay] = useState(0);
   const [tapped, setTapped] = useState({});
@@ -54,7 +54,9 @@ function Display({ params, lumina }) {
   }, [full, strip.who, strip.look, strip.does, strip.does2]);
 
   // The sentence said out loud and credited: the friend it names does what it says. Heard words never meet the goal.
-  useSaid(text => {
+  // The friend acts out what the child says as soon as it is heard, while the tutor answers (12-30: a sentence acted out
+  // only on the tutor's credit arrived after the next problem had opened). Like a full strip, it never says right or wrong.
+  const actOut = text => {
     const who = friends.find(k => heardWord(text, ALIAS[k])) || null;
     if (!who) return;
     const look = Object.keys(LOOKS).find(l => heardWord(text, LOOKS[l].words)) || null;
@@ -62,7 +64,9 @@ function Display({ params, lumina }) {
     setShow({ who, look, acts });
     setPlay(p => p + 1);
     playSound('chime', { loud: 0.4 });
-  });
+  };
+  useHeard((text, done) => { if (done) actOut(text); });
+  useSaid(actOut);
 
   // The acted moves, one after the other.
   const [step, setStep] = useState(0);

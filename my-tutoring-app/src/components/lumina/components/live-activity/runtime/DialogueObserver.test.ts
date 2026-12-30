@@ -311,3 +311,29 @@ it('moves on from "how did you know?" after any answer, and only there (Chris, 2
     expect(s.execute).toHaveBeenCalledTimes(explaining ? 1 : 0);
   }
 });
+
+it('pairs words written down after the reply (late) with that reply, and judges them (12-30 "frog do a handstand")', async () => {
+  const s = setup(true);
+  const withPending = s.state, bare = structuredClone(s.state);
+  delete bare.task!.workspace!.pendingResponse;
+  s.replace(bare);
+  // The tutor answered the audio before its words were written down: nothing to judge yet.
+  s.observer.output('Yes! The frog doing a handstand is a fun sentence.'); s.observer.end(false); await settle();
+  expect(s.classify).not.toHaveBeenCalled();
+  // The words arrive late; the workspace opens the answer they are.
+  s.observer.learnerText('the frog does a handstand', true, true);
+  s.replace(withPending); s.observer.stateChanged(); await settle();
+  expect(s.classify).toHaveBeenCalledOnce();
+  expect(s.classify).toHaveBeenCalledWith(expect.objectContaining({ tutor: 'Yes! The frog doing a handstand is a fun sentence.' }), expect.any(AbortSignal));
+});
+
+it('words that are not late open a new exchange, as before', async () => {
+  const s = setup(true);
+  const withPending = s.state, bare = structuredClone(s.state);
+  delete bare.task!.workspace!.pendingResponse;
+  s.replace(bare);
+  s.observer.output('Make the frog do something.'); s.observer.end(false);
+  s.observer.learnerText('the frog jumps', true);
+  s.replace(withPending); s.observer.stateChanged(); await settle();
+  expect(s.classify).not.toHaveBeenCalled();
+});
