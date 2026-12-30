@@ -1,0 +1,332 @@
+{
+  "id": "coldest-to-hottest",
+  "title": "Coldest to Hottest",
+  "request": {
+    "topic": "Comparing temperatures",
+    "grade": "kindergarten",
+    "objective": "Compare how hot or cold things and places are, and order them."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-06-F)",
+  "program": "../../programs/measure-line.tsx",
+  "polish": [
+    "One new idea: a warm thing is hotter than one thing and colder than another.",
+    "Things, then places, then from hottest to coldest.",
+    "The middle card has to be compared both ways."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "hotter than and colder than",
+    "summary": "The child orders things and places (a snowman, a bath, a campfire) from coldest to hottest, which is comparing temperatures as hotter than and colder than."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Coldest to Hottest",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "coldest",
+            "say": "the coldest"
+          },
+          {
+            "label": "hottest",
+            "say": "the hottest"
+          }
+        ],
+        "items": [
+          {
+            "id": "bath",
+            "v": 5,
+            "say": "a warm bath",
+            "pics": [
+              [
+                "🛁",
+                52,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "fire",
+            "v": 9,
+            "say": "a campfire",
+            "pics": [
+              [
+                "🔥",
+                52,
+                44,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "snowman",
+            "v": 1,
+            "say": "a snowman",
+            "pics": [
+              [
+                "⛄",
+                52,
+                44,
+                62
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Which is colder than the others? Which is hotter? Put them in order, coldest first.",
+      "goal": "Snowman, bath, campfire: coldest to hottest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#snowman",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#snowman",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Coldest to Hottest",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "coldest",
+            "say": "the coldest place"
+          },
+          {
+            "label": "hottest",
+            "say": "the hottest place"
+          }
+        ],
+        "items": [
+          {
+            "id": "volcano",
+            "v": 9,
+            "say": "inside a volcano",
+            "pics": [
+              [
+                "🌋",
+                52,
+                46,
+                64
+              ]
+            ]
+          },
+          {
+            "id": "pole",
+            "v": 1,
+            "say": "the South Pole, all ice",
+            "pics": [
+              [
+                "🐧",
+                52,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "beach",
+            "v": 5,
+            "say": "a sunny beach",
+            "pics": [
+              [
+                "🏖️",
+                52,
+                46,
+                64
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "These are places. Which is colder than the rest? Order them, coldest first.",
+      "goal": "South Pole, beach, volcano: coldest to hottest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pole",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#beach",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#volcano",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#beach",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#pole",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#volcano",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Hottest to Coldest",
+        "kind": "scene",
+        "down": true,
+        "ends": [
+          {
+            "label": "hottest",
+            "say": "the hottest"
+          },
+          {
+            "label": "coldest",
+            "say": "the coldest"
+          }
+        ],
+        "items": [
+          {
+            "id": "ice",
+            "v": 1,
+            "say": "an ice cube",
+            "pics": [
+              [
+                "🧊",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "candle",
+            "v": 9,
+            "say": "the flame of a candle",
+            "pics": [
+              [
+                "🕯️",
+                52,
+                44,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "milk",
+            "v": 3,
+            "say": "milk from the fridge",
+            "pics": [
+              [
+                "🥛",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "cocoa",
+            "v": 6,
+            "say": "warm cocoa to drink",
+            "pics": [
+              [
+                "☕",
+                52,
+                46,
+                58
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Now start with the hottest. Each one is colder than the one before it.",
+      "goal": "Flame, cocoa, milk, ice: hottest to coldest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#candle",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#cocoa",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cocoa",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#candle",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#place-4"
+        }
+      ]
+    }
+  ]
+}

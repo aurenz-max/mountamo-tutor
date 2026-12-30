@@ -1,0 +1,507 @@
+{
+  "id": "helpers-make-goods",
+  "title": "Who Helps Make It?",
+  "request": {
+    "topic": "Services and goods",
+    "grade": "kindergarten",
+    "objective": "Connect a service to the goods it helps make or bring."
+  },
+  "from": "k-audit 2026-12-30, night build (SS002-02-E)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: someone's work is behind each thing we buy.",
+    "Two workers, then three.",
+    "A pie and an apple start on a farm, so the words say what the worker did."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a person's work gives us things",
+    "summary": "The child gives each thing (bread, a house, carrots, milk) to the worker whose service makes or grows it, which is connecting services to the goods they create."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Who Helps Make It?",
+        "places": [
+          {
+            "id": "bake",
+            "label": "Baker",
+            "say": "a baker",
+            "bg": "room",
+            "pics": [
+              [
+                "🧑‍🍳",
+                0,
+                46,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "farm",
+            "label": "Farmer",
+            "say": "a farmer",
+            "bg": "field",
+            "pics": [
+              [
+                "🧑‍🌾",
+                0,
+                46,
+                74
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "bread",
+            "say": "bread baked in an oven",
+            "pics": [
+              [
+                "🍞",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "bake"
+          },
+          {
+            "id": "carrot",
+            "say": "carrots pulled from the field",
+            "pics": [
+              [
+                "🥕",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "farm"
+          },
+          {
+            "id": "pie",
+            "say": "a pie, still hot",
+            "pics": [
+              [
+                "🥧",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "bake"
+          },
+          {
+            "id": "milk",
+            "say": "milk from the cows",
+            "pics": [
+              [
+                "🥛",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "farm"
+          }
+        ]
+      },
+      "ask": "A baker and a farmer both work. Whose work gives us each thing?",
+      "goal": "Bread and pie: the baker; carrots and milk: the farmer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-bake"
+        },
+        {
+          "do": "drag",
+          "target": "#carrot",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#pie",
+          "to": "#in-bake"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#in-farm"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-bake"
+        },
+        {
+          "do": "drag",
+          "target": "#carrot",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#pie",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#in-farm"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Who Helps Make It?",
+        "places": [
+          {
+            "id": "build",
+            "label": "Builder",
+            "say": "a builder",
+            "bg": "grass",
+            "pics": [
+              [
+                "👷",
+                0,
+                46,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "bake",
+            "label": "Baker",
+            "say": "a baker",
+            "bg": "room",
+            "pics": [
+              [
+                "🧑‍🍳",
+                0,
+                46,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "farm",
+            "label": "Farmer",
+            "say": "a farmer",
+            "bg": "field",
+            "pics": [
+              [
+                "🧑‍🌾",
+                0,
+                46,
+                74
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "house",
+            "say": "a new house",
+            "pics": [
+              [
+                "🏠",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "build"
+          },
+          {
+            "id": "corn",
+            "say": "corn from the field",
+            "pics": [
+              [
+                "🌽",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "farm"
+          },
+          {
+            "id": "cake",
+            "say": "a birthday cake",
+            "pics": [
+              [
+                "🎂",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "bake"
+          },
+          {
+            "id": "eggs",
+            "say": "eggs from the hens",
+            "pics": [
+              [
+                "🥚",
+                52,
+                46,
+                52
+              ]
+            ],
+            "fits": "farm"
+          },
+          {
+            "id": "wall",
+            "say": "a strong brick wall",
+            "pics": [
+              [
+                "🧱",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "build"
+          }
+        ]
+      },
+      "ask": "A builder comes too. Who did the work for each thing?",
+      "goal": "House and wall: builder; cake: baker; corn and eggs: farmer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#in-build"
+        },
+        {
+          "do": "drag",
+          "target": "#corn",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#cake",
+          "to": "#in-bake"
+        },
+        {
+          "do": "drag",
+          "target": "#eggs",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#wall",
+          "to": "#in-build"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#in-build"
+        },
+        {
+          "do": "drag",
+          "target": "#corn",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#cake",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#eggs",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#wall",
+          "to": "#in-build"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Who Helps Make It?",
+        "places": [
+          {
+            "id": "doc",
+            "label": "Doctor",
+            "say": "a doctor",
+            "pics": [
+              [
+                "👩‍⚕️",
+                0,
+                46,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "build",
+            "label": "Builder",
+            "say": "a builder",
+            "bg": "grass",
+            "pics": [
+              [
+                "👷",
+                0,
+                46,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "farm",
+            "label": "Farmer",
+            "say": "a farmer",
+            "bg": "field",
+            "pics": [
+              [
+                "🧑‍🌾",
+                0,
+                46,
+                74
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "band",
+            "say": "a clean bandage on your cut",
+            "pics": [
+              [
+                "🩹",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "doc"
+          },
+          {
+            "id": "school",
+            "say": "a new school",
+            "pics": [
+              [
+                "🏫",
+                52,
+                46,
+                64
+              ]
+            ],
+            "fits": "build"
+          },
+          {
+            "id": "apples",
+            "say": "a basket of apples",
+            "pics": [
+              [
+                "🍎",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "farm"
+          },
+          {
+            "id": "pills",
+            "say": "medicine when you are sick",
+            "pics": [
+              [
+                "💊",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "doc"
+          },
+          {
+            "id": "fence",
+            "say": "a strong wooden door",
+            "pics": [
+              [
+                "🚪",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "build"
+          }
+        ]
+      },
+      "ask": "Now a doctor helps too. Who gives us each thing?",
+      "goal": "Bandage and medicine: doctor; school and door: builder; apples: farmer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#band",
+          "to": "#in-doc"
+        },
+        {
+          "do": "drag",
+          "target": "#school",
+          "to": "#in-build"
+        },
+        {
+          "do": "drag",
+          "target": "#apples",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#pills",
+          "to": "#in-doc"
+        },
+        {
+          "do": "drag",
+          "target": "#fence",
+          "to": "#in-build"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#band",
+          "to": "#in-doc"
+        },
+        {
+          "do": "drag",
+          "target": "#school",
+          "to": "#in-build"
+        },
+        {
+          "do": "drag",
+          "target": "#apples",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#pills",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#fence",
+          "to": "#in-build"
+        }
+      ]
+    }
+  ]
+}

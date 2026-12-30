@@ -1,0 +1,506 @@
+{
+  "id": "spot-the-problem",
+  "title": "Spot the Problem",
+  "request": {
+    "topic": "Problems around us",
+    "grade": "kindergarten",
+    "objective": "Find problems in the classroom, the playground and the neighborhood."
+  },
+  "from": "k-audit 2026-12-30, night build (SS001-05-A)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a problem is something that needs someone to fix it.",
+    "The classroom, the playground, the street.",
+    "The same thing can be a problem or fine, so the child listens."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a problem is something that needs fixing",
+    "summary": "The child looks at what is happening in class, on the playground and in the street and finds the problems people need to fix (paint on the floor, trash on the grass, a hole in the road), which is identifying common community problems."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Spot the Problem",
+        "places": [
+          {
+            "id": "problem",
+            "label": "A problem",
+            "say": "a problem to fix",
+            "pics": [
+              [
+                "🛑",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "fine",
+            "label": "All is well",
+            "say": "all is well",
+            "pics": [
+              [
+                "👍",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "blocks",
+            "say": "puzzle pieces all over the floor",
+            "bg": "room",
+            "pics": [
+              [
+                "🧩",
+                26,
+                62,
+                30
+              ],
+              [
+                "🧩",
+                56,
+                68,
+                28
+              ],
+              [
+                "🧩",
+                82,
+                58,
+                26
+              ]
+            ],
+            "fits": "problem"
+          },
+          {
+            "id": "books",
+            "say": "books back on the shelf",
+            "bg": "room",
+            "pics": [
+              [
+                "📚",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "fine"
+          },
+          {
+            "id": "spill",
+            "say": "water spilled where children walk",
+            "bg": "room",
+            "pics": [
+              [
+                "💧",
+                34,
+                62,
+                32
+              ],
+              [
+                "💧",
+                70,
+                66,
+                28
+              ]
+            ],
+            "fits": "problem"
+          },
+          {
+            "id": "share",
+            "say": "two friends sharing crayons",
+            "bg": "room",
+            "pics": [
+              [
+                "👧🏾",
+                30,
+                46,
+                48
+              ],
+              [
+                "👦🏻",
+                76,
+                46,
+                48
+              ]
+            ],
+            "fits": "fine"
+          }
+        ]
+      },
+      "ask": "Look around the classroom. What is a problem, and where is all well?",
+      "goal": "Puzzle pieces on the floor and spilled water are problems; the books and sharing are fine.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#blocks",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#books",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#spill",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#share",
+          "to": "#in-fine"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#blocks",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#books",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#spill",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#share",
+          "to": "#in-fine"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Spot the Problem",
+        "places": [
+          {
+            "id": "problem",
+            "label": "A problem",
+            "say": "a problem to fix",
+            "pics": [
+              [
+                "🛑",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "fine",
+            "label": "All is well",
+            "say": "all is well",
+            "pics": [
+              [
+                "👍",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "trash",
+            "say": "trash left on the grass",
+            "bg": "grass",
+            "pics": [
+              [
+                "🥤",
+                32,
+                62,
+                32
+              ],
+              [
+                "📄",
+                72,
+                64,
+                30
+              ]
+            ],
+            "fits": "problem"
+          },
+          {
+            "id": "bin",
+            "say": "trash in the bin",
+            "bg": "grass",
+            "pics": [
+              [
+                "🗑️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "fine"
+          },
+          {
+            "id": "alone",
+            "say": "a child with no one to play with",
+            "bg": "grass",
+            "pics": [
+              [
+                "😢",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "problem"
+          },
+          {
+            "id": "turns",
+            "say": "friends taking turns with a ball",
+            "bg": "grass",
+            "pics": [
+              [
+                "👧🏻",
+                26,
+                46,
+                46
+              ],
+              [
+                "⚽",
+                54,
+                64,
+                28
+              ],
+              [
+                "👦🏿",
+                80,
+                46,
+                46
+              ]
+            ],
+            "fits": "fine"
+          }
+        ]
+      },
+      "ask": "Now the playground. Which things need someone to fix them?",
+      "goal": "Trash on the grass and a child left alone are problems; the bin and taking turns are fine.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#trash",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#alone",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#turns",
+          "to": "#in-fine"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#trash",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#bin",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#alone",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#turns",
+          "to": "#in-fine"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Spot the Problem",
+        "places": [
+          {
+            "id": "problem",
+            "label": "A problem",
+            "say": "a problem to fix",
+            "pics": [
+              [
+                "🛑",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "fine",
+            "label": "All is well",
+            "say": "all is well",
+            "pics": [
+              [
+                "👍",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "light",
+            "say": "a big hole in the road",
+            "bg": "street",
+            "pics": [
+              [
+                "🕳️",
+                52,
+                58,
+                60
+              ]
+            ],
+            "fits": "problem"
+          },
+          {
+            "id": "tree",
+            "say": "a log lying across the road",
+            "bg": "street",
+            "pics": [
+              [
+                "🪵",
+                52,
+                60,
+                54
+              ]
+            ],
+            "fits": "problem"
+          },
+          {
+            "id": "bus",
+            "say": "the bus comes on time",
+            "bg": "street",
+            "pics": [
+              [
+                "🚌",
+                52,
+                50,
+                58
+              ]
+            ],
+            "fits": "fine"
+          },
+          {
+            "id": "post",
+            "say": "letters going in the mailbox",
+            "bg": "street",
+            "pics": [
+              [
+                "📮",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "fine"
+          },
+          {
+            "id": "water",
+            "say": "a pipe that leaks all day",
+            "bg": "street",
+            "pics": [
+              [
+                "🚰",
+                52,
+                48,
+                54
+              ]
+            ],
+            "fits": "problem"
+          }
+        ]
+      },
+      "ask": "Last, the neighborhood. Find what is a problem for everyone.",
+      "goal": "The hole, the log and the leak are problems; the bus and the mail are fine.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#post",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#water",
+          "to": "#in-problem"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#in-problem"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#post",
+          "to": "#in-fine"
+        },
+        {
+          "do": "drag",
+          "target": "#water",
+          "to": "#in-fine"
+        }
+      ]
+    }
+  ]
+}

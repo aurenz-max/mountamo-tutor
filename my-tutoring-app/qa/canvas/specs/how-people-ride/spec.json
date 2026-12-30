@@ -1,0 +1,534 @@
+{
+  "id": "how-people-ride",
+  "title": "How People Get Around",
+  "request": {
+    "topic": "Transportation around the world",
+    "grade": "kindergarten",
+    "objective": "Identify and compare ways people travel in different parts of the world."
+  },
+  "from": "k-audit 2026-12-30, night build (SS005-02-D)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: the land decides how people can travel.",
+    "Two lands, then three.",
+    "Each land has old and new ways to ride. The same truck goes to the snow or the sand by what is on its wheels, so a child listens.",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "how people travel fits the land",
+    "summary": "The child sends rides to the part of the world where they work, sleds and trucks with chains in icy Greenland, camels and wide-tired trucks in the Sahara, boats around Hawaii, trains and taxis in Tokyo, which shows comparing transportation in different parts of the world."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "How People Get Around",
+        "places": [
+          {
+            "id": "snow",
+            "label": "Greenland",
+            "say": "Greenland, a cold and icy land",
+            "bg": "snow",
+            "pics": [
+              [
+                "🌨️",
+                -44,
+                28,
+                46
+              ],
+              [
+                "⛰️",
+                34,
+                50,
+                72
+              ]
+            ]
+          },
+          {
+            "id": "island",
+            "label": "Hawaii",
+            "say": "Hawaii, warm islands in the sea",
+            "bg": "water",
+            "pics": [
+              [
+                "🏖️",
+                0,
+                50,
+                82
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "sled",
+            "say": "a sled",
+            "pics": [
+              [
+                "🛷",
+                52,
+                48,
+                62
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "canoe",
+            "say": "a canoe for the warm sea",
+            "pics": [
+              [
+                "🛶",
+                52,
+                48,
+                62
+              ]
+            ],
+            "fits": "island"
+          },
+          {
+            "id": "ferry",
+            "say": "a boat to a warm, sunny beach",
+            "pics": [
+              [
+                "⛴️",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "island"
+          },
+          {
+            "id": "chains",
+            "say": "a truck with chains to grip the ice",
+            "pics": [
+              [
+                "🛻",
+                52,
+                48,
+                62
+              ]
+            ],
+            "fits": "snow"
+          }
+        ]
+      },
+      "ask": "Greenland has ice and snow. Hawaii has sea all around. Where does each ride work?",
+      "goal": "The sled and the truck with chains are for snow; the canoe and ferry for the island.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#canoe",
+          "to": "#in-island"
+        },
+        {
+          "do": "drag",
+          "target": "#ferry",
+          "to": "#in-island"
+        },
+        {
+          "do": "drag",
+          "target": "#chains",
+          "to": "#in-snow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#canoe",
+          "to": "#in-island"
+        },
+        {
+          "do": "drag",
+          "target": "#ferry",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#chains",
+          "to": "#in-snow"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "How People Get Around",
+        "places": [
+          {
+            "id": "desert",
+            "label": "Sahara",
+            "say": "the Sahara, a hot, dry desert",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                30,
+                30,
+                48
+              ]
+            ]
+          },
+          {
+            "id": "city",
+            "label": "Tokyo",
+            "say": "Tokyo, a very big city",
+            "bg": "street",
+            "pics": [
+              [
+                "🏢",
+                -46,
+                42,
+                74
+              ],
+              [
+                "🏢",
+                4,
+                40,
+                82
+              ],
+              [
+                "🏢",
+                52,
+                44,
+                70
+              ]
+            ]
+          },
+          {
+            "id": "island",
+            "label": "Hawaii",
+            "say": "Hawaii, warm islands in the sea",
+            "bg": "water",
+            "pics": [
+              [
+                "🏖️",
+                0,
+                50,
+                82
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "camel",
+            "say": "a camel that walks far without water",
+            "pics": [
+              [
+                "🐪",
+                52,
+                46,
+                64
+              ]
+            ],
+            "fits": "desert"
+          },
+          {
+            "id": "tram",
+            "say": "a train that stops all over the city",
+            "pics": [
+              [
+                "🚆",
+                52,
+                46,
+                64
+              ]
+            ],
+            "fits": "city"
+          },
+          {
+            "id": "sail",
+            "say": "a sailboat to the next island",
+            "pics": [
+              [
+                "⛵",
+                52,
+                44,
+                62
+              ]
+            ],
+            "fits": "island"
+          },
+          {
+            "id": "sandtruck",
+            "say": "a truck with wide tires for sand",
+            "pics": [
+              [
+                "🛻",
+                52,
+                48,
+                62
+              ]
+            ],
+            "fits": "desert"
+          },
+          {
+            "id": "taxi",
+            "say": "a taxi in a long line of taxis",
+            "pics": [
+              [
+                "🚕",
+                52,
+                48,
+                60
+              ]
+            ],
+            "fits": "city"
+          }
+        ]
+      },
+      "ask": "The Sahara is a desert. Tokyo is a big city. Which ride fits each place?",
+      "goal": "The camel and the sand truck: desert; the train and taxi: the city; the sailboat: the island.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#camel",
+          "to": "#in-desert"
+        },
+        {
+          "do": "drag",
+          "target": "#tram",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#sail",
+          "to": "#in-island"
+        },
+        {
+          "do": "drag",
+          "target": "#sandtruck",
+          "to": "#in-desert"
+        },
+        {
+          "do": "drag",
+          "target": "#taxi",
+          "to": "#in-city"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#camel",
+          "to": "#in-desert"
+        },
+        {
+          "do": "drag",
+          "target": "#tram",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#sail",
+          "to": "#in-island"
+        },
+        {
+          "do": "drag",
+          "target": "#sandtruck",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#taxi",
+          "to": "#in-city"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "How People Get Around",
+        "places": [
+          {
+            "id": "snow",
+            "label": "Greenland",
+            "say": "Greenland, a cold and icy land",
+            "bg": "snow",
+            "pics": [
+              [
+                "🌨️",
+                -44,
+                28,
+                46
+              ],
+              [
+                "⛰️",
+                34,
+                50,
+                72
+              ]
+            ]
+          },
+          {
+            "id": "desert",
+            "label": "Sahara",
+            "say": "the Sahara, a hot, dry desert",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                30,
+                30,
+                48
+              ]
+            ]
+          },
+          {
+            "id": "city",
+            "label": "Tokyo",
+            "say": "Tokyo, a very big city",
+            "bg": "street",
+            "pics": [
+              [
+                "🏢",
+                -46,
+                42,
+                74
+              ],
+              [
+                "🏢",
+                4,
+                40,
+                82
+              ],
+              [
+                "🏢",
+                52,
+                44,
+                70
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "dogs",
+            "say": "a dog that pulls a sled",
+            "pics": [
+              [
+                "🐕",
+                28,
+                54,
+                38
+              ],
+              [
+                "🛷",
+                74,
+                50,
+                48
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "bike",
+            "say": "a motorcycle that rides over sand hills",
+            "pics": [
+              [
+                "🏍️",
+                52,
+                48,
+                62
+              ]
+            ],
+            "fits": "desert"
+          },
+          {
+            "id": "plow",
+            "say": "a truck that clears snow off the road",
+            "pics": [
+              [
+                "🛻",
+                38,
+                50,
+                52
+              ],
+              [
+                "❄️",
+                86,
+                34,
+                28
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "scooter",
+            "say": "a scooter between tall buildings",
+            "pics": [
+              [
+                "🛵",
+                52,
+                48,
+                60
+              ]
+            ],
+            "fits": "city"
+          }
+        ]
+      },
+      "ask": "Snow, sand or a big city? Listen to each ride and send it to the right place.",
+      "goal": "The dog sled and snow truck: snow; the motorcycle: desert; the scooter: the city.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dogs",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#bike",
+          "to": "#in-desert"
+        },
+        {
+          "do": "drag",
+          "target": "#plow",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#scooter",
+          "to": "#in-city"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dogs",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#bike",
+          "to": "#in-city"
+        },
+        {
+          "do": "drag",
+          "target": "#plow",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#scooter",
+          "to": "#in-city"
+        }
+      ]
+    }
+  ]
+}

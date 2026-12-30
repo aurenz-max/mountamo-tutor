@@ -1,0 +1,383 @@
+{
+  "id": "rows-to-twenty",
+  "title": "Count the Rows",
+  "request": {
+    "topic": "Counting to 20 in rows",
+    "grade": "kindergarten",
+    "objective": "Count up to 20 objects in lines and arrays, and count out a number that is asked for."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-02-D)",
+  "program": "../../programs/rows-of-things.tsx",
+  "polish": [
+    "One new idea: rows help you count without losing your place.",
+    "Count 12, put out 13, count 17 with places empty, put out 18.",
+    "Wrong cards are full rows or one off. No count is shown."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "build"
+    ],
+    "mechanism": "rows help you keep count",
+    "summary": "Eggs, shells and berries stand in rows of five or ten; the child counts them and picks the number, and then puts out exactly the number asked for, up to 20."
+  },
+  "problems": [
+    {
+      "params": {
+        "thing": "🥚",
+        "per": 5,
+        "places": 15,
+        "mode": "count",
+        "have": 12,
+        "gaps": [],
+        "cards": [
+          10,
+          12,
+          13,
+          15
+        ]
+      },
+      "ask": "How many eggs are there? Tap each one as you count, then find the number.",
+      "goal": "The box holds 12.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🍓",
+        "per": 5,
+        "places": 20,
+        "mode": "take",
+        "want": 13
+      },
+      "ask": "Put out thirteen berries for the party.",
+      "goal": "Exactly 13 are out.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-7"
+        },
+        {
+          "do": "click",
+          "target": "#spot-8"
+        },
+        {
+          "do": "click",
+          "target": "#spot-9"
+        },
+        {
+          "do": "click",
+          "target": "#spot-10"
+        },
+        {
+          "do": "click",
+          "target": "#spot-11"
+        },
+        {
+          "do": "click",
+          "target": "#spot-12"
+        },
+        {
+          "do": "click",
+          "target": "#spot-13"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-7"
+        },
+        {
+          "do": "click",
+          "target": "#spot-8"
+        },
+        {
+          "do": "click",
+          "target": "#spot-9"
+        },
+        {
+          "do": "click",
+          "target": "#spot-10"
+        },
+        {
+          "do": "click",
+          "target": "#spot-11"
+        },
+        {
+          "do": "click",
+          "target": "#spot-12"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🐚",
+        "per": 10,
+        "places": 20,
+        "mode": "count",
+        "have": 17,
+        "gaps": [
+          4,
+          15
+        ],
+        "cards": [
+          18,
+          16,
+          20,
+          17
+        ]
+      },
+      "ask": "Two rows of shells, and some places are empty. How many shells are there?",
+      "goal": "The box holds 17.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🧁",
+        "per": 10,
+        "places": 20,
+        "mode": "take",
+        "want": 18
+      },
+      "ask": "Now put out eighteen little cakes. Count with care.",
+      "goal": "Exactly 18 are out.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-7"
+        },
+        {
+          "do": "click",
+          "target": "#spot-8"
+        },
+        {
+          "do": "click",
+          "target": "#spot-9"
+        },
+        {
+          "do": "click",
+          "target": "#spot-10"
+        },
+        {
+          "do": "click",
+          "target": "#spot-11"
+        },
+        {
+          "do": "click",
+          "target": "#spot-12"
+        },
+        {
+          "do": "click",
+          "target": "#spot-13"
+        },
+        {
+          "do": "click",
+          "target": "#spot-14"
+        },
+        {
+          "do": "click",
+          "target": "#spot-15"
+        },
+        {
+          "do": "click",
+          "target": "#spot-16"
+        },
+        {
+          "do": "click",
+          "target": "#spot-17"
+        },
+        {
+          "do": "click",
+          "target": "#spot-18"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#spot-1"
+        },
+        {
+          "do": "click",
+          "target": "#spot-2"
+        },
+        {
+          "do": "click",
+          "target": "#spot-3"
+        },
+        {
+          "do": "click",
+          "target": "#spot-4"
+        },
+        {
+          "do": "click",
+          "target": "#spot-5"
+        },
+        {
+          "do": "click",
+          "target": "#spot-6"
+        },
+        {
+          "do": "click",
+          "target": "#spot-7"
+        },
+        {
+          "do": "click",
+          "target": "#spot-8"
+        },
+        {
+          "do": "click",
+          "target": "#spot-9"
+        },
+        {
+          "do": "click",
+          "target": "#spot-10"
+        },
+        {
+          "do": "click",
+          "target": "#spot-11"
+        },
+        {
+          "do": "click",
+          "target": "#spot-12"
+        },
+        {
+          "do": "click",
+          "target": "#spot-13"
+        },
+        {
+          "do": "click",
+          "target": "#spot-14"
+        },
+        {
+          "do": "click",
+          "target": "#spot-15"
+        },
+        {
+          "do": "click",
+          "target": "#spot-16"
+        },
+        {
+          "do": "click",
+          "target": "#spot-17"
+        }
+      ]
+    }
+  ]
+}

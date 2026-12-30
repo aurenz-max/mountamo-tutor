@@ -1,0 +1,208 @@
+{
+  "id": "many-or-few-want-it",
+  "title": "Many or Few Want It",
+  "request": {
+    "topic": "Things many people want",
+    "grade": "kindergarten",
+    "objective": "Sort items into those many people want and those few people want."
+  },
+  "from": "k-audit 2026-12-30, night build (SS002-04-B)",
+  "program": "../../programs/who-wants-it.tsx",
+  "polish": [
+    "One new idea: count who wants each thing.",
+    "Two things, then three, then two things that tie on a hot day.",
+    "A nice thing can still be wanted by few, so the crowd has to be counted."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "demand is how many people want something",
+    "summary": "Children at a stall each think of what they want; the child sorts the things into those many want and those only a few want, which is sorting by high and low demand."
+  },
+  "problems": [
+    {
+      "params": {
+        "kids": [
+          "🪁",
+          "🪁",
+          "✏️",
+          "🪁",
+          "🪁"
+        ],
+        "things": [
+          {
+            "pic": "✏️",
+            "say": "an old pencil"
+          },
+          {
+            "pic": "🪁",
+            "say": "a kite"
+          }
+        ],
+        "many": 3
+      },
+      "ask": "Each child is thinking of one thing. Which do many want? Which do few want?",
+      "goal": "an old pencil: few want it; a kite: many want it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#in-few"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#in-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#in-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          "🧸",
+          "🎈",
+          "🧸",
+          "🧦",
+          "🧸",
+          "🧸",
+          "🎈",
+          "🧸"
+        ],
+        "things": [
+          {
+            "pic": "🎈",
+            "say": "a balloon"
+          },
+          {
+            "pic": "🧦",
+            "say": "one sock"
+          },
+          {
+            "pic": "🧸",
+            "say": "a teddy bear"
+          }
+        ],
+        "many": 3
+      },
+      "ask": "More children came to the stall. Sort the things by how many children want each.",
+      "goal": "a balloon: few want it; one sock: few want it; a teddy bear: many want it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#in-few"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#in-few"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#in-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#in-few"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#in-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kids": [
+          "🍦",
+          "🧤",
+          "🥤",
+          "🍦",
+          "🍦",
+          "🥤",
+          "🥤",
+          "🥤",
+          "🍦"
+        ],
+        "things": [
+          {
+            "pic": "🥤",
+            "say": "a cold drink"
+          },
+          {
+            "pic": "🧤",
+            "say": "warm mittens"
+          },
+          {
+            "pic": "🍦",
+            "say": "ice cream"
+          }
+        ],
+        "many": 3
+      },
+      "ask": "It is a hot day. Look at the crowd. Which things do many want? Which do few want?",
+      "goal": "a cold drink: many want it; warm mittens: few want it; ice cream: many want it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#in-few"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#in-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#in-few"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#in-few"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#in-many"
+        }
+      ]
+    }
+  ]
+}

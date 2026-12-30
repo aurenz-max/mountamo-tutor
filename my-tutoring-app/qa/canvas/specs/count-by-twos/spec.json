@@ -1,0 +1,257 @@
+{
+  "id": "count-by-twos",
+  "title": "Count by Twos",
+  "request": {
+    "topic": "Counting by twos",
+    "grade": "kindergarten",
+    "objective": "Count objects in groups of 2 up to 20 and keep track of the running total."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-02-F)",
+  "program": "../../programs/skip-count.tsx",
+  "polish": [
+    "One new idea: each box adds two more.",
+    "Two gaps to 10, then longer rows to 20.",
+    "Wrong cards are one off, as when a child counts boxes by ones."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "each pair adds two to the count",
+    "summary": "Pairs of socks, shoes and gloves stand in a row of boxes with the count so far under each; the child puts in the missing numbers, which is counting by twos to 20 with a running total."
+  },
+  "problems": [
+    {
+      "params": {
+        "step": 2,
+        "boxes": 5,
+        "thing": "🧦",
+        "missing": [
+          3,
+          5
+        ],
+        "cards": [
+          10,
+          7,
+          6
+        ]
+      },
+      "ask": "Each box has two socks. Count them all by twos. Which numbers are missing?",
+      "goal": "The empty places read 6, 10.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "step": 2,
+        "boxes": 6,
+        "thing": "👟",
+        "missing": [
+          2,
+          4,
+          6
+        ],
+        "cards": [
+          8,
+          12,
+          4,
+          9
+        ]
+      },
+      "ask": "Two shoes in each box. Count on by twos and fill the empty places.",
+      "goal": "The empty places read 4, 8, 12.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "step": 2,
+        "boxes": 8,
+        "thing": "🧤",
+        "missing": [
+          3,
+          5,
+          6,
+          8
+        ],
+        "cards": [
+          12,
+          6,
+          16,
+          10,
+          15
+        ]
+      },
+      "ask": "Gloves come in twos. How many so far? Fill each empty place.",
+      "goal": "The empty places read 6, 10, 12, 16.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-5",
+          "to": "#place-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "step": 2,
+        "boxes": 10,
+        "thing": "🧦",
+        "missing": [
+          4,
+          6,
+          9,
+          10
+        ],
+        "cards": [
+          18,
+          8,
+          20,
+          12,
+          19
+        ]
+      },
+      "ask": "A long wash line! Count all the socks by twos, to the very end.",
+      "goal": "The empty places read 8, 12, 18, 20.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-9"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-9"
+        },
+        {
+          "do": "drag",
+          "target": "#card-5",
+          "to": "#place-10"
+        }
+      ]
+    }
+  ]
+}

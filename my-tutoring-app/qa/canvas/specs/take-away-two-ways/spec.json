@@ -1,0 +1,222 @@
+{
+  "id": "take-away-two-ways",
+  "title": "Take Away Two Ways",
+  "request": {
+    "topic": "Subtraction within 10",
+    "grade": "kindergarten",
+    "objective": "Model and solve subtraction within 10 with a ten frame and a number line."
+  },
+  "from": "k-audit 2026-12-30, night build (OPS001-02-D)",
+  "program": "../../programs/hop-and-count.tsx",
+  "polish": [
+    "One new idea: take away can be shown on a frame or on a line.",
+    "Frame, line, frame, line; the numbers grow.",
+    "Wrong cards are the number taken away, or one off."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "count"
+    ],
+    "mechanism": "taking away leaves fewer",
+    "summary": "The child takes counters off a ten frame or moves a frog back along a number line, then puts the number that is left in the box, which is modeling and solving subtraction within 10."
+  },
+  "problems": [
+    {
+      "params": {
+        "op": "-",
+        "start": 6,
+        "by": 2,
+        "max": 10,
+        "show": "frame",
+        "cards": [
+          2,
+          4,
+          5,
+          8
+        ]
+      },
+      "ask": "Six counters. Take two away. How many are left? Put that number in the box.",
+      "goal": "The frame shows 6 with 2 taken away, and the box holds 4.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-6"
+        },
+        {
+          "do": "click",
+          "target": "#cell-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "op": "-",
+        "start": 7,
+        "by": 3,
+        "max": 10,
+        "show": "line",
+        "cards": [
+          3,
+          5,
+          4,
+          10
+        ]
+      },
+      "ask": "The frog is on seven. It hops back three. Move it, then put its new number in the box.",
+      "goal": "The frog went from 7 to 4, and the box holds 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#frog",
+          "to": "#num-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#frog",
+          "to": "#num-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "op": "-",
+        "start": 10,
+        "by": 4,
+        "max": 10,
+        "show": "frame",
+        "cards": [
+          4,
+          7,
+          6,
+          5
+        ]
+      },
+      "ask": "The frame is full. Take four away. How many are left in the frame?",
+      "goal": "The frame shows 10 with 4 taken away, and the box holds 6.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cell-10"
+        },
+        {
+          "do": "click",
+          "target": "#cell-9"
+        },
+        {
+          "do": "click",
+          "target": "#cell-8"
+        },
+        {
+          "do": "click",
+          "target": "#cell-7"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#cell-10"
+        },
+        {
+          "do": "click",
+          "target": "#cell-9"
+        },
+        {
+          "do": "click",
+          "target": "#cell-8"
+        },
+        {
+          "do": "click",
+          "target": "#cell-7"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "op": "-",
+        "start": 9,
+        "by": 6,
+        "max": 10,
+        "show": "line",
+        "cards": [
+          4,
+          6,
+          3,
+          2
+        ]
+      },
+      "ask": "Nine take away six. Show it with the frog. Then put the answer in the box.",
+      "goal": "The frog went from 9 to 3, and the box holds 3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#frog",
+          "to": "#num-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#frog",
+          "to": "#num-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#how-many"
+        }
+      ]
+    }
+  ]
+}

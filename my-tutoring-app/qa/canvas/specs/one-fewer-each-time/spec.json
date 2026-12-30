@@ -1,0 +1,194 @@
+{
+  "id": "one-fewer-each-time",
+  "title": "Count Back",
+  "request": {
+    "topic": "Counting back from 10",
+    "grade": "kindergarten",
+    "objective": "Count backwards from 10 as one object goes away each time."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-02-E)",
+  "program": "../../programs/skip-count.tsx",
+  "polish": [
+    "One new idea: counting back means one goes away each time.",
+    "Back from 5, then from 8, then from 10.",
+    "Wrong cards go up instead of down."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "each step back is one fewer",
+    "summary": "Each box holds one thing fewer than the box before; the child puts in the missing numbers, which is counting back from 10 with objects."
+  },
+  "problems": [
+    {
+      "params": {
+        "step": -1,
+        "start": 5,
+        "boxes": 5,
+        "thing": "🍎",
+        "missing": [
+          2,
+          4
+        ],
+        "cards": [
+          2,
+          6,
+          4
+        ]
+      },
+      "ask": "Someone eats one apple each time. Count back from five. Which numbers are missing?",
+      "goal": "The empty places read 4, 2.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "step": -1,
+        "start": 8,
+        "boxes": 6,
+        "thing": "🎈",
+        "missing": [
+          2,
+          4,
+          5
+        ],
+        "cards": [
+          5,
+          7,
+          4,
+          9
+        ]
+      },
+      "ask": "One balloon pops each time. Count back and fill the empty places.",
+      "goal": "The empty places read 7, 5, 4.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "step": -1,
+        "start": 10,
+        "boxes": 10,
+        "thing": "⭐",
+        "missing": [
+          2,
+          4,
+          7,
+          10
+        ],
+        "cards": [
+          4,
+          9,
+          1,
+          7,
+          11
+        ]
+      },
+      "ask": "Ten stars. One goes out each time. Count all the way back.",
+      "goal": "The empty places read 9, 7, 4, 1.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-7"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-7"
+        },
+        {
+          "do": "drag",
+          "target": "#card-5",
+          "to": "#place-10"
+        }
+      ]
+    }
+  ]
+}
