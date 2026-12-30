@@ -35,7 +35,7 @@ function source(id: string): string {
 
 /** On the menu with no boss. Shorten this list by giving one a boss (`/add-live-tutor-tools`); never add to it. */
 const NO_BOSS = [
-  'airfoil-lab', 'annotated-example', 'bio-compare-contrast', 'bio-process-animator', 'blueprint-canvas', 'bridge-builder',
+  'airfoil-lab', 'annotated-example', 'bio-process-animator', 'blueprint-canvas', 'bridge-builder',
   'character-web', 'dna-explorer', 'dot-plot', 'dump-truck-loader',
   'energy-cycle-engine', 'engine-explorer', 'evolution-timeline', 'excavator-arm-simulator', 'foundation-builder',
   'hydraulics-lab', 'inheritance-lab', 
