@@ -1,0 +1,315 @@
+{
+  "id": "title-author-picture",
+  "title": "Title, Author, Picture",
+  "request": {
+    "topic": "Basic text features",
+    "grade": "kindergarten",
+    "objective": "Point to and name the title, the author and the pictures of a book."
+  },
+  "from": "k-audit 2026-12-30, night build (LA006-06-B)",
+  "program": "../../programs/parts-of-the-page.tsx",
+  "polish": [
+    "One new idea: the author is the person who wrote the book.",
+    "Two parts, then three, then three in new places.",
+    "A sticker says its part when it is picked up."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "each part of a cover tells something",
+    "summary": "The child puts a star on the title, a pencil on the name of the author and a paint box on the picture of a cover, which is pointing to and naming basic text features."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Title and Author",
+        "paper": "cover",
+        "color": "#be123c",
+        "parts": [
+          {
+            "id": "title",
+            "kind": "words",
+            "text": "Hen and Duck",
+            "say": "Hen and Duck",
+            "x": 40,
+            "y": 26,
+            "w": 340,
+            "h": 64,
+            "size": 42
+          },
+          {
+            "id": "picture",
+            "kind": "picture",
+            "pic": "🐔",
+            "say": "a picture of a hen",
+            "x": 90,
+            "y": 104,
+            "w": 240,
+            "h": 190
+          },
+          {
+            "id": "author",
+            "kind": "small",
+            "text": "by Mia Brook",
+            "say": "by Mia Brook",
+            "x": 110,
+            "y": 318,
+            "w": 200,
+            "h": 40,
+            "size": 22
+          }
+        ],
+        "stickers": [
+          {
+            "id": "title",
+            "pic": "⭐",
+            "say": "the title",
+            "fits": "title"
+          },
+          {
+            "id": "author",
+            "pic": "✏️",
+            "say": "the author",
+            "fits": "author"
+          }
+        ]
+      },
+      "ask": "The star goes on the title. The pencil goes on the author, who wrote the book.",
+      "goal": "The star is on the title and the pencil on the author.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#title",
+          "to": "#on-title"
+        },
+        {
+          "do": "drag",
+          "target": "#author",
+          "to": "#on-author"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#title",
+          "to": "#on-author"
+        },
+        {
+          "do": "drag",
+          "target": "#author",
+          "to": "#on-title"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Title, Author, Picture",
+        "paper": "cover",
+        "color": "#1d4ed8",
+        "parts": [
+          {
+            "id": "picture",
+            "kind": "picture",
+            "pic": "🐟",
+            "say": "a picture of a fish",
+            "x": 80,
+            "y": 20,
+            "w": 260,
+            "h": 180
+          },
+          {
+            "id": "title",
+            "kind": "words",
+            "text": "Fish at Night",
+            "say": "Fish at Night",
+            "x": 30,
+            "y": 214,
+            "w": 360,
+            "h": 66,
+            "size": 42
+          },
+          {
+            "id": "author",
+            "kind": "small",
+            "text": "by Dan Reed",
+            "say": "by Dan Reed",
+            "x": 110,
+            "y": 300,
+            "w": 200,
+            "h": 40,
+            "size": 22
+          }
+        ],
+        "stickers": [
+          {
+            "id": "picture",
+            "pic": "🎨",
+            "say": "the picture",
+            "fits": "picture"
+          },
+          {
+            "id": "title",
+            "pic": "⭐",
+            "say": "the title",
+            "fits": "title"
+          },
+          {
+            "id": "author",
+            "pic": "✏️",
+            "say": "the author",
+            "fits": "author"
+          }
+        ]
+      },
+      "ask": "Now three stickers: the title, the author and the picture. Put each one on.",
+      "goal": "Star on the title, pencil on the author, paint on the picture.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#picture",
+          "to": "#on-picture"
+        },
+        {
+          "do": "drag",
+          "target": "#title",
+          "to": "#on-title"
+        },
+        {
+          "do": "drag",
+          "target": "#author",
+          "to": "#on-author"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#picture",
+          "to": "#on-picture"
+        },
+        {
+          "do": "drag",
+          "target": "#title",
+          "to": "#on-author"
+        },
+        {
+          "do": "drag",
+          "target": "#author",
+          "to": "#on-title"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Title, Author, Picture",
+        "paper": "cover",
+        "color": "#15803d",
+        "parts": [
+          {
+            "id": "author",
+            "kind": "small",
+            "text": "by Ana Flores",
+            "say": "by Ana Flores",
+            "x": 20,
+            "y": 14,
+            "w": 190,
+            "h": 40,
+            "size": 20
+          },
+          {
+            "id": "picture",
+            "kind": "picture",
+            "pic": "🌻",
+            "say": "a picture of a sunflower",
+            "x": 220,
+            "y": 40,
+            "w": 180,
+            "h": 230
+          },
+          {
+            "id": "title",
+            "kind": "words",
+            "text": "Tall!",
+            "say": "Tall",
+            "x": 30,
+            "y": 140,
+            "w": 170,
+            "h": 80,
+            "size": 56
+          },
+          {
+            "id": "new",
+            "kind": "small",
+            "text": "New!",
+            "say": "New",
+            "x": 30,
+            "y": 316,
+            "w": 110,
+            "h": 44,
+            "size": 22
+          }
+        ],
+        "stickers": [
+          {
+            "id": "author",
+            "pic": "✏️",
+            "say": "the author",
+            "fits": "author"
+          },
+          {
+            "id": "picture",
+            "pic": "🎨",
+            "say": "the picture",
+            "fits": "picture"
+          },
+          {
+            "id": "title",
+            "pic": "⭐",
+            "say": "the title",
+            "fits": "title"
+          }
+        ]
+      },
+      "ask": "The parts moved! Tap to hear each one, then put on all three stickers.",
+      "goal": "Star on the title, pencil on the author, paint on the picture.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#author",
+          "to": "#on-author"
+        },
+        {
+          "do": "drag",
+          "target": "#picture",
+          "to": "#on-picture"
+        },
+        {
+          "do": "drag",
+          "target": "#title",
+          "to": "#on-title"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#author",
+          "to": "#on-new"
+        },
+        {
+          "do": "drag",
+          "target": "#picture",
+          "to": "#on-picture"
+        },
+        {
+          "do": "drag",
+          "target": "#title",
+          "to": "#on-title"
+        }
+      ]
+    }
+  ]
+}

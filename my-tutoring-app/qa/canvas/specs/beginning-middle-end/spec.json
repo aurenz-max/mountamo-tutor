@@ -1,0 +1,430 @@
+{
+  "id": "beginning-middle-end",
+  "title": "Beginning, Middle, End",
+  "request": {
+    "topic": "Parts of a story",
+    "grade": "kindergarten",
+    "objective": "Put story events in order and tell the beginning, the middle and the end."
+  },
+  "from": "k-audit 2026-12-30, night build (LA006-01-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a story starts, something happens, and then it ends.",
+    "Three events, then four, then four with two in the middle.",
+    "Only the words tell the order, so the child listens to every card."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a story has a beginning, a middle and an end",
+    "summary": "The child hears what happens on each card and puts it at the beginning, in the middle or at the end of the story, which is sequencing major story events and labelling beginning, middle and end."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Beginning, Middle, End",
+        "places": [
+          {
+            "id": "begin",
+            "label": "Beginning",
+            "say": "the beginning",
+            "pics": []
+          },
+          {
+            "id": "middle",
+            "label": "Middle",
+            "say": "the middle",
+            "pics": []
+          },
+          {
+            "id": "end",
+            "label": "End",
+            "say": "the end",
+            "pics": []
+          }
+        ],
+        "cards": [
+          {
+            "id": "sleep",
+            "say": "Duck goes to sleep at night",
+            "bg": "night",
+            "pics": [
+              [
+                "🦆",
+                40,
+                52,
+                46
+              ],
+              [
+                "🌙",
+                82,
+                24,
+                26
+              ]
+            ],
+            "fits": "end"
+          },
+          {
+            "id": "wake",
+            "say": "Duck wakes up in the morning",
+            "bg": "grass",
+            "pics": [
+              [
+                "🦆",
+                40,
+                52,
+                46
+              ],
+              [
+                "☀️",
+                82,
+                24,
+                28
+              ]
+            ],
+            "fits": "begin"
+          },
+          {
+            "id": "swim",
+            "say": "Duck swims all day",
+            "bg": "water",
+            "pics": [
+              [
+                "🦆",
+                52,
+                44,
+                52
+              ]
+            ],
+            "fits": "middle"
+          }
+        ]
+      },
+      "ask": "This is a story about Duck's day. Find the beginning, the middle and the end.",
+      "goal": "Wakes up, swims, goes to sleep.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sleep",
+          "to": "#in-end"
+        },
+        {
+          "do": "drag",
+          "target": "#wake",
+          "to": "#in-begin"
+        },
+        {
+          "do": "drag",
+          "target": "#swim",
+          "to": "#in-middle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sleep",
+          "to": "#in-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#wake",
+          "to": "#in-begin"
+        },
+        {
+          "do": "drag",
+          "target": "#swim",
+          "to": "#in-end"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Beginning, Middle, End",
+        "places": [
+          {
+            "id": "begin",
+            "label": "Beginning",
+            "say": "the beginning",
+            "pics": []
+          },
+          {
+            "id": "middle",
+            "label": "Middle",
+            "say": "the middle",
+            "pics": []
+          },
+          {
+            "id": "end",
+            "label": "End",
+            "say": "the end",
+            "pics": []
+          }
+        ],
+        "cards": [
+          {
+            "id": "bag",
+            "say": "Mia looks in her bag",
+            "pics": [
+              [
+                "👧🏾",
+                30,
+                46,
+                44
+              ],
+              [
+                "🎒",
+                76,
+                50,
+                42
+              ]
+            ],
+            "fits": "middle"
+          },
+          {
+            "id": "find",
+            "say": "Mia hugs the bear she found",
+            "pics": [
+              [
+                "👧🏾",
+                32,
+                46,
+                46
+              ],
+              [
+                "🧸",
+                76,
+                50,
+                44
+              ]
+            ],
+            "fits": "end"
+          },
+          {
+            "id": "lost",
+            "say": "Mia sees that her bear is gone",
+            "pics": [
+              [
+                "👧🏾",
+                52,
+                46,
+                52
+              ]
+            ],
+            "fits": "begin"
+          },
+          {
+            "id": "bed",
+            "say": "Mia looks under her bed",
+            "pics": [
+              [
+                "👧🏾",
+                28,
+                46,
+                42
+              ],
+              [
+                "🛏️",
+                74,
+                50,
+                48
+              ]
+            ],
+            "fits": "middle"
+          }
+        ]
+      },
+      "ask": "Mia lost her bear! Find the beginning, the end, and two things in the middle.",
+      "goal": "Bear is gone; looks in bag and under bed; finds it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#in-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#find",
+          "to": "#in-end"
+        },
+        {
+          "do": "drag",
+          "target": "#lost",
+          "to": "#in-begin"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#in-middle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#in-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#find",
+          "to": "#in-begin"
+        },
+        {
+          "do": "drag",
+          "target": "#lost",
+          "to": "#in-begin"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#in-middle"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Beginning, Middle, End",
+        "places": [
+          {
+            "id": "begin",
+            "label": "Beginning",
+            "say": "the beginning",
+            "pics": []
+          },
+          {
+            "id": "middle",
+            "label": "Middle",
+            "say": "the middle",
+            "pics": []
+          },
+          {
+            "id": "end",
+            "label": "End",
+            "say": "the end",
+            "pics": []
+          }
+        ],
+        "cards": [
+          {
+            "id": "dry",
+            "say": "safe and dry, Bear eats hot soup",
+            "bg": "room",
+            "pics": [
+              [
+                "🐻",
+                32,
+                46,
+                48
+              ],
+              [
+                "🍲",
+                78,
+                54,
+                36
+              ]
+            ],
+            "fits": "end"
+          },
+          {
+            "id": "wave",
+            "say": "then a wave tips his boat over",
+            "bg": "water",
+            "pics": [
+              [
+                "🌊",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "middle"
+          },
+          {
+            "id": "row",
+            "say": "Bear sets out in a little boat",
+            "bg": "water",
+            "pics": [
+              [
+                "🐻",
+                30,
+                40,
+                40
+              ],
+              [
+                "⛵",
+                74,
+                42,
+                46
+              ]
+            ],
+            "fits": "begin"
+          },
+          {
+            "id": "swim",
+            "say": "so Bear has to swim and swim",
+            "bg": "water",
+            "pics": [
+              [
+                "🐻",
+                52,
+                50,
+                48
+              ]
+            ],
+            "fits": "middle"
+          }
+        ]
+      },
+      "ask": "Bear takes a boat trip. Find the beginning, the end, and two things in the middle.",
+      "goal": "Sets out; wave and swim; safe and dry.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dry",
+          "to": "#in-end"
+        },
+        {
+          "do": "drag",
+          "target": "#wave",
+          "to": "#in-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#row",
+          "to": "#in-begin"
+        },
+        {
+          "do": "drag",
+          "target": "#swim",
+          "to": "#in-middle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dry",
+          "to": "#in-end"
+        },
+        {
+          "do": "drag",
+          "target": "#wave",
+          "to": "#in-middle"
+        },
+        {
+          "do": "drag",
+          "target": "#row",
+          "to": "#in-begin"
+        },
+        {
+          "do": "drag",
+          "target": "#swim",
+          "to": "#in-end"
+        }
+      ]
+    }
+  ]
+}

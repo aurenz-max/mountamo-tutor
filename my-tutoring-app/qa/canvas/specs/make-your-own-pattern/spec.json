@@ -1,0 +1,318 @@
+{
+  "id": "make-your-own-pattern",
+  "title": "Make Your Own Pattern",
+  "request": {
+    "topic": "Creating patterns",
+    "grade": "kindergarten",
+    "objective": "Create an original pattern with several elements and tell what repeats."
+  },
+  "from": "k-audit 2026-12-30, night build (PTRN001-01-G)",
+  "program": "../../programs/make-a-pattern.tsx",
+  "polish": [
+    "One new idea: you choose a part, and then you repeat it.",
+    "Any pattern, then one with three kinds, then one that repeats in another way than a pattern on show.",
+    "There are many right answers; a string with no repeating part does not count."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "a part that repeats over and over makes a pattern",
+    "summary": "The child chooses pictures and hangs them in a pattern of their own; any part that repeats all along the string counts, and then the tutor asks what repeats, which is creating and explaining original patterns."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Make a Pattern",
+        "kinds": [
+          {
+            "pic": "🍎",
+            "say": "apple"
+          },
+          {
+            "pic": "🍃",
+            "say": "leaf"
+          },
+          {
+            "pic": "⭐",
+            "say": "star"
+          }
+        ],
+        "length": 8
+      },
+      "ask": "Make your own pattern! Choose pictures and repeat them to the end of the string.",
+      "goal": "The string is full and a part of two to four pictures repeats all the way.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-3"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Three Kinds",
+        "kinds": [
+          {
+            "pic": "🌻",
+            "say": "flower"
+          },
+          {
+            "pic": "🦋",
+            "say": "butterfly"
+          },
+          {
+            "pic": "🐞",
+            "say": "ladybug"
+          }
+        ],
+        "length": 9,
+        "need": 3
+      },
+      "ask": "This time use all three pictures. Make a part, then repeat it to the end.",
+      "goal": "All three pictures are used and the part repeats all the way.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-3"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-3"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "A New Way",
+        "kinds": [
+          {
+            "pic": "🥁",
+            "say": "drum"
+          },
+          {
+            "pic": "🎸",
+            "say": "guitar"
+          },
+          {
+            "pic": "🔔",
+            "say": "bell"
+          }
+        ],
+        "length": 8,
+        "shown": [
+          1,
+          2,
+          1,
+          2,
+          1,
+          2,
+          1,
+          2
+        ]
+      },
+      "ask": "The top one takes turns: one, other, one, other. Make one that does not just take turns.",
+      "goal": "The string repeats in a way that is not one of each in turn.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-3"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-3"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-3"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-3"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        }
+      ]
+    }
+  ]
+}

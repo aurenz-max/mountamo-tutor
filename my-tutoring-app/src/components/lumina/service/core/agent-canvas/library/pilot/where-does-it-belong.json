@@ -1,0 +1,627 @@
+{
+ "id": "where-does-it-belong",
+ "title": "Where Does It Belong?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "things belong in places where they are used",
+  "summary": "The child puts each thing (clothes, a soup pot, soap, a cow) in the place where it is usually found, which is matching objects to their typical locations."
+ },
+ "request": {
+  "topic": "Things and their places",
+  "grade": "kindergarten",
+  "objective": "Match objects to the places where they are usually found."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Where Does It Belong?",
+    "places": [
+     {
+      "id": "bed",
+      "label": "Bedroom",
+      "say": "the bedroom",
+      "bg": "room",
+      "pics": [
+       [
+        "🛏️",
+        0,
+        46,
+        76
+       ]
+      ]
+     },
+     {
+      "id": "kitchen",
+      "label": "Kitchen",
+      "say": "the kitchen",
+      "bg": "room",
+      "pics": [
+       [
+        "🍳",
+        0,
+        46,
+        66
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "blanket",
+      "say": "clothes to put on",
+      "pics": [
+       [
+        "👕",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "bed"
+     },
+     {
+      "id": "pot",
+      "say": "a soup pot",
+      "pics": [
+       [
+        "🍲",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "kitchen"
+     },
+     {
+      "id": "bear",
+      "say": "a bear to sleep with",
+      "pics": [
+       [
+        "🧸",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "bed"
+     },
+     {
+      "id": "fridge",
+      "say": "a bowl and spoon",
+      "pics": [
+       [
+        "🥣",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "kitchen"
+     }
+    ]
+   },
+   "ask": "Bedroom or kitchen? Put each thing where people use it.",
+   "goal": "Clothes and the bear: bedroom; pot and bowl: kitchen.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#blanket",
+     "to": "#in-bed"
+    },
+    {
+     "do": "drag",
+     "target": "#pot",
+     "to": "#in-kitchen"
+    },
+    {
+     "do": "drag",
+     "target": "#bear",
+     "to": "#in-bed"
+    },
+    {
+     "do": "drag",
+     "target": "#fridge",
+     "to": "#in-kitchen"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#blanket",
+     "to": "#in-bed"
+    },
+    {
+     "do": "drag",
+     "target": "#pot",
+     "to": "#in-kitchen"
+    },
+    {
+     "do": "drag",
+     "target": "#bear",
+     "to": "#in-kitchen"
+    },
+    {
+     "do": "drag",
+     "target": "#fridge",
+     "to": "#in-kitchen"
+    }
+   ],
+   "scene": {
+    "places": [
+     "the bedroom",
+     "the kitchen"
+    ],
+    "cards": [
+     "clothes to put on: not placed yet",
+     "a soup pot: not placed yet",
+     "a bear to sleep with: not placed yet",
+     "a bowl and spoon: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the bedroom",
+     "the kitchen"
+    ],
+    "cards": [
+     "clothes to put on: in the bedroom",
+     "a soup pot: in the kitchen",
+     "a bear to sleep with: in the bedroom",
+     "a bowl and spoon: in the kitchen"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the bedroom",
+     "the kitchen"
+    ],
+    "cards": [
+     "clothes to put on: in the bedroom",
+     "a soup pot: in the kitchen",
+     "a bear to sleep with: in the kitchen",
+     "a bowl and spoon: in the kitchen"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Where Does It Belong?",
+    "places": [
+     {
+      "id": "bath",
+      "label": "Bathroom",
+      "say": "the bathroom",
+      "bg": "room",
+      "pics": [
+       [
+        "🛁",
+        0,
+        46,
+        72
+       ]
+      ]
+     },
+     {
+      "id": "library",
+      "label": "Library",
+      "say": "the library",
+      "bg": "room",
+      "pics": [
+       [
+        "📚",
+        0,
+        46,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "farm",
+      "label": "Farm",
+      "say": "the farm",
+      "bg": "field",
+      "pics": [
+       [
+        "🚜",
+        0,
+        46,
+        72
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "soap",
+      "say": "soap",
+      "pics": [
+       [
+        "🧼",
+        52,
+        46,
+        54
+       ]
+      ],
+      "fits": "bath"
+     },
+     {
+      "id": "cow",
+      "say": "a cow",
+      "pics": [
+       [
+        "🐄",
+        52,
+        46,
+        60
+       ]
+      ],
+      "fits": "farm"
+     },
+     {
+      "id": "book",
+      "say": "a book to borrow",
+      "pics": [
+       [
+        "📖",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "library"
+     },
+     {
+      "id": "brush",
+      "say": "a toothbrush",
+      "pics": [
+       [
+        "🪥",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "bath"
+     },
+     {
+      "id": "hay",
+      "say": "a pig",
+      "pics": [
+       [
+        "🐖",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "farm"
+     }
+    ]
+   },
+   "ask": "Three places now. Where would you find each thing?",
+   "goal": "Soap and toothbrush: bathroom; cow and pig: farm; book: library.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#soap",
+     "to": "#in-bath"
+    },
+    {
+     "do": "drag",
+     "target": "#cow",
+     "to": "#in-farm"
+    },
+    {
+     "do": "drag",
+     "target": "#book",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#brush",
+     "to": "#in-bath"
+    },
+    {
+     "do": "drag",
+     "target": "#hay",
+     "to": "#in-farm"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#soap",
+     "to": "#in-bath"
+    },
+    {
+     "do": "drag",
+     "target": "#cow",
+     "to": "#in-farm"
+    },
+    {
+     "do": "drag",
+     "target": "#book",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#brush",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#hay",
+     "to": "#in-farm"
+    }
+   ],
+   "scene": {
+    "places": [
+     "the bathroom",
+     "the library",
+     "the farm"
+    ],
+    "cards": [
+     "soap: not placed yet",
+     "a cow: not placed yet",
+     "a book to borrow: not placed yet",
+     "a toothbrush: not placed yet",
+     "a pig: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the bathroom",
+     "the library",
+     "the farm"
+    ],
+    "cards": [
+     "soap: in the bathroom",
+     "a cow: in the farm",
+     "a book to borrow: in the library",
+     "a toothbrush: in the bathroom",
+     "a pig: in the farm"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the bathroom",
+     "the library",
+     "the farm"
+    ],
+    "cards": [
+     "soap: in the bathroom",
+     "a cow: in the farm",
+     "a book to borrow: in the library",
+     "a toothbrush: in the library",
+     "a pig: in the farm"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Where Does It Belong?",
+    "places": [
+     {
+      "id": "beach",
+      "label": "Beach",
+      "say": "the beach",
+      "pics": [
+       [
+        "🏖️",
+        0,
+        46,
+        80
+       ]
+      ]
+     },
+     {
+      "id": "school",
+      "label": "School",
+      "say": "school",
+      "bg": "grass",
+      "pics": [
+       [
+        "🏫",
+        0,
+        44,
+        80
+       ]
+      ]
+     },
+     {
+      "id": "garden",
+      "label": "Garden",
+      "say": "the garden",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌷",
+        -28,
+        48,
+        52
+       ],
+       [
+        "🌻",
+        28,
+        44,
+        56
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "shell",
+      "say": "a seashell",
+      "pics": [
+       [
+        "🐚",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "beach"
+     },
+     {
+      "id": "bag",
+      "say": "a school bag",
+      "pics": [
+       [
+        "🎒",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "school"
+     },
+     {
+      "id": "crab",
+      "say": "a crab",
+      "pics": [
+       [
+        "🦀",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "beach"
+     },
+     {
+      "id": "carrot",
+      "say": "a carrot growing",
+      "pics": [
+       [
+        "🥕",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "garden"
+     },
+     {
+      "id": "pencil",
+      "say": "pencils to write with",
+      "pics": [
+       [
+        "✏️",
+        52,
+        46,
+        54
+       ]
+      ],
+      "fits": "school"
+     }
+    ]
+   },
+   "ask": "A beach, a school and a garden. Where does each thing belong?",
+   "goal": "Shell and crab: beach; bag and pencils: school; carrot: garden.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#shell",
+     "to": "#in-beach"
+    },
+    {
+     "do": "drag",
+     "target": "#bag",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#crab",
+     "to": "#in-beach"
+    },
+    {
+     "do": "drag",
+     "target": "#carrot",
+     "to": "#in-garden"
+    },
+    {
+     "do": "drag",
+     "target": "#pencil",
+     "to": "#in-school"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#shell",
+     "to": "#in-beach"
+    },
+    {
+     "do": "drag",
+     "target": "#bag",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#crab",
+     "to": "#in-beach"
+    },
+    {
+     "do": "drag",
+     "target": "#carrot",
+     "to": "#in-beach"
+    },
+    {
+     "do": "drag",
+     "target": "#pencil",
+     "to": "#in-school"
+    }
+   ],
+   "scene": {
+    "places": [
+     "the beach",
+     "school",
+     "the garden"
+    ],
+    "cards": [
+     "a seashell: not placed yet",
+     "a school bag: not placed yet",
+     "a crab: not placed yet",
+     "a carrot growing: not placed yet",
+     "pencils to write with: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the beach",
+     "school",
+     "the garden"
+    ],
+    "cards": [
+     "a seashell: in the beach",
+     "a school bag: in school",
+     "a crab: in the beach",
+     "a carrot growing: in the garden",
+     "pencils to write with: in school"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the beach",
+     "school",
+     "the garden"
+    ],
+    "cards": [
+     "a seashell: in the beach",
+     "a school bag: in school",
+     "a crab: in the beach",
+     "a carrot growing: in the beach",
+     "pencils to write with: in school"
+    ]
+   }
+  }
+ ]
+}

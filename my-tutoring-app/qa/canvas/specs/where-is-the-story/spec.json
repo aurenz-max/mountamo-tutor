@@ -1,0 +1,497 @@
+{
+  "id": "where-is-the-story",
+  "title": "Where Is the Story?",
+  "request": {
+    "topic": "Story settings",
+    "grade": "kindergarten",
+    "objective": "Match parts of a story to its setting and tell when the place changes."
+  },
+  "from": "k-audit 2026-12-30, night build (LA006-01-B)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: the setting is the place where the story happens.",
+    "Two places, then three, then one trip with changing places.",
+    "The words hint at the place but never name it."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "the setting is where a part of the story happens",
+    "summary": "The child hears a line of a story and puts it in the place where it happens, and then follows Fox from place to place, which is matching settings to pictures and finding where the setting changes."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Where Is the Story?",
+        "places": [
+          {
+            "id": "woods",
+            "label": "Woods",
+            "say": "the woods",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌲",
+                -40,
+                44,
+                62
+              ],
+              [
+                "🌲",
+                30,
+                44,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "sea",
+            "label": "Sea",
+            "say": "the sea",
+            "bg": "water",
+            "pics": [
+              [
+                "⛵",
+                0,
+                44,
+                58
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "crab",
+            "say": "a crab pinches Fox on the toe",
+            "pics": [
+              [
+                "🦀",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "sea"
+          },
+          {
+            "id": "owl",
+            "say": "an owl looks down from a branch",
+            "pics": [
+              [
+                "🦉",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "woods"
+          },
+          {
+            "id": "whale",
+            "say": "a whale jumps out of the waves",
+            "pics": [
+              [
+                "🐳",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "sea"
+          },
+          {
+            "id": "nut",
+            "say": "Fox finds nuts under the trees",
+            "pics": [
+              [
+                "🌰",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "woods"
+          }
+        ]
+      },
+      "ask": "The setting is where a story happens. Listen to each part. Where is it?",
+      "goal": "Owl and nuts: the woods; crab and whale: the sea.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#crab",
+          "to": "#in-sea"
+        },
+        {
+          "do": "drag",
+          "target": "#owl",
+          "to": "#in-woods"
+        },
+        {
+          "do": "drag",
+          "target": "#whale",
+          "to": "#in-sea"
+        },
+        {
+          "do": "drag",
+          "target": "#nut",
+          "to": "#in-woods"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#crab",
+          "to": "#in-woods"
+        },
+        {
+          "do": "drag",
+          "target": "#owl",
+          "to": "#in-woods"
+        },
+        {
+          "do": "drag",
+          "target": "#whale",
+          "to": "#in-sea"
+        },
+        {
+          "do": "drag",
+          "target": "#nut",
+          "to": "#in-woods"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Where Is the Story?",
+        "places": [
+          {
+            "id": "castle",
+            "label": "Castle",
+            "say": "a castle",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏰",
+                0,
+                44,
+                74
+              ]
+            ]
+          },
+          {
+            "id": "farm",
+            "label": "Farm",
+            "say": "a farm",
+            "bg": "field",
+            "pics": [
+              [
+                "🚜",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "space",
+            "label": "Space",
+            "say": "up in space",
+            "bg": "night",
+            "pics": [
+              [
+                "🚀",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "hen",
+            "say": "the hen sits on her eggs",
+            "pics": [
+              [
+                "🐔",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "farm"
+          },
+          {
+            "id": "star",
+            "say": "Bear floats past the stars",
+            "pics": [
+              [
+                "🐻",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "space"
+          },
+          {
+            "id": "knight",
+            "say": "the king opens the great gate",
+            "pics": [
+              [
+                "🛡️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "castle"
+          },
+          {
+            "id": "pig",
+            "say": "the pigs eat their corn",
+            "pics": [
+              [
+                "🌽",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "farm"
+          },
+          {
+            "id": "moon",
+            "say": "Bear lands on the moon",
+            "pics": [
+              [
+                "🌙",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "space"
+          }
+        ]
+      },
+      "ask": "Three stories, three settings. Where does each part happen?",
+      "goal": "Hen and pigs: farm; stars and moon: space; king: castle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hen",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#in-space"
+        },
+        {
+          "do": "drag",
+          "target": "#knight",
+          "to": "#in-castle"
+        },
+        {
+          "do": "drag",
+          "target": "#pig",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#in-space"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hen",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#in-space"
+        },
+        {
+          "do": "drag",
+          "target": "#knight",
+          "to": "#in-castle"
+        },
+        {
+          "do": "drag",
+          "target": "#pig",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#in-castle"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Where Is the Story?",
+        "places": [
+          {
+            "id": "home",
+            "label": "Home",
+            "say": "Fox at home",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                0,
+                44,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "woods",
+            "label": "Woods",
+            "say": "the woods",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌲",
+                -40,
+                44,
+                62
+              ],
+              [
+                "🌲",
+                30,
+                44,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "sea",
+            "label": "Sea",
+            "say": "the sea",
+            "bg": "water",
+            "pics": [
+              [
+                "⛵",
+                0,
+                44,
+                58
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "soup",
+            "say": "Fox cooks soup in his kitchen",
+            "pics": [
+              [
+                "🍲",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "home"
+          },
+          {
+            "id": "path",
+            "say": "Fox walks past the tall trees",
+            "pics": [
+              [
+                "🦊",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "woods"
+          },
+          {
+            "id": "dig",
+            "say": "Fox digs in the wet sand",
+            "pics": [
+              [
+                "🪣",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "sea"
+          },
+          {
+            "id": "bed",
+            "say": "Fox is back in his own bed",
+            "pics": [
+              [
+                "🛏️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "home"
+          }
+        ]
+      },
+      "ask": "Fox goes on a trip and comes back. Follow him! Where is he each time?",
+      "goal": "Soup and bed: home; tall trees: woods; wet sand: sea.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#path",
+          "to": "#in-woods"
+        },
+        {
+          "do": "drag",
+          "target": "#dig",
+          "to": "#in-sea"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#in-home"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#path",
+          "to": "#in-woods"
+        },
+        {
+          "do": "drag",
+          "target": "#dig",
+          "to": "#in-sea"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#in-sea"
+        }
+      ]
+    }
+  ]
+}

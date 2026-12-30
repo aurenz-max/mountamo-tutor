@@ -1,0 +1,206 @@
+{
+  "id": "not-enough-to-go-round",
+  "title": "Not Enough to Go Round",
+  "request": {
+    "topic": "Scarcity",
+    "grade": "kindergarten",
+    "objective": "See what happens when there is less of something than people want."
+  },
+  "from": "k-audit 2026-12-30, night build (SS002-04-A, SS002-04-E)",
+  "program": "../../programs/not-enough-to-go-round.tsx",
+  "polish": [
+    "One new idea: when more people want it than there is, some go without.",
+    "One goes without, then three, then a popular toy.",
+    "The child can give first or say the number first."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "predict",
+      "place"
+    ],
+    "mechanism": "when there is not enough, some go without",
+    "summary": "Children line up for lemonade or a popular toy and there are fewer than children; the child says how many will go without and hands them out to see, which is exploring scarcity and predicting what a shortage does."
+  },
+  "problems": [
+    {
+      "params": {
+        "thing": "🥤",
+        "kids": 4,
+        "have": 3,
+        "cards": [
+          2,
+          1,
+          4
+        ]
+      },
+      "ask": "Four children want lemonade. The lemons ran out! How many children go without?",
+      "goal": "3 of the 4 children have one, and the box says 1 go without.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#go-without"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#kid-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#kid-2"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#kid-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#go-without"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#kid-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#kid-2"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#kid-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🥤",
+        "kids": 6,
+        "have": 4,
+        "cards": [
+          4,
+          2,
+          6,
+          1
+        ]
+      },
+      "ask": "A hot day, and more children come. How many will go without a drink?",
+      "goal": "4 of the 6 children have one, and the box says 2 go without.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#go-without"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#kid-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#kid-2"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#kid-3"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#kid-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#go-without"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#kid-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#kid-2"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-3",
+          "to": "#kid-3"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-4",
+          "to": "#kid-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🧸",
+        "kids": 7,
+        "have": 2,
+        "cards": [
+          2,
+          7,
+          5,
+          4
+        ]
+      },
+      "ask": "Every child wants this bear, and the shop has two. How many go without?",
+      "goal": "2 of the 7 children have one, and the box says 5 go without.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#go-without"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#kid-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#kid-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#go-without"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-1",
+          "to": "#kid-1"
+        },
+        {
+          "do": "drag",
+          "target": "#thing-2",
+          "to": "#kid-2"
+        }
+      ]
+    }
+  ]
+}

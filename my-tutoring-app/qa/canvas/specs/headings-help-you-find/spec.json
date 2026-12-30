@@ -1,0 +1,295 @@
+{
+  "id": "headings-help-you-find",
+  "title": "Headings Help You Find",
+  "request": {
+    "topic": "Headings in nonfiction",
+    "grade": "kindergarten",
+    "objective": "Locate headings in simple nonfiction pages and use them to find what you want to know."
+  },
+  "from": "k-audit 2026-12-30, night build (LA006-06-D)",
+  "program": "../../programs/parts-of-the-page.tsx",
+  "polish": [
+    "One new idea: a heading is the big words over a part of the page.",
+    "Find the heading, then choose between two, then three.",
+    "The headings are read when tapped, so a child who cannot read yet can use them."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "a heading tells what the words below it are about",
+    "summary": "The child looks at a page about an animal or a plant, taps the big headings to hear them, and puts the star on a heading, then on the one that tells where to read what they want to know, which is locating headings in nonfiction text."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Find the Heading",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "head",
+            "kind": "words",
+            "text": "Frogs Jump",
+            "say": "Frogs Jump",
+            "x": 24,
+            "y": 24,
+            "w": 240,
+            "h": 50,
+            "size": 32
+          },
+          {
+            "id": "text",
+            "kind": "lines",
+            "say": "small words to read",
+            "x": 24,
+            "y": 84,
+            "w": 210,
+            "h": 150
+          },
+          {
+            "id": "picture",
+            "kind": "picture",
+            "pic": "🐸",
+            "say": "a picture of a frog",
+            "x": 250,
+            "y": 84,
+            "w": 150,
+            "h": 140
+          },
+          {
+            "id": "more",
+            "kind": "lines",
+            "say": "small words to read",
+            "x": 24,
+            "y": 250,
+            "w": 372,
+            "h": 70
+          },
+          {
+            "id": "num",
+            "kind": "small",
+            "text": "4",
+            "say": "page four",
+            "x": 180,
+            "y": 336,
+            "w": 60,
+            "h": 34,
+            "size": 20
+          }
+        ],
+        "stickers": [
+          {
+            "id": "star",
+            "pic": "⭐",
+            "say": "the star",
+            "fits": "head"
+          }
+        ]
+      },
+      "ask": "A heading is the big words over a part of a page. Put the star on it.",
+      "goal": "The star is on the heading.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-head"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-text"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Which Heading?",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "home",
+            "kind": "words",
+            "text": "Where Bears Live",
+            "say": "Where Bears Live",
+            "x": 20,
+            "y": 18,
+            "w": 290,
+            "h": 46,
+            "size": 27
+          },
+          {
+            "id": "t1",
+            "kind": "lines",
+            "say": "small words to read",
+            "x": 20,
+            "y": 72,
+            "w": 250,
+            "h": 90
+          },
+          {
+            "id": "p1",
+            "kind": "picture",
+            "pic": "🐻",
+            "say": "a picture of a bear",
+            "x": 296,
+            "y": 66,
+            "w": 104,
+            "h": 100
+          },
+          {
+            "id": "food",
+            "kind": "words",
+            "text": "What Bears Eat",
+            "say": "What Bears Eat",
+            "x": 20,
+            "y": 190,
+            "w": 290,
+            "h": 46,
+            "size": 27
+          },
+          {
+            "id": "t2",
+            "kind": "lines",
+            "say": "small words to read",
+            "x": 20,
+            "y": 244,
+            "w": 250,
+            "h": 90
+          },
+          {
+            "id": "p2",
+            "kind": "picture",
+            "pic": "🐟",
+            "say": "a picture of a fish",
+            "x": 296,
+            "y": 238,
+            "w": 104,
+            "h": 100
+          }
+        ],
+        "stickers": [
+          {
+            "id": "star",
+            "pic": "⭐",
+            "say": "the star",
+            "fits": "food"
+          }
+        ]
+      },
+      "ask": "You want to read about a bear's lunch. Tap the headings. Which one will help?",
+      "goal": "The star is on What Bears Eat.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-food"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-home"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Which Heading?",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "grow",
+            "kind": "words",
+            "text": "How Trees Grow",
+            "say": "How Trees Grow",
+            "x": 20,
+            "y": 12,
+            "w": 290,
+            "h": 42,
+            "size": 25
+          },
+          {
+            "id": "t1",
+            "kind": "lines",
+            "say": "small words to read",
+            "x": 20,
+            "y": 58,
+            "w": 370,
+            "h": 56
+          },
+          {
+            "id": "live",
+            "kind": "words",
+            "text": "Who Lives in Trees",
+            "say": "Who Lives in Trees",
+            "x": 20,
+            "y": 130,
+            "w": 290,
+            "h": 42,
+            "size": 25
+          },
+          {
+            "id": "t2",
+            "kind": "lines",
+            "say": "small words to read",
+            "x": 20,
+            "y": 176,
+            "w": 370,
+            "h": 56
+          },
+          {
+            "id": "need",
+            "kind": "words",
+            "text": "What Trees Need",
+            "say": "What Trees Need",
+            "x": 20,
+            "y": 248,
+            "w": 290,
+            "h": 42,
+            "size": 25
+          },
+          {
+            "id": "t3",
+            "kind": "lines",
+            "say": "small words to read",
+            "x": 20,
+            "y": 294,
+            "w": 370,
+            "h": 56
+          }
+        ],
+        "stickers": [
+          {
+            "id": "star",
+            "pic": "⭐",
+            "say": "the star",
+            "fits": "live"
+          }
+        ]
+      },
+      "ask": "You want to read about birds and squirrels in trees. Which heading will help?",
+      "goal": "The star is on Who Lives in Trees.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-live"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-grow"
+        }
+      ]
+    }
+  ]
+}
