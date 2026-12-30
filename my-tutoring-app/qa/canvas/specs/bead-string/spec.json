@@ -7,7 +7,7 @@
     "objective": "Copy a two-colour repeating pattern, and put the missing bead back at the end, in the middle and at the start of one. (PS5, PS2)"
   },
   "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry bead-string",
-  "program": "program.tsx",
+  "program": "../../programs/bead-string.tsx",
   "polish": [
     "Written by Claude Code (no model call) from the hopper entry.",
     "The string is never pulled tight or hung up, and a wrong bead looks like any other bead: the host Check gives the verdict.",

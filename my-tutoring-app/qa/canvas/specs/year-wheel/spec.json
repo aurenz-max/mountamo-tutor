@@ -7,7 +7,7 @@
     "objective": "Put the seasons and months in order round a year ring, place events in their season, and count the months from now to a special day, counting on past December into January. (SS004-03-E, SS004-03-G)"
   },
   "from": "qa/canvas/hopper/entries/curriculum-social-studies-K-1.json entry year-wheel",
-  "program": "program.tsx",
+  "program": "../../programs/year-wheel.tsx",
   "polish": [
     "Written by Claude Code (no model call) from the hopper entry.",
     "January sits at the top and the year goes round clockwise; an arrow over the top shows the way round. Seasons are northern-hemisphere (winter at the top).",

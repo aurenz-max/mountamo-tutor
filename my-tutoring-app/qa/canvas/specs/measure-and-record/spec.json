@@ -1,0 +1,341 @@
+{
+  "id": "measure-and-record",
+  "title": "Measure and Record",
+  "request": {
+    "topic": "Measuring with blocks and hands",
+    "grade": "kindergarten",
+    "objective": "Guess how many units long a thing is, measure it with blocks or hands laid end to end, and record the measure by tapping its numeral."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on block-ruler's program)",
+  "program": "../../programs/block-ruler.tsx",
+  "polish": [
+    "One new idea: the measure is a number you record (and can guess first). Laying units end to end from the start line was taught by block-ruler.",
+    "Shares block-ruler's program (qa/canvas/programs/block-ruler.tsx); the new params are record, guess and unit 'hand'. block-ruler's own problems and its play days are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "measure",
+      "predict"
+    ],
+    "mechanism": "length is a count of units end to end",
+    "summary": "The child guesses how many units long a worm, crocodile, snake or flower is, measures it with blocks or hand prints laid end to end from the start line, and records the measure by tapping its numeral, which shows estimating before measuring, measuring with non-standard and body units, and recording a measurement with a number."
+  },
+  "problems": [
+    {
+      "params": {
+        "thing": "worm",
+        "len": 3,
+        "record": true
+      },
+      "ask": "Measure Worm with blocks. Then tap the number that says how many blocks long Worm is.",
+      "goal": "3 blocks end to end from the start line to Worm's end, and the numeral 3 tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile",
+          "shot": "laid"
+        },
+        {
+          "do": "click",
+          "target": "#num-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#num-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "crocodile",
+        "len": 6,
+        "guess": true,
+        "record": true
+      },
+      "ask": "How many blocks long is Crocodile? Tap your guess first. Then measure, and tap the number you measured.",
+      "goal": "A guess tapped first (not judged), then 6 blocks end to end and the numeral 6 tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#num-4",
+          "shot": "guessed"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile",
+          "shot": "laid"
+        },
+        {
+          "do": "click",
+          "target": "#num-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#num-4"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#num-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "flower",
+        "len": 5,
+        "record": true
+      },
+      "ask": "Stack blocks as tall as the flower. Tap the number that says how many blocks tall it is.",
+      "goal": "5 blocks stacked to the flower's top, and the numeral 5 tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile",
+          "shot": "stacked"
+        },
+        {
+          "do": "click",
+          "target": "#num-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#num-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "caterpillar",
+        "len": 4,
+        "unit": "hand",
+        "record": true
+      },
+      "ask": "Measure Caterpillar with hands, one hand after the other. Tap how many hands long it is.",
+      "goal": "4 hand prints end to end along Caterpillar, and the numeral 4 tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile",
+          "shot": "laid"
+        },
+        {
+          "do": "click",
+          "target": "#num-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#num-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "snake",
+        "len": 5,
+        "unit": "hand",
+        "guess": true,
+        "record": true
+      },
+      "ask": "How many hands long is Snake? Tap your guess, then measure with hands and tap the number you found.",
+      "goal": "A guess tapped first (not judged), then 5 hand prints along Snake and the numeral 5 tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#num-7",
+          "shot": "guessed"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile",
+          "shot": "laid"
+        },
+        {
+          "do": "click",
+          "target": "#num-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#num-7"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#pile"
+        },
+        {
+          "do": "click",
+          "target": "#num-7"
+        }
+      ]
+    }
+  ]
+}

@@ -7,6 +7,8 @@
 //   'same': shells start in a basket; put as many shells on the sand as there are ladybugs. Key: the ladybug count.
 //          The misrule lays shells close together until the row is as long as the ladybug row (a different count).
 // params.cover hides the ladybugs under a leaf; the ask then says how many are under it.
+// params.topSizes and params.shellSizes (0.6-1.6, one per ladybug or shell) draw some things bigger and some smaller:
+// a big ladybug is still one ladybug. A shell's size changes only its drawing, not where it may sit.
 // Nothing prints a count. The row is not checked for even spacing, only that its ends line up and no shell sits on another.
 function Display({ params, lumina }) {
   const mode = params.mode === 'same' ? 'same' : 'match';
@@ -19,6 +21,7 @@ function Display({ params, lumina }) {
   const myX0 = Number(params.myX) || 60;
   const start = mode === 'same' ? 'basket' : (params.start === 'ring' ? 'ring' : 'row');
   const ringX = Number(params.ringX) || 520;
+  const sizeOf = (list, i) => (Array.isArray(list) && Number(list[i]) ? Math.max(0.6, Math.min(1.6, Number(list[i]))) : 1);
 
   const R = 24, ROWY = 178, TOPY = 72, CLOSE = 50;
   // Under a leaf the child lines up with the leaf's edges, which reach 34 past the hidden end ladybugs.
@@ -125,8 +128,8 @@ function Display({ params, lumina }) {
     return (
       <g key={'s' + i} id={'shell-' + i} transform={`translate(${p.x}, ${p.y})`}
         onPointerDown={e => grab(i, e)} style={{ cursor: held ? 'grabbing' : 'grab', touchAction: 'none' }}>
-        <circle r={R} fill={held ? '#c19a5c' : '#a37f49'} stroke="#fde68a" strokeOpacity="0.6" strokeWidth="1.5" />
-        <Drawn y="2" textAnchor="middle" dominantBaseline="middle" fontSize="40">🐚</Drawn>
+        <circle r={R * Math.min(1.2, sizeOf(params.shellSizes, i))} fill={held ? '#c19a5c' : '#a37f49'} stroke="#fde68a" strokeOpacity="0.6" strokeWidth="1.5" />
+        <Drawn y="2" textAnchor="middle" dominantBaseline="middle" fontSize={40 * sizeOf(params.shellSizes, i)}>🐚</Drawn>
       </g>
     );
   };
@@ -140,7 +143,7 @@ function Display({ params, lumina }) {
 
         <rect x="16" y="36" width="648" height="72" rx="16" fill="#123c2b" stroke="#34d399" strokeOpacity="0.5" strokeWidth="2" />
         {!cover && topXs.map((x, i) => (
-          <Drawn key={'l' + i} x={x} y={TOPY + 2} textAnchor="middle" dominantBaseline="middle" fontSize="40" lift>🐞</Drawn>
+          <Drawn key={'l' + i} x={x} y={TOPY + 2} textAnchor="middle" dominantBaseline="middle" fontSize={40 * sizeOf(params.topSizes, i)} lift>🐞</Drawn>
         ))}
         {cover && (
           <g pointerEvents="none">

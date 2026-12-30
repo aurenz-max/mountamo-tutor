@@ -1,6 +1,8 @@
 function Display({ params, lumina }) {
   // 'set': turn a customer's clock to the ticket time. The hands are geared: turning one turns the other.
-  // 'order': hang the shelf clocks on the hooks, earliest time first.
+  // 'order': hang the shelf clocks on the hooks, earliest time first. Up to five clocks; a clock's hour may be 0-23 so a
+  //   whole day sorts by the real time, and clock.pic draws what happens then (breakfast, school, bed) under it.
+  // params.heard (set mode): the ticket is blank and the time is only said in the ask.
   const mode = params?.mode ?? 'set';
   const h = params?.hour ?? 3;
   const m = params?.minute ?? 0;
@@ -15,7 +17,7 @@ function Display({ params, lumina }) {
   const target = toT(h, m);
   const [T, setT] = useState(toT(start.hour, start.minute));
   const [drag, setDrag] = useState(null);
-  const [hooks, setHooks] = useState([null, null, null, null]);
+  const [hooks, setHooks] = useState(() => Array(Math.min(5, (params?.clocks ?? [0, 0, 0, 0]).length)).fill(null));
   const [held, setHeld] = useState(null);
   const svgRef = useRef(null);
 
@@ -35,20 +37,23 @@ function Display({ params, lumina }) {
   const longWords = (t) => (t % 60 === 0 ? '12' : String((t % 60) / 5));
   const ticketText = ticket ?? h + ':' + String(m).padStart(2, '0');
   const times = clocks.map((c) => toT(c.hour, c.minute));
-  const sorted = [...times].sort((a, b) => a - b);
+  const dayT = clocks.map((c) => c.hour * 60 + c.minute); // the order of the day, not of the face
+  const sorted = [...dayT].sort((a, b) => a - b);
+  const N = Math.min(5, clocks.length);
+  const heard = params?.heard === true;
 
   useEffect(() => {
     if (mode === 'set') {
       lumina.goal(T === target);
-      const s = { ticketSays: ticketText, customerClockLongHandPointsAt: longWords(T), customerClockShortHandIs: shortWords(T), clockFaceHasNumbers: numbers };
+      const s = { ticketSays: heard ? 'nothing (the time is said aloud)' : ticketText, customerClockLongHandPointsAt: longWords(T), customerClockShortHandIs: shortWords(T), clockFaceHasNumbers: numbers };
       if (ref) s[ref.label + 'ClockShows'] = say(toT(ref.hour, ref.minute));
       lumina.scene(s);
     } else {
-      lumina.goal(hooks.every((c, j) => c !== null && times[c] === sorted[j]));
-      const desc = (i) => 'long hand on ' + longWords(times[i]) + ', short hand ' + shortWords(times[i]);
+      lumina.goal(hooks.slice(0, N).every((c, j) => c !== null && dayT[c] === sorted[j]));
+      const desc = (i) => (clocks[i].what ? clocks[i].what + ': ' : '') + 'long hand on ' + longWords(times[i]) + ', short hand ' + shortWords(times[i]);
       lumina.scene({
-        hooksFirstToLast: hooks.map((c) => (c === null ? 'empty' : desc(c))),
-        clocksOnShelf: clocks.map((_, i) => i).filter((i) => !hooks.includes(i)).map(desc),
+        hooksFirstToLast: hooks.slice(0, N).map((c) => (c === null ? 'empty' : desc(c))),
+        clocksOnShelf: clocks.slice(0, N).map((_, i) => i).filter((i) => !hooks.includes(i)).map(desc),
       });
     }
   }, [T, hooks]);
@@ -81,8 +86,9 @@ function Display({ params, lumina }) {
   };
   const grabHand = (which, e) => { e.stopPropagation(); e.currentTarget.setPointerCapture(e.pointerId); setDrag({ which }); };
 
-  const HOOK = (j) => ({ x: 116 + j * 150, y: 120 });
-  const SHELF = (i) => ({ x: 116 + i * 150, y: 298 });
+  const STEP = N > 4 ? 126 : 150, X0 = N > 4 ? 88 : 116;
+  const HOOK = (j) => ({ x: X0 + j * STEP, y: 120 });
+  const SHELF = (i) => ({ x: X0 + i * STEP, y: 298 });
   const grabClock = (i, e) => {
     e.stopPropagation();
     e.currentTarget.setPointerCapture(e.pointerId);
@@ -99,7 +105,7 @@ function Display({ params, lumina }) {
     if (held) {
       const p = svgPoint(svgRef.current, e);
       let best = -1, dist = 1e9;
-      for (let j = 0; j < 4; j++) { const q = HOOK(j); const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < dist) { dist = d; best = j; } }
+      for (let j = 0; j < N; j++) { const q = HOOK(j); const d = Math.hypot(p.x - q.x, p.y - q.y); if (d < dist) { dist = d; best = j; } }
       setHooks((hs) => {
         const next = hs.map((c) => (c === held.i ? null : c));
         if (dist < 80) { const from = hs.indexOf(held.i); if (from >= 0 && next[best] !== null) next[from] = next[best]; next[best] = held.i; }
@@ -146,6 +152,7 @@ function Display({ params, lumina }) {
     const clockAt = (i, x, y) => (
       <g key={'c' + i} id={'clock-' + i} onPointerDown={(e) => grabClock(i, e)} style={{ cursor: 'grab', touchAction: 'none' }}>
         {face(x, y, 54, times[i], numbers, { rim: '#475569' })}
+        {clocks[i].pic ? <g><circle cx={x + 44} cy={y + 44} r="21" fill="#1e293b" stroke="#64748b" strokeWidth="1.5" /><Drawn x={x + 44} y={y + 45} textAnchor="middle" dominantBaseline="middle" fontSize="26">{clocks[i].pic}</Drawn></g> : null}
         {digits ? <text x={x} y={y + 76} textAnchor="middle" fontSize="18" fontWeight="700" fill="#fbbf24" fontFamily="monospace">{Math.floor(times[i] / 60) === 0 ? 12 : Math.floor(times[i] / 60)}:{String(times[i] % 60).padStart(2, '0')}</text> : null}
       </g>
     );
@@ -154,18 +161,18 @@ function Display({ params, lumina }) {
         <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
           <rect width="680" height="400" fill="#0f172a" /><Art.Defs />
           <rect x="16" y="16" width="648" height="210" rx="14" fill="#1e293b" stroke="#334155" />
-          <text x="40" y="44" fontSize="16" fill="#cbd5e1">morning</text>
-          <text x="640" y="44" textAnchor="end" fontSize="16" fill="#cbd5e1">lunch</text>
+          <text x="40" y="44" fontSize="16" fill="#cbd5e1">{params?.firstWord ?? 'morning'}</text>
+          <text x="640" y="44" textAnchor="end" fontSize="16" fill="#cbd5e1">{params?.lastWord ?? 'lunch'}</text>
           <line x1="150" y1="40" x2="530" y2="40" stroke="#64748b" strokeWidth="2" />
           <path d="M530 34 L542 40 L530 46" fill="#64748b" />
-          {[0, 1, 2, 3].map((j) => { const q = HOOK(j); return (
+          {Array.from({ length: N }, (_, j) => j).map((j) => { const q = HOOK(j); return (
             <g key={'h' + j} id={'hook-' + j}>
               <circle cx={q.x} cy={q.y} r="60" fill="none" stroke="#475569" strokeWidth="2" strokeDasharray="6 6" />
               <circle cx={q.x} cy={q.y - 66} r="5" fill="#94a3b8" />
             </g>
           ); })}
           <rect x="16" y="358" width="648" height="10" rx="4" fill={Art.fill.wood} stroke="#fdba74" strokeWidth="1.5" />
-          {[0, 1, 2, 3].map((i) => {
+          {Array.from({ length: N }, (_, i) => i).map((i) => {
             if (held && held.i === i) return null;
             const j = hooks.indexOf(i);
             const p = j >= 0 ? HOOK(j) : SHELF(i);
@@ -181,14 +188,14 @@ function Display({ params, lumina }) {
     <Panel title="Clock Shop" caption="Drag a hand to turn it. The two hands turn together.">
       <svg ref={svgRef} viewBox="0 0 680 400" onPointerMove={move} onPointerUp={drop} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>
         <rect width="680" height="400" fill="#0f172a" /><Art.Defs />
-        <g id="ticket">
+        {heard ? null : <g id="ticket">
           <rect x="24" y="28" width="230" height={ticket ? 112 : 104} rx="10" fill="#fef3c7" stroke="#d97706" strokeWidth="2" />
           <circle cx="44" cy="48" r="6" fill="#0f172a" />
           <text x="60" y="54" fontSize="15" fill="#78350f">set this clock to</text>
           {ticket
             ? ticket.split('\n').map((line, k) => <text key={k} x="139" y={92 + k * 30} textAnchor="middle" fontSize="24" fontWeight="800" fill="#1c1917">{line}</text>)
             : <text x="139" y="104" textAnchor="middle" fontSize="44" fontWeight="800" fill="#1c1917" fontFamily="monospace">{ticketText}</text>}
-        </g>
+        </g>}
         {ref ? (
           <g id="ref-clock">
             {face(139, 270, 70, toT(ref.hour, ref.minute), true, { rim: '#475569' })}

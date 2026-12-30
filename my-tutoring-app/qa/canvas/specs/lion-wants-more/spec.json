@@ -7,7 +7,7 @@
     "objective": "Compare the numbers one to five and bring the one that is more, less or in between."
   },
   "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-13",
-  "program": "program.tsx",
+  "program": "../../programs/lion-wants-more.tsx",
   "polish": [
     "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
     "The first problem draws the berries for each number. After that the number itself has to be known.",

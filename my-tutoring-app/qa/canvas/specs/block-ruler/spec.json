@@ -7,7 +7,7 @@
     "objective": "Lay blocks end to end to measure how long something is."
   },
   "from": "written by Claude Code (no model call) for the preschool ladder, USER 2026-12-12",
-  "program": "program.tsx",
+  "program": "../../programs/block-ruler.tsx",
   "polish": [
     "Ready-for-kindergarten bar (age 4 to 5): the preschool bar, one hand action and nothing to read, with the last step a kindergartner starts from.",
     "Blocks always start at the red line with the animal, and touch end to end.",

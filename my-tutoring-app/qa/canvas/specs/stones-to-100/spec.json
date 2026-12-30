@@ -1,0 +1,248 @@
+{
+  "id": "stones-to-100",
+  "title": "Stones to 100",
+  "request": {
+    "topic": "Counting on to 100",
+    "grade": "kindergarten",
+    "objective": "Count forward from any number up to 100, across the tens, fill the missing numbers and find a number that is wrong in a counting row."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on stepping-stones' program)",
+  "program": "../../programs/stepping-stones.tsx",
+  "polish": [
+    "One new idea: the counting row goes past 20 to 100, and a stone can be wrong as well as missing. Filling a gap in a row within 20 was taught by stepping-stones.",
+    "Shares stepping-stones' program (qa/canvas/programs/stepping-stones.tsx); the new param is wrong. stepping-stones' own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "counting on to 100 by ones",
+    "summary": "The child counts forward along rows of numbered stepping stones that start anywhere from 23 to 91, fills missing stones across a ten (49, 50) and up to 100, and finds the stone with the wrong number in a row and covers it with the right one, which shows counting forward from any number to 100 and finding errors in a counting sequence."
+  },
+  "problems": [
+    {
+      "params": {
+        "row": [
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30
+        ],
+        "gaps": [
+          3
+        ],
+        "bank": [
+          62,
+          26,
+          27
+        ]
+      },
+      "ask": "One stone is missing. Put in the stone that goes there so the frog can cross.",
+      "goal": "26 in the gap.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "row": [
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54
+        ],
+        "gaps": [
+          4,
+          5
+        ],
+        "bank": [
+          50,
+          49,
+          40,
+          59
+        ]
+      },
+      "ask": "Two stones are missing. Fill both gaps.",
+      "goal": "49 and 50 in the gaps.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-4"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-4"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-2",
+          "to": "#gap-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "row": [
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38
+        ],
+        "wrong": {
+          "4": 53
+        },
+        "bank": [
+          36,
+          35,
+          34
+        ]
+      },
+      "ask": "One stone has the wrong number on it. Find it and put the right stone on top of it.",
+      "goal": "35 laid over the stone marked 53.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "row": [
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100
+        ],
+        "gaps": [
+          8,
+          9
+        ],
+        "bank": [
+          100,
+          99,
+          90,
+          200
+        ]
+      },
+      "ask": "The frog is nearly at one hundred. Fill the last two gaps.",
+      "goal": "99 and 100 in the gaps.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-8"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#loose-1",
+          "to": "#gap-8"
+        },
+        {
+          "do": "drag",
+          "target": "#loose-3",
+          "to": "#gap-9"
+        }
+      ]
+    },
+    {
+      "params": {
+        "row": [
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75
+        ],
+        "wrong": {
+          "4": 60
+        },
+        "bank": [
+          61,
+          80,
+          70
+        ]
+      },
+      "ask": "Count along the stones. One has the wrong number. Put the right stone on top of it.",
+      "goal": "70 laid over the stone marked 60.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#loose-2",
+          "to": "#gap-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#loose-0",
+          "to": "#gap-4"
+        }
+      ]
+    }
+  ]
+}

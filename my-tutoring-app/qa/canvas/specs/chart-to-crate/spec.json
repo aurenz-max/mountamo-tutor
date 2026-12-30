@@ -1,0 +1,551 @@
+{
+  "id": "chart-to-crate",
+  "title": "Chart to Crate",
+  "request": {
+    "topic": "Making the things a chart shows",
+    "grade": "kindergarten",
+    "objective": "Read a sticker chart and put that many of each fruit in the crate, then say which the chart shows the most of; use a chart of snack choices to pack the right amount."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on sticker-chart's program)",
+  "program": "../../programs/sticker-chart.tsx",
+  "polish": [
+    "One new idea: the chart is read the other way, from stickers to things. Building a chart one sticker for each thing was taught by sticker-chart.",
+    "Shares sticker-chart's program (qa/canvas/programs/sticker-chart.tsx); the new params are fill 'crate', most and names, and sticker-chart's own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "build"
+    ],
+    "mechanism": "a chart tells how many to take",
+    "summary": "The child reads a finished sticker chart and moves that many of each fruit from a mixed pile into a crate (an empty row means none, a big fruit is still one), taps the kind the chart shows the most of, and packs a snack crate from a chart of children's choices, which shows matching objects to the quantities in a pictograph, representing and comparing chart data with objects, and planning an amount from data."
+  },
+  "problems": [
+    {
+      "params": {
+        "kinds": [
+          "🍎",
+          "🍌"
+        ],
+        "pile": [
+          "🍎",
+          "🍌",
+          "🍎",
+          "🍎",
+          "🍌",
+          "🍌",
+          "🍎",
+          "🍌",
+          "🍎"
+        ],
+        "stickers": {
+          "0": [
+            0,
+            1,
+            2
+          ],
+          "1": [
+            0,
+            1
+          ]
+        },
+        "fill": "crate"
+      },
+      "ask": "The chart shows what goes in the crate. Put that fruit in the crate.",
+      "goal": "The crate holds 3 apples and 2 bananas, as the chart shows; the pile keeps the rest.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-4"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-5"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kinds": [
+          "🍎",
+          "🍇",
+          "🍊"
+        ],
+        "pile": [
+          "🍊",
+          "🍎",
+          "🍇",
+          "🍊",
+          "🍎",
+          "🍇",
+          "🍊",
+          "🍎",
+          "🍊",
+          "🍊"
+        ],
+        "stickers": {
+          "0": [
+            0,
+            1
+          ],
+          "2": [
+            0,
+            1,
+            2,
+            3
+          ]
+        },
+        "fill": "crate"
+      },
+      "ask": "Look at the chart and fill the crate with what it shows.",
+      "goal": "The crate holds 2 apples, no grapes and 4 oranges.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-4"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-6"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-4"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-6"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kinds": [
+          "🍉",
+          "🍓"
+        ],
+        "pile": [
+          "🍉",
+          "🍓",
+          "🍉",
+          "🍓",
+          "🍓",
+          "🍉",
+          "🍓",
+          "🍓",
+          "🍓",
+          "🍉"
+        ],
+        "stickers": {
+          "0": [
+            0,
+            1
+          ],
+          "1": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ]
+        },
+        "fill": "crate",
+        "big": [
+          "🍉"
+        ]
+      },
+      "ask": "Fill the crate with what the chart shows.",
+      "goal": "The crate holds 2 watermelons and 5 strawberries; the watermelons look biggest but the chart says fewest.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-4"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-6"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-5"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-9"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kinds": [
+          "🍌",
+          "🍐",
+          "🍇"
+        ],
+        "pile": [
+          "🍐",
+          "🍌",
+          "🍇",
+          "🍌",
+          "🍐",
+          "🍇",
+          "🍌",
+          "🍇",
+          "🍌",
+          "🍐"
+        ],
+        "stickers": {
+          "0": [
+            0,
+            1,
+            2,
+            3
+          ],
+          "1": [
+            0
+          ],
+          "2": [
+            0,
+            1,
+            2
+          ]
+        },
+        "fill": "crate",
+        "most": true
+      },
+      "ask": "Fill the crate with what the chart shows. Then tap the fruit the chart has the most of.",
+      "goal": "The crate holds 4 bananas, 1 pear and 3 grapes, and the banana row is tapped as the most.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-5"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-6"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-7"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-8",
+          "shot": "filled"
+        },
+        {
+          "do": "click",
+          "target": "#kind-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-5"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-6"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-7"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-8"
+        },
+        {
+          "do": "click",
+          "target": "#kind-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "kinds": [
+          "🍎",
+          "🍊",
+          "🍋"
+        ],
+        "pile": [
+          "🍋",
+          "🍎",
+          "🍊",
+          "🍊",
+          "🍎",
+          "🍋",
+          "🍊",
+          "🍎",
+          "🍊",
+          "🍊"
+        ],
+        "stickers": {
+          "0": [
+            0,
+            1,
+            2
+          ],
+          "1": [
+            0,
+            1,
+            2,
+            3,
+            4
+          ],
+          "2": [
+            0,
+            1
+          ]
+        },
+        "fill": "crate",
+        "most": true
+      },
+      "ask": "Each sticker is a child who wants that fruit for snack. Pack the snack crate so every child gets the fruit they chose. Then tap the snack most children want.",
+      "goal": "The crate holds 3 apples, 5 oranges and 2 lemons (one fruit for each sticker), and the orange row is tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-4"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-5"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-6"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-7"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-8"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-9",
+          "shot": "packed"
+        },
+        {
+          "do": "click",
+          "target": "#kind-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#fruit-0"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-1"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-2"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-3"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-4"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-5"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-6"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-7"
+        },
+        {
+          "do": "click",
+          "target": "#fruit-8"
+        },
+        {
+          "do": "click",
+          "target": "#kind-1"
+        }
+      ]
+    }
+  ]
+}

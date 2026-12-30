@@ -19,7 +19,7 @@ const specsDir = resolve(root, 'qa/canvas/specs');
 const ladder = JSON.parse(readFileSync(resolve(root, 'qa/canvas/ladder/ladder.json'), 'utf8'));
 const ladderIds = ladder.flatMap(s => ['three', 'four', 'five'].flatMap(b => (s[b] ?? []).map(([id]) => id)));
 const ids = (arg('spec')?.split(',') ?? ladderIds).filter(id => existsSync(resolve(specsDir, id, 'spec.json')))
-  .filter(id => /AudioContext|playDrum|playSound|playNote/.test(readFileSync(resolve(specsDir, id, 'program.tsx'), 'utf8')));
+  .filter(id => /AudioContext|playDrum|playSound|playNote/.test(readFileSync(resolve(specsDir, id, JSON.parse(readFileSync(resolve(specsDir, id, 'spec.json'), 'utf8')).program ?? 'program.tsx'), 'utf8')));
 // The quietest a sound may be on a small speaker (peak level after the high-pass, dB below full scale). The bells and
 // beeps the ladder makes sit near -10 dB; a sound 10 dB below them is soft, 20 dB below is one a child in a room does not hear.
 const BAR = { speakerDb: -20 };

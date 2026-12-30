@@ -1,0 +1,670 @@
+{
+  "id": "full-empty-more",
+  "title": "Full, Empty, More",
+  "request": {
+    "topic": "Comparing how much a container holds",
+    "grade": "kindergarten",
+    "objective": "Tell full from empty, compare and order identical jars by how much water is in them, predict and test which of two jar shapes holds more, and order jars by how many cups fill them."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on cups-to-fill's program)",
+  "program": "../../programs/cups-to-fill.tsx",
+  "polish": [
+    "One new idea: judging and comparing amounts by looking (full, empty, more, less, least to most), and a guess before filling. Pouring cups to fill a jar was taught by cups-to-fill.",
+    "Shares cups-to-fill's program (qa/canvas/programs/cups-to-fill.tsx); the new params are pick, start, noTap, guess, three jars and rules 'all-full' and 'none'. cups-to-fill's own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose",
+      "measure"
+    ],
+    "mechanism": "capacity and amount of water",
+    "summary": "The child taps every full jar and every empty jar, chooses which of two identical jars has less water, orders three identical jars from least water to most, guesses which of a tall and a wide jar holds more and then fills both with cups to check, and orders three jars by how many cups fill them, which shows the words full, empty, more and less, ordering containers by amount, and predicting and comparing capacity."
+  },
+  "problems": [
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "red",
+            "width": 110,
+            "cap": 4
+          },
+          {
+            "name": "blue",
+            "width": 110,
+            "cap": 4
+          },
+          {
+            "name": "green",
+            "width": 110,
+            "cap": 4
+          }
+        ],
+        "start": [
+          4,
+          0,
+          2
+        ],
+        "rule": "none",
+        "pick": "full",
+        "noTap": true
+      },
+      "ask": "Tap the star under every jar that is full.",
+      "goal": "Only the red jar's star is tapped (red full, blue empty, green part full).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-0"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "red",
+            "width": 110,
+            "cap": 4
+          },
+          {
+            "name": "blue",
+            "width": 110,
+            "cap": 4
+          },
+          {
+            "name": "green",
+            "width": 110,
+            "cap": 4
+          }
+        ],
+        "start": [
+          0,
+          3,
+          0
+        ],
+        "rule": "none",
+        "pick": "empty",
+        "noTap": true
+      },
+      "ask": "Tap the star under every jar that is empty.",
+      "goal": "The red and green stars are tapped (both empty), not the blue.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-0"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "red",
+            "width": 110,
+            "cap": 5
+          },
+          {
+            "name": "blue",
+            "width": 110,
+            "cap": 5
+          }
+        ],
+        "start": [
+          2,
+          4
+        ],
+        "rule": "none",
+        "pick": "less",
+        "noTap": true
+      },
+      "ask": "These two jars are the same. Tap the star under the jar with less water.",
+      "goal": "The red jar's star is tapped (2 cups against 4).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "red",
+            "width": 110,
+            "cap": 5
+          },
+          {
+            "name": "blue",
+            "width": 110,
+            "cap": 5
+          },
+          {
+            "name": "green",
+            "width": 110,
+            "cap": 5
+          }
+        ],
+        "start": [
+          3,
+          1,
+          5
+        ],
+        "rule": "none",
+        "pick": "order",
+        "noTap": true
+      },
+      "ask": "These three jars are the same. Tap their stars in order, from the least water to the most.",
+      "goal": "Stars tapped blue, red, green (1, 3, 5 cups).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-0"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-0"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "tall",
+            "width": 64,
+            "cap": 3
+          },
+          {
+            "name": "wide",
+            "width": 200,
+            "cap": 6
+          }
+        ],
+        "rule": "both-full",
+        "pick": "holds-more",
+        "guess": true,
+        "card": [
+          "full",
+          "full"
+        ]
+      },
+      "ask": "Which holds more water: the tall jar, the wide jar, or the same? Tap a star to guess. Then fill both jars and tap the star under the jar that took more cups.",
+      "goal": "A guess first (not judged), both jars filled (tall 3 cups, wide 6) and the wide jar's star tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-0"
+        },
+        {
+          "do": "wait",
+          "ms": 100
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0",
+          "shot": "tall-full"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1",
+          "shot": "wide-full"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "jars": [
+          {
+            "name": "red",
+            "width": 70,
+            "cap": 4
+          },
+          {
+            "name": "blue",
+            "width": 140,
+            "cap": 6
+          },
+          {
+            "name": "green",
+            "width": 70,
+            "cap": 2
+          }
+        ],
+        "start": [
+          0,
+          0,
+          0
+        ],
+        "rule": "all-full",
+        "pick": "order",
+        "card": [
+          "full",
+          "full",
+          "full"
+        ]
+      },
+      "ask": "Fill every jar with the cup. Then tap the stars from the jar that took the fewest cups to the one that took the most.",
+      "goal": "Each jar filled (red 4 cups, tall and thin; blue 6, short and wide; green 2) and the stars tapped green, red, blue.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-2"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-2",
+          "shot": "all-full"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-0"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-0"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-1"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-2"
+        },
+        {
+          "do": "click",
+          "target": "#tap"
+        },
+        {
+          "do": "click",
+          "target": "#jar-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-2"
+        },
+        {
+          "do": "click",
+          "target": "#pick-1"
+        },
+        {
+          "do": "click",
+          "target": "#pick-0"
+        }
+      ]
+    }
+  ]
+}

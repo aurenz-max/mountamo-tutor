@@ -7,7 +7,7 @@
     "grade": "kindergarten",
     "objective": "Count to tell how many: spread a row of shells out, or push it together, to match a row of ladybugs, then say how many shells are in the row, knowing that a longer row is not more (K.CC.B.4, K.CC.B.5)."
   },
-  "program": "program.tsx",
+  "program": "../../programs/spread-out.tsx",
   "polish": [
     "Written by Claude Code (no model call). A DI canvas (qa/canvas/DI_CANVAS_ROADMAP.md wave 5, K.CC.B.4, K.CC.B.5), for kindergarten pre-readers: no words or numbers on the stage; the tutor reads the ask.",
     "Principle 7 redesign: the record compared two drawn rows by eye (\"which has more\"). Here the child drags their own shells apart or together until their row is as long as a row of ladybugs (both ends under the end ladybugs), then says how many shells are in the row. The ladybug count differs from the shell count on problems 2-5 and 7, so the misrule (a longer row is more: as long as the ladybugs means as many) says the ladybug count, a different number.",

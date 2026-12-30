@@ -4,6 +4,7 @@ function Display({ params, lumina }) {
   //   'seasons': tap a season card, then a quarter of the ring. params.given: seasons already in place.
   //   'months': tap a month card, then a wedge. params.given: month numbers (0 = January) already written in.
   //   'events': tap an event card, then a wedge. params.events: [emoji, word, season].
+  //            A fourth item, a month number (0 = January), asks for that month's wedge, not only its season.
   //   'count': 'now' points at params.now; params.mark (emoji) sits on month params.target; tap wedges to put a
   //            footprint on each month you pass on the way. Footprints are the child's own counting marks.
   // params.shade: draw the season colours behind the wedges.
@@ -41,7 +42,7 @@ function Display({ params, lumina }) {
   const placedAt = slot => cardsInit.findIndex((_, i) => place[i] === slot);
   const goalMet = mode === 'seasons' ? cardsInit.every((s, i) => place[i] === SEASON[s].q)
     : mode === 'months' ? cardsInit.every((k, i) => place[i] === k)
-    : mode === 'events' ? events.every((e, i) => place[i] !== null && seasonOf(place[i]) === e[2])
+    : mode === 'events' ? events.every((e, i) => place[i] !== null && (Number.isInteger(e[3]) ? place[i] === e[3] : seasonOf(place[i]) === e[2]))
     : steps.length === forward.length && forward.every(k => steps.includes(k));
 
   // An autumn leaf, orange and brown: the library's leaf is a green one, which would show the wrong season.
