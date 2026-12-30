@@ -1,0 +1,475 @@
+{
+  "id": "quick-or-long",
+  "title": "Quick or Long",
+  "request": {
+    "topic": "Quick and long activities",
+    "grade": "kindergarten",
+    "objective": "Identify activities as quick or long."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-07-A)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: is it over in a moment, or does it go on and on?",
+    "One picture can go with a quick thing or a long thing, so the child listens.",
+    "Four cards, then five."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "some things are over in a moment",
+    "summary": "The child sorts things people do (a clap, turning on a light, a whole soccer game) into quick and long, which is telling quick activities from long ones."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Quick or Long",
+        "places": [
+          {
+            "id": "quick",
+            "label": "Quick",
+            "say": "quick, done in a moment",
+            "pics": [
+              [
+                "⚡",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "long",
+            "label": "Long",
+            "say": "goes on and on for a long time",
+            "pics": [
+              [
+                "☀️",
+                -30,
+                46,
+                54
+              ],
+              [
+                "🌙",
+                32,
+                46,
+                50
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "clap",
+            "say": "one clap",
+            "pics": [
+              [
+                "👏",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "quick"
+          },
+          {
+            "id": "sleep",
+            "say": "sleeping all night",
+            "pics": [
+              [
+                "🛏️",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "long"
+          },
+          {
+            "id": "light",
+            "say": "turning on the light",
+            "pics": [
+              [
+                "💡",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "quick"
+          },
+          {
+            "id": "paint",
+            "say": "painting a big picture",
+            "pics": [
+              [
+                "🎨",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "long"
+          }
+        ]
+      },
+      "ask": "Some things are done in a moment. Some take a long time. Sort them.",
+      "goal": "The clap and the light are quick; sleep and painting are long.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#clap",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#sleep",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#paint",
+          "to": "#in-long"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#clap",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#sleep",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#paint",
+          "to": "#in-long"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Quick or Long",
+        "places": [
+          {
+            "id": "quick",
+            "label": "Quick",
+            "say": "quick, done in a moment",
+            "pics": [
+              [
+                "⚡",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "long",
+            "label": "Long",
+            "say": "goes on and on for a long time",
+            "pics": [
+              [
+                "☀️",
+                -30,
+                46,
+                54
+              ],
+              [
+                "🌙",
+                32,
+                46,
+                50
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "game",
+            "say": "a whole soccer game",
+            "pics": [
+              [
+                "⚽",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "long"
+          },
+          {
+            "id": "kick",
+            "say": "one kick of the ball",
+            "pics": [
+              [
+                "⚽",
+                40,
+                48,
+                50
+              ],
+              [
+                "👟",
+                78,
+                58,
+                34
+              ]
+            ],
+            "fits": "quick"
+          },
+          {
+            "id": "page",
+            "say": "turning one page",
+            "pics": [
+              [
+                "📖",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "quick"
+          },
+          {
+            "id": "book",
+            "say": "reading a whole book",
+            "pics": [
+              [
+                "📚",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "long"
+          }
+        ]
+      },
+      "ask": "The pictures look alike. Listen! Which are quick and which are long?",
+      "goal": "One kick and one page are quick; a whole game and a whole book are long.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#game",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#kick",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#page",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#book",
+          "to": "#in-long"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#game",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#kick",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#page",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#book",
+          "to": "#in-long"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Quick or Long",
+        "places": [
+          {
+            "id": "quick",
+            "label": "Quick",
+            "say": "quick, done in a moment",
+            "pics": [
+              [
+                "⚡",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "long",
+            "label": "Long",
+            "say": "goes on and on for a long time",
+            "pics": [
+              [
+                "☀️",
+                -30,
+                46,
+                54
+              ],
+              [
+                "🌙",
+                32,
+                46,
+                50
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "grow",
+            "say": "an apple tree growing up",
+            "pics": [
+              [
+                "🌳",
+                52,
+                44,
+                66
+              ]
+            ],
+            "fits": "long"
+          },
+          {
+            "id": "bite",
+            "say": "one bite of an apple",
+            "pics": [
+              [
+                "🍎",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "quick"
+          },
+          {
+            "id": "trip",
+            "say": "a train trip far away",
+            "pics": [
+              [
+                "🚂",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "long"
+          },
+          {
+            "id": "bell",
+            "say": "one ring of a bell",
+            "pics": [
+              [
+                "🔔",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "quick"
+          },
+          {
+            "id": "bake",
+            "say": "baking a cake",
+            "pics": [
+              [
+                "🎂",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "long"
+          }
+        ]
+      },
+      "ask": "Think how long you would be doing each one. Quick, or long?",
+      "goal": "A bite and a bell are quick; a tree, a train trip and baking are long.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#grow",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#bite",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#trip",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#bell",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#bake",
+          "to": "#in-long"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#grow",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#bite",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#trip",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#bell",
+          "to": "#in-quick"
+        },
+        {
+          "do": "drag",
+          "target": "#bake",
+          "to": "#in-quick"
+        }
+      ]
+    }
+  ]
+}

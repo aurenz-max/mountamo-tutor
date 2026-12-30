@@ -1,0 +1,349 @@
+{
+ "id": "many-or-few-want-it",
+ "title": "Many or Few Want It",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "demand is how many people want something",
+  "summary": "Children at a stall each think of what they want; the child sorts the things into those many want and those only a few want, which is sorting by high and low demand."
+ },
+ "request": {
+  "topic": "Things many people want",
+  "grade": "kindergarten",
+  "objective": "Sort items into those many people want and those few people want."
+ },
+ "source": "// Many want it, or few want it (K social studies: demand). Children at a stall each think of the thing they want.\n// params.kids: 5 to 9 emojis of things, one for each child (what that child wants). params.things: the 3 or 4 things on\n// the stall: [{ pic, say }]. params.many: from this many children on, many want it.\n// The child puts each thing under \"many want it\" or \"few want it\". Goal: every thing is where the crowd says.\nfunction Display({ params, lumina }) {\n  const kids = (Array.isArray(params.kids) ? params.kids : ['🪁', '🪁', '🪁', '✏️', '🪁']).slice(0, 9), things = (Array.isArray(params.things) ? params.things : [{ pic: '🪁', say: 'a kite' }, { pic: '✏️', say: 'a pencil' }]).slice(0, 5), many = Number(params.many) || 3;\n  const FACES = ['👧🏽', '👦🏻', '👧🏾', '👦🏿', '👧🏻', '👦🏽', '👧🏽', '👦🏻', '👧🏾'], W = 680, H = 480, CW = Math.min(110, (W - 20) / kids.length), svgRef = useRef(null);\n  const zones = { 'in-many': { x: 10, y: 178, w: 326, h: 176 }, 'in-few': { x: 344, y: 178, w: 326, h: 176 } };\n  const dd = useDragDrop({ svgRef, zones, reach: 16, onDrop: () => playSound('pop') }), id = k => 'thing-' + (k + 1);\n  const count = t => kids.filter(k => k === t.pic).length, met = things.every((t, k) => dd.at[id(k)] === (count(t) >= many ? 'in-many' : 'in-few'));\n  useEffect(() => { lumina.goal(met); lumina.scene({ childrenWant: kids.map(k => (things.find(t => t.pic === k) || { say: 'something else' }).say), manyWantIt: things.filter((_, k) => dd.at[id(k)] === 'in-many').map(t => t.say), fewWantIt: things.filter((_, k) => dd.at[id(k)] === 'in-few').map(t => t.say) }); }, [dd.at, met]);\n  const inHand = dd.held || dd.picked; useEffect(() => { if (inHand) lumina.say(things[Number(inHand.slice(6)) - 1].say); }, [inHand]);\n  const pic = (e, x, y, s) => <Drawn lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>;\n  return (\n    <Panel title=\"Who Wants It?\" caption=\"Look what each child wants. Drag each thing to many or few.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs /><rect x=\"8\" y=\"6\" width={W - 16} height=\"164\" rx=\"14\" fill=\"#1b2a4a\" />\n        {kids.map((k, i) => { const x = W / 2 + (i - (kids.length - 1) / 2) * CW; return <g key={i}><rect x={x - 32} y=\"14\" width=\"64\" height=\"62\" rx=\"22\" fill=\"#e2e8f0\" /><circle cx={x - 6} cy=\"84\" r=\"5\" fill=\"#e2e8f0\" /><circle cx={x - 2} cy=\"94\" r=\"3\" fill=\"#e2e8f0\" />{pic(k, x, 45, 44)}{pic(FACES[i], x, 132, 62)}</g>; })}\n        {[['in-many', 'Many want it', 'many want it', 5], ['in-few', 'Few want it', 'only a few want it', 1]].map(([z, label, say, m]) => { const b = zones[z], d = dd.zone(z); return <g key={z}><rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(say))} x={b.x} y={b.y + 2} width={b.w} height={b.h - 4} rx=\"14\" fill={dd.hover === z ? '#24344f' : '#16223a'} stroke=\"#64748b\" strokeWidth=\"2\" style={{ cursor: 'pointer' }} />\n          <g style={{ pointerEvents: 'none' }}><text x={b.x + 16} y={b.y + 34} fontSize=\"21\" fontWeight=\"700\" fill=\"#e2e8f0\">{label}</text>{Array.from({ length: m }, (_, i) => <g key={i} transform={`translate(${b.x + b.w - 24 - i * 22}, ${b.y + 26})`} fill=\"#94a3b8\"><circle cy=\"-6\" r=\"6\" /><path d=\"M -9 12 Q 0 -4 9 12 Z\" /></g>)}</g></g>; })}\n        <rect x=\"8\" y=\"364\" width={W - 16} height=\"108\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {things.map((t, k) => { const i = id(k), z = zones[dd.at[i]], l = z ? dd.inZone(dd.at[i]) : [], p = dd.pos(i, z ? { x: z.x + z.w * ((l.indexOf(i) + 0.5) / Math.max(2, l.length)), y: z.y + 108 } : { x: W / 2 + (k - (things.length - 1) / 2) * 120, y: 418 }); return <g key={i} {...dd.item(i)} transform={`translate(${p.x}, ${p.y})`}><circle r=\"42\" fill={dd.picked === i ? '#475569' : 'transparent'} />{pic(t.pic, 0, 0, 74)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "kids": [
+     "🪁",
+     "🪁",
+     "✏️",
+     "🪁",
+     "🪁"
+    ],
+    "things": [
+     {
+      "pic": "✏️",
+      "say": "an old pencil"
+     },
+     {
+      "pic": "🪁",
+      "say": "a kite"
+     }
+    ],
+    "many": 3
+   },
+   "ask": "Each child is thinking of one thing. Which do many want? Which do few want?",
+   "goal": "an old pencil: few want it; a kite: many want it.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#in-few"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#in-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#in-many"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#in-many"
+    }
+   ],
+   "scene": {
+    "childrenWant": [
+     "a kite",
+     "a kite",
+     "an old pencil",
+     "a kite",
+     "a kite"
+    ],
+    "manyWantIt": [],
+    "fewWantIt": []
+   },
+   "proofScene": {
+    "childrenWant": [
+     "a kite",
+     "a kite",
+     "an old pencil",
+     "a kite",
+     "a kite"
+    ],
+    "manyWantIt": [
+     "a kite"
+    ],
+    "fewWantIt": [
+     "an old pencil"
+    ]
+   },
+   "missScene": {
+    "childrenWant": [
+     "a kite",
+     "a kite",
+     "an old pencil",
+     "a kite",
+     "a kite"
+    ],
+    "manyWantIt": [
+     "an old pencil",
+     "a kite"
+    ],
+    "fewWantIt": []
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     "🧸",
+     "🎈",
+     "🧸",
+     "🧦",
+     "🧸",
+     "🧸",
+     "🎈",
+     "🧸"
+    ],
+    "things": [
+     {
+      "pic": "🎈",
+      "say": "a balloon"
+     },
+     {
+      "pic": "🧦",
+      "say": "one sock"
+     },
+     {
+      "pic": "🧸",
+      "say": "a teddy bear"
+     }
+    ],
+    "many": 3
+   },
+   "ask": "More children came to the stall. Sort the things by how many children want each.",
+   "goal": "a balloon: few want it; one sock: few want it; a teddy bear: many want it.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#in-few"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#in-few"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#in-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#in-many"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#in-few"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#in-many"
+    }
+   ],
+   "scene": {
+    "childrenWant": [
+     "a teddy bear",
+     "a balloon",
+     "a teddy bear",
+     "one sock",
+     "a teddy bear",
+     "a teddy bear",
+     "a balloon",
+     "a teddy bear"
+    ],
+    "manyWantIt": [],
+    "fewWantIt": []
+   },
+   "proofScene": {
+    "childrenWant": [
+     "a teddy bear",
+     "a balloon",
+     "a teddy bear",
+     "one sock",
+     "a teddy bear",
+     "a teddy bear",
+     "a balloon",
+     "a teddy bear"
+    ],
+    "manyWantIt": [
+     "a teddy bear"
+    ],
+    "fewWantIt": [
+     "a balloon",
+     "one sock"
+    ]
+   },
+   "missScene": {
+    "childrenWant": [
+     "a teddy bear",
+     "a balloon",
+     "a teddy bear",
+     "one sock",
+     "a teddy bear",
+     "a teddy bear",
+     "a balloon",
+     "a teddy bear"
+    ],
+    "manyWantIt": [
+     "a balloon",
+     "a teddy bear"
+    ],
+    "fewWantIt": [
+     "one sock"
+    ]
+   }
+  },
+  {
+   "params": {
+    "kids": [
+     "🍦",
+     "🧤",
+     "🥤",
+     "🍦",
+     "🍦",
+     "🥤",
+     "🥤",
+     "🥤",
+     "🍦"
+    ],
+    "things": [
+     {
+      "pic": "🥤",
+      "say": "a cold drink"
+     },
+     {
+      "pic": "🧤",
+      "say": "warm mittens"
+     },
+     {
+      "pic": "🍦",
+      "say": "ice cream"
+     }
+    ],
+    "many": 3
+   },
+   "ask": "It is a hot day. Look at the crowd. Which things do many want? Which do few want?",
+   "goal": "a cold drink: many want it; warm mittens: few want it; ice cream: many want it.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#in-many"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#in-few"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#in-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#thing-1",
+     "to": "#in-few"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-2",
+     "to": "#in-few"
+    },
+    {
+     "do": "drag",
+     "target": "#thing-3",
+     "to": "#in-many"
+    }
+   ],
+   "scene": {
+    "childrenWant": [
+     "ice cream",
+     "warm mittens",
+     "a cold drink",
+     "ice cream",
+     "ice cream",
+     "a cold drink",
+     "a cold drink",
+     "a cold drink",
+     "ice cream"
+    ],
+    "manyWantIt": [],
+    "fewWantIt": []
+   },
+   "proofScene": {
+    "childrenWant": [
+     "ice cream",
+     "warm mittens",
+     "a cold drink",
+     "ice cream",
+     "ice cream",
+     "a cold drink",
+     "a cold drink",
+     "a cold drink",
+     "ice cream"
+    ],
+    "manyWantIt": [
+     "a cold drink",
+     "ice cream"
+    ],
+    "fewWantIt": [
+     "warm mittens"
+    ]
+   },
+   "missScene": {
+    "childrenWant": [
+     "ice cream",
+     "warm mittens",
+     "a cold drink",
+     "ice cream",
+     "ice cream",
+     "a cold drink",
+     "a cold drink",
+     "a cold drink",
+     "ice cream"
+    ],
+    "manyWantIt": [
+     "ice cream"
+    ],
+    "fewWantIt": [
+     "a cold drink",
+     "warm mittens"
+    ]
+   }
+  }
+ ]
+}

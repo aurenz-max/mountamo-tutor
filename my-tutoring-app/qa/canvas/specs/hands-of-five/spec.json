@@ -1,0 +1,248 @@
+{
+  "id": "hands-of-five",
+  "title": "Count by Fives and Twos",
+  "request": {
+    "topic": "Counting by fives and twos",
+    "grade": "kindergarten",
+    "objective": "Count by fives and by twos, up to 50, with groups that can be seen."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-01-E)",
+  "program": "../../programs/skip-count.tsx",
+  "polish": [
+    "One new idea: a hand is five, so count hands by fives.",
+    "Fives to 20, twos to 12, fives to 40, fives to 50.",
+    "Wrong cards count the hands by ones or stop one off."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "equal groups can be counted by their size",
+    "summary": "Hands with five fingers and pairs of shoes stand in boxes; the child fills in the running count by fives up to 50 and by twos, which is skip counting with things to see."
+  },
+  "problems": [
+    {
+      "params": {
+        "step": 5,
+        "boxes": 4,
+        "thing": "✋",
+        "whole": true,
+        "missing": [
+          2,
+          4
+        ],
+        "cards": [
+          20,
+          6,
+          10
+        ]
+      },
+      "ask": "Each hand has five fingers. Count the fingers by fives. Which numbers are missing?",
+      "goal": "The empty places read 10, 20.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "step": 2,
+        "boxes": 6,
+        "thing": "👟",
+        "missing": [
+          3,
+          5,
+          6
+        ],
+        "cards": [
+          12,
+          6,
+          10,
+          7
+        ]
+      },
+      "ask": "Now there are two in each box. Count by twos and fill the empty places.",
+      "goal": "The empty places read 6, 10, 12.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "step": 5,
+        "boxes": 8,
+        "thing": "✋",
+        "whole": true,
+        "missing": [
+          3,
+          5,
+          6,
+          8
+        ],
+        "cards": [
+          30,
+          15,
+          40,
+          25,
+          26
+        ]
+      },
+      "ask": "Eight hands wave. Count all the fingers by fives. Fill each empty place.",
+      "goal": "The empty places read 15, 25, 30, 40.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-5"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-5",
+          "to": "#place-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "step": 5,
+        "boxes": 10,
+        "thing": "✋",
+        "whole": true,
+        "missing": [
+          6,
+          8,
+          10
+        ],
+        "cards": [
+          40,
+          50,
+          41,
+          30
+        ]
+      },
+      "ask": "Ten hands wave! Count by fives all the way to the last hand.",
+      "goal": "The empty places read 30, 40, 50.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-8"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-8"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-10"
+        }
+      ]
+    }
+  ]
+}

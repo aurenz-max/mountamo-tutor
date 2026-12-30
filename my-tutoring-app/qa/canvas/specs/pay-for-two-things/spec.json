@@ -1,0 +1,406 @@
+{
+  "id": "pay-for-two-things",
+  "title": "Pay for Two Things",
+  "request": {
+    "topic": "Addition stories with money",
+    "grade": "kindergarten",
+    "objective": "Solve addition stories about real things, with money."
+  },
+  "from": "k-audit 2026-12-30, night build (OPS001-01-G)",
+  "program": "../../programs/pay-in-pennies.tsx",
+  "polish": [
+    "One new idea: two prices together make how much in all.",
+    "Totals of 3, 5 and 8, then what is left.",
+    "Extra pennies stay in the purse, so the child counts out each price."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "place"
+    ],
+    "mechanism": "two prices make one total",
+    "summary": "The child pays for two things with pennies and puts how much they cost in all in the box, then finds how many pennies are left, which is solving addition stories with money."
+  },
+  "problems": [
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🍎",
+            "say": "an apple",
+            "price": 2
+          },
+          {
+            "pic": "🍪",
+            "say": "a cookie",
+            "price": 1
+          }
+        ],
+        "purse": 5,
+        "cards": [
+          2,
+          3,
+          5
+        ]
+      },
+      "ask": "You buy an apple and a cookie. Pay for both. How much is that in all?",
+      "goal": "an apple has 2 pennies, a cookie has 1, and the box holds 3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#penny-1",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-2",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-3",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#penny-1",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-2",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-3",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🎈",
+            "say": "a balloon",
+            "price": 1
+          },
+          {
+            "pic": "🖍️",
+            "say": "a crayon",
+            "price": 4
+          }
+        ],
+        "purse": 7,
+        "cards": [
+          4,
+          6,
+          5,
+          7
+        ]
+      },
+      "ask": "You buy a balloon and a crayon. Pay for both. How many cents in all?",
+      "goal": "a balloon has 1 pennies, a crayon has 4, and the box holds 5.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#penny-1",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-2",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-3",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-4",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-5",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#penny-1",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-2",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-3",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-4",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-5",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🥕",
+            "say": "a carrot",
+            "price": 5
+          },
+          {
+            "pic": "🍋",
+            "say": "a lemon",
+            "price": 3
+          }
+        ],
+        "purse": 10,
+        "cards": [
+          8,
+          5,
+          7,
+          10
+        ]
+      },
+      "ask": "A carrot and a lemon for soup! Pay for both. How many cents in all?",
+      "goal": "a carrot has 5 pennies, a lemon has 3, and the box holds 8.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#penny-1",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-2",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-3",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-4",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-5",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-6",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-7",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-8",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#penny-1",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-2",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-3",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-4",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-5",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-6",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-7",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-8",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "things": [
+          {
+            "pic": "🧃",
+            "say": "a juice",
+            "price": 4
+          },
+          {
+            "pic": "🍌",
+            "say": "a banana",
+            "price": 2
+          }
+        ],
+        "purse": 9,
+        "cards": [
+          6,
+          4,
+          3,
+          9
+        ],
+        "left": true
+      },
+      "ask": "You have nine pennies. Pay for juice and a banana. How many pennies are left?",
+      "goal": "a juice has 4 pennies, a banana has 2, and the box holds 3.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#penny-1",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-2",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-3",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-4",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-5",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-6",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#penny-1",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-2",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-3",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-4",
+          "to": "#pay-1"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-5",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#penny-6",
+          "to": "#pay-2"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ]
+    }
+  ]
+}

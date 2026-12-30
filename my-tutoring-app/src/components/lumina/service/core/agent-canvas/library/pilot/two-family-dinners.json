@@ -1,0 +1,681 @@
+{
+ "id": "two-family-dinners",
+ "title": "Two Family Tables",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "foods can differ and be shared",
+  "summary": "Two tables show foods from Mexico and from Italy; the child puts each food with the table that has it, or in Both when it is on both, which is comparing traditional foods of two cultures."
+ },
+ "request": {
+  "topic": "Traditional foods from two cultures",
+  "grade": "kindergarten",
+  "objective": "Compare traditional foods from two cultures."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Two Family Tables",
+    "places": [
+     {
+      "id": "mexico",
+      "label": "Mexico",
+      "say": "a dinner from Mexico",
+      "pics": [
+       [
+        "🌮",
+        -52,
+        46,
+        48
+       ],
+       [
+        "🌽",
+        0,
+        46,
+        44
+       ],
+       [
+        "🍅",
+        50,
+        48,
+        40
+       ]
+      ]
+     },
+     {
+      "id": "both",
+      "label": "Both",
+      "say": "on both tables",
+      "pics": []
+     },
+     {
+      "id": "italy",
+      "label": "Italy",
+      "say": "a dinner from Italy",
+      "pics": [
+       [
+        "🍝",
+        -52,
+        46,
+        48
+       ],
+       [
+        "🍕",
+        0,
+        46,
+        46
+       ],
+       [
+        "🍅",
+        50,
+        48,
+        40
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "taco",
+      "say": "tacos",
+      "pics": [
+       [
+        "🌮",
+        52,
+        46,
+        60
+       ]
+      ],
+      "fits": "mexico"
+     },
+     {
+      "id": "tomato",
+      "say": "tomatoes",
+      "pics": [
+       [
+        "🍅",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "both"
+     },
+     {
+      "id": "pasta",
+      "say": "spaghetti",
+      "pics": [
+       [
+        "🍝",
+        52,
+        46,
+        60
+       ]
+      ],
+      "fits": "italy"
+     },
+     {
+      "id": "corn",
+      "say": "corn",
+      "pics": [
+       [
+        "🌽",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "mexico"
+     },
+     {
+      "id": "pizza",
+      "say": "pizza",
+      "pics": [
+       [
+        "🍕",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "italy"
+     }
+    ]
+   },
+   "ask": "Look at the two tables. Which foods are on one table, and which on both?",
+   "goal": "Tacos and corn: Mexico; spaghetti and pizza: Italy; tomatoes: both.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#taco",
+     "to": "#in-mexico"
+    },
+    {
+     "do": "drag",
+     "target": "#tomato",
+     "to": "#in-both"
+    },
+    {
+     "do": "drag",
+     "target": "#pasta",
+     "to": "#in-italy"
+    },
+    {
+     "do": "drag",
+     "target": "#corn",
+     "to": "#in-mexico"
+    },
+    {
+     "do": "drag",
+     "target": "#pizza",
+     "to": "#in-italy"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#taco",
+     "to": "#in-mexico"
+    },
+    {
+     "do": "drag",
+     "target": "#tomato",
+     "to": "#in-italy"
+    },
+    {
+     "do": "drag",
+     "target": "#pasta",
+     "to": "#in-italy"
+    },
+    {
+     "do": "drag",
+     "target": "#corn",
+     "to": "#in-mexico"
+    },
+    {
+     "do": "drag",
+     "target": "#pizza",
+     "to": "#in-italy"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a dinner from Mexico",
+     "on both tables",
+     "a dinner from Italy"
+    ],
+    "cards": [
+     "tacos: not placed yet",
+     "tomatoes: not placed yet",
+     "spaghetti: not placed yet",
+     "corn: not placed yet",
+     "pizza: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a dinner from Mexico",
+     "on both tables",
+     "a dinner from Italy"
+    ],
+    "cards": [
+     "tacos: in a dinner from Mexico",
+     "tomatoes: in on both tables",
+     "spaghetti: in a dinner from Italy",
+     "corn: in a dinner from Mexico",
+     "pizza: in a dinner from Italy"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a dinner from Mexico",
+     "on both tables",
+     "a dinner from Italy"
+    ],
+    "cards": [
+     "tacos: in a dinner from Mexico",
+     "tomatoes: in a dinner from Italy",
+     "spaghetti: in a dinner from Italy",
+     "corn: in a dinner from Mexico",
+     "pizza: in a dinner from Italy"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Two Family Tables",
+    "places": [
+     {
+      "id": "vietnam",
+      "label": "Vietnam",
+      "say": "food from Vietnam",
+      "pics": [
+       [
+        "🍚",
+        -34,
+        46,
+        50
+       ],
+       [
+        "🥖",
+        34,
+        46,
+        50
+       ]
+      ]
+     },
+     {
+      "id": "both",
+      "label": "Both",
+      "say": "on both tables",
+      "pics": []
+     },
+     {
+      "id": "france",
+      "label": "France",
+      "say": "food from France",
+      "pics": [
+       [
+        "🥐",
+        -52,
+        46,
+        46
+       ],
+       [
+        "🥖",
+        0,
+        46,
+        46
+       ],
+       [
+        "🧀",
+        50,
+        46,
+        42
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "bread",
+      "say": "long, crusty bread",
+      "pics": [
+       [
+        "🥖",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "both"
+     },
+     {
+      "id": "mango",
+      "say": "a bowl of rice",
+      "pics": [
+       [
+        "🍚",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "vietnam"
+     },
+     {
+      "id": "cheese",
+      "say": "cheese",
+      "pics": [
+       [
+        "🧀",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "france"
+     },
+     {
+      "id": "croissant",
+      "say": "a croissant",
+      "pics": [
+       [
+        "🥐",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "france"
+     }
+    ]
+   },
+   "ask": "Two new tables. Sort the foods, and find one that both families eat.",
+   "goal": "Bread is on both tables; rice: Vietnam; cheese and croissant: France.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bread",
+     "to": "#in-both"
+    },
+    {
+     "do": "drag",
+     "target": "#mango",
+     "to": "#in-vietnam"
+    },
+    {
+     "do": "drag",
+     "target": "#cheese",
+     "to": "#in-france"
+    },
+    {
+     "do": "drag",
+     "target": "#croissant",
+     "to": "#in-france"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bread",
+     "to": "#in-france"
+    },
+    {
+     "do": "drag",
+     "target": "#mango",
+     "to": "#in-vietnam"
+    },
+    {
+     "do": "drag",
+     "target": "#cheese",
+     "to": "#in-france"
+    },
+    {
+     "do": "drag",
+     "target": "#croissant",
+     "to": "#in-france"
+    }
+   ],
+   "scene": {
+    "places": [
+     "food from Vietnam",
+     "on both tables",
+     "food from France"
+    ],
+    "cards": [
+     "long, crusty bread: not placed yet",
+     "a bowl of rice: not placed yet",
+     "cheese: not placed yet",
+     "a croissant: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "food from Vietnam",
+     "on both tables",
+     "food from France"
+    ],
+    "cards": [
+     "long, crusty bread: in on both tables",
+     "a bowl of rice: in food from Vietnam",
+     "cheese: in food from France",
+     "a croissant: in food from France"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "food from Vietnam",
+     "on both tables",
+     "food from France"
+    ],
+    "cards": [
+     "long, crusty bread: in food from France",
+     "a bowl of rice: in food from Vietnam",
+     "cheese: in food from France",
+     "a croissant: in food from France"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Two Family Tables",
+    "places": [
+     {
+      "id": "greece",
+      "label": "Greece",
+      "say": "food from Greece",
+      "pics": [
+       [
+        "🧀",
+        -52,
+        46,
+        42
+       ],
+       [
+        "🍯",
+        0,
+        46,
+        46
+       ],
+       [
+        "🍅",
+        50,
+        46,
+        42
+       ]
+      ]
+     },
+     {
+      "id": "both",
+      "label": "Both",
+      "say": "on both tables",
+      "pics": []
+     },
+     {
+      "id": "italy",
+      "label": "Italy",
+      "say": "food from Italy",
+      "pics": [
+       [
+        "🍅",
+        -66,
+        46,
+        36
+       ],
+       [
+        "🍝",
+        -22,
+        46,
+        42
+       ],
+       [
+        "🍕",
+        22,
+        46,
+        40
+       ],
+       [
+        "🧀",
+        66,
+        46,
+        36
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "cheese",
+      "say": "cheese",
+      "pics": [
+       [
+        "🧀",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "both"
+     },
+     {
+      "id": "pasta",
+      "say": "spaghetti",
+      "pics": [
+       [
+        "🍝",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "italy"
+     },
+     {
+      "id": "tomato",
+      "say": "tomatoes",
+      "pics": [
+       [
+        "🍅",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "both"
+     },
+     {
+      "id": "honey",
+      "say": "honey",
+      "pics": [
+       [
+        "🍯",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "greece"
+     },
+     {
+      "id": "pizza",
+      "say": "pizza",
+      "pics": [
+       [
+        "🍕",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "italy"
+     }
+    ]
+   },
+   "ask": "Greece and Italy are near each other. What is the same on their tables, and what is different?",
+   "goal": "Cheese and tomatoes are on both; honey: Greece; spaghetti and pizza: Italy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cheese",
+     "to": "#in-both"
+    },
+    {
+     "do": "drag",
+     "target": "#pasta",
+     "to": "#in-italy"
+    },
+    {
+     "do": "drag",
+     "target": "#tomato",
+     "to": "#in-both"
+    },
+    {
+     "do": "drag",
+     "target": "#honey",
+     "to": "#in-greece"
+    },
+    {
+     "do": "drag",
+     "target": "#pizza",
+     "to": "#in-italy"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cheese",
+     "to": "#in-both"
+    },
+    {
+     "do": "drag",
+     "target": "#pasta",
+     "to": "#in-italy"
+    },
+    {
+     "do": "drag",
+     "target": "#tomato",
+     "to": "#in-greece"
+    },
+    {
+     "do": "drag",
+     "target": "#honey",
+     "to": "#in-greece"
+    },
+    {
+     "do": "drag",
+     "target": "#pizza",
+     "to": "#in-italy"
+    }
+   ],
+   "scene": {
+    "places": [
+     "food from Greece",
+     "on both tables",
+     "food from Italy"
+    ],
+    "cards": [
+     "cheese: not placed yet",
+     "spaghetti: not placed yet",
+     "tomatoes: not placed yet",
+     "honey: not placed yet",
+     "pizza: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "food from Greece",
+     "on both tables",
+     "food from Italy"
+    ],
+    "cards": [
+     "cheese: in on both tables",
+     "spaghetti: in food from Italy",
+     "tomatoes: in on both tables",
+     "honey: in food from Greece",
+     "pizza: in food from Italy"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "food from Greece",
+     "on both tables",
+     "food from Italy"
+    ],
+    "cards": [
+     "cheese: in on both tables",
+     "spaghetti: in food from Italy",
+     "tomatoes: in food from Greece",
+     "honey: in food from Greece",
+     "pizza: in food from Italy"
+    ]
+   }
+  }
+ ]
+}

@@ -1,0 +1,611 @@
+{
+ "id": "spot-the-problem",
+ "title": "Spot the Problem",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "a problem is something that needs fixing",
+  "summary": "The child looks at what is happening in class, on the playground and in the street and finds the problems people need to fix (paint on the floor, trash on the grass, a hole in the road), which is identifying common community problems."
+ },
+ "request": {
+  "topic": "Problems around us",
+  "grade": "kindergarten",
+  "objective": "Find problems in the classroom, the playground and the neighborhood."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Spot the Problem",
+    "places": [
+     {
+      "id": "problem",
+      "label": "A problem",
+      "say": "a problem to fix",
+      "pics": [
+       [
+        "🛑",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "fine",
+      "label": "All is well",
+      "say": "all is well",
+      "pics": [
+       [
+        "👍",
+        0,
+        46,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "blocks",
+      "say": "puzzle pieces all over the floor",
+      "bg": "room",
+      "pics": [
+       [
+        "🧩",
+        26,
+        62,
+        30
+       ],
+       [
+        "🧩",
+        56,
+        68,
+        28
+       ],
+       [
+        "🧩",
+        82,
+        58,
+        26
+       ]
+      ],
+      "fits": "problem"
+     },
+     {
+      "id": "books",
+      "say": "books back on the shelf",
+      "bg": "room",
+      "pics": [
+       [
+        "📚",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "fine"
+     },
+     {
+      "id": "spill",
+      "say": "water spilled where children walk",
+      "bg": "room",
+      "pics": [
+       [
+        "💧",
+        34,
+        62,
+        32
+       ],
+       [
+        "💧",
+        70,
+        66,
+        28
+       ]
+      ],
+      "fits": "problem"
+     },
+     {
+      "id": "share",
+      "say": "two friends sharing crayons",
+      "bg": "room",
+      "pics": [
+       [
+        "👧🏾",
+        30,
+        46,
+        48
+       ],
+       [
+        "👦🏻",
+        76,
+        46,
+        48
+       ]
+      ],
+      "fits": "fine"
+     }
+    ]
+   },
+   "ask": "Look around the classroom. What is a problem, and where is all well?",
+   "goal": "Puzzle pieces on the floor and spilled water are problems; the books and sharing are fine.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#blocks",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#books",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#spill",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#share",
+     "to": "#in-fine"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#blocks",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#books",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#spill",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#share",
+     "to": "#in-fine"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a problem to fix",
+     "all is well"
+    ],
+    "cards": [
+     "puzzle pieces all over the floor: not placed yet",
+     "books back on the shelf: not placed yet",
+     "water spilled where children walk: not placed yet",
+     "two friends sharing crayons: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a problem to fix",
+     "all is well"
+    ],
+    "cards": [
+     "puzzle pieces all over the floor: in a problem to fix",
+     "books back on the shelf: in all is well",
+     "water spilled where children walk: in a problem to fix",
+     "two friends sharing crayons: in all is well"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a problem to fix",
+     "all is well"
+    ],
+    "cards": [
+     "puzzle pieces all over the floor: in a problem to fix",
+     "books back on the shelf: in all is well",
+     "water spilled where children walk: in all is well",
+     "two friends sharing crayons: in all is well"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Spot the Problem",
+    "places": [
+     {
+      "id": "problem",
+      "label": "A problem",
+      "say": "a problem to fix",
+      "pics": [
+       [
+        "🛑",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "fine",
+      "label": "All is well",
+      "say": "all is well",
+      "pics": [
+       [
+        "👍",
+        0,
+        46,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "trash",
+      "say": "trash left on the grass",
+      "bg": "grass",
+      "pics": [
+       [
+        "🥤",
+        32,
+        62,
+        32
+       ],
+       [
+        "📄",
+        72,
+        64,
+        30
+       ]
+      ],
+      "fits": "problem"
+     },
+     {
+      "id": "bin",
+      "say": "trash in the bin",
+      "bg": "grass",
+      "pics": [
+       [
+        "🗑️",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "fine"
+     },
+     {
+      "id": "alone",
+      "say": "a child with no one to play with",
+      "bg": "grass",
+      "pics": [
+       [
+        "😢",
+        52,
+        46,
+        54
+       ]
+      ],
+      "fits": "problem"
+     },
+     {
+      "id": "turns",
+      "say": "friends taking turns with a ball",
+      "bg": "grass",
+      "pics": [
+       [
+        "👧🏻",
+        26,
+        46,
+        46
+       ],
+       [
+        "⚽",
+        54,
+        64,
+        28
+       ],
+       [
+        "👦🏿",
+        80,
+        46,
+        46
+       ]
+      ],
+      "fits": "fine"
+     }
+    ]
+   },
+   "ask": "Now the playground. Which things need someone to fix them?",
+   "goal": "Trash on the grass and a child left alone are problems; the bin and taking turns are fine.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#trash",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#bin",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#alone",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#turns",
+     "to": "#in-fine"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#trash",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#bin",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#alone",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#turns",
+     "to": "#in-fine"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a problem to fix",
+     "all is well"
+    ],
+    "cards": [
+     "trash left on the grass: not placed yet",
+     "trash in the bin: not placed yet",
+     "a child with no one to play with: not placed yet",
+     "friends taking turns with a ball: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a problem to fix",
+     "all is well"
+    ],
+    "cards": [
+     "trash left on the grass: in a problem to fix",
+     "trash in the bin: in all is well",
+     "a child with no one to play with: in a problem to fix",
+     "friends taking turns with a ball: in all is well"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a problem to fix",
+     "all is well"
+    ],
+    "cards": [
+     "trash left on the grass: in a problem to fix",
+     "trash in the bin: in all is well",
+     "a child with no one to play with: in all is well",
+     "friends taking turns with a ball: in all is well"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Spot the Problem",
+    "places": [
+     {
+      "id": "problem",
+      "label": "A problem",
+      "say": "a problem to fix",
+      "pics": [
+       [
+        "🛑",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "fine",
+      "label": "All is well",
+      "say": "all is well",
+      "pics": [
+       [
+        "👍",
+        0,
+        46,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "light",
+      "say": "a big hole in the road",
+      "bg": "street",
+      "pics": [
+       [
+        "🕳️",
+        52,
+        58,
+        60
+       ]
+      ],
+      "fits": "problem"
+     },
+     {
+      "id": "tree",
+      "say": "a log lying across the road",
+      "bg": "street",
+      "pics": [
+       [
+        "🪵",
+        52,
+        60,
+        54
+       ]
+      ],
+      "fits": "problem"
+     },
+     {
+      "id": "bus",
+      "say": "the bus comes on time",
+      "bg": "street",
+      "pics": [
+       [
+        "🚌",
+        52,
+        50,
+        58
+       ]
+      ],
+      "fits": "fine"
+     },
+     {
+      "id": "post",
+      "say": "letters going in the mailbox",
+      "bg": "street",
+      "pics": [
+       [
+        "📮",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "fine"
+     },
+     {
+      "id": "water",
+      "say": "a pipe that leaks all day",
+      "bg": "street",
+      "pics": [
+       [
+        "🚰",
+        52,
+        48,
+        54
+       ]
+      ],
+      "fits": "problem"
+     }
+    ]
+   },
+   "ask": "Last, the neighborhood. Find what is a problem for everyone.",
+   "goal": "The hole, the log and the leak are problems; the bus and the mail are fine.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#tree",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#bus",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#post",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#in-problem"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#tree",
+     "to": "#in-problem"
+    },
+    {
+     "do": "drag",
+     "target": "#bus",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#post",
+     "to": "#in-fine"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#in-fine"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a problem to fix",
+     "all is well"
+    ],
+    "cards": [
+     "a big hole in the road: not placed yet",
+     "a log lying across the road: not placed yet",
+     "the bus comes on time: not placed yet",
+     "letters going in the mailbox: not placed yet",
+     "a pipe that leaks all day: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a problem to fix",
+     "all is well"
+    ],
+    "cards": [
+     "a big hole in the road: in a problem to fix",
+     "a log lying across the road: in a problem to fix",
+     "the bus comes on time: in all is well",
+     "letters going in the mailbox: in all is well",
+     "a pipe that leaks all day: in a problem to fix"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a problem to fix",
+     "all is well"
+    ],
+    "cards": [
+     "a big hole in the road: in a problem to fix",
+     "a log lying across the road: in a problem to fix",
+     "the bus comes on time: in all is well",
+     "letters going in the mailbox: in all is well",
+     "a pipe that leaks all day: in all is well"
+    ]
+   }
+  }
+ ]
+}

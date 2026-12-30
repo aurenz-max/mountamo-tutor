@@ -1,0 +1,253 @@
+{
+  "id": "cut-and-join-shapes",
+  "title": "Cut and Join Shapes",
+  "request": {
+    "topic": "Composing and decomposing shapes",
+    "grade": "kindergarten",
+    "objective": "Cut a larger shape into smaller basic shapes, and join smaller shapes to make a larger one."
+  },
+  "from": "k-audit 2026-12-30, night build (GEOM001-01-F)",
+  "program": "../../programs/cut-the-shape.tsx",
+  "polish": [
+    "One new idea: a line from dot to dot makes two smaller shapes.",
+    "Cut, cut, join, cut twice, join.",
+    "Cutting from side to side makes rectangles, so a child sees that the corner matters."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "place"
+    ],
+    "mechanism": "a big shape is made of smaller shapes",
+    "summary": "The child cuts a square, a rectangle and a house into the triangles, squares and rectangles asked for, and fits smaller shapes together to fill an outline, which is decomposing and composing shapes."
+  },
+  "problems": [
+    {
+      "params": {
+        "shape": "square",
+        "want": [
+          "triangle",
+          "triangle"
+        ]
+      },
+      "ask": "Cut the square into two triangles. Tap one dot, then another.",
+      "goal": "The square is cut into two triangles.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dot-1"
+        },
+        {
+          "do": "click",
+          "target": "#dot-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dot-2"
+        },
+        {
+          "do": "click",
+          "target": "#dot-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "shape": "rectangle",
+        "want": [
+          "square",
+          "square"
+        ]
+      },
+      "ask": "Now cut this long shape so that you get two squares.",
+      "goal": "The rectangle is cut into two squares.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dot-2"
+        },
+        {
+          "do": "click",
+          "target": "#dot-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dot-4"
+        },
+        {
+          "do": "click",
+          "target": "#dot-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "shape": "house",
+        "join": true,
+        "places": [
+          [
+            0,
+            4
+          ]
+        ],
+        "pieces": [
+          "circle",
+          "slot-1",
+          "square",
+          "slot-2"
+        ]
+      },
+      "ask": "Put pieces together to fill the whole house shape. Which two fit?",
+      "goal": "The triangle and the rectangle fill the house.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-4",
+          "to": "#place-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "shape": "house",
+        "want": [
+          "triangle",
+          "triangle",
+          "triangle"
+        ]
+      },
+      "ask": "Cut the house shape into three triangles. You will need two cuts.",
+      "goal": "The house shape is cut into three triangles.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#dot-1"
+        },
+        {
+          "do": "click",
+          "target": "#dot-5"
+        },
+        {
+          "do": "click",
+          "target": "#dot-1"
+        },
+        {
+          "do": "click",
+          "target": "#dot-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#dot-1"
+        },
+        {
+          "do": "click",
+          "target": "#dot-5"
+        },
+        {
+          "do": "click",
+          "target": "#dot-6"
+        },
+        {
+          "do": "click",
+          "target": "#dot-10"
+        }
+      ]
+    },
+    {
+      "params": {
+        "shape": "hexagon",
+        "join": true,
+        "places": [
+          [
+            0,
+            6
+          ],
+          [
+            2,
+            8
+          ]
+        ],
+        "pieces": [
+          "slot-3",
+          "slot-1",
+          "square",
+          "slot-4",
+          "slot-2"
+        ]
+      },
+      "ask": "Fill the big shape with smaller shapes. One piece stays in the tray.",
+      "goal": "Four smaller shapes fill the hexagon.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#piece-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-5",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-4",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#piece-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-5",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-1",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#piece-4",
+          "to": "#place-4"
+        }
+      ]
+    }
+  ]
+}

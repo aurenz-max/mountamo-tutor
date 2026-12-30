@@ -1,0 +1,354 @@
+{
+  "id": "order-by-one-thing",
+  "title": "Put Them in Order",
+  "request": {
+    "topic": "Ordering by length, weight and capacity",
+    "grade": "kindergarten",
+    "objective": "Order 3 to 5 objects by length, weight or how much they hold."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-01-E)",
+  "program": "../../programs/measure-line.tsx",
+  "polish": [
+    "One new idea: put things in order by one thing you can measure.",
+    "Length, weight, capacity, then five sticks from long to short.",
+    "The sticks start at different heights, the boxes look alike and the jars have odd shapes, so the looks alone do not tell."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "compare one thing at a time",
+    "summary": "The child lines up sticks by length, wrapped boxes by weight (springs show it) and jars by how many cups fill them, which is ordering 3 to 5 objects by one measurable attribute."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Shortest to Longest",
+        "kind": "tall",
+        "ends": [
+          {
+            "label": "shortest",
+            "say": "shortest"
+          },
+          {
+            "label": "longest",
+            "say": "longest"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 6
+          },
+          {
+            "id": "b",
+            "v": 2
+          },
+          {
+            "id": "c",
+            "v": 4
+          }
+        ]
+      },
+      "ask": "Stand the sticks in order, from the shortest to the longest.",
+      "goal": "The sticks go from shortest to longest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Lightest to Heaviest",
+        "kind": "heavy",
+        "ends": [
+          {
+            "label": "lightest",
+            "say": "lightest"
+          },
+          {
+            "label": "heaviest",
+            "say": "heaviest"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 6
+          },
+          {
+            "id": "b",
+            "v": 9
+          },
+          {
+            "id": "c",
+            "v": 1
+          },
+          {
+            "id": "d",
+            "v": 4
+          }
+        ]
+      },
+      "ask": "A heavy box squashes its spring. Put the boxes in order, from lightest to heaviest.",
+      "goal": "The boxes go from lightest to heaviest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#place-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Holds Least to Most",
+        "kind": "holds",
+        "ends": [
+          {
+            "label": "least",
+            "say": "holds the least"
+          },
+          {
+            "label": "most",
+            "say": "holds the most"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 3,
+            "shape": "thin"
+          },
+          {
+            "id": "b",
+            "v": 7,
+            "shape": "round"
+          },
+          {
+            "id": "c",
+            "v": 5,
+            "shape": "wide"
+          },
+          {
+            "id": "d",
+            "v": 2,
+            "shape": "round"
+          }
+        ]
+      },
+      "ask": "Pick up a jar to see its cups. Order the jars from least to most.",
+      "goal": "The jars go from the one that holds least to the one that holds most.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#place-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Longest to Shortest",
+        "kind": "tall",
+        "down": true,
+        "ends": [
+          {
+            "label": "longest",
+            "say": "longest"
+          },
+          {
+            "label": "shortest",
+            "say": "shortest"
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 4
+          },
+          {
+            "id": "b",
+            "v": 7
+          },
+          {
+            "id": "c",
+            "v": 2
+          },
+          {
+            "id": "d",
+            "v": 6
+          },
+          {
+            "id": "e",
+            "v": 3
+          }
+        ]
+      },
+      "ask": "Five sticks! This time go from the longest to the shortest.",
+      "goal": "The sticks go from longest to shortest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#place-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#place-5"
+        }
+      ]
+    }
+  ]
+}

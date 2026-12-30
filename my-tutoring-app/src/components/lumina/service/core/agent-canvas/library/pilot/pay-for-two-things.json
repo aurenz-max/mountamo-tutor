@@ -1,0 +1,544 @@
+{
+ "id": "pay-for-two-things",
+ "title": "Pay for Two Things",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "count",
+   "place"
+  ],
+  "mechanism": "two prices make one total",
+  "summary": "The child pays for two things with pennies and puts how much they cost in all in the box, then finds how many pennies are left, which is solving addition stories with money."
+ },
+ "request": {
+  "topic": "Addition stories with money",
+  "grade": "kindergarten",
+  "objective": "Solve addition stories about real things, with money."
+ },
+ "source": "// Addition stories with money (K math): two things with prices; the child pays for both and says how much in all.\n// params.things: 2 of { pic, say, price } (prices 1 to 9, in cents). params.purse: how many pennies the child has.\n// params.cards: numbers for \"how much in all\". params.left: true asks for the pennies that stay in the purse instead.\n// Goal: each thing has exactly its price in pennies, and the box holds the total (or what is left).\nfunction Display({ params, lumina }) {\n  const things = (Array.isArray(params.things) ? params.things : [{ pic: '🍎', say: 'an apple', price: 2 }, { pic: '🍪', say: 'a cookie', price: 1 }]).slice(0, 2), purse = Math.min(10, Number(params.purse) || 6), cards = (Array.isArray(params.cards) ? params.cards : [2, 3, 4]).map(Number).slice(0, 4), left = params.left === true;\n  const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'], W = 680, H = 424, BW = 326, svgRef = useRef(null), zones = { 'how-many': { x: W - 124, y: 318, w: 104, h: 96 } }; things.forEach((_, k) => { zones['pay-' + (k + 1)] = { x: 8 + k * 338, y: 8, w: BW, h: 176 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: (id, z) => { if (z && id.startsWith('card') !== (z === 'how-many')) dd.move(id, null); else if (z === 'how-many') dd.inZone(z).forEach(o => { if (o !== id) dd.move(o, null); }); playSound('pop'); } });\n  const coins = Array.from({ length: purse }, (_, i) => 'penny-' + (i + 1)), paid = things.map((_, k) => dd.inZone('pay-' + (k + 1)).length), sum = things.reduce((s, t) => s + t.price, 0), card = dd.inZone('how-many').map(x => cards[Number(x.slice(5)) - 1])[0] ?? null, met = things.every((t, k) => paid[k] === t.price) && card === (left ? purse - sum : sum);\n  useEffect(() => { lumina.goal(met); lumina.scene({ prices: things.map(t => `${t.say}: ${t.price} cents`), penniesPaid: things.map((t, k) => `${t.say}: ${paid[k]}`), penniesInPurse: purse - paid[0] - paid[1], [left ? 'numberForLeft' : 'numberForInAll']: card ?? 'none yet' }); }, [dd.at, met]);\n  const inHand = dd.held || dd.picked; useEffect(() => { if (inHand && inHand.startsWith('card')) lumina.say(WORDS[cards[Number(inHand.slice(5)) - 1]]); }, [inHand]);\n  const penny = <g><circle r=\"20\" fill=\"#c2703d\" /><circle r=\"20\" fill={Art.fill.shade} stroke=\"#7c3f1d\" strokeWidth=\"2\" /><circle r=\"14\" fill=\"none\" stroke=\"#fcd9bd\" strokeOpacity=\"0.7\" strokeWidth=\"1.5\" /><text textAnchor=\"middle\" dominantBaseline=\"central\" y=\"1\" fontSize=\"17\" fontWeight=\"800\" fill=\"#3b1a08\">1¢</text></g>;\n  return (\n    <Panel title={left ? 'What Is Left?' : 'How Much in All?'} caption=\"Drag pennies to pay for each thing. Then drag a number to the box.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {things.map((t, k) => { const z = 'pay-' + (k + 1), b = zones[z], d = dd.zone(z); return <g key={z}><rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(`${t.say}, ${WORDS[t.price]} cents`))} x={b.x} y={b.y} width={b.w} height={b.h} rx=\"16\" fill={dd.hover === z ? '#24344f' : '#16223a'} stroke=\"#64748b\" strokeWidth=\"2\" style={{ cursor: 'pointer' }} /><g style={{ pointerEvents: 'none' }}><Drawn lift x={b.x + 62} y={b.y + 58} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"84\">{t.pic}</Drawn><g transform={`translate(${b.x + 62}, ${b.y + 140})`}><rect x=\"-40\" y=\"-22\" width=\"80\" height=\"44\" rx=\"10\" fill=\"#fef3c7\" /><text textAnchor=\"middle\" dominantBaseline=\"central\" y=\"1\" fontSize=\"30\" fontWeight=\"800\" fill=\"#1f2937\">{t.price}¢</text></g><rect x={b.x + 122} y={b.y + 14} width=\"190\" height=\"148\" rx=\"12\" fill=\"#0b1220\" stroke=\"#94a3b8\" strokeWidth=\"2\" strokeDasharray=\"6 5\" /></g></g>; })}\n        <rect x=\"8\" y=\"196\" width={W - 16} height=\"100\" rx=\"16\" fill=\"#7c2d12\" /><rect x=\"8\" y=\"196\" width={W - 16} height=\"100\" rx=\"16\" fill={Art.fill.shade} stroke=\"#fdba74\" strokeWidth=\"2\" />\n        <rect x=\"8\" y=\"308\" width={W - 16} height=\"110\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" /><rect {...dd.zone('how-many')} x={W - 124} y=\"320\" width=\"104\" height=\"86\" rx=\"12\" fill={dd.hover === 'how-many' ? '#24344f' : '#0f172a'} stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\n        {cards.map((v, k) => { const id = 'card-' + (k + 1), p = dd.pos(id, dd.at[id] ? { x: W - 72, y: 363 } : { x: 66 + k * 98, y: 363 }); return <g key={id} {...dd.item(id)} transform={`translate(${p.x}, ${p.y})`}><rect x=\"-38\" y=\"-35\" width=\"76\" height=\"70\" rx=\"12\" fill={dd.picked === id ? '#475569' : '#334155'} stroke=\"#94a3b8\" strokeWidth=\"2\" /><text textAnchor=\"middle\" dominantBaseline=\"central\" y=\"2\" fontSize=\"40\" fontWeight=\"800\" fill=\"#e2e8f0\">{v}</text></g>; })}\n        {coins.map((id, k) => { const z = dd.at[id], b = zones[z], q = z ? dd.inZone(z).indexOf(id) : 0, p = dd.pos(id, z ? { x: b.x + 148 + (q % 4) * 46, y: b.y + 42 + Math.floor(q / 4) * 46 } : { x: W / 2 + (k - (purse - 1) / 2) * 62, y: 246 }); return <g key={id} {...dd.item(id)} transform={`translate(${p.x}, ${p.y})`}><circle r=\"25\" fill={dd.picked === id ? '#f8fafc' : 'transparent'} fillOpacity=\"0.4\" />{penny}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🍎",
+      "say": "an apple",
+      "price": 2
+     },
+     {
+      "pic": "🍪",
+      "say": "a cookie",
+      "price": 1
+     }
+    ],
+    "purse": 5,
+    "cards": [
+     2,
+     3,
+     5
+    ]
+   },
+   "ask": "You buy an apple and a cookie. Pay for both. How much is that in all?",
+   "goal": "an apple has 2 pennies, a cookie has 1, and the box holds 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#penny-1",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-2",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-3",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#how-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#penny-1",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-2",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-3",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#how-many"
+    }
+   ],
+   "scene": {
+    "prices": [
+     "an apple: 2 cents",
+     "a cookie: 1 cents"
+    ],
+    "penniesPaid": [
+     "an apple: 0",
+     "a cookie: 0"
+    ],
+    "penniesInPurse": 5,
+    "numberForInAll": "none yet"
+   },
+   "proofScene": {
+    "prices": [
+     "an apple: 2 cents",
+     "a cookie: 1 cents"
+    ],
+    "penniesPaid": [
+     "an apple: 2",
+     "a cookie: 1"
+    ],
+    "penniesInPurse": 2,
+    "numberForInAll": 3
+   },
+   "missScene": {
+    "prices": [
+     "an apple: 2 cents",
+     "a cookie: 1 cents"
+    ],
+    "penniesPaid": [
+     "an apple: 2",
+     "a cookie: 1"
+    ],
+    "penniesInPurse": 2,
+    "numberForInAll": 2
+   }
+  },
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🎈",
+      "say": "a balloon",
+      "price": 1
+     },
+     {
+      "pic": "🖍️",
+      "say": "a crayon",
+      "price": 4
+     }
+    ],
+    "purse": 7,
+    "cards": [
+     4,
+     6,
+     5,
+     7
+    ]
+   },
+   "ask": "You buy a balloon and a crayon. Pay for both. How many cents in all?",
+   "goal": "a balloon has 1 pennies, a crayon has 4, and the box holds 5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#penny-1",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-2",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-3",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-4",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-5",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#how-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#penny-1",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-2",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-3",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-4",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-5",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#how-many"
+    }
+   ],
+   "scene": {
+    "prices": [
+     "a balloon: 1 cents",
+     "a crayon: 4 cents"
+    ],
+    "penniesPaid": [
+     "a balloon: 0",
+     "a crayon: 0"
+    ],
+    "penniesInPurse": 7,
+    "numberForInAll": "none yet"
+   },
+   "proofScene": {
+    "prices": [
+     "a balloon: 1 cents",
+     "a crayon: 4 cents"
+    ],
+    "penniesPaid": [
+     "a balloon: 1",
+     "a crayon: 4"
+    ],
+    "penniesInPurse": 2,
+    "numberForInAll": 5
+   },
+   "missScene": {
+    "prices": [
+     "a balloon: 1 cents",
+     "a crayon: 4 cents"
+    ],
+    "penniesPaid": [
+     "a balloon: 1",
+     "a crayon: 4"
+    ],
+    "penniesInPurse": 2,
+    "numberForInAll": 4
+   }
+  },
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🥕",
+      "say": "a carrot",
+      "price": 5
+     },
+     {
+      "pic": "🍋",
+      "say": "a lemon",
+      "price": 3
+     }
+    ],
+    "purse": 10,
+    "cards": [
+     8,
+     5,
+     7,
+     10
+    ]
+   },
+   "ask": "A carrot and a lemon for soup! Pay for both. How many cents in all?",
+   "goal": "a carrot has 5 pennies, a lemon has 3, and the box holds 8.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#penny-1",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-2",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-3",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-4",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-5",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-6",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-7",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-8",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#how-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#penny-1",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-2",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-3",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-4",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-5",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-6",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-7",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-8",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#how-many"
+    }
+   ],
+   "scene": {
+    "prices": [
+     "a carrot: 5 cents",
+     "a lemon: 3 cents"
+    ],
+    "penniesPaid": [
+     "a carrot: 0",
+     "a lemon: 0"
+    ],
+    "penniesInPurse": 10,
+    "numberForInAll": "none yet"
+   },
+   "proofScene": {
+    "prices": [
+     "a carrot: 5 cents",
+     "a lemon: 3 cents"
+    ],
+    "penniesPaid": [
+     "a carrot: 5",
+     "a lemon: 3"
+    ],
+    "penniesInPurse": 2,
+    "numberForInAll": 8
+   },
+   "missScene": {
+    "prices": [
+     "a carrot: 5 cents",
+     "a lemon: 3 cents"
+    ],
+    "penniesPaid": [
+     "a carrot: 5",
+     "a lemon: 3"
+    ],
+    "penniesInPurse": 2,
+    "numberForInAll": 5
+   }
+  },
+  {
+   "params": {
+    "things": [
+     {
+      "pic": "🧃",
+      "say": "a juice",
+      "price": 4
+     },
+     {
+      "pic": "🍌",
+      "say": "a banana",
+      "price": 2
+     }
+    ],
+    "purse": 9,
+    "cards": [
+     6,
+     4,
+     3,
+     9
+    ],
+    "left": true
+   },
+   "ask": "You have nine pennies. Pay for juice and a banana. How many pennies are left?",
+   "goal": "a juice has 4 pennies, a banana has 2, and the box holds 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#penny-1",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-2",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-3",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-4",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-5",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-6",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#how-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#penny-1",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-2",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-3",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-4",
+     "to": "#pay-1"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-5",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#penny-6",
+     "to": "#pay-2"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#how-many"
+    }
+   ],
+   "scene": {
+    "prices": [
+     "a juice: 4 cents",
+     "a banana: 2 cents"
+    ],
+    "penniesPaid": [
+     "a juice: 0",
+     "a banana: 0"
+    ],
+    "penniesInPurse": 9,
+    "numberForLeft": "none yet"
+   },
+   "proofScene": {
+    "prices": [
+     "a juice: 4 cents",
+     "a banana: 2 cents"
+    ],
+    "penniesPaid": [
+     "a juice: 4",
+     "a banana: 2"
+    ],
+    "penniesInPurse": 3,
+    "numberForLeft": 3
+   },
+   "missScene": {
+    "prices": [
+     "a juice: 4 cents",
+     "a banana: 2 cents"
+    ],
+    "penniesPaid": [
+     "a juice: 4",
+     "a banana: 2"
+    ],
+    "penniesInPurse": 3,
+    "numberForLeft": 6
+   }
+  }
+ ]
+}

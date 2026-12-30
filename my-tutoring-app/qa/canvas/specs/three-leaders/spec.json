@@ -1,0 +1,593 @@
+{
+  "id": "three-leaders",
+  "title": "Three Leaders",
+  "request": {
+    "topic": "Mayor, governor, president",
+    "grade": "kindergarten",
+    "objective": "Tell what a mayor, a governor and a president each lead."
+  },
+  "from": "k-audit 2026-12-30, night build (SS001-03-F)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a town, a state and a country each have a leader.",
+    "Two leaders, then three, then three again.",
+    "The size of the place is in the words, so the child listens."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "each leader takes care of a place of a different size",
+    "summary": "The child hears what a leader takes care of (a town park, roads through a whole state, laws for the whole country) and gives it to the mayor, the governor or the president, which is telling the three leaders and their basic roles."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Three Leaders",
+        "places": [
+          {
+            "id": "mayor",
+            "label": "Mayor",
+            "say": "the mayor leads a town",
+            "bg": "street",
+            "pics": [
+              [
+                "🏠",
+                -46,
+                48,
+                46
+              ],
+              [
+                "🏫",
+                28,
+                44,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "president",
+            "label": "President",
+            "say": "the president leads the whole country",
+            "pics": [
+              [
+                "🏛️",
+                -28,
+                46,
+                68
+              ],
+              [
+                "🗽",
+                48,
+                44,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "park",
+            "say": "fixing the park in our town",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌳",
+                52,
+                44,
+                62
+              ]
+            ],
+            "fits": "mayor"
+          },
+          {
+            "id": "house",
+            "say": "living in the White House",
+            "pics": [
+              [
+                "🏛️",
+                52,
+                46,
+                64
+              ]
+            ],
+            "fits": "president"
+          },
+          {
+            "id": "trash",
+            "say": "trash trucks for our town",
+            "bg": "street",
+            "pics": [
+              [
+                "🗑️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "mayor"
+          },
+          {
+            "id": "laws",
+            "say": "signing laws for the whole country",
+            "pics": [
+              [
+                "📄",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "president"
+          }
+        ]
+      },
+      "ask": "The mayor leads a town. The president leads the country. Whose job is each one?",
+      "goal": "Park and trash trucks: the mayor; White House and country laws: the president.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#park",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#in-president"
+        },
+        {
+          "do": "drag",
+          "target": "#trash",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#laws",
+          "to": "#in-president"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#park",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#in-president"
+        },
+        {
+          "do": "drag",
+          "target": "#trash",
+          "to": "#in-president"
+        },
+        {
+          "do": "drag",
+          "target": "#laws",
+          "to": "#in-president"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Three Leaders",
+        "places": [
+          {
+            "id": "mayor",
+            "label": "Mayor",
+            "say": "the mayor leads a town",
+            "bg": "street",
+            "pics": [
+              [
+                "🏠",
+                -46,
+                48,
+                46
+              ],
+              [
+                "🏫",
+                28,
+                44,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "governor",
+            "label": "Governor",
+            "say": "the governor leads a whole state",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌲",
+                -60,
+                44,
+                42
+              ],
+              [
+                "🏠",
+                -20,
+                52,
+                32
+              ],
+              [
+                "🏫",
+                20,
+                50,
+                34
+              ],
+              [
+                "🏔️",
+                62,
+                42,
+                46
+              ]
+            ]
+          },
+          {
+            "id": "president",
+            "label": "President",
+            "say": "the president leads the whole country",
+            "pics": [
+              [
+                "🏛️",
+                -28,
+                46,
+                68
+              ],
+              [
+                "🗽",
+                48,
+                44,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "roads",
+            "say": "roads that cross the whole state",
+            "bg": "grass",
+            "pics": [
+              [
+                "🛣️",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "governor"
+          },
+          {
+            "id": "town",
+            "say": "a new library for our town",
+            "bg": "street",
+            "pics": [
+              [
+                "📖",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "mayor"
+          },
+          {
+            "id": "land",
+            "say": "keeping the whole country safe",
+            "pics": [
+              [
+                "🛡️",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "president"
+          },
+          {
+            "id": "forest",
+            "say": "parks all over the state",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌲",
+                34,
+                44,
+                50
+              ],
+              [
+                "🌲",
+                74,
+                46,
+                46
+              ]
+            ],
+            "fits": "governor"
+          },
+          {
+            "id": "lights",
+            "say": "traffic lights for our town",
+            "bg": "street",
+            "pics": [
+              [
+                "🚦",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "mayor"
+          }
+        ]
+      },
+      "ask": "The governor leads a state, bigger than a town. Listen, then find each leader.",
+      "goal": "State roads and parks: governor; town library and lights: mayor; the country: president.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#roads",
+          "to": "#in-governor"
+        },
+        {
+          "do": "drag",
+          "target": "#town",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#land",
+          "to": "#in-president"
+        },
+        {
+          "do": "drag",
+          "target": "#forest",
+          "to": "#in-governor"
+        },
+        {
+          "do": "drag",
+          "target": "#lights",
+          "to": "#in-mayor"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#roads",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#town",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#land",
+          "to": "#in-president"
+        },
+        {
+          "do": "drag",
+          "target": "#forest",
+          "to": "#in-governor"
+        },
+        {
+          "do": "drag",
+          "target": "#lights",
+          "to": "#in-mayor"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Three Leaders",
+        "places": [
+          {
+            "id": "mayor",
+            "label": "Mayor",
+            "say": "the mayor leads a town",
+            "bg": "street",
+            "pics": [
+              [
+                "🏠",
+                -46,
+                48,
+                46
+              ],
+              [
+                "🏫",
+                28,
+                44,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "governor",
+            "label": "Governor",
+            "say": "the governor leads a whole state",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌲",
+                -60,
+                44,
+                42
+              ],
+              [
+                "🏠",
+                -20,
+                52,
+                32
+              ],
+              [
+                "🏫",
+                20,
+                50,
+                34
+              ],
+              [
+                "🏔️",
+                62,
+                42,
+                46
+              ]
+            ]
+          },
+          {
+            "id": "president",
+            "label": "President",
+            "say": "the president leads the whole country",
+            "pics": [
+              [
+                "🏛️",
+                -28,
+                46,
+                68
+              ],
+              [
+                "🗽",
+                48,
+                44,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "plow",
+            "say": "snow trucks for our town",
+            "bg": "snow",
+            "pics": [
+              [
+                "🛻",
+                52,
+                50,
+                60
+              ]
+            ],
+            "fits": "mayor"
+          },
+          {
+            "id": "world",
+            "say": "talking with other countries",
+            "pics": [
+              [
+                "🌍",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "president"
+          },
+          {
+            "id": "drive",
+            "say": "rules for driving in our state",
+            "bg": "street",
+            "pics": [
+              [
+                "🚗",
+                52,
+                50,
+                60
+              ]
+            ],
+            "fits": "governor"
+          },
+          {
+            "id": "parade",
+            "say": "a parade down the main street in town",
+            "bg": "street",
+            "pics": [
+              [
+                "🥁",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "mayor"
+          },
+          {
+            "id": "schools",
+            "say": "money for schools all over the state",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏫",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "governor"
+          }
+        ]
+      },
+      "ask": "Town, state or country? Listen for how big the place is.",
+      "goal": "Snow trucks and the parade: mayor; driving rules and state schools: governor; other countries: president.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#plow",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#world",
+          "to": "#in-president"
+        },
+        {
+          "do": "drag",
+          "target": "#drive",
+          "to": "#in-governor"
+        },
+        {
+          "do": "drag",
+          "target": "#parade",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#schools",
+          "to": "#in-governor"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#plow",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#world",
+          "to": "#in-president"
+        },
+        {
+          "do": "drag",
+          "target": "#drive",
+          "to": "#in-president"
+        },
+        {
+          "do": "drag",
+          "target": "#parade",
+          "to": "#in-mayor"
+        },
+        {
+          "do": "drag",
+          "target": "#schools",
+          "to": "#in-governor"
+        }
+      ]
+    }
+  ]
+}

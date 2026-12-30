@@ -1,0 +1,324 @@
+{
+ "id": "first-to-tenth",
+ "title": "First to Tenth",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place"
+  ],
+  "mechanism": "ordinal words name a place in line",
+  "summary": "Animals wait to join a line behind a flag; the child stands each one in the place it is told (third, sixth, tenth), which is building and completing a sequence with ordinal numbers."
+ },
+ "request": {
+  "topic": "Ordinal numbers first to tenth",
+  "grade": "kindergarten",
+  "objective": "Build and complete a line using ordinal words from first to tenth."
+ },
+ "source": "// Build a line from ordinal clues (K math). A flag stands at the front; the places go back from it, first to tenth.\n// params.places: 4 to 10. params.set: { place number: animal id } for animals that stand there already.\n// params.animals: the ids that wait to be put in line. params.goal: { id: place number } where each one belongs.\n// Animals: cat dog pig frog rabbit bear fox monkey hen cow. Goal: every waiting animal in params.goal is in its place.\n// A tap on a place says its word (first, second, ...). Nothing says whether an animal is right.\nfunction Display({ params, lumina }) {\n  const PICS = { cat: '🐱', dog: '🐶', pig: '🐷', frog: '🐸', rabbit: '🐰', bear: '🐻', fox: '🦊', monkey: '🐵', hen: '🐔', cow: '🐮' }, WORDS = ['first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh', 'eighth', 'ninth', 'tenth'];\n  const n = Math.max(3, Math.min(10, Number(params.places) || 5)), set = params.set || {}, wait = (Array.isArray(params.animals) ? params.animals : ['cat', 'dog', 'pig']).filter(a => PICS[a]).slice(0, 6), want = params.goal || {};\n  const W = 680, CW = (W - 74) / n, H = 330, LY = 158, svgRef = useRef(null), px = k => 66 + (k - 0.5) * CW, S = Math.min(64, CW * 0.8);\n  const zones = {}; Array.from({ length: n }, (_, i) => i + 1).filter(k => !set[k]).forEach(k => { zones['place-' + k] = { x: px(k) - CW / 2, y: 30, w: CW, h: 170 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: (id, z) => { if (z) dd.inZone(z).forEach(o => { if (o !== id) dd.move(o, null); }); playSound('pop'); } });\n  const met = wait.every(a => (want[a] ? dd.at[a] === 'place-' + want[a] : !dd.at[a]));\n  useEffect(() => { lumina.goal(met); lumina.scene({ lineFromTheFlag: Array.from({ length: n }, (_, i) => `${WORDS[i]}: ${set[i + 1] || dd.inZone('place-' + (i + 1))[0] || 'empty'}`), waiting: wait.filter(a => !dd.at[a]) }); }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { if (inHand) lumina.say(inHand); }, [inHand]);\n  const pic = (a, s) => <Drawn lift textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{PICS[a]}</Drawn>;\n  return (\n    <Panel title=\"Who Is in Line?\" caption=\"Drag an animal to a place. The flag is at the front. Tap a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <Art.Sky w={W} h={212} time=\"day\" /><Art.Defs /><rect y=\"150\" width={W} height=\"62\" fill=\"#3f8f4a\" /><rect y=\"150\" width={W} height=\"62\" fill={Art.fill.shade} /><rect y=\"212\" width={W} height={H - 212} fill=\"#0f172a\" />\n        <g transform=\"translate(34, 118)\" style={{ pointerEvents: 'none' }}><Drawn lift textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"66\">🚩</Drawn></g>\n        {Array.from({ length: n }, (_, i) => i + 1).map(k => { const z = 'place-' + k, d = set[k] ? {} : dd.zone(z); return <g key={k}><rect {...(set[k] ? { id: 'stood-' + k } : d)} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(WORDS[k - 1]))} x={px(k) - CW / 2 + 2} y=\"34\" width={CW - 4} height=\"164\" rx=\"12\" fill={dd.hover === z ? '#f8fafc' : '#0f172a'} fillOpacity={dd.hover === z ? 0.3 : 0.16} stroke=\"#e2e8f0\" strokeOpacity=\"0.55\" strokeWidth=\"2\" strokeDasharray={set[k] ? undefined : '6 5'} style={{ cursor: 'pointer' }} />\n          {set[k] && <g transform={`translate(${px(k)}, ${LY - 34})`} style={{ pointerEvents: 'none' }}>{pic(set[k], S)}</g>}</g>; })}\n        <rect x=\"8\" y=\"222\" width={W - 16} height=\"100\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {wait.map((a, k) => { const z = zones[dd.at[a]], p = dd.pos(a, z ? { x: z.x + z.w / 2, y: LY - 34 } : { x: W / 2 + (k - (wait.length - 1) / 2) * 102, y: 272 }); return (\n          <g key={a} {...dd.item(a)} transform={`translate(${p.x}, ${p.y})`}><circle r=\"38\" fill={dd.picked === a ? '#475569' : 'transparent'} />{pic(a, z && dd.held !== a ? S : 66)}</g>); })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "places": 5,
+    "set": {},
+    "animals": [
+     "pig",
+     "frog",
+     "cat"
+    ],
+    "goal": {
+     "frog": 1,
+     "pig": 2,
+     "cat": 4
+    }
+   },
+   "ask": "The frog is first. The pig is second. The cat is fourth. Make the line.",
+   "goal": "the frog is first, the pig is second, the cat is fourth.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#pig",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#cat",
+     "to": "#place-4"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#place-2"
+    },
+    {
+     "do": "drag",
+     "target": "#pig",
+     "to": "#place-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cat",
+     "to": "#place-4"
+    }
+   ],
+   "scene": {
+    "lineFromTheFlag": [
+     "first: empty",
+     "second: empty",
+     "third: empty",
+     "fourth: empty",
+     "fifth: empty"
+    ],
+    "waiting": [
+     "pig",
+     "frog",
+     "cat"
+    ]
+   },
+   "proofScene": {
+    "lineFromTheFlag": [
+     "first: frog",
+     "second: pig",
+     "third: empty",
+     "fourth: cat",
+     "fifth: empty"
+    ],
+    "waiting": []
+   },
+   "missScene": {
+    "lineFromTheFlag": [
+     "first: pig",
+     "second: frog",
+     "third: empty",
+     "fourth: cat",
+     "fifth: empty"
+    ],
+    "waiting": []
+   }
+  },
+  {
+   "params": {
+    "places": 8,
+    "set": {
+     "1": "hen",
+     "4": "cow"
+    },
+    "animals": [
+     "bear",
+     "rabbit",
+     "dog"
+    ],
+    "goal": {
+     "rabbit": 3,
+     "bear": 6,
+     "dog": 8
+    }
+   },
+   "ask": "The rabbit is third. The bear is sixth. The dog is eighth. Finish the line.",
+   "goal": "the rabbit is third, the bear is sixth, the dog is eighth.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#place-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bear",
+     "to": "#place-6"
+    },
+    {
+     "do": "drag",
+     "target": "#dog",
+     "to": "#place-8"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#place-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bear",
+     "to": "#place-3"
+    },
+    {
+     "do": "drag",
+     "target": "#dog",
+     "to": "#place-8"
+    }
+   ],
+   "scene": {
+    "lineFromTheFlag": [
+     "first: hen",
+     "second: empty",
+     "third: empty",
+     "fourth: cow",
+     "fifth: empty",
+     "sixth: empty",
+     "seventh: empty",
+     "eighth: empty"
+    ],
+    "waiting": [
+     "bear",
+     "rabbit",
+     "dog"
+    ]
+   },
+   "proofScene": {
+    "lineFromTheFlag": [
+     "first: hen",
+     "second: empty",
+     "third: rabbit",
+     "fourth: cow",
+     "fifth: empty",
+     "sixth: bear",
+     "seventh: empty",
+     "eighth: dog"
+    ],
+    "waiting": []
+   },
+   "missScene": {
+    "lineFromTheFlag": [
+     "first: hen",
+     "second: empty",
+     "third: bear",
+     "fourth: cow",
+     "fifth: empty",
+     "sixth: rabbit",
+     "seventh: empty",
+     "eighth: dog"
+    ],
+    "waiting": []
+   }
+  },
+  {
+   "params": {
+    "places": 10,
+    "set": {
+     "2": "frog",
+     "6": "pig"
+    },
+    "animals": [
+     "monkey",
+     "cat",
+     "fox",
+     "hen"
+    ],
+    "goal": {
+     "cat": 5,
+     "monkey": 7,
+     "fox": 10,
+     "hen": 9
+    }
+   },
+   "ask": "The cat is fifth, the monkey seventh, the hen ninth and the fox tenth.",
+   "goal": "the cat is fifth, the monkey is seventh, the fox is tenth, the hen is ninth.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cat",
+     "to": "#place-5"
+    },
+    {
+     "do": "drag",
+     "target": "#monkey",
+     "to": "#place-7"
+    },
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#place-10"
+    },
+    {
+     "do": "drag",
+     "target": "#hen",
+     "to": "#place-9"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cat",
+     "to": "#place-7"
+    },
+    {
+     "do": "drag",
+     "target": "#monkey",
+     "to": "#place-5"
+    },
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#place-10"
+    },
+    {
+     "do": "drag",
+     "target": "#hen",
+     "to": "#place-9"
+    }
+   ],
+   "scene": {
+    "lineFromTheFlag": [
+     "first: empty",
+     "second: frog",
+     "third: empty",
+     "fourth: empty",
+     "fifth: empty",
+     "sixth: pig",
+     "seventh: empty",
+     "eighth: empty",
+     "ninth: empty",
+     "tenth: empty"
+    ],
+    "waiting": [
+     "monkey",
+     "cat",
+     "fox",
+     "hen"
+    ]
+   },
+   "proofScene": {
+    "lineFromTheFlag": [
+     "first: empty",
+     "second: frog",
+     "third: empty",
+     "fourth: empty",
+     "fifth: cat",
+     "sixth: pig",
+     "seventh: monkey",
+     "eighth: empty",
+     "ninth: hen",
+     "tenth: fox"
+    ],
+    "waiting": []
+   },
+   "missScene": {
+    "lineFromTheFlag": [
+     "first: empty",
+     "second: frog",
+     "third: empty",
+     "fourth: empty",
+     "fifth: monkey",
+     "sixth: pig",
+     "seventh: cat",
+     "eighth: empty",
+     "ninth: hen",
+     "tenth: fox"
+    ],
+    "waiting": []
+   }
+  }
+ ]
+}
