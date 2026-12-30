@@ -282,7 +282,7 @@
   },
   {
    "params": {
-    "title": "They Stay Apart",
+    "title": "Oil and Water",
     "jars": [
      "water",
      "cocoa",
@@ -307,7 +307,7 @@
      }
     ]
    },
-   "ask": "Oil and water: do they mix, or stay apart? Stir two that will not mix.",
+   "ask": "Oil and water: do they mix, or stay apart? Stir them and see.",
    "goal": "Oil and water.",
    "proof": [
     {

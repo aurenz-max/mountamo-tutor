@@ -254,7 +254,7 @@
      }
     ]
    },
-   "ask": "Which joint does it need to sit: elbow, knee or neck? Bend that one and one more.",
+   "ask": "Which joint does it need to sit: elbow, knee or neck? Bend its joints so it sits down.",
    "goal": "Hip and knee are bent.",
    "proof": [
     {

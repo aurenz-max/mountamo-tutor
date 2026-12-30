@@ -1,250 +1,251 @@
 {
- "id": "sun-earth-moon-sizes",
- "title": "How Big Is the Sun?",
- "request": {
-  "topic": "How big the Sun, the Earth and the Moon are",
-  "grade": "kindergarten",
-  "objective": "Put the Moon, the Earth and the Sun in order of size and measure one against another."
- },
- "from": "k-audit 2026-12-30 batch 3, science (SCI003-03-F); written by Claude Code, no model call",
- "program": "../../programs/sky-sizes.tsx",
- "polish": [
-  "One idea: the Sun is far bigger than the Earth, and the Earth is bigger than the Moon, even though the Sun and Moon look the same size in the sky. Order, then Moons laid across the Earth, then models that stand for them.",
-  "Moons across the Earth is true (about 4). Sun and Earth cannot be drawn true on a screen; the giant ball and the marble of the last problem carry how big the gap is."
- ],
- "serves": {
-  "grades": [
-   "K"
+  "id": "sun-earth-moon-sizes",
+  "title": "How Big Is the Sun?",
+  "request": {
+    "topic": "How big the Sun, the Earth and the Moon are",
+    "grade": "kindergarten",
+    "objective": "Put the Moon, the Earth and the Sun in order of size and measure one against another."
+  },
+  "from": "k-audit 2026-12-30 batch 3, science (SCI003-03-F); written by Claude Code, no model call",
+  "program": "../../programs/sky-sizes.tsx",
+  "polish": [
+    "One idea: the Sun is far bigger than the Earth, and the Earth is bigger than the Moon, even though the Sun and Moon look the same size in the sky. Order, then Moons laid across the Earth, then models that stand for them.",
+    "Moons across the Earth is true (about 4). Sun and Earth cannot be drawn true on a screen; the giant ball and the marble of the last problem carry how big the gap is."
   ],
-  "subject": "SCIENCE",
-  "action": [
-   "order",
-   "measure"
-  ],
-  "mechanism": "Sun, Earth and Moon differ in real size",
-  "summary": "Put the Moon, the Earth and the Sun on stands from small to big, lay Moons across the Earth to measure it, and pick everyday balls to stand for them. Comparing the sizes of Earth, Sun and Moon with models."
- },
- "problems": [
-  {
-   "params": {
-    "title": "Small to Big",
-    "balls": [
-     "earth",
-     "sun",
-     "moon"
+  "serves": {
+    "grades": [
+      "K"
     ],
-    "look": true
-   },
-   "ask": "From far away they look the same. Which is really small, middle and big?",
-   "goal": "Moon, Earth, Sun.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#moon",
-     "to": "#stand1"
-    },
-    {
-     "do": "drag",
-     "target": "#earth",
-     "to": "#stand2"
-    },
-    {
-     "do": "drag",
-     "target": "#sun",
-     "to": "#stand3"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ],
-   "miss": [
-    {
-     "do": "drag",
-     "target": "#sun",
-     "to": "#stand1"
-    },
-    {
-     "do": "drag",
-     "target": "#moon",
-     "to": "#stand2"
-    },
-    {
-     "do": "drag",
-     "target": "#earth",
-     "to": "#stand3"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ]
-  },
-  {
-   "params": {
-    "title": "Moons Across the Earth",
-    "round": "row",
-    "wide": "earth"
-   },
-   "ask": "How many Moons fit across the Earth, from edge to edge?",
-   "goal": "Four Moons.",
-   "proof": [
-    {
-     "do": "click",
-     "target": "#plus"
-    },
-    {
-     "do": "click",
-     "target": "#plus"
-    },
-    {
-     "do": "click",
-     "target": "#plus"
-    },
-    {
-     "do": "click",
-     "target": "#plus"
-    },
-    {
-     "do": "wait",
-     "ms": 400
-    }
-   ],
-   "miss": [
-    {
-     "do": "click",
-     "target": "#plus"
-    },
-    {
-     "do": "click",
-     "target": "#plus"
-    },
-    {
-     "do": "wait",
-     "ms": 400
-    }
-   ]
-  },
-  {
-   "params": {
-    "title": "A Ball for Each",
-    "balls": [
-     "beach",
-     "pea",
-     "marble"
-    ]
-   },
-   "ask": "Now use balls. Put out the one for the Moon, then Earth, then the Sun.",
-   "goal": "Seed, marble, giant ball.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#pea",
-     "to": "#stand1"
-    },
-    {
-     "do": "drag",
-     "target": "#marble",
-     "to": "#stand2"
-    },
-    {
-     "do": "drag",
-     "target": "#beach",
-     "to": "#stand3"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ],
-   "miss": [
-    {
-     "do": "drag",
-     "target": "#beach",
-     "to": "#stand1"
-    },
-    {
-     "do": "drag",
-     "target": "#marble",
-     "to": "#stand2"
-    },
-    {
-     "do": "drag",
-     "target": "#pea",
-     "to": "#stand3"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ]
-  },
-  {
-   "params": {
-    "title": "Mix Them Up",
-    "balls": [
-     "sun",
-     "pea",
-     "earth"
+    "subject": "SCIENCE",
+    "action": [
+      "order",
+      "measure"
     ],
-    "say": {
-     "of": "biggest",
-     "choices": [
-      "Sun",
-      "Earth"
-     ]
-    },
-    "wrong": [
-     {
-      "says": "Earth",
-      "because": "thinks the Earth is biggest because we stand on it"
-     }
-    ]
-   },
-   "ask": "Which is biggest, the Sun or the Earth? A tiny seed is here for the Moon.",
-   "goal": "Seed, Earth, Sun.",
-   "proof": [
+    "mechanism": "Sun, Earth and Moon differ in real size",
+    "summary": "Put the Moon, the Earth and the Sun on stands from small to big, lay Moons across the Earth to measure it, and pick everyday balls to stand for them. Comparing the sizes of Earth, Sun and Moon with models."
+  },
+  "problems": [
     {
-     "do": "drag",
-     "target": "#pea",
-     "to": "#stand1"
+      "params": {
+        "title": "Small to Big",
+        "balls": [
+          "earth",
+          "sun",
+          "moon"
+        ],
+        "look": true
+      },
+      "ask": "From far away they look the same. Which is really small, middle and big?",
+      "goal": "Moon, Earth, Sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#stand1"
+        },
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#stand2"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#stand3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#stand1"
+        },
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#stand2"
+        },
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#stand3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
     },
     {
-     "do": "drag",
-     "target": "#earth",
-     "to": "#stand2"
+      "params": {
+        "title": "Moons Across the Earth",
+        "round": "row",
+        "wide": "earth"
+      },
+      "ask": "How many Moons fit across the Earth, from edge to edge?",
+      "goal": "Four Moons.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "click",
+          "target": "#plus"
+        },
+        {
+          "do": "wait",
+          "ms": 400
+        }
+      ]
     },
     {
-     "do": "drag",
-     "target": "#sun",
-     "to": "#stand3"
+      "params": {
+        "title": "A Ball for Each",
+        "balls": [
+          "beach",
+          "pea",
+          "marble"
+        ]
+      },
+      "ask": "Now use balls. Put out the one for the Moon, then Earth, then the Sun.",
+      "goal": "Seed, marble, giant ball.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pea",
+          "to": "#stand1"
+        },
+        {
+          "do": "drag",
+          "target": "#marble",
+          "to": "#stand2"
+        },
+        {
+          "do": "drag",
+          "target": "#beach",
+          "to": "#stand3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#beach",
+          "to": "#stand1"
+        },
+        {
+          "do": "drag",
+          "target": "#marble",
+          "to": "#stand2"
+        },
+        {
+          "do": "drag",
+          "target": "#pea",
+          "to": "#stand3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
     },
     {
-     "do": "wait",
-     "ms": 600
+      "params": {
+        "title": "Mix Them Up",
+        "balls": [
+          "sun",
+          "pea",
+          "earth"
+        ],
+        "say": {
+          "of": "biggest",
+          "choices": [
+            "Sun",
+            "Earth"
+          ]
+        },
+        "wrong": [
+          {
+            "says": "Earth",
+            "because": "thinks the Earth is biggest because we stand on it"
+          }
+        ],
+        "look": true
+      },
+      "ask": "Which is biggest, the Sun or the Earth? A tiny seed is here for the Moon.",
+      "goal": "Seed, Earth, Sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#pea",
+          "to": "#stand1"
+        },
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#stand2"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#stand3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#pea",
+          "to": "#stand1"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#stand2"
+        },
+        {
+          "do": "drag",
+          "target": "#earth",
+          "to": "#stand3"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
     }
-   ],
-   "miss": [
-    {
-     "do": "drag",
-     "target": "#pea",
-     "to": "#stand1"
-    },
-    {
-     "do": "drag",
-     "target": "#sun",
-     "to": "#stand2"
-    },
-    {
-     "do": "drag",
-     "target": "#earth",
-     "to": "#stand3"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ]
-  }
- ]
+  ]
 }
