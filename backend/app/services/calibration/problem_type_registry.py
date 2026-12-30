@@ -773,6 +773,8 @@ PROBLEM_TYPE_REGISTRY: Dict[str, Dict[str, PriorConfig]] = {
         "verb_tense":     PriorConfig(3.0, "Grammar frame: say the verb form for yesterday, every day or tomorrow"),
         "joining_word":   PriorConfig(2.5, "Grammar frame: say and or but to join two heard ideas"),
         "how_word":       PriorConfig(2.5, "Grammar frame: say quickly, slowly, loudly or quietly for a pictured action"),
+        "who_did":        PriorConfig(2.5, "Grammar frame: say who did the action, or what they did, in a heard sentence"),
+        "whole_sentence": PriorConfig(2.5, "Grammar frame: say whether heard words make a whole sentence"),
     },
     # The first "DI for Older Learners" pack (design brief 2026-09-07): a
     # multi-digit subtraction said one column at a time, each STEP judged where

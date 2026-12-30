@@ -19,10 +19,12 @@ export type SpokenPracticeMode =
   | 'verb_form'
   | 'verb_tense'
   | 'joining_word'
-  | 'how_word';
+  | 'how_word'
+  | 'who_did'
+  | 'whole_sentence';
 
 /** The grammar-frame modes: code builds every item from the word library (`service/wordSpace/grammarSpaces.ts`). */
-export const GRAMMAR_FRAME_MODES = ['article_choice', 'pronoun_choice', 'verb_form', 'verb_tense', 'joining_word', 'how_word'] as const;
+export const GRAMMAR_FRAME_MODES = ['article_choice', 'pronoun_choice', 'verb_form', 'verb_tense', 'joining_word', 'how_word', 'who_did', 'whole_sentence'] as const;
 export type GrammarFrameMode = typeof GRAMMAR_FRAME_MODES[number];
 export const isGrammarFrameMode = (mode: string): mode is GrammarFrameMode =>
   (GRAMMAR_FRAME_MODES as readonly string[]).includes(mode);
@@ -407,6 +409,68 @@ export const DI_SPOKEN_PRACTICE_MODES = defineDiModes<
       actionId: (item) => item.challengeType,
       label: 'How Does It Go?',
       icon: 'ly',
+      answerKind: 'voice',
+      instruction: (item) => item.ask,
+      checkingInstruction: 'Listening to your answer.',
+    }],
+  }),
+  mode({
+    evalMode: 'who_did',
+    label: 'Who Did What?',
+    beta: 2.5,
+    scaffoldingMode: 3,
+    challengeTypes: ['who_did'],
+    description: 'A picture of two animals is shown and the tutor says a sentence where one does something to the other (\"The cat chased the dog.\"), then asks who did it or what they did; the child says the doer or the action. Use for subject and action objectives (who does it, what they do, in a heard sentence).',
+    challengeDocs: {
+      who_did: {
+        promptDoc: '"who_did": A picture of two animals is shown and the tutor says a sentence where one does something to the other (\"The cat chased the dog.\"), then asks who did it or what they did; the child says the doer or the action. Use for subject and action objectives (who does it, what they do, in a heard sentence). Code builds every item from the word library; the answer is never printed.',
+        schemaDescription: "'who_did' (say who did the action, or what they did, in a heard sentence)",
+      },
+    },
+    responseClass: (item) => item.responseClass,
+    answerStepId: 'answer',
+    groupingKey: (item) => item.challengeType,
+    metadata: {
+      stimulusKind: 'emoji',
+      answerSource: 'recall',
+      howToPlay: 'Look at this picture and listen. Then answer the question out loud.',
+    },
+    steps: [{
+      id: 'answer',
+      actionId: (item) => item.challengeType,
+      label: 'Who Did What?',
+      icon: 'who',
+      answerKind: 'voice',
+      instruction: (item) => item.ask,
+      checkingInstruction: 'Listening to your answer.',
+    }],
+  }),
+  mode({
+    evalMode: 'whole_sentence',
+    label: 'Whole Sentence?',
+    beta: 2.5,
+    scaffoldingMode: 3,
+    challengeTypes: ['whole_sentence'],
+    description: 'A picture of an animal is shown and the tutor says a few words about it (\"The big dog.\" or \"The dog runs to the park.\"); the child says whether they make a whole sentence, one that tells who and what they do. Use for complete sentence vs fragment objectives.',
+    challengeDocs: {
+      whole_sentence: {
+        promptDoc: '"whole_sentence": A picture of an animal is shown and the tutor says a few words about it (\"The big dog.\" or \"The dog runs to the park.\"); the child says whether they make a whole sentence, one that tells who and what they do. Use for complete sentence vs fragment objectives. Code builds every item from the word library; the answer is never printed.',
+        schemaDescription: "'whole_sentence' (say whether heard words make a whole sentence)",
+      },
+    },
+    responseClass: (item) => item.responseClass,
+    answerStepId: 'answer',
+    groupingKey: (item) => item.challengeType,
+    metadata: {
+      stimulusKind: 'emoji',
+      answerSource: 'recall',
+      howToPlay: 'Look at this picture and listen to the words. Then answer out loud.',
+    },
+    steps: [{
+      id: 'answer',
+      actionId: (item) => item.challengeType,
+      label: 'Whole Sentence?',
+      icon: '.',
       answerKind: 'voice',
       instruction: (item) => item.ask,
       checkingInstruction: 'Listening to your answer.',
