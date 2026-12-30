@@ -12,6 +12,8 @@ function Display({ params, lumina }) {
     bread: { e: '🍞', w: 'bread', era: 'both' }, shoes: { e: '👟', w: 'shoes', era: 'both' }, apple: { e: '🍎', w: 'apple', era: 'both' },
     phone: { e: '📱', w: 'phone', era: 'new' }, quill: { e: '🪶', w: 'feather pen', era: 'old' }, computer: { e: '💻', w: 'computer', era: 'new' },
     ship: { e: '⛵', w: 'sail boat', era: 'old' }, plane: { e: '✈️', w: 'plane', era: 'new' },
+    // School long ago and today.
+    bus: { e: '🚌', w: 'school bus', era: 'new' }, pencil: { e: '✏️', w: 'pencil', era: 'new' }, book: { e: '📖', w: 'book', era: 'both' }, bell: { e: '🔔', w: 'school bell', era: 'both' },
   };
   const cards = (Array.isArray(params.cards) && params.cards.length ? params.cards : ['candle', 'lamp', 'horse', 'car']).filter(c => CARD[c]).slice(0, 7);
   const pairs = Array.isArray(params.pairs) ? params.pairs.filter(p => Array.isArray(p) && CARD[p[0]] && CARD[p[1]]) : [];
