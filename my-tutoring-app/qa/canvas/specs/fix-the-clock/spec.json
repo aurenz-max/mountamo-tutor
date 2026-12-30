@@ -1,0 +1,328 @@
+{
+  "id": "fix-the-clock",
+  "title": "Fix the Clock",
+  "request": {
+    "topic": "Numbers on a clock",
+    "grade": "kindergarten",
+    "objective": "Count the numbers 1 to 12 in order around a clock face."
+  },
+  "from": "k-audit 2026-12-30, night build (TIME001-03-B)",
+  "program": "../../programs/clock-numbers.tsx",
+  "polish": [
+    "One new idea: the count goes round, starts just after the top and ends with 12 at the top.",
+    "The miss starts the count at the top, or puts a pair of numbers in each other's places.",
+    "1 fills the second half of the count, 2 the whole count, 3 puts back four numbers, 4 puts back a whole side with a spare number that no clock has."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order",
+      "count"
+    ],
+    "mechanism": "the numbers go round from 1 to 12 at the top",
+    "summary": "The child counts from 1 to 12 round a clock face, writing each number in turn, then puts back numbers that fell off, which shows knowing the order of the numbers 1 to 12 round a clock."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "tap",
+        "start": 6
+      },
+      "ask": "The clock lost some numbers. Count round and tap where each one goes.",
+      "goal": "7 to 12 are written in order round to the top.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hour-7"
+        },
+        {
+          "do": "click",
+          "target": "#hour-8"
+        },
+        {
+          "do": "click",
+          "target": "#hour-9"
+        },
+        {
+          "do": "click",
+          "target": "#hour-10"
+        },
+        {
+          "do": "click",
+          "target": "#hour-11"
+        },
+        {
+          "do": "click",
+          "target": "#hour-12"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hour-12"
+        },
+        {
+          "do": "click",
+          "target": "#hour-11"
+        },
+        {
+          "do": "click",
+          "target": "#hour-10"
+        },
+        {
+          "do": "click",
+          "target": "#hour-9"
+        },
+        {
+          "do": "click",
+          "target": "#hour-8"
+        },
+        {
+          "do": "click",
+          "target": "#hour-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "tap",
+        "top": true
+      },
+      "ask": "Only 12 is left! Count from 1 and tap where each number goes, all the way round.",
+      "goal": "1 to 11 are written in order round the clock, starting just after the 12.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#hour-1"
+        },
+        {
+          "do": "click",
+          "target": "#hour-2"
+        },
+        {
+          "do": "click",
+          "target": "#hour-3"
+        },
+        {
+          "do": "click",
+          "target": "#hour-4"
+        },
+        {
+          "do": "click",
+          "target": "#hour-5"
+        },
+        {
+          "do": "click",
+          "target": "#hour-6",
+          "shot": "half"
+        },
+        {
+          "do": "click",
+          "target": "#hour-7"
+        },
+        {
+          "do": "click",
+          "target": "#hour-8"
+        },
+        {
+          "do": "click",
+          "target": "#hour-9"
+        },
+        {
+          "do": "click",
+          "target": "#hour-10"
+        },
+        {
+          "do": "click",
+          "target": "#hour-11"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#hour-11"
+        },
+        {
+          "do": "click",
+          "target": "#hour-10"
+        },
+        {
+          "do": "click",
+          "target": "#hour-9"
+        },
+        {
+          "do": "click",
+          "target": "#hour-8"
+        },
+        {
+          "do": "click",
+          "target": "#hour-7"
+        },
+        {
+          "do": "click",
+          "target": "#hour-6"
+        },
+        {
+          "do": "click",
+          "target": "#hour-5"
+        },
+        {
+          "do": "click",
+          "target": "#hour-4"
+        },
+        {
+          "do": "click",
+          "target": "#hour-3"
+        },
+        {
+          "do": "click",
+          "target": "#hour-2"
+        },
+        {
+          "do": "click",
+          "target": "#hour-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "off": [
+          2,
+          5,
+          8,
+          11
+        ],
+        "tray": [
+          8,
+          11,
+          2,
+          5
+        ]
+      },
+      "ask": "Four numbers fell off. Put each one back.",
+      "goal": "2, 5, 8 and 11 are back in their places.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#num-1",
+          "to": "#hour-8"
+        },
+        {
+          "do": "drag",
+          "target": "#num-2",
+          "to": "#hour-11"
+        },
+        {
+          "do": "drag",
+          "target": "#num-3",
+          "to": "#hour-2"
+        },
+        {
+          "do": "drag",
+          "target": "#num-4",
+          "to": "#hour-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#num-1",
+          "to": "#hour-11"
+        },
+        {
+          "do": "drag",
+          "target": "#num-2",
+          "to": "#hour-8"
+        },
+        {
+          "do": "drag",
+          "target": "#num-3",
+          "to": "#hour-2"
+        },
+        {
+          "do": "drag",
+          "target": "#num-4",
+          "to": "#hour-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "off": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "tray": [
+          4,
+          1,
+          13,
+          3,
+          5,
+          2
+        ]
+      },
+      "ask": "One whole side fell off, and one number is not from this clock. Fix it.",
+      "goal": "1 to 5 are back in order and 13 is left out.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#num-2",
+          "to": "#hour-1"
+        },
+        {
+          "do": "drag",
+          "target": "#num-6",
+          "to": "#hour-2"
+        },
+        {
+          "do": "drag",
+          "target": "#num-4",
+          "to": "#hour-3"
+        },
+        {
+          "do": "drag",
+          "target": "#num-1",
+          "to": "#hour-4"
+        },
+        {
+          "do": "drag",
+          "target": "#num-5",
+          "to": "#hour-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#num-5",
+          "to": "#hour-1"
+        },
+        {
+          "do": "drag",
+          "target": "#num-1",
+          "to": "#hour-2"
+        },
+        {
+          "do": "drag",
+          "target": "#num-4",
+          "to": "#hour-3"
+        },
+        {
+          "do": "drag",
+          "target": "#num-6",
+          "to": "#hour-4"
+        },
+        {
+          "do": "drag",
+          "target": "#num-2",
+          "to": "#hour-5"
+        }
+      ]
+    }
+  ]
+}

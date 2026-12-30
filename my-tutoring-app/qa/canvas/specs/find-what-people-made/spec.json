@@ -1,0 +1,255 @@
+{
+  "id": "find-what-people-made",
+  "title": "Find What People Made",
+  "request": {
+    "topic": "Human-made features",
+    "grade": "kindergarten",
+    "objective": "Identify basic human-made features in pictures, such as houses, roads and bridges."
+  },
+  "from": "k-audit 2026-12-30, night build (SS003-03-B)",
+  "program": "../../programs/nature-or-made.tsx",
+  "polish": [
+    "One new idea: people made this. find-the-nature asks for the other half.",
+    "The miss rings the natural things.",
+    "The last picture has a stone castle and a rock, a windmill and a tree: made things built from natural stuff or in a natural place."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "people built it",
+    "summary": "The child finds and rings everything people built in a picture of a place (houses, a bridge, a windmill, a lighthouse) and none of the natural things, and says how many, which shows identifying human-made features."
+  },
+  "problems": [
+    {
+      "params": {
+        "find": "made",
+        "things": [
+          {
+            "is": "tree",
+            "x": 110,
+            "y": 180,
+            "s": 120
+          },
+          {
+            "is": "house",
+            "x": 290,
+            "y": 200,
+            "s": 120
+          },
+          {
+            "is": "light",
+            "x": 450,
+            "y": 210,
+            "s": 100
+          },
+          {
+            "is": "rock",
+            "x": 570,
+            "y": 330,
+            "s": 80
+          },
+          {
+            "is": "car",
+            "x": 330,
+            "y": 350,
+            "s": 100
+          }
+        ]
+      },
+      "ask": "Ring everything that people made. How many did you find?",
+      "goal": "The house, the traffic light and the car are ringed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "made",
+        "things": [
+          {
+            "is": "river"
+          },
+          {
+            "is": "bridge",
+            "x": 230,
+            "y": 320,
+            "s": 110
+          },
+          {
+            "is": "mountain",
+            "x": 130,
+            "y": 140,
+            "s": 120
+          },
+          {
+            "is": "windmill",
+            "x": 560,
+            "y": 170,
+            "s": 130
+          },
+          {
+            "is": "pine",
+            "x": 330,
+            "y": 180,
+            "s": 100
+          },
+          {
+            "is": "boat",
+            "x": 500,
+            "y": 330,
+            "s": 90
+          },
+          {
+            "is": "house",
+            "x": 440,
+            "y": 190,
+            "s": 90
+          }
+        ]
+      },
+      "ask": "Ring everything people made here, big and small. How many?",
+      "goal": "The bridge, the windmill, the boat and the house are ringed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-4"
+        },
+        {
+          "do": "click",
+          "target": "#thing-6"
+        },
+        {
+          "do": "click",
+          "target": "#thing-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "made",
+        "things": [
+          {
+            "is": "castle",
+            "x": 150,
+            "y": 160,
+            "s": 130
+          },
+          {
+            "is": "rock",
+            "x": 290,
+            "y": 250,
+            "s": 90
+          },
+          {
+            "is": "tent",
+            "x": 440,
+            "y": 340,
+            "s": 100
+          },
+          {
+            "is": "tree",
+            "x": 390,
+            "y": 170,
+            "s": 110
+          },
+          {
+            "is": "office",
+            "x": 560,
+            "y": 160,
+            "s": 140
+          },
+          {
+            "is": "flowers",
+            "x": 130,
+            "y": 350,
+            "s": 80
+          },
+          {
+            "is": "bench",
+            "x": 280,
+            "y": 360,
+            "s": 100
+          }
+        ]
+      },
+      "ask": "Look closely. Ring everything people made. How many?",
+      "goal": "The castle, the tent, the tall building and the picnic table are ringed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-5"
+        },
+        {
+          "do": "click",
+          "target": "#thing-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-4"
+        },
+        {
+          "do": "click",
+          "target": "#thing-6"
+        }
+      ]
+    }
+  ]
+}

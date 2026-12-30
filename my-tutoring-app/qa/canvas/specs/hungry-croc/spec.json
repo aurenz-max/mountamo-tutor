@@ -1,0 +1,276 @@
+{
+  "id": "hungry-croc",
+  "title": "The Hungry Croc",
+  "request": {
+    "topic": "Greater than and less than",
+    "grade": "kindergarten",
+    "objective": "Use the symbols < and > to compare numbers up to 10."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-03-E)",
+  "program": "../../programs/hungry-croc.tsx",
+  "polish": [
+    "One new idea: the open side of the sign faces the greater number. Counting and comparing amounts were taught before (more-fish, match-up).",
+    "Dots over the numbers on problem 1 only; the crocodile on 1 to 3, with a number missing on 3; the plain signs on 4. The sign is drawn on the open mouth from the start.",
+    "The miss opens every mouth to the smaller number. The last item is said: the child tells Mo why the sign opens that way.",
+    "Program shared with croc-and-the-teens."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "choose"
+    ],
+    "mechanism": "the open side of the sign faces the greater number",
+    "summary": "The child turns a crocodile mouth, then the plain signs < and >, to open toward the greater of two numbers to 10, and finishes sentences such as 6 < _, which shows using the greater than and less than symbols to compare numbers."
+  },
+  "problems": [
+    {
+      "params": {
+        "rows": [
+          {
+            "a": 2,
+            "b": 5
+          },
+          {
+            "a": 6,
+            "b": 4
+          },
+          {
+            "a": 1,
+            "b": 3
+          }
+        ],
+        "show": "dots",
+        "mouth": "croc"
+      },
+      "ask": "The croc eats the bigger number. Turn each croc to face its lunch.",
+      "goal": "Every row is true: 2 < 5, 6 > 4, 1 < 3.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#sign-1"
+        },
+        {
+          "do": "click",
+          "target": "#sign-1"
+        },
+        {
+          "do": "click",
+          "target": "#sign-2"
+        },
+        {
+          "do": "click",
+          "target": "#sign-3"
+        },
+        {
+          "do": "click",
+          "target": "#sign-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#sign-1"
+        },
+        {
+          "do": "click",
+          "target": "#sign-2"
+        },
+        {
+          "do": "click",
+          "target": "#sign-2"
+        },
+        {
+          "do": "click",
+          "target": "#sign-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "a": 7,
+            "b": 3
+          },
+          {
+            "a": 4,
+            "b": 8
+          },
+          {
+            "a": 9,
+            "b": 6
+          }
+        ],
+        "mouth": "croc",
+        "drag": true
+      },
+      "ask": "No dots this time. Put in the croc that eats the bigger number.",
+      "goal": "Every row is true: 7 > 3, 4 < 8, 9 > 6.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-4",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-3",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "a": 6,
+            "b": null,
+            "sign": "<"
+          },
+          {
+            "a": null,
+            "b": 4,
+            "sign": "<"
+          }
+        ],
+        "cards": [
+          5,
+          2,
+          9,
+          6
+        ],
+        "mouth": "croc"
+      },
+      "ask": "Each croc eats the bigger number. Find a number that fits.",
+      "goal": "A number greater than 6 is in the top row and a number less than 4 in the bottom row.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#place-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#place-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "a": 5,
+            "b": 8
+          },
+          {
+            "a": 10,
+            "b": 9
+          },
+          {
+            "a": 3,
+            "b": 0
+          }
+        ],
+        "mouth": "sign",
+        "drag": true
+      },
+      "ask": "The croc is gone. Put in the sign that opens to the bigger number.",
+      "goal": "Every row is true: 5 < 8, 10 > 9, 3 > 0.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-4",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mouth-2",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-1",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#mouth-3",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "rows": [
+          {
+            "a": 2,
+            "b": 7
+          }
+        ],
+        "mouth": "sign",
+        "drag": true
+      },
+      "ask": "Mo says any sign can go here. Is Mo right? Put one in and tell Mo why.",
+      "goal": "The learner explains that the sign must open to the bigger number.",
+      "teach": {
+        "character": "Mo",
+        "holds": "The sign can point any way I like.",
+        "idea": "The open side goes next to the bigger number.",
+        "presses": [
+          "Why does it matter?"
+        ]
+      }
+    }
+  ]
+}
