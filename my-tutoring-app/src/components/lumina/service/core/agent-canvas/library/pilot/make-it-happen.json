@@ -1,0 +1,474 @@
+{
+ "id": "make-it-happen",
+ "title": "Make It Happen",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a told sentence comes true",
+  "summary": "The child says or builds a sentence about a friend in the meadow (who and what it does, how it looks, or two things joined with and) and the friend acts it out, which is making simple sentences with nouns, verbs, describing words and and."
+ },
+ "request": {
+  "topic": "Building and saying sentences",
+  "grade": "kindergarten",
+  "objective": "Say a whole sentence about a pictured friend: who and what they do, a describing word, or two actions joined with and."
+ },
+ "source": "function Display({ params, lumina }) {\n  // Make It Happen (kindergarten grammar, 2026-12-30): the child tells a sentence and the world acts it out. Two or\n  // three animal friends stand in a meadow. The ask names one of them and what the sentence must have: who and what\n  // they do, a word for how it looks, or two things joined with and. The child says the sentence out loud (the tutor\n  // judges it against lumina.answer({ tell, has, example }); once credited, the kit's useSaid hands it here and the\n  // friend does what the words say: \"the happy bear sleeps\" and the bear smiles and sleeps). A child who does not talk\n  // builds the same sentence with picture tiles (each tile says its word), and the strip of tiles is the goal.\n  // params.friends: kinds on stage (bear, dog, cat, bunny, frog, lion, mouse, fox). params.about: the one to tell about.\n  // params.has: 'who-does' | 'describes' | 'and'. params.actions / params.looks: the tiles offered.\n  const W = 680, H = 552, GROUND = 250;\n  const KINDS = ['bear', 'dog', 'cat', 'bunny', 'frog', 'lion', 'mouse', 'fox'];\n  const ALIAS = { bunny: ['bunny', 'rabbit'], dog: ['dog', 'puppy'], cat: ['cat', 'kitty', 'kitten'], bear: ['bear', 'teddy'], frog: ['frog'], lion: ['lion'], mouse: ['mouse'], fox: ['fox'] };\n  const ACTS = {\n    jumps: { act: 'jump', pic: '🤸', words: ['jump', 'jumps', 'jumped', 'jumping', 'hop', 'hops'] },\n    dances: { act: 'dance', pic: '💃', words: ['dance', 'dances', 'danced', 'dancing'] },\n    sleeps: { act: 'sleep', pic: '😴', words: ['sleep', 'sleeps', 'slept', 'sleeping', 'naps', 'nap'] },\n    eats: { act: 'eat', pic: '🍽️', words: ['eat', 'eats', 'ate', 'eating'] },\n    waves: { act: 'wave', pic: '👋', words: ['wave', 'waves', 'waved', 'waving'] },\n    spins: { act: 'spin', pic: '🌀', words: ['spin', 'spins', 'spun', 'spinning', 'twirls'] },\n    hides: { act: 'hide', pic: '🙈', words: ['hide', 'hides', 'hid', 'hiding'] },\n  };\n  const LOOKS = {\n    happy: { mood: 'happy', pic: '😀', words: ['happy', 'glad', 'smiley'] },\n    sad: { mood: 'sad', pic: '😢', words: ['sad', 'unhappy'] },\n    sleepy: { mood: 'sleepy', pic: '🥱', words: ['sleepy', 'tired'] },\n    big: { size: 1.25, words: ['big', 'huge', 'giant', 'large'] },\n    little: { size: 0.7, words: ['little', 'small', 'tiny'] },\n  };\n  const has = ['who-does', 'describes', 'and'].includes(params.has) ? params.has : 'who-does';\n  const friends = (Array.isArray(params.friends) ? params.friends : ['frog', 'bear']).filter(k => KINDS.includes(k)).slice(0, 3);\n  const about = friends.includes(params.about) ? params.about : friends[0];\n  const actions = (Array.isArray(params.actions) ? params.actions : ['jumps', 'sleeps', 'dances', 'eats']).filter(a => ACTS[a]).slice(0, 4);\n  const looks = (Array.isArray(params.looks) ? params.looks : ['happy', 'sad', 'big', 'little']).filter(l => LOOKS[l]).slice(0, 4);\n  const example = has === 'describes' ? `The ${looks[0]} ${about} ${actions[0]}.`\n    : has === 'and' ? `The ${about} ${actions[0]} and ${actions[1]}.` : `The ${about} ${actions[0]}.`;\n\n  // The sentence the hands built: { who, look, does, does2 }. A tile tap fills its slot; a strip tap empties it.\n  const [strip, setStrip] = useState({ who: null, look: null, does: null, does2: null });\n  // What the stage is acting out: from a full strip, or from the credited spoken sentence (useSaid).\n  const [show, setShow] = useState(null);\n  const [play, setPlay] = useState(0);\n  const [tapped, setTapped] = useState({});\n  const bump = id => setTapped(t => ({ ...t, [id]: (t[id] || 0) + 1 }));\n\n  useEffect(() => { lumina.answer({ tell: `the ${about}`, has: [has], example }); }, []);\n\n  const full = !!strip.who && !!strip.does && (has !== 'describes' || !!strip.look) && (has !== 'and' || (!!strip.does2 && strip.does2 !== strip.does));\n  const met = full && strip.who === about;\n  // A full strip plays itself out, whichever friend it names: the world answers, it never says right or wrong.\n  useEffect(() => {\n    if (!full) return;\n    setShow({ who: strip.who, look: strip.look, acts: [strip.does, strip.does2].filter(Boolean) });\n    setPlay(p => p + 1);\n  }, [full, strip.who, strip.look, strip.does, strip.does2]);\n\n  // The sentence said out loud and credited: the friend it names does what it says. Heard words never meet the goal.\n  useSaid(text => {\n    const who = friends.find(k => heardWord(text, ALIAS[k])) || null;\n    if (!who) return;\n    const look = Object.keys(LOOKS).find(l => heardWord(text, LOOKS[l].words)) || null;\n    const acts = Object.keys(ACTS).filter(a => heardWord(text, ACTS[a].words)).slice(0, 2);\n    setShow({ who, look, acts });\n    setPlay(p => p + 1);\n    playSound('chime', { loud: 0.4 });\n  });\n\n  // The acted moves, one after the other.\n  const [step, setStep] = useState(0);\n  useEffect(() => {\n    setStep(0);\n    if (!show || show.acts.length < 2) return;\n    const t = setTimeout(() => setStep(1), 1400);\n    return () => clearTimeout(t);\n  }, [play]);\n\n  const words = s => [s.look ? 'the ' + s.look : 'the', s.who, s.does, s.does2 ? 'and ' + s.does2 : null].filter(Boolean).join(' ');\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({\n      friends: friends.map(k => 'the ' + k),\n      tilesInTheSentence: strip.who || strip.look || strip.does ? words(strip) : 'none yet',\n      acting: show ? `the ${show.who}${show.look ? ', looking ' + show.look : ''}${show.acts.length ? ', ' + show.acts.join(' and ') : ''}` : 'nobody yet',\n    });\n  }, [strip, show]);\n\n  const pick = (slot, value, word) => {\n    lumina.say(word);\n    bump(slot + '-' + value);\n    playSound('pop', { loud: 0.35 });\n    setStrip(s => {\n      if (slot === 'does' && has === 'and' && s.does && s.does !== value && !s.does2) return { ...s, does2: value };\n      return { ...s, [slot]: value };\n    });\n  };\n  const clear = slot => setStrip(s => ({ ...s, [slot]: null, ...(slot === 'does' ? { does: s.does2, does2: null } : {}) }));\n\n  // The stage.\n  const xs = friends.length === 3 ? [150, 340, 530] : [220, 460];\n  const actOf = k => (show && show.who === k && show.acts.length ? ACTS[show.acts[Math.min(step, show.acts.length - 1)]].act : null);\n  const moodOf = k => (show && show.who === k && show.look && LOOKS[show.look].mood ? LOOKS[show.look].mood : 'calm');\n  const sizeOf = k => (show && show.who === k && show.look && LOOKS[show.look].size ? LOOKS[show.look].size : 1) * (friends.length === 3 ? 0.72 : 0.85);\n\n  const tile = (id, x, y, onTap, face, word, on) => (\n    <g key={id} id={id} onClick={onTap} style={{ cursor: 'pointer' }}>\n      <Art.Bounce play={tapped[id] || 0} kind=\"squash\">\n        <rect x={x - 38} y={y - 34} width=\"76\" height=\"68\" rx=\"12\" fill=\"#60a5fa\" fillOpacity={on ? 0.28 : 0.1} stroke=\"#60a5fa\" strokeOpacity={on ? 1 : 0.7} strokeWidth={on ? 4 : 2} />\n        <g transform={`translate(${x} ${y})`} style={{ pointerEvents: 'none' }}>{face}</g>\n      </Art.Bounce>\n      <title>{word}</title>\n    </g>\n  );\n  const sizeFace = l => <circle r={l === 'big' ? 24 : 11} fill=\"#fbbf24\" stroke={Art.line('#fbbf24')} strokeWidth=\"3\" />;\n  const emoji = (p, s = 34) => <text textAnchor=\"middle\" dominantBaseline=\"central\" fontSize={s}>{p}</text>;\n  const mini = k => <Buddy kind={k} x={0} y={28} size={0.3} mood=\"calm\" />;\n\n  const rows = [\n    { name: 'who', y: 358, items: friends.map(k => ({ v: k, word: k, face: mini(k) })) },\n    ...(has === 'describes' ? [{ name: 'look', y: 434, items: looks.map(l => ({ v: l, word: l, face: LOOKS[l].pic ? emoji(LOOKS[l].pic) : sizeFace(l) })) }] : []),\n    { name: 'does', y: has === 'describes' ? 510 : 434, items: actions.map(a => ({ v: a, word: a, face: emoji(ACTS[a].pic) })) },\n  ];\n  const slots = ['look', 'who', 'does', 'does2'].filter(s => (s !== 'look' || has === 'describes') && (s !== 'does2' || has === 'and'));\n  const slotFace = (s, v) => (s === 'who' ? mini(v) : s === 'look' ? (LOOKS[v].pic ? emoji(LOOKS[v].pic, 28) : sizeFace(v)) : emoji(ACTS[v].pic, 28));\n\n  return (\n    <Panel title=\"Make It Happen\" caption=\"Say it, or tap a picture in each row.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <Art.Scene w={W} h={H} place=\"meadow\" ground={GROUND} life={false} decor={false} sun={{ x: 620, y: 50 }}>\n          <g style={{ pointerEvents: 'none' }}>\n            {friends.map((k, i) => <g key={k}>\n              <Art.Shadow x={xs[i]} y={GROUND + 4} w={110 * sizeOf(k)} h={7} />\n              <Art.Bounce play={show && show.who === k ? play * 10 + step : 0} kind=\"hop\">\n                <Buddy id={'friend-' + k} kind={k} x={xs[i]} y={GROUND} size={sizeOf(k)} mood={moodOf(k)} act={actOf(k)} actKey={play * 10 + step} />\n              </Art.Bounce>\n            </g>)}\n            {show && <Art.Burst x={xs[friends.indexOf(show.who)] || W / 2} y={GROUND - 10} kind=\"sparkle\" play={play} />}\n          </g>\n          {/* The sentence strip: the tiles chosen, in sentence order. A tap on one takes it back. */}\n          <rect x=\"110\" y=\"250\" width=\"460\" height=\"64\" rx=\"14\" fill=\"#0f172a\" fillOpacity=\"0.45\" stroke=\"#93c5fd\" strokeOpacity=\"0.6\" strokeWidth=\"2\" style={{ pointerEvents: 'none' }} />\n          {slots.map((s, i) => {\n            const x = 340 + (i - (slots.length - 1) / 2) * 92, v = strip[s];\n            return v\n              ? <g key={s} id={'strip-' + s} onClick={() => clear(s)} style={{ cursor: 'pointer' }}>\n                  <rect x={x - 40} y=\"256\" width=\"80\" height=\"52\" rx=\"10\" fill=\"#1e293b\" stroke=\"#93c5fd\" strokeWidth=\"2\" />\n                  <g transform={`translate(${x} 282)`} style={{ pointerEvents: 'none' }}>{slotFace(s === 'does2' ? 'does' : s, v)}</g>\n                </g>\n              : <rect key={s} x={x - 40} y=\"256\" width=\"80\" height=\"52\" rx=\"10\" fill=\"none\" stroke=\"#e2e8f0\" strokeOpacity=\"0.8\" strokeWidth=\"2\" strokeDasharray=\"6 5\" style={{ pointerEvents: 'none' }} />;\n          })}\n          {rows.map(r => r.items.map((it, i) => {\n            const x = 340 + (i - (r.items.length - 1) / 2) * 96;\n            const on = strip[r.name] === it.v || (r.name === 'does' && strip.does2 === it.v);\n            return tile(`${r.name}-${it.v}`, x, r.y, () => pick(r.name, it.v, it.word), it.face, it.word, on);\n          }))}\n        </Art.Scene>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "has": "who-does",
+    "friends": [
+     "frog",
+     "bear"
+    ],
+    "about": "frog",
+    "actions": [
+     "jumps",
+     "sleeps",
+     "dances",
+     "eats"
+    ]
+   },
+   "ask": "Make the frog do something. Tell it in a whole sentence. Say it, or tap a picture in each row.",
+   "goal": "The tiles say the frog and one thing it does.",
+   "proof": [
+    {
+     "do": "said",
+     "text": "the frog dances",
+     "shot": "said"
+    },
+    {
+     "do": "wait",
+     "ms": 800
+    },
+    {
+     "do": "click",
+     "target": "#who-frog"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#who-bear"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "friends": [
+     "the frog",
+     "the bear"
+    ],
+    "tilesInTheSentence": "none yet",
+    "acting": "nobody yet"
+   },
+   "proofScene": {
+    "friends": [
+     "the frog",
+     "the bear"
+    ],
+    "tilesInTheSentence": "the frog jumps",
+    "acting": "the frog, jumps"
+   },
+   "missScene": {
+    "friends": [
+     "the frog",
+     "the bear"
+    ],
+    "tilesInTheSentence": "the bear jumps",
+    "acting": "the bear, jumps"
+   },
+   "spoken": {
+    "answer": "The frog jumps.",
+    "open": {
+     "tell": {
+      "about": "the frog",
+      "has": [
+       "who-does"
+      ]
+     },
+     "example": "The frog jumps."
+    }
+   }
+  },
+  {
+   "params": {
+    "has": "who-does",
+    "friends": [
+     "cat",
+     "dog",
+     "bunny"
+    ],
+    "about": "dog",
+    "actions": [
+     "waves",
+     "spins",
+     "hides",
+     "eats"
+    ]
+   },
+   "ask": "Make the dog do something. Tell it in a whole sentence. Say it, or tap a picture in each row.",
+   "goal": "The tiles say the dog and one thing it does.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#who-dog"
+    },
+    {
+     "do": "click",
+     "target": "#does-spins"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#who-dog"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "friends": [
+     "the cat",
+     "the dog",
+     "the bunny"
+    ],
+    "tilesInTheSentence": "none yet",
+    "acting": "nobody yet"
+   },
+   "proofScene": {
+    "friends": [
+     "the cat",
+     "the dog",
+     "the bunny"
+    ],
+    "tilesInTheSentence": "the dog spins",
+    "acting": "the dog, spins"
+   },
+   "missScene": {
+    "friends": [
+     "the cat",
+     "the dog",
+     "the bunny"
+    ],
+    "tilesInTheSentence": "the dog",
+    "acting": "nobody yet"
+   },
+   "spoken": {
+    "answer": "The dog waves.",
+    "open": {
+     "tell": {
+      "about": "the dog",
+      "has": [
+       "who-does"
+      ]
+     },
+     "example": "The dog waves."
+    }
+   }
+  },
+  {
+   "params": {
+    "has": "describes",
+    "friends": [
+     "bear",
+     "fox"
+    ],
+    "about": "bear",
+    "looks": [
+     "happy",
+     "sad",
+     "big",
+     "little"
+    ],
+    "actions": [
+     "sleeps",
+     "dances",
+     "eats",
+     "waves"
+    ]
+   },
+   "ask": "Tell me about the bear. Use a word for how it looks, and what it does. Say it, or tap a picture in each row.",
+   "goal": "The tiles say how the bear looks, the bear, and what it does.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#look-happy"
+    },
+    {
+     "do": "click",
+     "target": "#who-bear"
+    },
+    {
+     "do": "click",
+     "target": "#does-dances"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#who-bear"
+    },
+    {
+     "do": "click",
+     "target": "#does-dances"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "friends": [
+     "the bear",
+     "the fox"
+    ],
+    "tilesInTheSentence": "none yet",
+    "acting": "nobody yet"
+   },
+   "proofScene": {
+    "friends": [
+     "the bear",
+     "the fox"
+    ],
+    "tilesInTheSentence": "the happy bear dances",
+    "acting": "the bear, looking happy, dances"
+   },
+   "missScene": {
+    "friends": [
+     "the bear",
+     "the fox"
+    ],
+    "tilesInTheSentence": "the bear dances",
+    "acting": "nobody yet"
+   },
+   "spoken": {
+    "answer": "The happy bear sleeps.",
+    "open": {
+     "tell": {
+      "about": "the bear",
+      "has": [
+       "describes"
+      ]
+     },
+     "example": "The happy bear sleeps."
+    }
+   }
+  },
+  {
+   "params": {
+    "has": "describes",
+    "friends": [
+     "lion",
+     "mouse"
+    ],
+    "about": "mouse",
+    "looks": [
+     "big",
+     "little",
+     "happy",
+     "sad"
+    ],
+    "actions": [
+     "hides",
+     "eats",
+     "jumps",
+     "waves"
+    ]
+   },
+   "ask": "Tell me about the mouse. Use a word for how it looks, and what it does. Say it, or tap a picture in each row.",
+   "goal": "The tiles say how the mouse looks, the mouse, and what it does.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#look-little"
+    },
+    {
+     "do": "click",
+     "target": "#who-mouse"
+    },
+    {
+     "do": "click",
+     "target": "#does-hides"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#look-little"
+    },
+    {
+     "do": "click",
+     "target": "#who-lion"
+    },
+    {
+     "do": "click",
+     "target": "#does-hides"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "friends": [
+     "the lion",
+     "the mouse"
+    ],
+    "tilesInTheSentence": "none yet",
+    "acting": "nobody yet"
+   },
+   "proofScene": {
+    "friends": [
+     "the lion",
+     "the mouse"
+    ],
+    "tilesInTheSentence": "the little mouse hides",
+    "acting": "the mouse, looking little, hides"
+   },
+   "missScene": {
+    "friends": [
+     "the lion",
+     "the mouse"
+    ],
+    "tilesInTheSentence": "the little lion hides",
+    "acting": "the lion, looking little, hides"
+   },
+   "spoken": {
+    "answer": "The big mouse hides.",
+    "open": {
+     "tell": {
+      "about": "the mouse",
+      "has": [
+       "describes"
+      ]
+     },
+     "example": "The big mouse hides."
+    }
+   }
+  },
+  {
+   "params": {
+    "has": "and",
+    "friends": [
+     "bunny",
+     "frog"
+    ],
+    "about": "bunny",
+    "actions": [
+     "jumps",
+     "dances",
+     "eats",
+     "waves"
+    ]
+   },
+   "ask": "Make the bunny do two things. Join them with and. Say it, or tap a picture in each row.",
+   "goal": "The tiles say the bunny and two different things it does.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#who-bunny"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "click",
+     "target": "#does-dances"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#who-bunny"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "click",
+     "target": "#does-jumps"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "scene": {
+    "friends": [
+     "the bunny",
+     "the frog"
+    ],
+    "tilesInTheSentence": "none yet",
+    "acting": "nobody yet"
+   },
+   "proofScene": {
+    "friends": [
+     "the bunny",
+     "the frog"
+    ],
+    "tilesInTheSentence": "the bunny jumps and dances",
+    "acting": "the bunny, jumps and dances"
+   },
+   "missScene": {
+    "friends": [
+     "the bunny",
+     "the frog"
+    ],
+    "tilesInTheSentence": "the bunny jumps",
+    "acting": "nobody yet"
+   },
+   "spoken": {
+    "answer": "The bunny jumps and dances.",
+    "open": {
+     "tell": {
+      "about": "the bunny",
+      "has": [
+       "and"
+      ]
+     },
+     "example": "The bunny jumps and dances."
+    }
+   }
+  }
+ ]
+}
