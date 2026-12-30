@@ -59,7 +59,14 @@ export class DialogueObserver {
     if (this.ended && hasSpokenWords(this.text)) { this.priorTutor = this.text; this.priorTutorScope = this.scope; }
     this.cancel(); this.text = ''; this.consumed = true;
   }
-  learnerText(text: string, finished: boolean) {
+  /** `late`: the words of the turn the tutor already answered, written down after the reply (the speech service took
+   *  longer than the wait; 12-30 "frog do a handstand"). They pair with that reply instead of opening a new exchange. */
+  learnerText(text: string, finished: boolean, late = false) {
+    if (late && this.ended && !this.consumed && hasSpokenWords(this.text)) {
+      this.learner = text; this.learnerFinished = finished;
+      this.audio(this.audioPending);
+      return;
+    }
     this.learnerStart();
     this.learner = this.learnerFinished ? text : this.learner + text;
     this.learnerFinished = finished;
