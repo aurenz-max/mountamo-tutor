@@ -7,7 +7,7 @@
     "objective": "Make a sticker chart of a pile of fruit: one sticker for each fruit in its kind's row, no more and no fewer, lined up from the start of the row. (MD19)"
   },
   "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry sticker-chart",
-  "program": "program.tsx",
+  "program": "../../programs/sticker-chart.tsx",
   "polish": [
     "Written by Claude Code (no model call) from the hopper entry.",
     "The two acts are separate taps: a fruit goes from the pile to the crate, a sticker goes on a square. The crate is the child's way to keep track; Check reads only the chart.",

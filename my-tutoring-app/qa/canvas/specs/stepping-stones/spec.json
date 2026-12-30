@@ -7,7 +7,7 @@
     "objective": "Put the missing numbers back into a counting row within 20, forwards and backwards, starting anywhere. (COUNT001-01-D, COUNT001-03-F, COUNT001-02-H)"
   },
   "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry stepping-stones",
-  "program": "program.tsx",
+  "program": "../../programs/stepping-stones.tsx",
   "polish": [
     "Written by Claude Code (no model call) from the hopper entry.",
     "The frog does not hop across or stop at a wrong stone: that would be a verdict before Check. The frog and the lily pad only show which way the row is read.",

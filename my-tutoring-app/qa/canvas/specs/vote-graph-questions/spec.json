@@ -1,0 +1,428 @@
+{
+  "id": "vote-graph-questions",
+  "title": "Questions About a Vote Graph",
+  "request": {
+    "topic": "Reading a picture graph",
+    "grade": "kindergarten",
+    "objective": "Read a class picture graph to say how many chose one thing and which got the fewest (or a tie), then sort a vote into a graph and count one column up to 10."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on class-vote's program)",
+  "program": "../../programs/class-vote.tsx",
+  "polish": [
+    "One new idea: questions read off a finished picture graph (how many, fewest). Sorting votes into columns and finding the most were taught by class-vote.",
+    "Shares class-vote's program (qa/canvas/programs/class-vote.tsx); the new params are sorted, find and countOf, and class-vote's own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "count",
+      "choose"
+    ],
+    "mechanism": "reading counts off a picture graph",
+    "summary": "The child reads a class picture graph to answer how many children chose one thing (tapping the numeral) and which choice got the fewest votes or tied, then sorts a vote into up to three columns and counts one column up to 10, which shows reading and interpreting simple graphs and sorting and counting by category."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class made a picture graph of its snack votes.",
+        "choices": [
+          {
+            "id": "apple",
+            "pic": "🍎",
+            "name": "apples"
+          },
+          {
+            "id": "grape",
+            "pic": "🍇",
+            "name": "grapes"
+          }
+        ],
+        "votes": [
+          "grape",
+          "grape",
+          "grape",
+          "apple",
+          "apple",
+          "apple",
+          "apple",
+          "apple"
+        ],
+        "sorted": true,
+        "find": "count",
+        "countOf": "grape"
+      },
+      "ask": "Here is the class's snack graph. How many children chose grapes? Tap the number.",
+      "goal": "The numeral 3 is tapped (grapes has 3 cards; apples has 5).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-n3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-n8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class made a picture graph of what to play at recess.",
+        "choices": [
+          {
+            "id": "slide",
+            "pic": "🛝",
+            "name": "the slide"
+          },
+          {
+            "id": "kite",
+            "pic": "🪁",
+            "name": "kites"
+          },
+          {
+            "id": "sand",
+            "pic": "🏖️",
+            "name": "the sandbox"
+          }
+        ],
+        "votes": [
+          "kite",
+          "slide",
+          "sand",
+          "sand",
+          "sand",
+          "slide",
+          "sand",
+          "kite",
+          "slide",
+          "slide",
+          "sand"
+        ],
+        "sorted": true,
+        "find": "fewest"
+      },
+      "ask": "Here is the recess graph. Which one did the fewest children choose? Tap its star.",
+      "goal": "The star under kites (2 cards) is tapped.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-kite"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-sand"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class made a picture graph of the books it wants to read.",
+        "choices": [
+          {
+            "id": "dino",
+            "pic": "🦖",
+            "name": "the dinosaur book"
+          },
+          {
+            "id": "bus",
+            "pic": "🚌",
+            "name": "the bus book"
+          },
+          {
+            "id": "catbook",
+            "pic": "🐱",
+            "name": "the cat book"
+          }
+        ],
+        "votes": [
+          "bus",
+          "dino",
+          "catbook",
+          "bus",
+          "dino",
+          "dino",
+          "dino",
+          "dino",
+          "catbook",
+          "bus",
+          "dino",
+          "catbook",
+          "catbook",
+          "catbook"
+        ],
+        "sorted": true,
+        "find": "count",
+        "countOf": "dino"
+      },
+      "ask": "Here is the book graph. How many children chose the dinosaur book? Tap the number.",
+      "goal": "The numeral 6 is tapped (dinosaur 6, bus 3, cat 5).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-n6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-n5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class made a picture graph of the class lunch.",
+        "choices": [
+          {
+            "id": "pizza",
+            "pic": "🍕",
+            "name": "pizza"
+          },
+          {
+            "id": "taco",
+            "pic": "🌮",
+            "name": "tacos"
+          },
+          {
+            "id": "soup",
+            "pic": "🍲",
+            "name": "soup"
+          }
+        ],
+        "votes": [
+          "taco",
+          "pizza",
+          "soup",
+          "taco",
+          "pizza",
+          "soup",
+          "taco",
+          "taco",
+          "taco"
+        ],
+        "sorted": true,
+        "find": "fewest"
+      },
+      "ask": "Here is the lunch graph. Which lunch did the fewest children choose? Tap its star, or the handshake if two are the same.",
+      "goal": "The handshake is tapped: pizza and soup both have 2.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#pick-tie"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#pick-pizza"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "vote",
+        "story": "The class voted for a class pet: a cat, a dog or a fish.",
+        "choices": [
+          {
+            "id": "cat",
+            "pic": "🐱",
+            "name": "cats"
+          },
+          {
+            "id": "dog",
+            "pic": "🐶",
+            "name": "dogs"
+          },
+          {
+            "id": "fish",
+            "pic": "🐟",
+            "name": "fish"
+          }
+        ],
+        "votes": [
+          "dog",
+          "cat",
+          "fish",
+          "dog",
+          "cat",
+          "cat",
+          "cat",
+          "cat",
+          "fish",
+          "dog",
+          "cat",
+          "fish",
+          "dog",
+          "cat"
+        ],
+        "find": "count",
+        "countOf": "cat"
+      },
+      "ask": "The class voted for a class pet. Put every vote in its column, then tap how many children chose cats.",
+      "goal": "All 14 votes are in their columns (cats 7, dogs 4, fish 3) and the numeral 7 is tapped.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-fish"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-8",
+          "to": "#col-fish"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-9",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-10",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-11",
+          "to": "#col-fish"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-12",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-13",
+          "to": "#col-cat",
+          "shot": "sorted"
+        },
+        {
+          "do": "click",
+          "target": "#pick-n7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#vote-0",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-1",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-2",
+          "to": "#col-fish"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-3",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-4",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-5",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-6",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-7",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-8",
+          "to": "#col-fish"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-9",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-10",
+          "to": "#col-cat"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-11",
+          "to": "#col-fish"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-12",
+          "to": "#col-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#vote-13",
+          "to": "#col-cat"
+        },
+        {
+          "do": "click",
+          "target": "#pick-n4"
+        }
+      ]
+    }
+  ]
+}

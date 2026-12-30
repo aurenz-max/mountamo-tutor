@@ -8,7 +8,7 @@
     "objective": "Tell goods (things people buy) from services (work someone does for you) on a street of shops and workers, and count the services."
   },
   "from": "qa/canvas/DI_CANVAS_ROADMAP.md record good-or-service (bracketed market-stall read, not edited)",
-  "program": "program.tsx",
+  "program": "../../programs/good-or-service.tsx",
   "polish": [
     "Written by Claude Code (no model call). A DI canvas. From market-stall it keeps the shopfront look and emoji goods; the task is new: a street of 6-7 places on both sides of a road, each drawn as one big and one small picture with no word.",
     "A good is drawn as things on a shelf (bread, apples, a pizza with its box); a service as a worker doing a job for someone (a barber with scissors, a bus with a child, a scooter bringing a pizza). No label, colour or frame says which is which: awning colours go by position, every place has the same two-picture shape.",

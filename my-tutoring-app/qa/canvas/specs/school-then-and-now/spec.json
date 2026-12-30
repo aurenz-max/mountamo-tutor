@@ -1,0 +1,373 @@
+{
+  "id": "school-then-and-now",
+  "title": "School Then and Now",
+  "request": {
+    "topic": "School long ago and today",
+    "grade": "kindergarten",
+    "objective": "Compare school long ago and today with specific examples: getting to school, writing and light in the classroom changed; books and the school bell stayed."
+  },
+  "from": "k-audit 2026-12-30 batch 2 (new problems on then-and-now's program)",
+  "program": "../../programs/then-and-now.tsx",
+  "polish": [
+    "One new idea: the same comparison for school, with school things. Sorting long ago and today and pairing things that do the same job were taught by then-and-now.",
+    "Shares then-and-now's program (qa/canvas/programs/then-and-now.tsx); new cards school bus, pencil, book and school bell. then-and-now's own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort",
+      "place"
+    ],
+    "mechanism": "things that do the same job changed over time",
+    "summary": "The child compares school long ago and today by putting each old school thing across from the new thing that does the same job (horse and school bus to get to school, feather pen and pencil or computer to write, oil lamp and light bulb to light the room) and putting what stayed the same (books, the school bell) on the both shelf, which shows comparing school past and present with specific examples."
+  },
+  "problems": [
+    {
+      "params": {
+        "cards": [
+          "pencil",
+          "horse",
+          "quill",
+          "bus"
+        ],
+        "rows": 2,
+        "pairs": [
+          [
+            "quill",
+            "pencil"
+          ],
+          [
+            "horse",
+            "bus"
+          ]
+        ]
+      },
+      "ask": "School long ago and school today. Put each old thing across from the new thing that does the same job.",
+      "goal": "Feather pen across from pencil (writing), horse across from school bus (getting to school).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-pencil"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-bus"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-bus"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-pencil"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          "book",
+          "lamp",
+          "quill",
+          "computer",
+          "oillamp"
+        ],
+        "rows": 2,
+        "pairs": [
+          [
+            "oillamp",
+            "lamp"
+          ],
+          [
+            "quill",
+            "computer"
+          ]
+        ]
+      },
+      "ask": "Some school things are the same long ago and today. Put every card where it belongs.",
+      "goal": "Oil lamp across from light bulb, feather pen across from computer, the book on the both shelf.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-oillamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-computer"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-book"
+        },
+        {
+          "do": "click",
+          "target": "#spot-both-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-oillamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-computer"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-book"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "cards": [
+          "bus",
+          "bell",
+          "oillamp",
+          "pencil",
+          "horse",
+          "lamp",
+          "quill"
+        ],
+        "pairs": [
+          [
+            "horse",
+            "bus"
+          ],
+          [
+            "oillamp",
+            "lamp"
+          ],
+          [
+            "quill",
+            "pencil"
+          ]
+        ]
+      },
+      "ask": "Three things about school changed and one stayed the same. Put every card where it belongs.",
+      "goal": "Horse across from school bus, oil lamp across from light bulb, feather pen across from pencil, the school bell on the both shelf.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-bus"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-oillamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-pencil"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-bell"
+        },
+        {
+          "do": "click",
+          "target": "#spot-both-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#card-horse"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-bus"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-0"
+        },
+        {
+          "do": "click",
+          "target": "#card-oillamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-lamp"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-1"
+        },
+        {
+          "do": "click",
+          "target": "#card-quill"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-pencil"
+        },
+        {
+          "do": "click",
+          "target": "#spot-new-2"
+        },
+        {
+          "do": "click",
+          "target": "#card-bell"
+        },
+        {
+          "do": "click",
+          "target": "#spot-old-1"
+        }
+      ]
+    }
+  ]
+}

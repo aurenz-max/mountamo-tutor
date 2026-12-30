@@ -1,0 +1,343 @@
+{
+  "id": "classroom-nature-map",
+  "title": "Classroom Nature Map",
+  "request": {
+    "topic": "Mapping natural and made things in the classroom",
+    "grade": "kindergarten",
+    "objective": "Make a simple map of the classroom that shows both natural things (a plant, a fish tank, rocks, shells) and made things (a bookshelf, a trash can)."
+  },
+  "from": "k-audit 2026-12-30 batch 2 (new problems on map-maker's program)",
+  "program": "../../programs/map-maker.tsx",
+  "polish": [
+    "One new idea: the classroom map holds natural things as well as made ones. Making a map from a picture with symbols was taught by map-maker.",
+    "Shares map-maker's program (qa/canvas/programs/map-maker.tsx) with no change to it."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a map shows where things are from above",
+    "summary": "The child makes a map of a classroom by dragging a symbol for each natural thing (a plant, a fish tank, a rock collection, a shell table) and each made thing (a bookshelf, a trash can) onto the plan where it stands in the picture, which shows creating a simple map with both natural and human-made features in the classroom."
+  },
+  "problems": [
+    {
+      "params": {
+        "task": "make",
+        "place": "room",
+        "legend": [
+          {
+            "kind": "plant",
+            "pic": "🪴",
+            "name": "plant",
+            "shape": "circle",
+            "color": "#22c55e"
+          },
+          {
+            "kind": "fish",
+            "pic": "🐠",
+            "name": "fish tank",
+            "shape": "square",
+            "color": "#38bdf8"
+          },
+          {
+            "kind": "books",
+            "pic": "📚",
+            "name": "bookshelf",
+            "shape": "bar",
+            "color": "#3b82f6"
+          }
+        ],
+        "things": [
+          {
+            "kind": "plant",
+            "c": 0,
+            "r": 0
+          },
+          {
+            "kind": "fish",
+            "c": 3,
+            "r": 0
+          },
+          {
+            "kind": "books",
+            "c": 1,
+            "r": 2
+          }
+        ],
+        "cols": 4
+      },
+      "ask": "Our classroom has living things and made things. Make a map of it with the symbols.",
+      "goal": "Plant back left, fish tank back right, bookshelf front middle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-fish",
+          "to": "#cell-3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-books",
+          "to": "#cell-1-2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-3-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-fish",
+          "to": "#cell-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-books",
+          "to": "#cell-1-2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "make",
+        "place": "room",
+        "legend": [
+          {
+            "kind": "rock",
+            "pic": "🪨",
+            "name": "rock collection",
+            "shape": "diamond",
+            "color": "#a8a29e"
+          },
+          {
+            "kind": "plant",
+            "pic": "🪴",
+            "name": "plant",
+            "shape": "circle",
+            "color": "#22c55e"
+          },
+          {
+            "kind": "bin",
+            "pic": "🗑️",
+            "name": "trash can",
+            "shape": "triangle",
+            "color": "#94a3b8"
+          },
+          {
+            "kind": "fish",
+            "pic": "🐠",
+            "name": "fish tank",
+            "shape": "square",
+            "color": "#38bdf8"
+          }
+        ],
+        "things": [
+          {
+            "kind": "rock",
+            "c": 0,
+            "r": 1
+          },
+          {
+            "kind": "plant",
+            "c": 3,
+            "r": 2
+          },
+          {
+            "kind": "bin",
+            "c": 2,
+            "r": 0
+          },
+          {
+            "kind": "fish",
+            "c": 1,
+            "r": 0
+          }
+        ],
+        "cols": 4
+      },
+      "ask": "Make a map of this classroom. Put a symbol for every natural thing and every made thing.",
+      "goal": "Rocks left middle, plant front right, bin at the back, fish tank back left.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#legend-rock",
+          "to": "#cell-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-3-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-bin",
+          "to": "#cell-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-fish",
+          "to": "#cell-1-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#legend-rock",
+          "to": "#cell-0-1"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-2-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-bin",
+          "to": "#cell-3-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-fish",
+          "to": "#cell-1-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "task": "make",
+        "place": "room",
+        "legend": [
+          {
+            "kind": "shell",
+            "pic": "🐚",
+            "name": "shell table",
+            "shape": "circle",
+            "color": "#f472b6"
+          },
+          {
+            "kind": "books",
+            "pic": "📚",
+            "name": "bookshelf",
+            "shape": "bar",
+            "color": "#3b82f6"
+          },
+          {
+            "kind": "plant",
+            "pic": "🪴",
+            "name": "plant",
+            "shape": "circle",
+            "color": "#22c55e"
+          },
+          {
+            "kind": "fish",
+            "pic": "🐠",
+            "name": "fish tank",
+            "shape": "square",
+            "color": "#38bdf8"
+          },
+          {
+            "kind": "bin",
+            "pic": "🗑️",
+            "name": "trash can",
+            "shape": "triangle",
+            "color": "#94a3b8"
+          }
+        ],
+        "things": [
+          {
+            "kind": "shell",
+            "c": 3,
+            "r": 1
+          },
+          {
+            "kind": "books",
+            "c": 0,
+            "r": 0
+          },
+          {
+            "kind": "plant",
+            "c": 0,
+            "r": 2
+          },
+          {
+            "kind": "fish",
+            "c": 2,
+            "r": 2
+          },
+          {
+            "kind": "bin",
+            "c": 3,
+            "r": 0
+          }
+        ],
+        "cols": 4
+      },
+      "ask": "This classroom has a shell table too. Make a map of everything in it.",
+      "goal": "Shells right middle, bookshelf back left, plant front left, fish tank front, bin back right.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#legend-shell",
+          "to": "#cell-3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-books",
+          "to": "#cell-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-fish",
+          "to": "#cell-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-bin",
+          "to": "#cell-3-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#legend-shell",
+          "to": "#cell-3-1"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-books",
+          "to": "#cell-0-0"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-plant",
+          "to": "#cell-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-fish",
+          "to": "#cell-0-2"
+        },
+        {
+          "do": "drag",
+          "target": "#legend-bin",
+          "to": "#cell-3-0"
+        }
+      ]
+    }
+  ]
+}

@@ -6,7 +6,7 @@
     "grade": "grade 1",
     "objective": "Tell time in hours and half hours on an analog clock: at half past, the short hand is halfway to the next number."
   },
-  "program": "program.tsx",
+  "program": "../../programs/clock-shop.tsx",
   "practice": {
     "bloom": "apply",
     "knows": "Reading a clock to the hour and the half hour: the short hand shows the hour, the long hand the minutes."

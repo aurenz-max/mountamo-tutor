@@ -1,0 +1,263 @@
+{
+  "id": "finish-the-pattern",
+  "title": "Finish the Pattern",
+  "request": {
+    "topic": "Extending patterns",
+    "grade": "kindergarten",
+    "objective": "Extend repeating patterns by several elements: AB and ABC colour patterns, a pattern of shapes, and a pattern of sizes."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on bead-string's program)",
+  "program": "../../programs/bead-string.tsx",
+  "polish": [
+    "One new idea: carry the pattern on for several beads, by colour, shape or size. Finding one missing bead in an AB string was taught by bead-string.",
+    "Shares bead-string's program (qa/canvas/programs/bead-string.tsx); new bead names give a shape and a size. bead-string's own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "order"
+    ],
+    "mechanism": "the repeating part decides what comes next",
+    "summary": "The child threads beads to finish a pattern string by several beads: a two-colour AB pattern, a three-colour ABC pattern, a pattern where only the shape changes (square, triangle) and a big, small, small size pattern, which shows extending AB and ABC patterns with colours, shapes and sizes."
+  },
+  "problems": [
+    {
+      "params": {
+        "core": [
+          "red",
+          "blue"
+        ],
+        "length": 8,
+        "gaps": [
+          4,
+          5,
+          6,
+          7
+        ],
+        "bowl": [
+          "red",
+          "blue",
+          "green"
+        ]
+      },
+      "ask": "Finish the bead string. Keep the pattern going to the end.",
+      "goal": "Knots 5-8 threaded red, blue, red, blue.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-blue",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "core": [
+          "yellow",
+          "green",
+          "red"
+        ],
+        "length": 8,
+        "gaps": [
+          5,
+          6,
+          7
+        ],
+        "bowl": [
+          "red",
+          "yellow",
+          "blue",
+          "green"
+        ]
+      },
+      "ask": "This pattern has three colours. Keep it going to the end of the string.",
+      "goal": "Knots 6-8 threaded red, yellow, green.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-yellow",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-green",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-red",
+          "to": "#knot-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "core": [
+          "yellow-square",
+          "yellow-triangle"
+        ],
+        "length": 8,
+        "gaps": [
+          5,
+          6,
+          7
+        ],
+        "bowl": [
+          "yellow-triangle",
+          "yellow",
+          "yellow-square"
+        ]
+      },
+      "ask": "Every bead is yellow, but the shapes make a pattern. Finish the string.",
+      "goal": "Knots 6-8 threaded triangle, square, triangle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-yellow-triangle",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow-square",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow-triangle",
+          "to": "#knot-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-yellow-square",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow-triangle",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-yellow-square",
+          "to": "#knot-7"
+        }
+      ]
+    },
+    {
+      "params": {
+        "core": [
+          "big-blue",
+          "small-blue",
+          "small-blue"
+        ],
+        "length": 8,
+        "gaps": [
+          5,
+          6,
+          7
+        ],
+        "bowl": [
+          "small-blue",
+          "big-red",
+          "big-blue"
+        ]
+      },
+      "ask": "Big, small, small. Keep the pattern going to the end.",
+      "goal": "Knots 6-8 threaded small, big, small.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bowl-small-blue",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-big-blue",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-small-blue",
+          "to": "#knot-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bowl-big-blue",
+          "to": "#knot-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-small-blue",
+          "to": "#knot-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl-big-blue",
+          "to": "#knot-7"
+        }
+      ]
+    }
+  ]
+}

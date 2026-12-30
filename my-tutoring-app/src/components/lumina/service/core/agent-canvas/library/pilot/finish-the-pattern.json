@@ -1,0 +1,306 @@
+{
+ "id": "finish-the-pattern",
+ "title": "Finish the Pattern",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build",
+   "order"
+  ],
+  "mechanism": "the repeating part decides what comes next",
+  "summary": "The child threads beads to finish a pattern string by several beads: a two-colour AB pattern, a three-colour ABC pattern, a pattern where only the shape changes (square, triangle) and a big, small, small size pattern, which shows extending AB and ABC patterns with colours, shapes and sizes."
+ },
+ "request": {
+  "topic": "Extending patterns",
+  "grade": "kindergarten",
+  "objective": "Extend repeating patterns by several elements: AB and ABC colour patterns, a pattern of shapes, and a pattern of sizes."
+ },
+ "source": "function Display({ params, lumina }) {\n  // A string of beads in a repeating pattern with some empty knots, and a bowl of loose beads. The child threads a\n  // bead onto each empty knot. Nothing shows whether a bead is the right one.\n  // params.core: the part that repeats, as colour names (['red', 'blue']).\n  // params.length: how many knots the string has. params.gaps: the knot numbers (from 0) that start empty.\n  // params.copy: true draws a full model string above and leaves every knot of the work string empty.\n  // params.bowl: the colours in the bowl.\n  // A bead name can also give a shape and a size: 'red-square', 'blue-triangle', 'big-green', 'small-yellow-square'.\n  // params.make: every knot starts empty, with no model, and the child makes their own pattern whose part that repeats\n  //   is params.make beads long (2 for AB, 3 for ABC), with that many different beads; any such string meets the goal.\n  const HEX = { red: '#ef4444', blue: '#3b82f6', green: '#22c55e', yellow: '#facc15' };\n  const look = name => { const w = String(name).split('-'); const colour = w.find(x => HEX[x]); if (!colour) return null; return { hex: HEX[colour], shape: w.includes('square') ? 'square' : w.includes('triangle') ? 'triangle' : 'circle', size: w.includes('small') ? 0.62 : 1 }; };\n  const make = [2, 3].includes(Number(params.make)) ? Number(params.make) : 0;\n  const core = (Array.isArray(params.core) && params.core.length ? params.core : ['red', 'blue']).filter(c => look(c));\n  const length = Math.max(3, Math.min(8, Number(params.length) || 6));\n  const copy = params.copy === true;\n  const want = Array.from({ length }, (_, i) => core[i % core.length]);\n  const gaps = copy || make ? want.map((_, i) => i) : (Array.isArray(params.gaps) ? params.gaps : [length - 1]).filter(i => i >= 0 && i < length);\n  const bowl = (Array.isArray(params.bowl) ? params.bowl : ['red', 'blue', 'green']).filter(c => look(c));\n\n  const [put, setPut] = useState({}); // knot number -> colour threaded by the child\n  const [drag, setDrag] = useState(null);\n  const svgRef = useRef(null);\n\n  // A made pattern: every knot filled, the first `make` beads all different, and each bead the same as the one `make` before it.\n  const madeOk = make > 0 && gaps.every(i => put[i]) && new Set(gaps.slice(0, make).map(i => put[i])).size === make && gaps.every(i => i < make || put[i] === put[i - make]);\n  const goalMet = make ? madeOk : gaps.every(i => put[i] === want[i]);\n\n  useEffect(() => {\n    if (!copy && !make && gaps.length === 1) {\n      const g = gaps[0], beside = want[g > 0 ? g - 1 : g + 1];\n      lumina.answer(want[g], beside !== want[g] ? [{ says: beside, because: 'copied the bead next to the empty knot' }] : []);\n    }\n  }, []);\n  useEffect(() => {\n    lumina.goal(goalMet);\n    const row = want.map((c, i) => (gaps.includes(i) ? put[i] || 'empty' : c));\n    if (make) { lumina.scene({ string: row.join(', '), bowl: bowl.join(', '), task: `make your own pattern whose repeating part is ${make} beads` }); return; }\n    lumina.scene(copy\n      ? { topString: want.join(', '), bottomString: row.join(', '), bowl: bowl.join(', ') }\n      : { string: row.join(', '), bowl: bowl.join(', ') });\n  }, [put, goalMet]);\n\n  const W = 680, H = 360, R = 27, GAP = 78, SY = copy ? 176 : 124, MY = 62, BY = 290;\n  const kx = i => W / 2 + (i - (length - 1) / 2) * GAP;\n  const bx = k => W / 2 + (k - (bowl.length - 1) / 2) * 110;\n\n  const pointOf = e => svgPoint(svgRef.current, e);\n  const grab = (what, e) => { e.currentTarget.setPointerCapture(e.pointerId); const p = pointOf(e); setDrag({ ...what, x: p.x, y: p.y }); };\n  const onMove = e => { if (drag && svgRef.current) { const p = pointOf(e); setDrag(d => (d ? { ...d, x: p.x, y: p.y } : null)); } };\n  const onUp = e => {\n    if (!drag || !svgRef.current) return;\n    const p = pointOf(e), d = drag;\n    setDrag(null);\n    const near = gaps.filter(i => Math.abs(p.y - SY) <= 52 && Math.abs(p.x - kx(i)) <= GAP / 2).sort((a, b) => Math.abs(p.x - kx(a)) - Math.abs(p.x - kx(b)))[0];\n    setPut(m => { const n = { ...m }; if (d.from !== undefined) delete n[d.from]; if (near !== undefined) n[near] = d.colour; return n; });\n  };\n\n  const bead = (x, y, colour, r0) => { const L = look(colour), r = r0 * L.size; return <g>\n    <ellipse cx={x + 4} cy={y + r * 0.5} rx={r} ry={r * 0.72} fill=\"#000\" opacity=\"0.38\" style={{ pointerEvents: 'none' }} />\n    {L.shape === 'circle' ? <g><circle cx={x} cy={y} r={r} fill={L.hex} /><circle cx={x} cy={y} r={r} fill={Art.fill.sheen} style={{ pointerEvents: 'none' }} /><circle cx={x} cy={y} r={r - 1.2} fill=\"none\" stroke=\"#fff\" strokeOpacity=\"0.45\" strokeWidth=\"1.8\" style={{ pointerEvents: 'none' }} /></g>\n      : L.shape === 'square' ? <g><rect x={x - r * 0.9} y={y - r * 0.9} width={r * 1.8} height={r * 1.8} rx=\"4\" fill={L.hex} /><rect x={x - r * 0.9} y={y - r * 0.9} width={r * 1.8} height={r * 1.8} rx=\"4\" fill={Art.fill.sheen} stroke=\"#fff\" strokeOpacity=\"0.45\" strokeWidth=\"1.8\" style={{ pointerEvents: 'none' }} /></g>\n      : <g><path d={`M ${x} ${y - r * 1.05} L ${x + r * 1.05} ${y + r * 0.8} L ${x - r * 1.05} ${y + r * 0.8} Z`} fill={L.hex} strokeLinejoin=\"round\" /><path d={`M ${x} ${y - r * 1.05} L ${x + r * 1.05} ${y + r * 0.8} L ${x - r * 1.05} ${y + r * 0.8} Z`} fill={Art.fill.sheen} stroke=\"#fff\" strokeOpacity=\"0.45\" strokeWidth=\"1.8\" strokeLinejoin=\"round\" style={{ pointerEvents: 'none' }} /></g>}\n    {[-1, 1].map(k => <ellipse key={k} cx={x + k * (r - 3)} cy={y + (L.shape === 'triangle' ? r * 0.3 : 0)} rx=\"2.6\" ry=\"6\" fill=\"#1a1208\" fillOpacity=\"0.75\" style={{ pointerEvents: 'none' }} />)}\n  </g>; };\n  // A twisted cotton cord with a knot at each end, lying on the table.\n  const cord = y => <g strokeLinecap=\"round\" style={{ pointerEvents: 'none' }}><path d={`M ${kx(0) - 48} ${y + 5} H ${kx(length - 1) + 54}`} stroke=\"#000\" strokeOpacity=\"0.4\" strokeWidth=\"6\" /><path d={`M ${kx(0) - 50} ${y} H ${kx(length - 1) + 50}`} stroke=\"#e3cfa4\" strokeWidth=\"6\" /><path d={`M ${kx(0) - 50} ${y} H ${kx(length - 1) + 50}`} stroke=\"#8f7443\" strokeWidth=\"6\" strokeDasharray=\"2 7\" strokeLinecap=\"butt\" />{[kx(0) - 50, kx(length - 1) + 50].map(x => <circle key={x} cx={x} cy={y} r=\"6.5\" fill=\"#e3cfa4\" stroke=\"#8f7443\" strokeWidth=\"1.5\" />)}</g>;\n  const grabbable = (id, what, body) => <g key={id} id={id} style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(what, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>{body}</g>;\n\n  const knot = i => {\n    const x = kx(i);\n    if (!gaps.includes(i)) return <g key={i} id={'given-' + i}>{bead(x, SY, want[i], R)}</g>;\n    const held = drag && drag.from === i;\n    return <g key={i}>\n      <circle id={'knot-' + i} cx={x} cy={SY} r={R} fill=\"#1c1208\" fillOpacity=\"0.8\" stroke=\"#f5e6c8\" strokeWidth=\"2.5\" strokeDasharray=\"7 6\" />\n      <circle cx={x} cy={SY} r=\"6\" fill=\"#e3cfa4\" style={{ pointerEvents: 'none' }} />\n      {put[i] && grabbable('bead-' + i, { colour: put[i], from: i }, held ? bead(drag.x, drag.y, put[i], R) : bead(x, SY, put[i], R))}\n    </g>;\n  };\n\n  return (\n    <Panel title=\"Bead String\" caption=\"Drag a bead from the bowl onto an empty knot. Drag a bead back to the bowl to take it off.\">\n      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} onPointerMove={onMove}\n        style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <Art.Scene w={W} h={H} place=\"table\" life={false} decor={false} />\n        {copy && <g id=\"model-string\">\n          {cord(MY)}\n          {want.map((c, i) => <g key={i}>{bead(kx(i), MY, c, R)}</g>)}\n        </g>}\n        {cord(SY)}\n        {want.map((_, i) => knot(i))}\n        {/* a wooden bowl seen from above */}\n        <g id=\"bowl\"><ellipse cx={W / 2 + 6} cy={BY + 8} rx=\"214\" ry=\"56\" fill=\"#000\" opacity=\"0.45\" /><ellipse cx={W / 2} cy={BY} rx=\"212\" ry=\"55\" fill={Art.fill.woodLight} /><ellipse cx={W / 2} cy={BY} rx=\"211\" ry=\"54\" fill=\"none\" stroke=\"#ffe2b8\" strokeOpacity=\"0.7\" strokeWidth=\"2\" /><ellipse cx={W / 2} cy={BY + 1} rx=\"194\" ry=\"44\" fill=\"#3a2211\" /><ellipse cx={W / 2} cy={BY + 1} rx=\"194\" ry=\"44\" fill={Art.fill.shade} opacity=\"0.6\" /></g>\n        {bowl.map((c, k) => grabbable('bowl-' + c, { colour: c }, bead(bx(k), BY, c, R)))}\n        {drag && drag.from === undefined && <g style={{ pointerEvents: 'none' }}>{bead(drag.x, drag.y, drag.colour, R)}</g>}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "core": [
+     "red",
+     "blue"
+    ],
+    "length": 8,
+    "gaps": [
+     4,
+     5,
+     6,
+     7
+    ],
+    "bowl": [
+     "red",
+     "blue",
+     "green"
+    ]
+   },
+   "ask": "Finish the bead string. Keep the pattern going to the end.",
+   "goal": "Knots 5-8 threaded red, blue, red, blue.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-4"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-blue",
+     "to": "#knot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-7"
+    }
+   ],
+   "scene": {
+    "string": "red, blue, red, blue, empty, empty, empty, empty",
+    "bowl": "red, blue, green"
+   },
+   "proofScene": {
+    "string": "red, blue, red, blue, red, blue, red, blue",
+    "bowl": "red, blue, green"
+   },
+   "missScene": {
+    "string": "red, blue, red, blue, blue, red, blue, red",
+    "bowl": "red, blue, green"
+   }
+  },
+  {
+   "params": {
+    "core": [
+     "yellow",
+     "green",
+     "red"
+    ],
+    "length": 8,
+    "gaps": [
+     5,
+     6,
+     7
+    ],
+    "bowl": [
+     "red",
+     "yellow",
+     "blue",
+     "green"
+    ]
+   },
+   "ask": "This pattern has three colours. Keep it going to the end of the string.",
+   "goal": "Knots 6-8 threaded red, yellow, green.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-yellow",
+     "to": "#knot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-green",
+     "to": "#knot-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bowl-yellow",
+     "to": "#knot-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-green",
+     "to": "#knot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-red",
+     "to": "#knot-7"
+    }
+   ],
+   "scene": {
+    "string": "yellow, green, red, yellow, green, empty, empty, empty",
+    "bowl": "red, yellow, blue, green"
+   },
+   "proofScene": {
+    "string": "yellow, green, red, yellow, green, red, yellow, green",
+    "bowl": "red, yellow, blue, green"
+   },
+   "missScene": {
+    "string": "yellow, green, red, yellow, green, yellow, green, red",
+    "bowl": "red, yellow, blue, green"
+   }
+  },
+  {
+   "params": {
+    "core": [
+     "yellow-square",
+     "yellow-triangle"
+    ],
+    "length": 8,
+    "gaps": [
+     5,
+     6,
+     7
+    ],
+    "bowl": [
+     "yellow-triangle",
+     "yellow",
+     "yellow-square"
+    ]
+   },
+   "ask": "Every bead is yellow, but the shapes make a pattern. Finish the string.",
+   "goal": "Knots 6-8 threaded triangle, square, triangle.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bowl-yellow-triangle",
+     "to": "#knot-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-yellow-square",
+     "to": "#knot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-yellow-triangle",
+     "to": "#knot-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bowl-yellow-square",
+     "to": "#knot-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-yellow-triangle",
+     "to": "#knot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-yellow-square",
+     "to": "#knot-7"
+    }
+   ],
+   "scene": {
+    "string": "yellow-square, yellow-triangle, yellow-square, yellow-triangle, yellow-square, empty, empty, empty",
+    "bowl": "yellow-triangle, yellow, yellow-square"
+   },
+   "proofScene": {
+    "string": "yellow-square, yellow-triangle, yellow-square, yellow-triangle, yellow-square, yellow-triangle, yellow-square, yellow-triangle",
+    "bowl": "yellow-triangle, yellow, yellow-square"
+   },
+   "missScene": {
+    "string": "yellow-square, yellow-triangle, yellow-square, yellow-triangle, yellow-square, yellow-square, yellow-triangle, yellow-square",
+    "bowl": "yellow-triangle, yellow, yellow-square"
+   }
+  },
+  {
+   "params": {
+    "core": [
+     "big-blue",
+     "small-blue",
+     "small-blue"
+    ],
+    "length": 8,
+    "gaps": [
+     5,
+     6,
+     7
+    ],
+    "bowl": [
+     "small-blue",
+     "big-red",
+     "big-blue"
+    ]
+   },
+   "ask": "Big, small, small. Keep the pattern going to the end.",
+   "goal": "Knots 6-8 threaded small, big, small.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bowl-small-blue",
+     "to": "#knot-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-big-blue",
+     "to": "#knot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-small-blue",
+     "to": "#knot-7"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bowl-big-blue",
+     "to": "#knot-5"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-small-blue",
+     "to": "#knot-6"
+    },
+    {
+     "do": "drag",
+     "target": "#bowl-big-blue",
+     "to": "#knot-7"
+    }
+   ],
+   "scene": {
+    "string": "big-blue, small-blue, small-blue, big-blue, small-blue, empty, empty, empty",
+    "bowl": "small-blue, big-red, big-blue"
+   },
+   "proofScene": {
+    "string": "big-blue, small-blue, small-blue, big-blue, small-blue, small-blue, big-blue, small-blue",
+    "bowl": "small-blue, big-red, big-blue"
+   },
+   "missScene": {
+    "string": "big-blue, small-blue, small-blue, big-blue, small-blue, big-blue, small-blue, big-blue",
+    "bowl": "small-blue, big-red, big-blue"
+   }
+  }
+ ]
+}

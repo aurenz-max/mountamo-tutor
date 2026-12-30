@@ -1,0 +1,168 @@
+{
+  "id": "goods-on-the-street",
+  "title": "Goods on the Street",
+  "request": {
+    "topic": "Goods: things people buy",
+    "grade": "kindergarten",
+    "objective": "Identify goods (toys, food, clothes and other things you take home) in pictures of a shopping street, apart from services."
+  },
+  "from": "k-audit 2026-12-30 batch 2 (new problems on good-or-service's program)",
+  "program": "../../programs/good-or-service.tsx",
+  "polish": [
+    "One new idea: find the goods (good-or-service asks for the services).",
+    "Shares good-or-service's program (qa/canvas/programs/good-or-service.tsx); the new param is find 'goods'. good-or-service's own problems are unchanged."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose",
+      "count"
+    ],
+    "mechanism": "a good is a thing you take home",
+    "summary": "The child taps every good on a street of shops (bread, apples, teddy bears, shoes, flowers, books, medicine, ice cream) and none of the workers doing a job, and says how many goods there are, which shows identifying basic goods such as toys, food and clothes from pictures."
+  },
+  "problems": [
+    {
+      "params": {
+        "places": [
+          "bread",
+          "haircut",
+          "apples",
+          "teddy",
+          "busride",
+          "carwash"
+        ],
+        "find": "goods"
+      },
+      "ask": "Tap every good on this street: the things people buy and take home. How many goods are there?",
+      "goal": "Exactly the 3 goods are tapped, and none of the services.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          "painter",
+          "flowers",
+          "shoerepair",
+          "shoes",
+          "books",
+          "doctor",
+          "carrots"
+        ],
+        "find": "goods"
+      },
+      "ask": "Tap every good on this street. How many goods are there?",
+      "goal": "Exactly the 4 goods are tapped, and none of the services.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": [
+          "delivery",
+          "icecream",
+          "haircut",
+          "medicine",
+          "balloons",
+          "carwash",
+          "pizza"
+        ],
+        "find": "goods"
+      },
+      "ask": "Tap every good you could take home from this street. How many goods are there?",
+      "goal": "Exactly the 4 goods are tapped, and none of the services.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#place-2"
+        },
+        {
+          "do": "click",
+          "target": "#place-4"
+        },
+        {
+          "do": "click",
+          "target": "#place-5"
+        },
+        {
+          "do": "click",
+          "target": "#place-7"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#place-1"
+        },
+        {
+          "do": "click",
+          "target": "#place-3"
+        },
+        {
+          "do": "click",
+          "target": "#place-6"
+        }
+      ]
+    }
+  ]
+}

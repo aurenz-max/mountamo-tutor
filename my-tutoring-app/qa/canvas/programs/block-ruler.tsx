@@ -3,6 +3,9 @@ function Display({ params, lumina }) {
   // one more block on the end; a tap on the blocks takes the last one off. Some asks want the line longer than the thing.
   // params.thing: 'worm' | 'crocodile' | 'snake' | 'caterpillar' lie flat; 'flower' stands up. params.len: its length in blocks, 2-7.
   // params.more: blocks past the end, 0-2. params.start: blocks there at first.
+  // Kindergarten params (a preschool play day sets none of them, so its canvas is as it was):
+  // params.unit 'hand': hand prints laid end to end in place of blocks. params.record: once the line is laid, tap the
+  // numeral of how many units long it is. params.guess: tap a numeral as a guess before any unit is laid (never judged).
   // A library drawing w wide, its middle at cx and its foot on y = foot; flip turns it to face right.
   // ---------- drawn parts (the night look) ----------
   // One plain shape in its own colour, lit from above, with a bright line of its own hue.
@@ -28,10 +31,22 @@ function Display({ params, lumina }) {
   const pic = (thing, emoji, cx, foot, w, flip) => { const F = w / PIC[thing][0], h = PIC[thing][1] * F; return <g transform={`translate(${cx} 0) scale(${flip ? -1 : 1} 1)`} style={{ pointerEvents: 'none' }}><Drawn thing={thing} y={foot - h / 2 - Math.min(0.55 * F - h / 2, 0.15 * F)} fontSize={F} textAnchor="middle" dominantBaseline="central">{emoji}</Drawn></g>; };
   const W = 680, H = 450, KINDS = ['worm', 'crocodile', 'snake', 'caterpillar', 'flower'], thing = KINDS.includes(params.thing) ? params.thing : 'worm', tall = thing === 'flower', len = Math.max(2, Math.min(7, Number(params.len) || 3)), need = len + (Number(params.more) || 0), MAX = tall ? 6 : 8;
   const [n, setN] = useState(Math.max(0, Math.min(MAX, Number(params.start) || 0)));
+  const hand = params.unit === 'hand', record = params.record === true, guessing = params.guess === true, unit = hand ? 'hand' : 'block';
+  const [guess, setGuess] = useState(null);
+  const [rec, setRec] = useState(null);
+  const waiting = guessing && guess === null; // the guess comes before the first unit
+  const numeralTap = k => { if (waiting) setGuess(k); else if (record) setRec(r => (r === k ? null : k)); };
   const U = tall ? 58 : 72, X0 = 52, GROUND = 424, L = len * U, COL = ['#ef4444', '#3b82f6', '#facc15', '#22c55e', '#a855f7', '#f97316', '#14b8a6', '#ec4899'];
-  useEffect(() => { lumina.goal(n === need); const gap = n - len; lumina.scene({ thing: `a ${thing} ${tall ? 'standing up' : 'lying down'}`, blocks: n ? (gap < 0 ? `end before the ${thing} ends` : gap === 0 ? `end where the ${thing} ends` : `go past the end of the ${thing}`) : 'none yet' }); }, [n]);
-  const add = () => { if (n < MAX) { playSound('pop'); setN(n + 1); } }, off = () => { if (n > 0) { playSound('whoosh'); setN(n - 1); } };
-  const block = (x, y, c, k) => <g key={k} transform={`translate(${x} ${y})`}><rect x="2" y="2" width={U - 4} height={U - 4} rx="7" fill={c} stroke={Art.line(c)} strokeWidth="2.5" /><rect x="2" y="2" width={U - 4} height={U - 4} rx="7" fill="url(#brLight)" /><rect x="11" y="11" width={U - 22} height={U - 22} rx="4" fill={c} stroke="#000" strokeOpacity="0.28" strokeWidth="2.5" /><path d={`M 11 ${U - 11} H ${U - 11} V 11`} fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="2" strokeLinejoin="round" /><path d={`M 7 ${U - 16} V 7 H ${U - 16}`} fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></g>;
+  useEffect(() => { lumina.goal(n === need && (!record || rec === need)); const gap = n - len; lumina.scene({ thing: `a ${thing} ${tall ? 'standing up' : 'lying down'}`, [hand ? 'hands' : 'blocks']: n ? (gap < 0 ? `end before the ${thing} ends` : gap === 0 ? `end where the ${thing} ends` : `go past the end of the ${thing}`) : 'none yet', ...(guessing ? { guess: guess === null ? 'not yet' : guess } : {}), ...(record ? { numeralTapped: rec === null ? 'none' : rec } : {}) }); }, [n, guess, rec]);
+  useEffect(() => {
+    if (!record) return;
+    const rules = [];
+    for (const [says, because] of [[need + 1, `counted the edge after the last ${unit} as one more`], [need - 1, `left out the first ${unit}`], [MAX, `counted every ${unit} the line can hold`], [need + 2, `counted one ${unit} twice and the edge too`]])
+      if (says !== need && says > 0 && !rules.some(r => r.says === says)) rules.push({ says, because });
+    lumina.answer(need, rules.slice(0, 3));
+  }, []);
+  const add = () => { if (n < MAX && !waiting) { playSound('pop'); setN(n + 1); } }, off = () => { if (n > 0) { playSound('whoosh'); setN(n - 1); } };
+  const block = (x, y, c, k) => hand ? <g key={k} transform={`translate(${x} ${y})`}><rect x="3" y="3" width={U - 6} height={U - 6} rx="10" fill="#fde7c7" fillOpacity="0.16" stroke="#fcd9a8" strokeWidth="2" strokeDasharray="5 4" /><Drawn x={U / 2} y={U / 2 + 2} textAnchor="middle" dominantBaseline="middle" fontSize={U * 0.78}>🖐️</Drawn></g> : <g key={k} transform={`translate(${x} ${y})`}><rect x="2" y="2" width={U - 4} height={U - 4} rx="7" fill={c} stroke={Art.line(c)} strokeWidth="2.5" /><rect x="2" y="2" width={U - 4} height={U - 4} rx="7" fill="url(#brLight)" /><rect x="11" y="11" width={U - 22} height={U - 22} rx="4" fill={c} stroke="#000" strokeOpacity="0.28" strokeWidth="2.5" /><path d={`M 11 ${U - 11} H ${U - 11} V 11`} fill="none" stroke="#fff" strokeOpacity="0.6" strokeWidth="2" strokeLinejoin="round" /><path d={`M 7 ${U - 16} V 7 H ${U - 16}`} fill="none" stroke="#fff" strokeOpacity="0.55" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" /></g>;
   // Each animal runs from exactly 0 to L along its own line; the flower goes up from 0 to -L. A long body is stretched, never cut short.
   const lie = (id, emoji, h, over = 0) => { const w = L + over, own = (PIC[id][1] / PIC[id][0]) * w; return <g><Art.Shadow x={L / 2} y={38} w={L * 0.8} /><g clipPath="url(#brWhole)"><g transform={`translate(0 40) scale(1 ${h / own}) translate(0 -40)`}>{pic(id, emoji, w / 2, 40, w, true)}</g></g></g>; };
   const croc = <g><Art.Shadow x={L / 2} y={36} w={L * 0.8} />
@@ -55,6 +70,10 @@ function Display({ params, lumina }) {
             <g transform={tall ? `translate(210 ${GROUND})` : `translate(${X0} 158)`}>{body}</g></g>
           <g id="blocks" onClick={off} style={{ cursor: 'pointer' }}>{n > 0 && <rect x={tall ? 290 : X0} y={tall ? GROUND - n * U : 202} width={tall ? 70 : n * U} height={tall ? n * U : 80} fill="#fff" fillOpacity="0.001" />}{Array.from({ length: n }, (_, i) => block(bx(i), by(i), COL[i], i))}</g>
           <g id="pile" onClick={add} style={{ cursor: 'pointer' }} transform={tall ? 'translate(530 356)' : 'translate(340 378)'}><rect x="-96" y="-58" width="200" height="128" rx="14" fill="#020617" opacity="0.4" filter={Art.filter.soft} /><rect x="-100" y="-66" width="200" height="128" rx="12" fill={Art.fill.wood} stroke="#f0b574" strokeWidth="2.5" /><rect x="-88" y="-54" width="176" height="104" rx="6" fill="#1d130c" /><path d="M -88 50 V -54 H 88" fill="none" stroke="#000" strokeOpacity="0.5" strokeWidth="5" /><g style={{ pointerEvents: 'none' }} transform={`translate(${-U} ${tall ? -2 : -22})`}>{block(0, 0, '#3b82f6', 'a')}{block(U, 0, '#facc15', 'b')}{block(U / 2, -U * 0.62, '#ef4444', 'c')}</g></g>
+          {(guessing || record) && <g id="numerals">{Array.from({ length: MAX }, (_, i) => i + 1).map(k => <g key={k} id={'num-' + k} transform={`translate(${W / 2 + (k - (MAX + 1) / 2) * 58} 40)`} onClick={() => numeralTap(k)} style={{ cursor: 'pointer' }}>
+            <circle r="24" fill={rec === k ? '#334155' : '#1e293b'} stroke={rec === k ? '#e2e8f0' : '#64748b'} strokeWidth={rec === k ? 4 : 2} />
+            {guess === k && <circle r="30" fill="none" stroke="#fbbf24" strokeWidth="3" strokeDasharray="5 5" />}
+            <text y="1" textAnchor="middle" dominantBaseline="middle" fontSize="24" fontWeight="700" fill="#e2e8f0">{k}</text></g>)}</g>}
         </g>
       </svg>
     </Panel>
