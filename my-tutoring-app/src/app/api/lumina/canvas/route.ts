@@ -1,6 +1,6 @@
 /**
  * The canvas tester's route: author one agent canvas (streamed, one JSON object per line: `progress` for each kit step,
- * then `result` or `error`), list the saved canvases in qa/canvas with what the gallery shows of each, serve one
+ * then `result` or `error`), list the saved canvases in qa/canvas and the ones packed into the app with what the gallery shows of each, serve one
  * screenshot of a saved canvas (`?shot=<name>&problem=<n>&kind=rest|miss|proof`), and read one back as a lesson
  * (`?name=`). Authoring calls the model and needs Chromium on the host, so this is a development tool, not a lesson path.
  */
@@ -9,7 +9,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, statSync, writeFileSy
 import { join } from 'node:path';
 import { authorCanvas } from '@/components/lumina/service/agent-kit/canvas/canvasAuthor';
 import { canvasDir } from '@/components/lumina/service/core/agent-canvas/canvasDir';
-import { CANVAS_LIBRARY } from '@/components/lumina/service/core/agent-canvas/library';
+import { openedCanvas, packedCanvas, packedIds, packedListing, servedIds } from '@/components/lumina/service/core/agent-canvas/packedCanvas';
 import { withDataScope } from '@/components/lumina/service/aiProvider/dataScope';
 import { withKitTrace } from '@/components/lumina/service/agent-kit/trace';
 import { canvasLesson, isCanvasSet, wrongPlay, type CanvasSet } from '@/components/lumina/service/core/agent-canvas/canvasLesson';
@@ -18,7 +18,6 @@ export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
 
 const DIR = canvasDir;
-const LIBRARY = new Set(CANVAS_LIBRARY.map(e => e.id));
 const NAME = /^[a-z0-9][a-z0-9-]{0,80}$/i;
 const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '').slice(0, 40) || 'canvas';
 
@@ -79,7 +78,7 @@ function listEntry(name: string, listed: Map<string, Listed>): Record<string, un
   try {
     const modified = statSync(file).mtimeMs;
     const hit = listed.get(name);
-    if (hit?.modified === modified) return { ...hit.entry, library: LIBRARY.has(name) };
+    if (hit?.modified === modified) return hit.entry;
     const d = JSON.parse(readFileSync(file, 'utf8')) as SavedCanvas;
     const problems = (d.problems?.length ? d.problems : [{ ask: d.ask, goal: d.goal }]).map((p, i) => ({
       ask: p.ask ?? d.ask ?? '', goal: p.goal ?? d.goal ?? '', shots: KINDS.filter(kind => findShot(name, () => d, i + 1, kind)),
@@ -91,7 +90,7 @@ function listEntry(name: string, listed: Map<string, Listed>): Record<string, un
       ...(typeof d.agentDebug?.seconds === 'number' ? { seconds: d.agentDebug.seconds } : {}),
     };
     listed.set(name, { modified, entry });
-    return { ...entry, library: LIBRARY.has(name) };
+    return entry;
   } catch { return null; }
 }
 
@@ -114,9 +113,10 @@ export async function GET(request: NextRequest) {
   const name = query.get('name');
   if (name) {
     const file = join(DIR(), `${name}.json`);
-    if (!NAME.test(name) || !existsSync(file)) return NextResponse.json({ error: 'no such saved canvas' }, { status: 404 });
+    const ok = NAME.test(name);
+    const saved = openedCanvas(ok ? await packedCanvas(name) : null, ok && existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null) as any;
+    if (!saved) return NextResponse.json({ error: 'no such saved canvas' }, { status: 404 });
     // The lesson is rebuilt from the saved source, so an older run plays in the current page shell.
-    const saved = JSON.parse(readFileSync(file, 'utf8'));
     try { return NextResponse.json({ ...saved, lesson: canvasLesson(saved, { grade: saved.request?.grade, rebuild: true, id: name, ...(isCanvasSet(query.get('set')) ? { set: query.get('set') as CanvasSet } : {}) }) }); }
     catch (e) { return NextResponse.json({ ...saved, lessonError: e instanceof Error ? e.message : String(e) }); }
   }
@@ -128,7 +128,10 @@ export async function GET(request: NextRequest) {
     .map(f => listEntry(f.replace(/\.json$/, ''), known)).filter((r): r is Record<string, unknown> => !!r)
     .sort((a, b) => (b.modified as number) - (a.modified as number));
   if (Array.from(known).some(([name, e]) => before.get(name) !== e)) writeIndex();
-  return NextResponse.json({ runs });
+  const here = new Set(runs.map(r => r.name)), served = servedIds();
+  // Checked on another machine: it has no file here, so it goes first, as the newest to this one.
+  const packed = (await Promise.all(packedIds().filter(id => !here.has(id)).map(packedCanvas))).flatMap(c => (c ? [packedListing(c)] : []));
+  return NextResponse.json({ runs: [...packed, ...runs].map(r => ({ ...r, library: served.has(String(r.name)) })) });
 }
 
 export async function POST(request: NextRequest) {
