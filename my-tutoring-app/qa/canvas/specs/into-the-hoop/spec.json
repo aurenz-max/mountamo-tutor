@@ -71,7 +71,7 @@
     "title": "How Hard?",
     "hoop": {
      "side": "up",
-     "steps": 3
+     "steps": 2
     },
     "force": "push",
     "hand": "down",
@@ -85,16 +85,16 @@
     "wrong": [
      {
       "says": "small",
-      "because": "does not link a far hoop to a stronger push"
+      "because": "thinks a small push goes as far as a bigger one"
      }
     ]
    },
    "ask": "Does it need a small, medium or big push? Get it into the hoop.",
-   "goal": "A big push.",
+   "goal": "A medium push.",
    "proof": [
     {
      "do": "click",
-     "target": "#size-3"
+     "target": "#size-2"
     },
     {
      "do": "click",
@@ -173,12 +173,12 @@
     "title": "Pull It",
     "hoop": {
      "side": "down",
-     "steps": 2
+     "steps": 3
     },
     "force": "pull"
    },
    "ask": "This time the hand pulls with a rope. Get the ball into the hoop.",
-   "goal": "A medium pull from the bottom.",
+   "goal": "A big pull from the bottom.",
    "proof": [
     {
      "do": "click",
@@ -186,7 +186,7 @@
     },
     {
      "do": "click",
-     "target": "#size-2"
+     "target": "#size-3"
     },
     {
      "do": "click",
@@ -204,7 +204,7 @@
     },
     {
      "do": "click",
-     "target": "#size-2"
+     "target": "#size-3"
     },
     {
      "do": "click",

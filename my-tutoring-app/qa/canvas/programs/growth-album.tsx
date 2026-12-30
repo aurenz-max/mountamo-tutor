@@ -21,7 +21,7 @@ function Display({ params, lumina }) {
   const GROWN = { hen: ['hen', 'hen'], dog: ['dog', 'dog'], cat: ['cat', 'cat'], sheep: ['sheep', 'sheep'], duck: ['duck', 'duck'], frog: ['frog', 'frog'], fish: ['fish', 'fish'], horse: ['horse', 'horse'], owl: ['owl', 'owl'] };
   const kind = KINDS[params.kind] ? params.kind : 'bean', K = KINDS[kind], grown = (Array.isArray(params.parents) ? params.parents : []).filter(g => GROWN[g]).slice(0, 3), ready = Array.isArray(params.ready) ? params.ready : [];
   const [t, setT] = useState(0), [seen, setSeen] = useState(0), [rec, setRec] = useState(() => K[1].map((s, i) => (ready.includes(i + 1) ? s[1] : 0))), [heart, setHeart] = useState(null);
-  const H = 528, now = [t, rec, heart].join('|'), top = 288;
+  const H = 560, now = [t, rec, heart].join('|'), top = 288;
   useEffect(() => {
     lumina.goal(rec.every((r, i) => r === K[1][i][1]) && (!grown.length || heart === K[2]));
     lumina.scene({ watching: K[0], time: `page ${t + 1} of 4`, standsBesideTheBlocks: `${K[1][t][1]} block${K[1][t][1] > 1 ? 's' : ''} tall now`, album: rec.map((r, i) => `page ${i + 1}: ${r ? `${r} blocks filled` : 'empty'}`), ...(grown.length ? { grownUps: grown.map(g => GROWN[g][0]), theHeartIsOn: heart ? GROWN[heart][0] : 'none' } : {}) });
@@ -31,7 +31,7 @@ function Display({ params, lumina }) {
   const stand = (i, x, y, unit) => { const [name, blocks] = K[1][i], h = blocks * unit;
     if (!name) return <g transform={`translate(${x} ${y})`}><path d={`M 0 0 Q ${h * 0.05} ${-h / 2} 0 ${-h + 4}`} stroke="#2f9e44" strokeWidth={Math.max(3, unit * 0.16)} fill="none" strokeLinecap="round" />{Array.from({ length: blocks + 1 }, (_, k) => { const b = -h * (k + 1) / (blocks + 1.2), s = k % 2 ? 1 : -1, l = unit * (0.75 - k * 0.04); return <path key={k} d={`M 0 ${b} q ${s * l * 0.5} ${-l * 0.6} ${s * l} ${-l * 0.2} q ${-s * l * 0.5} ${l * 0.45} ${-s * l} ${l * 0.2} Z`} fill="#37b24d" stroke="#8ce99a" strokeWidth="1.2" />; })}<path d={`M ${-unit * 0.4} ${-h + 8} q ${unit * 0.4} ${-unit * 0.4} ${unit * 0.8} 0`} fill="#51cf66" stroke="#b2f2bb" strokeWidth="1.2" /></g>;
     return <Fit name={name} x={x} y={y} h={h} />; };
-  const CW = 100, AX = i => 24 + i * (CW + 8), UB = 28, AY = top + 40;
+  const CW = 100, AX = i => 24 + i * (CW + 8), UB = 33, AY = top + 40;
   return (
     <Panel title={params.title || 'Growth Album'} caption="Tap Next to let time go by. Tap a column to fill it as tall as the picture was.">
       <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>

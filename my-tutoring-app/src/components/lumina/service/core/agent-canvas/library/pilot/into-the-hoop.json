@@ -84,7 +84,7 @@
     "title": "How Hard?",
     "hoop": {
      "side": "up",
-     "steps": 3
+     "steps": 2
     },
     "force": "push",
     "hand": "down",
@@ -98,16 +98,16 @@
     "wrong": [
      {
       "says": "small",
-      "because": "does not link a far hoop to a stronger push"
+      "because": "thinks a small push goes as far as a bigger one"
      }
     ]
    },
    "ask": "Does it need a small, medium or big push? Get it into the hoop.",
-   "goal": "A big push.",
+   "goal": "A medium push.",
    "proof": [
     {
      "do": "click",
-     "target": "#size-3"
+     "target": "#size-2"
     },
     {
      "do": "click",
@@ -133,29 +133,29 @@
     }
    ],
    "scene": {
-    "hoop": "3 steps above the ball",
+    "hoop": "2 steps above the ball",
     "theHand": "on the bottom side of the ball, ready to push",
     "size": "not chosen yet",
     "lastTry": "not tried since the last change"
    },
    "proofScene": {
-    "hoop": "3 steps above the ball",
+    "hoop": "2 steps above the ball",
     "theHand": "on the bottom side of the ball, ready to push",
-    "size": "big",
-    "lastTry": "the ball went 3 steps up"
+    "size": "medium",
+    "lastTry": "the ball went 2 steps up"
    },
    "missScene": {
-    "hoop": "3 steps above the ball",
+    "hoop": "2 steps above the ball",
     "theHand": "on the bottom side of the ball, ready to push",
     "size": "small",
     "lastTry": "the ball went 1 step up"
    },
    "spoken": {
-    "answer": "big",
+    "answer": "medium",
     "misrules": [
      {
       "says": "small",
-      "because": "does not link a far hoop to a stronger push"
+      "because": "thinks a small push goes as far as a bigger one"
      }
     ],
     "choices": [
@@ -236,12 +236,12 @@
     "title": "Pull It",
     "hoop": {
      "side": "down",
-     "steps": 2
+     "steps": 3
     },
     "force": "pull"
    },
    "ask": "This time the hand pulls with a rope. Get the ball into the hoop.",
-   "goal": "A medium pull from the bottom.",
+   "goal": "A big pull from the bottom.",
    "proof": [
     {
      "do": "click",
@@ -249,7 +249,7 @@
     },
     {
      "do": "click",
-     "target": "#size-2"
+     "target": "#size-3"
     },
     {
      "do": "click",
@@ -267,7 +267,7 @@
     },
     {
      "do": "click",
-     "target": "#size-2"
+     "target": "#size-3"
     },
     {
      "do": "click",
@@ -279,22 +279,22 @@
     }
    ],
    "scene": {
-    "hoop": "2 steps below the ball",
+    "hoop": "3 steps below the ball",
     "theHand": "not placed yet",
     "size": "not chosen yet",
     "lastTry": "not tried since the last change"
    },
    "proofScene": {
-    "hoop": "2 steps below the ball",
+    "hoop": "3 steps below the ball",
     "theHand": "on the bottom side of the ball, ready to pull",
-    "size": "medium",
-    "lastTry": "the ball went 2 steps down"
+    "size": "big",
+    "lastTry": "the ball went 3 steps down"
    },
    "missScene": {
-    "hoop": "2 steps below the ball",
+    "hoop": "3 steps below the ball",
     "theHand": "on the top side of the ball, ready to pull",
-    "size": "medium",
-    "lastTry": "the ball went 2 steps up"
+    "size": "big",
+    "lastTry": "the ball went 3 steps up"
    }
   }
  ]

@@ -31,11 +31,11 @@
     "title": "Two Bridges",
     "round": "compare",
     "bridges": [
-     "thin",
-     "wood"
+     "wood",
+     "thin"
     ]
    },
-   "ask": "Load both bridges. Give the ribbon to the one that works better.",
+   "ask": "Add bricks until one bridge breaks. Give the ribbon to the one that works better.",
    "goal": "The wood bridge.",
    "proof": [
     {
@@ -99,20 +99,12 @@
      "folded"
     ]
    },
-   "ask": "Both are made of the same paper. Which one works better? Test them.",
+   "ask": "Both are made of the same paper. Add bricks until one breaks. Which works better?",
    "goal": "The folded paper bridge.",
    "proof": [
     {
      "do": "click",
      "target": "#test-paper"
-    },
-    {
-     "do": "click",
-     "target": "#test-folded"
-    },
-    {
-     "do": "click",
-     "target": "#test-folded"
     },
     {
      "do": "click",
@@ -165,7 +157,7 @@
      ]
     }
    },
-   "ask": "Cardboard, or cardboard with a post: which works better? Test, then give the ribbon.",
+   "ask": "Cardboard, or cardboard with a post: which works better? Break one, then give the ribbon.",
    "goal": "Cardboard with a post.",
    "proof": [
     {
@@ -230,7 +222,7 @@
      "folded"
     ]
    },
-   "ask": "Three designs now. Test them all the same way. Which one is best?",
+   "ask": "Three designs now. Add bricks until only one is left. Which is best?",
    "goal": "Folded paper with a post.",
    "proof": [
     {
