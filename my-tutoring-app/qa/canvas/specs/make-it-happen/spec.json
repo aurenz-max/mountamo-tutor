@@ -45,7 +45,7 @@
    "goal": "The tiles say the frog and one thing it does.",
    "proof": [
     {
-     "do": "said",
+     "do": "hear",
      "text": "the frog dances",
      "shot": "said"
     },

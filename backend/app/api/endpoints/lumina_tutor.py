@@ -485,7 +485,9 @@ def input_transcription_message(transcription):
     if not text and not finished:
         return None
     unheard = getattr(transcription, "unheard", None) is True
-    return {"type": "user_transcription", "content": text or "", "finished": finished, **({"unheard": True} if unheard else {})}
+    late = getattr(transcription, "late", None) is True
+    return {"type": "user_transcription", "content": text or "", "finished": finished, **({"unheard": True} if unheard else {}),
+            **({"late": True} if late else {})}
 
 
 class InputTranscriptBoundary:

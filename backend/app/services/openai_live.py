@@ -379,6 +379,8 @@ class OpenAILiveSession:
         self.held: Optional[asyncio.TimerHandle] = None
         # The learner's words still being transcribed, and the tutor's messages waiting behind them.
         self.transcribing: Dict[str, bool] = {}
+        # Turns whose words came after the tutor's reply went on without them: still delivered, marked late, so the app can judge them.
+        self.late: Dict[str, str] = {}
         self.waiting: List[N] = []
         self.wait_timer: Optional[asyncio.TimerHandle] = None
         self.handle_sent = False
@@ -750,6 +752,10 @@ class OpenAILiveSession:
     def _transcript_late(self) -> None:
         logger.warning("The learner's transcript did not arrive in %.0fs; the tutor's words go on without it", TRANSCRIPT_WAIT_S)
         self.wait_timer = None
+        self.note("openai-transcript-late", wait_s=TRANSCRIPT_WAIT_S, turns=len(self.transcribing))
+        self.late.update(self.transcribing)
+        while len(self.late) > 8:
+            self.late.pop(next(iter(self.late)))
         self.transcribing.clear()
         self._release()
 
@@ -906,7 +912,16 @@ class OpenAILiveSession:
             if kind.endswith("failed"):
                 logger.warning("OpenAI could not write down the child's words: %s", e.get("error"))
             turn = self.transcribing.pop(e["item_id"], None)
-            if turn:
+            late = self.late.pop(e["item_id"], None) if not turn else None
+            if late:
+                # The tutor already answered the audio (12-30: "frog do a handstand" came back after 4 s and was thrown away, so
+                # nothing judged it while Pip had said yes). The words still go to the app, marked late, and pair with that reply.
+                text = (e.get("transcript") or "").strip()
+                self.note("openai-turn-words", words=len(text.split()), late=True)
+                self._remember("user", text)
+                if text:
+                    self._deliver(_server(input_transcription=N(text=text, finished=True, late=True)))
+            elif turn:
                 text = (e.get("transcript") or "").strip()
                 # A held "mmmm" has no words to write down. Under the director it is still the child's turn: the app has the clip heard.
                 unheard = self.listen_only and not text and turn == "voice"

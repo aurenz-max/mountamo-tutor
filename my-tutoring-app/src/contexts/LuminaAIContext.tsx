@@ -631,7 +631,7 @@ export const LuminaAIProvider: React.FC<{
             },
           ]);
         } else if (messageType === 'user_transcription') {
-          if (runtimeEnabledRef.current) activityEventRef.current?.({ type: 'runtime_learner_text', text: message.content, finished: message.finished === true });
+          if (runtimeEnabledRef.current) activityEventRef.current?.({ type: 'runtime_learner_text', text: message.content, finished: message.finished === true, ...(message.late === true ? { late: true } : {}) });
           if (message.finished === true && typeof message.content === 'string' && message.content.trim()) {
             learnerWordsListenersRef.current.forEach(listener => { try { listener(message.content); } catch (error) { console.error('Lumina learner-words listener threw:', error); } });
           }

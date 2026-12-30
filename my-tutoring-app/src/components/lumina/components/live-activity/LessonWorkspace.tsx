@@ -162,7 +162,7 @@ function LessonWorkspaceBridge({ handler, progress }: {
         case 'runtime_request_demonstration': void t?.requestDemonstration(event.commandId, event.scope, event.need,
           (need, signal) => composeLessonDemonstration(hostRef.current, need, signal)); break;
         case 'runtime_turn_output': t?.beginTurn(String(event.text ?? '')); break;
-        case 'runtime_learner_text': t?.learnerText(String(event.text ?? ''), event.finished === true); break;
+        case 'runtime_learner_text': t?.learnerText(String(event.text ?? ''), event.finished === true, event.late === true); break;
         case 'runtime_host_text': t?.hostText(); break;
         case 'runtime_turn_end': t?.endTurn(event.audioPending === true); break;
         case 'runtime_audio_idle': t?.audioChanged(false); break;

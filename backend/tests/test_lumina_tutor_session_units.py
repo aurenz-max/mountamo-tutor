@@ -38,6 +38,9 @@ def test_input_transcription_preserves_empty_final_boundary():
     assert input_transcription_message(SimpleNamespace(text=None, finished=True)) == {
         "type": "user_transcription", "content": "", "finished": True}
     assert input_transcription_message(SimpleNamespace(text="", finished=False)) is None
+    # Words written down after the reply went on without them (12-30) reach the app marked late.
+    assert input_transcription_message(SimpleNamespace(text="the frog flips", finished=True, late=True)) == {
+        "type": "user_transcription", "content": "the frog flips", "finished": True, "late": True}
 
 
 def test_input_transcription_without_finished_closes_at_provider_response_not_fragments():
