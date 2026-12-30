@@ -7,7 +7,7 @@
     "objective": "Fill jars with a cup to make them full, hold more, or hold the same, and compare how much two differently shaped jars hold by counting cups. (MD11, MEAS001-08-F)"
   },
   "from": "qa/canvas/hopper/entries/curriculum-math-K-1.json entry cups-to-fill",
-  "program": "program.tsx",
+  "program": "../../programs/cups-to-fill.tsx",
   "polish": [
     "Written by Claude Code (no model call) from the hopper entry.",
     "A jar is drawn from its width and how many cups it holds, so a thin jar that holds fewer cups stands taller than a wide one that holds more.",
