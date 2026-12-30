@@ -1,0 +1,436 @@
+{
+  "id": "long-ago-and-today",
+  "title": "Long Ago and Today",
+  "request": {
+    "topic": "Daily work, past and present",
+    "grade": "kindergarten",
+    "objective": "Show how daily tasks were done long ago and how they are done today."
+  },
+  "from": "k-audit 2026-12-30, night build (SS004-04-E)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: long ago people did the same jobs without electric power, and some families still do.",
+    "Washing and light, then travel and letters, then cooking and water.",
+    "Each job comes twice, so the child compares the two ways."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "people did the same tasks in other ways",
+    "summary": "The child hears two ways to do the same job (washing clothes in a tub or in a machine, light from a candle or a lamp) and puts each with long ago or today, which is comparing daily tasks in the past and the present."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Long Ago and Today",
+        "places": [
+          {
+            "id": "ago",
+            "label": "Long ago",
+            "say": "long ago",
+            "pics": [
+              [
+                "🕰️",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "today",
+            "label": "Today",
+            "say": "today",
+            "pics": [
+              [
+                "💻",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "machine",
+            "say": "a machine washes the clothes",
+            "pics": [
+              [
+                ":washing-machine",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "today"
+          },
+          {
+            "id": "tub",
+            "say": "clothes washed by hand in a tub",
+            "pics": [
+              [
+                "🪣",
+                38,
+                48,
+                50
+              ],
+              [
+                "🧼",
+                80,
+                58,
+                30
+              ]
+            ],
+            "fits": "ago"
+          },
+          {
+            "id": "lamp",
+            "say": "a lamp you turn on with a switch",
+            "pics": [
+              [
+                "💡",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "today"
+          },
+          {
+            "id": "candle",
+            "say": "a candle to light the whole room",
+            "pics": [
+              [
+                "🕯️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "ago"
+          }
+        ]
+      },
+      "ask": "Long ago there was no electric power. How did people wash and light a room?",
+      "goal": "Tub and candle: long ago; machine and lamp: today.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#machine",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#tub",
+          "to": "#in-ago"
+        },
+        {
+          "do": "drag",
+          "target": "#lamp",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#candle",
+          "to": "#in-ago"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#machine",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#tub",
+          "to": "#in-ago"
+        },
+        {
+          "do": "drag",
+          "target": "#lamp",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#candle",
+          "to": "#in-today"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Long Ago and Today",
+        "places": [
+          {
+            "id": "ago",
+            "label": "Long ago",
+            "say": "long ago",
+            "pics": [
+              [
+                "🕰️",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "today",
+            "label": "Today",
+            "say": "today",
+            "pics": [
+              [
+                "💻",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "horse",
+            "say": "a horse pulls the family to town",
+            "bg": "grass",
+            "pics": [
+              [
+                "🐴",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "ago"
+          },
+          {
+            "id": "phone",
+            "say": "a video call to Grandma",
+            "pics": [
+              [
+                "📱",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "today"
+          },
+          {
+            "id": "car",
+            "say": "a car takes the family to town",
+            "bg": "street",
+            "pics": [
+              [
+                "🚗",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "today"
+          },
+          {
+            "id": "quill",
+            "say": "a letter written with a feather",
+            "pics": [
+              [
+                "🪶",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "ago"
+          }
+        ]
+      },
+      "ask": "Long ago nobody had a car or a phone. Which way is from long ago?",
+      "goal": "Horse and feather: long ago; car and video call: today.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#horse",
+          "to": "#in-ago"
+        },
+        {
+          "do": "drag",
+          "target": "#phone",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#quill",
+          "to": "#in-ago"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#horse",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#phone",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#quill",
+          "to": "#in-ago"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Long Ago and Today",
+        "places": [
+          {
+            "id": "ago",
+            "label": "Long ago",
+            "say": "long ago",
+            "pics": [
+              [
+                "🕰️",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "today",
+            "label": "Today",
+            "say": "today",
+            "pics": [
+              [
+                "💻",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "tap",
+            "say": "water comes out of the kitchen tap",
+            "pics": [
+              [
+                "🚰",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "today"
+          },
+          {
+            "id": "fire",
+            "say": "every meal cooked over a wood fire",
+            "pics": [
+              [
+                "🔥",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "ago"
+          },
+          {
+            "id": "fridge",
+            "say": "an electric stove cooks the eggs",
+            "pics": [
+              [
+                "🍳",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "today"
+          },
+          {
+            "id": "well",
+            "say": "water carried home from a well",
+            "pics": [
+              [
+                "🪣",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "ago"
+          }
+        ]
+      },
+      "ask": "Long ago no home had a tap or an electric stove. Some still do not. Which is which?",
+      "goal": "Fire and well: long ago; tap and stove: today.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#tap",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-ago"
+        },
+        {
+          "do": "drag",
+          "target": "#fridge",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#well",
+          "to": "#in-ago"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#tap",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-ago"
+        },
+        {
+          "do": "drag",
+          "target": "#fridge",
+          "to": "#in-today"
+        },
+        {
+          "do": "drag",
+          "target": "#well",
+          "to": "#in-today"
+        }
+      ]
+    }
+  ]
+}

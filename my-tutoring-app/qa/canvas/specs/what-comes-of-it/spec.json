@@ -1,0 +1,452 @@
+{
+  "id": "what-comes-of-it",
+  "title": "What Comes of It?",
+  "request": {
+    "topic": "Actions and consequences",
+    "grade": "kindergarten",
+    "objective": "Connect an action to what comes of it."
+  },
+  "from": "k-audit 2026-12-30, night build (SS001-01-I)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: what I do makes something happen next.",
+    "Sharing and grabbing, then toys on the floor, then three things we choose to do.",
+    "Good and bad things happen; the child decides which action they came from."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "what we do makes something happen for us and others",
+    "summary": "The child hears what happened next and puts it with the action it came from (sharing or grabbing, leaving toys out or putting them away), which is connecting actions to consequences in real life."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "What Comes of It?",
+        "places": [
+          {
+            "id": "share",
+            "label": "Share",
+            "say": "you share the blocks",
+            "pics": [
+              [
+                "🤝",
+                0,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "grab",
+            "label": "Grab",
+            "say": "you grab the blocks",
+            "pics": [
+              [
+                "🧱",
+                0,
+                46,
+                54
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "sad",
+            "say": "your friend is sad and walks off",
+            "pics": [
+              [
+                "😢",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "grab"
+          },
+          {
+            "id": "tower",
+            "say": "you build a tower together",
+            "pics": [
+              [
+                "🏰",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "share"
+          },
+          {
+            "id": "smile",
+            "say": "your friend says thank you",
+            "pics": [
+              [
+                "😊",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "share"
+          },
+          {
+            "id": "stop",
+            "say": "a teacher has to stop the fight",
+            "pics": [
+              [
+                "✋",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "grab"
+          }
+        ]
+      },
+      "ask": "You can share the blocks or grab them. What comes of each one?",
+      "goal": "Tower and thank you: share; sad friend and the fight: grab.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sad",
+          "to": "#in-grab"
+        },
+        {
+          "do": "drag",
+          "target": "#tower",
+          "to": "#in-share"
+        },
+        {
+          "do": "drag",
+          "target": "#smile",
+          "to": "#in-share"
+        },
+        {
+          "do": "drag",
+          "target": "#stop",
+          "to": "#in-grab"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sad",
+          "to": "#in-grab"
+        },
+        {
+          "do": "drag",
+          "target": "#tower",
+          "to": "#in-share"
+        },
+        {
+          "do": "drag",
+          "target": "#smile",
+          "to": "#in-share"
+        },
+        {
+          "do": "drag",
+          "target": "#stop",
+          "to": "#in-share"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "What Comes of It?",
+        "places": [
+          {
+            "id": "away",
+            "label": "Put away",
+            "say": "you put your toys away",
+            "pics": [
+              [
+                "📦",
+                0,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "out",
+            "label": "Leave out",
+            "say": "you leave toys on the floor",
+            "bg": "room",
+            "pics": [
+              [
+                "🚗",
+                -30,
+                60,
+                38
+              ],
+              [
+                "🧩",
+                28,
+                58,
+                38
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "trip",
+            "say": "someone trips and gets hurt",
+            "pics": [
+              [
+                "🩹",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "out"
+          },
+          {
+            "id": "fast",
+            "say": "the floor is easy to sweep",
+            "pics": [
+              [
+                "🧹",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "away"
+          },
+          {
+            "id": "step",
+            "say": "someone steps on the toy car",
+            "bg": "room",
+            "pics": [
+              [
+                "🚗",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "out"
+          },
+          {
+            "id": "run",
+            "say": "there is room to dance",
+            "bg": "room",
+            "pics": [
+              [
+                "🥁",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "away"
+          }
+        ]
+      },
+      "ask": "Toys away, or toys all over the floor? What happens next?",
+      "goal": "Trip and broken car: left out; easy to sweep and room to dance: put away.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#trip",
+          "to": "#in-out"
+        },
+        {
+          "do": "drag",
+          "target": "#fast",
+          "to": "#in-away"
+        },
+        {
+          "do": "drag",
+          "target": "#step",
+          "to": "#in-out"
+        },
+        {
+          "do": "drag",
+          "target": "#run",
+          "to": "#in-away"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#trip",
+          "to": "#in-away"
+        },
+        {
+          "do": "drag",
+          "target": "#fast",
+          "to": "#in-away"
+        },
+        {
+          "do": "drag",
+          "target": "#step",
+          "to": "#in-out"
+        },
+        {
+          "do": "drag",
+          "target": "#run",
+          "to": "#in-away"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "What Comes of It?",
+        "places": [
+          {
+            "id": "water",
+            "label": "Water plants",
+            "say": "you water the plants",
+            "pics": [
+              [
+                "🚿",
+                0,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "late",
+            "label": "Stay up late",
+            "say": "you stay up very late",
+            "bg": "night",
+            "pics": [
+              [
+                "🌙",
+                0,
+                42,
+                48
+              ]
+            ]
+          },
+          {
+            "id": "help",
+            "label": "Help",
+            "say": "you help set the table",
+            "pics": [
+              [
+                "🍽️",
+                0,
+                46,
+                58
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "yawn",
+            "say": "you yawn all morning",
+            "pics": [
+              [
+                "😴",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "late"
+          },
+          {
+            "id": "grow",
+            "say": "the flowers grow tall",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌻",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "water"
+          },
+          {
+            "id": "eat",
+            "say": "dinner is ready sooner",
+            "pics": [
+              [
+                "🍲",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "help"
+          },
+          {
+            "id": "cross",
+            "say": "you feel tired and cross",
+            "pics": [
+              [
+                "😠",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "late"
+          }
+        ]
+      },
+      "ask": "Three things a child can do. What comes of each one?",
+      "goal": "Flowers: water; yawning and cross: up late; dinner sooner: help.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yawn",
+          "to": "#in-late"
+        },
+        {
+          "do": "drag",
+          "target": "#grow",
+          "to": "#in-water"
+        },
+        {
+          "do": "drag",
+          "target": "#eat",
+          "to": "#in-help"
+        },
+        {
+          "do": "drag",
+          "target": "#cross",
+          "to": "#in-late"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yawn",
+          "to": "#in-late"
+        },
+        {
+          "do": "drag",
+          "target": "#grow",
+          "to": "#in-water"
+        },
+        {
+          "do": "drag",
+          "target": "#eat",
+          "to": "#in-water"
+        },
+        {
+          "do": "drag",
+          "target": "#cross",
+          "to": "#in-late"
+        }
+      ]
+    }
+  ]
+}

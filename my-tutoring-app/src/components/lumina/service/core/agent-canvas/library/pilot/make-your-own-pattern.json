@@ -1,0 +1,342 @@
+{
+ "id": "make-your-own-pattern",
+ "title": "Make Your Own Pattern",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "build"
+  ],
+  "mechanism": "a part that repeats over and over makes a pattern",
+  "summary": "The child chooses pictures and hangs them in a pattern of their own; any part that repeats all along the string counts, and then the tutor asks what repeats, which is creating and explaining original patterns."
+ },
+ "request": {
+  "topic": "Creating patterns",
+  "grade": "kindergarten",
+  "objective": "Create an original pattern with several elements and tell what repeats."
+ },
+ "source": "// Make your own pattern (K math). The child taps pictures to hang them on a string and makes up a part that repeats.\n// Any repeating part counts. A tap on a hung picture takes it off, and a new one goes in the first open place.\n// params.kinds: 3 or 4 of { pic, say }. params.length: 8 (6 to 10), places on the string.\n// params.need: at least this many kinds have to be used (2 by default).\n// params.shown: a finished pattern to look at, kind numbers from 1; the child's own has to repeat in another way.\n// Goal: the string is full, a part of 2 to length/2 pictures repeats all the way, it uses enough kinds and, when a\n// pattern is shown, its repeating part has a different make-up (ABAB and BABA are the same way).\nfunction Display({ params, lumina }) {\n  const kinds = (Array.isArray(params.kinds) ? params.kinds : [{ pic: '🍎', say: 'apple' }, { pic: '🍃', say: 'leaf' }, { pic: '⭐', say: 'star' }]).slice(0, 4);\n  const n = Math.max(6, Math.min(10, params.length ?? 8)), need = params.need ?? 2, shown = Array.isArray(params.shown) ? params.shown.slice(0, 10) : null;\n  const [row, setRow] = useState(() => Array(n).fill(0));\n  const unitOf = r => { for (let p = 1; p * 2 <= r.length; p++) if (r.every((v, i) => v && v === r[i % p])) return r.slice(0, p); return null; };\n  const make = u => { const seen = []; return u.map(v => { if (!seen.includes(v)) seen.push(v); return seen.indexOf(v); }).join(''); };\n  const unit = unitOf(row), used = new Set(row.filter(Boolean)).size, met = !!unit && unit.length > 1 && used >= need && !(shown && make(unitOf(shown) || shown) === make(unit));\n  const names = r => r.map(v => (v ? kinds[v - 1].say : 'empty')).join(', ');\n  useEffect(() => { lumina.goal(met); lumina.scene({ onTheString: names(row), ...(shown ? { patternToLookAt: names(shown) } : {}) }); }, [row, met]);\n  const add = k => { lumina.say(kinds[k].say); const i = row.indexOf(0); if (i >= 0) { playSound('pop'); setRow(row.map((v, j) => (j === i ? k + 1 : v))); } };\n  const off = i => { if (row[i]) { playSound('pop'); setRow(row.map((v, j) => (j === i ? 0 : v))); } };\n  const W = 680, H = shown ? 420 : 340, X = i => 50 + (i * (W - 100)) / (n - 1), Y = shown ? 190 : 110, next = row.indexOf(0), pic = (e, x, y, s) => <Drawn lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>, dip = i => 14 * Math.sin((Math.PI * i) / (n - 1));\n  return (\n    <Panel title={params.title || 'Make a Pattern'} caption=\"Tap a picture to hang it. Tap it on the string to take it off.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {shown && <g id=\"shown\"><rect x=\"8\" y=\"8\" width={W - 16} height=\"84\" rx=\"14\" fill=\"#1e293b\" /><path d={`M 40 44 H ${W - 40}`} stroke=\"#a16207\" strokeWidth=\"3\" />{shown.map((v, i) => <g key={i}>{pic(kinds[v - 1].pic, 60 + (i * (W - 120)) / (shown.length - 1), 52, 44)}</g>)}</g>}\n        <rect x=\"8\" y={Y - 90} width={W - 16} height=\"180\" rx=\"16\" fill=\"#1e3a5f\" /><rect x=\"8\" y={Y - 90} width={W - 16} height=\"180\" rx=\"16\" fill={Art.fill.shade} />\n        <path d={`M 20 ${Y - 56} Q ${W / 2} ${Y - 18} ${W - 20} ${Y - 56}`} fill=\"none\" stroke=\"#d6b27a\" strokeWidth=\"5\" strokeLinecap=\"round\" />\n        {row.map((v, i) => <g key={i} id={'spot-' + (i + 1)} onClick={() => off(i)} style={{ cursor: v ? 'pointer' : 'default' }} transform={`translate(${X(i)}, ${Y + dip(i)})`}><path d=\"M 0 -56 V -26\" stroke=\"#d6b27a\" strokeWidth=\"2.5\" /><circle r=\"31\" fill={v ? '#0f172a' : 'transparent'} fillOpacity=\"0.45\" stroke={i === next ? '#fbbf24' : '#94a3b8'} strokeWidth={i === next ? 3.5 : 2} strokeDasharray={v ? undefined : '6 5'} />{v ? pic(kinds[v - 1].pic, 0, 1, 44) : null}</g>)}\n        {kinds.map((k, i) => <g key={i} id={'pick-' + (i + 1)} onClick={() => add(i)} style={{ cursor: 'pointer' }} transform={`translate(${W / 2 + (i - (kinds.length - 1) / 2) * 130}, ${H - 62})`}><rect x=\"-52\" y=\"-50\" width=\"104\" height=\"100\" rx=\"18\" fill=\"#334155\" stroke=\"#94a3b8\" strokeWidth=\"2\" />{pic(k.pic, 0, 2, 66)}</g>)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Make a Pattern",
+    "kinds": [
+     {
+      "pic": "🍎",
+      "say": "apple"
+     },
+     {
+      "pic": "🍃",
+      "say": "leaf"
+     },
+     {
+      "pic": "⭐",
+      "say": "star"
+     }
+    ],
+    "length": 8
+   },
+   "ask": "Make your own pattern! Choose pictures and repeat them to the end of the string.",
+   "goal": "The string is full and a part of two to four pictures repeats all the way.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-3"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    }
+   ],
+   "scene": {
+    "onTheString": "empty, empty, empty, empty, empty, empty, empty, empty"
+   },
+   "proofScene": {
+    "onTheString": "apple, leaf, apple, leaf, apple, leaf, apple, leaf"
+   },
+   "missScene": {
+    "onTheString": "apple, leaf, apple, leaf, apple, star, leaf, apple"
+   }
+  },
+  {
+   "params": {
+    "title": "Three Kinds",
+    "kinds": [
+     {
+      "pic": "🌻",
+      "say": "flower"
+     },
+     {
+      "pic": "🦋",
+      "say": "butterfly"
+     },
+     {
+      "pic": "🐞",
+      "say": "ladybug"
+     }
+    ],
+    "length": 9,
+    "need": 3
+   },
+   "ask": "This time use all three pictures. Make a part, then repeat it to the end.",
+   "goal": "All three pictures are used and the part repeats all the way.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-3"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-3"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-3"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    }
+   ],
+   "scene": {
+    "onTheString": "empty, empty, empty, empty, empty, empty, empty, empty, empty"
+   },
+   "proofScene": {
+    "onTheString": "flower, butterfly, ladybug, flower, butterfly, ladybug, flower, butterfly, ladybug"
+   },
+   "missScene": {
+    "onTheString": "flower, butterfly, flower, butterfly, flower, butterfly, flower, butterfly, flower"
+   }
+  },
+  {
+   "params": {
+    "title": "A New Way",
+    "kinds": [
+     {
+      "pic": "🥁",
+      "say": "drum"
+     },
+     {
+      "pic": "🎸",
+      "say": "guitar"
+     },
+     {
+      "pic": "🔔",
+      "say": "bell"
+     }
+    ],
+    "length": 8,
+    "shown": [
+     1,
+     2,
+     1,
+     2,
+     1,
+     2,
+     1,
+     2
+    ]
+   },
+   "ask": "The top one takes turns: one, other, one, other. Make one that does not just take turns.",
+   "goal": "The string repeats in a way that is not one of each in turn.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-1"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pick-3"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-3"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-3"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    },
+    {
+     "do": "click",
+     "target": "#pick-3"
+    },
+    {
+     "do": "click",
+     "target": "#pick-2"
+    }
+   ],
+   "scene": {
+    "onTheString": "empty, empty, empty, empty, empty, empty, empty, empty",
+    "patternToLookAt": "drum, guitar, drum, guitar, drum, guitar, drum, guitar"
+   },
+   "proofScene": {
+    "onTheString": "drum, drum, guitar, guitar, drum, drum, guitar, guitar",
+    "patternToLookAt": "drum, guitar, drum, guitar, drum, guitar, drum, guitar"
+   },
+   "missScene": {
+    "onTheString": "bell, guitar, bell, guitar, bell, guitar, bell, guitar",
+    "patternToLookAt": "drum, guitar, drum, guitar, drum, guitar, drum, guitar"
+   }
+  }
+ ]
+}

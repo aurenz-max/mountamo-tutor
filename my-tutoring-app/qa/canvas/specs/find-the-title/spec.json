@@ -1,0 +1,235 @@
+{
+  "id": "find-the-title",
+  "title": "Find the Title",
+  "request": {
+    "topic": "Titles on book covers",
+    "grade": "kindergarten",
+    "objective": "Recognize that a book has a title on its cover."
+  },
+  "from": "k-audit 2026-12-30, night build (LA006-06-A)",
+  "program": "../../programs/parts-of-the-page.tsx",
+  "polish": [
+    "One new idea: the title is the name of the book, printed on its cover.",
+    "The title is at the top, then at the bottom, then smaller than a prize line.",
+    "The other print on the cover is real too: who wrote it, and a price or a prize."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "the title is the name of the book",
+    "summary": "The child taps the words and pictures on different book covers to hear them and puts a star on the title, wherever it stands, which is recognizing that books have titles on their covers."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Find the Title",
+        "paper": "cover",
+        "color": "#b45309",
+        "parts": [
+          {
+            "id": "title",
+            "kind": "words",
+            "text": "The Red Boat",
+            "say": "The Red Boat",
+            "x": 40,
+            "y": 26,
+            "w": 340,
+            "h": 66,
+            "size": 44
+          },
+          {
+            "id": "picture",
+            "kind": "picture",
+            "pic": "⛵",
+            "say": "a picture of a boat",
+            "x": 90,
+            "y": 108,
+            "w": 240,
+            "h": 190
+          },
+          {
+            "id": "author",
+            "kind": "small",
+            "text": "by Rosa Lind",
+            "say": "by Rosa Lind",
+            "x": 110,
+            "y": 318,
+            "w": 200,
+            "h": 40,
+            "size": 22
+          }
+        ],
+        "stickers": [
+          {
+            "id": "star",
+            "pic": "⭐",
+            "say": "the star",
+            "fits": "title"
+          }
+        ]
+      },
+      "ask": "Every book has a name. It is called the title. Put the star on the title.",
+      "goal": "The star is on the title.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-title"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-author"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Find the Title",
+        "paper": "cover",
+        "color": "#0f766e",
+        "parts": [
+          {
+            "id": "author",
+            "kind": "small",
+            "text": "by Sam Oak",
+            "say": "by Sam Oak",
+            "x": 110,
+            "y": 16,
+            "w": 200,
+            "h": 38,
+            "size": 22
+          },
+          {
+            "id": "picture",
+            "kind": "picture",
+            "pic": "🐻",
+            "say": "a picture of a bear",
+            "x": 80,
+            "y": 66,
+            "w": 260,
+            "h": 200
+          },
+          {
+            "id": "title",
+            "kind": "words",
+            "text": "Bear Wakes Up",
+            "say": "Bear Wakes Up",
+            "x": 30,
+            "y": 290,
+            "w": 360,
+            "h": 66,
+            "size": 42
+          }
+        ],
+        "stickers": [
+          {
+            "id": "star",
+            "pic": "⭐",
+            "say": "the star",
+            "fits": "title"
+          }
+        ]
+      },
+      "ask": "This cover looks different. Tap the words to hear them. Where is the title?",
+      "goal": "The star is on the title.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-title"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-author"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Find the Title",
+        "paper": "cover",
+        "color": "#6d28d9",
+        "parts": [
+          {
+            "id": "prize",
+            "kind": "words",
+            "text": "Best Book!",
+            "say": "Best Book, a prize",
+            "x": 30,
+            "y": 14,
+            "w": 360,
+            "h": 60,
+            "size": 44
+          },
+          {
+            "id": "picture",
+            "kind": "picture",
+            "pic": "🌙",
+            "say": "a picture of the moon",
+            "x": 30,
+            "y": 84,
+            "w": 180,
+            "h": 200
+          },
+          {
+            "id": "title",
+            "kind": "words",
+            "text": "Moon Song",
+            "say": "Moon Song",
+            "x": 222,
+            "y": 140,
+            "w": 186,
+            "h": 70,
+            "size": 30
+          },
+          {
+            "id": "author",
+            "kind": "small",
+            "text": "by Lee Park",
+            "say": "by Lee Park",
+            "x": 110,
+            "y": 318,
+            "w": 200,
+            "h": 40,
+            "size": 22
+          }
+        ],
+        "stickers": [
+          {
+            "id": "star",
+            "pic": "⭐",
+            "say": "the star",
+            "fits": "title"
+          }
+        ]
+      },
+      "ask": "Lots of words here! Which words are the name of the book? Put the star there.",
+      "goal": "The star is on the title.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-title"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-prize"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,462 @@
+{
+  "id": "which-season-and-why",
+  "title": "Which Season, and Why?",
+  "request": {
+    "topic": "Words for the seasons",
+    "grade": "kindergarten",
+    "objective": "Sort words and pictures by season and tell why."
+  },
+  "from": "k-audit 2026-12-30, night build (LA005-03-G)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: say why it goes there.",
+    "Two seasons, then the other two, then all four.",
+    "The card gives the reason, not the season, so the child joins the two."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "the weather of a season tells why a thing belongs to it",
+    "summary": "The child hears a thing with its reason (mittens because hands get cold, a fan because it is hot) and puts it in its season, which is sorting words and pictures by season with reasoning."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Which Season, and Why?",
+        "places": [
+          {
+            "id": "winter",
+            "label": "Winter",
+            "say": "winter",
+            "bg": "snow",
+            "pics": [
+              [
+                "❄️",
+                0,
+                40,
+                50
+              ]
+            ]
+          },
+          {
+            "id": "summer",
+            "label": "Summer",
+            "say": "summer",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                0,
+                36,
+                52
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "mitten",
+            "say": "mittens, because hands get so cold",
+            "pics": [
+              [
+                "🧤",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "winter"
+          },
+          {
+            "id": "swim",
+            "say": "a swim in the lake, because it is hot",
+            "pics": [
+              [
+                "🏊",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "summer"
+          },
+          {
+            "id": "sled",
+            "say": "a sled, because the hill is white",
+            "pics": [
+              [
+                "🛷",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "winter"
+          },
+          {
+            "id": "hat",
+            "say": "a hat, because the sun burns",
+            "pics": [
+              [
+                "👒",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "summer"
+          }
+        ]
+      },
+      "ask": "Winter is cold. Summer is hot. Listen to the reason, then choose the season.",
+      "goal": "Mittens and sled: winter; swim and sun hat: summer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mitten",
+          "to": "#in-winter"
+        },
+        {
+          "do": "drag",
+          "target": "#swim",
+          "to": "#in-summer"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-winter"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-summer"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mitten",
+          "to": "#in-winter"
+        },
+        {
+          "do": "drag",
+          "target": "#swim",
+          "to": "#in-summer"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-winter"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-winter"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Which Season, and Why?",
+        "places": [
+          {
+            "id": "spring",
+            "label": "Spring",
+            "say": "spring",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌷",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "fall",
+            "label": "Fall",
+            "say": "fall",
+            "bg": "field",
+            "pics": [
+              [
+                "🍂",
+                0,
+                44,
+                52
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "rake",
+            "say": "a rake, because leaves come down",
+            "pics": [
+              [
+                "🍁",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "fall"
+          },
+          {
+            "id": "chick",
+            "say": "chicks, when new babies hatch",
+            "pics": [
+              [
+                "🐣",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "spring"
+          },
+          {
+            "id": "pump",
+            "say": "pumpkins, orange and ready to pick",
+            "pics": [
+              [
+                "🎃",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "fall"
+          },
+          {
+            "id": "seed",
+            "say": "sprouts, because the snow is gone",
+            "pics": [
+              [
+                "🌱",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "spring"
+          }
+        ]
+      },
+      "ask": "Spring comes after winter. Fall comes before winter. Listen, and choose the season.",
+      "goal": "Chicks and sprouts: spring; rake and pumpkins: fall.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#rake",
+          "to": "#in-fall"
+        },
+        {
+          "do": "drag",
+          "target": "#chick",
+          "to": "#in-spring"
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "to": "#in-fall"
+        },
+        {
+          "do": "drag",
+          "target": "#seed",
+          "to": "#in-spring"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rake",
+          "to": "#in-fall"
+        },
+        {
+          "do": "drag",
+          "target": "#chick",
+          "to": "#in-spring"
+        },
+        {
+          "do": "drag",
+          "target": "#pump",
+          "to": "#in-spring"
+        },
+        {
+          "do": "drag",
+          "target": "#seed",
+          "to": "#in-spring"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Which Season, and Why?",
+        "places": [
+          {
+            "id": "winter",
+            "label": "Winter",
+            "say": "winter",
+            "bg": "snow",
+            "pics": [
+              [
+                "❄️",
+                0,
+                40,
+                50
+              ]
+            ]
+          },
+          {
+            "id": "spring",
+            "label": "Spring",
+            "say": "spring",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌷",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "summer",
+            "label": "Summer",
+            "say": "summer",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                0,
+                36,
+                52
+              ]
+            ]
+          },
+          {
+            "id": "fall",
+            "label": "Fall",
+            "say": "fall",
+            "bg": "field",
+            "pics": [
+              [
+                "🍂",
+                0,
+                44,
+                52
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "fan",
+            "say": "a drink with ice, because it is hot",
+            "pics": [
+              [
+                "🥤",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "summer"
+          },
+          {
+            "id": "coat",
+            "say": "a thick coat, because it snows",
+            "pics": [
+              [
+                "🧥",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "winter"
+          },
+          {
+            "id": "bud",
+            "say": "the very first buds after the snow",
+            "pics": [
+              [
+                "🌱",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "spring"
+          },
+          {
+            "id": "apple",
+            "say": "nuts that squirrels hide for later",
+            "pics": [
+              [
+                "🌰",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "fall"
+          }
+        ]
+      },
+      "ask": "All four seasons! Listen to each reason. Where does it go?",
+      "goal": "Drink: summer; coat: winter; first buds: spring; nuts: fall.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fan",
+          "to": "#in-summer"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-winter"
+        },
+        {
+          "do": "drag",
+          "target": "#bud",
+          "to": "#in-spring"
+        },
+        {
+          "do": "drag",
+          "target": "#apple",
+          "to": "#in-fall"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fan",
+          "to": "#in-summer"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-winter"
+        },
+        {
+          "do": "drag",
+          "target": "#bud",
+          "to": "#in-fall"
+        },
+        {
+          "do": "drag",
+          "target": "#apple",
+          "to": "#in-fall"
+        }
+      ]
+    }
+  ]
+}

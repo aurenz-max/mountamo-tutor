@@ -1,0 +1,608 @@
+{
+ "id": "where-is-the-story",
+ "title": "Where Is the Story?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "LANGUAGE_ARTS",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "the setting is where a part of the story happens",
+  "summary": "The child hears a line of a story and puts it in the place where it happens, and then follows Fox from place to place, which is matching settings to pictures and finding where the setting changes."
+ },
+ "request": {
+  "topic": "Story settings",
+  "grade": "kindergarten",
+  "objective": "Match parts of a story to its setting and tell when the place changes."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Where Is the Story?",
+    "places": [
+     {
+      "id": "woods",
+      "label": "Woods",
+      "say": "the woods",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌲",
+        -40,
+        44,
+        62
+       ],
+       [
+        "🌲",
+        30,
+        44,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "sea",
+      "label": "Sea",
+      "say": "the sea",
+      "bg": "water",
+      "pics": [
+       [
+        "⛵",
+        0,
+        44,
+        58
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "crab",
+      "say": "a crab pinches Fox on the toe",
+      "pics": [
+       [
+        "🦀",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "sea"
+     },
+     {
+      "id": "owl",
+      "say": "an owl looks down from a branch",
+      "pics": [
+       [
+        "🦉",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "woods"
+     },
+     {
+      "id": "whale",
+      "say": "a whale jumps out of the waves",
+      "pics": [
+       [
+        "🐳",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "sea"
+     },
+     {
+      "id": "nut",
+      "say": "Fox finds nuts under the trees",
+      "pics": [
+       [
+        "🌰",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "woods"
+     }
+    ]
+   },
+   "ask": "The setting is where a story happens. Listen to each part. Where is it?",
+   "goal": "Owl and nuts: the woods; crab and whale: the sea.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#crab",
+     "to": "#in-sea"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#in-woods"
+    },
+    {
+     "do": "drag",
+     "target": "#whale",
+     "to": "#in-sea"
+    },
+    {
+     "do": "drag",
+     "target": "#nut",
+     "to": "#in-woods"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#crab",
+     "to": "#in-woods"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#in-woods"
+    },
+    {
+     "do": "drag",
+     "target": "#whale",
+     "to": "#in-sea"
+    },
+    {
+     "do": "drag",
+     "target": "#nut",
+     "to": "#in-woods"
+    }
+   ],
+   "scene": {
+    "places": [
+     "the woods",
+     "the sea"
+    ],
+    "cards": [
+     "a crab pinches Fox on the toe: not placed yet",
+     "an owl looks down from a branch: not placed yet",
+     "a whale jumps out of the waves: not placed yet",
+     "Fox finds nuts under the trees: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the woods",
+     "the sea"
+    ],
+    "cards": [
+     "a crab pinches Fox on the toe: in the sea",
+     "an owl looks down from a branch: in the woods",
+     "a whale jumps out of the waves: in the sea",
+     "Fox finds nuts under the trees: in the woods"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the woods",
+     "the sea"
+    ],
+    "cards": [
+     "a crab pinches Fox on the toe: in the woods",
+     "an owl looks down from a branch: in the woods",
+     "a whale jumps out of the waves: in the sea",
+     "Fox finds nuts under the trees: in the woods"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Where Is the Story?",
+    "places": [
+     {
+      "id": "castle",
+      "label": "Castle",
+      "say": "a castle",
+      "bg": "grass",
+      "pics": [
+       [
+        "🏰",
+        0,
+        44,
+        74
+       ]
+      ]
+     },
+     {
+      "id": "farm",
+      "label": "Farm",
+      "say": "a farm",
+      "bg": "field",
+      "pics": [
+       [
+        "🚜",
+        0,
+        46,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "space",
+      "label": "Space",
+      "say": "up in space",
+      "bg": "night",
+      "pics": [
+       [
+        "🚀",
+        0,
+        46,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "hen",
+      "say": "the hen sits on her eggs",
+      "pics": [
+       [
+        "🐔",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "farm"
+     },
+     {
+      "id": "star",
+      "say": "Bear floats past the stars",
+      "pics": [
+       [
+        "🐻",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "space"
+     },
+     {
+      "id": "knight",
+      "say": "the king opens the great gate",
+      "pics": [
+       [
+        "🛡️",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "castle"
+     },
+     {
+      "id": "pig",
+      "say": "the pigs eat their corn",
+      "pics": [
+       [
+        "🌽",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "farm"
+     },
+     {
+      "id": "moon",
+      "say": "Bear lands on the moon",
+      "pics": [
+       [
+        "🌙",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "space"
+     }
+    ]
+   },
+   "ask": "Three stories, three settings. Where does each part happen?",
+   "goal": "Hen and pigs: farm; stars and moon: space; king: castle.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hen",
+     "to": "#in-farm"
+    },
+    {
+     "do": "drag",
+     "target": "#star",
+     "to": "#in-space"
+    },
+    {
+     "do": "drag",
+     "target": "#knight",
+     "to": "#in-castle"
+    },
+    {
+     "do": "drag",
+     "target": "#pig",
+     "to": "#in-farm"
+    },
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#in-space"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hen",
+     "to": "#in-farm"
+    },
+    {
+     "do": "drag",
+     "target": "#star",
+     "to": "#in-space"
+    },
+    {
+     "do": "drag",
+     "target": "#knight",
+     "to": "#in-castle"
+    },
+    {
+     "do": "drag",
+     "target": "#pig",
+     "to": "#in-farm"
+    },
+    {
+     "do": "drag",
+     "target": "#moon",
+     "to": "#in-castle"
+    }
+   ],
+   "scene": {
+    "places": [
+     "a castle",
+     "a farm",
+     "up in space"
+    ],
+    "cards": [
+     "the hen sits on her eggs: not placed yet",
+     "Bear floats past the stars: not placed yet",
+     "the king opens the great gate: not placed yet",
+     "the pigs eat their corn: not placed yet",
+     "Bear lands on the moon: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "a castle",
+     "a farm",
+     "up in space"
+    ],
+    "cards": [
+     "the hen sits on her eggs: in a farm",
+     "Bear floats past the stars: in up in space",
+     "the king opens the great gate: in a castle",
+     "the pigs eat their corn: in a farm",
+     "Bear lands on the moon: in up in space"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "a castle",
+     "a farm",
+     "up in space"
+    ],
+    "cards": [
+     "the hen sits on her eggs: in a farm",
+     "Bear floats past the stars: in up in space",
+     "the king opens the great gate: in a castle",
+     "the pigs eat their corn: in a farm",
+     "Bear lands on the moon: in a castle"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Where Is the Story?",
+    "places": [
+     {
+      "id": "home",
+      "label": "Home",
+      "say": "Fox at home",
+      "bg": "grass",
+      "pics": [
+       [
+        "🏠",
+        0,
+        44,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "woods",
+      "label": "Woods",
+      "say": "the woods",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌲",
+        -40,
+        44,
+        62
+       ],
+       [
+        "🌲",
+        30,
+        44,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "sea",
+      "label": "Sea",
+      "say": "the sea",
+      "bg": "water",
+      "pics": [
+       [
+        "⛵",
+        0,
+        44,
+        58
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "soup",
+      "say": "Fox cooks soup in his kitchen",
+      "pics": [
+       [
+        "🍲",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "home"
+     },
+     {
+      "id": "path",
+      "say": "Fox walks past the tall trees",
+      "pics": [
+       [
+        "🦊",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "woods"
+     },
+     {
+      "id": "dig",
+      "say": "Fox digs in the wet sand",
+      "pics": [
+       [
+        "🪣",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "sea"
+     },
+     {
+      "id": "bed",
+      "say": "Fox is back in his own bed",
+      "pics": [
+       [
+        "🛏️",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "home"
+     }
+    ]
+   },
+   "ask": "Fox goes on a trip and comes back. Follow him! Where is he each time?",
+   "goal": "Soup and bed: home; tall trees: woods; wet sand: sea.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#soup",
+     "to": "#in-home"
+    },
+    {
+     "do": "drag",
+     "target": "#path",
+     "to": "#in-woods"
+    },
+    {
+     "do": "drag",
+     "target": "#dig",
+     "to": "#in-sea"
+    },
+    {
+     "do": "drag",
+     "target": "#bed",
+     "to": "#in-home"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#soup",
+     "to": "#in-home"
+    },
+    {
+     "do": "drag",
+     "target": "#path",
+     "to": "#in-woods"
+    },
+    {
+     "do": "drag",
+     "target": "#dig",
+     "to": "#in-sea"
+    },
+    {
+     "do": "drag",
+     "target": "#bed",
+     "to": "#in-sea"
+    }
+   ],
+   "scene": {
+    "places": [
+     "Fox at home",
+     "the woods",
+     "the sea"
+    ],
+    "cards": [
+     "Fox cooks soup in his kitchen: not placed yet",
+     "Fox walks past the tall trees: not placed yet",
+     "Fox digs in the wet sand: not placed yet",
+     "Fox is back in his own bed: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "Fox at home",
+     "the woods",
+     "the sea"
+    ],
+    "cards": [
+     "Fox cooks soup in his kitchen: in Fox at home",
+     "Fox walks past the tall trees: in the woods",
+     "Fox digs in the wet sand: in the sea",
+     "Fox is back in his own bed: in Fox at home"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "Fox at home",
+     "the woods",
+     "the sea"
+    ],
+    "cards": [
+     "Fox cooks soup in his kitchen: in Fox at home",
+     "Fox walks past the tall trees: in the woods",
+     "Fox digs in the wet sand: in the sea",
+     "Fox is back in his own bed: in the sea"
+    ]
+   }
+  }
+ ]
+}

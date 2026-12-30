@@ -1,0 +1,557 @@
+{
+ "id": "what-comes-of-it",
+ "title": "What Comes of It?",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "what we do makes something happen for us and others",
+  "summary": "The child hears what happened next and puts it with the action it came from (sharing or grabbing, leaving toys out or putting them away), which is connecting actions to consequences in real life."
+ },
+ "request": {
+  "topic": "Actions and consequences",
+  "grade": "kindergarten",
+  "objective": "Connect an action to what comes of it."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "What Comes of It?",
+    "places": [
+     {
+      "id": "share",
+      "label": "Share",
+      "say": "you share the blocks",
+      "pics": [
+       [
+        "🤝",
+        0,
+        46,
+        56
+       ]
+      ]
+     },
+     {
+      "id": "grab",
+      "label": "Grab",
+      "say": "you grab the blocks",
+      "pics": [
+       [
+        "🧱",
+        0,
+        46,
+        54
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "sad",
+      "say": "your friend is sad and walks off",
+      "pics": [
+       [
+        "😢",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "grab"
+     },
+     {
+      "id": "tower",
+      "say": "you build a tower together",
+      "pics": [
+       [
+        "🏰",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "share"
+     },
+     {
+      "id": "smile",
+      "say": "your friend says thank you",
+      "pics": [
+       [
+        "😊",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "share"
+     },
+     {
+      "id": "stop",
+      "say": "a teacher has to stop the fight",
+      "pics": [
+       [
+        "✋",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "grab"
+     }
+    ]
+   },
+   "ask": "You can share the blocks or grab them. What comes of each one?",
+   "goal": "Tower and thank you: share; sad friend and the fight: grab.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sad",
+     "to": "#in-grab"
+    },
+    {
+     "do": "drag",
+     "target": "#tower",
+     "to": "#in-share"
+    },
+    {
+     "do": "drag",
+     "target": "#smile",
+     "to": "#in-share"
+    },
+    {
+     "do": "drag",
+     "target": "#stop",
+     "to": "#in-grab"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sad",
+     "to": "#in-grab"
+    },
+    {
+     "do": "drag",
+     "target": "#tower",
+     "to": "#in-share"
+    },
+    {
+     "do": "drag",
+     "target": "#smile",
+     "to": "#in-share"
+    },
+    {
+     "do": "drag",
+     "target": "#stop",
+     "to": "#in-share"
+    }
+   ],
+   "scene": {
+    "places": [
+     "you share the blocks",
+     "you grab the blocks"
+    ],
+    "cards": [
+     "your friend is sad and walks off: not placed yet",
+     "you build a tower together: not placed yet",
+     "your friend says thank you: not placed yet",
+     "a teacher has to stop the fight: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "you share the blocks",
+     "you grab the blocks"
+    ],
+    "cards": [
+     "your friend is sad and walks off: in you grab the blocks",
+     "you build a tower together: in you share the blocks",
+     "your friend says thank you: in you share the blocks",
+     "a teacher has to stop the fight: in you grab the blocks"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "you share the blocks",
+     "you grab the blocks"
+    ],
+    "cards": [
+     "your friend is sad and walks off: in you grab the blocks",
+     "you build a tower together: in you share the blocks",
+     "your friend says thank you: in you share the blocks",
+     "a teacher has to stop the fight: in you share the blocks"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "What Comes of It?",
+    "places": [
+     {
+      "id": "away",
+      "label": "Put away",
+      "say": "you put your toys away",
+      "pics": [
+       [
+        "📦",
+        0,
+        46,
+        56
+       ]
+      ]
+     },
+     {
+      "id": "out",
+      "label": "Leave out",
+      "say": "you leave toys on the floor",
+      "bg": "room",
+      "pics": [
+       [
+        "🚗",
+        -30,
+        60,
+        38
+       ],
+       [
+        "🧩",
+        28,
+        58,
+        38
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "trip",
+      "say": "someone trips and gets hurt",
+      "pics": [
+       [
+        "🩹",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "out"
+     },
+     {
+      "id": "fast",
+      "say": "the floor is easy to sweep",
+      "pics": [
+       [
+        "🧹",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "away"
+     },
+     {
+      "id": "step",
+      "say": "someone steps on the toy car",
+      "bg": "room",
+      "pics": [
+       [
+        "🚗",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "out"
+     },
+     {
+      "id": "run",
+      "say": "there is room to dance",
+      "bg": "room",
+      "pics": [
+       [
+        "🥁",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "away"
+     }
+    ]
+   },
+   "ask": "Toys away, or toys all over the floor? What happens next?",
+   "goal": "Trip and broken car: left out; easy to sweep and room to dance: put away.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#trip",
+     "to": "#in-out"
+    },
+    {
+     "do": "drag",
+     "target": "#fast",
+     "to": "#in-away"
+    },
+    {
+     "do": "drag",
+     "target": "#step",
+     "to": "#in-out"
+    },
+    {
+     "do": "drag",
+     "target": "#run",
+     "to": "#in-away"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#trip",
+     "to": "#in-away"
+    },
+    {
+     "do": "drag",
+     "target": "#fast",
+     "to": "#in-away"
+    },
+    {
+     "do": "drag",
+     "target": "#step",
+     "to": "#in-out"
+    },
+    {
+     "do": "drag",
+     "target": "#run",
+     "to": "#in-away"
+    }
+   ],
+   "scene": {
+    "places": [
+     "you put your toys away",
+     "you leave toys on the floor"
+    ],
+    "cards": [
+     "someone trips and gets hurt: not placed yet",
+     "the floor is easy to sweep: not placed yet",
+     "someone steps on the toy car: not placed yet",
+     "there is room to dance: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "you put your toys away",
+     "you leave toys on the floor"
+    ],
+    "cards": [
+     "someone trips and gets hurt: in you leave toys on the floor",
+     "the floor is easy to sweep: in you put your toys away",
+     "someone steps on the toy car: in you leave toys on the floor",
+     "there is room to dance: in you put your toys away"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "you put your toys away",
+     "you leave toys on the floor"
+    ],
+    "cards": [
+     "someone trips and gets hurt: in you put your toys away",
+     "the floor is easy to sweep: in you put your toys away",
+     "someone steps on the toy car: in you leave toys on the floor",
+     "there is room to dance: in you put your toys away"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "What Comes of It?",
+    "places": [
+     {
+      "id": "water",
+      "label": "Water plants",
+      "say": "you water the plants",
+      "pics": [
+       [
+        "🚿",
+        0,
+        46,
+        56
+       ]
+      ]
+     },
+     {
+      "id": "late",
+      "label": "Stay up late",
+      "say": "you stay up very late",
+      "bg": "night",
+      "pics": [
+       [
+        "🌙",
+        0,
+        42,
+        48
+       ]
+      ]
+     },
+     {
+      "id": "help",
+      "label": "Help",
+      "say": "you help set the table",
+      "pics": [
+       [
+        "🍽️",
+        0,
+        46,
+        58
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "yawn",
+      "say": "you yawn all morning",
+      "pics": [
+       [
+        "😴",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "late"
+     },
+     {
+      "id": "grow",
+      "say": "the flowers grow tall",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌻",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "water"
+     },
+     {
+      "id": "eat",
+      "say": "dinner is ready sooner",
+      "pics": [
+       [
+        "🍲",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "help"
+     },
+     {
+      "id": "cross",
+      "say": "you feel tired and cross",
+      "pics": [
+       [
+        "😠",
+        52,
+        46,
+        56
+       ]
+      ],
+      "fits": "late"
+     }
+    ]
+   },
+   "ask": "Three things a child can do. What comes of each one?",
+   "goal": "Flowers: water; yawning and cross: up late; dinner sooner: help.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#yawn",
+     "to": "#in-late"
+    },
+    {
+     "do": "drag",
+     "target": "#grow",
+     "to": "#in-water"
+    },
+    {
+     "do": "drag",
+     "target": "#eat",
+     "to": "#in-help"
+    },
+    {
+     "do": "drag",
+     "target": "#cross",
+     "to": "#in-late"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#yawn",
+     "to": "#in-late"
+    },
+    {
+     "do": "drag",
+     "target": "#grow",
+     "to": "#in-water"
+    },
+    {
+     "do": "drag",
+     "target": "#eat",
+     "to": "#in-water"
+    },
+    {
+     "do": "drag",
+     "target": "#cross",
+     "to": "#in-late"
+    }
+   ],
+   "scene": {
+    "places": [
+     "you water the plants",
+     "you stay up very late",
+     "you help set the table"
+    ],
+    "cards": [
+     "you yawn all morning: not placed yet",
+     "the flowers grow tall: not placed yet",
+     "dinner is ready sooner: not placed yet",
+     "you feel tired and cross: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "you water the plants",
+     "you stay up very late",
+     "you help set the table"
+    ],
+    "cards": [
+     "you yawn all morning: in you stay up very late",
+     "the flowers grow tall: in you water the plants",
+     "dinner is ready sooner: in you help set the table",
+     "you feel tired and cross: in you stay up very late"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "you water the plants",
+     "you stay up very late",
+     "you help set the table"
+    ],
+    "cards": [
+     "you yawn all morning: in you stay up very late",
+     "the flowers grow tall: in you water the plants",
+     "dinner is ready sooner: in you water the plants",
+     "you feel tired and cross: in you stay up very late"
+    ]
+   }
+  }
+ ]
+}
