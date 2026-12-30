@@ -1,0 +1,579 @@
+{
+  "id": "safe-or-not-safe",
+  "title": "Safe or Not Safe",
+  "request": {
+    "topic": "Safe and unsafe choices",
+    "grade": "kindergarten",
+    "objective": "Sort safe and unsafe behaviors at home, at school and in the community."
+  },
+  "from": "k-audit 2026-12-30, night build (SS001-01-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: ask if someone could get hurt.",
+    "A child must look at what is done, not at the thing.",
+    "One setting a problem: home, school, around town.",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "some choices can hurt someone",
+    "summary": "The child sorts little pictures of what children do at home, at school and around town (sitting on a chair or standing on a table, climbing on a roof, wearing a bike helmet) into safe and not safe, which shows telling safe from unsafe behavior."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Safe or Not Safe",
+        "places": [
+          {
+            "id": "safe",
+            "label": "Safe",
+            "say": "safe",
+            "bg": "grass",
+            "pics": [
+              [
+                "👍",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "unsafe",
+            "label": "Not safe",
+            "say": "not safe",
+            "bg": "street",
+            "pics": [
+              [
+                "🚧",
+                0,
+                46,
+                70
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "knife",
+            "say": "reaching for a sharp knife",
+            "bg": "room",
+            "pics": [
+              [
+                ":child-reaching",
+                36,
+                44,
+                58
+              ],
+              [
+                "🔪",
+                82,
+                34,
+                38
+              ]
+            ],
+            "fits": "unsafe"
+          },
+          {
+            "id": "wash",
+            "say": "washing hands with soap",
+            "bg": "room",
+            "pics": [
+              [
+                "👧🏾",
+                30,
+                44,
+                58
+              ],
+              [
+                "🧼",
+                76,
+                50,
+                38
+              ]
+            ],
+            "fits": "safe"
+          },
+          {
+            "id": "fire",
+            "say": "sitting much too close to a fire",
+            "bg": "grass",
+            "pics": [
+              [
+                ":girl-sitting",
+                30,
+                50,
+                52
+              ],
+              [
+                "🔥",
+                74,
+                50,
+                48
+              ]
+            ],
+            "fits": "unsafe"
+          },
+          {
+            "id": "bears",
+            "say": "putting the toys away in a basket",
+            "bg": "room",
+            "pics": [
+              [
+                ":child-standing",
+                24,
+                44,
+                58
+              ],
+              [
+                "🧸",
+                62,
+                28,
+                28
+              ],
+              [
+                "🧺",
+                74,
+                56,
+                48
+              ]
+            ],
+            "fits": "safe"
+          }
+        ]
+      },
+      "ask": "Look at what each child is doing. Could someone get hurt? Sort safe and not safe.",
+      "goal": "Washing hands and putting toys away are safe; the knife and the fire are not.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#knife",
+          "to": "#in-unsafe"
+        },
+        {
+          "do": "drag",
+          "target": "#wash",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-unsafe"
+        },
+        {
+          "do": "drag",
+          "target": "#bears",
+          "to": "#in-safe"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#knife",
+          "to": "#in-unsafe"
+        },
+        {
+          "do": "drag",
+          "target": "#wash",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#bears",
+          "to": "#in-safe"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Safe or Not Safe",
+        "places": [
+          {
+            "id": "safe",
+            "label": "Safe",
+            "say": "safe",
+            "bg": "grass",
+            "pics": [
+              [
+                "👍",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "unsafe",
+            "label": "Not safe",
+            "say": "not safe",
+            "bg": "street",
+            "pics": [
+              [
+                "🚧",
+                0,
+                46,
+                70
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "sit",
+            "say": "sitting on a chair",
+            "bg": "room",
+            "pics": [
+              [
+                ":child-on-chair",
+                52,
+                42,
+                54
+              ]
+            ],
+            "fits": "safe"
+          },
+          {
+            "id": "stand",
+            "say": "standing up on a table",
+            "bg": "room",
+            "pics": [
+              [
+                ":picnic-table",
+                52,
+                64,
+                54
+              ],
+              [
+                ":child-cheering",
+                52,
+                30,
+                44
+              ]
+            ],
+            "fits": "unsafe"
+          },
+          {
+            "id": "walk",
+            "say": "walking inside",
+            "bg": "room",
+            "pics": [
+              [
+                ":girl-walking",
+                52,
+                42,
+                52
+              ]
+            ],
+            "fits": "safe"
+          },
+          {
+            "id": "throw",
+            "say": "throwing a hard block at someone",
+            "bg": "room",
+            "pics": [
+              [
+                ":child-throwing",
+                26,
+                44,
+                50
+              ],
+              [
+                ":block",
+                57,
+                26,
+                18
+              ],
+              [
+                ":girl-standing",
+                84,
+                46,
+                50
+              ]
+            ],
+            "fits": "unsafe"
+          },
+          {
+            "id": "read",
+            "say": "reading a book",
+            "bg": "room",
+            "pics": [
+              [
+                ":boy-with-book",
+                52,
+                42,
+                52
+              ]
+            ],
+            "fits": "safe"
+          }
+        ]
+      },
+      "ask": "Now we are at school. Sort what is safe and what is not safe.",
+      "goal": "Sitting, walking and reading are safe; standing on a table and throwing a block are not.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sit",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#stand",
+          "to": "#in-unsafe"
+        },
+        {
+          "do": "drag",
+          "target": "#walk",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#throw",
+          "to": "#in-unsafe"
+        },
+        {
+          "do": "drag",
+          "target": "#read",
+          "to": "#in-safe"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sit",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#stand",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#walk",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#throw",
+          "to": "#in-unsafe"
+        },
+        {
+          "do": "drag",
+          "target": "#read",
+          "to": "#in-safe"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Safe or Not Safe",
+        "places": [
+          {
+            "id": "safe",
+            "label": "Safe",
+            "say": "safe",
+            "bg": "grass",
+            "pics": [
+              [
+                "👍",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "unsafe",
+            "label": "Not safe",
+            "say": "not safe",
+            "bg": "street",
+            "pics": [
+              [
+                "🚧",
+                0,
+                46,
+                70
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "roof",
+            "say": "climbing up on a roof",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏠",
+                52,
+                60,
+                46
+              ],
+              [
+                ":child-cheering",
+                58,
+                25,
+                30
+              ]
+            ],
+            "fits": "unsafe"
+          },
+          {
+            "id": "helmet",
+            "say": "wearing a helmet to ride a bike",
+            "bg": "grass",
+            "pics": [
+              [
+                ":sam-helmet",
+                34,
+                64,
+                84
+              ],
+              [
+                "🚲",
+                80,
+                56,
+                40
+              ]
+            ],
+            "fits": "safe"
+          },
+          {
+            "id": "ball",
+            "say": "running into the road after a ball",
+            "bg": "street",
+            "pics": [
+              [
+                "🏃",
+                28,
+                46,
+                50
+              ],
+              [
+                "⚽",
+                54,
+                70,
+                18
+              ],
+              [
+                "🚗",
+                82,
+                52,
+                40
+              ]
+            ],
+            "fits": "unsafe"
+          },
+          {
+            "id": "kite",
+            "say": "flying a kite in a field",
+            "bg": "grass",
+            "pics": [
+              [
+                ":child-kite",
+                34,
+                46,
+                46
+              ],
+              [
+                "🪁",
+                80,
+                28,
+                36
+              ]
+            ],
+            "fits": "safe"
+          },
+          {
+            "id": "vest",
+            "say": "getting a life jacket for the boat ride",
+            "bg": "sand",
+            "pics": [
+              [
+                ":boy-standing",
+                28,
+                44,
+                58
+              ],
+              [
+                ":life-jacket",
+                74,
+                46,
+                46
+              ]
+            ],
+            "fits": "safe"
+          }
+        ]
+      },
+      "ask": "We are out in town. Sort what is safe and what is not safe.",
+      "goal": "The helmet, the kite and the life jacket are safe; the roof and the road are not.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#roof",
+          "to": "#in-unsafe"
+        },
+        {
+          "do": "drag",
+          "target": "#helmet",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#in-unsafe"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#vest",
+          "to": "#in-safe"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#roof",
+          "to": "#in-unsafe"
+        },
+        {
+          "do": "drag",
+          "target": "#helmet",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-safe"
+        },
+        {
+          "do": "drag",
+          "target": "#vest",
+          "to": "#in-safe"
+        }
+      ]
+    }
+  ]
+}

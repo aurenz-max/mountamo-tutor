@@ -1,0 +1,550 @@
+{
+  "id": "hot-warm-cold",
+  "title": "Hot, Warm, Cold",
+  "request": {
+    "topic": "Temperature words",
+    "grade": "kindergarten",
+    "objective": "Sort pictures into hot, warm and cold."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-06-B)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: warm is the middle, nice to touch.",
+    "Hot and cold first, then warm joins.",
+    "Things that could be either are said in words (a warm bath, warm hands in a glove).",
+    "Program shared with the other scene sorts (qa/canvas/programs/scene-sort.tsx)."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "warm is between hot and cold",
+    "summary": "The child sorts real things by how they would feel, hot (fire, a pan on the stove), warm (a bath, a fluffy chick in your hands) or cold (ice, a snowman), which shows sorting by temperature with hot, warm and cold."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Hot, Warm, Cold",
+        "places": [
+          {
+            "id": "hot",
+            "label": "Hot",
+            "say": "hot",
+            "pics": [
+              [
+                "🥵",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cold",
+            "label": "Cold",
+            "say": "cold",
+            "pics": [
+              [
+                "🥶",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "fire",
+            "say": "a fire",
+            "pics": [
+              [
+                "🔥",
+                52,
+                44,
+                60
+              ]
+            ],
+            "fits": "hot"
+          },
+          {
+            "id": "ice",
+            "say": "an ice cube",
+            "pics": [
+              [
+                "🧊",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "snow",
+            "say": "a snowman",
+            "pics": [
+              [
+                "⛄",
+                52,
+                42,
+                64
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "stove",
+            "say": "an egg cooking over the fire",
+            "pics": [
+              [
+                "🍳",
+                52,
+                32,
+                52
+              ],
+              [
+                "🔥",
+                52,
+                68,
+                28
+              ]
+            ],
+            "fits": "hot"
+          }
+        ]
+      },
+      "ask": "How would it feel? Sort hot and cold.",
+      "goal": "The fire and the pan are hot; the ice and the snowman are cold.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#snow",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#stove",
+          "to": "#in-hot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#snow",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#stove",
+          "to": "#in-cold"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Hot, Warm, Cold",
+        "places": [
+          {
+            "id": "hot",
+            "label": "Hot",
+            "say": "hot",
+            "pics": [
+              [
+                "🥵",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "warm",
+            "label": "Warm",
+            "say": "warm",
+            "pics": [
+              [
+                "😊",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cold",
+            "label": "Cold",
+            "say": "cold",
+            "pics": [
+              [
+                "🥶",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "bath",
+            "say": "bath water that feels just right",
+            "pics": [
+              [
+                "🛁",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "warm"
+          },
+          {
+            "id": "cream",
+            "say": "ice cream",
+            "pics": [
+              [
+                "🍦",
+                52,
+                44,
+                60
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "volcano",
+            "say": "a volcano",
+            "pics": [
+              [
+                "🌋",
+                52,
+                44,
+                70
+              ]
+            ],
+            "fits": "hot"
+          },
+          {
+            "id": "chick",
+            "say": "a fluffy chick in your hands",
+            "pics": [
+              [
+                ":open-hands",
+                52,
+                60,
+                56
+              ],
+              [
+                "🐥",
+                52,
+                34,
+                40
+              ]
+            ],
+            "fits": "warm"
+          },
+          {
+            "id": "candle",
+            "say": "a candle flame",
+            "pics": [
+              [
+                "🕯️",
+                52,
+                44,
+                60
+              ]
+            ],
+            "fits": "hot"
+          }
+        ]
+      },
+      "ask": "Warm is in the middle: not hot, not cold. Sort these.",
+      "goal": "The bath and the chick are warm, the ice cream is cold, the volcano and the candle are hot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#in-warm"
+        },
+        {
+          "do": "drag",
+          "target": "#cream",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#volcano",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#chick",
+          "to": "#in-warm"
+        },
+        {
+          "do": "drag",
+          "target": "#candle",
+          "to": "#in-hot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#cream",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#volcano",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#chick",
+          "to": "#in-warm"
+        },
+        {
+          "do": "drag",
+          "target": "#candle",
+          "to": "#in-hot"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Hot, Warm, Cold",
+        "places": [
+          {
+            "id": "hot",
+            "label": "Hot",
+            "say": "hot",
+            "pics": [
+              [
+                "🥵",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "warm",
+            "label": "Warm",
+            "say": "warm",
+            "pics": [
+              [
+                "😊",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cold",
+            "label": "Cold",
+            "say": "cold",
+            "pics": [
+              [
+                "🥶",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "fridge",
+            "say": "milk with ice in it",
+            "pics": [
+              [
+                "🥛",
+                40,
+                44,
+                56
+              ],
+              [
+                "🧊",
+                80,
+                54,
+                32
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "bottle",
+            "say": "a baby's bottle, heated just a bit",
+            "pics": [
+              [
+                "🍼",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "warm"
+          },
+          {
+            "id": "soup",
+            "say": "soup boiling over the fire",
+            "pics": [
+              [
+                "🍲",
+                52,
+                34,
+                50
+              ],
+              [
+                "🔥",
+                52,
+                68,
+                28
+              ]
+            ],
+            "fits": "hot"
+          },
+          {
+            "id": "mitten",
+            "say": "your hand in a glove",
+            "pics": [
+              [
+                "🧤",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "warm"
+          },
+          {
+            "id": "sled",
+            "say": "the snow under a sled",
+            "bg": "snow",
+            "pics": [
+              [
+                "🛷",
+                52,
+                50,
+                58
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "pizza",
+            "say": "a pizza right out of the oven",
+            "pics": [
+              [
+                "🍕",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "hot"
+          }
+        ]
+      },
+      "ask": "Think of touching each one. Hot, warm or cold?",
+      "goal": "Milk and snow are cold, the bottle and the glove are warm, the soup and the pizza are hot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fridge",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#bottle",
+          "to": "#in-warm"
+        },
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-hot",
+          "shot": "half"
+        },
+        {
+          "do": "drag",
+          "target": "#mitten",
+          "to": "#in-warm"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-hot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fridge",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#bottle",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#mitten",
+          "to": "#in-warm"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-hot"
+        }
+      ]
+    }
+  ]
+}
