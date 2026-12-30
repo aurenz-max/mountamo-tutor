@@ -2,14 +2,13 @@
 import { circle, rect, round } from '../../kit/solids.mjs';
 import { paint } from '../../kit/materials.mjs';
 import { mesh, turned } from '../../kit/shapes.mjs';
-import { Laid, ellipse } from '../../kit/laid.mjs';
+import { Laid } from '../../kit/laid.mjs';
 
 export const view = { from: [-3, 4.6, 12.5], to: [0, 1.3, 0], fov: 23, size: 1000 };
-const felt = paint('#dcd8cc', 0.04), roof = paint('#e6e2d6', 0.04), rope = paint('#8c6a3c', 0.08), blue = paint('#1b5fae', 0.15), gold = paint('#e0a92f', 0.2), red = paint('#b5331f', 0.35), grass = paint('#5b9142', 0.03);
+const felt = paint('#dcd8cc', 0.04), roof = paint('#e6e2d6', 0.04), rope = paint('#8c6a3c', 0.08), blue = paint('#1b5fae', 0.15), gold = paint('#e0a92f', 0.2), red = paint('#b5331f', 0.35);
 
 export function build() {
   const m = new Laid(), R = 2.05, T = 1.5, all = (n, r, y) => Array.from({ length: n + 1 }, (_, i) => { const a = (i / n) * 2 * Math.PI; return [r * Math.cos(a), typeof y === 'function' ? y(i) : y, r * Math.sin(a)]; });
-  m.part('grass', () => m.ext({ pts: ellipse(0, -0.1, 2.95, 2.6, 80), axis: 'y', from: -0.14, to: 0, bevel: 0.05, mat: grass, crease: 60 }));
   m.part('wall', () => { turned(m, [[R + 0.03, 0], [R + 0.02, 0.3], [R, 0.9], [R, T + 0.06]], { n: 96, mat: felt, tag: 'wall' }); });
   m.part('ropes', () => { for (const y of [0.4, 0.95]) m.hose({ pts: all(80, R + 0.035, y).filter(p => p[2] > 0.1), r: 0.028, mat: rope }); });
   m.part('band', () => { turned(m, [[R + 0.03, 1.2], [R + 0.05, 1.21], [R + 0.05, 1.49], [R + 0.03, 1.5]], { n: 96, mat: blue, tag: 'band' }); m.hose({ pts: all(144, R + 0.07, (i) => 1.35 + 0.075 * (i % 2 ? 1 : -1)).filter(p => p[2] > 0.1), r: 0.02, mat: gold }); });

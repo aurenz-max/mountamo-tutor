@@ -1,0 +1,586 @@
+{
+  "id": "three-ways-to-live",
+  "title": "Three Ways to Live",
+  "request": {
+    "topic": "Traditional homes, food and clothes",
+    "grade": "kindergarten",
+    "objective": "Tell which traditional homes, foods and clothes belong to the way people live in three cultures."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS005-01-D)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a traditional home, food or dress fits how a family lives.",
+    "Two families, then two others, then all three.",
+    "Each country says how its families live, and each card says what the thing is like."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "traditions that fit how people live",
+    "summary": "The child hears how some families live in Mongolia (moving with their herds), Thailand (by the river) and Mexico (hot, dry land where corn grows), then places traditional homes, food and clothes with the family each fits, which shows describing homes, foods and clothing of three cultures."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Three Ways to Live",
+        "places": [
+          {
+            "id": "mongolia",
+            "label": "Mongolia",
+            "say": "families who move with their herds",
+            "bg": "grass",
+            "pics": [
+              [
+                "🐎",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "thailand",
+            "label": "Thailand",
+            "say": "families who live by the river",
+            "bg": "water",
+            "pics": [
+              [
+                ":canoe",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "yurt",
+            "say": "a round tent home that folds up",
+            "pics": [
+              [
+                ":yurt",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "mongolia"
+          },
+          {
+            "id": "hat",
+            "say": "a wide hat for rowing in the sun",
+            "pics": [
+              [
+                ":hat",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "thailand"
+          },
+          {
+            "id": "milk",
+            "say": "milk from the goats they travel with",
+            "pics": [
+              [
+                "🐐",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "mongolia"
+          },
+          {
+            "id": "stilt",
+            "say": "a home up on legs above the water",
+            "pics": [
+              [
+                ":stilt-house",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "thailand"
+          },
+          {
+            "id": "fish",
+            "say": "fish caught right by the house",
+            "pics": [
+              [
+                "🐟",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "thailand"
+          },
+          {
+            "id": "coat",
+            "say": "a long coat for riding in cold wind",
+            "pics": [
+              [
+                "🧥",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "mongolia"
+          }
+        ]
+      },
+      "ask": "Tap each country to hear how some families live there. What fits each family?",
+      "goal": "Round tent, coat and goat milk: Mongolia; house on legs, wide hat and fish: Thailand.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yurt",
+          "to": "#in-mongolia"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#in-mongolia"
+        },
+        {
+          "do": "drag",
+          "target": "#stilt",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#fish",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-mongolia"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yurt",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#in-mongolia"
+        },
+        {
+          "do": "drag",
+          "target": "#stilt",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#fish",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-mongolia"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Three Ways to Live",
+        "places": [
+          {
+            "id": "mexico",
+            "label": "Mexico",
+            "say": "families on hot dry land that grows corn",
+            "bg": "sand",
+            "pics": [
+              [
+                "🌽",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "mongolia",
+            "label": "Mongolia",
+            "say": "families who move with their herds",
+            "bg": "grass",
+            "pics": [
+              [
+                "🐎",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "adobe",
+            "say": "a cool home of sun-baked mud",
+            "pics": [
+              [
+                ":adobe-house",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "mexico"
+          },
+          {
+            "id": "coat",
+            "say": "a long coat for riding in cold wind",
+            "pics": [
+              [
+                "🧥",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "mongolia"
+          },
+          {
+            "id": "taco",
+            "say": "corn flatbread filled with beans",
+            "pics": [
+              [
+                "🌮",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "mexico"
+          },
+          {
+            "id": "yurt",
+            "say": "a round tent home that folds up",
+            "pics": [
+              [
+                ":yurt",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "mongolia"
+          },
+          {
+            "id": "poncho",
+            "say": "a striped wrap for the corn harvest",
+            "pics": [
+              [
+                ":poncho",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mexico"
+          },
+          {
+            "id": "cheese",
+            "say": "cheese made from the herd's milk",
+            "pics": [
+              [
+                "🧀",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "mongolia"
+          }
+        ]
+      },
+      "ask": "Tap each country and listen. Which home, food and clothes fit each family?",
+      "goal": "Mud home, striped wrap and corn flatbread: Mexico; folding home, coat and cheese: Mongolia.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#adobe",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-mongolia"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#yurt",
+          "to": "#in-mongolia"
+        },
+        {
+          "do": "drag",
+          "target": "#poncho",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#cheese",
+          "to": "#in-mongolia"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#adobe",
+          "to": "#in-mongolia"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-mongolia"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#yurt",
+          "to": "#in-mongolia"
+        },
+        {
+          "do": "drag",
+          "target": "#poncho",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#cheese",
+          "to": "#in-mongolia"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Three Ways to Live",
+        "places": [
+          {
+            "id": "mexico",
+            "label": "Mexico",
+            "say": "families on hot dry land that grows corn",
+            "bg": "sand",
+            "pics": [
+              [
+                "🌽",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "mongolia",
+            "label": "Mongolia",
+            "say": "families who move with their herds",
+            "bg": "grass",
+            "pics": [
+              [
+                "🐎",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "thailand",
+            "label": "Thailand",
+            "say": "families who live by the river",
+            "bg": "water",
+            "pics": [
+              [
+                ":canoe",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "hat",
+            "say": "a wide hat for rowing in the sun",
+            "pics": [
+              [
+                ":hat",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "thailand"
+          },
+          {
+            "id": "taco",
+            "say": "corn flatbread filled with beans",
+            "pics": [
+              [
+                "🌮",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "mexico"
+          },
+          {
+            "id": "coat",
+            "say": "a long coat for riding in cold wind",
+            "pics": [
+              [
+                "🧥",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "mongolia"
+          },
+          {
+            "id": "fish",
+            "say": "fish caught right by the house",
+            "pics": [
+              [
+                "🐟",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "thailand"
+          },
+          {
+            "id": "poncho",
+            "say": "a striped wrap for the corn harvest",
+            "pics": [
+              [
+                ":poncho",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mexico"
+          },
+          {
+            "id": "cheese",
+            "say": "cheese made from the herd's milk",
+            "pics": [
+              [
+                "🧀",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "mongolia"
+          }
+        ]
+      },
+      "ask": "Three countries! Listen to how some families live, then find the clothes and food.",
+      "goal": "Striped wrap and corn flatbread: Mexico; coat and cheese: Mongolia; wide hat and fish: Thailand.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-mongolia"
+        },
+        {
+          "do": "drag",
+          "target": "#fish",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#poncho",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#cheese",
+          "to": "#in-mongolia"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#fish",
+          "to": "#in-thailand"
+        },
+        {
+          "do": "drag",
+          "target": "#poncho",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#cheese",
+          "to": "#in-mongolia"
+        }
+      ]
+    }
+  ]
+}

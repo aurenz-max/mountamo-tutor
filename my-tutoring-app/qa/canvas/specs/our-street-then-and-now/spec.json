@@ -1,0 +1,664 @@
+{
+  "id": "our-street-then-and-now",
+  "title": "Our Street, Then and Now",
+  "request": {
+    "topic": "How a place changes",
+    "grade": "kindergarten",
+    "objective": "Look at one street long ago and now, and tell what changed and what stayed."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS004-01-J)",
+  "program": "../../programs/two-scenes.tsx",
+  "polish": [
+    "One new idea: a place changes, and some of it stays.",
+    "Things that came and went, then a farm that became a town, then jobs that stayed while the way changed.",
+    "In the last problem a card shows the old and the new way to do one job, so the child sees that the job stayed."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "what changed in one place and what stayed",
+    "summary": "The child compares one street long ago and now (a wagon and a car, a well and a tap, the same old tree and mountains), then puts each thing in just long ago, just now or both, and later the jobs that stayed the same while the way changed, which shows describing how a place has changed over time."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Our Street, Then and Now",
+        "left": {
+          "label": "Long ago",
+          "say": "our street long ago",
+          "bg": "street",
+          "pics": [
+            [
+              ":mountain",
+              60,
+              62,
+              104,
+              "the mountains behind the street"
+            ],
+            [
+              "🌳",
+              144,
+              100,
+              74,
+              "a young tree"
+            ],
+            [
+              ":covered-wagon",
+              240,
+              126,
+              92,
+              "a wagon with a cloth top"
+            ]
+          ]
+        },
+        "right": {
+          "label": "Now",
+          "say": "our street now",
+          "bg": "street",
+          "pics": [
+            [
+              ":mountain",
+              60,
+              62,
+              104,
+              "the mountains behind the street"
+            ],
+            [
+              "🌳",
+              144,
+              84,
+              116,
+              "the tree, big and tall"
+            ],
+            [
+              "🚗",
+              226,
+              138,
+              66,
+              "a car"
+            ],
+            [
+              "🚦",
+              292,
+              100,
+              80,
+              "a traffic light"
+            ]
+          ]
+        },
+        "boxes": [
+          "Just long ago",
+          "Both",
+          "Just now"
+        ],
+        "boxSay": [
+          "just long ago",
+          "long ago and now",
+          "just now"
+        ],
+        "cards": [
+          {
+            "id": "wagon",
+            "say": "a wagon with a cloth top",
+            "pics": [
+              [
+                ":covered-wagon",
+                52,
+                44,
+                70
+              ]
+            ],
+            "fits": "left"
+          },
+          {
+            "id": "light",
+            "say": "a light that tells cars to go",
+            "pics": [
+              [
+                "🚦",
+                52,
+                44,
+                50
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "tree",
+            "say": "the tree by the road",
+            "pics": [
+              [
+                "🌳",
+                52,
+                42,
+                66
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "car",
+            "say": "a car with a motor",
+            "pics": [
+              [
+                "🚗",
+                52,
+                44,
+                62
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "hill",
+            "say": "the mountains behind the road",
+            "pics": [
+              [
+                ":mountain",
+                52,
+                44,
+                66
+              ]
+            ],
+            "fits": "both"
+          }
+        ]
+      },
+      "ask": "This is one street, long ago and now. What changed, and what stayed?",
+      "goal": "Wagon: just long ago; tree and mountains: both; car and traffic light: just now.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wagon",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#hill",
+          "to": "#in-both"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wagon",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#car",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#hill",
+          "to": "#in-both"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Our Street, Then and Now",
+        "left": {
+          "label": "Long ago",
+          "say": "a farm long ago",
+          "bg": "grass",
+          "pics": [
+            [
+              "🐄",
+              60,
+              118,
+              76,
+              "a cow in the field"
+            ],
+            [
+              "🐎",
+              146,
+              118,
+              74,
+              "a horse for farm work"
+            ],
+            [
+              "🏠",
+              212,
+              80,
+              84,
+              "a white house"
+            ],
+            [
+              "🦆",
+              288,
+              136,
+              46,
+              "ducks by the pond"
+            ]
+          ]
+        },
+        "right": {
+          "label": "Now",
+          "say": "the same place now",
+          "bg": "street",
+          "pics": [
+            [
+              "🏢",
+              52,
+              80,
+              124,
+              "a tall new building"
+            ],
+            [
+              "🚌",
+              130,
+              134,
+              74,
+              "a bus"
+            ],
+            [
+              "🏠",
+              212,
+              80,
+              84,
+              "the same old house"
+            ],
+            [
+              "🦆",
+              288,
+              136,
+              46,
+              "ducks by the pond"
+            ]
+          ]
+        },
+        "boxes": [
+          "Just long ago",
+          "Both",
+          "Just now"
+        ],
+        "boxSay": [
+          "just long ago",
+          "long ago and now",
+          "just now"
+        ],
+        "cards": [
+          {
+            "id": "duck",
+            "say": "ducks to feed",
+            "pics": [
+              [
+                "🦆",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "cow",
+            "say": "a cow that gives milk",
+            "pics": [
+              [
+                "🐄",
+                52,
+                44,
+                62
+              ]
+            ],
+            "fits": "left"
+          },
+          {
+            "id": "tall",
+            "say": "a building with many floors",
+            "pics": [
+              [
+                "🏢",
+                52,
+                42,
+                68
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "house",
+            "say": "a house for one family",
+            "pics": [
+              [
+                "🏠",
+                52,
+                44,
+                64
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "bus",
+            "say": "a bus for many people",
+            "pics": [
+              [
+                "🚌",
+                52,
+                44,
+                60
+              ]
+            ],
+            "fits": "right"
+          }
+        ]
+      },
+      "ask": "A farm turned into a city street. What went away, what is new, and what stayed?",
+      "goal": "Cow: just long ago; ducks and the old house: both; tall building and bus: just now.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#duck",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#cow",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#tall",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-right"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#duck",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#cow",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#tall",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Our Street, Then and Now",
+        "left": {
+          "label": "Long ago",
+          "say": "our street long ago",
+          "bg": "street",
+          "pics": [
+            [
+              "🐎",
+              60,
+              112,
+              92,
+              "a horse to ride"
+            ],
+            [
+              ":well",
+              146,
+              104,
+              92,
+              "a well with a bucket"
+            ],
+            [
+              "🕯️",
+              214,
+              124,
+              60,
+              "a candle for the dark"
+            ],
+            [
+              "🪶",
+              280,
+              122,
+              60,
+              "a feather pen for letters"
+            ]
+          ]
+        },
+        "right": {
+          "label": "Now",
+          "say": "our street now",
+          "bg": "street",
+          "pics": [
+            [
+              "🚲",
+              58,
+              124,
+              76,
+              "a bike to ride"
+            ],
+            [
+              "🚰",
+              140,
+              120,
+              66,
+              "a water fountain"
+            ],
+            [
+              ":street-light",
+              208,
+              88,
+              126,
+              "an electric street light"
+            ],
+            [
+              "📱",
+              286,
+              126,
+              60,
+              "a phone to call a friend"
+            ]
+          ]
+        },
+        "boxes": [
+          "Just long ago",
+          "Both",
+          "Just now"
+        ],
+        "boxSay": [
+          "just long ago",
+          "long ago and now",
+          "just now"
+        ],
+        "cards": [
+          {
+            "id": "ride",
+            "say": "a way to ride to town",
+            "pics": [
+              [
+                "🐎",
+                30,
+                44,
+                48
+              ],
+              [
+                "🚲",
+                78,
+                48,
+                42
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "drink",
+            "say": "a place to get water",
+            "pics": [
+              [
+                ":well",
+                28,
+                46,
+                48
+              ],
+              [
+                "🚰",
+                78,
+                48,
+                42
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "call",
+            "say": "a way to call someone far away",
+            "pics": [
+              [
+                "📱",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "glow",
+            "say": "a light for the dark",
+            "pics": [
+              [
+                "🕯️",
+                30,
+                46,
+                48
+              ],
+              [
+                ":street-light",
+                78,
+                44,
+                54
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "quill",
+            "say": "a pen made from a feather",
+            "pics": [
+              [
+                "🪶",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "left"
+          }
+        ]
+      },
+      "ask": "Things look new, but some jobs are the same. What is in both times?",
+      "goal": "Feather pen: just long ago; a ride, a drink and a light: both; calling far away: just now.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ride",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#drink",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#call",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#glow",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#quill",
+          "to": "#in-left"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ride",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#drink",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#call",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#glow",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#quill",
+          "to": "#in-left"
+        }
+      ]
+    }
+  ]
+}

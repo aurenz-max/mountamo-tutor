@@ -1,0 +1,22 @@
+{
+ "id": "triangle",
+ "words": [
+  "triangle"
+ ],
+ "emoji": [
+  "🔺"
+ ],
+ "kind": "shape",
+ "subject": "a red triangle",
+ "about": "Three straight sides and three corners.",
+ "shows": [
+  "shapes",
+  "triangle",
+  "colors"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it has three straight sides and three corners",
+  "stand_in": "🔺"
+ }
+}

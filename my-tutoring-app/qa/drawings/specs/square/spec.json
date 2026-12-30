@@ -1,0 +1,22 @@
+{
+ "id": "square",
+ "words": [
+  "square"
+ ],
+ "emoji": [
+  "🟦"
+ ],
+ "kind": "shape",
+ "subject": "a blue square",
+ "about": "Four straight sides, all as long as each other, and four corners.",
+ "shows": [
+  "shapes",
+  "square",
+  "colors"
+ ],
+ "lesson": {
+  "category": "shape",
+  "clue": "it has four sides that are all the same",
+  "stand_in": "🟦"
+ }
+}

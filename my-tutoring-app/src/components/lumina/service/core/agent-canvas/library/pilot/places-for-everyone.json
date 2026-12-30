@@ -1,0 +1,596 @@
+{
+ "id": "places-for-everyone",
+ "title": "Places for Everyone",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "public places and what they are for",
+  "summary": "The child places what people want to do (borrow a book, swing, learn with a teacher, mail a letter) at the library, park, school or post office, which shows identifying common public places in the community."
+ },
+ "request": {
+  "topic": "Library, park and school",
+  "grade": "kindergarten",
+  "objective": "Tell a library, a park, a school and other public places by what people do there."
+ },
+ "source": "// Sort small scenes (K social studies and measurement). Each card is a tiny picture made of one to three drawings on a\n// painted ground; the places are drawn too. A tap on a card or a place says it. Any card goes in any place and can move.\n// params.title: the name over the picture. params.places: 2 to 4 of { id, label, say, pics, bg }: label is one printed\n//   word, say the spoken one, pics the drawings at the top.\n// params.cards: 3 to 6 of { id, say, pics, bg, fits }: fits is the place id it belongs in, or several with spaces.\n// pics: [[emoji or ':drawing', x, y, size], ...] in a 104 by 84 card (a place's top is as wide as the place, 92 high, and\n//   x counts from its middle). bg: 'room' 'grass' 'street' 'water' 'snow' 'sand' 'night' 'field', or none for plain.\n// Goal: every card is in a place it fits. Nothing marks a wrong one.\nfunction Display({ params, lumina }) {\n  const places = (Array.isArray(params.places) ? params.places : [{ id: 'one', label: 'One', say: 'one', pics: [] }, { id: 'two', label: 'Two', say: 'two', pics: [] }]).slice(0, 4);\n  const cards = (Array.isArray(params.cards) ? params.cards : [{ id: 'a', say: 'a ball', pics: [['⚽', 52, 44, 60]], fits: 'one' }]).slice(0, 6);\n  const W = 680, H = 452, PW = (W - 20) / places.length, TOP = 92, svgRef = useRef(null);\n  const zones = {}; places.forEach((p, k) => { zones['in-' + p.id] = { x: 10 + k * PW + 4, y: 8, w: PW - 8, h: 310 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 14, onDrop: () => playSound('pop') });\n  const fits = (c, p) => String(c.fits).split(' ').includes(p), at = c => (dd.at[c.id] ? dd.at[c.id].slice(3) : null);\n  const met = cards.every(c => at(c) && fits(c, at(c)));\n  useEffect(() => {\n    lumina.goal(met);\n    lumina.scene({ places: places.map(p => p.say), cards: cards.map(c => `${c.say}: ${at(c) ? 'in ' + places.find(p => p.id === at(c)).say : 'not placed yet'}`) });\n  }, [dd.at, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { const c = cards.find(x => x.id === inHand); if (c) lumina.say(c.say); }, [inHand]);\n  const [cols, S] = places.length === 2 ? [3, 0.94] : places.length === 3 ? [2, 0.92] : [2, 0.72];\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const ground = (bg, w, h) => {\n    const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], water: ['#2b86d1', '#1d6fb8'], snow: ['#4a7fb5', '#e8f2fb'], sand: ['#3a8fd0', '#d9a95b'], night: ['#141c4a', '#27406b'], field: ['#2b86d1', '#b98c2f'] }[bg];\n    if (!G) return <g><rect width={w} height={h} fill=\"#27395c\" /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.7\" /></g>;\n    const y = h * 0.62;\n    return <g><rect width={w} height={h} fill={G[0]} /><rect y={y} width={w} height={h - y} fill={G[1]} /><rect width={w} height={h} fill={Art.fill.shade} opacity=\"0.55\" />\n      {bg === 'street' && <path d={`M 0 ${h - 12} H ${w}`} stroke=\"#fbbf24\" strokeWidth=\"3\" strokeDasharray=\"12 9\" />}\n      {bg === 'water' && [0.72, 0.88].map(f => <path key={f} d={`M 0 ${h * f} ${'q 9 -6 18 0 t 18 0 '.repeat(Math.ceil(w / 36))}`} stroke=\"#bae6fd\" strokeWidth=\"2\" fill=\"none\" opacity=\"0.8\" />)}\n      {bg === 'night' && [0.15, 0.4, 0.62, 0.85].map((f, i) => <circle key={f} cx={w * f} cy={10 + (i % 2) * 12} r=\"1.8\" fill=\"#fef9c3\" />)}\n      {bg === 'field' && Array.from({ length: Math.ceil(w / 14) }, (_, i) => <path key={i} d={`M ${i * 14 + 4} ${h} V ${y + 6}`} stroke=\"#e7c766\" strokeWidth=\"3\" />)}</g>;\n  };\n  const card = (c, on) => <g><clipPath id={'cc-' + c.id}><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" /></clipPath><g clipPath={`url(#cc-${c.id})`} style={{ pointerEvents: 'none' }}><g transform=\"translate(-52, -42)\">{ground(c.bg, 104, 84)}{(c.pics || []).map(pic)}</g></g><rect x=\"-52\" y=\"-42\" width=\"104\" height=\"84\" rx=\"12\" fill=\"transparent\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} /></g>;\n  return (\n    <Panel title={params.title || 'Where Does It Go?'} caption=\"Drag each picture to a place. Tap a picture or a place to hear it.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {places.map((p, k) => { const z = zones['in-' + p.id], d = dd.zone('in-' + p.id); return <g key={p.id} transform={`translate(${z.x}, ${z.y})`}>\n          <clipPath id={'pc-' + p.id}><rect width={z.w} height={z.h} rx=\"16\" /></clipPath>\n          <g clipPath={`url(#pc-${p.id})`} style={{ pointerEvents: 'none' }}><rect width={z.w} height={z.h} fill=\"#16223a\" />{ground(p.bg, z.w, TOP)}<g transform={`translate(${z.w / 2}, 0)`}>{(p.pics || []).map(pic)}</g><rect y={TOP} width={z.w} height=\"26\" fill=\"#0f172a\" /><text x={z.w / 2} y={TOP + 19} textAnchor=\"middle\" fontSize=\"18\" fontWeight=\"700\" fill=\"#e2e8f0\">{p.label}</text></g>\n          <rect {...d} onClick={e => (dd.picked && d.onClick ? d.onClick(e) : lumina.say(p.say))} width={z.w} height={z.h} rx=\"16\" fill=\"transparent\" stroke={dd.hover === 'in-' + p.id ? '#f8fafc' : '#64748b'} strokeWidth={dd.hover === 'in-' + p.id ? 4 : 2} style={{ cursor: 'pointer' }} /></g>; })}\n        <rect x=\"10\" y=\"326\" width={W - 20} height=\"118\" rx=\"16\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        {[...cards].sort((a, b) => (dd.held === a.id ? 1 : dd.held === b.id ? -1 : 0)).map(c => { const i = cards.indexOf(c), z = zones[dd.at[c.id]], list = z ? dd.inZone(dd.at[c.id]) : [], q = list.indexOf(c.id);\n          const home = z ? { x: z.x + z.w * (((q % cols) + 0.5) / cols), y: z.y + TOP + 26 + 46 * S + 2 + Math.floor(q / cols) * 84 * S * 1.05 } : { x: W / 2 + (i - (cards.length - 1) / 2) * 109, y: 385 }, p = dd.pos(c.id, home);\n          return <g key={c.id} {...dd.item(c.id)} transform={`translate(${p.x}, ${p.y}) scale(${z && !(dd.dragging && dd.held === c.id) ? S : 1})`}>{card(c, dd.picked === c.id)}</g>; })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Places for Everyone",
+    "places": [
+     {
+      "id": "library",
+      "label": "Library",
+      "say": "the library",
+      "pics": [
+       [
+        "📚",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "park",
+      "label": "Park",
+      "say": "the park",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌳",
+        0,
+        46,
+        68
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "borrow",
+      "say": "borrow a story and bring it back",
+      "pics": [
+       [
+        "📖",
+        40,
+        48,
+        50
+       ],
+       [
+        ":tote-bag",
+        80,
+        46,
+        42
+       ]
+      ],
+      "fits": "library"
+     },
+     {
+      "id": "slide",
+      "say": "go down the slide",
+      "pics": [
+       [
+        ":slide",
+        52,
+        46,
+        66
+       ]
+      ],
+      "fits": "park"
+     },
+     {
+      "id": "picnic",
+      "say": "eat lunch out on the grass",
+      "pics": [
+       [
+        ":picnic-table",
+        52,
+        46,
+        64
+       ]
+      ],
+      "fits": "park"
+     },
+     {
+      "id": "quiet",
+      "say": "use a quiet voice and read",
+      "pics": [
+       [
+        ":quiet",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "library"
+     }
+    ]
+   },
+   "ask": "These places are for everyone. Where would you go for each one?",
+   "goal": "Borrow a story and quiet voice: library; slide and lunch on the grass: park.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#borrow",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#slide",
+     "to": "#in-park"
+    },
+    {
+     "do": "drag",
+     "target": "#picnic",
+     "to": "#in-park"
+    },
+    {
+     "do": "drag",
+     "target": "#quiet",
+     "to": "#in-library"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#borrow",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#slide",
+     "to": "#in-park"
+    },
+    {
+     "do": "drag",
+     "target": "#picnic",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#quiet",
+     "to": "#in-library"
+    }
+   ],
+   "scene": {
+    "places": [
+     "the library",
+     "the park"
+    ],
+    "cards": [
+     "borrow a story and bring it back: not placed yet",
+     "go down the slide: not placed yet",
+     "eat lunch out on the grass: not placed yet",
+     "use a quiet voice and read: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the library",
+     "the park"
+    ],
+    "cards": [
+     "borrow a story and bring it back: in the library",
+     "go down the slide: in the park",
+     "eat lunch out on the grass: in the park",
+     "use a quiet voice and read: in the library"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the library",
+     "the park"
+    ],
+    "cards": [
+     "borrow a story and bring it back: in the library",
+     "go down the slide: in the park",
+     "eat lunch out on the grass: in the library",
+     "use a quiet voice and read: in the library"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Places for Everyone",
+    "places": [
+     {
+      "id": "library",
+      "label": "Library",
+      "say": "the library",
+      "pics": [
+       [
+        "📚",
+        0,
+        46,
+        58
+       ]
+      ]
+     },
+     {
+      "id": "park",
+      "label": "Park",
+      "say": "the park",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌳",
+        0,
+        46,
+        66
+       ]
+      ]
+     },
+     {
+      "id": "school",
+      "label": "School",
+      "say": "the school",
+      "bg": "grass",
+      "pics": [
+       [
+        "🏫",
+        0,
+        46,
+        66
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "teach",
+      "say": "learn letters with my teacher",
+      "pics": [
+       [
+        "✏️",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "school"
+     },
+     {
+      "id": "take",
+      "say": "take home a different book each week",
+      "pics": [
+       [
+        "📖",
+        40,
+        48,
+        50
+       ],
+       [
+        ":tote-bag",
+        80,
+        46,
+        42
+       ]
+      ],
+      "fits": "library school"
+     },
+     {
+      "id": "kite",
+      "say": "fly a kite in the open air",
+      "pics": [
+       [
+        "🪁",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "park"
+     },
+     {
+      "id": "class",
+      "say": "hang my bag by my class",
+      "pics": [
+       [
+        "🎒",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "school"
+     }
+    ]
+   },
+   "ask": "Now three places. Where does each one happen?",
+   "goal": "Book each week: library; kite: park; letters and bag: school.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#teach",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#take",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#kite",
+     "to": "#in-park"
+    },
+    {
+     "do": "drag",
+     "target": "#class",
+     "to": "#in-school"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#teach",
+     "to": "#in-school"
+    },
+    {
+     "do": "drag",
+     "target": "#take",
+     "to": "#in-park"
+    },
+    {
+     "do": "drag",
+     "target": "#kite",
+     "to": "#in-park"
+    },
+    {
+     "do": "drag",
+     "target": "#class",
+     "to": "#in-school"
+    }
+   ],
+   "scene": {
+    "places": [
+     "the library",
+     "the park",
+     "the school"
+    ],
+    "cards": [
+     "learn letters with my teacher: not placed yet",
+     "take home a different book each week: not placed yet",
+     "fly a kite in the open air: not placed yet",
+     "hang my bag by my class: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the library",
+     "the park",
+     "the school"
+    ],
+    "cards": [
+     "learn letters with my teacher: in the school",
+     "take home a different book each week: in the library",
+     "fly a kite in the open air: in the park",
+     "hang my bag by my class: in the school"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the library",
+     "the park",
+     "the school"
+    ],
+    "cards": [
+     "learn letters with my teacher: in the school",
+     "take home a different book each week: in the park",
+     "fly a kite in the open air: in the park",
+     "hang my bag by my class: in the school"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Places for Everyone",
+    "places": [
+     {
+      "id": "library",
+      "label": "Library",
+      "say": "the library",
+      "pics": [
+       [
+        "📚",
+        0,
+        46,
+        54
+       ]
+      ]
+     },
+     {
+      "id": "park",
+      "label": "Park",
+      "say": "the park",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌳",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "school",
+      "label": "School",
+      "say": "the school",
+      "bg": "grass",
+      "pics": [
+       [
+        "🏫",
+        0,
+        46,
+        62
+       ]
+      ]
+     },
+     {
+      "id": "post",
+      "label": "Post office",
+      "say": "the post office",
+      "bg": "street",
+      "pics": [
+       [
+        ":post-office",
+        0,
+        46,
+        62
+       ]
+      ]
+     }
+    ],
+    "cards": [
+     {
+      "id": "stamp",
+      "say": "send a card to a cousin far away",
+      "pics": [
+       [
+        "✉️",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "post"
+     },
+     {
+      "id": "seesaw",
+      "say": "ride the seesaw with a friend",
+      "pics": [
+       [
+        ":seesaw",
+        52,
+        46,
+        64
+       ]
+      ],
+      "fits": "park school"
+     },
+     {
+      "id": "card",
+      "say": "look for a book about dinosaurs",
+      "pics": [
+       [
+        "🦖",
+        52,
+        46,
+        58
+       ]
+      ],
+      "fits": "library school"
+     },
+     {
+      "id": "desk",
+      "say": "sit with my class and count",
+      "pics": [
+       [
+        ":girl-on-chair",
+        52,
+        46,
+        64
+       ]
+      ],
+      "fits": "school"
+     }
+    ]
+   },
+   "ask": "Four places in a town! Where would you go for each one?",
+   "goal": "Dinosaur book: library; seesaw: park; class: school; card to a cousin: post office.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#stamp",
+     "to": "#in-post"
+    },
+    {
+     "do": "drag",
+     "target": "#seesaw",
+     "to": "#in-park"
+    },
+    {
+     "do": "drag",
+     "target": "#card",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#desk",
+     "to": "#in-school"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#stamp",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#seesaw",
+     "to": "#in-park"
+    },
+    {
+     "do": "drag",
+     "target": "#card",
+     "to": "#in-library"
+    },
+    {
+     "do": "drag",
+     "target": "#desk",
+     "to": "#in-school"
+    }
+   ],
+   "scene": {
+    "places": [
+     "the library",
+     "the park",
+     "the school",
+     "the post office"
+    ],
+    "cards": [
+     "send a card to a cousin far away: not placed yet",
+     "ride the seesaw with a friend: not placed yet",
+     "look for a book about dinosaurs: not placed yet",
+     "sit with my class and count: not placed yet"
+    ]
+   },
+   "proofScene": {
+    "places": [
+     "the library",
+     "the park",
+     "the school",
+     "the post office"
+    ],
+    "cards": [
+     "send a card to a cousin far away: in the post office",
+     "ride the seesaw with a friend: in the park",
+     "look for a book about dinosaurs: in the library",
+     "sit with my class and count: in the school"
+    ]
+   },
+   "missScene": {
+    "places": [
+     "the library",
+     "the park",
+     "the school",
+     "the post office"
+    ],
+    "cards": [
+     "send a card to a cousin far away: in the library",
+     "ride the seesaw with a friend: in the park",
+     "look for a book about dinosaurs: in the library",
+     "sit with my class and count: in the school"
+    ]
+   }
+  }
+ ]
+}

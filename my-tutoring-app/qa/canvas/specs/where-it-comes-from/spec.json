@@ -1,0 +1,471 @@
+{
+  "id": "where-it-comes-from",
+  "title": "Where Is It From?",
+  "request": {
+    "topic": "Foods and clothes and their countries",
+    "grade": "kindergarten",
+    "objective": "Match traditional foods and clothes to the country they come from."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS005-02-E)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a food or a dress people love everywhere can be an old favorite of one country.",
+    "Japan and Mexico, then India, then all three.",
+    "The words name each thing the way people there do."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "foods and clothes and their countries",
+    "summary": "The child places traditional foods and clothes (sushi, a kimono, tacos, a sari, naan, curry) with Japan, Mexico or India by name, which shows connecting them to their countries of origin."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Where Is It From?",
+        "places": [
+          {
+            "id": "japan",
+            "label": "Japan",
+            "say": "Japan, islands of rice, fish and robes",
+            "bg": "grass",
+            "pics": [
+              [
+                ":mountain",
+                0,
+                46,
+                70
+              ]
+            ]
+          },
+          {
+            "id": "mexico",
+            "label": "Mexico",
+            "say": "Mexico, where corn and avocados grow",
+            "bg": "sand",
+            "pics": [
+              [
+                "🌵",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "sushi",
+            "say": "sushi, made of rice and fish",
+            "pics": [
+              [
+                ":sushi",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "japan"
+          },
+          {
+            "id": "taco",
+            "say": "a taco in a corn tortilla",
+            "pics": [
+              [
+                "🌮",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mexico"
+          },
+          {
+            "id": "kimono",
+            "say": "a kimono, a long silk robe",
+            "pics": [
+              [
+                "👘",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "japan"
+          },
+          {
+            "id": "guac",
+            "say": "guacamole, made with avocado",
+            "pics": [
+              [
+                "🥑",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mexico"
+          }
+        ]
+      },
+      "ask": "Tap each country to hear about it. Where is each food and each dress from?",
+      "goal": "Sushi and kimono: Japan; taco and guacamole: Mexico.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sushi",
+          "to": "#in-japan"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#kimono",
+          "to": "#in-japan"
+        },
+        {
+          "do": "drag",
+          "target": "#guac",
+          "to": "#in-mexico"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sushi",
+          "to": "#in-japan"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#kimono",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#guac",
+          "to": "#in-mexico"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Where Is It From?",
+        "places": [
+          {
+            "id": "india",
+            "label": "India",
+            "say": "India, with spices and long bright cloth",
+            "bg": "grass",
+            "pics": [
+              [
+                "🐘",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "japan",
+            "label": "Japan",
+            "say": "Japan, islands of rice, fish and robes",
+            "bg": "grass",
+            "pics": [
+              [
+                ":mountain",
+                0,
+                46,
+                70
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "sari",
+            "say": "a sari, one long cloth to wrap",
+            "pics": [
+              [
+                "🥻",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "india"
+          },
+          {
+            "id": "sushi",
+            "say": "sushi, made of rice and fish",
+            "pics": [
+              [
+                ":sushi",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "japan"
+          },
+          {
+            "id": "naan",
+            "say": "naan, warm bread for spicy curry",
+            "pics": [
+              [
+                "🫓",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "india"
+          },
+          {
+            "id": "kimono",
+            "say": "a kimono, a long robe with a sash",
+            "pics": [
+              [
+                "👘",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "japan"
+          }
+        ]
+      },
+      "ask": "India or Japan? Tap each one and listen. Where is each food and each dress from?",
+      "goal": "Sari and naan: India; sushi and kimono: Japan.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sari",
+          "to": "#in-india"
+        },
+        {
+          "do": "drag",
+          "target": "#sushi",
+          "to": "#in-japan"
+        },
+        {
+          "do": "drag",
+          "target": "#naan",
+          "to": "#in-india"
+        },
+        {
+          "do": "drag",
+          "target": "#kimono",
+          "to": "#in-japan"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sari",
+          "to": "#in-japan"
+        },
+        {
+          "do": "drag",
+          "target": "#sushi",
+          "to": "#in-japan"
+        },
+        {
+          "do": "drag",
+          "target": "#naan",
+          "to": "#in-india"
+        },
+        {
+          "do": "drag",
+          "target": "#kimono",
+          "to": "#in-japan"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Where Is It From?",
+        "places": [
+          {
+            "id": "mexico",
+            "label": "Mexico",
+            "say": "Mexico, where corn and avocados grow",
+            "bg": "sand",
+            "pics": [
+              [
+                "🌵",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "india",
+            "label": "India",
+            "say": "India, with spices and long bright cloth",
+            "bg": "grass",
+            "pics": [
+              [
+                "🐘",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "japan",
+            "label": "Japan",
+            "say": "Japan, islands of rice, fish and robes",
+            "bg": "grass",
+            "pics": [
+              [
+                ":mountain",
+                0,
+                46,
+                70
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "curry",
+            "say": "curry, cooked with many spices",
+            "pics": [
+              [
+                "🍛",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "india"
+          },
+          {
+            "id": "sushi",
+            "say": "sushi, made of rice and fish",
+            "pics": [
+              [
+                ":sushi",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "japan"
+          },
+          {
+            "id": "sari",
+            "say": "a sari wrapped over a shoulder",
+            "pics": [
+              [
+                "🥻",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "india"
+          },
+          {
+            "id": "taco",
+            "say": "a taco in a corn tortilla",
+            "pics": [
+              [
+                "🌮",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mexico"
+          },
+          {
+            "id": "kimono",
+            "say": "a kimono, a long silk robe",
+            "pics": [
+              [
+                "👘",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "japan"
+          }
+        ]
+      },
+      "ask": "Three countries now! Where is each food and each dress from?",
+      "goal": "Taco: Mexico; curry and sari: India; sushi and kimono: Japan.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#curry",
+          "to": "#in-india"
+        },
+        {
+          "do": "drag",
+          "target": "#sushi",
+          "to": "#in-japan"
+        },
+        {
+          "do": "drag",
+          "target": "#sari",
+          "to": "#in-india"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#kimono",
+          "to": "#in-japan"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#curry",
+          "to": "#in-japan"
+        },
+        {
+          "do": "drag",
+          "target": "#sushi",
+          "to": "#in-japan"
+        },
+        {
+          "do": "drag",
+          "target": "#sari",
+          "to": "#in-india"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#kimono",
+          "to": "#in-japan"
+        }
+      ]
+    }
+  ]
+}

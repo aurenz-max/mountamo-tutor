@@ -1,0 +1,630 @@
+{
+  "id": "two-families",
+  "title": "Two Families",
+  "request": {
+    "topic": "What families need and want",
+    "grade": "kindergarten",
+    "objective": "Compare what two families in different places need and what each child wants."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS002-01-G)",
+  "program": "../../programs/two-scenes.tsx",
+  "polish": [
+    "One new idea: families everywhere need the same things, and wishes are different.",
+    "A home and food, then clothes, then water and sleep that no picture shows.",
+    "The home and supper look different in each picture, so the child thinks about what they are for."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "shared needs and different wants",
+    "summary": "The child looks at two families who live in different places (a grassland and a city, a warm river and a snowy forest), then sorts what both need (a home, food, water, clothes) from what only one child wishes for (a kite, a game, a drum, a sled), which shows comparing needs and wants across families and cultures."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Two Families",
+        "left": {
+          "label": "Tuya, on the grassland",
+          "say": "Tuya lives on a windy grassland",
+          "bg": "grass",
+          "pics": [
+            [
+              ":yurt",
+              70,
+              88,
+              118,
+              "Tuya's round tent home"
+            ],
+            [
+              "🍲",
+              156,
+              142,
+              50,
+              "hot soup for supper"
+            ],
+            [
+              "🪁",
+              214,
+              60,
+              66,
+              "Tuya wishes for a kite"
+            ],
+            [
+              "🐎",
+              272,
+              118,
+              84,
+              "the family horse"
+            ]
+          ]
+        },
+        "right": {
+          "label": "Leo, in the city",
+          "say": "Leo lives in a big city",
+          "bg": "street",
+          "pics": [
+            [
+              "🏢",
+              56,
+              80,
+              126,
+              "Leo's home, up high"
+            ],
+            [
+              "🍕",
+              144,
+              138,
+              52,
+              "pizza for supper"
+            ],
+            [
+              "🎮",
+              212,
+              62,
+              62,
+              "Leo wishes for a game"
+            ],
+            [
+              "🚌",
+              266,
+              126,
+              78,
+              "the bus Leo rides"
+            ]
+          ]
+        },
+        "boxes": [
+          "Tuya wants",
+          "Both need",
+          "Leo wants"
+        ],
+        "boxSay": [
+          "only Tuya wants it",
+          "both families need it",
+          "only Leo wants it"
+        ],
+        "cards": [
+          {
+            "id": "home",
+            "say": "a home to sleep in",
+            "pics": [
+              [
+                ":yurt",
+                52,
+                44,
+                62
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "kite",
+            "say": "a kite to fly",
+            "pics": [
+              [
+                "🪁",
+                52,
+                42,
+                64
+              ]
+            ],
+            "fits": "left"
+          },
+          {
+            "id": "game",
+            "say": "a video game to play",
+            "pics": [
+              [
+                "🎮",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "food",
+            "say": "food to eat",
+            "pics": [
+              [
+                "🍕",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "both"
+          }
+        ]
+      },
+      "ask": "Tap the pictures to meet two families. What do both need, and what is a wish?",
+      "goal": "Kite: Tuya wants it; home and food: both need them; video game: Leo wants it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#game",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#in-both"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#game",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#in-right"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Two Families",
+        "left": {
+          "label": "Niran, by the river",
+          "say": "Niran lives by a warm river",
+          "bg": "water",
+          "pics": [
+            [
+              ":stilt-house",
+              72,
+              84,
+              128,
+              "Niran's home up on legs"
+            ],
+            [
+              "🐟",
+              158,
+              142,
+              50,
+              "fish for supper"
+            ],
+            [
+              "🥁",
+              216,
+              60,
+              60,
+              "Niran wishes for a drum"
+            ],
+            [
+              ":hat",
+              276,
+              74,
+              60,
+              "a hat for the hot sun"
+            ]
+          ]
+        },
+        "right": {
+          "label": "Ana, in the snow",
+          "say": "Ana lives where it snows",
+          "bg": "snow",
+          "pics": [
+            [
+              ":log-cabin",
+              72,
+              90,
+              122,
+              "Ana's log home"
+            ],
+            [
+              "🥖",
+              156,
+              142,
+              54,
+              "bread for supper"
+            ],
+            [
+              ":sled",
+              218,
+              60,
+              66,
+              "Ana wishes for a sled"
+            ],
+            [
+              "🧥",
+              278,
+              116,
+              76,
+              "a coat for the cold wind"
+            ]
+          ]
+        },
+        "boxes": [
+          "Niran wants",
+          "Both need",
+          "Ana wants"
+        ],
+        "boxSay": [
+          "only Niran wants it",
+          "both families need it",
+          "only Ana wants it"
+        ],
+        "cards": [
+          {
+            "id": "wear",
+            "say": "clothes that fit the weather",
+            "pics": [
+              [
+                "🧥",
+                52,
+                44,
+                54
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "sled",
+            "say": "a sled to play on",
+            "pics": [
+              [
+                ":sled",
+                52,
+                44,
+                64
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "food",
+            "say": "food to eat",
+            "pics": [
+              [
+                "🐟",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "drum",
+            "say": "a new drum",
+            "pics": [
+              [
+                "🥁",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "left"
+          },
+          {
+            "id": "home",
+            "say": "a home to sleep in",
+            "pics": [
+              [
+                ":log-cabin",
+                52,
+                44,
+                62
+              ]
+            ],
+            "fits": "both"
+          }
+        ]
+      },
+      "ask": "One home is hot and one is cold. What do both families need? What is a wish?",
+      "goal": "Drum: Niran wants it; clothes, food and a home: both need them; sled: Ana wants it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wear",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#drum",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#in-both"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wear",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#drum",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#in-both"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Two Families",
+        "left": {
+          "label": "Tuya, on the grassland",
+          "say": "Tuya lives on a windy grassland",
+          "bg": "grass",
+          "pics": [
+            [
+              ":yurt",
+              70,
+              88,
+              118,
+              "Tuya's round tent home"
+            ],
+            [
+              "🍲",
+              156,
+              142,
+              50,
+              "hot soup for supper"
+            ],
+            [
+              "🪁",
+              214,
+              60,
+              66,
+              "Tuya wishes for a kite"
+            ],
+            [
+              "🐎",
+              272,
+              118,
+              84,
+              "the family horse"
+            ]
+          ]
+        },
+        "right": {
+          "label": "Niran, by the river",
+          "say": "Niran lives by a warm river",
+          "bg": "water",
+          "pics": [
+            [
+              ":stilt-house",
+              72,
+              84,
+              128,
+              "Niran's home up on legs"
+            ],
+            [
+              "🐟",
+              158,
+              142,
+              50,
+              "fish for supper"
+            ],
+            [
+              "🥁",
+              216,
+              60,
+              60,
+              "Niran wishes for a drum"
+            ],
+            [
+              ":hat",
+              276,
+              74,
+              60,
+              "a hat for the hot sun"
+            ]
+          ]
+        },
+        "boxes": [
+          "Tuya wants",
+          "Both need",
+          "Niran wants"
+        ],
+        "boxSay": [
+          "only Tuya wants it",
+          "both families need it",
+          "only Niran wants it"
+        ],
+        "cards": [
+          {
+            "id": "food",
+            "say": "food for supper",
+            "pics": [
+              [
+                "🍲",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "drum",
+            "say": "a drum to play",
+            "pics": [
+              [
+                "🥁",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "doc",
+            "say": "a doctor when someone is sick",
+            "pics": [
+              [
+                ":stethoscope",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "kite",
+            "say": "a kite to fly",
+            "pics": [
+              [
+                "🪁",
+                52,
+                42,
+                64
+              ]
+            ],
+            "fits": "left"
+          },
+          {
+            "id": "home",
+            "say": "a home for the family",
+            "pics": [
+              [
+                ":stilt-house",
+                52,
+                44,
+                62
+              ]
+            ],
+            "fits": "both"
+          }
+        ]
+      },
+      "ask": "What would both families need? What does just one child wish for?",
+      "goal": "Kite: Tuya wants it; supper, a doctor and a home: both need them; drum: Niran wants it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#drum",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#doc",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#in-both"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#drum",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#doc",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#in-both"
+        }
+      ]
+    }
+  ]
+}

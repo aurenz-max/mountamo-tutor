@@ -70,10 +70,10 @@
       "bg": "grass",
       "pics": [
        [
-        "👢",
+        ":puddle",
         52,
-        46,
-        56
+        44,
+        66
        ]
       ],
       "fits": "rain"
@@ -278,10 +278,10 @@
       "say": "so there was no dinner left over",
       "pics": [
        [
-        "🍲",
+        ":bowl",
         52,
         46,
-        56
+        58
        ]
       ],
       "fits": "hungry"
@@ -437,7 +437,7 @@
         56
        ]
       ],
-      "fits": "late"
+      "fits": "late trip"
      },
      {
       "id": "knee",
@@ -470,10 +470,10 @@
       "say": "the eggs he carried all broke",
       "pics": [
        [
-        "🥚",
+        ":cracked-egg",
         52,
-        46,
-        56
+        48,
+        62
        ]
       ],
       "fits": "trip"

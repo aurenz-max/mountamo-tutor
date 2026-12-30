@@ -11,7 +11,8 @@
   "polish": [
     "One new idea: we use water, trees and land, and we can also look after them.",
     "Water, then trees, then all of them.",
-    "The same thing shows in both groups, so the child listens to what is done."
+    "The same thing shows in both groups, so the child listens to what is done.",
+    "2026-12-30: pictures drawn for these words replace stand-ins (a new library drawing for each); the task is the same."
   ],
   "serves": {
     "grades": [
@@ -65,6 +66,19 @@
         ],
         "cards": [
           {
+            "id": "off",
+            "say": "turning off the tap so none is wasted",
+            "pics": [
+              [
+                "🚰",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "care"
+          },
+          {
             "id": "drink",
             "say": "drinking water",
             "pics": [
@@ -76,19 +90,6 @@
               ]
             ],
             "fits": "use"
-          },
-          {
-            "id": "off",
-            "say": "turning off the tap",
-            "pics": [
-              [
-                "🚰",
-                52,
-                46,
-                58
-              ]
-            ],
-            "fits": "care"
           },
           {
             "id": "bath",
@@ -233,6 +234,25 @@
             "fits": "care"
           },
           {
+            "id": "both",
+            "say": "drawing on both sides to need less",
+            "pics": [
+              [
+                "📄",
+                42,
+                46,
+                54
+              ],
+              [
+                "🖍️",
+                76,
+                54,
+                36
+              ]
+            ],
+            "fits": "care"
+          },
+          {
             "id": "paper",
             "say": "making paper from trees",
             "pics": [
@@ -244,19 +264,6 @@
               ]
             ],
             "fits": "use"
-          },
-          {
-            "id": "both",
-            "say": "saving paper by using both sides",
-            "pics": [
-              [
-                "🖍️",
-                52,
-                46,
-                56
-              ]
-            ],
-            "fits": "care"
           },
           {
             "id": "fire",
@@ -385,20 +392,6 @@
             "fits": "use"
           },
           {
-            "id": "worm",
-            "say": "putting old leaves back on the soil",
-            "bg": "grass",
-            "pics": [
-              [
-                "🍂",
-                52,
-                46,
-                54
-              ]
-            ],
-            "fits": "care"
-          },
-          {
             "id": "fish",
             "say": "catching a fish for dinner",
             "bg": "water",
@@ -413,14 +406,28 @@
             "fits": "use"
           },
           {
+            "id": "worm",
+            "say": "putting old leaves back on the soil",
+            "bg": "grass",
+            "pics": [
+              [
+                "🍂",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "care"
+          },
+          {
             "id": "bag",
             "say": "a cloth bag, to throw less away",
             "pics": [
               [
-                "🛍️",
+                ":tote-bag",
                 52,
                 46,
-                56
+                54
               ]
             ],
             "fits": "care"
@@ -428,7 +435,7 @@
         ]
       },
       "ask": "Soil, fish and bags. Who is using nature, and who is caring for it?",
-      "goal": "Corn and fish are used; leaves on the soil and one bag again take care.",
+      "goal": "Corn and fish: using it; leaves and cloth bag: caring for it.",
       "proof": [
         {
           "do": "drag",

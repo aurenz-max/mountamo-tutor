@@ -1,0 +1,23 @@
+{
+ "id": "stairs",
+ "words": [
+  "stairs",
+  "staircase",
+  "steps"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "wooden stairs with a handrail",
+ "about": "You walk up or down them, one step at a time.",
+ "shows": [
+  "home",
+  "school",
+  "safety",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "you climb up them one step at a time",
+  "stand_in": "🪜"
+ }
+}
