@@ -1,0 +1,412 @@
+{
+  "id": "tell-it-in-order",
+  "title": "Tell It in Order",
+  "request": {
+    "topic": "Story order",
+    "grade": "kindergarten",
+    "objective": "Arrange 4 or 5 picture cards to tell a simple story in order."
+  },
+  "from": "k-audit 2026-12-30, night build (PTRN001-03-F)",
+  "program": "../../programs/measure-line.tsx",
+  "polish": [
+    "One new idea: one thing in a story leads to the next.",
+    "Four cards, then five.",
+    "Every step can only follow the one before it."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "a story goes from first to last",
+    "summary": "The child puts four or five picture cards (a seed is watered, a sprout, a tree, an apple, a pie) in order from first to last, which is telling a simple story in sequence."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "A Rainy Day",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "first",
+            "say": "first"
+          },
+          {
+            "label": "last",
+            "say": "last"
+          }
+        ],
+        "items": [
+          {
+            "id": "bath",
+            "v": 3,
+            "say": "a warm bath to get clean",
+            "pics": [
+              [
+                "🛁",
+                52,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "bed",
+            "v": 4,
+            "say": "clean and asleep in bed",
+            "pics": [
+              [
+                "🛏️",
+                52,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "rain",
+            "v": 1,
+            "say": "rain falls and makes puddles",
+            "pics": [
+              [
+                "🌧️",
+                52,
+                42,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "boots",
+            "v": 2,
+            "say": "jumping in the muddy puddles",
+            "pics": [
+              [
+                "👢",
+                34,
+                44,
+                46
+              ],
+              [
+                "💧",
+                78,
+                60,
+                28
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "It is a rainy day! Put the story in order, from first to last.",
+      "goal": "Rain, puddles, bath, bed.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#rain",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#boots",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#boots",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#rain",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#place-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "An Apple Story",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "first",
+            "say": "first"
+          },
+          {
+            "label": "last",
+            "say": "last"
+          }
+        ],
+        "items": [
+          {
+            "id": "pie",
+            "v": 5,
+            "say": "an apple pie to eat",
+            "pics": [
+              [
+                "🥧",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "sprout",
+            "v": 2,
+            "say": "a tiny sprout",
+            "pics": [
+              [
+                "🌱",
+                52,
+                48,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "apple",
+            "v": 4,
+            "say": "an apple picked from the tree",
+            "pics": [
+              [
+                "🍎",
+                52,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "seed",
+            "v": 1,
+            "say": "rain falls on a new seed",
+            "pics": [
+              [
+                "🌧️",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "tree",
+            "v": 3,
+            "say": "a tall tree",
+            "pics": [
+              [
+                "🌳",
+                52,
+                44,
+                66
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "From a seed to a pie! Put the five pictures in order.",
+      "goal": "Seed, sprout, tree, apple, pie.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#seed",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#sprout",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#apple",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#pie",
+          "to": "#place-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sprout",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#seed",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#apple",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#pie",
+          "to": "#place-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "A Snowman Story",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "first",
+            "say": "first"
+          },
+          {
+            "label": "last",
+            "say": "last"
+          }
+        ],
+        "items": [
+          {
+            "id": "melt",
+            "v": 4,
+            "say": "the sun melts it to water",
+            "pics": [
+              [
+                "☀️",
+                30,
+                32,
+                40
+              ],
+              [
+                "💧",
+                72,
+                56,
+                36
+              ]
+            ]
+          },
+          {
+            "id": "snow",
+            "v": 1,
+            "say": "snow falls all night",
+            "pics": [
+              [
+                "🌨️",
+                52,
+                44,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "cocoa",
+            "v": 3,
+            "say": "then warm cocoa inside",
+            "pics": [
+              [
+                "☕",
+                52,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "man",
+            "v": 2,
+            "say": "the children build a snowman",
+            "pics": [
+              [
+                "⛄",
+                52,
+                44,
+                62
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Snow falls. The children build, go in for cocoa, and days later the sun comes out.",
+      "goal": "Snow, snowman, cocoa, melting.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#snow",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#man",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#cocoa",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#melt",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#man",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#snow",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#cocoa",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#melt",
+          "to": "#place-4"
+        }
+      ]
+    }
+  ]
+}

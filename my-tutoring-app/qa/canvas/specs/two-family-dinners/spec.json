@@ -1,0 +1,564 @@
+{
+  "id": "two-family-dinners",
+  "title": "Two Family Tables",
+  "request": {
+    "topic": "Traditional foods from two cultures",
+    "grade": "kindergarten",
+    "objective": "Compare traditional foods from two cultures."
+  },
+  "from": "k-audit 2026-12-30, night build (SS004-05-E)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: some foods are on one table, and some are on both.",
+    "One shared food twice, then two shared foods.",
+    "Both tables stay in sight, so nothing has to be known before."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "foods can differ and be shared",
+    "summary": "Two tables show foods from Mexico and from Italy; the child puts each food with the table that has it, or in Both when it is on both, which is comparing traditional foods of two cultures."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Two Family Tables",
+        "places": [
+          {
+            "id": "mexico",
+            "label": "Mexico",
+            "say": "a dinner from Mexico",
+            "pics": [
+              [
+                "🌮",
+                -52,
+                46,
+                48
+              ],
+              [
+                "🌽",
+                0,
+                46,
+                44
+              ],
+              [
+                "🍅",
+                50,
+                48,
+                40
+              ]
+            ]
+          },
+          {
+            "id": "both",
+            "label": "Both",
+            "say": "on both tables",
+            "pics": []
+          },
+          {
+            "id": "italy",
+            "label": "Italy",
+            "say": "a dinner from Italy",
+            "pics": [
+              [
+                "🍝",
+                -52,
+                46,
+                48
+              ],
+              [
+                "🍕",
+                0,
+                46,
+                46
+              ],
+              [
+                "🍅",
+                50,
+                48,
+                40
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "taco",
+            "say": "tacos",
+            "pics": [
+              [
+                "🌮",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "mexico"
+          },
+          {
+            "id": "tomato",
+            "say": "tomatoes",
+            "pics": [
+              [
+                "🍅",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "pasta",
+            "say": "spaghetti",
+            "pics": [
+              [
+                "🍝",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "italy"
+          },
+          {
+            "id": "corn",
+            "say": "corn",
+            "pics": [
+              [
+                "🌽",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "mexico"
+          },
+          {
+            "id": "pizza",
+            "say": "pizza",
+            "pics": [
+              [
+                "🍕",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "italy"
+          }
+        ]
+      },
+      "ask": "Look at the two tables. Which foods are on one table, and which on both?",
+      "goal": "Tacos and corn: Mexico; spaghetti and pizza: Italy; tomatoes: both.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#tomato",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#pasta",
+          "to": "#in-italy"
+        },
+        {
+          "do": "drag",
+          "target": "#corn",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-italy"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#tomato",
+          "to": "#in-italy"
+        },
+        {
+          "do": "drag",
+          "target": "#pasta",
+          "to": "#in-italy"
+        },
+        {
+          "do": "drag",
+          "target": "#corn",
+          "to": "#in-mexico"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-italy"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Two Family Tables",
+        "places": [
+          {
+            "id": "vietnam",
+            "label": "Vietnam",
+            "say": "food from Vietnam",
+            "pics": [
+              [
+                "🍚",
+                -34,
+                46,
+                50
+              ],
+              [
+                "🥖",
+                34,
+                46,
+                50
+              ]
+            ]
+          },
+          {
+            "id": "both",
+            "label": "Both",
+            "say": "on both tables",
+            "pics": []
+          },
+          {
+            "id": "france",
+            "label": "France",
+            "say": "food from France",
+            "pics": [
+              [
+                "🥐",
+                -52,
+                46,
+                46
+              ],
+              [
+                "🥖",
+                0,
+                46,
+                46
+              ],
+              [
+                "🧀",
+                50,
+                46,
+                42
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "bread",
+            "say": "long, crusty bread",
+            "pics": [
+              [
+                "🥖",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "mango",
+            "say": "a bowl of rice",
+            "pics": [
+              [
+                "🍚",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "vietnam"
+          },
+          {
+            "id": "cheese",
+            "say": "cheese",
+            "pics": [
+              [
+                "🧀",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "france"
+          },
+          {
+            "id": "croissant",
+            "say": "a croissant",
+            "pics": [
+              [
+                "🥐",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "france"
+          }
+        ]
+      },
+      "ask": "Two new tables. Sort the foods, and find one that both families eat.",
+      "goal": "Bread is on both tables; rice: Vietnam; cheese and croissant: France.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#mango",
+          "to": "#in-vietnam"
+        },
+        {
+          "do": "drag",
+          "target": "#cheese",
+          "to": "#in-france"
+        },
+        {
+          "do": "drag",
+          "target": "#croissant",
+          "to": "#in-france"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-france"
+        },
+        {
+          "do": "drag",
+          "target": "#mango",
+          "to": "#in-vietnam"
+        },
+        {
+          "do": "drag",
+          "target": "#cheese",
+          "to": "#in-france"
+        },
+        {
+          "do": "drag",
+          "target": "#croissant",
+          "to": "#in-france"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Two Family Tables",
+        "places": [
+          {
+            "id": "greece",
+            "label": "Greece",
+            "say": "food from Greece",
+            "pics": [
+              [
+                "🧀",
+                -52,
+                46,
+                42
+              ],
+              [
+                "🍯",
+                0,
+                46,
+                46
+              ],
+              [
+                "🍅",
+                50,
+                46,
+                42
+              ]
+            ]
+          },
+          {
+            "id": "both",
+            "label": "Both",
+            "say": "on both tables",
+            "pics": []
+          },
+          {
+            "id": "italy",
+            "label": "Italy",
+            "say": "food from Italy",
+            "pics": [
+              [
+                "🍅",
+                -66,
+                46,
+                36
+              ],
+              [
+                "🍝",
+                -22,
+                46,
+                42
+              ],
+              [
+                "🍕",
+                22,
+                46,
+                40
+              ],
+              [
+                "🧀",
+                66,
+                46,
+                36
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "cheese",
+            "say": "cheese",
+            "pics": [
+              [
+                "🧀",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "pasta",
+            "say": "spaghetti",
+            "pics": [
+              [
+                "🍝",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "italy"
+          },
+          {
+            "id": "tomato",
+            "say": "tomatoes",
+            "pics": [
+              [
+                "🍅",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "honey",
+            "say": "honey",
+            "pics": [
+              [
+                "🍯",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "greece"
+          },
+          {
+            "id": "pizza",
+            "say": "pizza",
+            "pics": [
+              [
+                "🍕",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "italy"
+          }
+        ]
+      },
+      "ask": "Greece and Italy are near each other. What is the same on their tables, and what is different?",
+      "goal": "Cheese and tomatoes are on both; honey: Greece; spaghetti and pizza: Italy.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cheese",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#pasta",
+          "to": "#in-italy"
+        },
+        {
+          "do": "drag",
+          "target": "#tomato",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#honey",
+          "to": "#in-greece"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-italy"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cheese",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#pasta",
+          "to": "#in-italy"
+        },
+        {
+          "do": "drag",
+          "target": "#tomato",
+          "to": "#in-greece"
+        },
+        {
+          "do": "drag",
+          "target": "#honey",
+          "to": "#in-greece"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-italy"
+        }
+      ]
+    }
+  ]
+}

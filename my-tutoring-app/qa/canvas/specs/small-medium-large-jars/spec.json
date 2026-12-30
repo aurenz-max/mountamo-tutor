@@ -1,0 +1,367 @@
+{
+  "id": "small-medium-large-jars",
+  "title": "Small, Medium, Large",
+  "request": {
+    "topic": "Grouping containers by capacity",
+    "grade": "kindergarten",
+    "objective": "Group containers as small, medium or large by measuring how many cups they hold."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-08-E)",
+  "program": "../../programs/measure-line.tsx",
+  "polish": [
+    "One new idea: the cups tell the size, not the shape.",
+    "Two groups, then three, then six jars.",
+    "A tall thin jar can hold less than a short wide one."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "the same cup measures every jar",
+    "summary": "The child picks up jars of odd shapes, counts the cups that fill each one, and puts it with the small, medium or large jars, which is grouping containers by capacity with a measuring cup."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Small or Large",
+        "kind": "holds",
+        "groups": [
+          {
+            "id": "small",
+            "label": "Small",
+            "say": "small, two cups",
+            "from": 2,
+            "to": 2,
+            "cups": [
+              2
+            ]
+          },
+          {
+            "id": "large",
+            "label": "Large",
+            "say": "large, six cups",
+            "from": 6,
+            "to": 6,
+            "cups": [
+              6
+            ]
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 2,
+            "shape": "thin"
+          },
+          {
+            "id": "b",
+            "v": 6,
+            "shape": "wide"
+          },
+          {
+            "id": "c",
+            "v": 2,
+            "shape": "round"
+          },
+          {
+            "id": "d",
+            "v": 6,
+            "shape": "thin"
+          }
+        ]
+      },
+      "ask": "Small jars hold two cups. Large jars hold six. Pick up each jar and see.",
+      "goal": "Jars of 2 cups are small and jars of 6 cups are large.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-large"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-large"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-large"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-large"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-large"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Small, Medium, Large",
+        "kind": "holds",
+        "groups": [
+          {
+            "id": "small",
+            "label": "Small",
+            "say": "small, two cups",
+            "from": 2,
+            "to": 2,
+            "cups": [
+              2
+            ]
+          },
+          {
+            "id": "medium",
+            "label": "Medium",
+            "say": "medium, four cups",
+            "from": 4,
+            "to": 4,
+            "cups": [
+              4
+            ]
+          },
+          {
+            "id": "large",
+            "label": "Large",
+            "say": "large, seven cups",
+            "from": 7,
+            "to": 7,
+            "cups": [
+              7
+            ]
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 4,
+            "shape": "thin"
+          },
+          {
+            "id": "b",
+            "v": 7,
+            "shape": "round"
+          },
+          {
+            "id": "c",
+            "v": 2,
+            "shape": "wide"
+          },
+          {
+            "id": "d",
+            "v": 4,
+            "shape": "wide"
+          }
+        ]
+      },
+      "ask": "Now there are medium jars too. Count the cups and group the jars.",
+      "goal": "Jars of 2, 4 and 7 cups are in small, medium and large.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-medium"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-large"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-medium"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-large"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-medium"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Small, Medium, Large",
+        "kind": "holds",
+        "groups": [
+          {
+            "id": "small",
+            "label": "Small",
+            "say": "small, three cups",
+            "from": 3,
+            "to": 3,
+            "cups": [
+              3
+            ]
+          },
+          {
+            "id": "medium",
+            "label": "Medium",
+            "say": "medium, five cups",
+            "from": 5,
+            "to": 5,
+            "cups": [
+              5
+            ]
+          },
+          {
+            "id": "large",
+            "label": "Large",
+            "say": "large, eight cups",
+            "from": 8,
+            "to": 8,
+            "cups": [
+              8
+            ]
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 5,
+            "shape": "round"
+          },
+          {
+            "id": "b",
+            "v": 3,
+            "shape": "thin"
+          },
+          {
+            "id": "c",
+            "v": 8,
+            "shape": "wide"
+          },
+          {
+            "id": "d",
+            "v": 5,
+            "shape": "thin"
+          },
+          {
+            "id": "e",
+            "v": 3,
+            "shape": "round"
+          },
+          {
+            "id": "f",
+            "v": 8,
+            "shape": "thin"
+          }
+        ]
+      },
+      "ask": "Six jars! Do not trust the shapes. Count the cups, then group each one.",
+      "goal": "Jars of 3, 5 and 8 cups are in small, medium and large.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-medium"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-large"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-medium"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#in-large"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-medium"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-large"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-medium"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#in-small"
+        },
+        {
+          "do": "drag",
+          "target": "#f",
+          "to": "#in-small"
+        }
+      ]
+    }
+  ]
+}

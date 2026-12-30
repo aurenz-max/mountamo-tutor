@@ -1,0 +1,534 @@
+{
+  "id": "warmer-or-cooler",
+  "title": "Warmer or Cooler?",
+  "request": {
+    "topic": "Predicting temperature changes",
+    "grade": "kindergarten",
+    "objective": "Predict whether something will get warmer or cooler."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-06-E)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a cold thing in a warm place warms up, and a hot thing left out cools down.",
+    "Ice and cocoa, then the same thing in two places.",
+    "The same milk goes both ways, so the place decides."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "things change toward the warmth around them",
+    "summary": "The child says what will happen to an ice pop in the sun, cocoa left on the table or soup on the stove, warmer or cooler, which is predicting temperature changes in simple scenes."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Warmer or Cooler?",
+        "places": [
+          {
+            "id": "warmer",
+            "label": "Gets warmer",
+            "say": "it gets warmer",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cooler",
+            "label": "Gets cooler",
+            "say": "it gets cooler",
+            "pics": [
+              [
+                "🧊",
+                0,
+                46,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "ice",
+            "say": "ice left in the hot sun",
+            "bg": "grass",
+            "pics": [
+              [
+                "🧊",
+                60,
+                54,
+                42
+              ],
+              [
+                "☀️",
+                24,
+                24,
+                34
+              ]
+            ],
+            "fits": "warmer"
+          },
+          {
+            "id": "cocoa",
+            "say": "hot cocoa left on the table",
+            "bg": "room",
+            "pics": [
+              [
+                "☕",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "cooler"
+          },
+          {
+            "id": "soup",
+            "say": "cold soup put on the fire",
+            "pics": [
+              [
+                "🍲",
+                52,
+                32,
+                44
+              ],
+              [
+                "🔥",
+                52,
+                66,
+                32
+              ]
+            ],
+            "fits": "warmer"
+          },
+          {
+            "id": "bath",
+            "say": "a hot bath left for an hour",
+            "bg": "room",
+            "pics": [
+              [
+                "🛁",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "cooler"
+          }
+        ]
+      },
+      "ask": "Wait a while. Which will get warmer, and which will get cooler?",
+      "goal": "Ice in the sun and soup on the fire get warmer; cocoa and the bath get cooler.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#cocoa",
+          "to": "#in-cooler"
+        },
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#in-cooler"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#cocoa",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#in-cooler"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Warmer or Cooler?",
+        "places": [
+          {
+            "id": "warmer",
+            "label": "Gets warmer",
+            "say": "it gets warmer",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cooler",
+            "label": "Gets cooler",
+            "say": "it gets cooler",
+            "pics": [
+              [
+                "🧊",
+                0,
+                46,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "milksun",
+            "say": "cold milk left out in the sun",
+            "bg": "grass",
+            "pics": [
+              [
+                "🥛",
+                62,
+                50,
+                44
+              ],
+              [
+                "☀️",
+                24,
+                24,
+                34
+              ]
+            ],
+            "fits": "warmer"
+          },
+          {
+            "id": "milkice",
+            "say": "warm milk put on ice",
+            "bg": "snow",
+            "pics": [
+              [
+                "🥛",
+                34,
+                44,
+                46
+              ],
+              [
+                "🧊",
+                76,
+                56,
+                36
+              ]
+            ],
+            "fits": "cooler"
+          },
+          {
+            "id": "snowhand",
+            "say": "cold soup put over a fire",
+            "bg": "grass",
+            "pics": [
+              [
+                "🍲",
+                52,
+                34,
+                44
+              ],
+              [
+                "🔥",
+                52,
+                76,
+                36
+              ]
+            ],
+            "fits": "warmer"
+          },
+          {
+            "id": "bread",
+            "say": "hot bread out of the oven",
+            "bg": "room",
+            "pics": [
+              [
+                "🍞",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "cooler"
+          },
+          {
+            "id": "juice",
+            "say": "warm juice with ice in it",
+            "pics": [
+              [
+                "🧃",
+                36,
+                46,
+                50
+              ],
+              [
+                "🧊",
+                78,
+                56,
+                34
+              ]
+            ],
+            "fits": "cooler"
+          }
+        ]
+      },
+      "ask": "The milk is in two places! What will happen to each thing?",
+      "goal": "Milk in the sun and soup over a fire warm up; milk on ice, bread and juice with ice cool down.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#milksun",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#milkice",
+          "to": "#in-cooler"
+        },
+        {
+          "do": "drag",
+          "target": "#snowhand",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-cooler"
+        },
+        {
+          "do": "drag",
+          "target": "#juice",
+          "to": "#in-cooler"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#milksun",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#milkice",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#snowhand",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-cooler"
+        },
+        {
+          "do": "drag",
+          "target": "#juice",
+          "to": "#in-cooler"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Warmer or Cooler?",
+        "places": [
+          {
+            "id": "warmer",
+            "label": "Gets warmer",
+            "say": "it gets warmer",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cooler",
+            "label": "Gets cooler",
+            "say": "it gets cooler",
+            "pics": [
+              [
+                "🧊",
+                0,
+                46,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "man",
+            "say": "a snowman on a sunny day",
+            "bg": "grass",
+            "pics": [
+              [
+                "⛄",
+                64,
+                50,
+                48
+              ],
+              [
+                "☀️",
+                24,
+                24,
+                34
+              ]
+            ],
+            "fits": "warmer"
+          },
+          {
+            "id": "pizza",
+            "say": "hot pizza left on the table",
+            "bg": "room",
+            "pics": [
+              [
+                "🍕",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "cooler"
+          },
+          {
+            "id": "hands",
+            "say": "cold hands put into gloves",
+            "bg": "snow",
+            "pics": [
+              [
+                "🧤",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "warmer"
+          },
+          {
+            "id": "soup",
+            "say": "hot soup carried out in the snow",
+            "bg": "snow",
+            "pics": [
+              [
+                "🍲",
+                52,
+                48,
+                56
+              ]
+            ],
+            "fits": "cooler"
+          },
+          {
+            "id": "stone",
+            "say": "a cold stone next to a fire",
+            "bg": "grass",
+            "pics": [
+              [
+                "🪨",
+                32,
+                54,
+                40
+              ],
+              [
+                "🔥",
+                78,
+                50,
+                42
+              ]
+            ],
+            "fits": "warmer"
+          }
+        ]
+      },
+      "ask": "Think where each one is. Will it get warmer or cooler?",
+      "goal": "The snowman, hands and stone get warmer; the pizza and soup get cooler.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#man",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-cooler"
+        },
+        {
+          "do": "drag",
+          "target": "#hands",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-cooler"
+        },
+        {
+          "do": "drag",
+          "target": "#stone",
+          "to": "#in-warmer"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#man",
+          "to": "#in-warmer"
+        },
+        {
+          "do": "drag",
+          "target": "#pizza",
+          "to": "#in-cooler"
+        },
+        {
+          "do": "drag",
+          "target": "#hands",
+          "to": "#in-cooler"
+        },
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-cooler"
+        },
+        {
+          "do": "drag",
+          "target": "#stone",
+          "to": "#in-warmer"
+        }
+      ]
+    }
+  ]
+}

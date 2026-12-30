@@ -1,0 +1,166 @@
+{
+  "id": "some-are-hidden",
+  "title": "Some Are Hidden",
+  "request": {
+    "topic": "Counting shown and hidden objects",
+    "grade": "kindergarten",
+    "objective": "Count all the objects up to 10 when some are shown and some are hidden."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-02-G)",
+  "program": "../../programs/under-the-cloth.tsx",
+  "polish": [
+    "One new idea: hidden things still count.",
+    "Small hidden groups first; the look gets shorter.",
+    "Wrong cards are only the ones that show, or one off."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place",
+      "count"
+    ],
+    "mechanism": "hidden things still count",
+    "summary": "Some things are on the table and some are under a cloth that lifts for a moment; the child keeps the hidden number in mind and puts how many there are in all in the box."
+  },
+  "problems": [
+    {
+      "params": {
+        "thing": "🍓",
+        "seen": 3,
+        "hidden": 2,
+        "cards": [
+          3,
+          6,
+          5,
+          2
+        ],
+        "hold": 1700
+      },
+      "ask": "Three berries show. More hide under the cloth. Peek! How many are there in all?",
+      "goal": "The box holds 5.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cloth"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🐚",
+        "seen": 5,
+        "hidden": 3,
+        "cards": [
+          7,
+          5,
+          8,
+          9
+        ],
+        "hold": 1700
+      },
+      "ask": "Peek at the shells under the cloth. How many shells are there in all?",
+      "goal": "The box holds 8.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cloth"
+        },
+        {
+          "do": "drag",
+          "target": "#card-3",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🧸",
+        "seen": 4,
+        "hidden": 5,
+        "cards": [
+          5,
+          9,
+          8,
+          4
+        ],
+        "hold": 1400
+      },
+      "ask": "The cloth falls fast. Remember the hidden bears. How many bears in all?",
+      "goal": "The box holds 9.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cloth"
+        },
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-4",
+          "to": "#how-many"
+        }
+      ]
+    },
+    {
+      "params": {
+        "thing": "🍎",
+        "seen": 6,
+        "hidden": 4,
+        "cards": [
+          10,
+          6,
+          9,
+          8
+        ],
+        "hold": 1200
+      },
+      "ask": "How many apples in all, with the hidden ones too?",
+      "goal": "The box holds 10.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#cloth"
+        },
+        {
+          "do": "drag",
+          "target": "#card-1",
+          "to": "#how-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#card-2",
+          "to": "#how-many"
+        }
+      ]
+    }
+  ]
+}

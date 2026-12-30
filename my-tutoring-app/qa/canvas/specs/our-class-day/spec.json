@@ -1,0 +1,470 @@
+{
+  "id": "our-class-day",
+  "title": "Our Class Day",
+  "request": {
+    "topic": "A class timeline",
+    "grade": "kindergarten",
+    "objective": "Make a simple timeline of a class day with picture cards."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-07-F)",
+  "program": "../../programs/measure-line.tsx",
+  "polish": [
+    "One new idea: a timeline goes from the start of the day to the end.",
+    "Three cards, then four, then five.",
+    "The order is heard, not guessed; the words say what is short and what is long."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "order"
+    ],
+    "mechanism": "a timeline shows what comes first and next",
+    "summary": "The child hears how a class day goes (songs, reading, lunch, playing outside, going home) and puts the picture cards on a timeline from morning to home time, which is creating a timeline of classroom routines."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Our Class Day",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "morning",
+            "say": "morning"
+          },
+          {
+            "label": "home",
+            "say": "home"
+          }
+        ],
+        "items": [
+          {
+            "id": "lunch",
+            "v": 2,
+            "say": "a long lunch",
+            "pics": [
+              [
+                "🥪",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "play",
+            "v": 3,
+            "say": "a short play time outside",
+            "pics": [
+              [
+                "⚽",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "song",
+            "v": 1,
+            "say": "one short song",
+            "pics": [
+              [
+                "🥁",
+                52,
+                46,
+                54
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "First a short song. Next, a long lunch. Then a short play time.",
+      "goal": "Song, lunch, play.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#song",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#lunch",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#play",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lunch",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#song",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#play",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "A Short One, a Long One",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "morning",
+            "say": "morning"
+          },
+          {
+            "label": "home",
+            "say": "home"
+          }
+        ],
+        "items": [
+          {
+            "id": "paint",
+            "v": 2,
+            "say": "a long time to paint",
+            "pics": [
+              [
+                "🎨",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "home",
+            "v": 3,
+            "say": "going home",
+            "pics": [
+              [
+                "🎒",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "clap",
+            "v": 1,
+            "say": "a short clapping game",
+            "pics": [
+              [
+                "👏",
+                52,
+                46,
+                56
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Something short comes first. Something long comes next. Then it is time to go home.",
+      "goal": "The short game, the long paint time, home.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#clap",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#paint",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#paint",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#clap",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Our Class Day",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "morning",
+            "say": "morning"
+          },
+          {
+            "label": "home",
+            "say": "home"
+          }
+        ],
+        "items": [
+          {
+            "id": "paint",
+            "v": 3,
+            "say": "a long time to paint",
+            "pics": [
+              [
+                "🎨",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "book",
+            "v": 1,
+            "say": "a short story",
+            "pics": [
+              [
+                "📖",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "clean",
+            "v": 4,
+            "say": "a quick clean up",
+            "pics": [
+              [
+                "🧹",
+                52,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "snack",
+            "v": 2,
+            "say": "a quick snack",
+            "pics": [
+              [
+                "🍪",
+                52,
+                46,
+                56
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "First a short story, then a quick snack, then a long time to paint. Clean up is last.",
+      "goal": "Story, snack, paint, clean up.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#book",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#snack",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#paint",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#clean",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#snack",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#book",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#paint",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#clean",
+          "to": "#place-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Our Class Day",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "morning",
+            "say": "morning"
+          },
+          {
+            "label": "home",
+            "say": "home"
+          }
+        ],
+        "items": [
+          {
+            "id": "bus",
+            "v": 5,
+            "say": "the bus takes us home",
+            "pics": [
+              [
+                "🚌",
+                52,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "wash",
+            "v": 3,
+            "say": "washing hands before lunch",
+            "pics": [
+              [
+                "🧼",
+                52,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "bag",
+            "v": 1,
+            "say": "hanging up our bags",
+            "pics": [
+              [
+                "🎒",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "lunch",
+            "v": 4,
+            "say": "lunch",
+            "pics": [
+              [
+                "🥪",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "blocks",
+            "v": 2,
+            "say": "a long time with puzzles",
+            "pics": [
+              [
+                "🧩",
+                52,
+                46,
+                56
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Bags go up first, then a long time with puzzles. Wash before lunch. The bus is last.",
+      "goal": "Bags, puzzles, wash, lunch, bus.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#blocks",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#wash",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#lunch",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#place-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#blocks",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#wash",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#lunch",
+          "to": "#place-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#place-5"
+        }
+      ]
+    }
+  ]
+}

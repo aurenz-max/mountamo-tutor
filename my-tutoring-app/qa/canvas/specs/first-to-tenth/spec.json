@@ -1,0 +1,203 @@
+{
+  "id": "first-to-tenth",
+  "title": "First to Tenth",
+  "request": {
+    "topic": "Ordinal numbers first to tenth",
+    "grade": "kindergarten",
+    "objective": "Build and complete a line using ordinal words from first to tenth."
+  },
+  "from": "k-audit 2026-12-30, night build (COUNT001-04-F)",
+  "program": "../../programs/ordinal-line.tsx",
+  "polish": [
+    "One new idea: first is the one at the front, by the flag.",
+    "Five places, then eight, then ten.",
+    "Places are not numbered; the child counts from the flag."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "ordinal words name a place in line",
+    "summary": "Animals wait to join a line behind a flag; the child stands each one in the place it is told (third, sixth, tenth), which is building and completing a sequence with ordinal numbers."
+  },
+  "problems": [
+    {
+      "params": {
+        "places": 5,
+        "set": {},
+        "animals": [
+          "pig",
+          "frog",
+          "cat"
+        ],
+        "goal": {
+          "frog": 1,
+          "pig": 2,
+          "cat": 4
+        }
+      },
+      "ask": "The frog is first. The pig is second. The cat is fourth. Make the line.",
+      "goal": "the frog is first, the pig is second, the cat is fourth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#frog",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#pig",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#place-4"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#frog",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#pig",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#place-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": 8,
+        "set": {
+          "1": "hen",
+          "4": "cow"
+        },
+        "animals": [
+          "bear",
+          "rabbit",
+          "dog"
+        ],
+        "goal": {
+          "rabbit": 3,
+          "bear": 6,
+          "dog": 8
+        }
+      },
+      "ask": "The rabbit is third. The bear is sixth. The dog is eighth. Finish the line.",
+      "goal": "the rabbit is third, the bear is sixth, the dog is eighth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#rabbit",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bear",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#dog",
+          "to": "#place-8"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#rabbit",
+          "to": "#place-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bear",
+          "to": "#place-3"
+        },
+        {
+          "do": "drag",
+          "target": "#dog",
+          "to": "#place-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "places": 10,
+        "set": {
+          "2": "frog",
+          "6": "pig"
+        },
+        "animals": [
+          "monkey",
+          "cat",
+          "fox",
+          "hen"
+        ],
+        "goal": {
+          "cat": 5,
+          "monkey": 7,
+          "fox": 10,
+          "hen": 9
+        }
+      },
+      "ask": "The cat is fifth, the monkey seventh, the hen ninth and the fox tenth.",
+      "goal": "the cat is fifth, the monkey is seventh, the fox is tenth, the hen is ninth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#place-5"
+        },
+        {
+          "do": "drag",
+          "target": "#monkey",
+          "to": "#place-7"
+        },
+        {
+          "do": "drag",
+          "target": "#fox",
+          "to": "#place-10"
+        },
+        {
+          "do": "drag",
+          "target": "#hen",
+          "to": "#place-9"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#place-7"
+        },
+        {
+          "do": "drag",
+          "target": "#monkey",
+          "to": "#place-5"
+        },
+        {
+          "do": "drag",
+          "target": "#fox",
+          "to": "#place-10"
+        },
+        {
+          "do": "drag",
+          "target": "#hen",
+          "to": "#place-9"
+        }
+      ]
+    }
+  ]
+}
