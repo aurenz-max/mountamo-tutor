@@ -14,7 +14,7 @@
  * read_aloud: `model_read` (a different word or numeral, read), `sound_dots`, `word_underline` (2+ words); simplify
  *   `short_word` (a shorter decodable word or a one-digit numeral).
  * say_answer: `model_answer` (a spare item, solved); simplify `easier_item` (the spare marked easier).
- * article_choice, pronoun_choice, verb_form, verb_tense (code-built grammar frames): `form_model` (two solved sentences,
+ * article_choice, pronoun_choice, verb_form, verb_tense, joining_word, how_word (code-built grammar frames): `form_model` (two solved sentences,
  *   one per side of the contrast, with other words, so the card points at no answer);
  *   simplify `two_choices` (a different, easier sentence of the same frame with the two choices said).
  * explain_concept: `model_explain` (a spare with a DIFFERENT concept); simplify `easier_item`. Neither when every spare

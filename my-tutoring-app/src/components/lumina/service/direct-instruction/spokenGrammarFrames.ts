@@ -40,6 +40,13 @@ export const MODE_FRAMES: Record<GrammarFrameMode, ReadonlyArray<{ frame: Gramma
     { frame: 'past_irregular', doc: 'irregular past forms matched to the present (ran / run, went / go)' },
     { frame: 'future_will', doc: 'future with will vs the past (will walk / walked)' },
   ],
+  joining_word: [
+    { frame: 'and_but', doc: 'and to join two ideas that go the same way, but when the second one turns (conjunctions, compound sentences)' },
+  ],
+  how_word: [
+    { frame: 'how_fast', doc: 'quickly or slowly for how a pictured animal or thing moves' },
+    { frame: 'how_loud', doc: 'loudly or quietly for how a pictured animal or thing sounds' },
+  ],
 };
 
 /**
@@ -80,16 +87,18 @@ const shuffle = <T,>(list: T[], rand: () => number): T[] => {
   return list;
 };
 
-function askFor(sentence: string, menu: readonly string[] | null): string {
+function askFor(sentence: string, menu: readonly string[] | null, mode: GrammarFrameMode): string {
   const tail = menu ? `What word fits: ${menu[0]} or ${menu[1]}?` : 'What word fits?';
-  return `Look at this picture and listen. ${sentence} ${tail}`;
+  // The joining-word mode's answer is "and", so its opener cannot say "and".
+  const opener = mode === 'joining_word' ? 'Look at this picture, then listen.' : 'Look at this picture and listen.';
+  return `${opener} ${sentence} ${tail}`;
 }
 
 function toItem(it: FrameItem, mode: GrammarFrameMode, id: string, menuSpoken: boolean, rand: () => number): SpokenPracticeItem {
   const p = it.payload;
   const menu = rand() < 0.5 ? [p.answer, p.wrong[0]] : [p.wrong[0], p.answer];
   const spoken = menuSpoken || p.menuAlways;
-  const ask = askFor(p.sentence, spoken ? menu : null);
+  const ask = askFor(p.sentence, spoken ? menu : null, mode);
   return {
     id, targetId: `${p.frame}:${it.structure}:${it.words.join('+')}`,
     mode, action: mode, answerKind: 'voice',
