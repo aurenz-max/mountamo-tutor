@@ -11,7 +11,7 @@ function Display({ params, lumina }) {
   const SH = stage ? 214 : 0, CY = SH + 18, CH = 188, TRAY = CY + CH + 62, H = TRAY + 56, CW = (W - 16) / cards.length, svgRef = useRef(null), like = (a, b) => (ACTS[a][2] > 1) === (ACTS[b][2] > 1) && (ACTS[a][2] < 0.6) === (ACTS[b][2] < 0.6);
   const ZONES = { ...(stage ? { stage: { x: 12, y: 8, w: 330, h: SH - 8 } } : {}), ...Object.fromEntries(cards.map((c, i) => ['card' + (i + 1), { x: 8 + CW * i + 5, y: CY, w: CW - 10, h: CH }])) };
   const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 20, onDrop: (a, z) => { if (z) { acts.forEach(o => { if (o !== a && dnd.at[o] === z) dnd.move(o, null); }); playSound('pop', { loud: 0.3 }); } } });
-  useEffect(() => { if (dnd.picked) lumina.say(ACTS[dnd.picked][1]); }, [dnd.picked]);
+  useEffect(() => { if (dnd.lifted) lumina.say(ACTS[dnd.lifted][1]); }, [dnd.lifted]);
   const at = a => (dnd.dragging && dnd.held === a ? null : dnd.at[a] || null), doing = stage ? acts.find(a => at(a) === 'stage') : null, now = acts.map(at).join();
   useEffect(() => { lumina.goal(cards.every((c, i) => { const a = acts.find(o => at(o) === 'card' + (i + 1)); return a && like(a, c); }));
     lumina.scene({ ...(stage ? { onTheStage: doing ? `a person ${ACTS[doing][1]}: the heart beats ${pace(doing)}, the breaths come ${pace(doing)}${ACTS[doing][3] ? ', and there is sweat' : ''}` : 'nobody yet' } : {}), cards: cards.map((c, i) => { const a = acts.find(o => at(o) === 'card' + (i + 1)); return `card ${i + 1}: a heart beating ${pace(c)}${sweat ? (ACTS[c][3] ? ', with sweat drops' : ', no sweat') : ''}, ${a ? `matched with ${ACTS[a][1]}` : 'not matched yet'}`; }), onTheTray: acts.filter(a => !at(a)).map(a => ACTS[a][1]) }); }, [now]);

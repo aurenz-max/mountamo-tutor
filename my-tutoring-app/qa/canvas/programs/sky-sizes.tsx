@@ -14,7 +14,7 @@ function Display({ params, lumina }) {
   const ZONES = Object.fromEntries(STANDS.map((s, i) => ['stand' + (i + 1), { x: s.x - s.w / 2, y: 30, w: s.w, h: 290 }]));
   const dnd = useDragDrop({ svgRef, zones: order ? ZONES : {}, reach: 24, onDrop: (b, z) => { if (z) { balls.forEach(o => { if (o !== b && dnd.at[o] === z) dnd.move(o, null); }); playSound('pop', { loud: 0.35 }); } } });
   const [row, setRow] = useState(0), at = b => (dnd.dragging && dnd.held === b ? null : dnd.at[b] || null), on = [1, 2, 3].map(i => balls.find(b => at(b) === 'stand' + i) || null), now = on.join() + row;
-  useEffect(() => { if (order && dnd.picked) lumina.say(BALLS[dnd.picked][0]); }, [dnd.picked]);
+  useEffect(() => { if (order && dnd.lifted) lumina.say(BALLS[dnd.lifted][0]); }, [dnd.lifted]);
   useEffect(() => {
     const like = (a, b) => Math.max(a, b) / Math.min(a, b) < 1.5;
     lumina.goal(order && named ? on.every((b, i) => b && like(BALLS[b][1], BALLS[names[i]][1])) : order ? on.every(Boolean) && BALLS[on[0]][1] < BALLS[on[1]][1] && BALLS[on[1]][1] < BALLS[on[2]][1] : row === NEED);

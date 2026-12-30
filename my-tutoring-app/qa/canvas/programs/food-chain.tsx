@@ -22,7 +22,7 @@ function Display({ params, lumina }) {
   const svgRef = useRef(null);
   const ZONES = Object.fromEntries(Array.from({ length: n }, (_, i) => ['p' + (i + 1), { x: SLOT(i).x - S / 2, y: SLOT(i).y - S / 2, w: S, h: S }]));
   const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 24, onDrop: (t, z) => { if (z) { things.forEach(o => { if (o !== t && dnd.at[o] === z) dnd.move(o, null); }); playSound('pop', { loud: 0.35 }); } } });
-  useEffect(() => { if (dnd.picked) lumina.say(LIVES[dnd.picked][1]); }, [dnd.picked]);
+  useEffect(() => { if (dnd.lifted) lumina.say(LIVES[dnd.lifted][1]); }, [dnd.lifted]);
   const at = t => (dnd.dragging && dnd.held === t ? null : dnd.at[t] || null);
   const chain = Array.from({ length: n }, (_, i) => things.find(t => at(t) === 'p' + (i + 1)) || null);
   const links = chain.map((t, i) => (i && t && chain[i - 1] ? eats(t, chain[i - 1]) : false));
