@@ -100,7 +100,7 @@ export function grammarSortSpace(kind: GrammarSortKind, grade: string): WordSpac
 export function grammarSortSession(kind: GrammarSortKind, grade: string, tier: 'easy' | 'medium' | 'hard', rand: () => number): WordSpaceItem<GrammarSortPayload>[] {
   const space = grammarSortSpace(kind, grade);
   const deals = new Map<string, WordSpaceItem<GrammarSortPayload>[]>();
-  for (const it of space) { const d = it.key.split(':').slice(0, 2).join(':'); deals.set(d, [...(deals.get(d) ?? []), it]); }
+  for (const it of space) { const d = (it.key ?? '').split(':').slice(0, 2).join(':'); deals.set(d, [...(deals.get(d) ?? []), it]); }
   const full = Array.from(deals.values()).filter((d) => d.length >= 3)
     .map((d) => [...d].sort((a, b) => a.beta - b.beta).slice(tier === 'hard' ? -3 : 0, tier === 'hard' ? undefined : 3));
   return full.length ? full[Math.floor(rand() * full.length)] : [];
