@@ -1,0 +1,320 @@
+{
+  "id": "light-or-heavy-groups",
+  "title": "Group by One Thing",
+  "request": {
+    "topic": "Grouping by length, weight or size",
+    "grade": "kindergarten",
+    "objective": "Sort objects into groups by one measurable attribute."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-01-C)",
+  "program": "../../programs/measure-line.tsx",
+  "polish": [
+    "One new idea: groups can be made by one thing you measure.",
+    "Weight, then length, then capacity.",
+    "Color does not help: both groups hold many colors."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "one measure makes the groups",
+    "summary": "The child sorts wrapped boxes into light and heavy by their springs, sticks into short and long, and jars into those that hold a little and a lot, which is classifying by one measurable attribute."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Light or Heavy",
+        "kind": "heavy",
+        "groups": [
+          {
+            "id": "light",
+            "label": "Light",
+            "say": "light",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "id": "heavy",
+            "label": "Heavy",
+            "say": "heavy",
+            "from": 7,
+            "to": 9
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 8
+          },
+          {
+            "id": "b",
+            "v": 1
+          },
+          {
+            "id": "c",
+            "v": 7
+          },
+          {
+            "id": "d",
+            "v": 2
+          }
+        ]
+      },
+      "ask": "A heavy box squashes its spring. Which boxes are light and which are heavy?",
+      "goal": "Light boxes are in one group and heavy boxes in the other.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-heavy"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-light"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-heavy"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-light"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-heavy"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-light"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-light"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-light"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Short or Long",
+        "kind": "tall",
+        "groups": [
+          {
+            "id": "short",
+            "label": "Short",
+            "say": "short",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "id": "long",
+            "label": "Long",
+            "say": "long",
+            "from": 6,
+            "to": 8
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 2
+          },
+          {
+            "id": "b",
+            "v": 7
+          },
+          {
+            "id": "c",
+            "v": 3
+          },
+          {
+            "id": "d",
+            "v": 6
+          },
+          {
+            "id": "e",
+            "v": 1
+          }
+        ]
+      },
+      "ask": "Look only at how long each stick is. Which are short, and which are long?",
+      "goal": "Short sticks are in one group and long sticks in the other.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-short"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-short"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#in-short"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-short"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-long"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-short"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-short"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#in-short"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "A Little or a Lot",
+        "kind": "holds",
+        "groups": [
+          {
+            "id": "little",
+            "label": "Holds a little",
+            "say": "holds a little",
+            "from": 1,
+            "to": 3
+          },
+          {
+            "id": "lot",
+            "label": "Holds a lot",
+            "say": "holds a lot",
+            "from": 6,
+            "to": 8
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 2,
+            "shape": "thin"
+          },
+          {
+            "id": "b",
+            "v": 7,
+            "shape": "round"
+          },
+          {
+            "id": "c",
+            "v": 6,
+            "shape": "thin"
+          },
+          {
+            "id": "d",
+            "v": 3,
+            "shape": "wide"
+          },
+          {
+            "id": "e",
+            "v": 8,
+            "shape": "wide"
+          }
+        ]
+      },
+      "ask": "Pick up a jar to see its cups. Which hold a little and which hold a lot?",
+      "goal": "Jars that hold 1 to 3 cups are in one group and jars that hold 6 to 8 in the other.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-little"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-lot"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-lot"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-little"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#in-lot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-little"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-lot"
+        },
+        {
+          "do": "drag",
+          "target": "#c",
+          "to": "#in-little"
+        },
+        {
+          "do": "drag",
+          "target": "#d",
+          "to": "#in-little"
+        },
+        {
+          "do": "drag",
+          "target": "#e",
+          "to": "#in-lot"
+        }
+      ]
+    }
+  ]
+}

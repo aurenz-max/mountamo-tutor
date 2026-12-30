@@ -1,0 +1,535 @@
+{
+  "id": "weather-tells-how-hot",
+  "title": "How Hot Is This Day?",
+  "request": {
+    "topic": "Weather, seasons and temperature",
+    "grade": "kindergarten",
+    "objective": "Connect weather and seasons to how hot or cold it is."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-06-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: the weather outside tells how hot or cold the day is.",
+    "Two places, then three.",
+    "Sun shows on hot days and on freezing days, so the child looks at the rest too."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "weather tells how hot or cold it is",
+    "summary": "The child sorts days from the four seasons (a snowy winter day, a windy fall day, a sunny summer day) into freezing, cool and hot, which is connecting weather to relative temperature with season words."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "How Hot Is This Day?",
+        "places": [
+          {
+            "id": "hot",
+            "label": "Hot",
+            "say": "hot",
+            "pics": [
+              [
+                "🥵",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cold",
+            "label": "Freezing",
+            "say": "freezing cold",
+            "pics": [
+              [
+                "🥶",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "snow",
+            "say": "a snowy winter day",
+            "bg": "snow",
+            "pics": [
+              [
+                "⛄",
+                60,
+                48,
+                52
+              ],
+              [
+                "🌨️",
+                22,
+                24,
+                36
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "beach",
+            "say": "a sunny summer day",
+            "pics": [
+              [
+                "🏖️",
+                52,
+                48,
+                66
+              ]
+            ],
+            "fits": "hot"
+          },
+          {
+            "id": "ice",
+            "say": "a sunny winter day with ice",
+            "bg": "snow",
+            "pics": [
+              [
+                "☀️",
+                24,
+                24,
+                34
+              ],
+              [
+                "🧊",
+                66,
+                54,
+                42
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "sun",
+            "say": "a summer day with no wind at all",
+            "bg": "grass",
+            "pics": [
+              [
+                "☀️",
+                26,
+                26,
+                38
+              ],
+              [
+                "🌳",
+                70,
+                48,
+                56
+              ]
+            ],
+            "fits": "hot"
+          }
+        ]
+      },
+      "ask": "Look at each day. Is it hot, or is it freezing cold?",
+      "goal": "The winter days are freezing; the summer days are hot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#snow",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#beach",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#in-hot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#snow",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#beach",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#in-hot"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "How Hot Is This Day?",
+        "places": [
+          {
+            "id": "hot",
+            "label": "Hot",
+            "say": "hot",
+            "pics": [
+              [
+                "🥵",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cool",
+            "label": "Cool",
+            "say": "cool, not hot and not freezing",
+            "pics": [
+              [
+                "🙂",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cold",
+            "label": "Freezing",
+            "say": "freezing cold",
+            "pics": [
+              [
+                "🥶",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "fall",
+            "say": "a windy fall day with leaves",
+            "bg": "grass",
+            "pics": [
+              [
+                "🍂",
+                34,
+                48,
+                46
+              ],
+              [
+                "🍁",
+                74,
+                38,
+                38
+              ]
+            ],
+            "fits": "cool"
+          },
+          {
+            "id": "snow",
+            "say": "a winter day with falling snow",
+            "bg": "snow",
+            "pics": [
+              [
+                "🌨️",
+                52,
+                40,
+                58
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "swim",
+            "say": "a summer day at the beach",
+            "pics": [
+              [
+                "🏖️",
+                52,
+                48,
+                66
+              ]
+            ],
+            "fits": "hot"
+          },
+          {
+            "id": "rain",
+            "say": "a rainy spring day",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌧️",
+                36,
+                34,
+                46
+              ],
+              [
+                "🌷",
+                80,
+                56,
+                36
+              ]
+            ],
+            "fits": "cool"
+          }
+        ]
+      },
+      "ask": "Fall and spring days are often cool. Which days are hot, cool or freezing?",
+      "goal": "Winter snow is freezing, spring rain and fall wind are cool, summer is hot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fall",
+          "to": "#in-cool"
+        },
+        {
+          "do": "drag",
+          "target": "#snow",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#swim",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#rain",
+          "to": "#in-cool"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fall",
+          "to": "#in-cool"
+        },
+        {
+          "do": "drag",
+          "target": "#snow",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#swim",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#rain",
+          "to": "#in-hot"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "How Hot Is This Day?",
+        "places": [
+          {
+            "id": "hot",
+            "label": "Hot",
+            "say": "hot",
+            "pics": [
+              [
+                "🥵",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cool",
+            "label": "Cool",
+            "say": "cool, not hot and not freezing",
+            "pics": [
+              [
+                "🙂",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "cold",
+            "label": "Freezing",
+            "say": "freezing cold",
+            "pics": [
+              [
+                "🥶",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "kite",
+            "say": "a windy spring day",
+            "bg": "grass",
+            "pics": [
+              [
+                "🪁",
+                34,
+                38,
+                46
+              ],
+              [
+                "🌷",
+                78,
+                56,
+                36
+              ]
+            ],
+            "fits": "cool"
+          },
+          {
+            "id": "sled",
+            "say": "a winter day for sledding",
+            "bg": "snow",
+            "pics": [
+              [
+                "🛷",
+                52,
+                48,
+                58
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "desert",
+            "say": "a sunny day in the desert",
+            "bg": "sand",
+            "pics": [
+              [
+                "☀️",
+                26,
+                26,
+                36
+              ],
+              [
+                "🐪",
+                70,
+                50,
+                46
+              ]
+            ],
+            "fits": "hot"
+          },
+          {
+            "id": "pond",
+            "say": "a pond turned to ice",
+            "bg": "snow",
+            "pics": [
+              [
+                "🦆",
+                66,
+                36,
+                36
+              ],
+              [
+                "🧊",
+                34,
+                56,
+                40
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "pool",
+            "say": "a summer day to swim",
+            "pics": [
+              [
+                "🏖️",
+                52,
+                48,
+                66
+              ]
+            ],
+            "fits": "hot"
+          }
+        ]
+      },
+      "ask": "More days! Think how each day would feel. Is it hot, cool or freezing?",
+      "goal": "Desert and swimming are hot, the kite day is cool, sledding and ice are freezing.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-cool"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#desert",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#pond",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#pool",
+          "to": "#in-hot"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-cool"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#desert",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#pond",
+          "to": "#in-cool"
+        },
+        {
+          "do": "drag",
+          "target": "#pool",
+          "to": "#in-hot"
+        }
+      ]
+    }
+  ]
+}

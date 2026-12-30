@@ -1,0 +1,258 @@
+{
+ "id": "add-two-ways",
+ "title": "Add Two Ways",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "MATHEMATICS",
+  "action": [
+   "place",
+   "count"
+  ],
+  "mechanism": "adding makes more",
+  "summary": "The child puts more counters in a five frame or moves a frog forward along a number line to 5, then puts the total in the box, which is modeling addition within 5 with pictures and a number line."
+ },
+ "request": {
+  "topic": "Addition within 5",
+  "grade": "kindergarten",
+  "objective": "Model addition within 5 with counters and on a number line."
+ },
+ "source": "// Add or take away with a frame of counters or a frog on a number line, then say how many (K math).\n// params.op: '+' or '-'. params.start, params.by: the numbers. params.max: 5 or 10.\n// params.show: 'frame' (counters in a five or ten frame: a tap takes one off or puts one in) or 'line' (a frog on a line\n//   from 0 to max: drag it to a number and it leaves one arc for each hop).\n// params.cards: the numbers to choose from for the box.\n// Goal: the frame or the frog shows start and by, and the box holds the answer.\nfunction Display({ params, lumina }) {\n  const op = params.op === '+' ? '+' : '-', start = Number(params.start) || 0, by = Number(params.by) || 1, max = Number(params.max) === 5 ? 5 : 10, show = params.show === 'line' ? 'line' : 'frame';\n  const cards = (Array.isArray(params.cards) ? params.cards : [1, 2, 3, 4]).map(Number).slice(0, 5), end = op === '+' ? start + by : start - by;\n  const WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];\n  const W = 680, FH = show === 'line' ? 190 : max === 5 ? 140 : 236, H = FH + 122, svgRef = useRef(null), GAP = max === 5 ? 108 : 60, nx = v => 40 + (W - 80) * (v / max), LY = 132;\n  const zones = { 'how-many': { x: W - 134, y: FH + 14, w: 104, h: 96 } };\n  if (show === 'line') Array.from({ length: max + 1 }, (_, v) => { zones['num-' + v] = { x: nx(v) - GAP / 2, y: 0, w: GAP, h: FH }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 12, onDrop: (id, z) => { if (z && (id === 'frog') !== z.startsWith('num-')) dd.move(id, null); else if (z) dd.inZone(z).forEach(o => { if (o !== id) dd.move(o, null); }); playSound('pop'); } });\n  const [cells, setCells] = useState(() => Array.from({ length: max }, (_, k) => k < start));\n  const frog = dd.at.frog && dd.at.frog.startsWith('num-') ? Number(dd.at.frog.slice(4)) : start;\n  const card = dd.inZone('how-many').filter(x => x !== 'frog').map(x => cards[Number(x.slice(5)) - 1])[0] ?? null;\n  const changed = cells.filter((v, k) => v !== k < start).length, only = cells.every((v, k) => (op === '+' ? k >= start || v : k < start || !v));\n  const shown = show === 'line' ? frog === end : changed === by && only, met = shown && card === end;\n  useEffect(() => { lumina.goal(met); lumina.scene({ ...(show === 'line' ? { frogStarted: start, frogIsOn: frog } : { startedWith: start, countersNow: cells.filter(Boolean).length }), numberInTheBox: card ?? 'none yet' }); }, [dd.at, cells, met]);\n  const inHand = dd.held || dd.picked;\n  useEffect(() => { if (inHand && inHand !== 'frog') lumina.say(WORDS[cards[Number(inHand.slice(5)) - 1]]); }, [inHand]);\n  const tap = k => { playSound('pop'); setCells(c => c.map((v, i) => (i === k ? !v : v))); };\n  const dir = frog > start ? 1 : -1, arcs = Array.from({ length: Math.abs(frog - start) }, (_, k) => [start + k * dir, start + (k + 1) * dir]);\n  const S = 88, fx = k => W / 2 + ((k % 5) - 2) * (S + 6), fy = k => 24 + S / 2 + Math.floor(k / 5) * (S + 8);\n  return (\n    <Panel title={op === '+' ? 'Put Together' : 'Take Away'} caption={show === 'line' ? 'Drag the frog along the line. Drag a number to the box.' : 'Tap a circle to put one in or take one off. Drag a number to the box.'}>\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {show === 'frame' ? cells.map((on, k) => <g key={k} id={'cell-' + (k + 1)} onClick={() => tap(k)} transform={`translate(${fx(k)}, ${fy(k)})`} style={{ cursor: 'pointer' }}>\n          <rect x={-S / 2} y={-S / 2} width={S} height={S} rx=\"10\" fill=\"#16223a\" stroke=\"#64748b\" strokeWidth=\"2\" />\n          {on ? <g><circle r=\"32\" fill={k < start ? '#fbbf24' : '#38bdf8'} /><circle r=\"32\" fill={Art.fill.ball || Art.fill.shade} opacity=\"0.6\" stroke=\"#f8fafc\" strokeOpacity=\"0.5\" strokeWidth=\"1.5\" /></g> : k < start ? <circle r=\"30\" fill=\"none\" stroke=\"#fbbf24\" strokeOpacity=\"0.55\" strokeWidth=\"2.5\" strokeDasharray=\"6 6\" /> : null}</g>)\n          : <g><path d={`M ${nx(0) - 14} ${LY} H ${nx(max) + 14}`} stroke=\"#94a3b8\" strokeWidth=\"4\" strokeLinecap=\"round\" />\n            {Array.from({ length: max + 1 }, (_, v) => <g key={v}><rect {...dd.zone('num-' + v)} x={nx(v) - GAP / 2 + 2} y=\"8\" width={GAP - 4} height={FH - 14} rx=\"10\" fill={dd.hover === 'num-' + v ? '#24344f' : 'transparent'} /><path d={`M ${nx(v)} ${LY - 9} v 18`} stroke=\"#94a3b8\" strokeWidth=\"3\" style={{ pointerEvents: 'none' }} /><text x={nx(v)} y={LY + 36} textAnchor=\"middle\" fontSize=\"28\" fontWeight=\"800\" fill={v === start ? '#fbbf24' : '#e2e8f0'} style={{ pointerEvents: 'none' }}>{v}</text></g>)}\n            {arcs.map(([a, b]) => <path key={a} d={`M ${nx(a)} ${LY - 8} Q ${(nx(a) + nx(b)) / 2} ${LY - 74} ${nx(b)} ${LY - 8}`} fill=\"none\" stroke=\"#34d399\" strokeWidth=\"4\" strokeLinecap=\"round\" style={{ pointerEvents: 'none' }} />)}</g>}\n        <rect x=\"16\" y={FH + 10} width={W - 32} height=\"104\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />\n        <rect {...dd.zone('how-many')} x={W - 134} y={FH + 20} width=\"104\" height=\"84\" rx=\"12\" fill={dd.hover === 'how-many' ? '#24344f' : '#0f172a'} stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" />\n        {cards.map((v, k) => { const id = 'card-' + (k + 1), z = dd.at[id] === 'how-many', p = dd.pos(id, z ? { x: W - 82, y: FH + 62 } : { x: 76 + k * 96, y: FH + 62 }); return (\n          <g key={id} {...dd.item(id)} transform={`translate(${p.x}, ${p.y})`}><rect x=\"-36\" y=\"-34\" width=\"72\" height=\"68\" rx=\"12\" fill={dd.picked === id ? '#475569' : '#334155'} stroke=\"#94a3b8\" strokeWidth=\"2\" /><text textAnchor=\"middle\" dominantBaseline=\"central\" y=\"2\" fontSize=\"40\" fontWeight=\"800\" fill=\"#e2e8f0\">{v}</text></g>); })}\n        {show === 'line' && (() => { const p = dd.pos('frog', { x: nx(frog), y: LY - 34 }); return <g {...dd.item('frog')} transform={`translate(${p.x}, ${p.y})`}><circle r=\"28\" fill={dd.picked === 'frog' ? '#475569' : 'transparent'} /><Drawn lift textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"50\" {...(op === '+' ? { transform: 'scale(-1, 1)' } : {})}>🐸</Drawn></g>; })()}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "op": "+",
+    "start": 2,
+    "by": 1,
+    "max": 5,
+    "show": "frame",
+    "cards": [
+     1,
+     4,
+     3
+    ]
+   },
+   "ask": "Two counters. Put in one more. How many now? Put that number in the box.",
+   "goal": "The frame shows 2 and 1 more, and the box holds 3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-3",
+     "to": "#how-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#how-many"
+    }
+   ],
+   "scene": {
+    "startedWith": 2,
+    "countersNow": 2,
+    "numberInTheBox": "none yet"
+   },
+   "proofScene": {
+    "startedWith": 2,
+    "countersNow": 3,
+    "numberInTheBox": 3
+   },
+   "missScene": {
+    "startedWith": 2,
+    "countersNow": 3,
+    "numberInTheBox": 1
+   }
+  },
+  {
+   "params": {
+    "op": "+",
+    "start": 2,
+    "by": 1,
+    "max": 5,
+    "show": "line",
+    "cards": [
+     2,
+     3,
+     5
+    ]
+   },
+   "ask": "The frog is on two. It hops one more. Move it, then put its new number in the box.",
+   "goal": "The frog went from 2 to 3, and the box holds 3.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#how-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#num-3"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#how-many"
+    }
+   ],
+   "scene": {
+    "frogStarted": 2,
+    "frogIsOn": 2,
+    "numberInTheBox": "none yet"
+   },
+   "proofScene": {
+    "frogStarted": 2,
+    "frogIsOn": 3,
+    "numberInTheBox": 3
+   },
+   "missScene": {
+    "frogStarted": 2,
+    "frogIsOn": 3,
+    "numberInTheBox": 2
+   }
+  },
+  {
+   "params": {
+    "op": "+",
+    "start": 1,
+    "by": 3,
+    "max": 5,
+    "show": "frame",
+    "cards": [
+     3,
+     4,
+     5,
+     2
+    ]
+   },
+   "ask": "One counter. Put in three more. How many are there in all?",
+   "goal": "The frame shows 1 and 3 more, and the box holds 4.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#cell-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#how-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#cell-2"
+    },
+    {
+     "do": "click",
+     "target": "#cell-3"
+    },
+    {
+     "do": "click",
+     "target": "#cell-4"
+    },
+    {
+     "do": "drag",
+     "target": "#card-1",
+     "to": "#how-many"
+    }
+   ],
+   "scene": {
+    "startedWith": 1,
+    "countersNow": 1,
+    "numberInTheBox": "none yet"
+   },
+   "proofScene": {
+    "startedWith": 1,
+    "countersNow": 4,
+    "numberInTheBox": 4
+   },
+   "missScene": {
+    "startedWith": 1,
+    "countersNow": 4,
+    "numberInTheBox": 3
+   }
+  },
+  {
+   "params": {
+    "op": "+",
+    "start": 2,
+    "by": 3,
+    "max": 5,
+    "show": "line",
+    "cards": [
+     3,
+     4,
+     2,
+     5
+    ]
+   },
+   "ask": "Two and three more. Show it with the frog. Then put the answer in the box.",
+   "goal": "The frog went from 2 to 5, and the box holds 5.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#num-5"
+    },
+    {
+     "do": "drag",
+     "target": "#card-4",
+     "to": "#how-many"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#num-5"
+    },
+    {
+     "do": "drag",
+     "target": "#card-2",
+     "to": "#how-many"
+    }
+   ],
+   "scene": {
+    "frogStarted": 2,
+    "frogIsOn": 2,
+    "numberInTheBox": "none yet"
+   },
+   "proofScene": {
+    "frogStarted": 2,
+    "frogIsOn": 5,
+    "numberInTheBox": 5
+   },
+   "missScene": {
+    "frogStarted": 2,
+    "frogIsOn": 5,
+    "numberInTheBox": 4
+   }
+  }
+ ]
+}

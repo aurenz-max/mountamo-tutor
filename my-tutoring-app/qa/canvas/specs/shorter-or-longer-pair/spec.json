@@ -1,0 +1,263 @@
+{
+  "id": "shorter-or-longer-pair",
+  "title": "Which One Is More?",
+  "request": {
+    "topic": "Comparing two objects",
+    "grade": "kindergarten",
+    "objective": "Compare two objects by one measurable attribute with words such as longer, heavier and holds more."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-01-B)",
+  "program": "../../programs/measure-line.tsx",
+  "polish": [
+    "One new idea: a comparing word tells about one thing next to another.",
+    "Length, weight, capacity, then a close pair.",
+    "The sticks start at different heights; the taller-looking jar holds less."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "the words say which one is more",
+    "summary": "The child compares two sticks, two boxes on springs or two jars side by side and puts each under its word (shorter or longer, lighter or heavier, holds less or holds more), which is direct comparison with comparative language."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Shorter or Longer",
+        "kind": "tall",
+        "groups": [
+          {
+            "id": "less",
+            "label": "Shorter",
+            "say": "shorter",
+            "from": 3,
+            "to": 3
+          },
+          {
+            "id": "more",
+            "label": "Longer",
+            "say": "longer",
+            "from": 6,
+            "to": 6
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 6
+          },
+          {
+            "id": "b",
+            "v": 3
+          }
+        ]
+      },
+      "ask": "Two sticks. Put one under shorter and one under longer.",
+      "goal": "The short stick is under Shorter and the long one under Longer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-more"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-less"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-less"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-less"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Lighter or Heavier",
+        "kind": "heavy",
+        "groups": [
+          {
+            "id": "less",
+            "label": "Lighter",
+            "say": "lighter",
+            "from": 2,
+            "to": 2
+          },
+          {
+            "id": "more",
+            "label": "Heavier",
+            "say": "heavier",
+            "from": 8,
+            "to": 8
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 2
+          },
+          {
+            "id": "b",
+            "v": 8
+          }
+        ]
+      },
+      "ask": "A heavy box squashes its spring. Which box is lighter, and which is heavier?",
+      "goal": "The light box is under Lighter and the heavy one under Heavier.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-less"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-more"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-more"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-more"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Holds Less or More",
+        "kind": "holds",
+        "groups": [
+          {
+            "id": "less",
+            "label": "Holds less",
+            "say": "holds less",
+            "from": 3,
+            "to": 3
+          },
+          {
+            "id": "more",
+            "label": "Holds more",
+            "say": "holds more",
+            "from": 6,
+            "to": 6
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 3,
+            "shape": "thin"
+          },
+          {
+            "id": "b",
+            "v": 6,
+            "shape": "wide"
+          }
+        ]
+      },
+      "ask": "Pick up each jar to see its cups. Which holds less, and which holds more?",
+      "goal": "The jar of 3 cups is under Holds less and the jar of 6 under Holds more.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-less"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-more"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-more"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-more"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Shorter or Longer",
+        "kind": "tall",
+        "groups": [
+          {
+            "id": "less",
+            "label": "Shorter",
+            "say": "shorter",
+            "from": 5,
+            "to": 5
+          },
+          {
+            "id": "more",
+            "label": "Longer",
+            "say": "longer",
+            "from": 6,
+            "to": 6
+          }
+        ],
+        "items": [
+          {
+            "id": "a",
+            "v": 5
+          },
+          {
+            "id": "b",
+            "v": 6
+          }
+        ]
+      },
+      "ask": "These two are close! Stand them side by side to be sure.",
+      "goal": "The shorter stick is under Shorter and the longer one under Longer.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-less"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-more"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#a",
+          "to": "#in-more"
+        },
+        {
+          "do": "drag",
+          "target": "#b",
+          "to": "#in-more"
+        }
+      ]
+    }
+  ]
+}

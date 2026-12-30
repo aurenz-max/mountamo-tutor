@@ -1,0 +1,308 @@
+{
+  "id": "which-takes-longer",
+  "title": "Shortest to Longest Time",
+  "request": {
+    "topic": "Ordering activities by how long they take",
+    "grade": "kindergarten",
+    "objective": "Order 3 familiar activities from the shortest time to the longest."
+  },
+  "from": "k-audit 2026-12-30, night build (MEAS001-07-C)",
+  "program": "../../programs/measure-line.tsx",
+  "polish": [
+    "One new idea: think how long you would be doing it.",
+    "Three things each time, less alike in look than in time.",
+    "The words are spoken when a card is picked up."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "some things take much longer",
+    "summary": "The child puts three things children do (such as washing hands, eating lunch, a night of sleep) in order from the shortest time to the longest, which is ordering familiar activities by duration."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "A little while, a long while",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "shortest",
+            "say": "the shortest time"
+          },
+          {
+            "label": "longest",
+            "say": "the longest time"
+          }
+        ],
+        "items": [
+          {
+            "id": "sleep",
+            "v": 9,
+            "say": "sleeping all night",
+            "pics": [
+              [
+                "🛏️",
+                52,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "jump",
+            "v": 1,
+            "say": "one frog jump",
+            "pics": [
+              [
+                "🐸",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "teeth",
+            "v": 4,
+            "say": "brushing your teeth",
+            "pics": [
+              [
+                "🪥",
+                52,
+                44,
+                58
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Brushing teeth, a night of sleep, one frog jump. Order them from shortest time to longest.",
+      "goal": "The activities go from the shortest time to the longest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#jump",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#teeth",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#sleep",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#teeth",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#jump",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#sleep",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "How long does it take?",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "shortest",
+            "say": "the shortest time"
+          },
+          {
+            "label": "longest",
+            "say": "the longest time"
+          }
+        ],
+        "items": [
+          {
+            "id": "lunch",
+            "v": 5,
+            "say": "eating your lunch",
+            "pics": [
+              [
+                "🍕",
+                52,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "school",
+            "v": 9,
+            "say": "a whole day at school",
+            "pics": [
+              [
+                "🏫",
+                52,
+                44,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "clap",
+            "v": 1,
+            "say": "one clap of your hands",
+            "pics": [
+              [
+                "👏",
+                52,
+                46,
+                58
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Which is over first? Which goes on and on? Order them from shortest time to longest.",
+      "goal": "The activities go from the shortest time to the longest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#clap",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#lunch",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#school",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#lunch",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#clap",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#school",
+          "to": "#place-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "How long does it take?",
+        "kind": "scene",
+        "ends": [
+          {
+            "label": "shortest",
+            "say": "the shortest time"
+          },
+          {
+            "label": "longest",
+            "say": "the longest time"
+          }
+        ],
+        "items": [
+          {
+            "id": "story",
+            "v": 4,
+            "say": "hearing one story",
+            "pics": [
+              [
+                "📖",
+                52,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "play",
+            "v": 8,
+            "say": "playing outside all afternoon",
+            "pics": [
+              [
+                "⚽",
+                52,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "door",
+            "v": 1,
+            "say": "closing the door",
+            "pics": [
+              [
+                "🚪",
+                52,
+                44,
+                60
+              ]
+            ]
+          }
+        ]
+      },
+      "ask": "Listen to each one and think. Order them from the shortest time to the longest.",
+      "goal": "The activities go from the shortest time to the longest.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#story",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#play",
+          "to": "#place-3"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#story",
+          "to": "#place-1"
+        },
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#place-2"
+        },
+        {
+          "do": "drag",
+          "target": "#play",
+          "to": "#place-3"
+        }
+      ]
+    }
+  ]
+}

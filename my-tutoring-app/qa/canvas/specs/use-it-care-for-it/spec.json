@@ -1,0 +1,478 @@
+{
+  "id": "use-it-care-for-it",
+  "title": "Use It, Care for It",
+  "request": {
+    "topic": "Using and protecting nature",
+    "grade": "kindergarten",
+    "objective": "Tell ways people use natural resources from ways they protect them."
+  },
+  "from": "k-audit 2026-12-30, night build (SS003-02-H)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: we use water, trees and land, and we can also look after them.",
+    "Water, then trees, then all of them.",
+    "The same thing shows in both groups, so the child listens to what is done."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "people use nature and can take care of it too",
+    "summary": "The child sorts what people do with water, trees and soil (drinking water, turning off the tap, making a chair, planting a tree) into using it and taking care of it, which is identifying ways people use and protect natural resources."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Use It, Care for It",
+        "places": [
+          {
+            "id": "use",
+            "label": "Using it",
+            "say": "using it",
+            "pics": [
+              [
+                ":open-hands",
+                0,
+                46,
+                72
+              ]
+            ]
+          },
+          {
+            "id": "care",
+            "label": "Caring for it",
+            "say": "taking care of it",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌱",
+                -28,
+                48,
+                54
+              ],
+              [
+                "❤️",
+                30,
+                46,
+                44
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "drink",
+            "say": "drinking water",
+            "pics": [
+              [
+                "💧",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "use"
+          },
+          {
+            "id": "off",
+            "say": "turning off the tap",
+            "pics": [
+              [
+                "🚰",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "care"
+          },
+          {
+            "id": "bath",
+            "say": "filling a bath",
+            "pics": [
+              [
+                "🛁",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "use"
+          },
+          {
+            "id": "clean",
+            "say": "picking trash out of the river",
+            "bg": "water",
+            "pics": [
+              [
+                "🗑️",
+                52,
+                44,
+                52
+              ]
+            ],
+            "fits": "care"
+          }
+        ]
+      },
+      "ask": "People use water. They can take care of it too. Which is which?",
+      "goal": "Drinking and a bath use water; turning off the tap and cleaning the river take care of it.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#drink",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#off",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#clean",
+          "to": "#in-care"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#drink",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#off",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#bath",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#clean",
+          "to": "#in-care"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Use It, Care for It",
+        "places": [
+          {
+            "id": "use",
+            "label": "Using it",
+            "say": "using it",
+            "pics": [
+              [
+                ":open-hands",
+                0,
+                46,
+                72
+              ]
+            ]
+          },
+          {
+            "id": "care",
+            "label": "Caring for it",
+            "say": "taking care of it",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌱",
+                -28,
+                48,
+                54
+              ],
+              [
+                "❤️",
+                30,
+                46,
+                44
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "chair",
+            "say": "making a chair from wood",
+            "pics": [
+              [
+                "🪑",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "use"
+          },
+          {
+            "id": "plant",
+            "say": "planting a new tree",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌱",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "care"
+          },
+          {
+            "id": "paper",
+            "say": "making paper from trees",
+            "pics": [
+              [
+                "📄",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "use"
+          },
+          {
+            "id": "both",
+            "say": "saving paper by using both sides",
+            "pics": [
+              [
+                "🖍️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "care"
+          },
+          {
+            "id": "fire",
+            "say": "burning wood to keep warm",
+            "bg": "grass",
+            "pics": [
+              [
+                "🔥",
+                52,
+                44,
+                56
+              ]
+            ],
+            "fits": "use"
+          }
+        ]
+      },
+      "ask": "Now trees. Which ways use trees, and which ways take care of them?",
+      "goal": "A chair, paper and a fire use trees; planting and using both sides take care of them.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#chair",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#plant",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#paper",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#both",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-use"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#chair",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#plant",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#paper",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#both",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-use"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Use It, Care for It",
+        "places": [
+          {
+            "id": "use",
+            "label": "Using it",
+            "say": "using it",
+            "pics": [
+              [
+                ":open-hands",
+                0,
+                46,
+                72
+              ]
+            ]
+          },
+          {
+            "id": "care",
+            "label": "Caring for it",
+            "say": "taking care of it",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌱",
+                -28,
+                48,
+                54
+              ],
+              [
+                "❤️",
+                30,
+                46,
+                44
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "eat",
+            "say": "eating corn that grew in the soil",
+            "bg": "field",
+            "pics": [
+              [
+                "🌽",
+                52,
+                44,
+                56
+              ]
+            ],
+            "fits": "use"
+          },
+          {
+            "id": "worm",
+            "say": "putting old leaves back on the soil",
+            "bg": "grass",
+            "pics": [
+              [
+                "🍂",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "care"
+          },
+          {
+            "id": "fish",
+            "say": "catching a fish for dinner",
+            "bg": "water",
+            "pics": [
+              [
+                "🐟",
+                52,
+                44,
+                56
+              ]
+            ],
+            "fits": "use"
+          },
+          {
+            "id": "bag",
+            "say": "a cloth bag, to throw less away",
+            "pics": [
+              [
+                "🛍️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "care"
+          }
+        ]
+      },
+      "ask": "Soil, fish and bags. Who is using nature, and who is caring for it?",
+      "goal": "Corn and fish are used; leaves on the soil and one bag again take care.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#eat",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#worm",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#fish",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#in-care"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#eat",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#worm",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#fish",
+          "to": "#in-use"
+        },
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#in-use"
+        }
+      ]
+    }
+  ]
+}

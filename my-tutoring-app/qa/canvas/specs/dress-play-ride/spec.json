@@ -1,0 +1,572 @@
+{
+  "id": "dress-play-ride",
+  "title": "Ready for the Weather",
+  "request": {
+    "topic": "Weather, clothes, play and travel",
+    "grade": "kindergarten",
+    "objective": "Connect weather to fitting clothes, activities and ways to travel."
+  },
+  "from": "k-audit 2026-12-30, night build (SS003-02-F)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: the weather changes what we wear, what we do and how we travel.",
+    "Two kinds of weather, then three.",
+    "Every problem mixes clothes, play and travel."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "the weather decides what to wear, do and ride",
+    "summary": "The child gives each kind of weather its clothes, its play and its way to travel (a warm coat, sledding, a snow plow), which is connecting weather to clothing, activities and transportation."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Ready for the Weather",
+        "places": [
+          {
+            "id": "snow",
+            "label": "Snowy",
+            "say": "a snowy day",
+            "bg": "snow",
+            "pics": [
+              [
+                "🌨️",
+                0,
+                34,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "sun",
+            "label": "Hot and sunny",
+            "say": "a hot and sunny day",
+            "bg": "grass",
+            "pics": [
+              [
+                "☀️",
+                0,
+                36,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "coat",
+            "say": "a thick, warm coat",
+            "pics": [
+              [
+                "🧥",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "hat",
+            "say": "a hat to keep the sun off",
+            "pics": [
+              [
+                "👒",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "sun"
+          },
+          {
+            "id": "sled",
+            "say": "sliding down a hill on a sled",
+            "pics": [
+              [
+                "🛷",
+                52,
+                48,
+                58
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "beach",
+            "say": "playing at the beach",
+            "pics": [
+              [
+                "🏖️",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "sun"
+          },
+          {
+            "id": "plow",
+            "say": "a truck that clears the snow",
+            "pics": [
+              [
+                "🛻",
+                38,
+                50,
+                50
+              ],
+              [
+                "❄️",
+                84,
+                32,
+                28
+              ]
+            ],
+            "fits": "snow"
+          }
+        ]
+      },
+      "ask": "What do we wear, play and ride? Give each one to its weather.",
+      "goal": "Coat, sled and snow truck: snowy; hat and beach: hot and sunny.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#beach",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#plow",
+          "to": "#in-snow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#coat",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#sled",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#beach",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#plow",
+          "to": "#in-snow"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Ready for the Weather",
+        "places": [
+          {
+            "id": "rain",
+            "label": "Rainy",
+            "say": "a rainy day",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌧️",
+                0,
+                34,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "snow",
+            "label": "Snowy",
+            "say": "a snowy day",
+            "bg": "snow",
+            "pics": [
+              [
+                "🌨️",
+                0,
+                34,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "sun",
+            "label": "Hot and sunny",
+            "say": "a hot and sunny day",
+            "bg": "grass",
+            "pics": [
+              [
+                "☀️",
+                0,
+                36,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "boots",
+            "say": "boots for jumping in puddles",
+            "pics": [
+              [
+                "👢",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "rain"
+          },
+          {
+            "id": "umbrella",
+            "say": "an umbrella to keep the rain off",
+            "pics": [
+              [
+                "☂️",
+                52,
+                44,
+                60
+              ]
+            ],
+            "fits": "rain"
+          },
+          {
+            "id": "skates",
+            "say": "riding a sled down the hill",
+            "pics": [
+              [
+                "🛷",
+                52,
+                48,
+                58
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "drink",
+            "say": "a cold drink to cool down",
+            "pics": [
+              [
+                "🥤",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "sun"
+          },
+          {
+            "id": "sail",
+            "say": "a boat ride on a warm lake",
+            "pics": [
+              [
+                "⛵",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "sun"
+          },
+          {
+            "id": "scarf",
+            "say": "a scarf and warm gloves",
+            "pics": [
+              [
+                "🧣",
+                34,
+                46,
+                48
+              ],
+              [
+                "🧤",
+                78,
+                50,
+                42
+              ]
+            ],
+            "fits": "snow"
+          }
+        ]
+      },
+      "ask": "Rain, snow or hot sun? Think what each thing is for.",
+      "goal": "Boots and umbrella: rainy; sled and scarf: snowy; cold drink and boat ride: sunny.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#boots",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#umbrella",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#skates",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#drink",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#sail",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#scarf",
+          "to": "#in-snow"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#boots",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#umbrella",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#skates",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#drink",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#sail",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#scarf",
+          "to": "#in-snow"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Ready for the Weather",
+        "places": [
+          {
+            "id": "sun",
+            "label": "Hot and sunny",
+            "say": "a hot and sunny day",
+            "bg": "grass",
+            "pics": [
+              [
+                "☀️",
+                0,
+                36,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "rain",
+            "label": "Rainy",
+            "say": "a rainy day",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌧️",
+                0,
+                34,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "snow",
+            "label": "Snowy",
+            "say": "a snowy day",
+            "bg": "snow",
+            "pics": [
+              [
+                "🌨️",
+                0,
+                34,
+                60
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "shades",
+            "say": "dark glasses for bright light",
+            "pics": [
+              [
+                "🕶️",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "sun"
+          },
+          {
+            "id": "man",
+            "say": "building a snowman",
+            "pics": [
+              [
+                "⛄",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "snow"
+          },
+          {
+            "id": "bus",
+            "say": "taking the bus out of the rain",
+            "pics": [
+              [
+                "🚌",
+                52,
+                48,
+                60
+              ]
+            ],
+            "fits": "rain"
+          },
+          {
+            "id": "splash",
+            "say": "splashing in puddles",
+            "pics": [
+              [
+                "💧",
+                34,
+                56,
+                38
+              ],
+              [
+                "💧",
+                72,
+                48,
+                44
+              ]
+            ],
+            "fits": "rain"
+          },
+          {
+            "id": "bike",
+            "say": "a bike ride in light clothes",
+            "pics": [
+              [
+                "🚲",
+                52,
+                48,
+                60
+              ]
+            ],
+            "fits": "sun"
+          }
+        ]
+      },
+      "ask": "One more day out! Match each thing with the weather it is for.",
+      "goal": "Dark glasses and the bike: sunny; bus and puddles: rainy; snowman: snowy.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shades",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#man",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#splash",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#bike",
+          "to": "#in-sun"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shades",
+          "to": "#in-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#man",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-snow"
+        },
+        {
+          "do": "drag",
+          "target": "#splash",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#bike",
+          "to": "#in-sun"
+        }
+      ]
+    }
+  ]
+}
