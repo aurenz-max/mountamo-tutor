@@ -1,0 +1,223 @@
+{
+  "id": "hour-clocks",
+  "title": "Hour Clocks",
+  "request": {
+    "topic": "Telling time to the hour",
+    "grade": "kindergarten",
+    "objective": "Tell the hour hand from the minute hand, set a clock's hour hand to a whole hour shown on a digital board, and write the whole hour a clock shows as a digital time."
+  },
+  "from": "k-audit 2026-12-30 batch 1 (new problems on station-clocks's program)",
+  "program": "../../programs/station-clocks.tsx",
+  "polish": [
+    "One new idea for kindergarten: whole hours only, and which hand is which. Half hours stay in station-clocks (grade 1).",
+    "Shares station-clocks' program (qa/canvas/programs/station-clocks.tsx) with no change to it."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "build",
+      "measure"
+    ],
+    "mechanism": "the short hand names the hour",
+    "summary": "The child moves only the hour hand or only the minute hand to make a whole hour, sets a wall clock's hour hand to the whole hour on a digital departures board, and types the whole hour a wall clock shows onto the board, which shows telling the hour hand from the minute hand and matching analog and digital clocks for whole hours."
+  },
+  "problems": [
+    {
+      "params": {
+        "mode": "set",
+        "hour": 3,
+        "minute": 0,
+        "start": {
+          "hour": 9,
+          "minute": 0
+        }
+      },
+      "ask": "The next train leaves at the time on the board. Set the wall clock to that time.",
+      "goal": "Short hand on 3, long hand on 12.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-3"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "type",
+        "hour": 8,
+        "minute": 0
+      },
+      "ask": "The board is blank. Put the wall clock's time on the board.",
+      "goal": "800 typed (8:00).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#key-8"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-2"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "set",
+        "hour": 6,
+        "minute": 0,
+        "start": {
+          "hour": 6,
+          "minute": 15
+        }
+      },
+      "ask": "Move only the minute hand so the wall clock says six o'clock.",
+      "goal": "The long (minute) hand moved to 12; the short hand stays on 6.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-0"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "set",
+        "hour": 5,
+        "minute": 0,
+        "start": {
+          "hour": 2,
+          "minute": 0
+        }
+      },
+      "ask": "Move only the hour hand so the wall clock says five o'clock.",
+      "goal": "The short (hour) hand moved to 5; the long hand stays on 12.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-10"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-min",
+          "to": "#min-spot-5"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "type",
+        "hour": 11,
+        "minute": 0
+      },
+      "ask": "Put the time on the wall clock onto the board.",
+      "goal": "1100 typed (11:00).",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        },
+        {
+          "do": "click",
+          "target": "#key-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-2"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        },
+        {
+          "do": "click",
+          "target": "#key-1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "mode": "set",
+        "hour": 12,
+        "minute": 0,
+        "start": {
+          "hour": 4,
+          "minute": 0
+        }
+      },
+      "ask": "The last train leaves at the time on the board. Set the wall clock.",
+      "goal": "Both hands on 12.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-0"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hand-hour",
+          "to": "#hour-spot-2"
+        }
+      ]
+    }
+  ]
+}
