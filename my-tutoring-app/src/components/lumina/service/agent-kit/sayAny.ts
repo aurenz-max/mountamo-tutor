@@ -51,3 +51,60 @@ export function useInSentenceMeaning(u: UseInSentence): { idea: string; notIt: s
     notIt: `the word "${u.word}" said alone or in a list, a sentence where "${u.word}" means something else, a sentence without "${u.word}", or a sentence read back from the screen`,
   };
 }
+
+/**
+ * What a told sentence must do (K grammar, 2026-12-30): the child tells a sentence of their own about something on the
+ * canvas, and it has to have these parts. `who-does`: who it is about and what they do. `describes`: a describing word
+ * for the thing. `and` / `but`: two ideas joined by that word. `question`: it asks. `he` / `she` / `they`: that word
+ * stands for who it is about.
+ */
+export type SentenceHas = 'who-does' | 'describes' | 'and' | 'but' | 'question' | 'he' | 'she' | 'they';
+export const SENTENCE_HAS: readonly SentenceHas[] = ['who-does', 'describes', 'and', 'but', 'question', 'he', 'she', 'they'];
+/** A sentence the child tells about `about` (a few words naming what is on the canvas), with the parts in `has`. */
+export interface TellSentence { about: string; has: SentenceHas[] }
+
+const HAS_IDEA: Record<SentenceHas, string> = {
+  'who-does': 'says who it is about and what they do',
+  describes: 'has a describing word for it (big, red, fluffy, happy)',
+  and: 'joins two ideas with "and"',
+  but: 'joins two ideas with "but", the second turning from the first',
+  question: 'asks a question',
+  he: 'uses "he" for who it is about',
+  she: 'uses "she" for who it is about',
+  they: 'uses "they" for who it is about',
+};
+const HAS_NOT: Record<SentenceHas, string> = {
+  'who-does': 'a sentence with no doer or no action',
+  describes: 'a sentence with no describing word',
+  and: 'one idea alone, or two joined by another word',
+  but: 'one idea alone, or two joined by another word',
+  question: 'a telling sentence',
+  he: 'a sentence that says the name or "she" or "they" where "he" goes',
+  she: 'a sentence that says the name or "he" or "they" where "she" goes',
+  they: 'a sentence that says the names or "he" or "she" where "they" goes',
+};
+
+/** The meaning key of a told sentence: the idea, and what does not show it. */
+export function tellSentenceMeaning(t: TellSentence): { idea: string; notIt: string } {
+  return {
+    idea: `A whole sentence of the learner's own about ${t.about} that ${t.has.map(h => HAS_IDEA[h]).join(' and ')}. Any wording that fits the canvas counts; small slips in grammar the skill is not about do not matter.`,
+    notIt: [`a word or a list of words, a sentence about something else, or a sentence read back from the screen`, ...t.has.map(h => HAS_NOT[h])].join('; '),
+  };
+}
+
+const QUESTION_START = /^(who|what|where|when|why|how|which|can|could|do|does|did|is|are|am|was|were|will|would|should|may|have|has)\b/i;
+
+/** Why an example sentence does not show what the told sentence must do, as sentences an author can act on. */
+export function tellExampleIssues(t: TellSentence, example: string): string[] {
+  const e: string[] = [];
+  const words = example.toLowerCase().replace(/[^a-z' ]+/g, ' ').split(/\s+/).filter(Boolean);
+  if (words.length < 3) e.push('the example is not a whole sentence: give one of three words or more');
+  for (const h of t.has) {
+    if ((h === 'and' || h === 'but' || h === 'he' || h === 'she' || h === 'they') && !words.includes(h)) e.push(`the example does not use "${h}"`);
+    if (h === 'question' && !(/\?\s*$/.test(example) && QUESTION_START.test(example.trim()))) e.push('the example is not a question: start it with a question word and end it with ?');
+  }
+  if (!t.has.includes('question') && /\?\s*$/.test(example)) e.push('the example is a question, and the ask is for a telling sentence');
+  if (t.has.includes('and') && t.has.includes('but')) e.push('a told sentence joins with and or with but, not both');
+  if (t.has.filter(h => h === 'he' || h === 'she' || h === 'they').length > 1) e.push('a told sentence uses one of he, she and they');
+  return e;
+}

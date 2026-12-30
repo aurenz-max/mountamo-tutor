@@ -54,6 +54,10 @@ const BY_MODE: Record<SpokenPracticeMode, SpokenPracticeItem> = {
   pronoun_choice: frame('pronoun_choice', 'Look at this picture and listen. ... can swim. What word fits?', 'she', 'he', '👧'),
   verb_form: frame('verb_form', 'Look at this picture and listen. The dogs ... fast. What word fits: run or runs?', 'run', 'runs', '🐶🐶', ['run', 'runs']),
   verb_tense: frame('verb_tense', 'Look at this picture and listen. Yesterday I ... home. What word fits: walk or walked?', 'walked', 'walk', '🚶', ['walk', 'walked']),
+  joining_word: frame('joining_word', 'Look at this picture, then listen. I like apples ... I do not like beans. What word fits: and or but?', 'but', 'and', '🍎', ['and', 'but']),
+  how_word: frame('how_word', 'Look at this picture and listen. The snail moves ... . What word fits: slowly or quickly?', 'slowly', 'quickly', '🐌', ['slowly', 'quickly']),
+  who_did: frame('who_did', 'Look at this picture, then listen. The cat chased the dog. Who chased?', 'cat', 'dog', '🐱🐶', ['cat', 'dog']),
+  whole_sentence: frame('whole_sentence', 'Look at this picture, then listen to these words: "The big dog." Is that a whole sentence: yes or no?', 'no', 'yes', '🐶', ['yes', 'no']),
 };
 
 const pack = (items: SpokenPracticeItem[], challengeType: SpokenPracticeMode = items[0].mode) => ({
