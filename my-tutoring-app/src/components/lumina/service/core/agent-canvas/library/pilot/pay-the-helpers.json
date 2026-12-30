@@ -1,0 +1,330 @@
+{
+ "id": "pay-the-helpers",
+ "title": "Pay the Helpers",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "count",
+   "choose"
+  ],
+  "mechanism": "a job that is done earns its pay",
+  "summary": "The child looks at which classroom jobs are done, counts out play coins and gives each helper the pay on the job card, and none for a job that is not done, which shows paying people for a service."
+ },
+ "request": {
+  "topic": "Paying for work",
+  "grade": "kindergarten",
+  "objective": "Use play money to pay people for helping with a task."
+ },
+ "source": "// Paying people for their work (K social studies). Each helper stands by a job card: the picture before and now, and how\n// many coins the job pays. The child drags play coins from the purse to a helper's hand.\n// params.helpers: [{ id, pic, name, job, mess, pay, done }]: job is what they were to do (for the tutor), mess the emoji\n//   that was there before the job (three of them), done whether it is all in the basket now. params.coins: coins in the purse.\n// Goal: each helper whose job is done holds exactly the job's pay, and one whose job is not done holds none.\nfunction Display({ params, lumina }) {\n  const helpers = (Array.isArray(params.helpers) ? params.helpers : [{ id: 'ana', pic: '👧🏽', name: 'Ana', job: 'pick up the leaves', mess: '🍂', pay: 3, done: true }]).slice(0, 3), coins = Math.min(10, Number(params.coins) || 6);\n  const n = helpers.length, W = 680, H = 440, CW = Math.min(300, 650 / n), svgRef = useRef(null), cx = k => W / 2 + (k - (n - 1) / 2) * CW;\n  const zones = {}; helpers.forEach((h, k) => { zones['hand-' + h.id] = { x: cx(k) - CW / 2 + 8, y: 8, w: CW - 16, h: 324 }; });\n  const dd = useDragDrop({ svgRef, zones, reach: 24, onDrop: () => playSound('chime', { loud: 0.3 }) });\n  const holds = h => dd.inZone('hand-' + h.id).length, met = helpers.every(h => holds(h) === (h.done ? h.pay : 0));\n  useEffect(() => { lumina.goal(met); lumina.scene({ helpers: helpers.map(h => `${h.name}: job is to ${h.job}, ${h.done ? 'the mess is gone' : 'the mess is still there'}, the job pays ${h.pay}, has been given ${holds(h)}`), coinsInThePurse: coins - helpers.reduce((s, h) => s + holds(h), 0) }); }, [dd.at, met]);\n  const pic = (e, x, y, s) => <Drawn lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} style={{ pointerEvents: 'none' }}>{e}</Drawn>;\n  const coin = r => <g><circle r={r} fill=\"#f59e0b\" /><circle r={r} fill={Art.fill.sheen} stroke=\"#fde68a\" strokeWidth=\"2\" /></g>;\n  const floor = (h, x, mess) => <g><rect x={x - 48} y=\"22\" width=\"96\" height=\"78\" rx=\"10\" fill=\"#6b4423\" /><rect x={x - 48} y=\"22\" width=\"96\" height=\"78\" rx=\"10\" fill={Art.fill.wood} opacity=\"0.55\" stroke=\"#ffcf96\" strokeWidth=\"1.5\" />{!mess && <g>{[-13, 0, 13].map(a => <g key={a}>{pic(h.mess, x + a, 48, 24)}</g>)}{pic('🧺', x, 66, 58)}</g>}{mess && [[-24, 46], [20, 52], [-4, 80]].map(([a, b], i) => <g key={i}>{pic(h.mess, x + a, b, 30)}</g>)}</g>;\n  return (\n    <Panel title=\"Pay the Helpers\" caption=\"Drag a coin to a helper. Drag it back to the purse to take it away.\">\n      <svg ref={svgRef} {...dd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {helpers.map((h, k) => { const x = cx(k), g = Math.min(66, CW * 0.26); return <g key={h.id} id={'helper-' + h.id}>\n          <rect x={x - CW / 2 + 5} y=\"8\" width={CW - 10} height=\"324\" rx=\"16\" fill=\"#16223a\" stroke=\"#475569\" strokeWidth=\"2\" {...dd.zone('hand-' + h.id)} />\n          <g transform={n > 2 ? `translate(${x * 0.06}, 4) scale(0.94)` : undefined}>{floor(h, x - g, true)}{floor(h, x + g, !h.done)}<path d={`M ${x - 8} 61 h 14 m -6 -6 l 7 6 l -7 6`} stroke=\"#e2e8f0\" strokeWidth=\"3.5\" fill=\"none\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /></g>\n          <Drawn lift x={x - g * 0.9} y=\"166\" textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"98\">{h.pic}</Drawn>\n          <g><rect x={x + g * 0.05} y=\"128\" width={g * 1.7} height=\"82\" rx=\"10\" fill=\"#1e293b\" stroke=\"#64748b\" strokeWidth=\"2\" />{Array.from({ length: h.pay }, (_, q) => <g key={q} transform={`translate(${x + g * 0.9 + ((q % 3) - (Math.min(3, h.pay - Math.floor(q / 3) * 3) - 1) / 2) * 28}, ${h.pay > 3 ? 154 + Math.floor(q / 3) * 30 : 169})`}><circle r=\"11\" fill=\"none\" stroke=\"#fbbf24\" strokeWidth=\"2.5\" /></g>)}</g>\n          <rect x={x - CW / 2 + 14} y=\"234\" width={CW - 28} height=\"88\" rx=\"14\" fill={dd.hover === 'hand-' + h.id ? '#334155' : '#0f172a'} stroke=\"#94a3b8\" strokeWidth=\"2.5\" strokeDasharray=\"6 5\" /></g>; })}\n        <rect x=\"16\" y=\"344\" width={W - 32} height=\"86\" rx=\"14\" fill=\"#1e293b\" stroke=\"#475569\" strokeWidth=\"2\" />{pic('👛', 64, 386, 62)}\n        {Array.from({ length: coins }, (_, k) => { const id = 'coin-' + (k + 1), z = dd.at[id], i = z ? dd.inZone(z).indexOf(id) : 0, box = z && zones[z], per = Math.max(3, Math.floor(((box ? box.w : 200) - 30) / 42)), home = z ? { x: box.x + box.w / 2 + ((i % per) - (Math.min(per, dd.inZone(z).length - Math.floor(i / per) * per) - 1) / 2) * 42, y: (dd.inZone(z).length > per ? 258 : 278) + Math.floor(i / per) * 40 } : { x: 136 + k * 54, y: 387 }, p = dd.pos(id, home); return (\n          <g key={id} {...dd.item(id)} transform={`translate(${p.x}, ${p.y})`}><circle r=\"24\" fill={dd.picked === id ? '#475569' : 'transparent'} />{coin(18)}</g>); })}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "helpers": [
+     {
+      "id": "ana",
+      "pic": "👧🏽",
+      "name": "Ana",
+      "job": "pick up the leaves",
+      "mess": "🍂",
+      "pay": 3,
+      "done": true
+     }
+    ],
+    "coins": 6
+   },
+   "ask": "Ana cleaned up all the leaves. Pay her what the card says.",
+   "goal": "Ana has 3 coins.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#hand-ana"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#hand-ana"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#hand-ana"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#hand-ana"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#hand-ana"
+    }
+   ],
+   "scene": {
+    "helpers": [
+     "Ana: job is to pick up the leaves, the mess is gone, the job pays 3, has been given 0"
+    ],
+    "coinsInThePurse": 6
+   },
+   "proofScene": {
+    "helpers": [
+     "Ana: job is to pick up the leaves, the mess is gone, the job pays 3, has been given 3"
+    ],
+    "coinsInThePurse": 3
+   },
+   "missScene": {
+    "helpers": [
+     "Ana: job is to pick up the leaves, the mess is gone, the job pays 3, has been given 2"
+    ],
+    "coinsInThePurse": 4
+   }
+  },
+  {
+   "params": {
+    "helpers": [
+     {
+      "id": "sam",
+      "pic": "👦🏿",
+      "name": "Sam",
+      "job": "put the crayons away",
+      "mess": "🖍️",
+      "pay": 2,
+      "done": true
+     },
+     {
+      "id": "mia",
+      "pic": "🧒🏻",
+      "name": "Mia",
+      "job": "put the balls away",
+      "mess": "⚽",
+      "pay": 4,
+      "done": true
+     }
+    ],
+    "coins": 8
+   },
+   "ask": "Two jobs are done. Pay each helper what the card says.",
+   "goal": "Sam has 2 coins and Mia has 4.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#hand-sam"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#hand-sam"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-6",
+     "to": "#hand-mia"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#hand-sam"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#hand-sam"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#hand-sam"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#hand-sam"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-6",
+     "to": "#hand-mia"
+    }
+   ],
+   "scene": {
+    "helpers": [
+     "Sam: job is to put the crayons away, the mess is gone, the job pays 2, has been given 0",
+     "Mia: job is to put the balls away, the mess is gone, the job pays 4, has been given 0"
+    ],
+    "coinsInThePurse": 8
+   },
+   "proofScene": {
+    "helpers": [
+     "Sam: job is to put the crayons away, the mess is gone, the job pays 2, has been given 2",
+     "Mia: job is to put the balls away, the mess is gone, the job pays 4, has been given 4"
+    ],
+    "coinsInThePurse": 2
+   },
+   "missScene": {
+    "helpers": [
+     "Sam: job is to put the crayons away, the mess is gone, the job pays 2, has been given 4",
+     "Mia: job is to put the balls away, the mess is gone, the job pays 4, has been given 2"
+    ],
+    "coinsInThePurse": 2
+   }
+  },
+  {
+   "params": {
+    "helpers": [
+     {
+      "id": "mia",
+      "pic": "🧒🏻",
+      "name": "Mia",
+      "job": "pick up the paper",
+      "mess": "📄",
+      "pay": 3,
+      "done": true
+     },
+     {
+      "id": "ana",
+      "pic": "👧🏽",
+      "name": "Ana",
+      "job": "put the bears away",
+      "mess": "🧸",
+      "pay": 3,
+      "done": false
+     },
+     {
+      "id": "sam",
+      "pic": "👦🏿",
+      "name": "Sam",
+      "job": "pick up the leaves",
+      "mess": "🍂",
+      "pay": 2,
+      "done": true
+     }
+    ],
+    "coins": 9
+   },
+   "ask": "Look at each job. Pay only the helpers who finished.",
+   "goal": "Mia has 3 coins, Sam has 2 and Ana has none, because her job is not done.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#hand-sam"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#hand-sam"
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coin-1",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-2",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-3",
+     "to": "#hand-mia"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-4",
+     "to": "#hand-ana"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-5",
+     "to": "#hand-ana"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-6",
+     "to": "#hand-ana"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-7",
+     "to": "#hand-sam"
+    },
+    {
+     "do": "drag",
+     "target": "#coin-8",
+     "to": "#hand-sam"
+    }
+   ],
+   "scene": {
+    "helpers": [
+     "Mia: job is to pick up the paper, the mess is gone, the job pays 3, has been given 0",
+     "Ana: job is to put the bears away, the mess is still there, the job pays 3, has been given 0",
+     "Sam: job is to pick up the leaves, the mess is gone, the job pays 2, has been given 0"
+    ],
+    "coinsInThePurse": 9
+   },
+   "proofScene": {
+    "helpers": [
+     "Mia: job is to pick up the paper, the mess is gone, the job pays 3, has been given 3",
+     "Ana: job is to put the bears away, the mess is still there, the job pays 3, has been given 0",
+     "Sam: job is to pick up the leaves, the mess is gone, the job pays 2, has been given 2"
+    ],
+    "coinsInThePurse": 4
+   },
+   "missScene": {
+    "helpers": [
+     "Mia: job is to pick up the paper, the mess is gone, the job pays 3, has been given 3",
+     "Ana: job is to put the bears away, the mess is still there, the job pays 3, has been given 3",
+     "Sam: job is to pick up the leaves, the mess is gone, the job pays 2, has been given 2"
+    ],
+    "coinsInThePurse": 1
+   }
+  }
+ ]
+}

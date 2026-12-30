@@ -1,0 +1,243 @@
+{
+  "id": "find-the-nature",
+  "title": "Find the Nature",
+  "request": {
+    "topic": "Natural features",
+    "grade": "kindergarten",
+    "objective": "Identify basic natural features in pictures, such as trees, mountains and rivers."
+  },
+  "from": "k-audit 2026-12-30, night build (SS003-03-A)",
+  "program": "../../programs/nature-or-made.tsx",
+  "polish": [
+    "One new idea: some things were there before people built anything.",
+    "The miss rings the things people built.",
+    "More things and closer look-alikes as it goes: a bridge over the river, a castle of stone beside rocks.",
+    "Program shared with find-what-people-made."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "nature was there before people built",
+    "summary": "The child finds and rings every natural thing in a picture of a place (mountains, trees, rivers, rocks) and none of the things people built, and says how many, which shows identifying natural features."
+  },
+  "problems": [
+    {
+      "params": {
+        "find": "nature",
+        "things": [
+          {
+            "is": "mountain",
+            "x": 130,
+            "y": 150,
+            "s": 130
+          },
+          {
+            "is": "house",
+            "x": 330,
+            "y": 210,
+            "s": 110
+          },
+          {
+            "is": "tree",
+            "x": 530,
+            "y": 190,
+            "s": 130
+          },
+          {
+            "is": "car",
+            "x": 220,
+            "y": 350,
+            "s": 90
+          },
+          {
+            "is": "rock",
+            "x": 470,
+            "y": 350,
+            "s": 80
+          }
+        ]
+      },
+      "ask": "Some of these things come from nature. Ring each one. How many?",
+      "goal": "The mountain, the tree and the rock are ringed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-5"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "nature",
+        "things": [
+          {
+            "is": "river"
+          },
+          {
+            "is": "mountain",
+            "x": 560,
+            "y": 140,
+            "s": 130
+          },
+          {
+            "is": "bridge",
+            "x": 170,
+            "y": 320,
+            "s": 110
+          },
+          {
+            "is": "tent",
+            "x": 120,
+            "y": 200,
+            "s": 100
+          },
+          {
+            "is": "pine",
+            "x": 270,
+            "y": 170,
+            "s": 110
+          },
+          {
+            "is": "tree",
+            "x": 420,
+            "y": 190,
+            "s": 110
+          }
+        ]
+      },
+      "ask": "Ring each thing that comes from nature. Look at the water too. How many?",
+      "goal": "The river, the mountain and both trees are ringed; the bridge and tent are not.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-5"
+        },
+        {
+          "do": "click",
+          "target": "#thing-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-4"
+        }
+      ]
+    },
+    {
+      "params": {
+        "find": "nature",
+        "things": [
+          {
+            "is": "river"
+          },
+          {
+            "is": "cloud",
+            "x": 300,
+            "y": 70,
+            "s": 110
+          },
+          {
+            "is": "castle",
+            "x": 120,
+            "y": 190,
+            "s": 130
+          },
+          {
+            "is": "rock",
+            "x": 260,
+            "y": 250,
+            "s": 80
+          },
+          {
+            "is": "windmill",
+            "x": 560,
+            "y": 170,
+            "s": 130
+          },
+          {
+            "is": "flowers",
+            "x": 410,
+            "y": 230,
+            "s": 80
+          },
+          {
+            "is": "boat",
+            "x": 470,
+            "y": 325,
+            "s": 90
+          }
+        ]
+      },
+      "ask": "Look at the sky and the water too. Ring each thing from nature. How many?",
+      "goal": "The river, the cloud, the rock and the flower are ringed.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#thing-1"
+        },
+        {
+          "do": "click",
+          "target": "#thing-2"
+        },
+        {
+          "do": "click",
+          "target": "#thing-4"
+        },
+        {
+          "do": "click",
+          "target": "#thing-6"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#thing-3"
+        },
+        {
+          "do": "click",
+          "target": "#thing-5"
+        },
+        {
+          "do": "click",
+          "target": "#thing-7"
+        }
+      ]
+    }
+  ]
+}
