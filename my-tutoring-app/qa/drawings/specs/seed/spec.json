@@ -1,0 +1,24 @@
+{
+ "id": "seed",
+ "words": [
+  "seed",
+  "seeds",
+  "sunflower seeds",
+  "sunflower seed"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "three striped sunflower seeds",
+ "about": "Plant one, give it water, and a sunflower grows.",
+ "shows": [
+  "plants",
+  "life cycle",
+  "growing",
+  "letter S"
+ ],
+ "lesson": {
+  "category": "nature",
+  "clue": "you plant it and a flower grows",
+  "stand_in": "🌱"
+ }
+}

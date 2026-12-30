@@ -1,0 +1,25 @@
+{
+ "id": "fireworks",
+ "words": [
+  "fireworks",
+  "firework"
+ ],
+ "emoji": [
+  "🎆"
+ ],
+ "kind": "object",
+ "subject": "bright fireworks bursting in the night sky",
+ "about": "They fly up and burst into sparks on the Fourth of July and at New Year.",
+ "shows": [
+  "celebrations",
+  "Independence Day",
+  "New Year",
+  "night"
+ ],
+ "moves": "they burst and fade",
+ "lesson": {
+  "category": "celebration",
+  "clue": "they go boom and light up the night sky",
+  "stand_in": "🎆"
+ }
+}

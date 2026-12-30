@@ -1,0 +1,24 @@
+{
+ "id": "pajamas",
+ "words": [
+  "pajamas",
+  "pyjamas",
+  "pjs",
+  "sleepwear"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a striped pajama shirt and pants",
+ "about": "Soft clothes you put on to go to sleep.",
+ "shows": [
+  "clothes",
+  "bedtime",
+  "routines",
+  "patterns"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "you put them on to go to sleep",
+  "stand_in": "🛌"
+ }
+}

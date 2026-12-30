@@ -1,0 +1,24 @@
+{
+ "id": "avocado",
+ "words": [
+  "avocado"
+ ],
+ "emoji": [
+  "🥑"
+ ],
+ "kind": "food",
+ "subject": "half an avocado with its big brown seed",
+ "about": "A soft green fruit with one big seed. It comes from Mexico.",
+ "shows": [
+  "food",
+  "fruit",
+  "seed",
+  "letter A",
+  "Mexico"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is soft and green with one big round seed inside",
+  "stand_in": "🥑"
+ }
+}

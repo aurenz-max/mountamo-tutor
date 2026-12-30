@@ -1,0 +1,24 @@
+{
+ "id": "street-light",
+ "words": [
+  "street light",
+  "streetlight",
+  "lamp post",
+  "street lamp"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a tall street light, shining",
+ "about": "It lights the road and the sidewalk at night.",
+ "shows": [
+  "town",
+  "safety",
+  "light",
+  "night"
+ ],
+ "lesson": {
+  "category": "place",
+  "clue": "it stands by the road and shines at night",
+  "stand_in": "💡"
+ }
+}

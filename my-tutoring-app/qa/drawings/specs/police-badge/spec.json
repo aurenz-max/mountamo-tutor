@@ -1,0 +1,23 @@
+{
+ "id": "police-badge",
+ "words": [
+  "police badge",
+  "badge",
+  "officer badge"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a gold police badge with a star",
+ "about": "A police officer wears it on the chest to show who they are.",
+ "shows": [
+  "community helpers",
+  "police officer",
+  "star",
+  "symbols"
+ ],
+ "lesson": {
+  "category": "thing",
+  "clue": "a police officer pins it on a shirt",
+  "stand_in": "⭐"
+ }
+}

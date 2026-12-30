@@ -1,0 +1,22 @@
+{
+ "id": "soccer-goal",
+ "words": [
+  "goal",
+  "soccer goal",
+  "goal net"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a white soccer goal with a net",
+ "about": "You kick the ball into it to score.",
+ "shows": [
+  "sports",
+  "soccer",
+  "rectangle"
+ ],
+ "lesson": {
+  "category": "play",
+  "clue": "you kick the ball into it to score",
+  "stand_in": "⚽"
+ }
+}

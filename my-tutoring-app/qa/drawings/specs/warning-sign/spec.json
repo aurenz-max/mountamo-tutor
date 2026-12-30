@@ -1,0 +1,25 @@
+{
+ "id": "warning-sign",
+ "words": [
+  "warning sign",
+  "danger sign",
+  "caution sign"
+ ],
+ "emoji": [
+  "⚠"
+ ],
+ "kind": "sign",
+ "subject": "a yellow warning triangle with an exclamation mark",
+ "about": "It tells people to look out because something near can hurt them.",
+ "shows": [
+  "safety signs",
+  "triangle",
+  "signs and symbols",
+  "danger"
+ ],
+ "lesson": {
+  "category": "place",
+  "clue": "it tells you to look out",
+  "stand_in": "⚠"
+ }
+}

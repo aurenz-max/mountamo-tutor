@@ -1,0 +1,26 @@
+{
+ "id": "menorah",
+ "words": [
+  "menorah",
+  "hanukkah candles",
+  "hanukkiah"
+ ],
+ "emoji": [
+  "🕎"
+ ],
+ "kind": "object",
+ "subject": "a gold menorah with nine lit candles",
+ "about": "Families who keep Hanukkah light one more candle each night.",
+ "shows": [
+  "celebrations",
+  "Hanukkah",
+  "counting",
+  "candles"
+ ],
+ "calm": true,
+ "lesson": {
+  "category": "celebration",
+  "clue": "it holds nine candles in a row",
+  "stand_in": "🕎"
+ }
+}

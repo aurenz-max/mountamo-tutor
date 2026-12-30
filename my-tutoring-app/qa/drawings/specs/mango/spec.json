@@ -1,0 +1,23 @@
+{
+ "id": "mango",
+ "words": [
+  "mango"
+ ],
+ "emoji": [
+  "🥭"
+ ],
+ "kind": "food",
+ "subject": "a ripe red and yellow mango with a leaf",
+ "about": "A sweet fruit with a big flat seed. It grows where it is hot.",
+ "shows": [
+  "food",
+  "fruit",
+  "letter M",
+  "hot places"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is a sweet orange fruit from hot places, with one big flat seed",
+  "stand_in": "🥭"
+ }
+}

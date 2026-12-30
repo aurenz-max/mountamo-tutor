@@ -1,0 +1,24 @@
+{
+ "id": "adobe-house",
+ "words": [
+  "adobe house",
+  "desert house",
+  "mud brick house",
+  "clay house"
+ ],
+ "emoji": [],
+ "kind": "building",
+ "subject": "a clay house with a flat roof in a hot, dry place",
+ "about": "Its thick clay walls keep the inside cool when the sun is hot.",
+ "shows": [
+  "homes",
+  "desert",
+  "hot places",
+  "climate"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "its thick clay walls stay cool in the hot sun",
+  "stand_in": "🏜"
+ }
+}

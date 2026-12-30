@@ -28,7 +28,7 @@ const FIRST = { '👜': 'bag', '🧱': 'brick', '🎀': 'bow', '🍞': 'bread', 
   '🪙': 'gold-coin', '🥜': 'one-peanut', '🍊': 'one-orange', '🧊': 'ice-cube', '🍬': 'one-candy', '🥒': 'one-cucumber', '🥔': 'one-potato', '✉': 'envelope', '💡': 'light-bulb', '🧹': 'broom', '☁': 'cloud', '🍂': 'fall-leaves', '⚙': 'gear' };
 
 /** Drawings that show more than one of the thing. An activity may count what is on the screen, so these never stand for one. */
-const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice', 'mail', 'orange', 'peach', 'peanut', 'plum', 'potato']);
+const GROUP = new Set(['blueberries', 'candy', 'coin', 'cucumber', 'dice', 'ice', 'mail', 'orange', 'peach', 'peanut', 'plum', 'potato', 'dumplings', 'flip-flops', 'seed', 'sushi']);
 
 /** Emoji a drawing also stands for, beside the ones its own spec lists. */
 const ALSO = { 'school-bus': ['🚌'], zip: ['🤐'] };
