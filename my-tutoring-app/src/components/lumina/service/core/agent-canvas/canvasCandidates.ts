@@ -20,6 +20,7 @@ import { Type, type Schema } from '../../aiProvider/aiTypes';
 import { ai } from '../../aiClient';
 import { CANVAS_LIBRARY, type CanvasLibraryEntry } from './library';
 import { CANVAS_PILOT } from './library/pilot';
+import awaitingJudge from './library/awaitingJudge.json';
 import { heldCanvasIds } from './pilotVotes';
 import { knownMisconceptions } from '../../misconceptions/registry';
 
@@ -93,11 +94,14 @@ export const isPreschoolLesson = (gradeLevel?: string | null, objectives?: Reado
  * The pool every lesson draws from: the voted library and every unvoted (pilot) canvas that passed `canvas-check`,
  * less those voted down and not fixed since (`heldCanvasIds`). USER 2026-12-29: a missing vote never keeps a canvas from
  * a lesson; more checks belong where a canvas is made. Only the pilot student is asked to vote.
+ *
+ * `library/awaitingJudge.json` lists new canvases the independent judge has not passed yet (USER 2026-12-30: "run our
+ * independent judge on them to make sure they work good"). They stay out until it does: delete an id to let one in.
  */
 export function canvasPool(_studentId?: string | null): Array<{ entry: CanvasLibraryEntry; pilot: boolean }> {
   const promoted = new Set(CANVAS_LIBRARY.map(c => c.id));
   const pool = CANVAS_LIBRARY.map(entry => ({ entry, pilot: false }));
-  const held = heldCanvasIds();
+  const held = new Set([...Array.from(heldCanvasIds()), ...awaitingJudge]);
   for (const entry of CANVAS_PILOT) if (!promoted.has(entry.id) && !held.has(entry.id)) pool.push({ entry, pilot: true });
   return pool;
 }

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PRESCHOOL_LESSON, canvasPool, canvasesMatchedFor, findCanvas, gradeBelow, gradesFor, isPreschoolLesson, practiceCandidates, preschoolRun, type CanvasOffer } from './canvasCandidates';
 import { CANVAS_LIBRARY } from './library';
 import { CANVAS_PILOT } from './library/pilot';
+import awaitingJudge from './library/awaitingJudge.json';
 import { UNIVERSAL_CATALOG, applyCanvasPicks, withCanvasOffers } from '../../manifest/generate-manifest';
 import { flattenManifestToLayout } from '../../manifest/flattenManifest';
 import type { ExhibitManifest } from '../../../types';
@@ -16,9 +17,13 @@ afterEach(() => { held = new Set(); generateContent.mockReset(); });
 describe('canvas pool', () => {
   it('offers every unvoted canvas to every child, never a held or promoted one', () => {
     expect(CANVAS_PILOT.length).toBeGreaterThan(0);
-    const unvoted = CANVAS_PILOT.filter(c => !CANVAS_LIBRARY.some(l => l.id === c.id)).length;
+    const unvoted = CANVAS_PILOT.filter(c => !CANVAS_LIBRARY.some(l => l.id === c.id) && !awaitingJudge.includes(c.id)).length;
     for (const who of ['2001', null, '1004']) expect(canvasPool(who).filter(p => p.pilot).length).toBe(unvoted);
     expect(canvasPool('2001').filter(p => !p.pilot).length).toBe(CANVAS_LIBRARY.length);
+    for (const id of awaitingJudge) {
+      expect(CANVAS_PILOT.some(c => c.id === id), id).toBe(true);
+      expect(canvasPool('2001').some(p => p.entry.id === id), id).toBe(false);
+    }
     held = new Set([CANVAS_PILOT[0].id]);
     expect(canvasPool('2001').some(p => p.entry.id === CANVAS_PILOT[0].id)).toBe(false);
   });
