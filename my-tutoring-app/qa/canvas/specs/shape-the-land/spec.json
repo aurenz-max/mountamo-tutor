@@ -1,0 +1,249 @@
+{
+ "id": "shape-the-land",
+ "title": "Shape the Land",
+ "request": {
+  "topic": "How wind and water change the land",
+  "grade": "kindergarten",
+  "objective": "Run rain, wind and waves on a sand hill to find out how each one changes its shape."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-02-G); written by Claude Code, no model call",
+ "program": "../../programs/shape-the-land.tsx",
+ "polish": [
+  "One idea: rain, wind and waves each change land in their own way. One storm, a stronger change from the same storm, two together, then rock, which hardly changes.",
+  "The hill keeps a dotted line where it began, so every change can be seen. The smooth button starts again."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment"
+  ],
+  "mechanism": "rain, wind and waves wear land away",
+  "summary": "Run rain, wind or waves on a sand hill and watch its shape change, until it matches the hill on the card. Showing how wind and water change the shape of land with a model."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Who Did This?",
+    "made": [
+     "rain"
+    ],
+    "forces": [
+     "wind",
+     "rain"
+    ]
+   },
+   "ask": "Something cut grooves in the hill on the card. Make your hill look like it.",
+   "goal": "One rain.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#rain"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Eaten Away",
+    "made": [
+     "waves",
+     "waves"
+    ],
+    "say": {
+     "choices": [
+      "rain",
+      "wind",
+      "waves"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "wind",
+      "because": "thinks wind took the side of the hill"
+     }
+    ]
+   },
+   "ask": "The side of this hill is gone. Was it rain, wind or waves? Make it happen.",
+   "goal": "Waves, two times.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#waves"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#waves"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#waves"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "A Moving Hill",
+    "made": [
+     "wind",
+     "wind",
+     "wind"
+    ]
+   },
+   "ask": "This sand hill has moved along. What moved it, and how many times?",
+   "goal": "Wind, three times.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#waves"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#rain"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Two Storms",
+    "made": [
+     "rain",
+     "waves"
+    ]
+   },
+   "ask": "Two different things changed this hill. Which two?",
+   "goal": "Rain and waves.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#rain"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#waves"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#rain"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "click",
+     "target": "#wind"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    }
+   ]
+  }
+ ]
+}

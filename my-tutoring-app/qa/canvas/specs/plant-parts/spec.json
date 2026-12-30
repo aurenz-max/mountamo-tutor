@@ -1,0 +1,307 @@
+{
+ "id": "plant-parts",
+ "title": "Plant Parts",
+ "request": {
+  "topic": "The parts of a plant: roots, stem, leaves, flower and seeds",
+  "grade": "kindergarten",
+  "objective": "Name the roots, stem, leaves, flower and seeds of a real plant, and tell what each part does."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-01-A); written by Claude Code, no model call",
+ "program": "../../programs/which-part.tsx",
+ "polish": [
+  "One idea: plants are made of the same few parts. A seedling's three, a sunflower's five, the same parts on a tree, then what each part does.",
+  "A sticker says its word when it is picked up; a place on a plant stays quiet, so the child has to know the part."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "every plant has roots, a stem and leaves",
+  "summary": "Put the names roots, stem, leaves, flower and seeds on the right parts of a seedling, a sunflower and a tree, then give each part its job. Identifying and naming basic plant parts by looking at real plants."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "A Little Plant",
+    "figures": [
+     "seedling"
+    ],
+    "jobs": [
+     "nleaves",
+     "nroots",
+     "nstem"
+    ]
+   },
+   "ask": "This little plant has three parts. Put each name on its part.",
+   "goal": "Roots, stem and leaves are named.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nleaves",
+     "to": "#seedling-leaves"
+    },
+    {
+     "do": "drag",
+     "target": "#nroots",
+     "to": "#seedling-roots"
+    },
+    {
+     "do": "drag",
+     "target": "#nstem",
+     "to": "#seedling-stem"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#nleaves",
+     "to": "#seedling-stem"
+    },
+    {
+     "do": "drag",
+     "target": "#nroots",
+     "to": "#seedling-roots"
+    },
+    {
+     "do": "drag",
+     "target": "#nstem",
+     "to": "#seedling-leaves"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Sunflower",
+    "figures": [
+     "sunflower"
+    ],
+    "jobs": [
+     "nseeds",
+     "nstem",
+     "nflower",
+     "nroots",
+     "nleaves"
+    ]
+   },
+   "ask": "Look closely at the sunflower. Put all five names on it.",
+   "goal": "All five parts are named.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nseeds",
+     "to": "#sunflower-seeds"
+    },
+    {
+     "do": "drag",
+     "target": "#nstem",
+     "to": "#sunflower-stem"
+    },
+    {
+     "do": "drag",
+     "target": "#nflower",
+     "to": "#sunflower-flower"
+    },
+    {
+     "do": "drag",
+     "target": "#nroots",
+     "to": "#sunflower-roots"
+    },
+    {
+     "do": "drag",
+     "target": "#nleaves",
+     "to": "#sunflower-leaves"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#nseeds",
+     "to": "#sunflower-flower"
+    },
+    {
+     "do": "drag",
+     "target": "#nstem",
+     "to": "#sunflower-stem"
+    },
+    {
+     "do": "drag",
+     "target": "#nflower",
+     "to": "#sunflower-seeds"
+    },
+    {
+     "do": "drag",
+     "target": "#nroots",
+     "to": "#sunflower-roots"
+    },
+    {
+     "do": "drag",
+     "target": "#nleaves",
+     "to": "#sunflower-leaves"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "A Tree",
+    "figures": [
+     "tree"
+    ],
+    "jobs": [
+     "nstem",
+     "nleaves",
+     "nroots"
+    ]
+   },
+   "ask": "A tree is a plant too. Where are its stem, leaves and roots?",
+   "goal": "The trunk is the stem; leaves and roots are named.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nstem",
+     "to": "#tree-stem"
+    },
+    {
+     "do": "drag",
+     "target": "#nleaves",
+     "to": "#tree-leaves"
+    },
+    {
+     "do": "drag",
+     "target": "#nroots",
+     "to": "#tree-roots"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#nstem",
+     "to": "#tree-roots"
+    },
+    {
+     "do": "drag",
+     "target": "#nleaves",
+     "to": "#tree-leaves"
+    },
+    {
+     "do": "drag",
+     "target": "#nroots",
+     "to": "#tree-stem"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Each Part Does",
+    "figures": [
+     "sunflower"
+    ],
+    "parts": [
+     "sunflower.roots",
+     "sunflower.stem",
+     "sunflower.leaves",
+     "sunflower.seeds"
+    ],
+    "jobs": [
+     "baby",
+     "light",
+     "straw",
+     "drink"
+    ],
+    "say": "baby",
+    "choices": [
+     "roots",
+     "seeds",
+     "leaves"
+    ],
+    "wrong": [
+     {
+      "says": "roots",
+      "because": "thinks a new plant starts from the part in the soil"
+     }
+    ]
+   },
+   "ask": "What can grow into a new plant: roots, seeds or leaves? Give every part its job.",
+   "goal": "New plant on seeds, sun on leaves, cup on stem, water on roots.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#baby",
+     "to": "#sunflower-seeds"
+    },
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#sunflower-leaves"
+    },
+    {
+     "do": "drag",
+     "target": "#straw",
+     "to": "#sunflower-stem"
+    },
+    {
+     "do": "drag",
+     "target": "#drink",
+     "to": "#sunflower-roots"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#baby",
+     "to": "#sunflower-roots"
+    },
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#sunflower-leaves"
+    },
+    {
+     "do": "drag",
+     "target": "#straw",
+     "to": "#sunflower-stem"
+    },
+    {
+     "do": "drag",
+     "target": "#drink",
+     "to": "#sunflower-seeds"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

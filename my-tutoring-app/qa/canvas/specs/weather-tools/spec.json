@@ -1,0 +1,205 @@
+{
+ "id": "weather-tools",
+ "title": "Weather Tools",
+ "request": {
+  "topic": "Measuring weather with a thermometer, a rain gauge and a wind sock",
+  "grade": "kindergarten",
+  "objective": "Read a thermometer, a rain gauge and a wind sock, and record what they show on a weather card."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-01-E); written by Claude Code, no model call",
+ "program": "../../programs/weather-tools.tsx",
+ "polish": [
+  "One idea: a tool shows one thing about the weather, and we write down what it shows. Rain gauge, then the thermometer beside it, then the wind sock, then all three on a new day.",
+  "The card starts empty, and the child sees only their own mark on it."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "measure"
+  ],
+  "mechanism": "weather tools show rain, warmth and wind",
+  "summary": "Read a rain gauge, a thermometer and a wind sock in the yard and record each one on a weather card. Measuring and recording basic weather conditions with simple tools."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Rain Gauge",
+    "tools": [
+     "rain"
+    ],
+    "rain": 3
+   },
+   "ask": "It rained last night. How high is the water? Mark it on the card.",
+   "goal": "The card shows 3.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#rain-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#rain-5"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Rain and Warmth",
+    "tools": [
+     "temp",
+     "rain"
+    ],
+    "temp": 2,
+    "rain": 1
+   },
+   "ask": "Now there is a thermometer too. Write down what both tools show.",
+   "goal": "Cool, and 1.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#temp-2"
+    },
+    {
+     "do": "click",
+     "target": "#rain-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#temp-1"
+    },
+    {
+     "do": "click",
+     "target": "#rain-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Wind Sock",
+    "tools": [
+     "wind",
+     "temp"
+    ],
+    "wind": 2,
+    "temp": 3,
+    "say": {
+     "about": "wind",
+     "choices": [
+      "thermometer",
+      "wind sock"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "thermometer",
+      "because": "thinks one tool tells everything about the weather"
+     }
+    ]
+   },
+   "ask": "Which tells you about wind, the thermometer or the wind sock? Write down both.",
+   "goal": "Strong wind, and warm.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#wind-2"
+    },
+    {
+     "do": "click",
+     "target": "#temp-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#wind-1"
+    },
+    {
+     "do": "click",
+     "target": "#temp-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "A New Day",
+    "tools": [
+     "wind",
+     "rain",
+     "temp"
+    ],
+    "wind": 0,
+    "rain": 0,
+    "temp": 4
+   },
+   "ask": "It is a new day. Read all three tools and fill in the card.",
+   "goal": "No wind, no rain, hot.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#wind-0"
+    },
+    {
+     "do": "click",
+     "target": "#rain-0"
+    },
+    {
+     "do": "click",
+     "target": "#temp-4"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#wind-1"
+    },
+    {
+     "do": "click",
+     "target": "#rain-1"
+    },
+    {
+     "do": "click",
+     "target": "#temp-4"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  }
+ ]
+}

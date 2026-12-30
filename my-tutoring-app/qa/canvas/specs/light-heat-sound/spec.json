@@ -1,0 +1,392 @@
+{
+ "id": "light-heat-sound",
+ "title": "Light, Heat, Sound",
+ "request": {
+  "topic": "Forms of energy around us",
+  "grade": "kindergarten",
+  "objective": "Find which everyday things give light, heat or sound."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-03-C); written by Claude Code, no model call",
+ "program": "../../programs/test-bench.tsx",
+ "polish": [
+  "One idea: energy comes to us as light, heat or sound. On the dark bench a lamp lights the room, a toaster melts the ice beside it, a drum can be heard.",
+  "A campfire and a candle give two kinds, so either box is right for them; the goal knows every kind a thing gives.",
+  "The child tests, sees what really happens, and sorts by what they saw. The bench is honest for every thing: nothing says whether a box is right.",
+  "A tap says a thing's name or a box's name; every box has a picture of what it means."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "sort"
+  ],
+  "mechanism": "energy as light, heat and sound",
+  "summary": "Switch things on at a dark bench and see what each one gives: a lamp lights the dark, a toaster melts ice, a drum makes sound. Sort them by light, heat and sound, with a campfire that gives two. Recognizing and naming basic forms of energy in everyday situations."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "What Does It Give?",
+    "test": "give",
+    "bins": [
+     "light",
+     "sound"
+    ],
+    "things": [
+     "lamp",
+     "drum",
+     "flashlight",
+     "bell"
+    ]
+   },
+   "ask": "Try each one on the dark bench. Does it give light or sound?",
+   "goal": "Lamp and flashlight give light, drum and bell give sound.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lamp",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#lamp",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#drum",
+     "to": "#sound"
+    },
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#bell",
+     "to": "#sound"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#drum",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#lamp",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#drum",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#bell",
+     "to": "#sound"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Does It Give?",
+    "test": "give",
+    "bins": [
+     "heat",
+     "light",
+     "sound"
+    ],
+    "things": [
+     "toaster",
+     "trumpet",
+     "bulb",
+     "tea"
+    ]
+   },
+   "ask": "Watch the ice too. Which ones give heat, light or sound?",
+   "goal": "Toaster and hot tea give heat, light bulb gives light, trumpet gives sound.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#toaster",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#toaster",
+     "to": "#heat"
+    },
+    {
+     "do": "drag",
+     "target": "#trumpet",
+     "to": "#sound"
+    },
+    {
+     "do": "drag",
+     "target": "#bulb",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#tea",
+     "to": "#heat"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#trumpet",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#toaster",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#trumpet",
+     "to": "#sound"
+    },
+    {
+     "do": "drag",
+     "target": "#bulb",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#tea",
+     "to": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Does It Give?",
+    "test": "give",
+    "bins": [
+     "sound",
+     "heat"
+    ],
+    "things": [
+     "fire",
+     "guitar",
+     "candle",
+     "radio"
+    ]
+   },
+   "ask": "Which of these can warm your hands, and which can you hear?",
+   "goal": "Campfire and candle give heat, guitar and radio give sound.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fire",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#fire",
+     "to": "#heat"
+    },
+    {
+     "do": "drag",
+     "target": "#guitar",
+     "to": "#sound"
+    },
+    {
+     "do": "drag",
+     "target": "#candle",
+     "to": "#heat"
+    },
+    {
+     "do": "drag",
+     "target": "#radio",
+     "to": "#sound"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#guitar",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#fire",
+     "to": "#heat"
+    },
+    {
+     "do": "drag",
+     "target": "#guitar",
+     "to": "#heat"
+    },
+    {
+     "do": "drag",
+     "target": "#candle",
+     "to": "#heat"
+    },
+    {
+     "do": "drag",
+     "target": "#radio",
+     "to": "#sound"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Does It Give?",
+    "test": "give",
+    "bench": false,
+    "bins": [
+     "light",
+     "heat",
+     "sound"
+    ],
+    "things": [
+     "flashlight",
+     "spring",
+     "drum",
+     "toaster",
+     "lamp"
+    ],
+    "say": "spring",
+    "wrong": [
+     {
+      "says": "light",
+      "because": "thinks a hot thing always glows"
+     }
+    ]
+   },
+   "ask": "What does a hot spring give: light, heat or sound? Then sort them all.",
+   "goal": "Flashlight and lamp light, hot spring and toaster heat, drum sound.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#spring",
+     "to": "#heat"
+    },
+    {
+     "do": "drag",
+     "target": "#drum",
+     "to": "#sound"
+    },
+    {
+     "do": "drag",
+     "target": "#toaster",
+     "to": "#heat"
+    },
+    {
+     "do": "drag",
+     "target": "#lamp",
+     "to": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#spring",
+     "to": "#light"
+    },
+    {
+     "do": "drag",
+     "target": "#drum",
+     "to": "#sound"
+    },
+    {
+     "do": "drag",
+     "target": "#toaster",
+     "to": "#sound"
+    },
+    {
+     "do": "drag",
+     "target": "#lamp",
+     "to": "#light"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

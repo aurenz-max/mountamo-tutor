@@ -1,0 +1,389 @@
+{
+ "id": "magnet-water-light",
+ "title": "Three Tests",
+ "request": {
+  "topic": "Material tests: magnet, water and light",
+  "grade": "kindergarten",
+  "objective": "Test things with a magnet, in water and in a light, and sort them by what they do."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-02-C); written by Claude Code, no model call",
+ "program": "../../programs/test-bench.tsx",
+ "polish": [
+  "One idea: a material shows what it is like when it is tested. One test per problem: a magnet, then a tub of water, then a flashlight whose light bounces off shiny things onto the wall.",
+  "The child tests, sees what really happens, and sorts by what they saw. The bench is honest for every thing: nothing says whether a box is right.",
+  "A tap says a thing's name or a box's name; every box has a picture of what it means."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "sort"
+  ],
+  "mechanism": "materials are told apart by tests",
+  "summary": "Test everyday things with a magnet, in a tub of water and under a flashlight, then sort them: sticks to the magnet or not, floats or sinks, shines the light back or not. Basic material properties: magnetic attraction, floating and sinking, light reflection."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Magnet Test",
+    "test": "magnet",
+    "bins": [
+     "magnet",
+     "nomagnet"
+    ],
+    "things": [
+     "nut",
+     "sock",
+     "clip",
+     "pencil"
+    ]
+   },
+   "ask": "Which things stick to a magnet? Test them, then sort them.",
+   "goal": "Steel bolt and paper clip stick, sock and pencil do not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nut",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#nut",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#sock",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "drag",
+     "target": "#clip",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#pencil",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sock",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#nut",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#sock",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#clip",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#pencil",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Water Test",
+    "test": "tub",
+    "bins": [
+     "floats",
+     "sinks"
+    ],
+    "things": [
+     "apple",
+     "clip",
+     "log",
+     "rock"
+    ],
+    "say": "clip",
+    "wrong": [
+     {
+      "says": "floats",
+      "because": "thinks small things float and big things sink"
+     }
+    ]
+   },
+   "ask": "A little paper clip: floats or sinks? Test it, then sort them all.",
+   "goal": "Apple and log float, paper clip and rock sink.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#apple",
+     "to": "#floats"
+    },
+    {
+     "do": "drag",
+     "target": "#clip",
+     "to": "#sinks"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#floats"
+    },
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#sinks"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#clip",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#apple",
+     "to": "#sinks"
+    },
+    {
+     "do": "drag",
+     "target": "#clip",
+     "to": "#floats"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#sinks"
+    },
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#sinks"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Light Test",
+    "test": "shine",
+    "bins": [
+     "noshine",
+     "shiny"
+    ],
+    "things": [
+     "mirror",
+     "brick",
+     "spoon",
+     "teddy"
+    ]
+   },
+   "ask": "Which things bounce the light back? Test them, then sort them.",
+   "goal": "Mirror and spoon shine back, brick and teddy bear do not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#mirror",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#mirror",
+     "to": "#shiny"
+    },
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#noshine"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#shiny"
+    },
+    {
+     "do": "drag",
+     "target": "#teddy",
+     "to": "#noshine"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#mirror",
+     "to": "#shiny"
+    },
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#noshine"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#noshine"
+    },
+    {
+     "do": "drag",
+     "target": "#teddy",
+     "to": "#noshine"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Magnet Test",
+    "test": "magnet",
+    "bench": false,
+    "bins": [
+     "nomagnet",
+     "magnet"
+    ],
+    "things": [
+     "can",
+     "bucket",
+     "paper",
+     "spoon",
+     "log"
+    ]
+   },
+   "ask": "No magnet this time. Which things would stick to one?",
+   "goal": "Can and metal spoon stick; plastic bucket, paper and log do not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#can",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#bucket",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "drag",
+     "target": "#paper",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#can",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#bucket",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#paper",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#magnet"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#nomagnet"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

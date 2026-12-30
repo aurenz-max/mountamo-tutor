@@ -1,0 +1,271 @@
+{
+ "id": "fix-the-bridge",
+ "title": "Fix the Bridge",
+ "request": {
+  "topic": "Improve a design after a failed test",
+  "grade": "kindergarten",
+  "objective": "Change a bridge that failed its test, test it again and keep improving it until it works."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI004-01-H); written by Claude Code, no model call",
+ "program": "../../programs/bridge-fix.tsx",
+ "polish": [
+  "One idea: a design that fails is changed and tested again. The first screen already shows the failed test.",
+  "Something that only looks nice (a ribbon, paint) is always on the tray, because a common first fix is to decorate.",
+  "A weak middle, then a heavier load, then a ball that rolls off the side (a new kind of trouble), then a wide river that needs two changes."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "experiment"
+  ],
+  "mechanism": "change the design after a failed test and test again",
+  "summary": "Look at how a bridge failed, add a post, a fold, a plank or a rail, and test it again until the car gets across. Improving a design with a specific change based on test results."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "The Car Fell In",
+    "deck": "paper",
+    "load": "car",
+    "parts": [
+     "ribbon",
+     "post",
+     "fold"
+    ]
+   },
+   "ask": "The bridge broke! Change it so the car can cross. Test it again.",
+   "goal": "A post or folded paper is added.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#post",
+     "to": "#under"
+    },
+    {
+     "do": "click",
+     "target": "#test"
+    },
+    {
+     "do": "wait",
+     "ms": 2300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ribbon",
+     "to": "#deck"
+    },
+    {
+     "do": "click",
+     "target": "#test"
+    },
+    {
+     "do": "wait",
+     "ms": 2300
+    }
+   ],
+   "also": [
+    [
+     {
+      "do": "drag",
+      "target": "#fold",
+      "to": "#deck"
+     },
+     {
+      "do": "click",
+      "target": "#test"
+     },
+     {
+      "do": "wait",
+      "ms": 2300
+     }
+    ]
+   ]
+  },
+  {
+   "params": {
+    "title": "A Heavy Truck",
+    "deck": "card",
+    "load": "truck",
+    "parts": [
+     "paint",
+     "fold",
+     "flag",
+     "plank"
+    ]
+   },
+   "ask": "A heavy truck broke this one. How can you make it stronger?",
+   "goal": "A plank or folded paper is added.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#plank",
+     "to": "#deck"
+    },
+    {
+     "do": "click",
+     "target": "#test"
+    },
+    {
+     "do": "wait",
+     "ms": 2300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#paint",
+     "to": "#deck"
+    },
+    {
+     "do": "drag",
+     "target": "#flag",
+     "to": "#deck"
+    },
+    {
+     "do": "click",
+     "target": "#test"
+    },
+    {
+     "do": "wait",
+     "ms": 2300
+    }
+   ],
+   "also": [
+    [
+     {
+      "do": "drag",
+      "target": "#fold",
+      "to": "#deck"
+     },
+     {
+      "do": "click",
+      "target": "#test"
+     },
+     {
+      "do": "wait",
+      "ms": 2300
+     }
+    ]
+   ]
+  },
+  {
+   "params": {
+    "title": "The Ball Rolled Off",
+    "deck": "card",
+    "load": "marble",
+    "parts": [
+     "post",
+     "rail",
+     "plank"
+    ]
+   },
+   "ask": "The bridge did not break, but the ball rolled off. What change will fix that?",
+   "goal": "A side rail is added.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rail",
+     "to": "#deck"
+    },
+    {
+     "do": "click",
+     "target": "#test"
+    },
+    {
+     "do": "wait",
+     "ms": 2300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#post",
+     "to": "#under"
+    },
+    {
+     "do": "drag",
+     "target": "#plank",
+     "to": "#deck"
+    },
+    {
+     "do": "click",
+     "target": "#test"
+    },
+    {
+     "do": "wait",
+     "ms": 2300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "A Wide River",
+    "deck": "card",
+    "load": "truck",
+    "wide": true,
+    "parts": [
+     "post",
+     "ribbon",
+     "post2"
+    ]
+   },
+   "ask": "This river is wide. One change may not be enough. Keep testing!",
+   "goal": "Both posts are under the bridge.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#post",
+     "to": "#under"
+    },
+    {
+     "do": "click",
+     "target": "#test"
+    },
+    {
+     "do": "wait",
+     "ms": 1500,
+     "shot": "one-post"
+    },
+    {
+     "do": "drag",
+     "target": "#post2",
+     "to": "#under"
+    },
+    {
+     "do": "click",
+     "target": "#test"
+    },
+    {
+     "do": "wait",
+     "ms": 2300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#post",
+     "to": "#under"
+    },
+    {
+     "do": "drag",
+     "target": "#ribbon",
+     "to": "#deck"
+    },
+    {
+     "do": "click",
+     "target": "#test"
+    },
+    {
+     "do": "wait",
+     "ms": 2300
+    }
+   ]
+  }
+ ]
+}

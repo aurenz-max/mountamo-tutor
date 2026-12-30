@@ -1,0 +1,349 @@
+{
+ "id": "made-of-what",
+ "title": "What Is It Made Of?",
+ "request": {
+  "topic": "Materials in everyday things: wood, metal, plastic, cloth",
+  "grade": "kindergarten",
+  "objective": "Find what everyday things are made of: wood, metal, plastic or fabric."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-02-B); written by Claude Code, no model call",
+ "program": "../../programs/picture-sort.tsx",
+ "polish": [
+  "One idea: a thing and the stuff it is made of are different. The places are close looks at real wood, metal, plastic and cloth.",
+  "The pencil and the pen look alike but are made of different stuff; a sock and a shirt are different things made of the same stuff."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "everyday things grouped by material",
+  "summary": "Match everyday things to what they are made of: a log, chair and pencil to wood, a spoon, key and can to metal, a bucket and toothbrush to plastic, a sock and scarf to cloth. Identifying common materials (wood, metal, plastic, fabric) in everyday objects."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Made of What?",
+    "places": [
+     "wood",
+     "cloth"
+    ],
+    "things": [
+     "log",
+     "sock",
+     "chair",
+     "scarf"
+    ]
+   },
+   "ask": "What is each thing made of: wood or cloth?",
+   "goal": "Log and chair at wood, sock and scarf at cloth.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#wood"
+    },
+    {
+     "do": "drag",
+     "target": "#sock",
+     "to": "#cloth"
+    },
+    {
+     "do": "drag",
+     "target": "#chair",
+     "to": "#wood"
+    },
+    {
+     "do": "drag",
+     "target": "#scarf",
+     "to": "#cloth"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#wood"
+    },
+    {
+     "do": "drag",
+     "target": "#sock",
+     "to": "#cloth"
+    },
+    {
+     "do": "drag",
+     "target": "#chair",
+     "to": "#cloth"
+    },
+    {
+     "do": "drag",
+     "target": "#scarf",
+     "to": "#cloth"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Made of What?",
+    "places": [
+     "metal",
+     "plastic",
+     "wood"
+    ],
+    "things": [
+     "spoon",
+     "bucket",
+     "ladder",
+     "key",
+     "brush"
+    ],
+    "say": "key",
+    "wrong": [
+     {
+      "says": "plastic",
+      "because": "thinks every small hard thing is plastic"
+     }
+    ]
+   },
+   "ask": "What is a key made of: metal, plastic or wood? Then sort them all.",
+   "goal": "Spoon and key at metal, bucket and toothbrush at plastic, ladder at wood.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#metal"
+    },
+    {
+     "do": "drag",
+     "target": "#bucket",
+     "to": "#plastic"
+    },
+    {
+     "do": "drag",
+     "target": "#ladder",
+     "to": "#wood"
+    },
+    {
+     "do": "drag",
+     "target": "#key",
+     "to": "#metal"
+    },
+    {
+     "do": "drag",
+     "target": "#brush",
+     "to": "#plastic"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#spoon",
+     "to": "#plastic"
+    },
+    {
+     "do": "drag",
+     "target": "#bucket",
+     "to": "#metal"
+    },
+    {
+     "do": "drag",
+     "target": "#ladder",
+     "to": "#wood"
+    },
+    {
+     "do": "drag",
+     "target": "#key",
+     "to": "#metal"
+    },
+    {
+     "do": "drag",
+     "target": "#brush",
+     "to": "#plastic"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Made of What?",
+    "places": [
+     "cloth",
+     "wood",
+     "plastic",
+     "metal"
+    ],
+    "things": [
+     "pencil",
+     "pen",
+     "shirt",
+     "can"
+    ]
+   },
+   "ask": "A pencil and a pen look alike. What is each thing made of?",
+   "goal": "Pencil at wood, pen at plastic, shirt at cloth, can at metal.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#pencil",
+     "to": "#wood"
+    },
+    {
+     "do": "drag",
+     "target": "#pen",
+     "to": "#plastic"
+    },
+    {
+     "do": "drag",
+     "target": "#shirt",
+     "to": "#cloth"
+    },
+    {
+     "do": "drag",
+     "target": "#can",
+     "to": "#metal"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pencil",
+     "to": "#plastic"
+    },
+    {
+     "do": "drag",
+     "target": "#pen",
+     "to": "#plastic"
+    },
+    {
+     "do": "drag",
+     "target": "#shirt",
+     "to": "#cloth"
+    },
+    {
+     "do": "drag",
+     "target": "#can",
+     "to": "#metal"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Made of What?",
+    "places": [
+     "metal",
+     "cloth",
+     "wood",
+     "plastic"
+    ],
+    "things": [
+     "door",
+     "clip",
+     "jeans",
+     "bottle",
+     "nut",
+     "dress"
+    ]
+   },
+   "ask": "Sort these six things by what they are made of.",
+   "goal": "Door at wood, paper clip and bolt at metal, jeans and dress at cloth, bottle at plastic.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#door",
+     "to": "#wood"
+    },
+    {
+     "do": "drag",
+     "target": "#clip",
+     "to": "#metal"
+    },
+    {
+     "do": "drag",
+     "target": "#jeans",
+     "to": "#cloth"
+    },
+    {
+     "do": "drag",
+     "target": "#bottle",
+     "to": "#plastic"
+    },
+    {
+     "do": "drag",
+     "target": "#nut",
+     "to": "#metal"
+    },
+    {
+     "do": "drag",
+     "target": "#dress",
+     "to": "#cloth"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#door",
+     "to": "#metal"
+    },
+    {
+     "do": "drag",
+     "target": "#clip",
+     "to": "#plastic"
+    },
+    {
+     "do": "drag",
+     "target": "#jeans",
+     "to": "#cloth"
+    },
+    {
+     "do": "drag",
+     "target": "#bottle",
+     "to": "#plastic"
+    },
+    {
+     "do": "drag",
+     "target": "#nut",
+     "to": "#metal"
+    },
+    {
+     "do": "drag",
+     "target": "#dress",
+     "to": "#cloth"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

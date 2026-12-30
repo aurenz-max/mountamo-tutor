@@ -1,0 +1,244 @@
+{
+ "id": "take-from-the-land",
+ "title": "Take From the Land",
+ "request": {
+  "topic": "The things we use come from the land, and taking them changes it",
+  "grade": "kindergarten",
+  "objective": "Find which part of the land each thing is made from, see how taking it changes the land, and care for the land after."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-02-H); written by Claude Code, no model call",
+ "program": "../../programs/take-from-the-land.tsx",
+ "polish": [
+  "One idea: what we use comes from trees, water and rock, and the land shows what was taken. Three things from three places, then plant again where trees were cut, then use old paper so no tree is cut.",
+  "A cut tree leaves a stump, the lake drops, the rock leaves a hole: the land keeps the mark until the child does something about it."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "experiment"
+  ],
+  "mechanism": "using trees, water and rock changes the land",
+  "summary": "Take a tree, water or rock from the land to make a chair, a drink or a stone castle, see the stump or the lower lake it leaves, then plant new trees or use old paper again. Connecting natural resources to their everyday uses and their impact on the environment."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Where Is It From?",
+    "orders": [
+     "castle",
+     "chair"
+    ],
+    "trees": 3
+   },
+   "ask": "What on this land can make a castle? What can make a chair?",
+   "goal": "Rock for the castle, a tree for the chair.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rock-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-2",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tree-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#rock-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Three Things",
+    "orders": [
+     "drink",
+     "book",
+     "chair"
+    ],
+    "trees": 4,
+    "say": {
+     "order": "book",
+     "choices": [
+      "trees",
+      "water",
+      "rock"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "rock",
+      "because": "does not know that paper is made from wood"
+     }
+    ]
+   },
+   "ask": "What is the paper in a book made from: trees, water or rock? Make all three things.",
+   "goal": "Water for the drink, trees for the book and the chair.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#water-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-4",
+     "to": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#water-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#rock-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-4",
+     "to": "#card-3"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Plant Again",
+    "orders": [
+     "house",
+     "chair"
+    ],
+    "trees": 4,
+    "young": 2,
+    "keep": true
+   },
+   "ask": "Make both things from trees. Then fix the land: leave no stumps.",
+   "goal": "Two trees cut, two little trees planted.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#tree-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-3",
+     "to": "#card-2"
+    },
+    {
+     "do": "drag",
+     "target": "#young-1",
+     "to": "#spot-1"
+    },
+    {
+     "do": "drag",
+     "target": "#young-2",
+     "to": "#spot-3"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tree-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#tree-3",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Keep the Trees",
+    "orders": [
+     "book",
+     "drink"
+    ],
+    "trees": 3,
+    "old": true,
+    "keep": true
+   },
+   "ask": "Make a book and a drink. This time, leave every tree standing.",
+   "goal": "Old paper for the book, water for the drink.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#old-1",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#water-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#tree-2",
+     "to": "#card-1"
+    },
+    {
+     "do": "drag",
+     "target": "#water-1",
+     "to": "#card-2"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,429 @@
+{
+ "id": "wash-and-brush",
+ "title": "Wash and Brush",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "order",
+   "experiment"
+  ],
+  "mechanism": "soap, scrubbing and rinsing take germs away",
+  "summary": "Use water, soap, scrubbing, a rinse and a towel on muddy hands, and toothpaste, a brush and water on teeth, until the germs are gone. Practicing health and hygiene: handwashing, dental care and daily routines."
+ },
+ "request": {
+  "topic": "Keeping clean: washing hands and brushing teeth",
+  "grade": "kindergarten",
+  "objective": "Do the steps of washing hands and brushing teeth so that the germs are really gone."
+ },
+ "source": "// Clean up (K science). Two hands with mud and germs on them, or teeth after a snack, and the things that clean them. The child does the\n// steps, in whatever order they think: water, soap, scrub, rinse, towel. Each step does what it really does: soap will not foam on dry\n// hands, rinsing before soap leaves the germs, a towel on soapy hands leaves soap. They keep going until it is clean.\n// params.what: 'hands' | 'teeth'. params.tools: keys of TOOLS on the tray. params.start: 'dirty' | 'soapy' (hands wet with foam on them already).\n// params.title: the Panel's title. params.say: { choices } tool names, what comes right after soap or paste; params.wrong: [{ says, because }].\nfunction Display({ params, lumina }) {\n  const W = 680, H = 446, hands = params.what !== 'teeth', TOOLS = { water: ['water', 'faucet'], soap: ['soap', 'soap'], scrub: ['scrub', 'open-hands'], towel: ['towel', null], paste: ['toothpaste', null], brush: ['brush', 'toothbrush'], rinse: ['water', 'cup'], paint: ['paint', 'paint-palette'], candy: ['candy', 'candy'], glove: ['glove', 'glove'] };\n  const given = (Array.isArray(params.tools) ? params.tools : []).filter(t => TOOLS[t]).slice(0, 6), tools = given.length >= 3 ? given : hands ? ['water', 'soap', 'scrub', 'towel'] : ['paste', 'brush', 'rinse'];\n  const first = params.start === 'soapy' ? { germs: true, loose: false, foam: true, wet: true } : { germs: true, loose: false, foam: false, wet: false };\n  const [s, setS] = useState(first), [last, setLast] = useState(null), [n, setN] = useState(0), svgRef = useRef(null);\n  const use = (t, v) => { if (t === 'water' || t === 'rinse') return { ...v, wet: true, foam: false, germs: v.germs && !v.loose, loose: false }; if (t === 'soap') return v.wet ? { ...v, foam: true } : v; if (t === 'paste') return { ...v, foam: true }; if (t === 'scrub' || t === 'brush') return v.foam ? { ...v, loose: true } : v; if (t === 'towel') return { ...v, wet: false }; if (t === 'paint' || t === 'candy') return { ...v, germs: true, loose: false }; return v; };\n  const dnd = useDragDrop({ svgRef, zones: { place: { x: 120, y: 30, w: 440, h: 270 } }, reach: 30, onDrop: (t, z) => { dnd.move(t, null); if (!z) return; setS(v => use(t, v)); setLast(t); setN(k => k + 1); playSound(t === 'water' || t === 'rinse' ? 'splash' : t === 'scrub' || t === 'brush' ? 'whoosh' : 'pop', { loud: 0.4 }); } });\n  useEffect(() => { if (dnd.picked) lumina.say(TOOLS[dnd.picked][0]); }, [dnd.picked]);\n  const now = JSON.stringify([s, n]);\n  useEffect(() => { lumina.goal(!s.germs && !s.foam && (!hands || !s.wet)); lumina.scene({ cleaning: hands ? 'two hands' : 'teeth', dirtAndGerms: s.germs ? (s.loose ? 'rubbed loose, still there in the foam' : 'still on') : 'gone', foam: s.foam, ...(hands ? { wet: s.wet } : {}), lastUsed: last ? TOOLS[last][0] : 'nothing yet', onTheTray: tools.map(t => TOOLS[t][0]) }); }, [now]);\n  useEffect(() => { const q = params.say; if (q && Array.isArray(q.choices)) lumina.answer(hands ? 'scrub' : 'brush', Array.isArray(params.wrong) ? params.wrong : [], q.choices); }, []);\n  const pic = (name, x, y, z) => <Drawn thing={name} x={x} y={y} fontSize={z} textAnchor=\"middle\" dominantBaseline=\"middle\">⬜</Drawn>;\n  const own = { towel: <g><path d=\"M -34 -26 H 34 V 26 H -34 Z\" fill=\"#38bdf8\" stroke=\"#e0f2fe\" strokeWidth=\"2.5\" /><path d=\"M -34 12 H 34 M -34 19 H 34\" stroke=\"#fff\" strokeWidth=\"3\" /><path d=\"M -30 26 v 7 M -18 26 v 7 M -6 26 v 7 M 6 26 v 7 M 18 26 v 7 M 30 26 v 7\" stroke=\"#e0f2fe\" strokeWidth=\"3\" /></g>, paste: <g transform=\"rotate(-24)\"><path d=\"M -34 -13 L 20 -10 V 10 L -34 13 Z\" fill=\"#f8fafc\" stroke=\"#93c5fd\" strokeWidth=\"2.5\" /><path d=\"M -26 -6 L 12 -4 V 4 L -26 6 Z\" fill=\"#ef4444\" /><rect x=\"20\" y=\"-7\" width=\"14\" height=\"14\" rx=\"3\" fill=\"#2563eb\" /></g> };\n  const SPOTS = hands ? [[236, 150], [282, 196], [212, 218], [400, 150], [446, 206], [474, 168], [364, 210], [304, 232]] : [[222, 128], [276, 118], [340, 122], [404, 118], [458, 130], [262, 220], [340, 228], [418, 220]];\n  const germ = (x, y, k) => <g key={k} className=\"cuGerm\" style={{ animationDelay: `-${k * 0.3}s` }} opacity={s.loose ? 0.6 : 1}><g transform={`translate(${x} ${y})`}>{Array.from({ length: 7 }, (_, q) => <path key={q} d={`M ${Math.cos(q * 0.9) * 9} ${Math.sin(q * 0.9) * 9} L ${Math.cos(q * 0.9) * 16} ${Math.sin(q * 0.9) * 16}`} stroke=\"#166534\" strokeWidth=\"3\" strokeLinecap=\"round\" />)}<circle r=\"11\" fill=\"#65a30d\" stroke=\"#d9f99d\" strokeWidth=\"2\" /><circle cx=\"-4\" cy=\"-2\" r=\"2\" fill=\"#14210a\" /><circle cx=\"4\" cy=\"-2\" r=\"2\" fill=\"#14210a\" /></g></g>;\n  const teeth = <g><path d=\"M 150 166 Q 340 20 530 166 Q 340 330 150 166 Z\" fill=\"#7f1d1d\" stroke=\"#fb7185\" strokeWidth=\"14\" strokeLinejoin=\"round\" /><path d=\"M 268 236 Q 340 206 412 236 Q 340 272 268 236 Z\" fill=\"#f472b6\" />{[0, 1].map(r => Array.from({ length: 6 }, (_, k) => { const x = 192 + k * 50, bow = Math.sin((k + 0.5) / 6 * Math.PI); return <rect key={r + '-' + k} x={x} y={r ? 206 + bow * 12 - 14 : 128 - bow * 36} width=\"46\" height={r ? 34 : 48} rx=\"11\" fill={s.germs ? '#f3e3a3' : '#ffffff'} stroke=\"#e2e8f0\" strokeWidth=\"2\" style={{ transition: 'fill .6s' }} />; }))}</g>;\n  const gap = Math.min(112, (W - 30) / tools.length);\n  const tool = (t, i) => { const held = dnd.held === t, q = dnd.pos(t, { x: W / 2 + (i - (tools.length - 1) / 2) * gap, y: 378 }); return <g key={t} {...dnd.item(t)} aria-label={TOOLS[t][0]} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${q.x}px, ${q.y}px)` }}><circle r=\"46\" fill=\"#fff\" fillOpacity={held ? 0.16 : 0.001} stroke=\"#fff\" strokeOpacity={held ? 0.9 : 0} strokeWidth=\"2.5\" /><g style={{ pointerEvents: 'none' }}>{TOOLS[t][1] ? pic(TOOLS[t][1], 0, 0, 72) : own[t]}</g></g>; };\n  return (\n    <Panel title={params.title || (hands ? 'Clean Hands' : 'Clean Teeth')} caption={`Drag a thing to the ${hands ? 'hands' : 'teeth'} to use it. Tap a thing to hear its name.`}>\n      <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <style>{`.cuGerm{animation:cuGerm 1.4s ease-in-out infinite alternate}@keyframes cuGerm{from{transform:translateY(-2px)}to{transform:translateY(3px)}}@keyframes cuRub{0%,100%{transform:translateX(0)}25%{transform:translateX(-16px)}75%{transform:translateX(16px)}}@keyframes cuDrip{from{opacity:1}to{opacity:0;transform:translateY(60px)}}`}</style>\n        <Art.Defs /><rect width={W} height={H} fill=\"#0f172a\" /><clipPath id=\"cuClip\"><rect x=\"8\" y=\"8\" width={W - 16} height=\"302\" rx=\"16\" /></clipPath>\n        <g clipPath=\"url(#cuClip)\" style={{ pointerEvents: 'none' }}><rect width={W} height=\"312\" fill=\"#2f6f8f\" />{Array.from({ length: 9 }, (_, k) => <path key={k} d={`M ${k * 80 + 20} 0 V 312 M 0 ${k * 50 + 10} H ${W}`} stroke=\"#e0f2fe\" strokeOpacity=\"0.12\" strokeWidth=\"3\" />)}<ellipse cx=\"340\" cy=\"322\" rx=\"280\" ry=\"56\" fill=\"#e2e8f0\" />\n          <g key={'a' + n} style={last === 'scrub' || last === 'brush' ? { animation: 'cuRub .3s linear 4' } : undefined}>{hands ? pic('open-hands', 340, 176, 270) : teeth}</g>\n          {s.germs && SPOTS.map(([x, y], k) => germ(x, y, k))}\n          {s.foam && <g>{Array.from({ length: hands ? 34 : 24 }, (_, k) => <circle key={k} cx={hands ? 196 + (k * 67) % 300 : 206 + (k * 53) % 268} cy={hands ? 130 + (k * 41) % 120 : 112 + (k * 37) % 120} r={9 + (k * 5) % 13} fill=\"#fff\" fillOpacity=\"0.78\" stroke=\"#bae6fd\" strokeWidth=\"1.5\" />)}</g>}\n          {hands && s.wet && !s.foam && Array.from({ length: 9 }, (_, k) => <path key={k} d={`M ${214 + (k * 79) % 260} ${142 + (k * 47) % 100} q 7 11 0 17 q -8 -6 0 -17 Z`} fill=\"#7dd3fc\" stroke=\"#e0f2fe\" strokeWidth=\"1.5\" />)}\n          {(last === 'water' || last === 'rinse') && <g key={'w' + n}>{Array.from({ length: 18 }, (_, k) => <path key={k} d={`M ${190 + k * 18} ${60 + (k * 31) % 90} v 22`} stroke=\"#bae6fd\" strokeWidth=\"5\" strokeLinecap=\"round\" style={{ animation: `cuDrip .8s ${(k % 5) * 0.08}s ease-in both` }} />)}</g>}\n          {!hands && !s.germs && !s.foam && null}</g>\n        <rect {...dnd.zone('place')} x=\"120\" y=\"30\" width=\"440\" height=\"270\" rx=\"18\" fill=\"transparent\" stroke=\"#fff\" strokeOpacity={dnd.held ? 0.7 : 0} strokeWidth=\"3\" strokeDasharray=\"9 7\" />\n        <rect x=\"8\" y=\"322\" width={W - 16} height=\"114\" rx=\"16\" fill=\"#22365e\" stroke=\"#8fb4e8\" strokeWidth=\"2\" style={{ pointerEvents: 'none' }} />\n        {tools.map((t, i) => (dnd.held === t ? null : tool(t, i)))}{tools.map((t, i) => (dnd.held === t ? tool(t, i) : null))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Soap Is On",
+    "what": "hands",
+    "start": "soapy",
+    "tools": [
+     "towel",
+     "water",
+     "scrub"
+    ]
+   },
+   "ask": "The soap is on. Finish washing so the germs are gone and the hands are dry.",
+   "goal": "Scrub, water, towel.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#scrub",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "scene": {
+    "cleaning": "two hands",
+    "dirtAndGerms": "still on",
+    "foam": true,
+    "wet": true,
+    "lastUsed": "nothing yet",
+    "onTheTray": [
+     "towel",
+     "water",
+     "scrub"
+    ]
+   },
+   "proofScene": {
+    "cleaning": "two hands",
+    "dirtAndGerms": "gone",
+    "foam": false,
+    "wet": false,
+    "lastUsed": "towel",
+    "onTheTray": [
+     "towel",
+     "water",
+     "scrub"
+    ]
+   },
+   "missScene": {
+    "cleaning": "two hands",
+    "dirtAndGerms": "still on",
+    "foam": true,
+    "wet": false,
+    "lastUsed": "towel",
+    "onTheTray": [
+     "towel",
+     "water",
+     "scrub"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Muddy Hands",
+    "what": "hands",
+    "start": "dirty",
+    "tools": [
+     "towel",
+     "soap",
+     "scrub",
+     "water"
+    ]
+   },
+   "ask": "These hands played in mud. Wash them, from start to end.",
+   "goal": "Water, soap, scrub, water, towel.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#soap",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#scrub",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "scene": {
+    "cleaning": "two hands",
+    "dirtAndGerms": "still on",
+    "foam": false,
+    "wet": false,
+    "lastUsed": "nothing yet",
+    "onTheTray": [
+     "towel",
+     "soap",
+     "scrub",
+     "water"
+    ]
+   },
+   "proofScene": {
+    "cleaning": "two hands",
+    "dirtAndGerms": "gone",
+    "foam": false,
+    "wet": false,
+    "lastUsed": "towel",
+    "onTheTray": [
+     "towel",
+     "soap",
+     "scrub",
+     "water"
+    ]
+   },
+   "missScene": {
+    "cleaning": "two hands",
+    "dirtAndGerms": "still on",
+    "foam": false,
+    "wet": false,
+    "lastUsed": "towel",
+    "onTheTray": [
+     "towel",
+     "soap",
+     "scrub",
+     "water"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Brush Your Teeth",
+    "what": "teeth",
+    "tools": [
+     "rinse",
+     "brush",
+     "paste"
+    ],
+    "say": {
+     "choices": [
+      "water",
+      "brush"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "water",
+      "because": "washes the toothpaste off before it has worked"
+     }
+    ]
+   },
+   "ask": "After the toothpaste, what comes next: brush or water? Get the teeth clean.",
+   "goal": "Toothpaste, brush, water.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#paste",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#brush",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#rinse",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#paste",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#rinse",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "scene": {
+    "cleaning": "teeth",
+    "dirtAndGerms": "still on",
+    "foam": false,
+    "lastUsed": "nothing yet",
+    "onTheTray": [
+     "water",
+     "brush",
+     "toothpaste"
+    ]
+   },
+   "proofScene": {
+    "cleaning": "teeth",
+    "dirtAndGerms": "gone",
+    "foam": false,
+    "lastUsed": "water",
+    "onTheTray": [
+     "water",
+     "brush",
+     "toothpaste"
+    ]
+   },
+   "missScene": {
+    "cleaning": "teeth",
+    "dirtAndGerms": "still on",
+    "foam": false,
+    "lastUsed": "water",
+    "onTheTray": [
+     "water",
+     "brush",
+     "toothpaste"
+    ]
+   },
+   "spoken": {
+    "answer": "brush",
+    "misrules": [
+     {
+      "says": "water",
+      "because": "washes the toothpaste off before it has worked"
+     }
+    ],
+    "choices": [
+     "water",
+     "brush"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Before Lunch",
+    "what": "hands",
+    "start": "dirty",
+    "tools": [
+     "paint",
+     "scrub",
+     "water",
+     "glove",
+     "towel",
+     "soap"
+    ]
+   },
+   "ask": "Time for lunch! Get these hands clean. You will not need everything.",
+   "goal": "Water, soap, scrub, water, towel.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#soap",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#scrub",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#scrub",
+     "to": "#place"
+    },
+    {
+     "do": "drag",
+     "target": "#towel",
+     "to": "#place"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "scene": {
+    "cleaning": "two hands",
+    "dirtAndGerms": "still on",
+    "foam": false,
+    "wet": false,
+    "lastUsed": "nothing yet",
+    "onTheTray": [
+     "paint",
+     "scrub",
+     "water",
+     "glove",
+     "towel",
+     "soap"
+    ]
+   },
+   "proofScene": {
+    "cleaning": "two hands",
+    "dirtAndGerms": "gone",
+    "foam": false,
+    "wet": false,
+    "lastUsed": "towel",
+    "onTheTray": [
+     "paint",
+     "scrub",
+     "water",
+     "glove",
+     "towel",
+     "soap"
+    ]
+   },
+   "missScene": {
+    "cleaning": "two hands",
+    "dirtAndGerms": "still on",
+    "foam": false,
+    "wet": false,
+    "lastUsed": "towel",
+    "onTheTray": [
+     "paint",
+     "scrub",
+     "water",
+     "glove",
+     "towel",
+     "soap"
+    ]
+   }
+  }
+ ]
+}

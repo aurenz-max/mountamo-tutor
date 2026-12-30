@@ -1,0 +1,251 @@
+{
+ "id": "safe-and-strong",
+ "title": "Safe and Strong",
+ "request": {
+  "topic": "Body care and safety: healthy food, exercise, protective gear",
+  "grade": "kindergarten",
+  "objective": "Choose the protective gear, the healthy food or the exercise a body needs in a situation."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-03-G); written by Claude Code, no model call",
+ "program": "../../programs/what-helps.tsx",
+ "polish": [
+  "One idea: we look after our bodies. The gear belongs to the danger: a helmet for a bike, a life jacket on deep water, a hard hat under a crane; then a food that helps a body grow, and moving to get strong.",
+  "The world answers what it is given: help changes it, anything else just sits there. No tick, no words.",
+  "A tap says a thing's name. Later problems have more things than worlds, so the last one cannot be got by leaving."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "place"
+  ],
+  "mechanism": "gear, food and exercise look after a body",
+  "summary": "Give a bike rider a helmet, a bear in a boat a life jacket, a builder a hard hat and a scrape a bandage, put a healthy food and not a donut on a lunch plate, and choose moving over television to get strong. Basic body care and safety: healthy food, exercise, protective equipment."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Stay Safe",
+    "worlds": [
+     "bikeride",
+     "boat"
+    ],
+    "things": [
+     "jacket",
+     "helmet"
+    ]
+   },
+   "ask": "What keeps each one safe?",
+   "goal": "Helmet for the bike, life jacket for the boat.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#helmet",
+     "to": "#bikeride"
+    },
+    {
+     "do": "drag",
+     "target": "#jacket",
+     "to": "#boat"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#jacket",
+     "to": "#bikeride"
+    },
+    {
+     "do": "drag",
+     "target": "#helmet",
+     "to": "#boat"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Stay Safe",
+    "worlds": [
+     "site",
+     "knee"
+    ],
+    "things": [
+     "sunhat",
+     "bandage",
+     "hardhat"
+    ]
+   },
+   "ask": "Things can fall at a building site. What should Dog wear? Help the clean scrape too.",
+   "goal": "Hard hat for the building site, bandage for the scrape.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hardhat",
+     "to": "#site"
+    },
+    {
+     "do": "drag",
+     "target": "#bandage",
+     "to": "#knee"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sunhat",
+     "to": "#site"
+    },
+    {
+     "do": "drag",
+     "target": "#bandage",
+     "to": "#knee"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Healthy Body",
+    "worlds": [
+     "lunch",
+     "muscles"
+    ],
+    "things": [
+     "donut",
+     "ball",
+     "broccoli",
+     "tv"
+    ],
+    "say": "muscles",
+    "choices": [
+     "donut",
+     "ball",
+     "tv"
+    ],
+    "wrong": [
+     {
+      "says": "donut",
+      "because": "thinks any food makes a body strong"
+     },
+     {
+      "says": "television",
+      "because": "thinks resting makes muscles grow"
+     }
+    ]
+   },
+   "ask": "What helps Bear get strong: a donut, a ball or a television? Then finish the healthy lunch.",
+   "goal": "Ball for getting strong, broccoli on the plate.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#broccoli",
+     "to": "#lunch"
+    },
+    {
+     "do": "drag",
+     "target": "#ball",
+     "to": "#muscles"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#donut",
+     "to": "#lunch"
+    },
+    {
+     "do": "drag",
+     "target": "#tv",
+     "to": "#muscles"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Safe and Strong",
+    "worlds": [
+     "boat",
+     "lunch",
+     "bikeride"
+    ],
+    "things": [
+     "candy",
+     "helmet",
+     "carrot",
+     "coat",
+     "jacket"
+    ]
+   },
+   "ask": "Take care of all three. What does each one need?",
+   "goal": "Life jacket for the boat, carrot for lunch, helmet for the bike.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#jacket",
+     "to": "#boat"
+    },
+    {
+     "do": "drag",
+     "target": "#carrot",
+     "to": "#lunch"
+    },
+    {
+     "do": "drag",
+     "target": "#helmet",
+     "to": "#bikeride"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coat",
+     "to": "#boat"
+    },
+    {
+     "do": "drag",
+     "target": "#candy",
+     "to": "#lunch"
+    },
+    {
+     "do": "drag",
+     "target": "#helmet",
+     "to": "#bikeride"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}

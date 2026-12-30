@@ -1,0 +1,262 @@
+{
+ "id": "what-my-body-needs",
+ "title": "What Does My Body Need?",
+ "request": {
+  "topic": "Basic body needs: hunger, thirst, rest, movement",
+  "grade": "kindergarten",
+  "objective": "Tell what a body needs from its signs and give it: food, water, rest or moving about."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-03-H); written by Claude Code, no model call",
+ "program": "../../programs/what-helps.tsx",
+ "polish": [
+  "One idea: a body tells you what it needs. Panting and a dry bowl, a rumbling tummy, a yawn, wiggly legs after sitting all day.",
+  "The world answers what it is given: help changes it, anything else just sits there. No tick, no words.",
+  "A tap says a thing's name. Later problems have more things than worlds, so the last one cannot be got by leaving."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "place"
+  ],
+  "mechanism": "body signs tell what the body needs",
+  "summary": "Read an animal friend's signs (a rumbling tummy, panting in the heat, a yawn at night, wiggly legs after sitting all day, shivering) and give food, water, a bed, a ball or a coat. Recognizing and responding to basic body needs: hunger, thirst, rest, movement."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "What Do I Need?",
+    "worlds": [
+     "thirsty",
+     "sleepy"
+    ],
+    "things": [
+     "bed",
+     "water"
+    ]
+   },
+   "ask": "What does each friend's body need?",
+   "goal": "The hot puppy gets water, the sleepy bunny gets the bed.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#thirsty"
+    },
+    {
+     "do": "drag",
+     "target": "#bed",
+     "to": "#sleepy"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bed",
+     "to": "#thirsty"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#sleepy"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Do I Need?",
+    "worlds": [
+     "hungry",
+     "stiff"
+    ],
+    "things": [
+     "ball",
+     "pillow",
+     "sandwich"
+    ]
+   },
+   "ask": "Bear's tummy rumbles. Frog sat still all day. What does each body need?",
+   "goal": "The hungry bear gets the sandwich, the frog gets the ball to move with.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sandwich",
+     "to": "#hungry"
+    },
+    {
+     "do": "drag",
+     "target": "#ball",
+     "to": "#stiff"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sandwich",
+     "to": "#hungry"
+    },
+    {
+     "do": "drag",
+     "target": "#pillow",
+     "to": "#stiff"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Do I Need?",
+    "worlds": [
+     "sleepy",
+     "thirsty",
+     "hungry"
+    ],
+    "things": [
+     "water",
+     "apple",
+     "ball",
+     "bed"
+    ],
+    "say": "sleepy",
+    "choices": [
+     "water",
+     "ball",
+     "bed"
+    ],
+    "wrong": [
+     {
+      "says": "ball",
+      "because": "thinks a yawn means bored, so more play helps"
+     },
+     {
+      "says": "water",
+      "because": "thinks an open mouth always means thirsty"
+     }
+    ]
+   },
+   "ask": "Bunny is yawning. Does Bunny need water, a ball or a bed? Then help all three.",
+   "goal": "Bunny gets the bed, puppy the water, bear the apple.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bed",
+     "to": "#sleepy"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#thirsty"
+    },
+    {
+     "do": "drag",
+     "target": "#apple",
+     "to": "#hungry"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#ball",
+     "to": "#sleepy"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#thirsty"
+    },
+    {
+     "do": "drag",
+     "target": "#apple",
+     "to": "#hungry"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Do I Need?",
+    "worlds": [
+     "chilly",
+     "stiff",
+     "thirsty"
+    ],
+    "things": [
+     "tv",
+     "coat",
+     "water",
+     "candy",
+     "ball"
+    ]
+   },
+   "ask": "Look at what each body is doing. What does each one need?",
+   "goal": "Shivering cat gets the coat, frog the ball, puppy the water.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#coat",
+     "to": "#chilly"
+    },
+    {
+     "do": "drag",
+     "target": "#ball",
+     "to": "#stiff"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#thirsty"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#coat",
+     "to": "#chilly"
+    },
+    {
+     "do": "drag",
+     "target": "#tv",
+     "to": "#stiff"
+    },
+    {
+     "do": "drag",
+     "target": "#candy",
+     "to": "#thirsty"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}
