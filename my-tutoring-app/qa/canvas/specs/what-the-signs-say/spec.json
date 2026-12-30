@@ -1,0 +1,471 @@
+{
+  "id": "what-the-signs-say",
+  "title": "What the Signs Say",
+  "request": {
+    "topic": "Safety signs",
+    "grade": "kindergarten",
+    "objective": "Tell what common safety signs mean by choosing where each is needed."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS001-02-I)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a sign tells everyone what to do without a word being said.",
+    "Exit and careful, then stop and children crossing, then all four kinds.",
+    "The words tell what is happening, never the name of the sign."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "safety signs and what they tell us",
+    "summary": "The child places what is happening (a wet floor, a fire bell, children crossing, a car at a corner) under the safety sign that belongs there (danger, exit, crossing, stop), which shows identifying safety signs and what to do."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "What the Signs Say",
+        "places": [
+          {
+            "id": "exit",
+            "label": "Exit",
+            "say": "the sign for the way out",
+            "pics": [
+              [
+                ":exit-sign",
+                0,
+                46,
+                72
+              ]
+            ]
+          },
+          {
+            "id": "care",
+            "label": "Careful",
+            "say": "the sign for danger",
+            "pics": [
+              [
+                "⚠️",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "slip",
+            "say": "the floor is wet and slippery",
+            "pics": [
+              [
+                ":mop",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "care"
+          },
+          {
+            "id": "bell",
+            "say": "the alarm beeps and we must leave",
+            "pics": [
+              [
+                ":smoke-alarm",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "exit"
+          },
+          {
+            "id": "hole",
+            "say": "there is a deep hole ahead",
+            "pics": [
+              [
+                ":hole",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "care"
+          },
+          {
+            "id": "home",
+            "say": "the show is over, time to go home",
+            "pics": [
+              [
+                ":popcorn",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "exit"
+          }
+        ]
+      },
+      "ask": "Which sign would help? Listen to what is happening.",
+      "goal": "Alarm and end of the show: exit; wet floor and hole: careful.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#slip",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#bell",
+          "to": "#in-exit"
+        },
+        {
+          "do": "drag",
+          "target": "#hole",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#in-exit"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#slip",
+          "to": "#in-exit"
+        },
+        {
+          "do": "drag",
+          "target": "#bell",
+          "to": "#in-exit"
+        },
+        {
+          "do": "drag",
+          "target": "#hole",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#home",
+          "to": "#in-exit"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "What the Signs Say",
+        "places": [
+          {
+            "id": "stop",
+            "label": "Stop",
+            "say": "the sign that makes cars stop",
+            "bg": "street",
+            "pics": [
+              [
+                "🛑",
+                0,
+                48,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "kids",
+            "label": "Crossing",
+            "say": "the sign that children cross here",
+            "bg": "street",
+            "pics": [
+              [
+                "🚸",
+                0,
+                48,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "care",
+            "label": "Careful",
+            "say": "the sign for danger",
+            "pics": [
+              [
+                "⚠️",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "corner",
+            "say": "each car must wait at this corner",
+            "pics": [
+              [
+                "🚗",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "stop"
+          },
+          {
+            "id": "school",
+            "say": "boys and girls walk over to school",
+            "pics": [
+              [
+                "🏫",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "kids"
+          },
+          {
+            "id": "shock",
+            "say": "this box could give you a shock",
+            "pics": [
+              [
+                "⚡",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "care"
+          },
+          {
+            "id": "pool",
+            "say": "the ice on this pond is thin",
+            "pics": [
+              [
+                ":ice",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "care"
+          }
+        ]
+      },
+      "ask": "Now there are signs from the street. Which one belongs at each place?",
+      "goal": "Corner: stop; school walk: crossing; shock and thin ice: careful.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#in-stop"
+        },
+        {
+          "do": "drag",
+          "target": "#school",
+          "to": "#in-kids"
+        },
+        {
+          "do": "drag",
+          "target": "#shock",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#pool",
+          "to": "#in-care"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#corner",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#school",
+          "to": "#in-kids"
+        },
+        {
+          "do": "drag",
+          "target": "#shock",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#pool",
+          "to": "#in-care"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "What the Signs Say",
+        "places": [
+          {
+            "id": "exit",
+            "label": "Exit",
+            "say": "the sign for the way out",
+            "pics": [
+              [
+                ":exit-sign",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "stop",
+            "label": "Stop",
+            "say": "the sign that makes cars stop",
+            "bg": "street",
+            "pics": [
+              [
+                "🛑",
+                0,
+                48,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "kids",
+            "label": "Crossing",
+            "say": "the sign that children cross here",
+            "bg": "street",
+            "pics": [
+              [
+                "🚸",
+                0,
+                48,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "care",
+            "label": "Careful",
+            "say": "the sign for danger",
+            "pics": [
+              [
+                "⚠️",
+                0,
+                46,
+                58
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "hot",
+            "say": "the pan here is burning hot",
+            "pics": [
+              [
+                "🍳",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "care"
+          },
+          {
+            "id": "smoke",
+            "say": "there is smoke, find the door fast",
+            "pics": [
+              [
+                "🚪",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "exit"
+          },
+          {
+            "id": "meet",
+            "say": "cars from two roads meet here, so wait",
+            "pics": [
+              [
+                "🚗",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "stop"
+          },
+          {
+            "id": "park",
+            "say": "children walk over to the playground",
+            "pics": [
+              [
+                ":slide",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "kids"
+          }
+        ]
+      },
+      "ask": "All four signs! Listen, and choose the sign each place needs.",
+      "goal": "Smoke: exit; two roads: stop; walk to the playground: crossing; hot pan: careful.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#hot",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#smoke",
+          "to": "#in-exit"
+        },
+        {
+          "do": "drag",
+          "target": "#meet",
+          "to": "#in-stop"
+        },
+        {
+          "do": "drag",
+          "target": "#park",
+          "to": "#in-kids"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#hot",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#smoke",
+          "to": "#in-care"
+        },
+        {
+          "do": "drag",
+          "target": "#meet",
+          "to": "#in-stop"
+        },
+        {
+          "do": "drag",
+          "target": "#park",
+          "to": "#in-kids"
+        }
+      ]
+    }
+  ]
+}

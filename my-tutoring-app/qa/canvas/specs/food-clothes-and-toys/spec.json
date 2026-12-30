@@ -1,0 +1,513 @@
+{
+  "id": "food-clothes-and-toys",
+  "title": "Things from Many Lands",
+  "request": {
+    "topic": "Things from around the world",
+    "grade": "kindergarten",
+    "objective": "Sort things from different cultures into food, clothing, toys and homes."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS005-01-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: people everywhere eat, dress and play, each in their own way.",
+    "Food and clothes, then toys, then homes too.",
+    "The words name the thing and its country, never the kind."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "kinds of cultural things",
+    "summary": "The child sorts things from many countries (a kimono, dumplings, nesting dolls, a sari, a kilt, sushi, a yurt) into food, clothing, toys and homes by what people do with them, which shows that every culture has the same kinds of things."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Things from Many Lands",
+        "places": [
+          {
+            "id": "food",
+            "label": "Food",
+            "say": "food to eat",
+            "pics": [
+              [
+                "🥪",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "wear",
+            "label": "Clothing",
+            "say": "clothes to wear",
+            "pics": [
+              [
+                "👕",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "kimono",
+            "say": "a kimono from Japan",
+            "pics": [
+              [
+                "👘",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "wear"
+          },
+          {
+            "id": "dump",
+            "say": "dumplings from China",
+            "pics": [
+              [
+                ":dumplings",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "food"
+          },
+          {
+            "id": "kilt",
+            "say": "a kilt from Scotland",
+            "pics": [
+              [
+                ":kilt",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "wear"
+          },
+          {
+            "id": "taco",
+            "say": "a taco from Mexico",
+            "pics": [
+              [
+                "🌮",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "food"
+          }
+        ]
+      },
+      "ask": "These come from all over the world! Do people eat each one, or wear it?",
+      "goal": "Dumplings and taco: food; kimono and kilt: clothing.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#kimono",
+          "to": "#in-wear"
+        },
+        {
+          "do": "drag",
+          "target": "#dump",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#kilt",
+          "to": "#in-wear"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-food"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#kimono",
+          "to": "#in-wear"
+        },
+        {
+          "do": "drag",
+          "target": "#dump",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#kilt",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#taco",
+          "to": "#in-food"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Things from Many Lands",
+        "places": [
+          {
+            "id": "food",
+            "label": "Food",
+            "say": "food to eat",
+            "pics": [
+              [
+                "🥪",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "wear",
+            "label": "Clothing",
+            "say": "clothes to wear",
+            "pics": [
+              [
+                "👕",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "play",
+            "label": "Toys",
+            "say": "toys to play with",
+            "pics": [
+              [
+                "🧸",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "dolls",
+            "say": "nesting dolls from Russia",
+            "pics": [
+              [
+                "🪆",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "play"
+          },
+          {
+            "id": "sari",
+            "say": "a sari from India",
+            "pics": [
+              [
+                "🥻",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "wear"
+          },
+          {
+            "id": "sushi",
+            "say": "sushi from Japan",
+            "pics": [
+              [
+                ":sushi",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "food"
+          },
+          {
+            "id": "kite",
+            "say": "a kite from China",
+            "pics": [
+              [
+                "🪁",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "play"
+          },
+          {
+            "id": "bread",
+            "say": "naan from India",
+            "pics": [
+              [
+                "🫓",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "food"
+          }
+        ]
+      },
+      "ask": "Now there are toys too. What do people do with each one?",
+      "goal": "Sushi and naan: food; sari: clothing; dolls and kite: toys.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dolls",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#sari",
+          "to": "#in-wear"
+        },
+        {
+          "do": "drag",
+          "target": "#sushi",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-food"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dolls",
+          "to": "#in-wear"
+        },
+        {
+          "do": "drag",
+          "target": "#sari",
+          "to": "#in-wear"
+        },
+        {
+          "do": "drag",
+          "target": "#sushi",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#bread",
+          "to": "#in-food"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Things from Many Lands",
+        "places": [
+          {
+            "id": "food",
+            "label": "Food",
+            "say": "food to eat",
+            "pics": [
+              [
+                "🥪",
+                0,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "wear",
+            "label": "Clothing",
+            "say": "clothes to wear",
+            "pics": [
+              [
+                "👕",
+                0,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "play",
+            "label": "Toys",
+            "say": "toys to play with",
+            "pics": [
+              [
+                "🧸",
+                0,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "home",
+            "label": "Homes",
+            "say": "homes to live in",
+            "pics": [
+              [
+                "🏠",
+                0,
+                46,
+                56
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "yurt",
+            "say": "a yurt from Mongolia",
+            "pics": [
+              [
+                ":yurt",
+                52,
+                46,
+                64
+              ]
+            ],
+            "fits": "home"
+          },
+          {
+            "id": "poncho",
+            "say": "a poncho from Peru",
+            "pics": [
+              [
+                ":poncho",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "wear"
+          },
+          {
+            "id": "noodle",
+            "say": "ramen from Japan",
+            "pics": [
+              [
+                "🍜",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "food"
+          },
+          {
+            "id": "top",
+            "say": "a spinning top from Japan",
+            "pics": [
+              [
+                ":top",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "play"
+          },
+          {
+            "id": "stilt",
+            "say": "a stilt house from Thailand",
+            "pics": [
+              [
+                ":stilt-house",
+                52,
+                46,
+                64
+              ]
+            ],
+            "fits": "home"
+          }
+        ]
+      },
+      "ask": "Food, clothing, toys and homes! Every land has its own. Where does each one go?",
+      "goal": "Ramen: food; poncho: clothing; top: toys; yurt and stilt house: homes.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yurt",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#poncho",
+          "to": "#in-wear"
+        },
+        {
+          "do": "drag",
+          "target": "#noodle",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#top",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#stilt",
+          "to": "#in-home"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yurt",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#poncho",
+          "to": "#in-home"
+        },
+        {
+          "do": "drag",
+          "target": "#noodle",
+          "to": "#in-food"
+        },
+        {
+          "do": "drag",
+          "target": "#top",
+          "to": "#in-play"
+        },
+        {
+          "do": "drag",
+          "target": "#stilt",
+          "to": "#in-home"
+        }
+      ]
+    }
+  ]
+}

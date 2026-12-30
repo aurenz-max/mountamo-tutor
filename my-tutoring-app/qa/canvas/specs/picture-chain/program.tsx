@@ -69,7 +69,7 @@ function Display({ params, lumina }) {
     return <g key={id} id={'card-' + id} transform={`translate(${p.x}, ${p.y}) scale(${held ? 1.08 : 1})`}
       style={{ cursor: 'grab', touchAction: 'none' }} onPointerDown={e => grab(id, e)} onPointerUp={onUp} onPointerCancel={() => setDrag(null)}>
       <rect x="-50" y="-50" width="100" height="100" rx="14" fill="#1e293b" stroke="#64748b" strokeWidth="2" />
-      {it.pic === '🐣' ? hatching(fs * 1.15) : <Drawn lift y="1" textAnchor="middle" dominantBaseline="middle" fontSize={it.draw === undefined ? fs * 1.2 : fs}>{it.pic}</Drawn>}
+      {it.pic === '🐣' ? hatching(fs * 1.15) : it.pic[0] === ':' ? <Drawn lift thing={it.pic.slice(1)} y="1" textAnchor="middle" dominantBaseline="middle" fontSize={fs} /> : <Drawn lift y="1" textAnchor="middle" dominantBaseline="middle" fontSize={it.draw === undefined ? fs * 1.2 : fs}>{it.pic}</Drawn>}
     </g>;
   };
 

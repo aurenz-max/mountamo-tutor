@@ -125,3 +125,27 @@ No child and no live tutor has played these. The production finder was not run o
 | above-below-front-behind | LA004-05-C | teaches |
 | long-ago-and-today | SS004-04-E | partial |
 | not-enough-to-go-round | SS002-04-A, SS002-04-E | teaches, partial |
+
+## After the drawings (same day)
+The missing drawings were made with the repo's own kit (PR 337, and four shapes and stairs after it), so the canvases that
+waited for them could be built: 15 new ones, and seven older ones got the right picture. The same probes, blind player and
+judge, no app AI calls.
+
+| Subject | Canvas teaches, overnight | Canvas teaches, now | Canvas partly |
+|---|---|---|---|
+| Math | 126 | 126 | 24 |
+| Language arts | 84 | 82 | 46 |
+| Science | 67 | 67 | 16 |
+| Social studies | 78 | 89 | 30 |
+| All | 355 | 364 (60%) | 116 |
+
+- **Now taught (12):** GEOM001-02-C shapes-on-the-street, SS001-01-G who-keeps-us-safe, SS001-02-I fire-drill with
+  what-the-signs-say, SS001-04-A places-for-everyone, SS002-01-G two-families, SS003-02-I tools-for-the-place, SS004-01-J
+  our-street-then-and-now, SS005-01-C food-clothes-and-toys, SS005-01-D three-ways-to-live, SS005-01-F two-celebrations,
+  SS005-02-C homes-for-the-weather, SS005-02-E where-it-comes-from.
+- **Partly:** SS001-01-E whose-job-is-it, SS001-03-C jobs-for-the-town, SS005-02-H two-celebrations.
+- **Lowered from taught to partly (3)** when the judge read them again: LA006-02-F what-made-it-happen (single sentences, not
+  a story), MEAS001-07-A quick-or-long (nothing is watched or timed), LA005-01-H picture-chain (the middle words are never said).
+- **Still not drawable by the kit:** portraits of Washington, Lincoln, King and Parks (SS004-02-G).
+- **A home drawing must not carry its own ground.** Snow, sand or water under a house matched the place header, so a child could
+  sort by the ground. The four homes were redrawn without it.
