@@ -1,0 +1,296 @@
+{
+ "id": "weather-week-chart",
+ "title": "Our Weather Chart",
+ "request": {
+  "topic": "Weather symbols on a weather chart",
+  "grade": "kindergarten",
+  "objective": "Match each day's weather to its symbol and record it on a chart."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-01-B); written by Claude Code, no model call",
+ "program": "../../programs/weather-chart.tsx",
+ "polish": [
+  "One idea: a symbol stands for a day's weather. Three clear days, then five days with one weather twice, then a week with some days done, then reading the chart.",
+  "A symbol can be used again. A tap says its name."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a symbol stands for each day's weather",
+  "summary": "Look out of each day's window and put the matching weather symbol (sunny, cloudy, rainy, snowy, windy) on that day of the chart, then read which weather came most. Using common weather symbols to record daily weather on a simple chart."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Three Days",
+    "days": [
+     "rainy",
+     "sunny",
+     "snowy"
+    ]
+   },
+   "ask": "Look out of each window. Put that day's weather on the chart.",
+   "goal": "Rainy, sunny, snowy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Five Days",
+    "days": [
+     "sunny",
+     "cloudy",
+     "windy",
+     "rainy",
+     "cloudy"
+    ]
+   },
+   "ask": "Five days this time! Fill in the weather chart.",
+   "goal": "Sunny, cloudy, windy, rainy, cloudy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-5"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-5"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Which Came Most?",
+    "days": [
+     "rainy",
+     "windy",
+     "rainy",
+     "sunny",
+     "rainy"
+    ],
+    "ready": [
+     1,
+     2
+    ],
+    "most": {
+     "choices": [
+      "sunny",
+      "rainy",
+      "windy"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "windy",
+      "because": "looks at one day, not at the whole chart"
+     }
+    ]
+   },
+   "ask": "Finish the chart. Which weather came most: sunny, rainy or windy?",
+   "goal": "Rainy, windy, rainy, sunny, rainy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-5"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-5"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Tricky Week",
+    "days": [
+     "coldsun",
+     "cloudy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "ask": "Look at the sky, not the ground. Fill in the chart.",
+   "goal": "Sunny, cloudy, snowy, windy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,258 @@
+{
+ "id": "tool-for-the-trouble",
+ "title": "The Right Tool",
+ "request": {
+  "topic": "Tools and technology solve everyday problems",
+  "grade": "kindergarten",
+  "objective": "Choose the tool or machine that solves an everyday problem."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI004-02-H); written by Claude Code, no model call",
+ "program": "../../programs/what-helps.tsx",
+ "polish": [
+  "One idea: a tool is something that solves a problem. The tool works in front of the child: light fills the cave, the tiny bug looks big, the pumpkins roll.",
+  "The world answers what it is given: help changes it, anything else just sits there. No tick, no words.",
+  "A tap says a thing's name. Later problems have more things than worlds, so the last one cannot be got by leaving."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "experiment"
+  ],
+  "mechanism": "a tool solves a problem",
+  "summary": "Give each everyday problem the tool that solves it and watch it work: a flashlight for a dark cave, an umbrella for rain, a ladder for a high shelf, a magnifying glass for a tiny bug, a telescope for the moon, a wagon for a heavy load, a fan for a hot room. How tools and technology help with weather, tasks and needs."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "The Right Tool",
+    "worlds": [
+     "cave",
+     "rain"
+    ],
+    "things": [
+     "umbrella",
+     "flashlight"
+    ]
+   },
+   "ask": "Bear cannot see. Cat is getting wet. Which tool helps each one?",
+   "goal": "Flashlight in the cave, umbrella in the rain.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#cave"
+    },
+    {
+     "do": "drag",
+     "target": "#umbrella",
+     "to": "#rain"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#umbrella",
+     "to": "#cave"
+    },
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#rain"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "The Right Tool",
+    "worlds": [
+     "shelf",
+     "bug"
+    ],
+    "things": [
+     "broom",
+     "lens",
+     "ladder"
+    ]
+   },
+   "ask": "Teddy is too high. The bug is too tiny. What can help?",
+   "goal": "Ladder for the high shelf, magnifying glass for the tiny bug.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ladder",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#lens",
+     "to": "#bug"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#broom",
+     "to": "#shelf"
+    },
+    {
+     "do": "drag",
+     "target": "#lens",
+     "to": "#bug"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "The Right Tool",
+    "worlds": [
+     "farmoon",
+     "mess",
+     "hot"
+    ],
+    "things": [
+     "fan",
+     "telescope",
+     "spoon",
+     "broom"
+    ],
+    "say": "farmoon",
+    "choices": [
+     "fan",
+     "telescope",
+     "broom"
+    ],
+    "wrong": [
+     {
+      "says": "fan",
+      "because": "picks a machine because it is a machine, not for what it does"
+     }
+    ]
+   },
+   "ask": "To see the moon up close, do we need a fan, a telescope or a broom? Then solve all three.",
+   "goal": "Telescope for the moon, broom for the mess, fan for the hot room.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#telescope",
+     "to": "#farmoon"
+    },
+    {
+     "do": "drag",
+     "target": "#broom",
+     "to": "#mess"
+    },
+    {
+     "do": "drag",
+     "target": "#fan",
+     "to": "#hot"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fan",
+     "to": "#farmoon"
+    },
+    {
+     "do": "drag",
+     "target": "#broom",
+     "to": "#mess"
+    },
+    {
+     "do": "drag",
+     "target": "#telescope",
+     "to": "#hot"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "The Right Tool",
+    "worlds": [
+     "heavy",
+     "nail",
+     "cave"
+    ],
+    "things": [
+     "scissors",
+     "flashlight",
+     "wagon",
+     "lens",
+     "hammer"
+    ]
+   },
+   "ask": "Three problems and too many tools. Which tool solves each one?",
+   "goal": "Wagon for the heavy pumpkins, hammer for the loose nail, flashlight for the cave.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#wagon",
+     "to": "#heavy"
+    },
+    {
+     "do": "drag",
+     "target": "#hammer",
+     "to": "#nail"
+    },
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#cave"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hammer",
+     "to": "#heavy"
+    },
+    {
+     "do": "drag",
+     "target": "#scissors",
+     "to": "#nail"
+    },
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#cave"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}

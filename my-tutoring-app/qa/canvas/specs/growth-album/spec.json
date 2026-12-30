@@ -1,0 +1,362 @@
+{
+ "id": "growth-album",
+ "title": "My Growth Album",
+ "request": {
+  "topic": "Watching living things grow, and who their parents are",
+  "grade": "kindergarten",
+  "objective": "Watch a young animal or plant grow, record how tall it is each time, and find its parent."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-01-E); written by Claude Code, no model call",
+ "program": "../../programs/growth-album.tsx",
+ "polish": [
+  "One idea: living things change as they grow, and a record shows how. A plant first, then a chick and who it will be, then a child, then a lamb with a taller start.",
+  "The child sees one time at a time and fills the album page to the same number of blocks. The heart may be moved after watching."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "measure",
+   "predict"
+  ],
+  "mechanism": "young living things grow to look like their parents",
+  "summary": "Let time go by, watch a bean plant, a chick or a child grow beside a wall of blocks, fill in each album page with how tall it was, and choose the grown-up it turns into. Observing and documenting growth changes in plants and animals, with parents and their young."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Bean Plant Album",
+    "kind": "bean",
+    "ready": [
+     1
+    ]
+   },
+   "ask": "Watch the bean plant grow. Fill in the album: how tall is it each time?",
+   "goal": "2, 4 and 6 blocks.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page2-2"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page3-4"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page4-6"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page2-2"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page3-3"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page4-4"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Chick's Album",
+    "kind": "chick",
+    "parents": [
+     "duck",
+     "hen",
+     "owl"
+    ],
+    "say": {
+     "choices": [
+      "duck",
+      "hen",
+      "owl"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "duck",
+      "because": "knows a baby duck is yellow and fluffy too"
+     }
+    ]
+   },
+   "ask": "Is the chick's parent a duck, hen or owl? Watch it grow and fill in the album.",
+   "goal": "Hen; 1, 2, 3, 4 blocks.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parent-hen"
+    },
+    {
+     "do": "click",
+     "target": "#page1-1"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page2-2"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page3-3"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page4-4"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parent-duck"
+    },
+    {
+     "do": "click",
+     "target": "#page1-1"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page2-2"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page3-3"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page4-4"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Sam's Album",
+    "kind": "sam"
+   },
+   "ask": "Now Sam grows up. Fill in the album: how tall is Sam each time?",
+   "goal": "2, 3, 4 and 6 blocks.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#page1-2"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page2-3"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page3-4"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page4-6"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#page1-2"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page2-3"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page3-4"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page4-5"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Lamb's Album",
+    "kind": "lamb",
+    "parents": [
+     "sheep",
+     "dog",
+     "horse"
+    ],
+    "ready": [
+     2
+    ]
+   },
+   "ask": "One page is done. Fill in the rest, and find the parent.",
+   "goal": "Sheep; 2, 3, 4, 5 blocks.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#parent-sheep"
+    },
+    {
+     "do": "click",
+     "target": "#page1-2"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page3-4"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page4-5"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#parent-horse"
+    },
+    {
+     "do": "click",
+     "target": "#page1-2"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page3-4"
+    },
+    {
+     "do": "click",
+     "target": "#next"
+    },
+    {
+     "do": "click",
+     "target": "#page4-5"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  }
+ ]
+}

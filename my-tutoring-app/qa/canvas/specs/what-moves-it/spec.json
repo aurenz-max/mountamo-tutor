@@ -1,0 +1,391 @@
+{
+ "id": "what-moves-it",
+ "title": "What Moves It?",
+ "request": {
+  "topic": "How things answer wind, moving water and a push",
+  "grade": "kindergarten",
+  "objective": "Sort things by how they move when wind, moving water or a push acts on them."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-01-B); written by Claude Code, no model call",
+ "program": "../../programs/test-bench.tsx",
+ "polish": [
+  "One idea: a force can move some things and not others. Wind first, then moving water, then a push, where moving things split again into rolling and sliding.",
+  "The child tests, sees what really happens, and sorts by what they saw. The bench is honest for every thing: nothing says whether a box is right.",
+  "A tap says a thing's name or a box's name; every box has a picture of what it means."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "sort"
+  ],
+  "mechanism": "things answer wind, water and pushes differently",
+  "summary": "Put things in front of a fan, in a stream or under a push, watch whether each one blows away, drifts, rolls, slides or stays, and sort them by what they did. Sorting objects by how they move in response to forces (wind, water, pushing)."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Wind Test",
+    "test": "wind",
+    "bins": [
+     "blows",
+     "staysput"
+    ],
+    "things": [
+     "feather",
+     "rock",
+     "leaf",
+     "brick"
+    ]
+   },
+   "ask": "Which things does the wind move? Test them, then sort them.",
+   "goal": "Feather and leaf move, rock and brick stay.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#feather",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#feather",
+     "to": "#blows"
+    },
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#staysput"
+    },
+    {
+     "do": "drag",
+     "target": "#leaf",
+     "to": "#blows"
+    },
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#staysput"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#feather",
+     "to": "#blows"
+    },
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#blows"
+    },
+    {
+     "do": "drag",
+     "target": "#leaf",
+     "to": "#blows"
+    },
+    {
+     "do": "drag",
+     "target": "#brick",
+     "to": "#staysput"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Water Test",
+    "test": "stream",
+    "bins": [
+     "sticksfast",
+     "drifts"
+    ],
+    "things": [
+     "log",
+     "anchor",
+     "sailboat",
+     "rock"
+    ],
+    "say": "log",
+    "wrong": [
+     {
+      "says": "stays",
+      "because": "thinks a big heavy thing cannot be moved by water"
+     }
+    ]
+   },
+   "ask": "A big log in moving water: it stays, or it moves? Test it, then sort them all.",
+   "goal": "Log and boat move, key and rock stay.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#drifts"
+    },
+    {
+     "do": "drag",
+     "target": "#anchor",
+     "to": "#sticksfast"
+    },
+    {
+     "do": "drag",
+     "target": "#sailboat",
+     "to": "#drifts"
+    },
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#sticksfast"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#anchor",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#log",
+     "to": "#sticksfast"
+    },
+    {
+     "do": "drag",
+     "target": "#anchor",
+     "to": "#drifts"
+    },
+    {
+     "do": "drag",
+     "target": "#sailboat",
+     "to": "#drifts"
+    },
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#sticksfast"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Push Test",
+    "test": "push",
+    "bins": [
+     "rolls",
+     "slides",
+     "wontmove"
+    ],
+    "things": [
+     "soccer",
+     "box",
+     "fridge",
+     "wagon"
+    ]
+   },
+   "ask": "Give each thing one push. Does it roll, slide or stay?",
+   "goal": "Soccer ball and wagon roll, box slides, refrigerator stays.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#box",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#soccer",
+     "to": "#rolls"
+    },
+    {
+     "do": "drag",
+     "target": "#box",
+     "to": "#slides"
+    },
+    {
+     "do": "drag",
+     "target": "#fridge",
+     "to": "#wontmove"
+    },
+    {
+     "do": "drag",
+     "target": "#wagon",
+     "to": "#rolls"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#soccer",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#soccer",
+     "to": "#rolls"
+    },
+    {
+     "do": "drag",
+     "target": "#box",
+     "to": "#rolls"
+    },
+    {
+     "do": "drag",
+     "target": "#fridge",
+     "to": "#slides"
+    },
+    {
+     "do": "drag",
+     "target": "#wagon",
+     "to": "#rolls"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Push Test",
+    "test": "push",
+    "bench": false,
+    "bins": [
+     "slides",
+     "wontmove",
+     "rolls"
+    ],
+    "things": [
+     "couch",
+     "car",
+     "sled",
+     "duck",
+     "book"
+    ]
+   },
+   "ask": "No test this time. What would one push do to each thing?",
+   "goal": "Toy car and ball roll, sled and book slide, couch stays.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#couch",
+     "to": "#wontmove"
+    },
+    {
+     "do": "drag",
+     "target": "#car",
+     "to": "#rolls"
+    },
+    {
+     "do": "drag",
+     "target": "#sled",
+     "to": "#slides"
+    },
+    {
+     "do": "drag",
+     "target": "#duck",
+     "to": "#rolls"
+    },
+    {
+     "do": "drag",
+     "target": "#book",
+     "to": "#slides"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#couch",
+     "to": "#slides"
+    },
+    {
+     "do": "drag",
+     "target": "#car",
+     "to": "#rolls"
+    },
+    {
+     "do": "drag",
+     "target": "#sled",
+     "to": "#rolls"
+    },
+    {
+     "do": "drag",
+     "target": "#duck",
+     "to": "#rolls"
+    },
+    {
+     "do": "drag",
+     "target": "#book",
+     "to": "#slides"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

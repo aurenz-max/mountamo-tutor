@@ -1,0 +1,287 @@
+{
+ "id": "my-weather-journal",
+ "title": "My Weather Journal",
+ "request": {
+  "topic": "A weather journal with symbols",
+  "grade": "kindergarten",
+  "objective": "Keep a weather journal: record what the sky is like and whether the day is hot or cold."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-02-B); written by Claude Code, no model call",
+ "program": "../../programs/weather-chart.tsx",
+ "polish": [
+  "One idea: a journal keeps more than one thing about a day, the sky and how it feels. The sky and the feeling agree at first; then a sunny day that is cold and a cloudy day that is hot.",
+  "Clues to hot and cold are in the window: snow, a snowman, a swimsuit, ice cream."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a journal records the sky and how the day feels",
+  "summary": "Fill in a picture weather journal: for each day put the weather symbol and a hot or cold face, from what the window shows. Identifying weather conditions with symbols and keeping a simple weather journal."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "My Journal",
+    "days": [
+     "sunny",
+     "snowy",
+     "sunny"
+    ],
+    "feel": true,
+    "ready": [
+     1
+    ]
+   },
+   "ask": "Monday is done. Write the sky, then hot or cold, for each day.",
+   "goal": "Snowy and cold, sunny and hot.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-2"
+    },
+    {
+     "do": "drag",
+     "target": "#hot",
+     "to": "#feel-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#hot",
+     "to": "#feel-2"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "My Journal",
+    "days": [
+     "snowy",
+     "coldsun",
+     "sunny"
+    ],
+    "feel": true
+   },
+   "ask": "Is a sunny day always hot? Look closely, then fill in the journal.",
+   "goal": "Snowy and cold, sunny and cold, sunny and hot.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-2"
+    },
+    {
+     "do": "drag",
+     "target": "#hot",
+     "to": "#feel-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-1"
+    },
+    {
+     "do": "drag",
+     "target": "#hot",
+     "to": "#feel-2"
+    },
+    {
+     "do": "drag",
+     "target": "#hot",
+     "to": "#feel-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "My Journal",
+    "days": [
+     "hotcloud",
+     "sunny",
+     "coldsun",
+     "snowy"
+    ],
+    "feel": true
+   },
+   "ask": "Four days. Write the sky and how each day feels.",
+   "goal": "Cloudy hot, sunny hot, sunny cold, snowy cold.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#hot",
+     "to": "#feel-1"
+    },
+    {
+     "do": "drag",
+     "target": "#hot",
+     "to": "#feel-2"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-3"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-1"
+    },
+    {
+     "do": "drag",
+     "target": "#hot",
+     "to": "#feel-2"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-3"
+    },
+    {
+     "do": "drag",
+     "target": "#cold",
+     "to": "#feel-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  }
+ ]
+}

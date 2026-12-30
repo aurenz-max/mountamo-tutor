@@ -1,0 +1,370 @@
+{
+ "id": "picture-guide",
+ "title": "Picture Guide",
+ "request": {
+  "topic": "Following a picture guide to build something",
+  "grade": "kindergarten",
+  "objective": "Follow a guide of two or three picture cards to build a small structure, one step at a time."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI004-01-C); written by Claude Code, no model call",
+ "program": "../../programs/picture-guide.tsx",
+ "polish": [
+  "One idea: do card one, then card two, and the thing gets built. Two cards, three cards, three cards with blocks that are not needed, then a taller build with two of a kind.",
+  "New pieces are bright on each card and the old ones pale. A piece with nothing under it falls, so the steps have to go in order. The build may stand anywhere."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "order"
+  ],
+  "mechanism": "a guide is followed one card at a time",
+  "summary": "Follow two or three picture cards in order to build a table, a house and a gate out of blocks. Following and completing pictorial instruction guides to build basic structures in 2-3 steps."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Build a Table",
+    "steps": [
+     [
+      {
+       "kind": "post",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "kind": "post",
+       "col": 2,
+       "row": 0
+      }
+     ],
+     [
+      {
+       "kind": "plank",
+       "col": 0,
+       "row": 2
+      }
+     ]
+    ]
+   },
+   "ask": "Follow card one, then card two. Build the table.",
+   "goal": "A plank on two posts.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c3-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-plank",
+     "to": "#c2-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-plank",
+     "to": "#c2-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Build a House",
+    "steps": [
+     [
+      {
+       "kind": "cube",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "kind": "cube",
+       "col": 2,
+       "row": 0
+      }
+     ],
+     [
+      {
+       "kind": "plank",
+       "col": 0,
+       "row": 1
+      }
+     ],
+     [
+      {
+       "kind": "roof",
+       "col": 0,
+       "row": 2
+      }
+     ]
+    ]
+   },
+   "ask": "Three cards this time. Build the little house.",
+   "goal": "Two blocks, a plank, a roof.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-cube",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-cube",
+     "to": "#c3-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-plank",
+     "to": "#c2-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-roof",
+     "to": "#c2-2"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-plank",
+     "to": "#c2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-roof",
+     "to": "#c2-1"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Build a Gate",
+    "steps": [
+     [
+      {
+       "kind": "post",
+       "col": 0,
+       "row": 0
+      },
+      {
+       "kind": "post",
+       "col": 3,
+       "row": 0
+      }
+     ],
+     [
+      {
+       "kind": "long",
+       "col": 0,
+       "row": 2
+      }
+     ],
+     [
+      {
+       "kind": "cube",
+       "col": 0,
+       "row": 3
+      },
+      {
+       "kind": "cube",
+       "col": 3,
+       "row": 3
+      }
+     ]
+    ],
+    "spare": [
+     "plank"
+    ]
+   },
+   "ask": "Build the gate. One kind of block is not on the cards.",
+   "goal": "Two posts, the long plank, two blocks on top.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c4-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-long",
+     "to": "#c2-2",
+     "ox": 2
+    },
+    {
+     "do": "drag",
+     "target": "#bin-cube",
+     "to": "#c1-3"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-cube",
+     "to": "#c4-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c1-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c4-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-long",
+     "to": "#c2-2",
+     "ox": 2
+    },
+    {
+     "do": "drag",
+     "target": "#bin-cube",
+     "to": "#c1-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Build a Shop",
+    "steps": [
+     [
+      {
+       "kind": "plank",
+       "col": 0,
+       "row": 0
+      }
+     ],
+     [
+      {
+       "kind": "post",
+       "col": 0,
+       "row": 1
+      },
+      {
+       "kind": "cube",
+       "col": 2,
+       "row": 1
+      }
+     ],
+     [
+      {
+       "kind": "cube",
+       "col": 2,
+       "row": 2
+      },
+      {
+       "kind": "roof",
+       "col": 0,
+       "row": 3
+      }
+     ]
+    ]
+   },
+   "ask": "Look closely at each card. Build the shop.",
+   "goal": "Plank, post and two blocks, roof.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bin-plank",
+     "to": "#c2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-cube",
+     "to": "#c3-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-cube",
+     "to": "#c3-2"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-roof",
+     "to": "#c2-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bin-plank",
+     "to": "#c2-0"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c1-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-post",
+     "to": "#c3-1"
+    },
+    {
+     "do": "drag",
+     "target": "#bin-roof",
+     "to": "#c2-3"
+    },
+    {
+     "do": "wait",
+     "ms": 500
+    }
+   ]
+  }
+ ]
+}

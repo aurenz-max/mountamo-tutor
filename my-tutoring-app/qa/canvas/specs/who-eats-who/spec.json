@@ -1,0 +1,294 @@
+{
+ "id": "who-eats-who",
+ "title": "Who Eats Who?",
+ "request": {
+  "topic": "Food chains: animals need plants and other animals for food",
+  "grade": "kindergarten",
+  "objective": "Put living things in order to make a food chain that starts with a plant."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-02-F); written by Claude Code, no model call",
+ "program": "../../programs/food-chain.tsx",
+ "polish": [
+  "One idea: every animal needs another living thing to eat, and the line begins with a plant. Three links with the bite shown, then four, then one animal that does not fit, then two extra.",
+  "The arrows go from the food to the one that eats it. A tap says a name.",
+  "On the first problem an eater beside its real food bites at it; after that the child has only what they know."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "order"
+  ],
+  "mechanism": "animals eat plants or other animals, in a chain from a plant",
+  "summary": "Put a plant, an animal that eats it and an animal that eats that one in order (grass, rabbit, fox). Simple food chains that show how animals depend on plants and other animals for food."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Meadow Dinner",
+    "slots": 3,
+    "things": [
+     "fox",
+     "grass",
+     "rabbit"
+    ],
+    "shows": true
+   },
+   "ask": "Who eats what? Make a food chain. Start with the plant.",
+   "goal": "Grass, rabbit, fox.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#grass",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#p3"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#grass",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#p3"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Garden Dinner",
+    "slots": 4,
+    "things": [
+     "frog",
+     "leaf",
+     "owl",
+     "grasshopper"
+    ],
+    "shows": true
+   },
+   "ask": "This chain is longer. Start with the plant again.",
+   "goal": "Leaf, grasshopper, frog, owl.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#leaf",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#grasshopper",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#leaf",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#grasshopper",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Farm Dinner",
+    "slots": 3,
+    "things": [
+     "owl",
+     "cow",
+     "wheat",
+     "mouse"
+    ],
+    "say": {
+     "eater": "owl",
+     "choices": [
+      "cow",
+      "wheat",
+      "mouse"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "wheat",
+      "because": "thinks every bird eats seeds"
+     },
+     {
+      "says": "cow",
+      "because": "picks the biggest meal"
+     }
+    ]
+   },
+   "ask": "What does an owl eat: cow, wheat or mouse? Make its food chain.",
+   "goal": "Wheat, mouse, owl.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#wheat",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#mouse",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#p3"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#wheat",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#cow",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#p3"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Snake's Dinner",
+    "slots": 4,
+    "things": [
+     "snake",
+     "rabbit",
+     "lettuce",
+     "frog",
+     "rock",
+     "snail"
+    ]
+   },
+   "ask": "A longer chain. Some pictures do not belong in it.",
+   "goal": "Lettuce, snail, frog, snake.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lettuce",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#snail",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#snake",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lettuce",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#frog",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#snake",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,312 @@
+{
+ "id": "sun-to-soil",
+ "title": "From Sun to Soil",
+ "request": {
+  "topic": "Food chains with producers, consumers and decomposers",
+  "grade": "kindergarten",
+  "objective": "Make a food chain from the sun to a plant to animals, and end with the living thing that makes soil."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-01-H); written by Claude Code, no model call",
+ "program": "../../programs/food-chain.tsx",
+ "polish": [
+  "One idea: food starts with the sun and a plant, animals eat, and worms and mushrooms turn what is left into soil for new plants. The sun first, then the soil makers under the ground, then both with extras.",
+  "The arrows go from the food to the one that eats it. A tap says a name."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "order"
+  ],
+  "mechanism": "sun feeds plants, plants feed animals, decomposers make soil",
+  "summary": "Put the sun, a plant, the animals that eat and a worm or mushroom under the ground in order, with an arrow back to the plant. Simple food chains with producers, consumers and decomposers."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Sun First",
+    "slots": 4,
+    "sun": true,
+    "things": [
+     "rabbit",
+     "sun",
+     "fox",
+     "grass"
+    ],
+    "shows": true
+   },
+   "ask": "Plants use sunlight to make food. Start with the sun. Then who eats what?",
+   "goal": "Sun, grass, rabbit, fox.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#grass",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#grass",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Soil Maker",
+    "slots": 4,
+    "loop": true,
+    "things": [
+     "worm",
+     "bird",
+     "leaf",
+     "caterpillar"
+    ],
+    "shows": true
+   },
+   "ask": "Who goes under the ground and turns old leaves into soil? Make the whole chain.",
+   "goal": "Leaf, caterpillar, bird, worm under the ground.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#leaf",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#bird",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#worm",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#leaf",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#worm",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#caterpillar",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#bird",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "All the Way Round",
+    "slots": 5,
+    "sun": true,
+    "loop": true,
+    "things": [
+     "mushroom",
+     "mouse",
+     "wheat",
+     "sun",
+     "owl"
+    ]
+   },
+   "ask": "Now the whole way round, from the sun to the soil maker.",
+   "goal": "Sun, wheat, mouse, owl, mushroom under the ground.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#wheat",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#mouse",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#p4"
+    },
+    {
+     "do": "drag",
+     "target": "#mushroom",
+     "to": "#p5"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#mushroom",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#mouse",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#p4"
+    },
+    {
+     "do": "drag",
+     "target": "#wheat",
+     "to": "#p5"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Pick and Build",
+    "slots": 4,
+    "loop": true,
+    "things": [
+     "cow",
+     "worm",
+     "fox",
+     "lettuce",
+     "rabbit",
+     "rock"
+    ]
+   },
+   "ask": "Make a chain that ends with a soil maker. Not every picture fits.",
+   "goal": "Lettuce, rabbit, fox, worm under the ground.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#lettuce",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#worm",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#lettuce",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#rock",
+     "to": "#p4"
+    },
+    {
+     "do": "wait",
+     "ms": 1400
+    }
+   ]
+  }
+ ]
+}

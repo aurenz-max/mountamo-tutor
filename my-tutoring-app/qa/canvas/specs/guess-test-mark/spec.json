@@ -1,0 +1,298 @@
+{
+ "id": "guess-test-mark",
+ "title": "Guess, Test, Mark",
+ "request": {
+  "topic": "Predict, test and record with bridges",
+  "grade": "kindergarten",
+  "objective": "Guess whether a bridge will hold, test it with bricks and record what happened."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI004-01-F); written by Claude Code, no model call",
+ "program": "../../programs/bridge-test.tsx",
+ "polish": [
+  "One idea: say what you think first, then test, then mark what you really saw, even when the guess was wrong. A wrong guess costs nothing: only the record must match the test.",
+  "The bricks stay dim until a guess is made. Paper against wood, then the same paper folded, then three bridges with one that surprises.",
+  "The two marks are pictures of a bridge that holds and one that falls; a tap says which."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "predict",
+   "experiment"
+  ],
+  "mechanism": "guess first, test, then record what happened",
+  "summary": "Mark a guess (it holds or it falls) for each small bridge, put bricks on to test it, and mark what really happened with a picture. Making predictions, testing simple design solutions and recording observations with pictures."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Paper and Wood",
+    "round": "predict",
+    "bridges": [
+     "paper",
+     "wood"
+    ],
+    "bricks": 1
+   },
+   "ask": "Will each bridge hold a brick? Guess, test, then mark what you saw.",
+   "goal": "Paper falls, wood holds.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#guess-falls-paper"
+    },
+    {
+     "do": "click",
+     "target": "#guess-holds-wood"
+    },
+    {
+     "do": "click",
+     "target": "#test-paper"
+    },
+    {
+     "do": "click",
+     "target": "#test-wood"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#saw-falls-paper"
+    },
+    {
+     "do": "click",
+     "target": "#saw-holds-wood"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#guess-holds-paper"
+    },
+    {
+     "do": "click",
+     "target": "#guess-holds-wood"
+    },
+    {
+     "do": "click",
+     "target": "#test-paper"
+    },
+    {
+     "do": "click",
+     "target": "#test-wood"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#saw-holds-paper"
+    },
+    {
+     "do": "click",
+     "target": "#saw-holds-wood"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Flat and Folded",
+    "round": "predict",
+    "bridges": [
+     "folded",
+     "paper"
+    ],
+    "bricks": 2
+   },
+   "ask": "Same paper, one is folded. Guess, test, and mark what happened.",
+   "goal": "Folded paper holds, flat paper falls.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#guess-falls-folded"
+    },
+    {
+     "do": "click",
+     "target": "#guess-falls-paper"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "click",
+     "target": "#test-paper"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#saw-holds-folded"
+    },
+    {
+     "do": "click",
+     "target": "#saw-falls-paper"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#guess-falls-folded"
+    },
+    {
+     "do": "click",
+     "target": "#guess-falls-paper"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "click",
+     "target": "#test-paper"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#saw-falls-folded"
+    },
+    {
+     "do": "click",
+     "target": "#saw-falls-paper"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Three Bridges",
+    "round": "predict",
+    "bridges": [
+     "card",
+     "cardpost",
+     "folded"
+    ],
+    "bricks": 3
+   },
+   "ask": "Three bricks on each! Guess first. Then mark what you saw.",
+   "goal": "Cardboard falls, cardboard with a post holds, folded paper holds.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#guess-holds-card"
+    },
+    {
+     "do": "click",
+     "target": "#guess-holds-cardpost"
+    },
+    {
+     "do": "click",
+     "target": "#guess-falls-folded"
+    },
+    {
+     "do": "click",
+     "target": "#test-card"
+    },
+    {
+     "do": "click",
+     "target": "#test-cardpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#saw-falls-card"
+    },
+    {
+     "do": "click",
+     "target": "#saw-holds-cardpost"
+    },
+    {
+     "do": "click",
+     "target": "#saw-holds-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#guess-holds-card"
+    },
+    {
+     "do": "click",
+     "target": "#guess-holds-cardpost"
+    },
+    {
+     "do": "click",
+     "target": "#guess-falls-folded"
+    },
+    {
+     "do": "click",
+     "target": "#test-card"
+    },
+    {
+     "do": "click",
+     "target": "#test-cardpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#saw-holds-card"
+    },
+    {
+     "do": "click",
+     "target": "#saw-holds-cardpost"
+    },
+    {
+     "do": "click",
+     "target": "#saw-falls-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  }
+ ]
+}

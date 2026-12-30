@@ -1,0 +1,212 @@
+{
+ "id": "same-ball-new-place",
+ "title": "Same Thing, New Place",
+ "request": {
+  "topic": "Air and water, ramps and barriers",
+  "grade": "kindergarten",
+  "objective": "Compare how the same thing moves in air and in water, on ramps and at a wall."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-01-E); written by Claude Code, no model call",
+ "program": "../../programs/two-places.tsx",
+ "polish": [
+  "One idea: the same thing moves differently in a different place. Air and water, two ramps, a wall and an open floor, then air, water and honey by thinking first.",
+  "A tap says a place's name. The flag moves as often as the child likes."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "choose"
+  ],
+  "mechanism": "the place changes how the same thing moves",
+  "summary": "Let the same rock go in air and in water, or the same ball on a steep and a low ramp, an open floor and a wall, watch what is different, and flag the place asked for. Comparing object behavior in different environments: air and water, ramps, barriers."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Air and Water",
+    "places": [
+     "air",
+     "water"
+    ],
+    "find": "first"
+   },
+   "ask": "The same rock in both. Where does it fall faster? Watch, then put the flag there.",
+   "goal": "The flag is on air.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 2700
+    },
+    {
+     "do": "click",
+     "target": "#flag-air"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#flag-water"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Two Ramps",
+    "places": [
+     "steep",
+     "low"
+    ],
+    "find": "first",
+    "say": {
+     "choices": [
+      "low ramp",
+      "steep ramp"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "low ramp",
+      "because": "thinks the ramp's height makes no difference or slows the ball"
+     }
+    ]
+   },
+   "ask": "Which sends the ball farther: the low ramp or the steep ramp? Watch, then flag it.",
+   "goal": "The flag is on the steep ramp.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 2700
+    },
+    {
+     "do": "click",
+     "target": "#flag-steep"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#flag-low"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "In the Way",
+    "places": [
+     "open",
+     "wall",
+     "sandbag"
+    ],
+    "find": "back"
+   },
+   "ask": "Three floors. Where does the ball come back to you?",
+   "goal": "The flag is on the wall.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 2700
+    },
+    {
+     "do": "click",
+     "target": "#flag-wall"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 2700
+    },
+    {
+     "do": "click",
+     "target": "#flag-sandbag"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Think First",
+    "places": [
+     "air",
+     "honey",
+     "water"
+    ],
+    "find": "last",
+    "runs": 1
+   },
+   "ask": "You can test only once. Where will the rock fall slowest?",
+   "goal": "The flag is on honey.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 5400
+    },
+    {
+     "do": "click",
+     "target": "#flag-honey"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#flag-water"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  }
+ ]
+}
