@@ -1,0 +1,83 @@
+{
+ "source": "the generator's own K-2 example (generate-compare-contrast.ts), mode set to venn-interactive; no model call",
+ "primitiveId": "bio-compare-contrast",
+ "evalMode": "alike_or_different",
+ "data": {
+  "title": "Comparing Our Furry Friends: Dogs and Cats",
+  "mode": "venn-interactive",
+  "entityA": {
+   "name": "Dog",
+   "imagePrompt": "A friendly golden retriever sitting on grass, wagging its tail",
+   "attributes": [
+    {
+     "category": "Size",
+     "value": "Usually bigger than a cat",
+     "isShared": false
+    },
+    {
+     "category": "Sound",
+     "value": "Barks and growls",
+     "isShared": false
+    },
+    {
+     "category": "Behavior",
+     "value": "Loves to play fetch and go for walks",
+     "isShared": false
+    },
+    {
+     "category": "Body covering",
+     "value": "Covered in fur",
+     "isShared": true
+    },
+    {
+     "category": "Diet",
+     "value": "Eats meat and some plants",
+     "isShared": true
+    }
+   ]
+  },
+  "entityB": {
+   "name": "Cat",
+   "imagePrompt": "A fluffy orange tabby cat sitting on a windowsill, looking outside",
+   "attributes": [
+    {
+     "category": "Size",
+     "value": "Usually smaller than a dog",
+     "isShared": false
+    },
+    {
+     "category": "Sound",
+     "value": "Meows and purrs",
+     "isShared": false
+    },
+    {
+     "category": "Behavior",
+     "value": "Likes to climb and nap in sunny spots",
+     "isShared": false
+    },
+    {
+     "category": "Body covering",
+     "value": "Covered in fur",
+     "isShared": true
+    },
+    {
+     "category": "Diet",
+     "value": "Eats meat and some plants",
+     "isShared": true
+    }
+   ]
+  },
+  "sharedAttributes": [
+   {
+    "category": "Body covering",
+    "value": "Covered in fur"
+   },
+   {
+    "category": "Diet",
+    "value": "Eats meat and some plants"
+   }
+  ],
+  "keyInsight": "Dogs and cats are both furry pets that live in our homes, but they behave differently. Dogs like to play and go outside, while cats like to climb and rest. Both need food and love to be healthy!",
+  "gradeBand": "K-2"
+ }
+}
