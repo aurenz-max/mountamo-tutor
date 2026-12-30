@@ -1,0 +1,681 @@
+{
+  "id": "fire-drill",
+  "title": "Fire Drill",
+  "request": {
+    "topic": "What to do in a fire drill",
+    "grade": "kindergarten",
+    "objective": "Lead a class out in a fire drill: follow the exit signs, take the stairs, keep out of smoke, and go to the meeting place."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS001-02-I)",
+  "program": "program.tsx",
+  "polish": [
+    "One new idea: in a fire we leave at once, the safe way, and meet outside.",
+    "Stairs or elevator, then a hall with smoke, then a stop for coats, then all of them.",
+    "Every way leads out, so only the safe way will do; nothing marks a wrong turn."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "the safe way out in a fire",
+    "summary": "The child leads a class through a school when the smoke alarm beeps, tapping room by room: the stairs and not the elevator, away from smoke, past the coats and toys, out by the EXIT sign to the meeting tree, which shows responding to safety signs and emergency procedures."
+  },
+  "problems": [
+    {
+      "params": {
+        "spots": [
+          {
+            "id": "class",
+            "x": 90,
+            "y": 80,
+            "say": "our classroom",
+            "bg": "room",
+            "pics": [
+              [
+                ":open-book",
+                24,
+                22,
+                28
+              ],
+              [
+                "🌍",
+                100,
+                22,
+                30
+              ]
+            ]
+          },
+          {
+            "id": "lift",
+            "x": 340,
+            "y": 80,
+            "say": "the elevator",
+            "bg": "hall",
+            "pics": [
+              [
+                ":elevator",
+                62,
+                46,
+                84
+              ]
+            ],
+            "bad": true
+          },
+          {
+            "id": "stairs",
+            "x": 90,
+            "y": 230,
+            "say": "the stairs",
+            "bg": "hall",
+            "pics": [
+              [
+                ":stairs",
+                62,
+                46,
+                88
+              ]
+            ]
+          },
+          {
+            "id": "door",
+            "x": 340,
+            "y": 230,
+            "say": "the big front door",
+            "bg": "hall",
+            "pics": [
+              [
+                "🚪",
+                62,
+                50,
+                84
+              ]
+            ],
+            "exit": true
+          },
+          {
+            "id": "tree",
+            "x": 580,
+            "y": 330,
+            "say": "the meeting tree outside",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌳",
+                62,
+                40,
+                84
+              ]
+            ]
+          }
+        ],
+        "halls": [
+          [
+            "class",
+            "lift"
+          ],
+          [
+            "class",
+            "stairs"
+          ],
+          [
+            "lift",
+            "door"
+          ],
+          [
+            "stairs",
+            "door"
+          ],
+          [
+            "door",
+            "tree"
+          ]
+        ],
+        "start": "class",
+        "end": "tree"
+      },
+      "ask": "The alarm is beeping! An elevator can get stuck. Lead the class out to the tree.",
+      "goal": "The class went down the stairs, out the door and to the tree.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#go-stairs"
+        },
+        {
+          "do": "click",
+          "target": "#go-door"
+        },
+        {
+          "do": "click",
+          "target": "#go-tree"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#go-lift"
+        },
+        {
+          "do": "click",
+          "target": "#go-door"
+        },
+        {
+          "do": "click",
+          "target": "#go-tree"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          {
+            "id": "class",
+            "x": 90,
+            "y": 215,
+            "say": "our classroom",
+            "bg": "room",
+            "pics": [
+              [
+                ":open-book",
+                24,
+                22,
+                28
+              ],
+              [
+                "🌍",
+                100,
+                22,
+                30
+              ]
+            ]
+          },
+          {
+            "id": "near",
+            "x": 260,
+            "y": 90,
+            "say": "a hall full of smoke",
+            "bg": "hall",
+            "pics": [
+              [
+                "🚪",
+                62,
+                50,
+                84
+              ]
+            ],
+            "smoke": true,
+            "bad": true,
+            "exit": true
+          },
+          {
+            "id": "far",
+            "x": 260,
+            "y": 340,
+            "say": "the long hall",
+            "bg": "hall",
+            "pics": [
+              [
+                "🖼️",
+                62,
+                34,
+                50
+              ]
+            ]
+          },
+          {
+            "id": "back",
+            "x": 430,
+            "y": 340,
+            "say": "the back door",
+            "bg": "hall",
+            "pics": [
+              [
+                "🚪",
+                62,
+                50,
+                84
+              ]
+            ],
+            "exit": true
+          },
+          {
+            "id": "tree",
+            "x": 590,
+            "y": 215,
+            "say": "the meeting tree outside",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌳",
+                62,
+                40,
+                84
+              ]
+            ]
+          }
+        ],
+        "halls": [
+          [
+            "class",
+            "near"
+          ],
+          [
+            "class",
+            "far"
+          ],
+          [
+            "near",
+            "tree"
+          ],
+          [
+            "far",
+            "back"
+          ],
+          [
+            "back",
+            "tree"
+          ]
+        ],
+        "start": "class",
+        "end": "tree"
+      },
+      "ask": "The alarm is beeping! Look before you go. Lead the class out to the tree.",
+      "goal": "The class went down the long hall and out the back door, away from the smoke.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#go-far"
+        },
+        {
+          "do": "click",
+          "target": "#go-back"
+        },
+        {
+          "do": "click",
+          "target": "#go-tree"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#go-near"
+        },
+        {
+          "do": "click",
+          "target": "#go-tree"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          {
+            "id": "class",
+            "x": 90,
+            "y": 215,
+            "say": "our classroom",
+            "bg": "room",
+            "pics": [
+              [
+                ":open-book",
+                24,
+                22,
+                28
+              ],
+              [
+                "🌍",
+                100,
+                22,
+                30
+              ]
+            ]
+          },
+          {
+            "id": "coats",
+            "x": 260,
+            "y": 90,
+            "say": "back for coats and bags",
+            "bg": "room",
+            "pics": [
+              [
+                "🧥",
+                38,
+                44,
+                58
+              ],
+              [
+                "🎒",
+                88,
+                50,
+                52
+              ]
+            ],
+            "bad": true
+          },
+          {
+            "id": "hall",
+            "x": 260,
+            "y": 340,
+            "say": "the hall",
+            "bg": "hall",
+            "pics": [
+              [
+                "🖼️",
+                62,
+                34,
+                50
+              ]
+            ]
+          },
+          {
+            "id": "door",
+            "x": 430,
+            "y": 215,
+            "say": "the front door",
+            "bg": "hall",
+            "pics": [
+              [
+                "🚪",
+                62,
+                50,
+                84
+              ]
+            ],
+            "exit": true
+          },
+          {
+            "id": "swing",
+            "x": 590,
+            "y": 90,
+            "say": "the playground",
+            "bg": "grass",
+            "pics": [
+              [
+                ":slide",
+                62,
+                46,
+                80
+              ]
+            ]
+          },
+          {
+            "id": "tree",
+            "x": 590,
+            "y": 340,
+            "say": "the meeting tree outside",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌳",
+                62,
+                40,
+                84
+              ]
+            ]
+          }
+        ],
+        "halls": [
+          [
+            "class",
+            "coats"
+          ],
+          [
+            "class",
+            "hall"
+          ],
+          [
+            "coats",
+            "door"
+          ],
+          [
+            "hall",
+            "door"
+          ],
+          [
+            "door",
+            "swing"
+          ],
+          [
+            "door",
+            "tree"
+          ]
+        ],
+        "start": "class",
+        "end": "tree"
+      },
+      "ask": "The alarm is beeping! Things can wait. Lead the class right to the tree.",
+      "goal": "The class went by the hall and the front door to the tree, with no stop for coats.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#go-hall"
+        },
+        {
+          "do": "click",
+          "target": "#go-door"
+        },
+        {
+          "do": "click",
+          "target": "#go-tree"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#go-coats"
+        },
+        {
+          "do": "click",
+          "target": "#go-door"
+        },
+        {
+          "do": "click",
+          "target": "#go-tree"
+        }
+      ]
+    },
+    {
+      "params": {
+        "spots": [
+          {
+            "id": "class",
+            "x": 90,
+            "y": 80,
+            "say": "our classroom",
+            "bg": "room",
+            "pics": [
+              [
+                ":open-book",
+                24,
+                22,
+                28
+              ],
+              [
+                "🌍",
+                100,
+                22,
+                30
+              ]
+            ]
+          },
+          {
+            "id": "lift",
+            "x": 260,
+            "y": 80,
+            "say": "the elevator",
+            "bg": "hall",
+            "pics": [
+              [
+                ":elevator",
+                62,
+                46,
+                84
+              ]
+            ],
+            "bad": true
+          },
+          {
+            "id": "stairs",
+            "x": 90,
+            "y": 230,
+            "say": "the stairs",
+            "bg": "hall",
+            "pics": [
+              [
+                ":stairs",
+                62,
+                46,
+                88
+              ]
+            ]
+          },
+          {
+            "id": "low",
+            "x": 260,
+            "y": 230,
+            "say": "the hall downstairs",
+            "bg": "hall",
+            "pics": [
+              [
+                "🖼️",
+                62,
+                34,
+                50
+              ]
+            ]
+          },
+          {
+            "id": "front",
+            "x": 430,
+            "y": 80,
+            "say": "the front door, full of smoke",
+            "bg": "hall",
+            "pics": [
+              [
+                "🚪",
+                62,
+                50,
+                84
+              ]
+            ],
+            "smoke": true,
+            "bad": true,
+            "exit": true
+          },
+          {
+            "id": "back",
+            "x": 430,
+            "y": 350,
+            "say": "the back door",
+            "bg": "hall",
+            "pics": [
+              [
+                "🚪",
+                62,
+                50,
+                84
+              ]
+            ],
+            "exit": true
+          },
+          {
+            "id": "tree",
+            "x": 590,
+            "y": 230,
+            "say": "the meeting tree outside",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌳",
+                62,
+                40,
+                84
+              ]
+            ]
+          }
+        ],
+        "halls": [
+          [
+            "class",
+            "lift"
+          ],
+          [
+            "class",
+            "stairs"
+          ],
+          [
+            "lift",
+            "front"
+          ],
+          [
+            "lift",
+            "low"
+          ],
+          [
+            "stairs",
+            "low"
+          ],
+          [
+            "low",
+            "front"
+          ],
+          [
+            "low",
+            "back"
+          ],
+          [
+            "front",
+            "tree"
+          ],
+          [
+            "back",
+            "tree"
+          ]
+        ],
+        "start": "class",
+        "end": "tree"
+      },
+      "ask": "The alarm is beeping on the top floor! Find a safe way to the tree for the class.",
+      "goal": "The class took the stairs, the hall and the back door to the tree.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#go-stairs"
+        },
+        {
+          "do": "click",
+          "target": "#go-low"
+        },
+        {
+          "do": "click",
+          "target": "#go-back"
+        },
+        {
+          "do": "click",
+          "target": "#go-tree"
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#go-lift"
+        },
+        {
+          "do": "click",
+          "target": "#go-low"
+        },
+        {
+          "do": "click",
+          "target": "#go-back"
+        },
+        {
+          "do": "click",
+          "target": "#go-tree"
+        }
+      ]
+    }
+  ]
+}

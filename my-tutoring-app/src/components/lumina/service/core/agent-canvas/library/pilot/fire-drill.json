@@ -1,0 +1,877 @@
+{
+ "id": "fire-drill",
+ "title": "Fire Drill",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SOCIAL_STUDIES",
+  "action": [
+   "choose"
+  ],
+  "mechanism": "the safe way out in a fire",
+  "summary": "The child leads a class through a school when the smoke alarm beeps, tapping room by room: the stairs and not the elevator, away from smoke, past the coats and toys, out by the EXIT sign to the meeting tree, which shows responding to safety signs and emergency procedures."
+ },
+ "request": {
+  "topic": "What to do in a fire drill",
+  "grade": "kindergarten",
+  "objective": "Lead a class out in a fire drill: follow the exit signs, take the stairs, keep out of smoke, and go to the meeting place."
+ },
+ "source": "// Lead a class out of the school in a fire drill (K safety). Rooms are pictures joined by halls. A tap on the next room walks\n// the class there and leaves footsteps; a tap on a room they came through takes them back to it.\n// params.spots: 4 to 8 of { id, x, y, say, pics, bg, exit, smoke, bad }: x, y the middle of a 124 by 100 room in a 680 by 430\n//   picture; pics as [[emoji or ':drawing', x, y, size], ...] in the room; exit hangs an EXIT sign on it; smoke fills it with\n//   smoke; bad is a room a class must not go through in a fire.\n// params.halls: pairs of spot ids. params.start, params.end: spot ids.\n// Goal: the class is at the end, and never went through a bad room. Nothing marks a wrong way.\nfunction Display({ params, lumina }) {\n  const spots = (Array.isArray(params.spots) ? params.spots : [{ id: 'a', x: 120, y: 200, say: 'the classroom', pics: [] }, { id: 'b', x: 520, y: 200, say: 'the tree', pics: [] }]).slice(0, 8);\n  const halls = Array.isArray(params.halls) ? params.halls : [['a', 'b']], start = params.start || spots[0].id, end = params.end || spots[spots.length - 1].id;\n  const by = id => spots.find(s => s.id === id) || spots[0], joined = (a, b) => halls.some(h => (h[0] === a && h[1] === b) || (h[0] === b && h[1] === a));\n  const W = 680, H = 430, RW = 124, RH = 100, [path, setPath] = useState([start]), here = path[path.length - 1];\n  const met = here === end && !path.some(id => by(id).bad);\n  useEffect(() => { lumina.goal(met); lumina.scene({ alarm: 'the smoke alarm is beeping', classIsAt: by(here).say, wayWalked: path.map(id => by(id).say), rooms: spots.map(s => s.say + (s.exit ? ', with an EXIT sign' : '') + (s.smoke ? ', full of smoke' : '')) }); }, [path, met]);\n  const tap = s => { lumina.say(s.say); const k = path.indexOf(s.id); if (k >= 0) { if (k < path.length - 1) { playSound('pop'); setPath(path.slice(0, k + 1)); } } else if (joined(here, s.id)) { playSound('pop'); setPath([...path, s.id]); } };\n  const pic = ([e, x, y, s], k) => (String(e)[0] === ':' ? <Drawn key={k} lift thing={e.slice(1)} x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s} /> : <Drawn key={k} lift x={x} y={y} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize={s}>{e}</Drawn>);\n  const G = { room: ['#334e7a', '#8a5a34'], grass: ['#2b86d1', '#3f8f4a'], street: ['#2b86d1', '#4b5563'], hall: ['#3b4f74', '#5b6b86'] };\n  const steps = path.slice(1).flatMap((id, i) => { const a = by(path[i]), b = by(id), n = Math.max(3, Math.round(Math.hypot(b.x - a.x, b.y - a.y) / 22)); return Array.from({ length: n - 1 }, (_, k) => { const t = (k + 1) / n, dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1, o = k % 2 ? 6 : -6; return { x: a.x + dx * t - (dy / L) * o, y: a.y + dy * t + (dx / L) * o, r: (Math.atan2(dy, dx) * 180) / Math.PI }; }); });\n  const me = by(here);\n  return (\n    <Panel title=\"Fire Drill\" caption=\"Tap the next room to walk there. Tap a room you came from to go back.\">\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', touchAction: 'none', userSelect: 'none' }}>\n        <rect width={W} height={H} fill=\"#0f172a\" /><Art.Defs />\n        {halls.map((h, k) => { const a = by(h[0]), b = by(h[1]); return <g key={k}><path d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} stroke=\"#64748b\" strokeWidth=\"42\" /><path d={`M ${a.x} ${a.y} L ${b.x} ${b.y}`} stroke=\"#334155\" strokeWidth=\"37\" /></g>; })}\n        {steps.map((s, k) => <ellipse key={k} cx={s.x} cy={s.y} rx=\"6\" ry=\"3.6\" transform={`rotate(${s.r} ${s.x} ${s.y})`} fill=\"#fde68a\" />)}\n        {spots.map(s => { const g = G[s.bg] || G.hall, on = here === s.id; return <g key={s.id} id={'go-' + s.id} onClick={() => tap(s)} transform={`translate(${s.x - RW / 2}, ${s.y - RH / 2})`} style={{ cursor: 'pointer' }}>\n          <clipPath id={'rc-' + s.id}><rect width={RW} height={RH} rx=\"12\" /></clipPath>\n          <g clipPath={`url(#rc-${s.id})`}><rect width={RW} height={RH} fill={g[0]} /><rect y={RH * 0.66} width={RW} height={RH * 0.34} fill={g[1]} /><rect width={RW} height={RH} fill={Art.fill.shade} opacity=\"0.5\" />{(s.pics || []).map(pic)}\n            {s.smoke && <g>{[['#6b7280', 0, 0], ['#9ca3af', -4, -7]].map(([c, dx, dy], j) => <g key={j} fill={c} opacity={j ? 0.75 : 0.95}>{[[10, 70, 22], [34, 58, 24], [62, 64, 26], [92, 56, 26], [118, 68, 22], [22, 34, 22], [52, 26, 26], [86, 24, 26], [112, 34, 20], [60, 44, 24]].map(([x, y, r], k) => <circle key={k} cx={x + dx} cy={y + dy} r={r - j * 7} />)}</g>)}</g>}</g>\n          <rect width={RW} height={RH} rx=\"12\" fill=\"none\" stroke={on ? '#f8fafc' : '#94a3b8'} strokeWidth={on ? 4 : 2} />\n          {s.exit && <Drawn lift thing=\"exit-sign\" x={RW / 2} y={-6} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"50\" />}\n        </g>; })}\n        <g transform={`translate(${me.x}, ${me.y + 18})`} style={{ pointerEvents: 'none' }}>{[[':girl-standing', -34], [':boy-standing', 0], [':child-standing', 34]].map(([t, x], k) => <Drawn key={k} lift thing={t.slice(1)} x={x} y={k === 1 ? 6 : 0} textAnchor=\"middle\" dominantBaseline=\"middle\" fontSize=\"54\" />)}</g>\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "spots": [
+     {
+      "id": "class",
+      "x": 90,
+      "y": 80,
+      "say": "our classroom",
+      "bg": "room",
+      "pics": [
+       [
+        ":open-book",
+        24,
+        22,
+        28
+       ],
+       [
+        "🌍",
+        100,
+        22,
+        30
+       ]
+      ]
+     },
+     {
+      "id": "lift",
+      "x": 340,
+      "y": 80,
+      "say": "the elevator",
+      "bg": "hall",
+      "pics": [
+       [
+        ":elevator",
+        62,
+        46,
+        84
+       ]
+      ],
+      "bad": true
+     },
+     {
+      "id": "stairs",
+      "x": 90,
+      "y": 230,
+      "say": "the stairs",
+      "bg": "hall",
+      "pics": [
+       [
+        ":stairs",
+        62,
+        46,
+        88
+       ]
+      ]
+     },
+     {
+      "id": "door",
+      "x": 340,
+      "y": 230,
+      "say": "the big front door",
+      "bg": "hall",
+      "pics": [
+       [
+        "🚪",
+        62,
+        50,
+        84
+       ]
+      ],
+      "exit": true
+     },
+     {
+      "id": "tree",
+      "x": 580,
+      "y": 330,
+      "say": "the meeting tree outside",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌳",
+        62,
+        40,
+        84
+       ]
+      ]
+     }
+    ],
+    "halls": [
+     [
+      "class",
+      "lift"
+     ],
+     [
+      "class",
+      "stairs"
+     ],
+     [
+      "lift",
+      "door"
+     ],
+     [
+      "stairs",
+      "door"
+     ],
+     [
+      "door",
+      "tree"
+     ]
+    ],
+    "start": "class",
+    "end": "tree"
+   },
+   "ask": "The alarm is beeping! An elevator can get stuck. Lead the class out to the tree.",
+   "goal": "The class went down the stairs, out the door and to the tree.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go-stairs"
+    },
+    {
+     "do": "click",
+     "target": "#go-door"
+    },
+    {
+     "do": "click",
+     "target": "#go-tree"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#go-lift"
+    },
+    {
+     "do": "click",
+     "target": "#go-door"
+    },
+    {
+     "do": "click",
+     "target": "#go-tree"
+    }
+   ],
+   "scene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "our classroom",
+    "wayWalked": [
+     "our classroom"
+    ],
+    "rooms": [
+     "our classroom",
+     "the elevator",
+     "the stairs",
+     "the big front door, with an EXIT sign",
+     "the meeting tree outside"
+    ]
+   },
+   "proofScene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "the meeting tree outside",
+    "wayWalked": [
+     "our classroom",
+     "the stairs",
+     "the big front door",
+     "the meeting tree outside"
+    ],
+    "rooms": [
+     "our classroom",
+     "the elevator",
+     "the stairs",
+     "the big front door, with an EXIT sign",
+     "the meeting tree outside"
+    ]
+   },
+   "missScene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "the meeting tree outside",
+    "wayWalked": [
+     "our classroom",
+     "the elevator",
+     "the big front door",
+     "the meeting tree outside"
+    ],
+    "rooms": [
+     "our classroom",
+     "the elevator",
+     "the stairs",
+     "the big front door, with an EXIT sign",
+     "the meeting tree outside"
+    ]
+   }
+  },
+  {
+   "params": {
+    "spots": [
+     {
+      "id": "class",
+      "x": 90,
+      "y": 215,
+      "say": "our classroom",
+      "bg": "room",
+      "pics": [
+       [
+        ":open-book",
+        24,
+        22,
+        28
+       ],
+       [
+        "🌍",
+        100,
+        22,
+        30
+       ]
+      ]
+     },
+     {
+      "id": "near",
+      "x": 260,
+      "y": 90,
+      "say": "a hall full of smoke",
+      "bg": "hall",
+      "pics": [
+       [
+        "🚪",
+        62,
+        50,
+        84
+       ]
+      ],
+      "smoke": true,
+      "bad": true,
+      "exit": true
+     },
+     {
+      "id": "far",
+      "x": 260,
+      "y": 340,
+      "say": "the long hall",
+      "bg": "hall",
+      "pics": [
+       [
+        "🖼️",
+        62,
+        34,
+        50
+       ]
+      ]
+     },
+     {
+      "id": "back",
+      "x": 430,
+      "y": 340,
+      "say": "the back door",
+      "bg": "hall",
+      "pics": [
+       [
+        "🚪",
+        62,
+        50,
+        84
+       ]
+      ],
+      "exit": true
+     },
+     {
+      "id": "tree",
+      "x": 590,
+      "y": 215,
+      "say": "the meeting tree outside",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌳",
+        62,
+        40,
+        84
+       ]
+      ]
+     }
+    ],
+    "halls": [
+     [
+      "class",
+      "near"
+     ],
+     [
+      "class",
+      "far"
+     ],
+     [
+      "near",
+      "tree"
+     ],
+     [
+      "far",
+      "back"
+     ],
+     [
+      "back",
+      "tree"
+     ]
+    ],
+    "start": "class",
+    "end": "tree"
+   },
+   "ask": "The alarm is beeping! Look before you go. Lead the class out to the tree.",
+   "goal": "The class went down the long hall and out the back door, away from the smoke.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go-far"
+    },
+    {
+     "do": "click",
+     "target": "#go-back"
+    },
+    {
+     "do": "click",
+     "target": "#go-tree"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#go-near"
+    },
+    {
+     "do": "click",
+     "target": "#go-tree"
+    }
+   ],
+   "scene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "our classroom",
+    "wayWalked": [
+     "our classroom"
+    ],
+    "rooms": [
+     "our classroom",
+     "a hall full of smoke, with an EXIT sign, full of smoke",
+     "the long hall",
+     "the back door, with an EXIT sign",
+     "the meeting tree outside"
+    ]
+   },
+   "proofScene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "the meeting tree outside",
+    "wayWalked": [
+     "our classroom",
+     "the long hall",
+     "the back door",
+     "the meeting tree outside"
+    ],
+    "rooms": [
+     "our classroom",
+     "a hall full of smoke, with an EXIT sign, full of smoke",
+     "the long hall",
+     "the back door, with an EXIT sign",
+     "the meeting tree outside"
+    ]
+   },
+   "missScene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "the meeting tree outside",
+    "wayWalked": [
+     "our classroom",
+     "a hall full of smoke",
+     "the meeting tree outside"
+    ],
+    "rooms": [
+     "our classroom",
+     "a hall full of smoke, with an EXIT sign, full of smoke",
+     "the long hall",
+     "the back door, with an EXIT sign",
+     "the meeting tree outside"
+    ]
+   }
+  },
+  {
+   "params": {
+    "spots": [
+     {
+      "id": "class",
+      "x": 90,
+      "y": 215,
+      "say": "our classroom",
+      "bg": "room",
+      "pics": [
+       [
+        ":open-book",
+        24,
+        22,
+        28
+       ],
+       [
+        "🌍",
+        100,
+        22,
+        30
+       ]
+      ]
+     },
+     {
+      "id": "coats",
+      "x": 260,
+      "y": 90,
+      "say": "back for coats and bags",
+      "bg": "room",
+      "pics": [
+       [
+        "🧥",
+        38,
+        44,
+        58
+       ],
+       [
+        "🎒",
+        88,
+        50,
+        52
+       ]
+      ],
+      "bad": true
+     },
+     {
+      "id": "hall",
+      "x": 260,
+      "y": 340,
+      "say": "the hall",
+      "bg": "hall",
+      "pics": [
+       [
+        "🖼️",
+        62,
+        34,
+        50
+       ]
+      ]
+     },
+     {
+      "id": "door",
+      "x": 430,
+      "y": 215,
+      "say": "the front door",
+      "bg": "hall",
+      "pics": [
+       [
+        "🚪",
+        62,
+        50,
+        84
+       ]
+      ],
+      "exit": true
+     },
+     {
+      "id": "swing",
+      "x": 590,
+      "y": 90,
+      "say": "the playground",
+      "bg": "grass",
+      "pics": [
+       [
+        ":slide",
+        62,
+        46,
+        80
+       ]
+      ]
+     },
+     {
+      "id": "tree",
+      "x": 590,
+      "y": 340,
+      "say": "the meeting tree outside",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌳",
+        62,
+        40,
+        84
+       ]
+      ]
+     }
+    ],
+    "halls": [
+     [
+      "class",
+      "coats"
+     ],
+     [
+      "class",
+      "hall"
+     ],
+     [
+      "coats",
+      "door"
+     ],
+     [
+      "hall",
+      "door"
+     ],
+     [
+      "door",
+      "swing"
+     ],
+     [
+      "door",
+      "tree"
+     ]
+    ],
+    "start": "class",
+    "end": "tree"
+   },
+   "ask": "The alarm is beeping! Things can wait. Lead the class right to the tree.",
+   "goal": "The class went by the hall and the front door to the tree, with no stop for coats.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go-hall"
+    },
+    {
+     "do": "click",
+     "target": "#go-door"
+    },
+    {
+     "do": "click",
+     "target": "#go-tree"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#go-coats"
+    },
+    {
+     "do": "click",
+     "target": "#go-door"
+    },
+    {
+     "do": "click",
+     "target": "#go-tree"
+    }
+   ],
+   "scene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "our classroom",
+    "wayWalked": [
+     "our classroom"
+    ],
+    "rooms": [
+     "our classroom",
+     "back for coats and bags",
+     "the hall",
+     "the front door, with an EXIT sign",
+     "the playground",
+     "the meeting tree outside"
+    ]
+   },
+   "proofScene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "the meeting tree outside",
+    "wayWalked": [
+     "our classroom",
+     "the hall",
+     "the front door",
+     "the meeting tree outside"
+    ],
+    "rooms": [
+     "our classroom",
+     "back for coats and bags",
+     "the hall",
+     "the front door, with an EXIT sign",
+     "the playground",
+     "the meeting tree outside"
+    ]
+   },
+   "missScene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "the meeting tree outside",
+    "wayWalked": [
+     "our classroom",
+     "back for coats and bags",
+     "the front door",
+     "the meeting tree outside"
+    ],
+    "rooms": [
+     "our classroom",
+     "back for coats and bags",
+     "the hall",
+     "the front door, with an EXIT sign",
+     "the playground",
+     "the meeting tree outside"
+    ]
+   }
+  },
+  {
+   "params": {
+    "spots": [
+     {
+      "id": "class",
+      "x": 90,
+      "y": 80,
+      "say": "our classroom",
+      "bg": "room",
+      "pics": [
+       [
+        ":open-book",
+        24,
+        22,
+        28
+       ],
+       [
+        "🌍",
+        100,
+        22,
+        30
+       ]
+      ]
+     },
+     {
+      "id": "lift",
+      "x": 260,
+      "y": 80,
+      "say": "the elevator",
+      "bg": "hall",
+      "pics": [
+       [
+        ":elevator",
+        62,
+        46,
+        84
+       ]
+      ],
+      "bad": true
+     },
+     {
+      "id": "stairs",
+      "x": 90,
+      "y": 230,
+      "say": "the stairs",
+      "bg": "hall",
+      "pics": [
+       [
+        ":stairs",
+        62,
+        46,
+        88
+       ]
+      ]
+     },
+     {
+      "id": "low",
+      "x": 260,
+      "y": 230,
+      "say": "the hall downstairs",
+      "bg": "hall",
+      "pics": [
+       [
+        "🖼️",
+        62,
+        34,
+        50
+       ]
+      ]
+     },
+     {
+      "id": "front",
+      "x": 430,
+      "y": 80,
+      "say": "the front door, full of smoke",
+      "bg": "hall",
+      "pics": [
+       [
+        "🚪",
+        62,
+        50,
+        84
+       ]
+      ],
+      "smoke": true,
+      "bad": true,
+      "exit": true
+     },
+     {
+      "id": "back",
+      "x": 430,
+      "y": 350,
+      "say": "the back door",
+      "bg": "hall",
+      "pics": [
+       [
+        "🚪",
+        62,
+        50,
+        84
+       ]
+      ],
+      "exit": true
+     },
+     {
+      "id": "tree",
+      "x": 590,
+      "y": 230,
+      "say": "the meeting tree outside",
+      "bg": "grass",
+      "pics": [
+       [
+        "🌳",
+        62,
+        40,
+        84
+       ]
+      ]
+     }
+    ],
+    "halls": [
+     [
+      "class",
+      "lift"
+     ],
+     [
+      "class",
+      "stairs"
+     ],
+     [
+      "lift",
+      "front"
+     ],
+     [
+      "lift",
+      "low"
+     ],
+     [
+      "stairs",
+      "low"
+     ],
+     [
+      "low",
+      "front"
+     ],
+     [
+      "low",
+      "back"
+     ],
+     [
+      "front",
+      "tree"
+     ],
+     [
+      "back",
+      "tree"
+     ]
+    ],
+    "start": "class",
+    "end": "tree"
+   },
+   "ask": "The alarm is beeping on the top floor! Find a safe way to the tree for the class.",
+   "goal": "The class took the stairs, the hall and the back door to the tree.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#go-stairs"
+    },
+    {
+     "do": "click",
+     "target": "#go-low"
+    },
+    {
+     "do": "click",
+     "target": "#go-back"
+    },
+    {
+     "do": "click",
+     "target": "#go-tree"
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#go-lift"
+    },
+    {
+     "do": "click",
+     "target": "#go-low"
+    },
+    {
+     "do": "click",
+     "target": "#go-back"
+    },
+    {
+     "do": "click",
+     "target": "#go-tree"
+    }
+   ],
+   "scene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "our classroom",
+    "wayWalked": [
+     "our classroom"
+    ],
+    "rooms": [
+     "our classroom",
+     "the elevator",
+     "the stairs",
+     "the hall downstairs",
+     "the front door, full of smoke, with an EXIT sign, full of smoke",
+     "the back door, with an EXIT sign",
+     "the meeting tree outside"
+    ]
+   },
+   "proofScene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "the meeting tree outside",
+    "wayWalked": [
+     "our classroom",
+     "the stairs",
+     "the hall downstairs",
+     "the back door",
+     "the meeting tree outside"
+    ],
+    "rooms": [
+     "our classroom",
+     "the elevator",
+     "the stairs",
+     "the hall downstairs",
+     "the front door, full of smoke, with an EXIT sign, full of smoke",
+     "the back door, with an EXIT sign",
+     "the meeting tree outside"
+    ]
+   },
+   "missScene": {
+    "alarm": "the smoke alarm is beeping",
+    "classIsAt": "the meeting tree outside",
+    "wayWalked": [
+     "our classroom",
+     "the elevator",
+     "the hall downstairs",
+     "the back door",
+     "the meeting tree outside"
+    ],
+    "rooms": [
+     "our classroom",
+     "the elevator",
+     "the stairs",
+     "the hall downstairs",
+     "the front door, full of smoke, with an EXIT sign, full of smoke",
+     "the back door, with an EXIT sign",
+     "the meeting tree outside"
+    ]
+   }
+  }
+ ]
+}

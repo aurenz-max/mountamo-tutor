@@ -11,7 +11,8 @@
   "polish": [
     "One new idea: the weather changes what we wear, what we do and how we travel.",
     "Two kinds of weather, then three.",
-    "Every problem mixes clothes, play and travel."
+    "Every problem mixes clothes, play and travel.",
+    "2026-12-30: pictures drawn for these words replace stand-ins (a new library drawing for each); the task is the same."
   ],
   "serves": {
     "grades": [
@@ -242,7 +243,7 @@
             "say": "boots for jumping in puddles",
             "pics": [
               [
-                "👢",
+                ":boot",
                 52,
                 46,
                 58
@@ -482,16 +483,10 @@
             "say": "splashing in puddles",
             "pics": [
               [
-                "💧",
-                34,
-                56,
-                38
-              ],
-              [
-                "💧",
-                72,
-                48,
-                44
+                ":puddle",
+                52,
+                46,
+                70
               ]
             ],
             "fits": "rain"

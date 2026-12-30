@@ -275,7 +275,7 @@
       "say": "boots for jumping in puddles",
       "pics": [
        [
-        "👢",
+        ":boot",
         52,
         46,
         58
@@ -560,16 +560,10 @@
       "say": "splashing in puddles",
       "pics": [
        [
-        "💧",
-        34,
-        56,
-        38
-       ],
-       [
-        "💧",
-        72,
-        48,
-        44
+        ":puddle",
+        52,
+        46,
+        70
        ]
       ],
       "fits": "rain"

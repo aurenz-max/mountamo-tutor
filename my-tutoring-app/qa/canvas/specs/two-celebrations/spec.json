@@ -1,0 +1,644 @@
+{
+  "id": "two-celebrations",
+  "title": "Two Celebrations",
+  "request": {
+    "topic": "How families celebrate",
+    "grade": "kindergarten",
+    "objective": "Compare two family celebrations: what only one has and what both share."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS005-01-F, SS005-02-H)",
+  "program": "../../programs/two-scenes.tsx",
+  "polish": [
+    "One new idea: celebrations look different and still share light, food, gifts and family.",
+    "Two holidays with gifts, then a birthday and a new year, then two holidays of light.",
+    "Things both families have look different in each picture, so the child compares what they are for."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "what two celebrations share",
+    "summary": "The child looks at two families' celebrations (Christmas and Diwali, a birthday in Mexico and Lunar New Year in China, Hanukkah and Diwali), then puts each idea (lights, special food, gifts, fireworks, a pinata) in just one or both, which shows comparing celebrations and how they are alike and different."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Two Celebrations",
+        "left": {
+          "label": "Ben's Christmas",
+          "say": "Christmas at Ben's home",
+          "bg": "room",
+          "pics": [
+            [
+              "🎄",
+              62,
+              88,
+              150,
+              "a tree in the living room"
+            ],
+            [
+              "🎁",
+              140,
+              138,
+              54,
+              "a present"
+            ],
+            [
+              "🍪",
+              206,
+              134,
+              52,
+              "Christmas cookies"
+            ],
+            [
+              "🕯️",
+              262,
+              122,
+              74,
+              "candles in the window"
+            ]
+          ]
+        },
+        "right": {
+          "label": "Asha's Diwali",
+          "say": "Diwali at Asha's home",
+          "bg": "night",
+          "pics": [
+            [
+              ":fireworks",
+              58,
+              66,
+              108,
+              "fireworks in the sky"
+            ],
+            [
+              ":diya",
+              150,
+              140,
+              56,
+              "little oil lamps"
+            ],
+            [
+              ":diya",
+              98,
+              146,
+              48,
+              "little oil lamps"
+            ],
+            [
+              "🍬",
+              216,
+              138,
+              56,
+              "sweets to share"
+            ],
+            [
+              "🎁",
+              280,
+              134,
+              52,
+              "a present"
+            ]
+          ]
+        },
+        "boxes": [
+          "Just Ben",
+          "Both",
+          "Just Asha"
+        ],
+        "boxSay": [
+          "just Ben",
+          "both of them",
+          "just Asha"
+        ],
+        "cards": [
+          {
+            "id": "light",
+            "say": "little lights that glow",
+            "pics": [
+              [
+                ":diya",
+                52,
+                46,
+                62
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "tree",
+            "say": "a tree inside the home",
+            "pics": [
+              [
+                "🎄",
+                52,
+                42,
+                70
+              ]
+            ],
+            "fits": "left"
+          },
+          {
+            "id": "fire",
+            "say": "fireworks outside",
+            "pics": [
+              [
+                ":fireworks",
+                52,
+                42,
+                66
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "sweet",
+            "say": "sweet things to eat",
+            "pics": [
+              [
+                "🍪",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "both"
+          }
+        ]
+      },
+      "ask": "Tap the things at each celebration. What does just one family have? What do both have?",
+      "goal": "Tree: just Ben; lights and sweet things: both; fireworks: just Asha.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#sweet",
+          "to": "#in-both"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#light",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#fire",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#sweet",
+          "to": "#in-left"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Two Celebrations",
+        "left": {
+          "label": "Luis's birthday",
+          "say": "Luis's birthday in Mexico",
+          "bg": "grass",
+          "pics": [
+            [
+              ":pinata",
+              64,
+              78,
+              116,
+              "a pinata full of candy"
+            ],
+            [
+              "🎂",
+              148,
+              134,
+              62,
+              "a birthday cake"
+            ],
+            [
+              "🎸",
+              216,
+              118,
+              86,
+              "songs with a guitar"
+            ],
+            [
+              "👵",
+              284,
+              126,
+              72,
+              "Luis's grandma"
+            ]
+          ]
+        },
+        "right": {
+          "label": "Mei's New Year",
+          "say": "Mei's Lunar New Year in China",
+          "bg": "night",
+          "pics": [
+            [
+              ":paper-lantern",
+              52,
+              64,
+              88,
+              "a red paper lantern"
+            ],
+            [
+              "🧧",
+              122,
+              134,
+              58,
+              "lucky money in an envelope"
+            ],
+            [
+              ":dumplings",
+              188,
+              142,
+              58,
+              "a plate of dumplings"
+            ],
+            [
+              "🥁",
+              246,
+              74,
+              66,
+              "loud drums"
+            ],
+            [
+              "👴",
+              290,
+              134,
+              68,
+              "Mei's grandpa"
+            ]
+          ]
+        },
+        "boxes": [
+          "Just Luis",
+          "Both",
+          "Just Mei"
+        ],
+        "boxSay": [
+          "just Luis",
+          "both of them",
+          "just Mei"
+        ],
+        "cards": [
+          {
+            "id": "music",
+            "say": "music to sing or dance to",
+            "pics": [
+              [
+                "🎸",
+                52,
+                42,
+                64
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "hit",
+            "say": "something to hit until candy falls",
+            "pics": [
+              [
+                ":pinata",
+                52,
+                42,
+                72
+              ]
+            ],
+            "fits": "left"
+          },
+          {
+            "id": "money",
+            "say": "lucky money for the children",
+            "pics": [
+              [
+                "🧧",
+                52,
+                42,
+                62
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "fam",
+            "say": "family to hug and eat with",
+            "pics": [
+              [
+                "👵",
+                52,
+                44,
+                60
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "food",
+            "say": "a special food",
+            "pics": [
+              [
+                ":dumplings",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "both"
+          }
+        ]
+      },
+      "ask": "A birthday and a new year! What does just one have, and what do both have?",
+      "goal": "Candy to hit: just Luis; music, family and special food: both; lucky money: just Mei.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#music",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#hit",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#money",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#fam",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#in-both"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#music",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#hit",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#money",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#fam",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#food",
+          "to": "#in-both"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Two Celebrations",
+        "left": {
+          "label": "Noa's Hanukkah",
+          "say": "Hanukkah at Noa's home",
+          "bg": "room",
+          "pics": [
+            [
+              "🕎",
+              64,
+              88,
+              110,
+              "candles, one more each night"
+            ],
+            [
+              ":top",
+              146,
+              138,
+              52,
+              "a spinning top game"
+            ],
+            [
+              "🍩",
+              208,
+              136,
+              54,
+              "warm doughnuts"
+            ],
+            [
+              "👵",
+              280,
+              122,
+              80,
+              "Noa's grandma"
+            ]
+          ]
+        },
+        "right": {
+          "label": "Asha's Diwali",
+          "say": "Diwali at Asha's home",
+          "bg": "night",
+          "pics": [
+            [
+              ":fireworks",
+              58,
+              62,
+              100,
+              "fireworks in the sky"
+            ],
+            [
+              ":diya",
+              122,
+              144,
+              56,
+              "little oil lamps"
+            ],
+            [
+              "🍬",
+              192,
+              140,
+              54,
+              "sweets to share"
+            ],
+            [
+              ":grandfather",
+              276,
+              122,
+              80,
+              "Asha's grandpa"
+            ]
+          ]
+        },
+        "boxes": [
+          "Just Noa",
+          "Both",
+          "Just Asha"
+        ],
+        "boxSay": [
+          "just Noa",
+          "both of them",
+          "just Asha"
+        ],
+        "cards": [
+          {
+            "id": "flame",
+            "say": "small flames that shine at night",
+            "pics": [
+              [
+                "🕎",
+                52,
+                44,
+                62
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "top",
+            "say": "a game with a spinning top",
+            "pics": [
+              [
+                ":top",
+                52,
+                42,
+                62
+              ]
+            ],
+            "fits": "left"
+          },
+          {
+            "id": "boom",
+            "say": "loud colors in the night sky",
+            "pics": [
+              [
+                ":fireworks",
+                52,
+                42,
+                66
+              ]
+            ],
+            "fits": "right"
+          },
+          {
+            "id": "sweet",
+            "say": "sweet treats for everyone",
+            "pics": [
+              [
+                "🍩",
+                52,
+                44,
+                58
+              ]
+            ],
+            "fits": "both"
+          },
+          {
+            "id": "fam",
+            "say": "family to hug and eat with",
+            "pics": [
+              [
+                ":grandfather",
+                52,
+                44,
+                60
+              ]
+            ],
+            "fits": "both"
+          }
+        ]
+      },
+      "ask": "Two holidays of light! What is the same, and what is different?",
+      "goal": "Spinning top: just Noa; flames, sweet treats and family: both; colors in the sky: just Asha.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flame",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#top",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#boom",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#sweet",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#fam",
+          "to": "#in-both"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flame",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#top",
+          "to": "#in-left"
+        },
+        {
+          "do": "drag",
+          "target": "#boom",
+          "to": "#in-right"
+        },
+        {
+          "do": "drag",
+          "target": "#sweet",
+          "to": "#in-both"
+        },
+        {
+          "do": "drag",
+          "target": "#fam",
+          "to": "#in-both"
+        }
+      ]
+    }
+  ]
+}

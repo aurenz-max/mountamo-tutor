@@ -1,0 +1,477 @@
+{
+  "id": "shapes-on-the-street",
+  "title": "Shapes on the Street",
+  "request": {
+    "topic": "Shapes in real things",
+    "grade": "kindergarten",
+    "objective": "Find circles, triangles, rectangles and squares in real things, turned and in different sizes."
+  },
+  "from": "k-audit 2026-12-30, new drawings (GEOM001-02-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a shape stays the same shape when it is turned, big or small.",
+    "Circle and triangle, then rectangle, then a square standing on its corner.",
+    "The words name the thing, never its shape."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "MATHEMATICS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "the same shape turned, sized and in real things",
+    "summary": "The child matches real things (an upside-down yield sign, a wheel, a ruler, a door, a diamond-shaped crossing sign, a drawing triangle) to the circle, triangle, rectangle or square they are shaped like, which shows recognizing a shape when it is turned, big or small, and in real objects."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Shapes on the Street",
+        "places": [
+          {
+            "id": "circle",
+            "label": "Circle",
+            "say": "a circle",
+            "pics": [
+              [
+                ":red-circle",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "triangle",
+            "label": "Triangle",
+            "say": "a triangle",
+            "pics": [
+              [
+                "🔺",
+                0,
+                46,
+                68
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "yield",
+            "say": "a yield sign",
+            "pics": [
+              [
+                ":yield-sign",
+                52,
+                57,
+                70
+              ]
+            ],
+            "fits": "triangle"
+          },
+          {
+            "id": "wheel",
+            "say": "a wagon wheel",
+            "pics": [
+              [
+                "🛞",
+                52,
+                46,
+                72
+              ]
+            ],
+            "fits": "circle"
+          },
+          {
+            "id": "tool",
+            "say": "a tool for drawing lines",
+            "pics": [
+              [
+                ":set-square",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "triangle"
+          },
+          {
+            "id": "coin",
+            "say": "a gold coin",
+            "pics": [
+              [
+                ":gold-coin",
+                52,
+                46,
+                34
+              ]
+            ],
+            "fits": "circle"
+          }
+        ]
+      },
+      "ask": "Look at the sides and corners. Which shape is each real thing?",
+      "goal": "Wheel and coin: circle; yield sign and drawing tool: triangle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#yield",
+          "to": "#in-triangle"
+        },
+        {
+          "do": "drag",
+          "target": "#wheel",
+          "to": "#in-circle"
+        },
+        {
+          "do": "drag",
+          "target": "#tool",
+          "to": "#in-triangle"
+        },
+        {
+          "do": "drag",
+          "target": "#coin",
+          "to": "#in-circle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#yield",
+          "to": "#in-circle"
+        },
+        {
+          "do": "drag",
+          "target": "#wheel",
+          "to": "#in-circle"
+        },
+        {
+          "do": "drag",
+          "target": "#tool",
+          "to": "#in-triangle"
+        },
+        {
+          "do": "drag",
+          "target": "#coin",
+          "to": "#in-circle"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Shapes on the Street",
+        "places": [
+          {
+            "id": "triangle",
+            "label": "Triangle",
+            "say": "a triangle",
+            "pics": [
+              [
+                "🔺",
+                0,
+                46,
+                68
+              ]
+            ]
+          },
+          {
+            "id": "rect",
+            "label": "Rectangle",
+            "say": "a rectangle",
+            "pics": [
+              [
+                ":rectangle",
+                0,
+                46,
+                72
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "door",
+            "say": "a red door",
+            "pics": [
+              [
+                "🚪",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "rect"
+          },
+          {
+            "id": "warn",
+            "say": "a warning sign",
+            "pics": [
+              [
+                "⚠️",
+                52,
+                46,
+                72
+              ]
+            ],
+            "fits": "triangle"
+          },
+          {
+            "id": "ruler",
+            "say": "a ruler",
+            "pics": [
+              [
+                "📏",
+                52,
+                46,
+                70
+              ]
+            ],
+            "fits": "rect"
+          },
+          {
+            "id": "yield",
+            "say": "a yield sign by the road",
+            "pics": [
+              [
+                ":yield-sign",
+                52,
+                57,
+                70
+              ]
+            ],
+            "fits": "triangle"
+          },
+          {
+            "id": "phone",
+            "say": "a phone",
+            "pics": [
+              [
+                "📱",
+                52,
+                46,
+                46
+              ]
+            ],
+            "fits": "rect"
+          }
+        ]
+      },
+      "ask": "Some are tall, some are long, and some are turned. Which shape is each one?",
+      "goal": "Door, ruler and phone: rectangle; warning and yield signs: triangle.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#in-rect"
+        },
+        {
+          "do": "drag",
+          "target": "#warn",
+          "to": "#in-triangle"
+        },
+        {
+          "do": "drag",
+          "target": "#ruler",
+          "to": "#in-rect"
+        },
+        {
+          "do": "drag",
+          "target": "#yield",
+          "to": "#in-triangle"
+        },
+        {
+          "do": "drag",
+          "target": "#phone",
+          "to": "#in-rect"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#in-rect"
+        },
+        {
+          "do": "drag",
+          "target": "#warn",
+          "to": "#in-triangle"
+        },
+        {
+          "do": "drag",
+          "target": "#ruler",
+          "to": "#in-triangle"
+        },
+        {
+          "do": "drag",
+          "target": "#yield",
+          "to": "#in-triangle"
+        },
+        {
+          "do": "drag",
+          "target": "#phone",
+          "to": "#in-rect"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Shapes on the Street",
+        "places": [
+          {
+            "id": "circle",
+            "label": "Circle",
+            "say": "a circle",
+            "pics": [
+              [
+                ":red-circle",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "triangle",
+            "label": "Triangle",
+            "say": "a triangle",
+            "pics": [
+              [
+                "🔺",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "rect",
+            "label": "Rectangle",
+            "say": "a rectangle",
+            "pics": [
+              [
+                ":rectangle",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "square",
+            "label": "Square",
+            "say": "a square",
+            "pics": [
+              [
+                "🟦",
+                0,
+                46,
+                58
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "cross",
+            "say": "a sign with children walking",
+            "pics": [
+              [
+                "🚸",
+                52,
+                57,
+                70
+              ]
+            ],
+            "fits": "square rect"
+          },
+          {
+            "id": "door",
+            "say": "a door",
+            "pics": [
+              [
+                "🚪",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "rect"
+          },
+          {
+            "id": "wheel",
+            "say": "a wheel",
+            "pics": [
+              [
+                "🛞",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "circle"
+          },
+          {
+            "id": "tool",
+            "say": "a tool for drawing lines",
+            "pics": [
+              [
+                ":set-square",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "triangle"
+          }
+        ]
+      },
+      "ask": "One sign stands on its corner! Count its sides. Which shape is each thing?",
+      "goal": "Wheel: circle; drawing tool: triangle; door: rectangle; walking sign: square.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cross",
+          "to": "#in-square"
+        },
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#in-rect"
+        },
+        {
+          "do": "drag",
+          "target": "#wheel",
+          "to": "#in-circle"
+        },
+        {
+          "do": "drag",
+          "target": "#tool",
+          "to": "#in-triangle"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cross",
+          "to": "#in-triangle"
+        },
+        {
+          "do": "drag",
+          "target": "#door",
+          "to": "#in-rect"
+        },
+        {
+          "do": "drag",
+          "target": "#wheel",
+          "to": "#in-circle"
+        },
+        {
+          "do": "drag",
+          "target": "#tool",
+          "to": "#in-triangle"
+        }
+      ]
+    }
+  ]
+}

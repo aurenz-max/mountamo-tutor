@@ -1,0 +1,485 @@
+{
+  "id": "places-for-everyone",
+  "title": "Places for Everyone",
+  "request": {
+    "topic": "Library, park and school",
+    "grade": "kindergarten",
+    "objective": "Tell a library, a park, a school and other public places by what people do there."
+  },
+  "from": "k-audit 2026-12-30, new drawings (SS001-04-A)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a town has places that belong to everyone.",
+    "Two places, then three, then four.",
+    "The words tell what someone wants to do, never the place."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SOCIAL_STUDIES",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "public places and what they are for",
+    "summary": "The child places what people want to do (borrow a book, swing, learn with a teacher, mail a letter) at the library, park, school or post office, which shows identifying common public places in the community."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Places for Everyone",
+        "places": [
+          {
+            "id": "library",
+            "label": "Library",
+            "say": "the library",
+            "pics": [
+              [
+                "📚",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "park",
+            "label": "Park",
+            "say": "the park",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌳",
+                0,
+                46,
+                68
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "borrow",
+            "say": "borrow a story and bring it back",
+            "pics": [
+              [
+                "📖",
+                40,
+                48,
+                50
+              ],
+              [
+                ":tote-bag",
+                80,
+                46,
+                42
+              ]
+            ],
+            "fits": "library"
+          },
+          {
+            "id": "slide",
+            "say": "go down the slide",
+            "pics": [
+              [
+                ":slide",
+                52,
+                46,
+                66
+              ]
+            ],
+            "fits": "park"
+          },
+          {
+            "id": "picnic",
+            "say": "eat lunch out on the grass",
+            "pics": [
+              [
+                ":picnic-table",
+                52,
+                46,
+                64
+              ]
+            ],
+            "fits": "park"
+          },
+          {
+            "id": "quiet",
+            "say": "use a quiet voice and read",
+            "pics": [
+              [
+                ":quiet",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "library"
+          }
+        ]
+      },
+      "ask": "These places are for everyone. Where would you go for each one?",
+      "goal": "Borrow a story and quiet voice: library; slide and lunch on the grass: park.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#borrow",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#slide",
+          "to": "#in-park"
+        },
+        {
+          "do": "drag",
+          "target": "#picnic",
+          "to": "#in-park"
+        },
+        {
+          "do": "drag",
+          "target": "#quiet",
+          "to": "#in-library"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#borrow",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#slide",
+          "to": "#in-park"
+        },
+        {
+          "do": "drag",
+          "target": "#picnic",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#quiet",
+          "to": "#in-library"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Places for Everyone",
+        "places": [
+          {
+            "id": "library",
+            "label": "Library",
+            "say": "the library",
+            "pics": [
+              [
+                "📚",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "park",
+            "label": "Park",
+            "say": "the park",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌳",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "school",
+            "label": "School",
+            "say": "the school",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏫",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "teach",
+            "say": "learn letters with my teacher",
+            "pics": [
+              [
+                "✏️",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "take",
+            "say": "take home a different book each week",
+            "pics": [
+              [
+                "📖",
+                40,
+                48,
+                50
+              ],
+              [
+                ":tote-bag",
+                80,
+                46,
+                42
+              ]
+            ],
+            "fits": "library school"
+          },
+          {
+            "id": "kite",
+            "say": "fly a kite in the open air",
+            "pics": [
+              [
+                "🪁",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "park"
+          },
+          {
+            "id": "class",
+            "say": "hang my bag by my class",
+            "pics": [
+              [
+                "🎒",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "school"
+          }
+        ]
+      },
+      "ask": "Now three places. Where does each one happen?",
+      "goal": "Book each week: library; kite: park; letters and bag: school.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#teach",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#take",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-park"
+        },
+        {
+          "do": "drag",
+          "target": "#class",
+          "to": "#in-school"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#teach",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#take",
+          "to": "#in-park"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#in-park"
+        },
+        {
+          "do": "drag",
+          "target": "#class",
+          "to": "#in-school"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Places for Everyone",
+        "places": [
+          {
+            "id": "library",
+            "label": "Library",
+            "say": "the library",
+            "pics": [
+              [
+                "📚",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "park",
+            "label": "Park",
+            "say": "the park",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌳",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "school",
+            "label": "School",
+            "say": "the school",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏫",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "post",
+            "label": "Post office",
+            "say": "the post office",
+            "bg": "street",
+            "pics": [
+              [
+                ":post-office",
+                0,
+                46,
+                62
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "stamp",
+            "say": "send a card to a cousin far away",
+            "pics": [
+              [
+                "✉️",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "post"
+          },
+          {
+            "id": "seesaw",
+            "say": "ride the seesaw with a friend",
+            "pics": [
+              [
+                ":seesaw",
+                52,
+                46,
+                64
+              ]
+            ],
+            "fits": "park school"
+          },
+          {
+            "id": "card",
+            "say": "look for a book about dinosaurs",
+            "pics": [
+              [
+                "🦖",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "library school"
+          },
+          {
+            "id": "desk",
+            "say": "sit with my class and count",
+            "pics": [
+              [
+                ":girl-on-chair",
+                52,
+                46,
+                64
+              ]
+            ],
+            "fits": "school"
+          }
+        ]
+      },
+      "ask": "Four places in a town! Where would you go for each one?",
+      "goal": "Dinosaur book: library; seesaw: park; class: school; card to a cousin: post office.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#stamp",
+          "to": "#in-post"
+        },
+        {
+          "do": "drag",
+          "target": "#seesaw",
+          "to": "#in-park"
+        },
+        {
+          "do": "drag",
+          "target": "#card",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#desk",
+          "to": "#in-school"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#stamp",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#seesaw",
+          "to": "#in-park"
+        },
+        {
+          "do": "drag",
+          "target": "#card",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#desk",
+          "to": "#in-school"
+        }
+      ]
+    }
+  ]
+}

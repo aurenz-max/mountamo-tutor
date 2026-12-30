@@ -179,26 +179,24 @@
    ],
    "parts": [
     "halo",
-    "ground",
     "walls",
     "beams",
     "windows",
     "ladder",
-    "door",
-    "cactus"
+    "door"
    ],
    "forms": {
     "drawing": {
-     "file": "b552b90de9104b51.svg",
-     "width": 1010,
-     "height": 757
+     "file": "bcc70ee88e60cafc.svg",
+     "width": 695,
+     "height": 671
     }
    },
    "source": {
     "kind": "drawn",
     "spec": "my-tutoring-app/qa/drawings/specs/adobe-house"
    },
-   "named": "adobe house"
+   "named": "adobe pueblo house"
   },
   {
    "id": "amazed-face-drawing",
@@ -30774,11 +30772,10 @@
    "id": "log-cabin-drawing",
    "words": [
     "log cabin",
-    "cabin",
-    "snowy cabin"
+    "cabin"
    ],
    "emoji": [],
-   "subject": "a log cabin in the snow with smoke coming from its chimney",
+   "subject": "a log cabin with smoke coming from its chimney",
    "lesson": {
     "category": "places",
     "clue": "its walls are logs and its fire keeps you warm in the snow",
@@ -30797,7 +30794,6 @@
     "halo",
     "chimney",
     "smoke",
-    "snow",
     "walls",
     "roof",
     "windows",
@@ -30805,9 +30801,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "db115aa35b8149bf.svg",
-     "width": 908,
-     "height": 900
+     "file": "c4e0e5bc36a50d50.svg",
+     "width": 881,
+     "height": 859
     }
    },
    "source": {
@@ -41753,6 +41749,42 @@
    }
   },
   {
+   "id": "rectangle-drawing",
+   "words": [
+    "rectangle"
+   ],
+   "emoji": [],
+   "subject": "a green rectangle",
+   "lesson": {
+    "category": "shape",
+    "clue": "it has two long sides and two short sides",
+    "stand_in": "🟩"
+   },
+   "about": "Four corners, two long sides and two short sides.",
+   "kind": "shape",
+   "shows": [
+    "shapes",
+    "rectangle",
+    "colors"
+   ],
+   "parts": [
+    "halo",
+    "rectangle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8a00c39a729facc6.svg",
+     "width": 932,
+     "height": 509
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/rectangle"
+   },
+   "named": "green rectangle"
+  },
+  {
    "id": "red-circle-drawing",
    "words": [
     "red circle",
@@ -48785,6 +48817,44 @@
    "named": "Spoon (for soup)"
   },
   {
+   "id": "square-drawing",
+   "words": [
+    "square"
+   ],
+   "emoji": [
+    "🟦"
+   ],
+   "subject": "a blue square",
+   "lesson": {
+    "category": "shape",
+    "clue": "it has four sides that are all the same",
+    "stand_in": "🟦"
+   },
+   "about": "Four straight sides, all as long as each other, and four corners.",
+   "kind": "shape",
+   "shows": [
+    "shapes",
+    "square",
+    "colors"
+   ],
+   "parts": [
+    "halo",
+    "square"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "141e0b78558322be.svg",
+     "width": 696,
+     "height": 698
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/square"
+   },
+   "named": "blue square"
+  },
+  {
    "id": "squirrel-drawing",
    "words": [
     "squirrel"
@@ -49054,6 +49124,47 @@
     "spec": "my-tutoring-app/qa/drawings/specs/stadium"
    },
    "named": "Soccer stadium"
+  },
+  {
+   "id": "stairs-drawing",
+   "words": [
+    "stairs",
+    "staircase",
+    "steps"
+   ],
+   "emoji": [],
+   "subject": "wooden stairs with a handrail",
+   "lesson": {
+    "category": "home",
+    "clue": "you climb up them one step at a time",
+    "stand_in": "🪜"
+   },
+   "about": "You walk up or down them, one step at a time.",
+   "kind": "object",
+   "shows": [
+    "home",
+    "school",
+    "safety",
+    "letter S"
+   ],
+   "parts": [
+    "halo",
+    "posts",
+    "steps",
+    "rail"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "e826e453e8426dac.svg",
+     "width": 689,
+     "height": 684
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/stairs"
+   },
+   "named": "stairs"
   },
   {
    "id": "stand-drawing",
@@ -49543,7 +49654,7 @@
     "house on stilts"
    ],
    "emoji": [],
-   "subject": "a wooden house on tall legs above the water",
+   "subject": "a wooden house on tall legs",
    "lesson": {
     "category": "places",
     "clue": "its long legs keep it above the water",
@@ -49559,7 +49670,6 @@
    ],
    "parts": [
     "halo",
-    "water",
     "legs",
     "floor",
     "walls",
@@ -49570,9 +49680,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "137905f2533e4d91.svg",
-     "width": 876,
-     "height": 845
+     "file": "9d257edbe470cf35.svg",
+     "width": 825,
+     "height": 833
     }
    },
    "source": {
@@ -54565,6 +54675,44 @@
    }
   },
   {
+   "id": "triangle-drawing",
+   "words": [
+    "triangle"
+   ],
+   "emoji": [
+    "🔺"
+   ],
+   "subject": "a red triangle",
+   "lesson": {
+    "category": "shape",
+    "clue": "it has three straight sides and three corners",
+    "stand_in": "🔺"
+   },
+   "about": "Three straight sides and three corners.",
+   "kind": "shape",
+   "shows": [
+    "shapes",
+    "triangle",
+    "colors"
+   ],
+   "parts": [
+    "halo",
+    "triangle"
+   ],
+   "forms": {
+    "drawing": {
+     "file": "8f43bcec3f86446e.svg",
+     "width": 742,
+     "height": 667
+    }
+   },
+   "source": {
+    "kind": "drawn",
+    "spec": "my-tutoring-app/qa/drawings/specs/triangle"
+   },
+   "named": "red triangle"
+  },
+  {
    "id": "trophy-drawing",
    "words": [
     "trophy",
@@ -59442,7 +59590,6 @@
    ],
    "parts": [
     "halo",
-    "grass",
     "wall",
     "ropes",
     "band",
@@ -59452,9 +59599,9 @@
    ],
    "forms": {
     "drawing": {
-     "file": "c2916a0c457e1100.svg",
-     "width": 1114,
-     "height": 797
+     "file": "58ed4f27f8db2935.svg",
+     "width": 849,
+     "height": 729
     }
    },
    "source": {

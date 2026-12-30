@@ -11,7 +11,8 @@
   "polish": [
     "One new idea: one thing in a story leads to the next.",
     "Four cards, then five.",
-    "Every step can only follow the one before it."
+    "Every step can only follow the one before it.",
+    "2026-12-30: pictures drawn for these words replace stand-ins (a new library drawing for each); the task is the same."
   ],
   "serves": {
     "grades": [
@@ -85,16 +86,16 @@
             "say": "jumping in the muddy puddles",
             "pics": [
               [
-                "👢",
-                34,
-                44,
-                46
+                ":boot",
+                36,
+                38,
+                50
               ],
               [
-                "💧",
-                78,
+                ":puddle",
+                70,
                 60,
-                28
+                56
               ]
             ]
           }
@@ -209,8 +210,14 @@
               [
                 "🌧️",
                 52,
-                46,
-                58
+                28,
+                46
+              ],
+              [
+                ":soil",
+                52,
+                64,
+                42
               ]
             ]
           },
@@ -304,7 +311,7 @@
           {
             "id": "melt",
             "v": 4,
-            "say": "the sun melts it to water",
+            "say": "days later the sun melts it to water",
             "pics": [
               [
                 "☀️",
@@ -336,7 +343,7 @@
           {
             "id": "cocoa",
             "v": 3,
-            "say": "then warm cocoa inside",
+            "say": "cocoa to warm up after all that work",
             "pics": [
               [
                 "☕",
@@ -361,7 +368,7 @@
           }
         ]
       },
-      "ask": "Snow falls. The children build, go in for cocoa, and days later the sun comes out.",
+      "ask": "A snowman story! What happened first, and what came last? Put it in order.",
       "goal": "Snow, snowman, cocoa, melting.",
       "proof": [
         {

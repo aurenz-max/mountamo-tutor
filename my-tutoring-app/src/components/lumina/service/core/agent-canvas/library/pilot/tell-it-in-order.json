@@ -79,16 +79,16 @@
       "say": "jumping in the muddy puddles",
       "pics": [
        [
-        "👢",
-        34,
-        44,
-        46
+        ":boot",
+        36,
+        38,
+        50
        ],
        [
-        "💧",
-        78,
+        ":puddle",
+        70,
         60,
-        28
+        56
        ]
       ]
      }
@@ -238,8 +238,14 @@
        [
         "🌧️",
         52,
-        46,
-        58
+        28,
+        46
+       ],
+       [
+        ":soil",
+        52,
+        64,
+        42
        ]
       ]
      },
@@ -372,7 +378,7 @@
      {
       "id": "melt",
       "v": 4,
-      "say": "the sun melts it to water",
+      "say": "days later the sun melts it to water",
       "pics": [
        [
         "☀️",
@@ -404,7 +410,7 @@
      {
       "id": "cocoa",
       "v": 3,
-      "say": "then warm cocoa inside",
+      "say": "cocoa to warm up after all that work",
       "pics": [
        [
         "☕",
@@ -429,7 +435,7 @@
      }
     ]
    },
-   "ask": "Snow falls. The children build, go in for cocoa, and days later the sun comes out.",
+   "ask": "A snowman story! What happened first, and what came last? Put it in order.",
    "goal": "Snow, snowman, cocoa, melting.",
    "proof": [
     {
@@ -484,9 +490,9 @@
      "empty"
     ],
     "waiting": [
-     "the sun melts it to water",
+     "days later the sun melts it to water",
      "snow falls all night",
-     "then warm cocoa inside",
+     "cocoa to warm up after all that work",
      "the children build a snowman"
     ]
    },
@@ -495,8 +501,8 @@
     "places": [
      "snow falls all night",
      "the children build a snowman",
-     "then warm cocoa inside",
-     "the sun melts it to water"
+     "cocoa to warm up after all that work",
+     "days later the sun melts it to water"
     ],
     "waiting": []
    },
@@ -505,8 +511,8 @@
     "places": [
      "the children build a snowman",
      "snow falls all night",
-     "then warm cocoa inside",
-     "the sun melts it to water"
+     "cocoa to warm up after all that work",
+     "days later the sun melts it to water"
     ],
     "waiting": []
    }
