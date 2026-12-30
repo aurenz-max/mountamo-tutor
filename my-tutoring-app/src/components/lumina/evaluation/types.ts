@@ -4040,7 +4040,7 @@ export interface DiSentenceReadingMetrics extends BasePrimitiveMetrics {
 export interface DiSpokenPracticeMetrics extends BasePrimitiveMetrics {
   type: 'di-spoken-practice';
   challengeType: 'say_answer' | 'read_aloud' | 'count_and_say' | 'compare_choice' | 'explain_concept'
-    | 'article_choice' | 'pronoun_choice' | 'verb_form' | 'verb_tense';
+    | 'article_choice' | 'pronoun_choice' | 'verb_form' | 'verb_tense' | 'joining_word' | 'how_word';
   totalChallenges: number;
   correctCount: number;
   attemptsCount: number;          // total spoken attempts (corrections + 1 each)

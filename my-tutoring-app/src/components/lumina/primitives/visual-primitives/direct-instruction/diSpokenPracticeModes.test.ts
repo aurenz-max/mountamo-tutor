@@ -20,6 +20,8 @@ describe('DI Spoken Practice mode definitions', () => {
       ['pronoun_choice', 2.5],
       ['verb_form', 2.5],
       ['verb_tense', 3.0],
+      ['joining_word', 2.5],
+      ['how_word', 2.5],
     ]);
     expect(Object.keys(DI_SPOKEN_PRACTICE_TYPE_DOCS)).toEqual(
       DI_SPOKEN_PRACTICE_CHALLENGE_TYPES,
@@ -38,6 +40,8 @@ describe('DI Spoken Practice mode definitions', () => {
     ['explain_concept', 'concept_statement'],
     ['article_choice', 'short_spoken_word'],
     ['verb_tense', 'closed_set_choice'],
+    ['joining_word', 'short_spoken_word'],
+    ['how_word', 'closed_set_choice'],
   ] as const)('builds the %s voice action from the generated ask', (mode, responseClass) => {
     const ask = `Ask for ${mode}.`;
     const plan = diSpokenPracticeModePlan({ id: `item-${mode}`, mode, ask, responseClass });

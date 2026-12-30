@@ -771,6 +771,8 @@ PROBLEM_TYPE_REGISTRY: Dict[str, Dict[str, PriorConfig]] = {
         "pronoun_choice": PriorConfig(2.5, "Grammar frame: say the pronoun for a pictured person or group"),
         "verb_form":      PriorConfig(2.5, "Grammar frame: say the present verb form that agrees with the subject"),
         "verb_tense":     PriorConfig(3.0, "Grammar frame: say the verb form for yesterday, every day or tomorrow"),
+        "joining_word":   PriorConfig(2.5, "Grammar frame: say and or but to join two heard ideas"),
+        "how_word":       PriorConfig(2.5, "Grammar frame: say quickly, slowly, loudly or quietly for a pictured action"),
     },
     # The first "DI for Older Learners" pack (design brief 2026-09-07): a
     # multi-digit subtraction said one column at a time, each STEP judged where

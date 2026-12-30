@@ -17,10 +17,12 @@ export type SpokenPracticeMode =
   | 'article_choice'
   | 'pronoun_choice'
   | 'verb_form'
-  | 'verb_tense';
+  | 'verb_tense'
+  | 'joining_word'
+  | 'how_word';
 
 /** The grammar-frame modes: code builds every item from the word library (`service/wordSpace/grammarSpaces.ts`). */
-export const GRAMMAR_FRAME_MODES = ['article_choice', 'pronoun_choice', 'verb_form', 'verb_tense'] as const;
+export const GRAMMAR_FRAME_MODES = ['article_choice', 'pronoun_choice', 'verb_form', 'verb_tense', 'joining_word', 'how_word'] as const;
 export type GrammarFrameMode = typeof GRAMMAR_FRAME_MODES[number];
 export const isGrammarFrameMode = (mode: string): mode is GrammarFrameMode =>
   (GRAMMAR_FRAME_MODES as readonly string[]).includes(mode);
@@ -343,6 +345,68 @@ export const DI_SPOKEN_PRACTICE_MODES = defineDiModes<
       actionId: (item) => item.challengeType,
       label: 'Past, Now or Later?',
       icon: 'ed',
+      answerKind: 'voice',
+      instruction: (item) => item.ask,
+      checkingInstruction: 'Listening to your answer.',
+    }],
+  }),
+  mode({
+    evalMode: 'joining_word',
+    label: 'And or But?',
+    beta: 2.5,
+    scaffoldingMode: 3,
+    challengeTypes: ['joining_word'],
+    description: 'A picture is shown and the tutor says two ideas with the joining word missing ("I like apples ... I do not like pears"); the child says and when the second idea goes the same way, but when it turns. Use for conjunction objectives (and, but; joining ideas, compound sentences).',
+    challengeDocs: {
+      joining_word: {
+        promptDoc: '"joining_word": A picture is shown and the tutor says two ideas with the joining word missing ("I like apples ... I do not like pears"); the child says and when the second idea goes the same way, but when it turns. Use for conjunction objectives (and, but; joining ideas, compound sentences). Code builds every item from the word library; the answer is never printed.',
+        schemaDescription: "'joining_word' (say and or but to join two heard ideas)",
+      },
+    },
+    responseClass: (item) => item.responseClass,
+    answerStepId: 'answer',
+    groupingKey: (item) => item.challengeType,
+    metadata: {
+      stimulusKind: 'emoji',
+      answerSource: 'recall',
+      howToPlay: 'Look at this picture. Listen, then say one word that fits.',
+    },
+    steps: [{
+      id: 'answer',
+      actionId: (item) => item.challengeType,
+      label: 'And or But?',
+      icon: '&',
+      answerKind: 'voice',
+      instruction: (item) => item.ask,
+      checkingInstruction: 'Listening to your answer.',
+    }],
+  }),
+  mode({
+    evalMode: 'how_word',
+    label: 'How Does It Go?',
+    beta: 2.5,
+    scaffoldingMode: 3,
+    challengeTypes: ['how_word'],
+    description: 'A picture of an animal or thing is shown and the tutor says what it does with the how word missing, naming the two choices ("The snail moves ... across the leaf: quickly or slowly?"); the child says the one that fits (quickly/slowly, loudly/quietly). Use for adverb objectives (words that tell how an action is done).',
+    challengeDocs: {
+      how_word: {
+        promptDoc: '"how_word": A picture of an animal or thing is shown and the tutor says what it does with the how word missing, naming the two choices ("The snail moves ... across the leaf: quickly or slowly?"); the child says the one that fits (quickly/slowly, loudly/quietly). Use for adverb objectives (words that tell how an action is done). Code builds every item from the word library; the answer is never printed.',
+        schemaDescription: "'how_word' (say quickly, slowly, loudly or quietly for a pictured action)",
+      },
+    },
+    responseClass: (item) => item.responseClass,
+    answerStepId: 'answer',
+    groupingKey: (item) => item.challengeType,
+    metadata: {
+      stimulusKind: 'emoji',
+      answerSource: 'recall',
+      howToPlay: 'Look at this picture and listen. Then say one word that fits.',
+    },
+    steps: [{
+      id: 'answer',
+      actionId: (item) => item.challengeType,
+      label: 'How Does It Go?',
+      icon: 'ly',
       answerKind: 'voice',
       instruction: (item) => item.ask,
       checkingInstruction: 'Listening to your answer.',

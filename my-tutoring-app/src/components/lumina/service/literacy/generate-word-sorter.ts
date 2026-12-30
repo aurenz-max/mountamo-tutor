@@ -4,6 +4,7 @@ import type { GenerationContext } from "../generation/generationContext";
 import { clampGradeToK2 } from "../scopeContext";
 import { mulberry32, tierPick, type WordSpaceStamp } from '../wordSpace/pick';
 import { CONCEPT_CATS, sortSpace } from '../wordSpace/categorySpaces';
+import { grammarSortBins, grammarSortKindOf, grammarSortSession } from '../wordSpace/grammarSortSpaces';
 import { themedFocusLine } from './themeFocus';
 import {
   WordSorterData,
@@ -895,6 +896,37 @@ function conceptSortsFromSpace(
   return challenges.length === 3 ? challenges : null;
 }
 
+/**
+ * Word space for a GRAMMAR sort (2026-12-30, `service/wordSpace/grammarSortSpaces.ts`): the objective names a K word
+ * kind sort (nouns and action verbs; people, places and things; names and kinds; where and which way; actions and
+ * is/are/am). Code picks the groups and words, so no word is in two groups; the flat challenge goes through the model
+ * path's own gates. Null when the objective names no grammar sort or the mode has the other number of groups.
+ */
+function grammarSortsFromSpace(
+  type: 'binary_sort' | 'ternary_sort',
+  text: string,
+  grade: string,
+  tier: 'easy' | 'medium' | 'hard',
+  scaffold?: WordSorterSupportScaffold,
+): WordSorterChallenge[] | null {
+  const kind = grammarSortKindOf(text);
+  if (!kind || grammarSortBins(kind) !== (type === 'binary_sort' ? 2 : 3)) return null;
+  const picks = grammarSortSession(kind, grade, tier, mulberry32(Math.floor(Math.random() * 2 ** 31)));
+  const challenges = picks.flatMap((p, i) => {
+    const flat: FlatChallenge = { id: `ch${i + 1}`, instruction: 'Say which group each word belongs in.', wordCount: p.payload.cards.length };
+    p.payload.groups.forEach((g, b) => { flat[`bucket${b}`] = g.label; flat[`bucket${b}Emoji`] = g.emoji; });
+    p.payload.cards.forEach((card, w) => { flat[`word${w}Text`] = card.word; flat[`word${w}Bucket`] = card.group; });
+    const ch = reconstructSortChallenge(flat, type, scaffold);
+    return ch ? [{ ...ch, wordSpace: { space: `grammar-sort-${kind}`, structure: p.structure, beta: p.beta } satisfies WordSpaceStamp }] : [];
+  });
+  console.log(`[WordSorter] Grammar sort ${kind} (${tier}, grade ${grade}): ${challenges.length === 3 ? 'from the word space' : `only ${challenges.length} of 3, model path`}`);
+  return challenges.length === 3 ? challenges : null;
+}
+
+/** Test seam: the grammar-sort space path without a model call. */
+export const grammarSortsForTest = (type: 'binary_sort' | 'ternary_sort', text: string, grade: string, tier: 'easy' | 'medium' | 'hard') =>
+  grammarSortsFromSpace(type, text, grade, tier);
+
 /** Test seam: the concept-sort space path without a model call. */
 export const conceptSortsForTest = (type: 'binary_sort' | 'ternary_sort', text: string, grade: string, tier: 'easy' | 'medium' | 'hard') =>
   conceptSortsFromSpace(type, text, grade, tier);
@@ -949,7 +981,7 @@ export const generateWordSorter = async (
   // Concept sorts take the word space when a tier is set and no remediation focus is (2026-10-13).
   const sortText = [ctx.objective?.text, intent, topic].filter(Boolean).join(' ');
   const fromSpace = (type: 'binary_sort' | 'ternary_sort') => (supportTier && !ctx.remediationFocus
-    ? conceptSortsFromSpace(type, sortText, gradeKey, supportTier, scaffold) : null);
+    ? grammarSortsFromSpace(type, sortText, gradeKey, supportTier, scaffold) ?? conceptSortsFromSpace(type, sortText, gradeKey, supportTier, scaffold) : null);
   if (allowedTypes.includes('binary_sort')) {
     const space = fromSpace('binary_sort');
     generators.push(space ? Promise.resolve({ title: 'Sort the Pictures', sortingTopic: 'categories', challenges: space })
