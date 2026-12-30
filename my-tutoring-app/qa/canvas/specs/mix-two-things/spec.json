@@ -1,0 +1,260 @@
+{
+  "id": "mix-two-things",
+  "title": "Mix Two Things",
+  "request": {
+    "topic": "Mixing materials to get something new",
+    "grade": "kindergarten",
+    "objective": "Mix two materials and find out what new thing they can do together."
+  },
+  "from": "k-audit 2026-12-30 batch 3, science (SCI001-02-H); written by Claude Code, no model call",
+  "program": "../../programs/mix-two.tsx",
+  "polish": [
+    "One idea: two things mixed can do what neither did alone. Wet sand stands up, flour and water make dough, cocoa and milk make one drink, oil and water do not stay mixed.",
+    "Stirring shows what the new stuff does on the plate. The bowl can be changed as often as the child likes; more than one pair can be right."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment",
+      "choose"
+    ],
+    "mechanism": "two materials mixed make something with a new property",
+    "summary": "Put two materials in a bowl (sand and water, flour and water, cocoa and milk, oil and water), stir, and see the new thing they make: a castle that stands, dough, a drink, or layers that stay apart. Simple combinations of materials and their resulting properties."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Sand Castle",
+        "jars": [
+          "flour",
+          "water",
+          "sand"
+        ],
+        "job": "castle"
+      },
+      "ask": "Dry sand falls apart. Mix sand with something so a castle can stand up.",
+      "goal": "Sand and water.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#sand",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#water",
+          "to": "#bowl"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        },
+        {
+          "do": "wait",
+          "ms": 1100
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#sand",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#flour",
+          "to": "#bowl"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        },
+        {
+          "do": "wait",
+          "ms": 1100
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Make Dough",
+        "jars": [
+          "water",
+          "sand",
+          "flour",
+          "cocoa"
+        ],
+        "job": "dough"
+      },
+      "ask": "Now make soft, stretchy dough. Which two will you mix?",
+      "goal": "Flour and water.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#flour",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#water",
+          "to": "#bowl"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        },
+        {
+          "do": "wait",
+          "ms": 1100
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flour",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#sand",
+          "to": "#bowl"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        },
+        {
+          "do": "wait",
+          "ms": 1100
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Chocolate Milk",
+        "jars": [
+          "milk",
+          "sand",
+          "oil",
+          "cocoa"
+        ],
+        "job": "drink"
+      },
+      "ask": "Make chocolate milk. Which two go together into one drink?",
+      "goal": "Cocoa and milk.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cocoa",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#milk",
+          "to": "#bowl"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        },
+        {
+          "do": "wait",
+          "ms": 1100
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cocoa",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#oil",
+          "to": "#bowl"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        },
+        {
+          "do": "wait",
+          "ms": 1100
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Oil and Water",
+        "jars": [
+          "water",
+          "cocoa",
+          "oil",
+          "flour"
+        ],
+        "job": "apart",
+        "say": {
+          "pair": [
+            "oil",
+            "water"
+          ],
+          "choices": [
+            "mix",
+            "stay apart"
+          ]
+        },
+        "wrong": [
+          {
+            "says": "mix",
+            "because": "thinks any two wet things turn into one"
+          }
+        ]
+      },
+      "ask": "Oil and water: do they mix, or stay apart? Stir them and see.",
+      "goal": "Oil and water.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#oil",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#water",
+          "to": "#bowl"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        },
+        {
+          "do": "wait",
+          "ms": 1100
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#flour",
+          "to": "#bowl"
+        },
+        {
+          "do": "drag",
+          "target": "#water",
+          "to": "#bowl"
+        },
+        {
+          "do": "click",
+          "target": "#stir"
+        },
+        {
+          "do": "wait",
+          "ms": 1100
+        }
+      ]
+    }
+  ]
+}

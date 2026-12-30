@@ -1,0 +1,300 @@
+{
+ "id": "needs-power",
+ "title": "Does It Need Power?",
+ "request": {
+  "topic": "Things that need energy to work and things that do not",
+  "grade": "kindergarten",
+  "objective": "Find which things need a plug or a battery to work and which do not."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-03-A); written by Claude Code, no model call",
+ "program": "../../programs/test-bench.tsx",
+ "polish": [
+  "One idea: some things only work with energy from a plug or a battery. On the power bench those come on; a pencil stays a pencil.",
+  "A bell and a guitar make sound with no power, and a radio needs it: making a sound is not the clue.",
+  "The child tests, sees what really happens, and sorts by what they saw. The bench is honest for every thing: nothing says whether a box is right.",
+  "A tap says a thing's name or a box's name; every box has a picture of what it means."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "sort"
+  ],
+  "mechanism": "some things need energy to work",
+  "summary": "Try things on a bench with a plug and a battery and see which come on: a lamp, radio, robot and fan need power, a pencil, broom, book and guitar do not. Sort them into needs power and no power. Identifying objects that need energy to work and those that do not."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Power Bench",
+    "test": "power",
+    "bins": [
+     "powered",
+     "unpowered"
+    ],
+    "things": [
+     "flashlight",
+     "pencil",
+     "fan",
+     "book"
+    ]
+   },
+   "ask": "Which things need power to work? Test them, then sort them.",
+   "goal": "Flashlight and fan need power, pencil and book do not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fan",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#pencil",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#fan",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#book",
+     "to": "#unpowered"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#pencil",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#flashlight",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#pencil",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#fan",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#book",
+     "to": "#unpowered"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Power Bench",
+    "test": "power",
+    "bins": [
+     "unpowered",
+     "powered"
+    ],
+    "things": [
+     "radio",
+     "guitar",
+     "robot",
+     "scissors"
+    ],
+    "say": "guitar",
+    "wrong": [
+     {
+      "says": "needs power",
+      "because": "thinks anything that makes music needs a plug"
+     }
+    ]
+   },
+   "ask": "A guitar: needs power or no power? Test it, then sort them all.",
+   "goal": "Radio and toy robot need power, guitar and scissors do not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#robot",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#radio",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#guitar",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#robot",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#scissors",
+     "to": "#unpowered"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#guitar",
+     "to": "#bench"
+    },
+    {
+     "do": "wait",
+     "ms": 1700,
+     "shot": "tested"
+    },
+    {
+     "do": "drag",
+     "target": "#radio",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#guitar",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#robot",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#scissors",
+     "to": "#unpowered"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "The Lights Went Out",
+    "test": "power",
+    "bench": false,
+    "bins": [
+     "powered",
+     "unpowered"
+    ],
+    "things": [
+     "broom",
+     "tv",
+     "toaster",
+     "teddy",
+     "phone"
+    ]
+   },
+   "ask": "Think about each one. Which need a plug or a battery?",
+   "goal": "Television, toaster and phone need power; broom and teddy bear do not.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#broom",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#tv",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#toaster",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#teddy",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#phone",
+     "to": "#powered"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#broom",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#tv",
+     "to": "#powered"
+    },
+    {
+     "do": "drag",
+     "target": "#toaster",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#teddy",
+     "to": "#unpowered"
+    },
+    {
+     "do": "drag",
+     "target": "#phone",
+     "to": "#unpowered"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

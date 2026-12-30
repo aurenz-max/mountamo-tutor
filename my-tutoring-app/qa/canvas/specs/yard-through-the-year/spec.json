@@ -1,0 +1,352 @@
+{
+ "id": "yard-through-the-year",
+ "title": "One Yard, Four Seasons",
+ "request": {
+  "topic": "The four seasons and what they change outside",
+  "grade": "kindergarten",
+  "objective": "Recognize the four seasons and what each one does to the yard and to what people do and wear outside."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI003-02-C); written by Claude Code, no model call",
+ "program": "../../programs/picture-sort.tsx",
+ "polish": [
+  "One idea: the same yard looks different in each season and people do different things there. The place is one tree in one yard, four times.",
+  "Both halves of the skill are in it: what the land does (new plants, blossom, falling leaves, acorns) and what people do (sledding, swimming, wearing gloves)."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "each season changes the yard and what we do",
+  "summary": "Look at one yard with one tree in winter, spring, summer and fall, and put a sled, a swimsuit, falling leaves, blossom, a nest with eggs and a pumpkin in the season they belong to. The four seasons and their impact on the local environment and activities."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "One Yard",
+    "places": [
+     "winter",
+     "summer"
+    ],
+    "things": [
+     "sled",
+     "swimsuit",
+     "glove",
+     "icecream"
+    ]
+   },
+   "ask": "One yard, two seasons. What goes with winter, and what goes with summer?",
+   "goal": "Sled and glove in winter, swimsuit and ice cream in summer.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sled",
+     "to": "#winter"
+    },
+    {
+     "do": "drag",
+     "target": "#swimsuit",
+     "to": "#summer"
+    },
+    {
+     "do": "drag",
+     "target": "#glove",
+     "to": "#winter"
+    },
+    {
+     "do": "drag",
+     "target": "#icecream",
+     "to": "#summer"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sled",
+     "to": "#summer"
+    },
+    {
+     "do": "drag",
+     "target": "#swimsuit",
+     "to": "#summer"
+    },
+    {
+     "do": "drag",
+     "target": "#glove",
+     "to": "#winter"
+    },
+    {
+     "do": "drag",
+     "target": "#icecream",
+     "to": "#winter"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "One Yard",
+    "places": [
+     "spring",
+     "fall"
+    ],
+    "things": [
+     "leaves",
+     "seedling",
+     "nest",
+     "pumpkin",
+     "acorn"
+    ]
+   },
+   "ask": "What happens outside in spring, and what happens in fall?",
+   "goal": "Little plant and nest in spring, falling leaves, pumpkin and acorn in fall.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#leaves",
+     "to": "#fall"
+    },
+    {
+     "do": "drag",
+     "target": "#seedling",
+     "to": "#spring"
+    },
+    {
+     "do": "drag",
+     "target": "#nest",
+     "to": "#spring"
+    },
+    {
+     "do": "drag",
+     "target": "#pumpkin",
+     "to": "#fall"
+    },
+    {
+     "do": "drag",
+     "target": "#acorn",
+     "to": "#fall"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#leaves",
+     "to": "#spring"
+    },
+    {
+     "do": "drag",
+     "target": "#seedling",
+     "to": "#fall"
+    },
+    {
+     "do": "drag",
+     "target": "#nest",
+     "to": "#spring"
+    },
+    {
+     "do": "drag",
+     "target": "#pumpkin",
+     "to": "#fall"
+    },
+    {
+     "do": "drag",
+     "target": "#acorn",
+     "to": "#fall"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "One Yard",
+    "places": [
+     "winter",
+     "spring",
+     "summer",
+     "fall"
+    ],
+    "things": [
+     "snowman",
+     "blossom",
+     "sunglasses",
+     "leaves"
+    ],
+    "say": "leaves",
+    "wrong": [
+     {
+      "says": "winter",
+      "because": "thinks the leaves fall because it is already snowing"
+     },
+     {
+      "says": "spring",
+      "because": "mixes up when leaves grow and when they drop"
+     }
+    ]
+   },
+   "ask": "When do the leaves fall: winter, spring, summer or fall? Then sort them all.",
+   "goal": "Snowman winter, blossom spring, sunglasses summer, falling leaves fall.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#snowman",
+     "to": "#winter"
+    },
+    {
+     "do": "drag",
+     "target": "#blossom",
+     "to": "#spring"
+    },
+    {
+     "do": "drag",
+     "target": "#sunglasses",
+     "to": "#summer"
+    },
+    {
+     "do": "drag",
+     "target": "#leaves",
+     "to": "#fall"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#snowman",
+     "to": "#winter"
+    },
+    {
+     "do": "drag",
+     "target": "#blossom",
+     "to": "#fall"
+    },
+    {
+     "do": "drag",
+     "target": "#sunglasses",
+     "to": "#summer"
+    },
+    {
+     "do": "drag",
+     "target": "#leaves",
+     "to": "#spring"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "One Yard",
+    "places": [
+     "summer",
+     "fall",
+     "winter",
+     "spring"
+    ],
+    "things": [
+     "chick",
+     "sled",
+     "sunflower",
+     "pumpkin",
+     "swimsuit",
+     "seedling"
+    ]
+   },
+   "ask": "Put each picture in the season it belongs to.",
+   "goal": "Chick and little plant in spring, sled in winter, sunflower and swimsuit in summer, pumpkin in fall.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#chick",
+     "to": "#spring"
+    },
+    {
+     "do": "drag",
+     "target": "#sled",
+     "to": "#winter"
+    },
+    {
+     "do": "drag",
+     "target": "#sunflower",
+     "to": "#summer"
+    },
+    {
+     "do": "drag",
+     "target": "#pumpkin",
+     "to": "#fall"
+    },
+    {
+     "do": "drag",
+     "target": "#swimsuit",
+     "to": "#summer"
+    },
+    {
+     "do": "drag",
+     "target": "#seedling",
+     "to": "#spring"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#chick",
+     "to": "#winter"
+    },
+    {
+     "do": "drag",
+     "target": "#sled",
+     "to": "#winter"
+    },
+    {
+     "do": "drag",
+     "target": "#sunflower",
+     "to": "#fall"
+    },
+    {
+     "do": "drag",
+     "target": "#pumpkin",
+     "to": "#summer"
+    },
+    {
+     "do": "drag",
+     "target": "#swimsuit",
+     "to": "#summer"
+    },
+    {
+     "do": "drag",
+     "target": "#seedling",
+     "to": "#spring"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

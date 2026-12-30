@@ -1,0 +1,434 @@
+{
+ "id": "animal-coats-and-moves",
+ "title": "Fur, Feathers, Scales",
+ "request": {
+  "topic": "Animals: what covers them and how they move",
+  "grade": "kindergarten",
+  "objective": "Sort animals by their body covering (fur, feathers, scales) and by how they move (on land, in the air, in water)."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-01-C); written by Claude Code, no model call",
+ "program": "../../programs/picture-sort.tsx",
+ "polish": [
+  "One idea: animals can be grouped by one thing about their bodies. First by covering, then by how they move, then the same kinds of animals again with a case that fools the eye.",
+  "The coverings are drawn as a close look at real fur, feathers and scales, so the child matches what is on the animal, not a word. Taps say every name.",
+  "An animal put in the air or the water moves there only if it can: a cow comes down to the bottom of the sky. Nothing says right or wrong.",
+  "The bat (fur, and it flies) and the penguin (feathers, and it cannot fly) are the tempting cases: a flying animal is not always a bird."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "sort"
+  ],
+  "mechanism": "animals grouped by covering and by movement",
+  "summary": "Sort animal pictures onto patches of fur, feathers and scales, then onto land, air and water by how each animal moves, and say what covers a penguin. Classifying animals by physical characteristics (fur, feathers, scales) and movement (walk, fly, swim), with a bat that flies but has fur."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Fur or Feathers",
+    "places": [
+     "fur",
+     "feathers"
+    ],
+    "things": [
+     "cat",
+     "bird",
+     "rabbit",
+     "hen"
+    ]
+   },
+   "ask": "Look at each animal's body. Does it have fur or feathers?",
+   "goal": "Cat and rabbit at fur, bird and hen at feathers.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#cat",
+     "to": "#fur"
+    },
+    {
+     "do": "drag",
+     "target": "#bird",
+     "to": "#feathers"
+    },
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#fur"
+    },
+    {
+     "do": "drag",
+     "target": "#hen",
+     "to": "#feathers"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#cat",
+     "to": "#fur"
+    },
+    {
+     "do": "drag",
+     "target": "#bird",
+     "to": "#feathers"
+    },
+    {
+     "do": "drag",
+     "target": "#rabbit",
+     "to": "#feathers"
+    },
+    {
+     "do": "drag",
+     "target": "#hen",
+     "to": "#fur"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Covers It?",
+    "places": [
+     "feathers",
+     "scales",
+     "fur"
+    ],
+    "things": [
+     "fish",
+     "owl",
+     "snake",
+     "bear",
+     "penguin"
+    ],
+    "say": "penguin",
+    "wrong": [
+     {
+      "says": "fur",
+      "because": "thinks a penguin is furry because it walks and does not fly"
+     },
+     {
+      "says": "scales",
+      "because": "thinks every animal that swims has scales"
+     }
+    ]
+   },
+   "ask": "What covers a penguin: feathers, scales or fur? Then sort all the animals.",
+   "goal": "Penguin and owl at feathers, fish and snake at scales, bear at fur.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fish",
+     "to": "#scales"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#feathers"
+    },
+    {
+     "do": "drag",
+     "target": "#snake",
+     "to": "#scales"
+    },
+    {
+     "do": "drag",
+     "target": "#bear",
+     "to": "#fur"
+    },
+    {
+     "do": "drag",
+     "target": "#penguin",
+     "to": "#feathers"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fish",
+     "to": "#scales"
+    },
+    {
+     "do": "drag",
+     "target": "#owl",
+     "to": "#feathers"
+    },
+    {
+     "do": "drag",
+     "target": "#snake",
+     "to": "#scales"
+    },
+    {
+     "do": "drag",
+     "target": "#bear",
+     "to": "#fur"
+    },
+    {
+     "do": "drag",
+     "target": "#penguin",
+     "to": "#fur"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "How Does It Move?",
+    "places": [
+     "walk",
+     "fly",
+     "swim"
+    ],
+    "things": [
+     "horse",
+     "butterfly",
+     "whale",
+     "eagle"
+    ]
+   },
+   "ask": "How does each animal get around: on land, in the air or in water?",
+   "goal": "Horse on land, butterfly and eagle in the air, whale in the water.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#horse",
+     "to": "#walk"
+    },
+    {
+     "do": "drag",
+     "target": "#butterfly",
+     "to": "#fly"
+    },
+    {
+     "do": "drag",
+     "target": "#whale",
+     "to": "#swim"
+    },
+    {
+     "do": "drag",
+     "target": "#eagle",
+     "to": "#fly"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#horse",
+     "to": "#walk"
+    },
+    {
+     "do": "drag",
+     "target": "#butterfly",
+     "to": "#fly"
+    },
+    {
+     "do": "drag",
+     "target": "#whale",
+     "to": "#walk"
+    },
+    {
+     "do": "drag",
+     "target": "#eagle",
+     "to": "#walk"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "How Does It Move?",
+    "places": [
+     "swim",
+     "fly",
+     "walk"
+    ],
+    "things": [
+     "penguin",
+     "bat",
+     "cow",
+     "octopus",
+     "bee"
+    ]
+   },
+   "ask": "Put each animal in a place where it can move.",
+   "goal": "Penguin in water or on land, bat and bee in the air, cow on land, octopus in water.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#penguin",
+     "to": "#swim"
+    },
+    {
+     "do": "drag",
+     "target": "#bat",
+     "to": "#fly"
+    },
+    {
+     "do": "drag",
+     "target": "#cow",
+     "to": "#walk"
+    },
+    {
+     "do": "drag",
+     "target": "#octopus",
+     "to": "#swim"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#fly"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#penguin",
+     "to": "#fly"
+    },
+    {
+     "do": "drag",
+     "target": "#bat",
+     "to": "#fly"
+    },
+    {
+     "do": "drag",
+     "target": "#cow",
+     "to": "#walk"
+    },
+    {
+     "do": "drag",
+     "target": "#octopus",
+     "to": "#swim"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#fly"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Covers It?",
+    "places": [
+     "scales",
+     "fur",
+     "feathers"
+    ],
+    "things": [
+     "bat",
+     "duck",
+     "crocodile",
+     "squirrel",
+     "fish",
+     "parrot"
+    ]
+   },
+   "ask": "Some of these can fool you. Sort them by what covers them.",
+   "goal": "Bat and squirrel at fur, duck and parrot at feathers, crocodile and fish at scales.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bat",
+     "to": "#fur"
+    },
+    {
+     "do": "drag",
+     "target": "#duck",
+     "to": "#feathers"
+    },
+    {
+     "do": "drag",
+     "target": "#crocodile",
+     "to": "#scales"
+    },
+    {
+     "do": "drag",
+     "target": "#squirrel",
+     "to": "#fur"
+    },
+    {
+     "do": "drag",
+     "target": "#fish",
+     "to": "#scales"
+    },
+    {
+     "do": "drag",
+     "target": "#parrot",
+     "to": "#feathers"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bat",
+     "to": "#feathers"
+    },
+    {
+     "do": "drag",
+     "target": "#duck",
+     "to": "#feathers"
+    },
+    {
+     "do": "drag",
+     "target": "#crocodile",
+     "to": "#scales"
+    },
+    {
+     "do": "drag",
+     "target": "#squirrel",
+     "to": "#fur"
+    },
+    {
+     "do": "drag",
+     "target": "#fish",
+     "to": "#scales"
+    },
+    {
+     "do": "drag",
+     "target": "#parrot",
+     "to": "#feathers"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

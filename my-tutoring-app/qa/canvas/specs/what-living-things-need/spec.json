@@ -1,0 +1,252 @@
+{
+ "id": "what-living-things-need",
+ "title": "What Is It Missing?",
+ "request": {
+  "topic": "Needs of plants and animals: food, water, light, air",
+  "grade": "kindergarten",
+  "objective": "Find what a plant or an animal is missing (food, water, light or air) and give it."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-01-B); written by Claude Code, no model call",
+ "program": "../../programs/what-helps.tsx",
+ "polish": [
+  "One idea: plants and animals stay alive with water, light, food and air, and you can see which one is missing. Every world shows what it already has, so guessing 'water' for everything fails.",
+  "The dark cupboard plant sits in wet soil: it needs light, not more water.",
+  "The world answers what it is given: help changes it, anything else just sits there. No tick, no words.",
+  "A tap says a thing's name. Later problems have more things than worlds, so the last one cannot be got by leaving."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "experiment"
+  ],
+  "mechanism": "living things need food, water, light, air",
+  "summary": "Look at a drooping plant in dry soil, a pale plant in a dark cupboard, a hungry puppy and a fish gulping in a tank with no bubbles, and give each one the water, light, food or air it is missing. Basic needs of plants and animals and how they get them."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "What Is It Missing?",
+    "worlds": [
+     "dryplant",
+     "dog"
+    ],
+    "things": [
+     "bone",
+     "can"
+    ]
+   },
+   "ask": "A plant and a puppy both need help. What is each one missing?",
+   "goal": "The dry plant gets water, the hungry puppy gets food.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#can",
+     "to": "#dryplant"
+    },
+    {
+     "do": "drag",
+     "target": "#bone",
+     "to": "#dog"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bone",
+     "to": "#dryplant"
+    },
+    {
+     "do": "drag",
+     "target": "#can",
+     "to": "#dog"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Is It Missing?",
+    "worlds": [
+     "darkplant",
+     "rabbit"
+    ],
+    "things": [
+     "can",
+     "sun",
+     "carrot"
+    ]
+   },
+   "ask": "This plant has water but it is turning pale. What is it missing? Help the bunny too.",
+   "goal": "The cupboard plant gets light, the bunny gets the carrot.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#darkplant"
+    },
+    {
+     "do": "drag",
+     "target": "#carrot",
+     "to": "#rabbit"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#can",
+     "to": "#darkplant"
+    },
+    {
+     "do": "drag",
+     "target": "#carrot",
+     "to": "#rabbit"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Is It Missing?",
+    "worlds": [
+     "fish",
+     "dryplant"
+    ],
+    "things": [
+     "bubbles",
+     "carrot",
+     "can",
+     "sun"
+    ],
+    "say": "fish",
+    "choices": [
+     "sun",
+     "can",
+     "bubbles"
+    ],
+    "wrong": [
+     {
+      "says": "water",
+      "because": "thinks a fish only needs water, and it already has that"
+     },
+     {
+      "says": "light",
+      "because": "gives an animal what a plant needs"
+     }
+    ]
+   },
+   "ask": "What is the fish missing: light, water or air? Then help the plant.",
+   "goal": "The fish gets air bubbles, the dry plant gets water.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#bubbles",
+     "to": "#fish"
+    },
+    {
+     "do": "drag",
+     "target": "#can",
+     "to": "#dryplant"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#carrot",
+     "to": "#fish"
+    },
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#dryplant"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "What Is It Missing?",
+    "worlds": [
+     "darkplant",
+     "fish",
+     "thirsty"
+    ],
+    "things": [
+     "water",
+     "bone",
+     "bubbles",
+     "sock",
+     "sun"
+    ]
+   },
+   "ask": "Give each living thing the one thing it is missing.",
+   "goal": "Cupboard plant gets light, fish gets air, puppy gets water.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sun",
+     "to": "#darkplant"
+    },
+    {
+     "do": "drag",
+     "target": "#bubbles",
+     "to": "#fish"
+    },
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#thirsty"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#water",
+     "to": "#darkplant"
+    },
+    {
+     "do": "drag",
+     "target": "#bubbles",
+     "to": "#fish"
+    },
+    {
+     "do": "drag",
+     "target": "#bone",
+     "to": "#thirsty"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}

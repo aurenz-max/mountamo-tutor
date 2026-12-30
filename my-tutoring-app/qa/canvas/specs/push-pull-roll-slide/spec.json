@@ -1,0 +1,275 @@
+{
+ "id": "push-pull-roll-slide",
+ "title": "Push, Pull, Roll, Slide",
+ "request": {
+  "topic": "Pushes and pulls, and things that roll or slide",
+  "grade": "kindergarten",
+  "objective": "Choose a push or a pull to move a thing, and tell whether it rolled or slid."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-01-A); written by Claude Code, no model call",
+ "program": "../../programs/push-or-pull.tsx",
+ "polish": [
+  "One idea: a push sends a thing away from you and a pull brings it to you. Then the second idea alone: it rolls or it slides. Then both.",
+  "The person stands on a different side in each lane, so push does not always mean right.",
+  "A tap on a thing says its name."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "experiment"
+  ],
+  "mechanism": "push moves it away, pull brings it near",
+  "summary": "Tap push or pull to get a wagon, a box or a ball to its flag, watch it go away from the person or come to them, and mark whether it rolled or slid. Identifying push, pull, roll and slide with everyday objects."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Push or Pull",
+    "lanes": [
+     {
+      "thing": "wagon",
+      "person": "left",
+      "flag": "right"
+     },
+     {
+      "thing": "sled",
+      "person": "left",
+      "flag": "left"
+     }
+    ],
+    "say": {
+     "choices": [
+      "push",
+      "pull"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "pull",
+      "because": "mixes up the two words"
+     }
+    ]
+   },
+   "ask": "Get each thing to its flag. The wagon on top: push or pull?",
+   "goal": "Wagon pushed to the right, sled pulled to the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "click",
+     "target": "#pull-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pull-1"
+    },
+    {
+     "do": "click",
+     "target": "#push-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Look Where They Stand",
+    "lanes": [
+     {
+      "thing": "cart",
+      "person": "right",
+      "flag": "right"
+     },
+     {
+      "thing": "crate",
+      "person": "right",
+      "flag": "left"
+     }
+    ]
+   },
+   "ask": "Look where each person stands. Push or pull to reach the flag?",
+   "goal": "Cart pulled to the right, crate pushed to the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pull-1"
+    },
+    {
+     "do": "click",
+     "target": "#push-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "click",
+     "target": "#pull-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Rolls or Slides",
+    "lanes": [
+     {
+      "thing": "box",
+      "person": "left",
+      "flag": "right"
+     }
+    ],
+    "marks": true
+   },
+   "ask": "Move the box to the flag. Does it roll or slide?",
+   "goal": "Box pushed and marked slides.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#slides-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#rolls-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Both Together",
+    "lanes": [
+     {
+      "thing": "pumpkin",
+      "person": "right",
+      "flag": "left"
+     },
+     {
+      "thing": "chair",
+      "person": "left",
+      "flag": "left"
+     }
+    ],
+    "marks": true
+   },
+   "ask": "Get both to their flags. Then show how each one moved.",
+   "goal": "Pumpkin pushed and rolls, chair pulled and slides.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "click",
+     "target": "#pull-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#rolls-1"
+    },
+    {
+     "do": "click",
+     "target": "#slides-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "click",
+     "target": "#pull-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#slides-1"
+    },
+    {
+     "do": "click",
+     "target": "#slides-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  }
+ ]
+}

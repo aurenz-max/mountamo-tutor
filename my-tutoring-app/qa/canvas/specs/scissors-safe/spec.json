@@ -1,0 +1,160 @@
+{
+  "id": "scissors-safe",
+  "title": "Scissors Safe",
+  "request": {
+    "topic": "Using scissors safely",
+    "grade": "kindergarten",
+    "objective": "Shut scissors, hand them to a friend, carry them and put them away the safe way."
+  },
+  "from": "k-audit 2026-12-30 batch 3, science (SCI004-02-B); written by Claude Code, no model call",
+  "program": "../../programs/scissors-safe.tsx",
+  "polish": [
+    "One idea: keep the sharp end shut and away from people. Hand over, carry, then put away in the cup.",
+    "This is what safe looks like on a screen. Holding real scissors still needs a grown-up beside the child."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "place"
+    ],
+    "mechanism": "sharp ends stay shut and away from people",
+    "summary": "Shut a pair of scissors, turn the handles to a friend, point the blades down to walk, and put them in a cup blades first. Safety practices and handling of basic classroom tools."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Give It to a Friend",
+        "job": "hand",
+        "open": 1,
+        "turn": 6
+      },
+      "ask": "Bunny needs the scissors. Shut them and turn them so Bunny gets the safe end.",
+      "goal": "Shut, handles to Bunny.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#blades"
+        },
+        {
+          "do": "drag",
+          "target": "#turn",
+          "dx": -80,
+          "dy": 0
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#blades"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Walk With Scissors",
+        "job": "walk",
+        "open": 1,
+        "turn": 1,
+        "say": {
+          "choices": [
+            "up",
+            "down"
+          ]
+        },
+        "wrong": [
+          {
+            "says": "up",
+            "because": "does not see that the sharp end could reach a face"
+          }
+        ]
+      },
+      "ask": "She walks with the scissors. Should the sharp end point up or down? Make them safe.",
+      "goal": "Shut, blades down.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#blades"
+        },
+        {
+          "do": "drag",
+          "target": "#turn",
+          "dx": 28,
+          "dy": -68
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#turn",
+          "dx": 28,
+          "dy": -68
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Put Them Away",
+        "job": "away",
+        "open": 1,
+        "turn": 7
+      },
+      "ask": "All done cutting. Put the scissors in the cup the safe way.",
+      "goal": "Shut, blades down, in the cup.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#blades"
+        },
+        {
+          "do": "drag",
+          "target": "#turn",
+          "dx": -28,
+          "dy": -68
+        },
+        {
+          "do": "drag",
+          "target": "#scissors",
+          "to": "#cup"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#blades"
+        },
+        {
+          "do": "drag",
+          "target": "#scissors",
+          "to": "#cup"
+        },
+        {
+          "do": "wait",
+          "ms": 500
+        }
+      ]
+    }
+  ]
+}

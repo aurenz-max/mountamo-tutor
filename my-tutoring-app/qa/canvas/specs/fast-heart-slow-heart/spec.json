@@ -1,0 +1,273 @@
+{
+ "id": "fast-heart-slow-heart",
+ "title": "Fast Heart, Slow Heart",
+ "request": {
+  "topic": "What moving does to your heart, breath and sweat",
+  "grade": "kindergarten",
+  "objective": "Match what a body is doing to how its heart beats and how it breathes."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-03-F); written by Claude Code, no model call",
+ "program": "../../programs/heart-and-breath.tsx",
+ "polish": [
+  "One idea: the harder a body works, the faster the heart beats and the breath comes. Sleep and run, then three speeds, then sweat too, then no stage, from what they know.",
+  "A tap on a heart plays its beat."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "place"
+  ],
+  "mechanism": "harder work makes the heart and breath go faster",
+  "summary": "Watch a person sleep, walk or run on the stage with their heart beating, breath puffing and sweat, then match each beating heart to the activity. Connecting physical activities to body responses: heart rate, breathing, sweating."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Sleep and Run",
+    "acts": [
+     "run",
+     "sleep"
+    ],
+    "cards": [
+     "sleep",
+     "run"
+    ]
+   },
+   "ask": "Watch the hearts. Which heart goes with sleeping? Which goes with running?",
+   "goal": "Sleep with the slow heart, run with the fast one.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#run",
+     "to": "#stage"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "drag",
+     "target": "#sleep",
+     "to": "#card1"
+    },
+    {
+     "do": "drag",
+     "target": "#run",
+     "to": "#card2"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#run",
+     "to": "#card1"
+    },
+    {
+     "do": "drag",
+     "target": "#sleep",
+     "to": "#card2"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Three Hearts",
+    "acts": [
+     "walk",
+     "sleep",
+     "run"
+    ],
+    "cards": [
+     "run",
+     "sleep",
+     "walk"
+    ]
+   },
+   "ask": "Three hearts now. Put each picture on stage to watch, then match.",
+   "goal": "Run fast, sleep slow, walk in the middle.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#walk",
+     "to": "#stage"
+    },
+    {
+     "do": "wait",
+     "ms": 700
+    },
+    {
+     "do": "drag",
+     "target": "#run",
+     "to": "#card1"
+    },
+    {
+     "do": "drag",
+     "target": "#sleep",
+     "to": "#card2"
+    },
+    {
+     "do": "drag",
+     "target": "#walk",
+     "to": "#card3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#walk",
+     "to": "#card1"
+    },
+    {
+     "do": "drag",
+     "target": "#sleep",
+     "to": "#card2"
+    },
+    {
+     "do": "drag",
+     "target": "#run",
+     "to": "#card3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Who Sweats?",
+    "acts": [
+     "dance",
+     "sit"
+    ],
+    "cards": [
+     "sit",
+     "dance"
+    ],
+    "sweat": true,
+    "say": {
+     "choices": [
+      "dancing",
+      "sitting still"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "sitting still",
+      "because": "has not linked sweat with hard work"
+     }
+    ]
+   },
+   "ask": "Who will sweat, someone dancing or sitting still? Match the hearts.",
+   "goal": "Sitting still with the slow heart, dancing with the fast, sweaty one.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sit",
+     "to": "#card1"
+    },
+    {
+     "do": "drag",
+     "target": "#dance",
+     "to": "#card2"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#dance",
+     "to": "#card1"
+    },
+    {
+     "do": "drag",
+     "target": "#sit",
+     "to": "#card2"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "No Stage",
+    "acts": [
+     "bike",
+     "sleep",
+     "walk"
+    ],
+    "cards": [
+     "walk",
+     "bike",
+     "sleep"
+    ],
+    "stage": false
+   },
+   "ask": "No stage this time. Listen to each heart, then match.",
+   "goal": "Walk in the middle, bike fast, sleep slow.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#walk",
+     "to": "#card1"
+    },
+    {
+     "do": "drag",
+     "target": "#bike",
+     "to": "#card2"
+    },
+    {
+     "do": "drag",
+     "target": "#sleep",
+     "to": "#card3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#bike",
+     "to": "#card1"
+    },
+    {
+     "do": "drag",
+     "target": "#walk",
+     "to": "#card2"
+    },
+    {
+     "do": "drag",
+     "target": "#sleep",
+     "to": "#card3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ]
+  }
+ ]
+}

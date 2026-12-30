@@ -1,0 +1,231 @@
+{
+  "id": "water-three-ways",
+  "title": "Water Three Ways",
+  "request": {
+    "topic": "Water as ice, water and steam",
+    "grade": "kindergarten",
+    "objective": "Freeze, melt and boil water to make ice, water or steam for the one who needs it."
+  },
+  "from": "k-audit 2026-12-30 batch 3, science (SCI003-02-E); written by Claude Code, no model call",
+  "program": "../../programs/water-three-ways.tsx",
+  "polish": [
+    "One idea: ice, water and steam are all water; how warm it is decides which. Water to ice and steam, then changing back, then who needs which, with three pots.",
+    "The water in a pot is never swapped: it changes in place and changes back."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "SCIENCE",
+    "action": [
+      "experiment"
+    ],
+    "mechanism": "cold and heat change water's form",
+    "summary": "Freeze, warm and boil a pot of water to turn it into ice, water or steam, and change it back again, for a penguin, a fish and a steam train. Exploring water as a solid, a liquid and a gas."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Ice and Steam",
+        "pots": [
+          {
+            "start": "water",
+            "need": "ice"
+          },
+          {
+            "start": "water",
+            "need": "steam"
+          }
+        ],
+        "any": true
+      },
+      "ask": "Both pots hold water. Make ice in one and steam in the other.",
+      "goal": "One pot freezes and the other boils, either way round.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#freeze-1"
+        },
+        {
+          "do": "click",
+          "target": "#boil-2"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#freeze-1"
+        },
+        {
+          "do": "click",
+          "target": "#freeze-2"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Change It Back",
+        "pots": [
+          {
+            "start": "ice",
+            "need": "water"
+          },
+          {
+            "start": "steam",
+            "need": "water",
+            "lid": true
+          }
+        ]
+      },
+      "ask": "This ice and this steam were water. Can you turn them back?",
+      "goal": "Both pots at room warmth.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#room-1"
+        },
+        {
+          "do": "click",
+          "target": "#room-2"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#boil-1"
+        },
+        {
+          "do": "click",
+          "target": "#freeze-2"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Skate and Fish",
+        "pots": [
+          {
+            "start": "water",
+            "need": "skate"
+          },
+          {
+            "start": "ice",
+            "need": "fish"
+          }
+        ],
+        "say": {
+          "to": "steam",
+          "choices": [
+            "ice",
+            "steam"
+          ]
+        },
+        "wrong": [
+          {
+            "says": "ice",
+            "because": "mixes up what freezing and boiling do"
+          }
+        ]
+      },
+      "ask": "If you boil water, do you get ice or steam? Now help the skater and the fish.",
+      "goal": "Ice for the skate, water for the fish.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#freeze-1"
+        },
+        {
+          "do": "click",
+          "target": "#room-2"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#boil-1"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Three Pots",
+        "pots": [
+          {
+            "start": "steam",
+            "need": "igloo"
+          },
+          {
+            "start": "ice",
+            "need": "train"
+          },
+          {
+            "start": "ice",
+            "need": "plant"
+          }
+        ]
+      },
+      "ask": "Three pots now. What does each one need: ice, water or steam?",
+      "goal": "Ice for the igloo, steam for the train, water for the plant.",
+      "proof": [
+        {
+          "do": "click",
+          "target": "#freeze-1"
+        },
+        {
+          "do": "click",
+          "target": "#boil-2"
+        },
+        {
+          "do": "click",
+          "target": "#room-3"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ],
+      "miss": [
+        {
+          "do": "click",
+          "target": "#room-1"
+        },
+        {
+          "do": "click",
+          "target": "#room-2"
+        },
+        {
+          "do": "click",
+          "target": "#freeze-3"
+        },
+        {
+          "do": "wait",
+          "ms": 900
+        }
+      ]
+    }
+  ]
+}

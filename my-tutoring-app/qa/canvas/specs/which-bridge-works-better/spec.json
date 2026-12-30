@@ -1,0 +1,321 @@
+{
+ "id": "which-bridge-works-better",
+ "title": "Which Bridge Works Better?",
+ "request": {
+  "topic": "Compare two designs with a fair test",
+  "grade": "kindergarten",
+  "objective": "Test two designs the same way and choose the one that works better."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI004-01-G); written by Claude Code, no model call",
+ "program": "../../programs/bridge-test.tsx",
+ "polish": [
+  "One idea: the test, not the look, says which design works better. Both bridges get the same bricks, one at a time.",
+  "Two materials, then two shapes of one paper, then a post that helps a weak bridge past a stronger one, then three designs.",
+  "The ribbon goes on by a tap and comes off by a tap."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "choose"
+  ],
+  "mechanism": "the same test on two designs shows which works better",
+  "summary": "Load two bridge designs brick by brick, see how many each holds before it breaks, and give the ribbon to the one that works better. Evaluating design outcomes by comparing two solutions using evidence from a test."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Two Bridges",
+    "round": "compare",
+    "bridges": [
+     "thin",
+     "wood"
+    ]
+   },
+   "ask": "Add bricks until one bridge breaks. Give the ribbon to the one that works better.",
+   "goal": "The wood bridge.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#test-thin"
+    },
+    {
+     "do": "click",
+     "target": "#test-thin"
+    },
+    {
+     "do": "click",
+     "target": "#test-wood"
+    },
+    {
+     "do": "click",
+     "target": "#test-wood"
+    },
+    {
+     "do": "click",
+     "target": "#test-wood"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#ribbon-wood"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#test-thin"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#ribbon-thin"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Same Paper",
+    "round": "compare",
+    "bridges": [
+     "folded",
+     "paper"
+    ]
+   },
+   "ask": "Both are made of the same paper. Add bricks until one breaks. Which works better?",
+   "goal": "The folded paper bridge.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#test-paper"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#ribbon-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#ribbon-paper"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Which One Wins?",
+    "round": "compare",
+    "bridges": [
+     "card",
+     "cardpost"
+    ],
+    "say": {
+     "choices": [
+      "cardboard",
+      "cardboard with a post"
+     ]
+    }
+   },
+   "ask": "Cardboard, or cardboard with a post: which works better? Break one, then give the ribbon.",
+   "goal": "Cardboard with a post.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#test-cardpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-cardpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-cardpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-card"
+    },
+    {
+     "do": "click",
+     "target": "#test-card"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#ribbon-cardpost"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#test-card"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#ribbon-card"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Three Designs",
+    "round": "compare",
+    "bridges": [
+     "card",
+     "foldpost",
+     "folded"
+    ]
+   },
+   "ask": "Three designs now. Add bricks until only one is left. Which is best?",
+   "goal": "Folded paper with a post.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#test-card"
+    },
+    {
+     "do": "click",
+     "target": "#test-card"
+    },
+    {
+     "do": "click",
+     "target": "#test-foldpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-foldpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-foldpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-foldpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#ribbon-foldpost"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#test-card"
+    },
+    {
+     "do": "click",
+     "target": "#test-card"
+    },
+    {
+     "do": "click",
+     "target": "#test-foldpost"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "click",
+     "target": "#test-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 900
+    },
+    {
+     "do": "click",
+     "target": "#ribbon-folded"
+    },
+    {
+     "do": "wait",
+     "ms": 300
+    }
+   ]
+  }
+ ]
+}

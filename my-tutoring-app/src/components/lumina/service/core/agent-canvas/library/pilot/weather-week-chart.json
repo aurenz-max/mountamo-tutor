@@ -1,0 +1,563 @@
+{
+ "id": "weather-week-chart",
+ "title": "Our Weather Chart",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "a symbol stands for each day's weather",
+  "summary": "Look out of each day's window and put the matching weather symbol (sunny, cloudy, rainy, snowy, windy) on that day of the chart, then read which weather came most. Using common weather symbols to record daily weather on a simple chart."
+ },
+ "request": {
+  "topic": "Weather symbols on a weather chart",
+  "grade": "kindergarten",
+  "objective": "Match each day's weather to its symbol and record it on a chart."
+ },
+ "source": "// Weather chart (K science). A row of days, each with a window showing that day's sky, and a chart under it. Flat weather symbols\n// wait below: sun, cloud, rain, snow, wind. The child reads each window and puts that day's symbol on the chart. With the journal\n// row on, each day also gets a hot or cold face. A symbol can be used on as many days as it fits, so the tray never runs out.\n// params.days: 3 to 5 windows, keys of SKIES. params.feel: true adds the hot or cold row. params.ready: days already on the chart\n// (their numbers, from 1). params.title: the Panel's title. params.most: { choices } asks which weather came most; params.wrong: [{ says, because }].\nfunction Display({ params, lumina }) {\n  const W = 680, NAMES = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];\n  // the symbol that records it, hot or cold (or neither), what is seen\n  const SKIES = { sunny: ['sunny', 'hot', 'a bright sun, a flower and a sunhat on the wall'], cloudy: ['cloudy', '', 'grey clouds all over the sky and dry ground'], rainy: ['rainy', '', 'rain falling and puddles'], snowy: ['snowy', 'cold', 'snow falling on white ground'], windy: ['windy', '', 'a tree bending and leaves blowing past'], coldsun: ['sunny', 'cold', 'a bright sun over snow on the ground and a snowman'], hotcloud: ['cloudy', 'hot', 'clouds, and a child in a swimsuit with an ice cream'] };\n  const SYMS = ['sunny', 'cloudy', 'rainy', 'snowy', 'windy'], FEEL = ['hot', 'cold'];\n  const given = (Array.isArray(params.days) ? params.days : []).filter(d => SKIES[d]).slice(0, 5), days = given.length >= 3 ? given : ['sunny', 'rainy', 'cloudy'];\n  const feel = params.feel === true, ready = Array.isArray(params.ready) ? params.ready : [];\n  const rows = feel ? ['sky', 'feel'] : ['sky'], right = (i, r) => SKIES[days[i]][r === 'sky' ? 0 : 1];\n  const CW = (W - 24) / days.length, WIN = 142, ROW = 78, TOP = 40, CH = TOP + WIN + 10, TRAY = CH + rows.length * ROW + 62, H = TRAY + 52;\n  const cell = (i, r) => `${r}-${i + 1}`, box = (i, r) => ({ x: 12 + CW * i + 5, y: CH + rows.indexOf(r) * ROW, w: CW - 10, h: ROW - 8 });\n  const [put, setPut] = useState(() => Object.fromEntries(ready.filter(d => days[d - 1]).flatMap(d => rows.map(r => [cell(d - 1, r), right(d - 1, r)]))));\n  const svgRef = useRef(null);\n  const ZONES = Object.fromEntries(days.flatMap((_, i) => rows.map(r => [cell(i, r), box(i, r)])));\n  const tray = feel ? [...SYMS, ...FEEL] : SYMS;\n  const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 26, onDrop: (t, z) => { dnd.move(t, null); if (z && (FEEL.includes(t) ? 'feel' : 'sky') === z.split('-')[0]) { setPut(p => ({ ...p, [z]: t })); playSound('pop', { loud: 0.35 }); } } });\n  useEffect(() => { if (dnd.picked) lumina.say(dnd.picked); }, [dnd.picked]);\n  const now = JSON.stringify(put);\n  useEffect(() => {\n    lumina.goal(days.every((_, i) => rows.every(r => put[cell(i, r)] === right(i, r))));\n    lumina.scene({ windows: days.map((d, i) => `${NAMES[i]}: ${SKIES[d][2]}`), chart: days.map((_, i) => `${NAMES[i]}: ${rows.map(r => put[cell(i, r)] || 'nothing yet').join(', ')}`), symbols: tray });\n  }, [now]);\n  useEffect(() => {\n    const q = params.most;\n    if (!q || !Array.isArray(q.choices)) return;\n    const count = s => days.filter(d => SKIES[d][0] === s).length, best = [...q.choices].sort((a, b) => count(b) - count(a))[0];\n    lumina.answer(best, Array.isArray(params.wrong) ? params.wrong : [], q.choices);\n  }, []);\n\n  const pic = (name, x, y, s, more) => <Drawn thing={name} x={x} y={y} fontSize={s} textAnchor=\"middle\" dominantBaseline=\"middle\" {...more}>⬜</Drawn>;\n  const cloudy = (x, y, s, c = '#cbd5e1') => <path transform={`translate(${x} ${y}) scale(${s})`} d=\"M -30 14 Q -44 12 -42 0 Q -40 -11 -28 -10 Q -24 -26 -7 -25 Q 8 -26 13 -14 Q 30 -18 34 -3 Q 42 10 28 14 Z\" fill={c} stroke=\"#f1f5f9\" strokeWidth=\"2\" />;\n  const symbol = s => ({\n    sunny: <g stroke=\"#fde047\" strokeWidth=\"5\" strokeLinecap=\"round\"><circle r=\"13\" fill=\"#fde047\" />{Array.from({ length: 8 }, (_, k) => <path key={k} d={`M ${Math.cos(k * 0.785) * 20} ${Math.sin(k * 0.785) * 20} L ${Math.cos(k * 0.785) * 28} ${Math.sin(k * 0.785) * 28}`} />)}</g>,\n    cloudy: cloudy(2, 5, 0.78), rainy: <g>{cloudy(2, -6, 0.68)}<path d=\"M -14 12 l -4 13 M 2 12 l -4 13 M 18 12 l -4 13\" stroke=\"#38bdf8\" strokeWidth=\"5\" strokeLinecap=\"round\" /></g>,\n    snowy: <g stroke=\"#e0f2fe\" strokeWidth=\"5\" strokeLinecap=\"round\">{[0, 60, 120].map(a => <g key={a} transform={`rotate(${a})`}><path d=\"M 0 -26 V 26\" /><path d=\"M -7 -20 L 0 -13 L 7 -20 M -7 20 L 0 13 L 7 20\" fill=\"none\" strokeWidth=\"3.5\" /></g>)}</g>,\n    windy: <g stroke=\"#7dd3fc\" strokeWidth=\"5\" fill=\"none\" strokeLinecap=\"round\"><path d=\"M -28 -6 H 10 q 13 -1 11 -12 q -4 -9 -13 -4\" /><path d=\"M -28 6 H 20 q 12 2 9 13 q -5 8 -13 2\" /><path d=\"M -20 18 H 2\" /></g>,\n    hot: <g>{pic('hot-face', 0, 0, 48)}</g>, cold: <g>{pic('cold-face', 0, 0, 48)}</g>,\n  })[s];\n  const sky = (d, w) => { const g = 108, snow = d === 'snowy' || d === 'coldsun', grey = ['cloudy', 'rainy', 'snowy'].includes(d);\n    return <g><rect width={w} height={WIN} fill={grey ? '#566a88' : d === 'windy' ? '#3b7fae' : '#1c86d8'} />\n      {(d === 'sunny' || d === 'coldsun') && <Art.Sun x={w * 0.72} y={34} r={16} />}{(grey || d === 'hotcloud') && <g>{cloudy(w * 0.3, 32, 0.62, d === 'hotcloud' ? '#e2e8f0' : '#94a3b8')}{cloudy(w * 0.72, 26, 0.6, d === 'hotcloud' ? '#f1f5f9' : '#a8b5c8')}{d !== 'hotcloud' && cloudy(w * 0.5, 44, 0.66, '#b6c2d3')}</g>}\n      <path d={`M 0 ${g} Q ${w / 2} ${g - 10} ${w} ${g} V ${WIN} H 0 Z`} fill={snow ? '#f1f5f9' : '#3f9a4f'} />\n      {d === 'rainy' && <g>{Array.from({ length: 16 }, (_, k) => <path key={k} className=\"wcRain\" d={`M ${(k * 31) % w} 46 l -4 13`} stroke=\"#bfdbfe\" strokeWidth=\"2.5\" strokeLinecap=\"round\" style={{ animationDelay: `-${(k * 0.17) % 0.9}s` }} />)}<ellipse cx={w * 0.4} cy=\"126\" rx=\"26\" ry=\"6\" fill=\"#7dd3fc\" /></g>}\n      {d === 'snowy' && <g>{Array.from({ length: 16 }, (_, k) => <circle key={k} className=\"wcSnow\" cx={(k * 29) % w} cy=\"48\" r={2 + (k % 2)} fill=\"#fff\" style={{ animationDelay: `-${(k * 0.4) % 3}s` }} />)}{pic('pine-tree', w * 0.3, 90, 48)}</g>}\n      {d === 'windy' && <g><g transform={`translate(${w * 0.3} 118) skewX(-24)`}><path d=\"M -4 0 L -3 -34 H 3 L 4 0 Z\" fill=\"#8a5226\" /><ellipse cy=\"-46\" rx=\"23\" ry=\"20\" fill=\"#37b24d\" stroke=\"#8ce99a\" strokeWidth=\"1.5\" /></g>{[0, 1, 2, 3].map(k => <g key={k} className=\"wcLeaf\" style={{ animationDelay: `-${k * 0.5}s` }}><path d={`M 0 ${40 + k * 18} q 6 -9 13 0 q -7 7 -13 0 Z`} fill=\"#fbbf24\" /></g>)}<path d={`M ${w * 0.4} 30 h 34 q 9 -1 7 -9 M ${w * 0.45} 58 h 42 q 9 2 6 10`} stroke=\"#e0f2fe\" strokeWidth=\"3.5\" fill=\"none\" strokeLinecap=\"round\" /></g>}\n      {d === 'sunny' && <g>{pic('tulip', w * 0.24, 106, 38)}{pic('sunglasses', w * 0.62, 118, 34)}</g>}{d === 'coldsun' && pic('snowman', w * 0.32, 96, 54)}{d === 'cloudy' && pic('tree', w * 0.32, 92, 52)}{d === 'hotcloud' && <g>{pic('swimsuit', w * 0.3, 96, 42)}{pic('ice-cream', w * 0.68, 100, 38)}</g>}</g>; };\n  const gap = Math.min(112, (W - 30) / tray.length);\n  const token = (t, i) => { const held = dnd.held === t, q = dnd.pos(t, { x: W / 2 + (i - (tray.length - 1) / 2) * gap, y: TRAY });\n    return <g key={t} {...dnd.item(t)} aria-label={t} style={{ cursor: 'grab', touchAction: 'none', transform: `translate(${q.x}px, ${q.y}px)` }}><circle r=\"38\" fill=\"#1b2a4c\" stroke={held ? '#fff' : '#8fb4e8'} strokeWidth={held ? 4 : 2} /><g style={{ pointerEvents: 'none' }}>{symbol(t)}</g></g>; };\n  return (\n    <Panel title={params.title || 'Weather Chart'} caption=\"Drag a symbol to a day on the chart. Tap a symbol to hear it.\">\n      <svg ref={svgRef} {...dnd.svg} viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none', touchAction: 'none' }}>\n        <style>{`.wcRain{animation:wcRain .8s linear infinite}@keyframes wcRain{to{transform:translate(-16px,62px)}}.wcSnow{animation:wcSnow 3s linear infinite}@keyframes wcSnow{to{transform:translate(8px,64px)}}.wcLeaf{animation:wcLeaf 2s linear infinite}@keyframes wcLeaf{from{transform:translate(-20px,0)}to{transform:translate(${CW}px,16px)}}`}</style>\n        <Art.Defs /><rect width={W} height={H} fill=\"#0f172a\" />\n        {days.map((d, i) => { const x = 12 + CW * i + 5, w = CW - 10; return <g key={i}><text x={x + w / 2} y=\"26\" fontSize=\"17\" fontWeight=\"700\" fill=\"#e2e8f0\" textAnchor=\"middle\">{NAMES[i]}</text>\n          <g transform={`translate(${x} ${TOP})`}><clipPath id={'wc' + i}><rect width={w} height={WIN} rx=\"10\" /></clipPath><g clipPath={`url(#wc${i})`}>{sky(d, w)}</g><path d={`M ${w / 2} 0 V ${WIN} M 0 ${WIN * 0.5} H ${w}`} stroke=\"#c58a4e\" strokeWidth=\"0\" /><rect width={w} height={WIN} rx=\"10\" fill=\"none\" stroke=\"#c58a4e\" strokeWidth=\"6\" /></g>\n          {rows.map(r => { const b = box(i, r), z = cell(i, r), over = dnd.hover === z; return <g key={r}><rect {...dnd.zone(z)} x={b.x} y={b.y} width={b.w} height={b.h} rx=\"12\" fill=\"#1b2a4c\" stroke={over ? '#fff' : '#8fb4e8'} strokeWidth={over ? 4 : 2} strokeDasharray={put[z] ? 'none' : '8 6'} />{put[z] && <g transform={`translate(${b.x + b.w / 2} ${b.y + b.h / 2})`} style={{ pointerEvents: 'none' }}>{symbol(put[z])}</g>}</g>; })}</g>; })}\n        <rect x=\"12\" y={TRAY - 48} width={W - 24} height=\"96\" rx=\"16\" fill=\"#22365e\" stroke=\"#8fb4e8\" strokeWidth=\"2\" style={{ pointerEvents: 'none' }} />\n        {tray.map((t, i) => (dnd.held === t ? null : token(t, i)))}{tray.map((t, i) => (dnd.held === t ? token(t, i) : null))}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Three Days",
+    "days": [
+     "rainy",
+     "sunny",
+     "snowy"
+    ]
+   },
+   "ask": "Look out of each window. Put that day's weather on the chart.",
+   "goal": "Rainy, sunny, snowy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "windows": [
+     "Monday: rain falling and puddles",
+     "Tuesday: a bright sun, a flower and a sunhat on the wall",
+     "Wednesday: snow falling on white ground"
+    ],
+    "chart": [
+     "Monday: nothing yet",
+     "Tuesday: nothing yet",
+     "Wednesday: nothing yet"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "proofScene": {
+    "windows": [
+     "Monday: rain falling and puddles",
+     "Tuesday: a bright sun, a flower and a sunhat on the wall",
+     "Wednesday: snow falling on white ground"
+    ],
+    "chart": [
+     "Monday: rainy",
+     "Tuesday: sunny",
+     "Wednesday: snowy"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "missScene": {
+    "windows": [
+     "Monday: rain falling and puddles",
+     "Tuesday: a bright sun, a flower and a sunhat on the wall",
+     "Wednesday: snow falling on white ground"
+    ],
+    "chart": [
+     "Monday: snowy",
+     "Tuesday: sunny",
+     "Wednesday: rainy"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Five Days",
+    "days": [
+     "sunny",
+     "cloudy",
+     "windy",
+     "rainy",
+     "cloudy"
+    ]
+   },
+   "ask": "Five days this time! Fill in the weather chart.",
+   "goal": "Sunny, cloudy, windy, rainy, cloudy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-5"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-5"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "windows": [
+     "Monday: a bright sun, a flower and a sunhat on the wall",
+     "Tuesday: grey clouds all over the sky and dry ground",
+     "Wednesday: a tree bending and leaves blowing past",
+     "Thursday: rain falling and puddles",
+     "Friday: grey clouds all over the sky and dry ground"
+    ],
+    "chart": [
+     "Monday: nothing yet",
+     "Tuesday: nothing yet",
+     "Wednesday: nothing yet",
+     "Thursday: nothing yet",
+     "Friday: nothing yet"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "proofScene": {
+    "windows": [
+     "Monday: a bright sun, a flower and a sunhat on the wall",
+     "Tuesday: grey clouds all over the sky and dry ground",
+     "Wednesday: a tree bending and leaves blowing past",
+     "Thursday: rain falling and puddles",
+     "Friday: grey clouds all over the sky and dry ground"
+    ],
+    "chart": [
+     "Monday: sunny",
+     "Tuesday: cloudy",
+     "Wednesday: windy",
+     "Thursday: rainy",
+     "Friday: cloudy"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "missScene": {
+    "windows": [
+     "Monday: a bright sun, a flower and a sunhat on the wall",
+     "Tuesday: grey clouds all over the sky and dry ground",
+     "Wednesday: a tree bending and leaves blowing past",
+     "Thursday: rain falling and puddles",
+     "Friday: grey clouds all over the sky and dry ground"
+    ],
+    "chart": [
+     "Monday: sunny",
+     "Tuesday: rainy",
+     "Wednesday: windy",
+     "Thursday: rainy",
+     "Friday: cloudy"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Which Came Most?",
+    "days": [
+     "rainy",
+     "windy",
+     "rainy",
+     "sunny",
+     "rainy"
+    ],
+    "ready": [
+     1,
+     2
+    ],
+    "most": {
+     "choices": [
+      "sunny",
+      "rainy",
+      "windy"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "windy",
+      "because": "looks at one day, not at the whole chart"
+     }
+    ]
+   },
+   "ask": "Finish the chart. Which weather came most: sunny, rainy or windy?",
+   "goal": "Rainy, windy, rainy, sunny, rainy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-5"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-4"
+    },
+    {
+     "do": "drag",
+     "target": "#rainy",
+     "to": "#sky-5"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "windows": [
+     "Monday: rain falling and puddles",
+     "Tuesday: a tree bending and leaves blowing past",
+     "Wednesday: rain falling and puddles",
+     "Thursday: a bright sun, a flower and a sunhat on the wall",
+     "Friday: rain falling and puddles"
+    ],
+    "chart": [
+     "Monday: rainy",
+     "Tuesday: windy",
+     "Wednesday: nothing yet",
+     "Thursday: nothing yet",
+     "Friday: nothing yet"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "proofScene": {
+    "windows": [
+     "Monday: rain falling and puddles",
+     "Tuesday: a tree bending and leaves blowing past",
+     "Wednesday: rain falling and puddles",
+     "Thursday: a bright sun, a flower and a sunhat on the wall",
+     "Friday: rain falling and puddles"
+    ],
+    "chart": [
+     "Monday: rainy",
+     "Tuesday: windy",
+     "Wednesday: rainy",
+     "Thursday: sunny",
+     "Friday: rainy"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "missScene": {
+    "windows": [
+     "Monday: rain falling and puddles",
+     "Tuesday: a tree bending and leaves blowing past",
+     "Wednesday: rain falling and puddles",
+     "Thursday: a bright sun, a flower and a sunhat on the wall",
+     "Friday: rain falling and puddles"
+    ],
+    "chart": [
+     "Monday: rainy",
+     "Tuesday: windy",
+     "Wednesday: windy",
+     "Thursday: sunny",
+     "Friday: rainy"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "spoken": {
+    "answer": "rainy",
+    "misrules": [
+     {
+      "says": "windy",
+      "because": "looks at one day, not at the whole chart"
+     }
+    ],
+    "choices": [
+     "sunny",
+     "rainy",
+     "windy"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Tricky Week",
+    "days": [
+     "coldsun",
+     "cloudy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "ask": "Look at the sky, not the ground. Fill in the chart.",
+   "goal": "Sunny, cloudy, snowy, windy.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#sunny",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-1"
+    },
+    {
+     "do": "drag",
+     "target": "#cloudy",
+     "to": "#sky-2"
+    },
+    {
+     "do": "drag",
+     "target": "#snowy",
+     "to": "#sky-3"
+    },
+    {
+     "do": "drag",
+     "target": "#windy",
+     "to": "#sky-4"
+    },
+    {
+     "do": "wait",
+     "ms": 400
+    }
+   ],
+   "scene": {
+    "windows": [
+     "Monday: a bright sun over snow on the ground and a snowman",
+     "Tuesday: grey clouds all over the sky and dry ground",
+     "Wednesday: snow falling on white ground",
+     "Thursday: a tree bending and leaves blowing past"
+    ],
+    "chart": [
+     "Monday: nothing yet",
+     "Tuesday: nothing yet",
+     "Wednesday: nothing yet",
+     "Thursday: nothing yet"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "proofScene": {
+    "windows": [
+     "Monday: a bright sun over snow on the ground and a snowman",
+     "Tuesday: grey clouds all over the sky and dry ground",
+     "Wednesday: snow falling on white ground",
+     "Thursday: a tree bending and leaves blowing past"
+    ],
+    "chart": [
+     "Monday: sunny",
+     "Tuesday: cloudy",
+     "Wednesday: snowy",
+     "Thursday: windy"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   },
+   "missScene": {
+    "windows": [
+     "Monday: a bright sun over snow on the ground and a snowman",
+     "Tuesday: grey clouds all over the sky and dry ground",
+     "Wednesday: snow falling on white ground",
+     "Thursday: a tree bending and leaves blowing past"
+    ],
+    "chart": [
+     "Monday: snowy",
+     "Tuesday: cloudy",
+     "Wednesday: snowy",
+     "Thursday: windy"
+    ],
+    "symbols": [
+     "sunny",
+     "cloudy",
+     "rainy",
+     "snowy",
+     "windy"
+    ]
+   }
+  }
+ ]
+}
