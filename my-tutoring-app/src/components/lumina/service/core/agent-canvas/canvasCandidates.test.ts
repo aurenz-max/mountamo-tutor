@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { PRESCHOOL_LESSON, canvasPool, canvasesMatchedFor, findCanvas, gradeBelow, gradesFor, isPreschoolLesson, practiceCandidates, preschoolRun, type CanvasOffer } from './canvasCandidates';
 import { CANVAS_LIBRARY } from './library';
 import { CANVAS_PILOT } from './library/pilot';
-import awaitingJudge from './library/awaitingJudge.json';
+import awaitingJudge from './awaitingJudge.json';
 import { UNIVERSAL_CATALOG, applyCanvasPicks, withCanvasOffers } from '../../manifest/generate-manifest';
 import { flattenManifestToLayout } from '../../manifest/flattenManifest';
 import type { ExhibitManifest } from '../../../types';
