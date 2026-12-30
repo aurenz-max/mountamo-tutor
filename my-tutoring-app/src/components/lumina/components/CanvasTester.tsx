@@ -10,7 +10,7 @@
  * primitive on the teaching workspace, with the evaluation it submits), then the run: what the agent planned, every
  * time it ran the canvas with what it did and saw, what the blind reader sent back, and the program.
  */
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { getPrimitive } from '../config/primitiveRegistry';
 import { EvaluationProvider, useEvaluationContext, type PrimitiveEvaluationResult } from '../evaluation';
 import { LuminaAIProvider } from '@/contexts/LuminaAIContext';
@@ -20,6 +20,8 @@ import type { CanvasData, PlayRecord } from '../service/agent-kit/canvas/canvasA
 import type { PlayStep } from '../service/agent-kit/canvas/stage';
 import type { KitEvent } from '../service/agent-kit/trace';
 import { EventLine, RunProgress, readKitStream } from './KitRunProgress';
+import { CanvasFrame } from '../service/agent-kit/canvas/CanvasFrame';
+import { canvasPage } from '../primitives/visual-primitives/core/agent-canvas/agentCanvasWorkspace';
 import { pretendVoice } from '../service/agent-kit/canvas/canvasVoice';
 
 const GRADES = ['K', '1', '2', '3', '4', '5', '6', '7', '8'];
@@ -37,7 +39,7 @@ const SHOT_WORDS: Record<ShotKind, string> = { rest: 'Start', miss: 'A wrong att
 interface SavedRun {
   name: string; title: string; topic: string; grade: string; objective: string;
   /** `spec`: several problems on one program, each played both ways by canvas-check. `run`: one authored run. */
-  kind: 'spec' | 'run'; library: boolean; modified: number; costUsd?: number; seconds?: number;
+  kind: 'spec' | 'run'; library: boolean; /** Null: it came with the app and was never checked on this machine, so there are no screenshots. */ modified: number | null; costUsd?: number; seconds?: number;
   problems: Array<{ ask: string; goal: string; shots: ShotKind[] }>;
 }
 interface Frame { problem: number; kind: ShotKind; label: string }
@@ -57,7 +59,7 @@ const stepWords = (s: PlayStep) => s.do === 'wait' ? `wait ${s.ms ?? 300}ms` : s
   : s.do === 'click' ? `click ${s.target}` : `drag ${s.target} ${s.to ? `to ${s.to}` : `by (${s.dx ?? 0}, ${s.dy ?? 0})`}`;
 const goalWords = (g: boolean | null) => (g === null ? 'not reported' : g ? 'met' : 'not met');
 const shotUrl = (run: SavedRun, f: { problem: number; kind: ShotKind }) =>
-  `/api/lumina/canvas?shot=${encodeURIComponent(run.name)}&problem=${f.problem}&kind=${f.kind}&v=${Math.round(run.modified)}`;
+  `/api/lumina/canvas?shot=${encodeURIComponent(run.name)}&problem=${f.problem}&kind=${f.kind}&v=${Math.round(run.modified ?? 0)}`;
 /** A play's screenshot: inline for an authored run; for a checked spec, the file canvas-check wrote (named by its `kept` label). */
 const playSrc = (p: PlayRecord, savedAs?: string): string | undefined => {
   if (p.png) return `data:image/png;base64,${p.png}`;
@@ -86,6 +88,39 @@ const RunTags: React.FC<{ run: SavedRun }> = ({ run }) => (
   </>
 );
 
+/** The canvas's own first screen, drawn small, for one with no screenshot. It loads when its card nears the window and unloads when it leaves. */
+const LiveFirstScreen: React.FC<{ name: string }> = ({ name }) => {
+  const box = useRef<HTMLDivElement>(null);
+  const [near, setNear] = useState(false);
+  const [page, setPage] = useState<{ html: string; title: string } | 'none' | null>(null);
+  const [scale, setScale] = useState(0.5);
+  useEffect(() => {
+    if (!box.current) return;
+    setScale(box.current.clientWidth / LIVE_WIDTH);
+    const seen = new IntersectionObserver(([e]) => setNear(e.isIntersecting), { rootMargin: '200px' });
+    seen.observe(box.current);
+    return () => seen.disconnect();
+  }, []);
+  useEffect(() => {
+    if (!near || page) return;
+    const stop = new AbortController();
+    fetch(`/api/lumina/canvas?name=${encodeURIComponent(name)}`, { signal: stop.signal }).then(r => r.json()).then((d: Loaded) => {
+      const first = d.lesson?.challenges[0];
+      setPage(first ? { html: canvasPage(first, d.lesson!.page), title: d.title } : 'none');
+    }).catch(() => { if (!stop.signal.aborted) setPage('none'); });
+    return () => stop.abort();
+  }, [near, page, name]);
+  return (
+    <div ref={box} data-live-first-screen={name} aria-hidden="true" className="pointer-events-none absolute inset-0 overflow-hidden">
+      {page === 'none' ? <div className="flex h-full items-center justify-center text-xs text-slate-500">No picture</div>
+        : near && page ? <div style={{ width: LIVE_WIDTH, transform: `scale(${scale})`, transformOrigin: '0 0' }}><CanvasFrame html={page.html} title={page.title} locked /></div>
+        : <div className="flex h-full items-center justify-center text-xs text-slate-500">Loading…</div>}
+    </div>
+  );
+};
+/** The width a canvas is made at. */
+const LIVE_WIDTH = 744;
+
 /** One saved canvas in the gallery. Hovering (or focusing) steps through its frames; the dots pick one. */
 const CanvasCard: React.FC<{ run: SavedRun; onOpen: () => void }> = ({ run, onOpen }) => {
   const frames = useMemo(() => cardFrames(run), [run]);
@@ -106,7 +141,7 @@ const CanvasCard: React.FC<{ run: SavedRun; onOpen: () => void }> = ({ run, onOp
       className="group relative overflow-hidden rounded-2xl border border-white/10 bg-slate-900/50 transition duration-200 hover:-translate-y-0.5 hover:border-cyan-400/50 hover:shadow-[0_12px_40px_-12px_rgba(34,211,238,0.35)]">
       <button type="button" onClick={onOpen} aria-label={`Open ${run.title}`} className="block w-full text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-cyan-400">
         <div className="relative aspect-[3/2] overflow-hidden bg-[#0f172a]">
-          {!frames.length && <div className="flex h-full items-center justify-center text-xs text-slate-500">No screenshot saved</div>}
+          {!frames.length && <LiveFirstScreen name={run.name} />}
           {/* Only the first frame loads until the card is hovered. */}
           {frames.map((f, i) => (i === 0 || active) && (
             // eslint-disable-next-line @next/next/no-img-element
@@ -121,7 +156,7 @@ const CanvasCard: React.FC<{ run: SavedRun; onOpen: () => void }> = ({ run, onOp
         <div className="space-y-2 p-3">
           <div className="flex items-baseline justify-between gap-2">
             <h3 className="truncate text-sm font-semibold text-slate-100">{run.title}</h3>
-            <span className="shrink-0 text-[10px] text-slate-500">{agoWords(run.modified)}</span>
+            <span className="shrink-0 text-[10px] text-slate-500">{run.modified === null ? 'With the app' : agoWords(run.modified)}</span>
           </div>
           <p className="line-clamp-2 min-h-[2.5em] text-xs leading-snug text-slate-400">{ask}</p>
           <div className="flex flex-wrap gap-1"><RunTags run={run} /></div>
@@ -155,13 +190,14 @@ const Gallery: React.FC<{ runs: SavedRun[]; loaded: boolean; filter: Filter; set
           {tabs.map(t => (
             <button key={t.id} type="button" role="tab" aria-selected={filter === t.id} onClick={() => setFilter(t.id)}
               className={`rounded-full px-3 py-1.5 transition ${filter === t.id ? 'bg-cyan-600/40 text-cyan-50' : 'text-slate-400 hover:text-slate-200'}`}>
-              {t.label} <span className="text-slate-500">{t.count}</span>
+              {t.label} <span className="text-slate-500">{loaded ? t.count : '…'}</span>
             </button>
           ))}
         </div>
         <input value={search} onChange={e => setSearch(e.target.value)} placeholder="Search title, topic, objective" aria-label="Search saved canvases"
           className="min-w-[200px] flex-1 rounded-full border border-white/10 bg-slate-900/50 px-4 py-2 text-xs text-white placeholder:text-slate-500" />
       </div>
+      {!loaded && <div role="status" className="rounded-2xl border border-dashed border-slate-700 p-12 text-center text-sm text-slate-400">Loading the canvases…</div>}
       {loaded && !shown.length && (
         <div className="rounded-2xl border border-dashed border-slate-700 p-12 text-center text-sm text-slate-500">
           {runs.length ? 'No saved canvas matches.' : 'No canvas saved yet. Author one on the left.'}
