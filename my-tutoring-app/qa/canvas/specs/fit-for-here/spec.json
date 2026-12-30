@@ -246,10 +246,7 @@
     }
   ],
   "serves": {
-    "grades": [
-      "1",
-      "2"
-    ],
+    "grades": ["K", "1", "2"],
     "subject": "SCIENCE",
     "action": [
       "build",

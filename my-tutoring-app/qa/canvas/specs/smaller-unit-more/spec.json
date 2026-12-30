@@ -412,9 +412,7 @@
     }
   ],
   "serves": {
-    "grades": [
-      "2"
-    ],
+    "grades": ["K", "2"],
     "subject": "MATHEMATICS",
     "action": [
       "measure",

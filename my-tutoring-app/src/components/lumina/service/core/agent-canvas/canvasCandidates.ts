@@ -189,6 +189,53 @@ export function canvasesMatchedFor(text: string, gradeLevel?: string | null, gra
   return hit && Date.now() - hit.at <= MATCHED_FOR_MS ? hit.entries : null;
 }
 
+/**
+ * For canvases made for a younger child, one stricter question per objective: does working it do this objective's own
+ * act at this level? A younger child's canvas passes when the act is the same (a balance that shows which is heavier is
+ * the kindergarten weight skill), and fails when it is an easier skill on the same topic (counting to 10 for counting to
+ * 100). Returns the ids to keep per objective, or null when the call fails or runs out of time (then every one is kept).
+ */
+export async function gradeBelowCheck(asks: Array<{ text: string; grade: string; canvases: CanvasLibraryEntry[] }>): Promise<Array<Set<string>> | null> {
+  const schema: Schema = {
+    type: Type.OBJECT,
+    properties: {
+      verdicts: {
+        type: Type.ARRAY,
+        items: {
+          type: Type.OBJECT,
+          properties: {
+            objective: { type: Type.INTEGER, description: 'The objective number.' },
+            canvas: { type: Type.STRING, description: 'The canvas id exactly as listed.' },
+            same: { type: Type.BOOLEAN, description: "True when working the canvas is doing the objective's own act at the objective's level." },
+          },
+          required: ['objective', 'canvas', 'same'],
+        },
+      },
+    },
+    required: ['verdicts'],
+  };
+  const listed = asks.map((a, i) => a.canvases.length ? `Objective ${i + 1} (grade ${a.grade}): ${a.text}\nCanvases made for a younger child:\n${a.canvases.map(canvasLine).join('\n')}` : '').filter(Boolean).join('\n\n');
+  const prompt = `Each objective below has canvases made for a younger child. For each canvas, answer whether working through it is doing the objective's own act at the objective's level.
+- Same: the child does what the objective asks, and the numbers, words or things are within what the objective names. Being made for a younger child is not a reason to say no: a balance where the child finds the heavier thing does "compare weights using a balance".
+- Not the same: an easier or earlier skill on the same topic (counting to 10 for "count to 100", adding within 3 for "add fluently within 10"), a skill that only shares a topic or a word (word order for "use pronouns"), or a part of the act that leaves out what the objective is about (counting things for "count around a clock face").
+
+${listed}`;
+  try {
+    const call = ai.models.generateContent({ model: 'fast', contents: prompt, config: { responseMimeType: 'application/json', responseSchema: schema } });
+    const response = await Promise.race([call, new Promise<null>(r => setTimeout(() => r(null), TIMEOUT_MS))]);
+    if (!response) { console.warn('[canvasCandidates] grade-below check timed out; keeping its canvases'); return null; }
+    const parsed = JSON.parse(response.text ?? '{}') as { verdicts?: Array<{ objective?: number; canvas?: string; same?: boolean }> };
+    // A canvas the answer leaves out is kept: only a plain "not the same" takes one away.
+    const keep = asks.map(a => new Set(a.canvases.map(c => c.id)));
+    for (const v of parsed.verdicts ?? []) if (v.same === false && v.canvas) keep[(v.objective ?? 0) - 1]?.delete(v.canvas);
+    console.log(`[canvasCandidates] grade-below check kept ${asks.map((a, i) => a.canvases.filter(c => keep[i].has(c.id)).map(c => c.id).join(',') || '-').join('; ')}`);
+    return keep;
+  } catch (e) {
+    console.warn('[canvasCandidates] grade-below check failed; keeping its canvases:', e instanceof Error ? e.message : e);
+    return null;
+  }
+}
+
 /** Canvases one matching call reads. The pool is split and matched in parallel, so a bigger library adds no wait. */
 const CHUNK = 60;
 
@@ -223,7 +270,7 @@ export async function practiceCandidates(ask: {
   const run = !!ask.several && isPreschoolLesson(ask.gradeLevel, ask.objectives) && union.some(p => isPreschoolCanvas(p.entry));
   const asks = run
     ? `A lesson for a preschool child (age 4) is being planned as a few short hands-on canvases in a row. The canvases marked grade PK are made for this child. For each objective, list up to ${PER_OBJECTIVE_PRESCHOOL} grade PK canvases, easiest first, whose activity practises the objective's skill or an easier first step of that skill. One on the same topic that practises an unrelated skill is not a match for an objective: list it under "topic" instead, with every other grade PK canvas about the lesson's topic (the same things, place or story), closest first. A canvas that shares neither the skill nor the topic goes nowhere. Only when no grade PK canvas fits an objective, list the grade K canvases that practise exactly its skill; answer an empty list when there are none.`
-    : "A lesson is being planned. For each objective, list the hands-on canvases whose activity practises that objective's skill: working through it must be doing what the objective asks, at this level. One on the same topic that practises a different skill is not a match. A canvas made for the grade below the objective's matches only when it practises exactly the objective's skill, not an easier one. Most objectives match none; answer an empty list for those.";
+    : "A lesson is being planned. For each objective, list the hands-on canvases whose activity practises that objective's skill: working through it must be doing what the objective asks, at this level. One on the same topic that practises a different skill is not a match, and neither is one that does only a part of the act and leaves out what the objective is about (counting frogs is not counting around a clock face; ordering word cards is not using pronouns). A canvas made for the grade below the objective's matches only when it practises exactly the objective's skill, not an easier one. Most objectives match none; answer an empty list for those.";
 
   // No enum on the ids: a grade band's pool (about 200 canvases) made the schema too branchy to serve (400
   // INVALID_ARGUMENT, so every elementary-band lesson got no canvas; 2026-12-09). Ids outside the pool are dropped below.
@@ -290,10 +337,22 @@ Canvases:\n${chunk.map(p => canvasLine(p.entry)).join('\n')}`;
       });
     }
   }
+  const lists = objectives.map((_, i) => {
+    const list = Array.from(named[i].values()).sort((a, b) => a.tier - b.tier || a.rank - b.rank || Number(a.p.pilot) - Number(b.p.pilot));
+    return list.some(n => n.tier < 2) ? list.filter(n => n.tier < 2) : list;
+  });
+  // A canvas from the grade below is asked about once more, on its own: the wide screening let easier canvases through
+  // (counting to 10 for "count to 100", 12-30 sample review). Only these few canvases are asked, so it adds one short
+  // call, and only when a lesson has nothing at its grade. It never hides more than it was asked about: no answer in time
+  // keeps them all.
+  const lower = lists.map(list => list.filter(n => n.tier === 2));
+  if (lower.some(l => l.length)) {
+    const keep = await gradeBelowCheck(objectives.map((o, i) => ({ text: o.text, grade: o.grade ?? at[i]?.join(', ') ?? '', canvases: lower[i].map(n => n.p.entry) })));
+    if (keep) lists.forEach((list, i) => { lists[i] = list.filter(n => n.tier !== 2 || keep[i].has(n.p.entry.id)); });
+  }
   const offers = new Map<string, CanvasOffer>();
   objectives.forEach((o, i) => {
-    let list = Array.from(named[i].values()).sort((a, b) => a.tier - b.tier || a.rank - b.rank || Number(a.p.pilot) - Number(b.p.pilot));
-    if (list.some(n => n.tier < 2)) list = list.filter(n => n.tier < 2);
+    const list = lists[i];
     // Preschool: K canvases only for an objective no PK canvas matched.
     const pk = at[i]?.[0] === 'PK' ? list.filter(n => isPreschoolCanvas(n.p.entry)) : [];
     for (const { p } of (pk.length ? pk : list).slice(0, run && pk.length ? PER_OBJECTIVE_PRESCHOOL : PER_OBJECTIVE)) {

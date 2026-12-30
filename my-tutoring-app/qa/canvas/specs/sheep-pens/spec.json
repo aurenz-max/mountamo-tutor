@@ -8,9 +8,7 @@
   },
   "program": "program.tsx",
   "serves": {
-    "grades": [
-      "1"
-    ],
+    "grades": ["K", "1"],
     "subject": "MATHEMATICS",
     "action": [
       "sort",
