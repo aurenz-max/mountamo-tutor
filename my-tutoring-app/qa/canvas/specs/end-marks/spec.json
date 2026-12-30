@@ -9,10 +9,7 @@
   "from": "qa/canvas/hopper/entries/fundamentals-literacy.json entry end-marks, written by Claude Code (no model call), LITERACY_ROADMAP LR-16",
   "program": "program.tsx",
   "serves": {
-    "grades": [
-      "1",
-      "2"
-    ],
+    "grades": ["K", "1", "2"],
     "subject": "LANGUAGE_ARTS",
     "action": [
       "choose"
