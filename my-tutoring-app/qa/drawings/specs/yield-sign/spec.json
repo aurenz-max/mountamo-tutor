@@ -1,0 +1,21 @@
+{
+ "id": "yield-sign",
+ "words": [
+  "yield sign",
+  "give way sign"
+ ],
+ "emoji": [],
+ "kind": "sign",
+ "subject": "a red and white yield sign, a triangle that points down",
+ "about": "Three equal sides with one corner at the bottom. It tells drivers to let others go first.",
+ "shows": [
+  "road safety",
+  "triangle",
+  "signs and symbols"
+ ],
+ "lesson": {
+  "category": "place",
+  "clue": "it tells drivers to let others go first",
+  "stand_in": "🔻"
+ }
+}

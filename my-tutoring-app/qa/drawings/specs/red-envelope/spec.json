@@ -1,0 +1,24 @@
+{
+ "id": "red-envelope",
+ "words": [
+  "red envelope",
+  "lucky money envelope",
+  "lucky envelope"
+ ],
+ "emoji": [
+  "🧧"
+ ],
+ "kind": "object",
+ "subject": "a red envelope with a gold circle",
+ "about": "Families who keep Lunar New Year give children money in one, for good luck.",
+ "shows": [
+  "celebrations",
+  "Lunar New Year",
+  "culture"
+ ],
+ "lesson": {
+  "category": "celebration",
+  "clue": "it is red, and it holds lucky money at Lunar New Year",
+  "stand_in": "🧧"
+ }
+}

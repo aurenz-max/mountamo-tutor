@@ -1,0 +1,24 @@
+{
+ "id": "fire-helmet",
+ "words": [
+  "fire helmet",
+  "firefighter helmet",
+  "fireman hat",
+  "firefighter hat"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a red firefighter helmet with a gold shield on the front",
+ "about": "A hard hat that keeps a firefighter's head safe from heat and falling things.",
+ "shows": [
+  "community helpers",
+  "firefighter",
+  "fire safety",
+  "clothes"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "it keeps a firefighter's head safe",
+  "stand_in": "🚒"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "crown",
+ "words": [
+  "crown",
+  "king's crown"
+ ],
+ "emoji": [
+  "👑"
+ ],
+ "kind": "object",
+ "subject": "a gold crown with red and blue jewels",
+ "about": "A king or a queen wears one.",
+ "shows": [
+  "fairy tales",
+  "letter C",
+  "leaders",
+  "long ago"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "a king or a queen wears it",
+  "stand_in": "👑"
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "id": "yurt",
+ "words": [
+  "yurt",
+  "ger",
+  "round tent house"
+ ],
+ "emoji": [],
+ "kind": "building",
+ "subject": "a round white felt home with a wooden door",
+ "about": "People on wide, windy grasslands can take it down and move it.",
+ "shows": [
+  "homes",
+  "grassland",
+  "windy places",
+  "climate",
+  "circle"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "it is a round house you can fold up and move",
+  "stand_in": "⛺"
+ }
+}

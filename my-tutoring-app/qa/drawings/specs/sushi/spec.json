@@ -1,0 +1,22 @@
+{
+ "id": "sushi",
+ "words": [
+  "sushi"
+ ],
+ "emoji": [
+  "🍣"
+ ],
+ "kind": "food",
+ "subject": "three pieces of sushi on a wooden board",
+ "about": "Rice with fish or vegetables. It comes from Japan.",
+ "shows": [
+  "food",
+  "Japan",
+  "culture"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "it is rice with fish or vegetables rolled up",
+  "stand_in": "🍣"
+ }
+}

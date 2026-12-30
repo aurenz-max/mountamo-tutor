@@ -1,0 +1,22 @@
+{
+ "id": "cracked-egg",
+ "words": [
+  "cracked egg",
+  "broken egg",
+  "egg shell"
+ ],
+ "emoji": [],
+ "kind": "food",
+ "subject": "an egg cracked open with its yolk running out",
+ "about": "Once an egg is cracked, it can't go back together.",
+ "shows": [
+  "food",
+  "change",
+  "cooking"
+ ],
+ "lesson": {
+  "category": "food",
+  "clue": "its shell broke and the yellow yolk came out",
+  "stand_in": "🥚"
+ }
+}

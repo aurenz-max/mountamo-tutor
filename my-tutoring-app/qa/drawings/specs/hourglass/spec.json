@@ -1,0 +1,27 @@
+{
+ "id": "hourglass",
+ "words": [
+  "hourglass",
+  "sand timer",
+  "egg timer"
+ ],
+ "emoji": [
+  "⏳",
+  "⌛"
+ ],
+ "kind": "object",
+ "subject": "a wooden hourglass with sand running through it",
+ "about": "Sand runs from the top to the bottom, and then the time is up.",
+ "shows": [
+  "time",
+  "measuring",
+  "long ago"
+ ],
+ "moves": "its sand runs down",
+ "calm": true,
+ "lesson": {
+  "category": "thing",
+  "clue": "sand runs through it to show how long",
+  "stand_in": "⏳"
+ }
+}

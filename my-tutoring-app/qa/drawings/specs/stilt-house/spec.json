@@ -1,0 +1,22 @@
+{
+ "id": "stilt-house",
+ "words": [
+  "stilt house",
+  "house on stilts"
+ ],
+ "emoji": [],
+ "kind": "building",
+ "subject": "a wooden house on tall legs above the water",
+ "about": "Its long legs keep it dry when the water rises.",
+ "shows": [
+  "homes",
+  "water",
+  "rainy places",
+  "climate"
+ ],
+ "lesson": {
+  "category": "places",
+  "clue": "its long legs keep it above the water",
+  "stand_in": "🛖"
+ }
+}

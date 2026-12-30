@@ -1,0 +1,23 @@
+{
+ "id": "police-hat",
+ "words": [
+  "police hat",
+  "police cap",
+  "officer hat"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a dark blue police hat with a shiny visor and a gold badge",
+ "about": "A police officer wears it, so people know who can help.",
+ "shows": [
+  "community helpers",
+  "police officer",
+  "clothes",
+  "safety"
+ ],
+ "lesson": {
+  "category": "clothes",
+  "clue": "an officer who keeps us safe wears it",
+  "stand_in": "🚓"
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "id": "calendar",
+ "words": [
+  "calendar"
+ ],
+ "emoji": [
+  "📅"
+ ],
+ "kind": "object",
+ "subject": "a wall calendar with one day circled in red",
+ "about": "It shows the days of a month in rows of seven.",
+ "shows": [
+  "time",
+  "days and months",
+  "numbers",
+  "classroom"
+ ],
+ "lesson": {
+  "category": "school",
+  "clue": "it shows the days of the month",
+  "stand_in": "📅"
+ }
+}

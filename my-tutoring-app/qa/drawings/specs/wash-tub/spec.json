@@ -1,0 +1,23 @@
+{
+ "id": "wash-tub",
+ "words": [
+  "wash tub",
+  "washtub",
+  "washboard"
+ ],
+ "emoji": [],
+ "kind": "object",
+ "subject": "a metal tub of soapy water with a washboard",
+ "about": "Long ago, people rubbed clothes on the bumpy board to wash them by hand.",
+ "shows": [
+  "long ago",
+  "then and now",
+  "home",
+  "chores"
+ ],
+ "lesson": {
+  "category": "home",
+  "clue": "long ago, people washed clothes in it by hand",
+  "stand_in": "🧺"
+ }
+}

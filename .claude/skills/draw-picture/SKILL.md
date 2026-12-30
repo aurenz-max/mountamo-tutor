@@ -49,6 +49,9 @@ then `node scripts/place-art.mjs`. Never put an outlined flat shape beside a dra
 7. **Have it named blind.** `python scripts/check_drawings.py` shows the drawing to a model that is not told the word. A wrong
    name means redraw. One stage of an animal's life (`specs/froglet`) has `"kind": "life stage"`, and the model is told only that it sees a stage. Main's backend tests need every drawing to have its name confirmed: run
    `pytest tests/test_picture_choice.py` from `backend/`, because the pre-push gates leave it out. Its "look at" remarks are hints: it is often wrong about parts, so check each against the real thing.
+   **Free way (Chris, 2026-12-30: draw natively, spend no API compute):** in a Claude Code session, copy the `-small.png` previews to a
+   folder under numbers instead of ids, and have a fresh subagent that sees only that folder name each one. Write its name into `named`
+   in `index.json` when it is right, then redraw and ask a new subagent when it is wrong.
 8. **See it small.** On a card it is about 200 px wide. It has to read at once for a 3-year-old.
 
 ## The kit
