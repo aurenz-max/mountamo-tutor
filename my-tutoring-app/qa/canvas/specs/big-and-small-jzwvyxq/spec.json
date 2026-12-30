@@ -1,0 +1,3894 @@
+{
+  "id": "big-and-small-jzwvyxq",
+  "title": "Big and Small: J Z W V Y X Q",
+  "request": {
+    "topic": "Letter formation: j, z, w, v, y, x and q",
+    "grade": "kindergarten",
+    "objective": "Form the big and small letters j, z, w, v, y, x and q with the right strokes from the right starting place."
+  },
+  "from": "k-audit 2026-12-30, night build (LANGUAGE_ARTS-U1759978911500-uis7sy0k2-1760800643043-wbpkouvg5-1760800776650-y2fm5tl6a)",
+  "program": "../../programs/trace-big-and-small.tsx",
+  "polish": [
+    "One new idea: the big and the small letter are both made from their own starting place.",
+    "The big letter and its small one come together; numbers show the stroke order at first.",
+    "The last problem has faint letters. Writing with no lines to follow stays with the native activity."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "build"
+    ],
+    "mechanism": "stroke order and direction from the start dot",
+    "summary": "The child traces the big and the small form of j, z, w, v, y, x and q, stroke by stroke from the green dot, which is learning to form these uppercase and lowercase letters."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Big and Small",
+        "letters": [
+          "V",
+          "v",
+          "X",
+          "x"
+        ],
+        "guide": "full",
+        "numbers": true
+      },
+      "ask": "Trace the big letter, then its small one. Start on the green dot.",
+      "goal": "V, v, X, x are each traced from their start dots, stroke by stroke.",
+      "missIs": "Stops before the last stroke is done.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Big and Small",
+        "letters": [
+          "W",
+          "w",
+          "Z",
+          "z"
+        ],
+        "guide": "full",
+        "numbers": true
+      },
+      "ask": "Zig and zag! Trace the big one, then the small one.",
+      "goal": "W, w, Z, z are each traced from their start dots, stroke by stroke.",
+      "missIs": "Stops before the last stroke is done.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-13"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-14"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-15"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-16"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-17"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-18"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-19"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-20"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-21"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-22"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-23"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-24"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-13"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-14"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-15"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-16"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-17"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-18"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-19"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-20"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-21"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-22"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-23"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-24"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Big and Small",
+        "letters": [
+          "Y",
+          "y",
+          "J",
+          "j",
+          "Q",
+          "q"
+        ],
+        "guide": "full",
+        "numbers": false
+      },
+      "ask": "Some small ones hang below the line. Trace each big one and its small one.",
+      "goal": "Y, y, J, j, Q, q are each traced from their start dots, stroke by stroke.",
+      "missIs": "Stops before the last stroke is done.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Big and Small",
+        "letters": [
+          "Q",
+          "Y",
+          "W",
+          "j",
+          "z",
+          "v",
+          "x"
+        ],
+        "guide": "faint",
+        "numbers": false
+      },
+      "ask": "The letters are faint now. Trace each one from the green dot.",
+      "goal": "Q, Y, W, j, z, v, x are each traced from their start dots, stroke by stroke.",
+      "missIs": "Stops before the last stroke is done.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-13"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-14"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-15"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-16"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-17"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-18"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-19"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-20"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-21"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-22"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-23"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-24"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-13"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-14"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-15"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-16"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-17"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-18"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-19"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-20"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-21"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-22"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-23"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-24"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-8"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-9"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-10"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-11"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-1-12"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-1"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-2"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-3"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-4"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-5"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-6"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-7"
+        },
+        {
+          "do": "drag",
+          "target": "#bug",
+          "to": "#way-2-8"
+        }
+      ]
+    }
+  ]
+}

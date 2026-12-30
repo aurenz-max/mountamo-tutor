@@ -1,0 +1,513 @@
+{
+  "id": "where-does-it-belong",
+  "title": "Where Does It Belong?",
+  "request": {
+    "topic": "Things and their places",
+    "grade": "kindergarten",
+    "objective": "Match objects to the places where they are usually found."
+  },
+  "from": "k-audit 2026-12-30, night build (LA005-03-D)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: ask where people use it.",
+    "Two rooms, three rooms, then places outside the home.",
+    "No thing would be at home in two of the places shown."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "things belong in places where they are used",
+    "summary": "The child puts each thing (clothes, a soup pot, soap, a cow) in the place where it is usually found, which is matching objects to their typical locations."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Where Does It Belong?",
+        "places": [
+          {
+            "id": "bed",
+            "label": "Bedroom",
+            "say": "the bedroom",
+            "bg": "room",
+            "pics": [
+              [
+                "🛏️",
+                0,
+                46,
+                76
+              ]
+            ]
+          },
+          {
+            "id": "kitchen",
+            "label": "Kitchen",
+            "say": "the kitchen",
+            "bg": "room",
+            "pics": [
+              [
+                "🍳",
+                0,
+                46,
+                66
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "blanket",
+            "say": "clothes to put on",
+            "pics": [
+              [
+                "👕",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "bed"
+          },
+          {
+            "id": "pot",
+            "say": "a soup pot",
+            "pics": [
+              [
+                "🍲",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "kitchen"
+          },
+          {
+            "id": "bear",
+            "say": "a bear to sleep with",
+            "pics": [
+              [
+                "🧸",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "bed"
+          },
+          {
+            "id": "fridge",
+            "say": "a bowl and spoon",
+            "pics": [
+              [
+                "🥣",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "kitchen"
+          }
+        ]
+      },
+      "ask": "Bedroom or kitchen? Put each thing where people use it.",
+      "goal": "Clothes and the bear: bedroom; pot and bowl: kitchen.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#blanket",
+          "to": "#in-bed"
+        },
+        {
+          "do": "drag",
+          "target": "#pot",
+          "to": "#in-kitchen"
+        },
+        {
+          "do": "drag",
+          "target": "#bear",
+          "to": "#in-bed"
+        },
+        {
+          "do": "drag",
+          "target": "#fridge",
+          "to": "#in-kitchen"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#blanket",
+          "to": "#in-bed"
+        },
+        {
+          "do": "drag",
+          "target": "#pot",
+          "to": "#in-kitchen"
+        },
+        {
+          "do": "drag",
+          "target": "#bear",
+          "to": "#in-kitchen"
+        },
+        {
+          "do": "drag",
+          "target": "#fridge",
+          "to": "#in-kitchen"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Where Does It Belong?",
+        "places": [
+          {
+            "id": "bath",
+            "label": "Bathroom",
+            "say": "the bathroom",
+            "bg": "room",
+            "pics": [
+              [
+                "🛁",
+                0,
+                46,
+                72
+              ]
+            ]
+          },
+          {
+            "id": "library",
+            "label": "Library",
+            "say": "the library",
+            "bg": "room",
+            "pics": [
+              [
+                "📚",
+                0,
+                46,
+                66
+              ]
+            ]
+          },
+          {
+            "id": "farm",
+            "label": "Farm",
+            "say": "the farm",
+            "bg": "field",
+            "pics": [
+              [
+                "🚜",
+                0,
+                46,
+                72
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "soap",
+            "say": "soap",
+            "pics": [
+              [
+                "🧼",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "bath"
+          },
+          {
+            "id": "cow",
+            "say": "a cow",
+            "pics": [
+              [
+                "🐄",
+                52,
+                46,
+                60
+              ]
+            ],
+            "fits": "farm"
+          },
+          {
+            "id": "book",
+            "say": "a book to borrow",
+            "pics": [
+              [
+                "📖",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "library"
+          },
+          {
+            "id": "brush",
+            "say": "a toothbrush",
+            "pics": [
+              [
+                "🪥",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "bath"
+          },
+          {
+            "id": "hay",
+            "say": "a pig",
+            "pics": [
+              [
+                "🐖",
+                52,
+                46,
+                58
+              ]
+            ],
+            "fits": "farm"
+          }
+        ]
+      },
+      "ask": "Three places now. Where would you find each thing?",
+      "goal": "Soap and toothbrush: bathroom; cow and pig: farm; book: library.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#soap",
+          "to": "#in-bath"
+        },
+        {
+          "do": "drag",
+          "target": "#cow",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#book",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#brush",
+          "to": "#in-bath"
+        },
+        {
+          "do": "drag",
+          "target": "#hay",
+          "to": "#in-farm"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#soap",
+          "to": "#in-bath"
+        },
+        {
+          "do": "drag",
+          "target": "#cow",
+          "to": "#in-farm"
+        },
+        {
+          "do": "drag",
+          "target": "#book",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#brush",
+          "to": "#in-library"
+        },
+        {
+          "do": "drag",
+          "target": "#hay",
+          "to": "#in-farm"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Where Does It Belong?",
+        "places": [
+          {
+            "id": "beach",
+            "label": "Beach",
+            "say": "the beach",
+            "pics": [
+              [
+                "🏖️",
+                0,
+                46,
+                80
+              ]
+            ]
+          },
+          {
+            "id": "school",
+            "label": "School",
+            "say": "school",
+            "bg": "grass",
+            "pics": [
+              [
+                "🏫",
+                0,
+                44,
+                80
+              ]
+            ]
+          },
+          {
+            "id": "garden",
+            "label": "Garden",
+            "say": "the garden",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌷",
+                -28,
+                48,
+                52
+              ],
+              [
+                "🌻",
+                28,
+                44,
+                56
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "shell",
+            "say": "a seashell",
+            "pics": [
+              [
+                "🐚",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "beach"
+          },
+          {
+            "id": "bag",
+            "say": "a school bag",
+            "pics": [
+              [
+                "🎒",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "school"
+          },
+          {
+            "id": "crab",
+            "say": "a crab",
+            "pics": [
+              [
+                "🦀",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "beach"
+          },
+          {
+            "id": "carrot",
+            "say": "a carrot growing",
+            "pics": [
+              [
+                "🥕",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "garden"
+          },
+          {
+            "id": "pencil",
+            "say": "pencils to write with",
+            "pics": [
+              [
+                "✏️",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "school"
+          }
+        ]
+      },
+      "ask": "A beach, a school and a garden. Where does each thing belong?",
+      "goal": "Shell and crab: beach; bag and pencils: school; carrot: garden.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#shell",
+          "to": "#in-beach"
+        },
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#crab",
+          "to": "#in-beach"
+        },
+        {
+          "do": "drag",
+          "target": "#carrot",
+          "to": "#in-garden"
+        },
+        {
+          "do": "drag",
+          "target": "#pencil",
+          "to": "#in-school"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#shell",
+          "to": "#in-beach"
+        },
+        {
+          "do": "drag",
+          "target": "#bag",
+          "to": "#in-school"
+        },
+        {
+          "do": "drag",
+          "target": "#crab",
+          "to": "#in-beach"
+        },
+        {
+          "do": "drag",
+          "target": "#carrot",
+          "to": "#in-beach"
+        },
+        {
+          "do": "drag",
+          "target": "#pencil",
+          "to": "#in-school"
+        }
+      ]
+    }
+  ]
+}
