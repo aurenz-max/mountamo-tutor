@@ -12,7 +12,8 @@
   "One idea: energy comes to us as light, heat or sound. On the dark bench a lamp lights the room, a toaster melts the ice beside it, a drum can be heard.",
   "A campfire and a candle give two kinds, so either box is right for them; the goal knows every kind a thing gives.",
   "The child tests, sees what really happens, and sorts by what they saw. The bench is honest for every thing: nothing says whether a box is right.",
-  "A tap says a thing's name or a box's name; every box has a picture of what it means."
+  "A tap says a thing's name or a box's name; every box has a picture of what it means.",
+  "12-30 judge: a lamp and a bulb get hot and a hot spring bubbles, so they are gone; a campfire counts as sound too; ice is on the bench only when heat is one of the boxes."
  ],
  "serves": {
   "grades": [
@@ -129,12 +130,12 @@
     "things": [
      "toaster",
      "trumpet",
-     "bulb",
+     "traffic",
      "tea"
     ]
    },
    "ask": "Watch the ice too. Which ones give heat, light or sound?",
-   "goal": "Toaster and hot tea give heat, light bulb gives light, trumpet gives sound.",
+   "goal": "Toaster and hot tea give heat, traffic light gives light, trumpet gives sound.",
    "proof": [
     {
      "do": "drag",
@@ -158,7 +159,7 @@
     },
     {
      "do": "drag",
-     "target": "#bulb",
+     "target": "#traffic",
      "to": "#light"
     },
     {
@@ -194,7 +195,7 @@
     },
     {
      "do": "drag",
-     "target": "#bulb",
+     "target": "#traffic",
      "to": "#light"
     },
     {
@@ -224,7 +225,7 @@
     ]
    },
    "ask": "Which of these can warm your hands, and which can you hear?",
-   "goal": "Campfire and candle give heat, guitar and radio give sound.",
+   "goal": "Campfire at heat or sound (it crackles), candle at heat, guitar and radio at sound.",
    "proof": [
     {
      "do": "drag",
@@ -310,12 +311,12 @@
     ],
     "things": [
      "flashlight",
-     "spring",
+     "soup",
      "drum",
      "toaster",
-     "lamp"
+     "traffic"
     ],
-    "say": "spring",
+    "say": "soup",
     "wrong": [
      {
       "says": "light",
@@ -323,8 +324,8 @@
      }
     ]
    },
-   "ask": "What does a hot spring give: light, heat or sound? Then sort them all.",
-   "goal": "Flashlight and lamp light, hot spring and toaster heat, drum sound.",
+   "ask": "What does hot soup give: light, heat or sound? Then sort them all.",
+   "goal": "Flashlight and traffic light give light, hot soup and toaster heat, drum sound.",
    "proof": [
     {
      "do": "drag",
@@ -333,7 +334,7 @@
     },
     {
      "do": "drag",
-     "target": "#spring",
+     "target": "#soup",
      "to": "#heat"
     },
     {
@@ -348,7 +349,7 @@
     },
     {
      "do": "drag",
-     "target": "#lamp",
+     "target": "#traffic",
      "to": "#light"
     },
     {
@@ -364,7 +365,7 @@
     },
     {
      "do": "drag",
-     "target": "#spring",
+     "target": "#soup",
      "to": "#light"
     },
     {
@@ -379,7 +380,7 @@
     },
     {
      "do": "drag",
-     "target": "#lamp",
+     "target": "#traffic",
      "to": "#light"
     },
     {

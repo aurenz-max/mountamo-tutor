@@ -25,9 +25,9 @@ function Display({ params, lumina }) {
     hear: ['hear the bell', 'bell', 'ears'], see: ['look at the book', 'open-book', 'eyes'], smell: ['smell the flower', 'rose', 'nose'], eat: ['eat the apple', 'apple', 'mouth'],
     hold: ['hold the cup', 'cup', 'hand'], kick: ['kick the ball', 'soccer-ball', 'foot leg'], hug: ['hug the teddy', 'teddy-bear', 'arm hand'], pedal: ['pedal the bike', 'bike', 'leg foot knee'], shoe: ['walk in the shoe', 'shoe', 'foot leg'], draw: ['draw with a crayon', 'crayon', 'hand'], think: ['think about the puzzle', 'puzzle', 'head'],
     nhead: ['head', null, 'head'], narm: ['arm', null, 'arm'], nknee: ['knee', null, 'knee'], nfoot: ['foot', null, 'foot'], nhand: ['hand', null, 'hand'],
-    nroots: ['roots', null, 'roots'], nstem: ['stem', null, 'stem'], nleaves: ['leaves', null, 'leaves'], nflower: ['flower', null, 'flower'], nseeds: ['seeds', null, 'seeds'], straw: ['carry the water up, like a straw', 'cup', 'stem'], baby: ['grow into a new plant', 'seedling', 'seeds'],
-    spotmouse: ['find a tiny mouse far away', 'mouse', 'eyes'], grab: ['grab a fish', 'fish', 'feet claws'], fly: ['fly up to the nest', 'nest', 'wings'],
-    drink: ['drink the water', 'water-drop', 'trunk bill roots'], swim: ['push through the water', 'wave', 'duck.feet'], fox: ['know that a fox is coming', 'fox', 'ears'], hop: ['hop away fast', 'footprints', 'rabbit.legs'], carrot: ['smell out a carrot', 'carrot', 'nose'],
+    nroots: ['roots', null, 'roots'], nstem: ['stem', null, 'stem'], nleaves: ['leaves', null, 'leaves'], nflower: ['flower', null, 'flower'], nseeds: ['seeds', null, 'seeds'], tall: ['hold the flower up high', 'sunflower', 'stem'], baby: ['grow into a new sunflower', 'seedling', 'seeds'],
+    spotmouse: ['find a tiny mouse far away', 'mouse', 'eyes'], grab: ['grab a fish', 'fish', 'feet claws'], catch: ['grab a mouse', 'mouse', 'feet claws'], fly: ['fly up to the clouds', 'cloud', 'wings'],
+    drink: ['drink the water', 'water-drop', 'trunk bill roots'], swim: ['push through the water', 'wave', 'duck.feet'], fox: ['hear the fox coming', 'fox', 'ears'], hop: ['hop over the log', 'log', 'rabbit.legs'], carrot: ['smell out a carrot', 'carrot', 'nose'],
     treetop: ['reach the leaves at the top', 'tree', 'neck'], dark: ['see in the dark night', 'moon', 'eyes'], light: ['catch the sunlight', 'sun', 'leaves'], bee: ['call a bee to visit', 'bee', 'flower'],
   };
   const figs = (Array.isArray(params.figures) ? params.figures : []).filter(f => FIGURES[f]).slice(0, 2), figures = figs.length ? figs : ['face'];
@@ -43,7 +43,7 @@ function Display({ params, lumina }) {
   const svgRef = useRef(null);
   const ZONES = Object.fromEntries(parts.map(p => { const g = geo(p); return [p.replace('.', '-'), { x: g.x - R, y: g.y - R, w: R * 2, h: R * 2 }]; }));
   const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 26, onDrop: (j, z) => { if (z) { jobs.forEach(o => { if (o !== j && dnd.at[o] === z && jobs.length <= parts.length) dnd.move(o, null); }); playSound('pop', { loud: 0.35 }); } } });
-  useEffect(() => { if (dnd.picked) lumina.say(JOBS[dnd.picked][0]); }, [dnd.picked]);
+  useEffect(() => { if (dnd.lifted) lumina.say(JOBS[dnd.lifted][0]); }, [dnd.lifted]);
   const at = j => (dnd.dragging && dnd.held === j ? null : (dnd.at[j] || '').replace('-', '.') || null);
   const now = jobs.map(at).join();
   useEffect(() => {
@@ -62,7 +62,8 @@ function Display({ params, lumina }) {
   const ground = (f, i) => {
     const pl = FIGURES[f].place, x = i * PW;
     if (pl === 'room') return <g><rect x={x} width={PW} height={FH} fill="#3b3a78" /><circle cx={x + PW / 2} cy="196" r="160" fill="#5b5bb0" opacity="0.5" /></g>;
-    if (pl === 'soil') return <g><rect x={x} width={PW} height={FH} fill="#2578c0" /><rect x={x} y="232" width={PW} height={FH - 232} fill="#5b3a22" /><rect x={x} y="226" width={PW} height="14" fill="#3f9a4f" /><g stroke="#f3d9b1" strokeWidth="5" fill="none" strokeLinecap="round">{[-1, 1].map(s => <g key={s}><path d={`M ${x + PW / 2} 236 q ${s * 4} 40 ${s * 34} 62`} /><path d={`M ${x + PW / 2 + s * 10} 268 q ${s * 34} 6 ${s * 50} 24`} strokeWidth="3.5" /></g>)}<path d={`M ${x + PW / 2} 236 v 76`} /></g>{[0.14, 0.3, 0.72, 0.9].map((u, k) => <ellipse key={u} cx={x + PW * u} cy={270 + (k % 3) * 24} rx="9" ry="6" fill="#94714f" />)}</g>;
+    if (pl === 'soil') return <g><rect x={x} width={PW} height={FH} fill="#2578c0" /><rect x={x} y="232" width={PW} height={FH - 232} fill="#5b3a22" /><rect x={x} y="226" width={PW} height="14" fill="#3f9a4f" />{f === 'tree' ? <g stroke="#b9804a" strokeWidth="13" fill="none" strokeLinecap="round">{[-1, 1].map(s => <g key={s}><path d={`M ${x + PW / 2 + s * 6} 236 q ${s * 10} 34 ${s * 66} 54`} /><path d={`M ${x + PW / 2 + s * 20} 262 q ${s * 50} 4 ${s * 92} 14`} strokeWidth="7" /><path d={`M ${x + PW / 2 + s * 40} 280 q ${s * 12} 20 ${s * 14} 44`} strokeWidth="6" /></g>)}<path d={`M ${x + PW / 2} 236 q -6 40 4 92`} /></g>
+      : <g stroke="#f3d9b1" strokeWidth="5" fill="none" strokeLinecap="round">{[-1, 1].map(s => <g key={s}><path d={`M ${x + PW / 2} 236 q ${s * 4} 40 ${s * 34} 62`} /><path d={`M ${x + PW / 2 + s * 10} 268 q ${s * 34} 6 ${s * 50} 24`} strokeWidth="3.5" /></g>)}<path d={`M ${x + PW / 2} 236 v 76`} /></g>}{[0.14, 0.3, 0.72, 0.9].map((u, k) => <ellipse key={u} cx={x + PW * u} cy={270 + (k % 3) * 24} rx="9" ry="6" fill="#94714f" />)}</g>;
     return <g><rect x={x} width={PW} height={FH} fill={pl === 'forest' ? '#1b2f5e' : '#2578c0'} /><path d={`M ${x} 236 Q ${x + PW * 0.4} 196 ${x + PW} 230 V ${FH} H ${x} Z`} fill="#256b45" /><path d={`M ${x} 268 Q ${x + PW / 2} 254 ${x + PW} 268 V ${FH} H ${x} Z`} fill="#3f9a4f" /><rect x={x} y="250" width={PW} height={FH - 250} fill={Art.fill.shade} opacity="0.35" /></g>;
   };
   const gap = Math.min(124, (W - 40) / jobs.length);

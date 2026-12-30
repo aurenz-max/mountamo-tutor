@@ -10,7 +10,8 @@
  "program": "../../programs/weather-tools.tsx",
  "polish": [
   "One idea: a tool shows one thing about the weather, and we write down what it shows. Rain gauge, then the thermometer beside it, then the wind sock, then all three on a new day.",
-  "The card starts empty, and the child sees only their own mark on it."
+  "The card starts empty, and the child sees only their own mark on it.",
+  "12-30 judge: each mark of the card thermometer meets the middle of its word; the ask no longer names the wind sock before asking what tells about wind."
  ],
  "serves": {
   "grades": [
@@ -98,7 +99,7 @@
   },
   {
    "params": {
-    "title": "Wind Sock",
+    "title": "Which Tool?",
     "tools": [
      "wind",
      "temp"
@@ -109,7 +110,7 @@
      "about": "wind",
      "choices": [
       "thermometer",
-      "wind sock"
+      "sock on the pole"
      ]
     },
     "wrong": [
@@ -119,7 +120,7 @@
      }
     ]
    },
-   "ask": "Which tells you about wind, the thermometer or the wind sock? Write down both.",
+   "ask": "Which tells you about wind: the thermometer or the sock on the pole? Write down both.",
    "goal": "Strong wind, and warm.",
    "proof": [
     {
@@ -162,7 +163,7 @@
     "rain": 0,
     "temp": 4
    },
-   "ask": "It is a new day. Read all three tools and fill in the card.",
+   "ask": "A new day! Read the wind sock, the rain gauge and the thermometer. Fill in the card.",
    "goal": "No wind, no rain, hot.",
    "proof": [
     {

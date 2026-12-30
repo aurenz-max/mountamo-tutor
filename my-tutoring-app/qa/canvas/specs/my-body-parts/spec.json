@@ -11,7 +11,8 @@
  "polish": [
   "One idea: each part of the body has a name and a job. Names first, then the four parts of the face, then arms, hands, legs and feet, then all together.",
   "A tap says a picture's job or a part's name, so nothing has to be read.",
-  "More than one part may be right: a hug takes arms or hands, a kick takes a foot or a leg."
+  "More than one part may be right: a hug takes arms or hands, a kick takes a foot or a leg.",
+  "12-30 judge: a dragged sticker says its name; the spare arm place is gone from the last problem."
  ],
  "serves": {
   "grades": [
@@ -263,7 +264,6 @@
     "parts": [
      "body.hand",
      "body.leg",
-     "body.arm",
      "face.ears",
      "face.nose",
      "face.eyes"
@@ -313,7 +313,7 @@
     {
      "do": "drag",
      "target": "#draw",
-     "to": "#body-arm"
+     "to": "#body-hand"
     },
     {
      "do": "drag",

@@ -11,7 +11,8 @@
  "polish": [
   "One idea: living things can be grouped by what they eat; the last problem groups the same kinds of animals by home.",
   "The food groups are plates of real food. The words herbivore, carnivore and omnivore are said in the asks, one each, after the child has the idea.",
-  "The bear, the pig and the hen eat both, which a child who only knows 'bears are fierce' puts with the meat eaters."
+  "The bear, the pig and the hen eat both, which a child who only knows 'bears are fierce' puts with the meat eaters.",
+  "12-30 judge: deer live in grassland too, so both are right. The three new words are split over two problems."
  ],
  "serves": {
   "grades": [
@@ -39,7 +40,7 @@
      "wolf"
     ]
    },
-   "ask": "Which animals eat plants, and which eat meat?",
+   "ask": "Herbivores eat plants. Carnivores eat meat. Sort the animals.",
    "goal": "Rabbit and cow at plants, lion and wolf at meat.",
    "proof": [
     {
@@ -195,12 +196,11 @@
      "elephant",
      "eagle",
      "hen",
-     "snake",
-     "giraffe"
+     "snake"
     ]
    },
-   "ask": "Omnivores eat both plants and meat. Herbivores eat plants. Carnivores eat meat. Sort the animals.",
-   "goal": "Pig and hen at both, elephant and giraffe at plants, eagle and snake at meat.",
+   "ask": "An omnivore eats both plants and meat. Which ones are omnivores? Sort them all.",
+   "goal": "Pig and hen at both, elephant at plants, eagle and snake at meat.",
    "proof": [
     {
      "do": "drag",
@@ -226,11 +226,6 @@
      "do": "drag",
      "target": "#snake",
      "to": "#meat"
-    },
-    {
-     "do": "drag",
-     "target": "#giraffe",
-     "to": "#plants"
     },
     {
      "do": "wait",
@@ -264,11 +259,6 @@
      "to": "#meat"
     },
     {
-     "do": "drag",
-     "target": "#giraffe",
-     "to": "#plants"
-    },
-    {
      "do": "wait",
      "ms": 600
     }
@@ -291,7 +281,7 @@
     ]
    },
    "ask": "Now sort by home. Who lives in the forest, the grassland or the ocean?",
-   "goal": "Whale and octopus in the ocean, deer and squirrel in the forest, zebra in the grassland.",
+   "goal": "Whale and octopus in the ocean, squirrel in the forest, zebra in the grassland, deer in the forest or the grassland.",
    "proof": [
     {
      "do": "drag",

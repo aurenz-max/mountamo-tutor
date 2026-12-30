@@ -10,7 +10,8 @@
  "program": "../../programs/clean-up.tsx",
  "polish": [
   "One idea: getting clean takes steps, and each does its own job. Half the hand wash is done first, then the whole wash, then teeth, then a wash with things that do not belong.",
-  "The world is honest: soap needs water, germs only come off with scrubbing and a rinse, and a towel dries."
+  "The world is honest: soap needs water, germs only come off with scrubbing and a rinse, and a towel dries.",
+  "12-30 judge: soap can go on before the water and shows on dry hands; mud is drawn; the brush has no paste on it until paste is used; the question has one true answer; the rinse is a glass of water."
  ],
  "serves": {
   "grades": [
@@ -84,7 +85,7 @@
     ]
    },
    "ask": "These hands played in mud. Wash them, from start to end.",
-   "goal": "Water, soap, scrub, water, towel.",
+   "goal": "Water and soap in either order, scrub, water, towel.",
    "proof": [
     {
      "do": "drag",
@@ -151,11 +152,11 @@
     "wrong": [
      {
       "says": "water",
-      "because": "washes the toothpaste off before it has worked"
+      "because": "thinks water alone takes the germs off"
      }
     ]
    },
-   "ask": "After the toothpaste, what comes next: brush or water? Get the teeth clean.",
+   "ask": "What rubs the germs off your teeth: water or a brush? Get the teeth clean.",
    "goal": "Toothpaste, brush, water.",
    "proof": [
     {
@@ -210,7 +211,7 @@
     ]
    },
    "ask": "Time for lunch! Get these hands clean. You will not need everything.",
-   "goal": "Water, soap, scrub, water, towel.",
+   "goal": "Water and soap in either order, scrub, water, towel.",
    "proof": [
     {
      "do": "drag",

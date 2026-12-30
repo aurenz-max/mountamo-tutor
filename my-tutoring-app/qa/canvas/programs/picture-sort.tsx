@@ -18,7 +18,7 @@ function Display({ params, lumina }) {
     bird: ['🐦', 'bird', 'feathers fly walk'], owl: ['🦉', 'owl', 'feathers fly meat forest'], duck: ['🦆', 'duck', 'feathers fly swim walk'], hen: ['🐔', 'hen', 'feathers walk both'],
     penguin: ['🐧', 'penguin', 'feathers swim walk'], eagle: ['🦅', 'eagle', 'feathers fly meat'], parrot: ['🦜', 'parrot', 'feathers fly'],
     fish: ['🐟', 'fish', 'scales swim'], snake: ['🐍', 'snake', 'scales walk meat'], lizard: ['🦎', 'lizard', 'scales walk'], crocodile: ['🐊', 'crocodile', 'scales swim walk meat'],
-    whale: ['🐋', 'whale', 'swim ocean'], butterfly: ['🦋', 'butterfly', 'fly'], bee: ['🐝', 'bee', 'fly'], giraffe: ['🦒', 'giraffe', 'fur walk plants grass'], deer: ['🦌', 'deer', 'fur walk plants forest'],
+    whale: ['🐋', 'whale', 'swim ocean'], butterfly: ['🦋', 'butterfly', 'fly'], bee: ['🐝', 'bee', 'fly'], giraffe: ['🦒', 'giraffe', 'fur walk plants grass'], deer: ['🦌', 'deer', 'fur walk plants forest grass'],
     wolf: ['🐺', 'wolf', 'fur walk meat'], pig: ['🐖', 'pig', 'walk both'], elephant: ['🐘', 'elephant', 'walk plants grass'], octopus: ['🐙', 'octopus', 'swim ocean'], goat: ['🐐', 'goat', 'fur walk plants'],
     // space or Earth
     sun: ['☀️', 'sun', 'space'], moon: ['🌙', 'moon', 'space'], star: ['⭐', 'star', 'space'], saturn: ['🪐', 'planet with rings', 'space'],
@@ -30,13 +30,13 @@ function Display({ params, lumina }) {
     hammer: ['🔨', 'hammer', 'build'], wrench: ['🔧', 'wrench', 'build'], 
     computer: ['💻', 'computer', 'digital'], phone: ['📱', 'phone', 'digital'], camera: ['📷', 'camera', 'digital'], mouse: ['🖱️', 'computer mouse', 'digital'],
     // what a thing is made of
-    log: ['🪵', 'log', 'wood'], pencil: ['✏️', 'pencil', 'wood'], chair: ['🪑', 'chair', 'wood'], door: ['🚪', 'door', 'wood'], ladder: ['🪜', 'ladder', 'wood'],
-    spoon: ['🥄', 'spoon', 'metal'], key: ['🔑', 'key', 'metal'], can: ['🥫', 'can', 'metal'], nut: ['🔩', 'bolt', 'metal'], clip: ['📎', 'paper clip', 'metal'],
+    log: ['🪵', 'log', 'wood'], pencil: ['✏️', 'pencil', 'wood'], chair: ['🪑', 'chair', 'wood'], ladder: ['🪜', 'ladder', 'wood'],
+    spoon: ['🥄', 'spoon', 'metal'], key: ['🔑', 'key', 'metal'], can: ['🥫', 'can', 'metal'], wrench2: ['🔧', 'wrench', 'metal'], clip: ['📎', 'paper clip', 'metal'],
     sock: ['🧦', 'sock', 'cloth'], shirt: ['👕', 'shirt', 'cloth'], scarf: ['🧣', 'scarf', 'cloth'], jeans: ['👖', 'jeans', 'cloth'], dress: ['👗', 'dress', 'cloth'],
-    bucket: ['🪣', 'bucket', 'plastic'], bottle: ['🧴', 'lotion bottle', 'plastic'], brush: ['🪥', 'toothbrush', 'plastic'], pen: ['🖊️', 'pen', 'plastic'],
+    frisbee: [':frisbee', 'frisbee', 'plastic'], table: [':picnic-table', 'picnic table', 'wood'], bottle: ['🧴', 'lotion bottle', 'plastic'], brush: ['🪥', 'toothbrush', 'plastic'], pen: ['🖊️', 'pen', 'plastic'],
     // seasons
     sled: ['🛷', 'sled', 'winter'], snowman: ['⛄', 'snowman', 'winter'], glove: ['🧤', 'warm glove', 'winter'], swimsuit: ['🩱', 'swimsuit', 'summer'], icecream: ['🍦', 'ice cream', 'summer'], sunglasses: ['🕶️', 'sunglasses', 'summer'],
-    pumpkin: ['🎃', 'pumpkin', 'fall'], leaves: ['🍂', 'falling leaves', 'fall'], acorn: ['🌰', 'acorn', 'fall'], seedling: ['🌱', 'new little plant', 'spring'], blossom: ['🌸', 'blossom', 'spring'], nest: ['🪺', 'nest with eggs', 'spring'], sunflower: ['🌻', 'tall sunflower', 'summer'], chick: ['🐤', 'baby chick', 'spring'],
+    pumpkin: ['🎃', 'pumpkin', 'fall'], leaves: ['🍂', 'orange leaves', 'fall'], acorn: ['🌰', 'acorn', 'fall'], seedling: ['🌱', 'new little plant', 'spring'], blossom: ['🌸', 'blossom', 'spring'], nest: ['🪺', 'nest with eggs', 'spring'], sunflower: ['🌻', 'tall sunflower', 'summer'], chick: ['🐤', 'baby chick', 'spring'],
     ...OWN(params.moreThings, 3),
   };
   const ownPlaces = OWN(params.morePlaces, 3), PLACES = {
@@ -61,7 +61,7 @@ function Display({ params, lumina }) {
   const svgRef = useRef(null);
   const [landed, setLanded] = useState({ who: null, n: 0 });
   const dnd = useDragDrop({ svgRef, zones: ZONES, reach: 14, onDrop: (t, z) => { setLanded(l => ({ who: t, n: l.n + 1 })); if (z) playSound(z === 'swim' ? 'splash' : 'pop', { loud: 0.4 }); } });
-  useEffect(() => { if (dnd.picked) lumina.say(THINGS[dnd.picked][1]); }, [dnd.picked]);
+  useEffect(() => { if (dnd.lifted) lumina.say(THINGS[dnd.lifted][1]); }, [dnd.lifted]);
 
   const at = t => (dnd.dragging && dnd.held === t ? null : dnd.at[t] || null);
   const now = things.map(at).join();
@@ -84,7 +84,7 @@ function Display({ params, lumina }) {
     scales: (w, h) => <g><rect width={w} height={h} fill="#0d4a3a" />{grid(w, h, 34, 17, (x, y, k) => <g key={k}><path d={`M ${x - 17} ${y - 24} V ${y - 6} Q ${x - 15} ${y + 12} ${x} ${y + 18} Q ${x + 15} ${y + 12} ${x + 17} ${y - 6} V ${y - 24} Z`} fill={['#1f9d78', '#198364', '#2bb58c'][k % 3]} stroke="#a7f3d0" strokeWidth="1.5" /><path d={`M ${x - 9} ${y} q 3 8 8 11`} stroke="#d9fff0" strokeOpacity="0.8" strokeWidth="2" fill="none" strokeLinecap="round" /></g>).reverse()}</g>,
     wood: (w, h) => <g><rect width={w} height={h} fill="#8f5524" />{[0, 1, 2].map(r => <g key={r}><rect y={r * h / 3} width={w} height={h / 3 - 3} fill={['#a86a30', '#96592a', '#b27638'][r]} stroke="#f0b574" strokeOpacity="0.6" />{[0.25, 0.5, 0.75].map(f => <path key={f} d={`M 4 ${(r + f) * h / 3} q ${w * 0.25} ${-7 + r * 5} ${w * 0.5} 0 t ${w * 0.47} 0`} stroke="#5f3413" strokeOpacity="0.75" strokeWidth="2" fill="none" />)}<ellipse cx={w * (0.25 + r * 0.24)} cy={(r + 0.5) * h / 3} rx="11" ry="6" fill="#6b3d17" stroke="#4e270b" strokeWidth="2" /></g>)}</g>,
     metal: (w, h) => <g><rect width={w} height={h} fill="#8fa1ba" /><rect width={w} height={h} fill={Art.fill.metal} />{[0.2, 0.45, 0.7].map(f => <path key={f} d={`M ${w * f} 0 L ${w * f - 40} ${h}`} stroke="#fff" strokeOpacity="0.65" strokeWidth={f === 0.45 ? 16 : 7} />)}{[[12, 12], [w - 12, 12], [12, h - 12], [w - 12, h - 12]].map(([x, y]) => <g key={x + '-' + y}><circle cx={x} cy={y} r="6" fill="#64748b" stroke="#f1f5f9" strokeWidth="1.5" /><circle cx={x - 2} cy={y - 2} r="1.8" fill="#fff" /></g>)}</g>,
-    plastic: (w, h) => <g><rect width={w} height={h} fill="#9d174d" />{grid(w, h, 44, 38, (x, y, k) => <g key={k}><circle cx={x + 10} cy={y + 16} r="15" fill="#ec4899" stroke="#fbcfe8" strokeWidth="1.6" /><ellipse cx={x + 5} cy={y + 10} rx="6" ry="3.6" fill="#fff" opacity="0.85" transform={`rotate(-30 ${x + 5} ${y + 10})`} /></g>)}</g>,
+    plastic: (w, h) => <g><rect width={w} height={h} fill="#14244a" />{[0, 1].map(row => { const n = w < 180 ? 2 : 3, bw = (w - 8) / n - 8; return Array.from({ length: n }, (_, c) => { const x = 8 + c * (bw + 8), y = 18 + row * 52, k = ['#ef4444', '#2f7fd0', '#facc15'][(row * 2 + c) % 3]; return <g key={row + '-' + c}>{[0.2, 0.5, 0.8].map(f => <rect key={f} x={x + bw * f - 7} y={y - 9} width="14" height="12" rx="3" fill={k} stroke="#fff" strokeOpacity="0.55" strokeWidth="1.5" />)}<rect x={x} y={y} width={bw} height="34" rx="4" fill={k} stroke="#fff" strokeOpacity="0.55" strokeWidth="1.5" /><rect x={x + 6} y={y + 5} width={bw * 0.55} height="6" rx="3" fill="#fff" opacity="0.75" /></g>; }); })}</g>,
     cloth: (w, h) => <g><rect width={w} height={h} fill="#4338ca" />{grid(w, h, 14, 14, (x, y, k) => <path key={k} d={k % 2 ? `M ${x - 6} ${y} h 12` : `M ${x} ${y - 6} v 12`} stroke={k % 2 ? '#a5b4fc' : '#818cf8'} strokeWidth="5" strokeLinecap="round" />)}<path d={`M 0 9 H ${w}`} stroke="#fef3c7" strokeWidth="2.5" strokeDasharray="9 6" /></g>,
   };
   const pic = (e, x, y, s) => (e[0] === ':' ? <Drawn thing={e.slice(1)} x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">🧱</Drawn> : <Drawn x={x} y={y} fontSize={s} textAnchor="middle" dominantBaseline="middle">{e}</Drawn>);
