@@ -117,7 +117,7 @@
         "open": 1,
         "turn": 7
       },
-      "ask": "All done cutting. Put the scissors in the cup the safe way.",
+      "ask": "All done cutting. Move the scissors into the cup the safe way.",
       "goal": "Shut, blades down, in the cup.",
       "proof": [
         {
