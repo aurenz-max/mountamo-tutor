@@ -35,7 +35,7 @@
         ],
         "look": true
       },
-      "ask": "From far away they look the same. Which is really small, middle and big?",
+      "ask": "Here they are all drawn the same size. Which is really small, middle and big?",
       "goal": "Moon, Earth, Sun.",
       "proof": [
         {
@@ -132,25 +132,30 @@
           "beach",
           "pea",
           "marble"
+        ],
+        "names": [
+          "earth",
+          "sun",
+          "moon"
         ]
       },
-      "ask": "Now use balls. Put out the one for the Moon, then Earth, then the Sun.",
-      "goal": "Seed, marble, giant ball.",
+      "ask": "Now use balls. Which ball can be the Sun, which the Moon, and which the Earth?",
+      "goal": "The giant ball is the Sun, the seed is the Moon, the marble is the Earth.",
       "proof": [
         {
           "do": "drag",
-          "target": "#pea",
-          "to": "#stand1"
-        },
-        {
-          "do": "drag",
-          "target": "#marble",
+          "target": "#beach",
           "to": "#stand2"
         },
         {
           "do": "drag",
-          "target": "#beach",
+          "target": "#pea",
           "to": "#stand3"
+        },
+        {
+          "do": "drag",
+          "target": "#marble",
+          "to": "#stand1"
         },
         {
           "do": "wait",
@@ -165,13 +170,13 @@
         },
         {
           "do": "drag",
-          "target": "#marble",
-          "to": "#stand2"
+          "target": "#pea",
+          "to": "#stand3"
         },
         {
           "do": "drag",
-          "target": "#pea",
-          "to": "#stand3"
+          "target": "#marble",
+          "to": "#stand2"
         },
         {
           "do": "wait",

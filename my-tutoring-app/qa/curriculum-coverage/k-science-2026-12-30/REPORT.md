@@ -99,6 +99,8 @@ subject needs a spec and no change to the program.
 | SCI004-02-E | Demonstrate fundamental digital device skills (mouse control, keyboard basics, educational programs) | digital-skills-sim teaches it | digital-skills-sim (K-1) has click, drag, type. pop-the-bubbles, cookie-for-bear, frog-keys (PK) each do one skill. |
 | SCI004-02-F | Compare traditional and modern versions of common tools, explaining key differences | how-it-changed, partly | how-it-changed (K social studies) orders tools from long ago to now; explaining the differences is spoken. |
 
-## Not checked
+## How far this was checked
 
-CHECKS
+What was done: every problem of all 48 canvases passed `canvas-check` (played right and wrong); all 48 went through the browser probes (tap everything, random play, touch targets), which found 7 canvases to fix, now fixed and probed again; the author read every screen. A blind player (it never saw the answers) and a judge, run by the overnight canvas thread, went through the first ten: nine had something to fix, such as a true answer that was refused, and all are fixed. The other 38 are still with the judge.
+
+What was not done: no child has played these, no live tutor has run one, and the production canvas finder has not been run to see whether lessons offer them. "Teaches" is the author's judgment by the audit's rule.

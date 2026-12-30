@@ -23,7 +23,7 @@ function Display({ params, lumina }) {
   useEffect(() => { if (dnd.picked) lumina.say(STUFF[dnd.picked][0]); }, [dnd.picked]);
   const bowl = dnd.inZone('bowl').filter(j => !(dnd.dragging && dnd.held === j)), out = bowl.length === 2 ? make(bowl[0], bowl[1]) : null, now = bowl.join() + stirred;
   useEffect(() => {
-    lumina.goal(!!out && (out[0] === job || (job === 'apart' && out[0] === 'sunk')));
+    lumina.goal(!!out && stirred > 0 && (out[0] === job || (job === 'apart' && out[0] === 'sunk')));
     lumina.scene({ inTheBowl: bowl.map(j => STUFF[j][0]), stirred: stirred > 0, ...(stirred && out ? { whatItTurnedInto: out[1] } : {}), jarsOnTheShelf: jars.filter(j => !bowl.includes(j)).map(j => STUFF[j][0]) });
   }, [now]);
   useEffect(() => { const q = params.say; if (!q || !Array.isArray(q.pair) || !Array.isArray(q.choices)) return; const r = make(q.pair[0], q.pair[1])[0]; lumina.answer(['apart', 'sunk', 'loose'].includes(r) ? 'stay apart' : 'mix', Array.isArray(params.wrong) ? params.wrong : [], q.choices); }, []);

@@ -136,7 +136,7 @@
      "saturn",
      "sun",
      "flower",
-     "rock"
+     "house"
     ]
    },
    "ask": "Sort these. Which are space things and which are Earth things?",
@@ -164,7 +164,7 @@
     },
     {
      "do": "drag",
-     "target": "#rock",
+     "target": "#house",
      "to": "#earth"
     },
     {
@@ -195,7 +195,7 @@
     },
     {
      "do": "drag",
-     "target": "#rock",
+     "target": "#house",
      "to": "#earth"
     },
     {
@@ -213,7 +213,7 @@
      "the planet with rings is on the tray",
      "the sun is on the tray",
      "the flower is on the tray",
-     "the rock is on the tray"
+     "the house is on the tray"
     ]
    },
    "proofScene": {
@@ -226,7 +226,7 @@
      "the planet with rings is at space",
      "the sun is at space",
      "the flower is at Earth",
-     "the rock is at Earth"
+     "the house is at Earth"
     ]
    },
    "missScene": {
@@ -239,7 +239,7 @@
      "the planet with rings is at space",
      "the sun is at Earth",
      "the flower is at Earth",
-     "the rock is at Earth"
+     "the house is at Earth"
     ]
    }
   },

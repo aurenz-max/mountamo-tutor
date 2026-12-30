@@ -36,10 +36,11 @@
             "start": "water",
             "need": "steam"
           }
-        ]
+        ],
+        "any": true
       },
       "ask": "Both pots hold water. Make ice in one and steam in the other.",
-      "goal": "Left pot freezes, right pot boils.",
+      "goal": "One pot freezes and the other boils, either way round.",
       "proof": [
         {
           "do": "click",
@@ -57,7 +58,7 @@
       "miss": [
         {
           "do": "click",
-          "target": "#boil-1"
+          "target": "#freeze-1"
         },
         {
           "do": "click",
@@ -79,7 +80,8 @@
           },
           {
             "start": "steam",
-            "need": "water"
+            "need": "water",
+            "lid": true
           }
         ]
       },
@@ -116,11 +118,11 @@
     },
     {
       "params": {
-        "title": "Penguin and Fish",
+        "title": "Skate and Fish",
         "pots": [
           {
             "start": "water",
-            "need": "penguin"
+            "need": "skate"
           },
           {
             "start": "ice",
@@ -141,8 +143,8 @@
           }
         ]
       },
-      "ask": "If you boil water, do you get ice or steam? Now help the penguin and the fish.",
-      "goal": "Ice for the penguin, water for the fish.",
+      "ask": "If you boil water, do you get ice or steam? Now help the skater and the fish.",
+      "goal": "Ice for the skate, water for the fish.",
       "proof": [
         {
           "do": "click",
@@ -174,7 +176,7 @@
         "pots": [
           {
             "start": "steam",
-            "need": "skate"
+            "need": "igloo"
           },
           {
             "start": "ice",
@@ -187,7 +189,7 @@
         ]
       },
       "ask": "Three pots now. What does each one need: ice, water or steam?",
-      "goal": "Ice for the skate, steam for the train, water for the plant.",
+      "goal": "Ice for the igloo, steam for the train, water for the plant.",
       "proof": [
         {
           "do": "click",

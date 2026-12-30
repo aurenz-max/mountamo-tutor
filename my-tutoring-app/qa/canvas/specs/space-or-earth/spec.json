@@ -1,345 +1,345 @@
 {
- "id": "space-or-earth",
- "title": "Space or Earth?",
- "request": {
-  "topic": "Space objects and Earth objects",
-  "grade": "kindergarten",
-  "objective": "Sort pictures into space objects (sun, moon, stars, planets) and Earth objects."
- },
- "from": "k-audit 2026-12-30 batch 3, science (SCI003-03-A); written by Claude Code, no model call",
- "program": "../../programs/picture-sort.tsx",
- "polish": [
-  "One idea: some things are far away in space and some are here on Earth. The picture is one world, dark space above and Earth's ground and air below, so the child puts each thing where it really is.",
-  "Problem 3 brings in things that are up in the sky but still on Earth's side (a cloud, a kite, an airplane, a rainbow): up high is not the same as in space.",
-  "Sixteen things over four problems, so sorting nine of ten right can be seen."
- ],
- "serves": {
-  "grades": [
-   "K"
+  "id": "space-or-earth",
+  "title": "Space or Earth?",
+  "request": {
+    "topic": "Space objects and Earth objects",
+    "grade": "kindergarten",
+    "objective": "Sort pictures into space objects (sun, moon, stars, planets) and Earth objects."
+  },
+  "from": "k-audit 2026-12-30 batch 3, science (SCI003-03-A); written by Claude Code, no model call",
+  "program": "../../programs/picture-sort.tsx",
+  "polish": [
+    "One idea: some things are far away in space and some are here on Earth. The picture is one world, dark space above and Earth's ground and air below, so the child puts each thing where it really is.",
+    "Problem 3 brings in things that are up in the sky but still on Earth's side (a cloud, a kite, an airplane, a rainbow): up high is not the same as in space.",
+    "Sixteen things over four problems, so sorting nine of ten right can be seen."
   ],
-  "subject": "SCIENCE",
-  "action": [
-   "sort"
-  ],
-  "mechanism": "space is beyond Earth's sky",
-  "summary": "Put the sun, moon, stars and a ringed planet up in space and a tree, a house, a mountain, a cloud, a kite and an airplane on Earth, and say where a cloud belongs. Sorting space objects from Earth objects, with things that are high in the sky but not in space."
- },
- "problems": [
-  {
-   "params": {
-    "title": "Space or Earth",
-    "places": [
-     "space",
-     "earth"
+  "serves": {
+    "grades": [
+      "K"
     ],
-    "things": [
-     "moon",
-     "tree",
-     "star",
-     "house"
-    ]
-   },
-   "ask": "Which things are in space, and which are here on Earth?",
-   "goal": "Moon and star in space, tree and house on Earth.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#moon",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#tree",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#star",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#house",
-     "to": "#earth"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ],
-   "miss": [
-    {
-     "do": "drag",
-     "target": "#moon",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#tree",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#star",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#house",
-     "to": "#earth"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ]
+    "subject": "SCIENCE",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "space is beyond Earth's sky",
+    "summary": "Put the sun, moon, stars and a ringed planet up in space and a tree, a house, a mountain, a cloud, a kite and an airplane on Earth, and say where a cloud belongs. Sorting space objects from Earth objects, with things that are high in the sky but not in space."
   },
-  {
-   "params": {
-    "title": "Space or Earth",
-    "places": [
-     "space",
-     "earth"
-    ],
-    "things": [
-     "mountain",
-     "saturn",
-     "sun",
-     "flower",
-     "rock"
-    ]
-   },
-   "ask": "Sort these. Which are space things and which are Earth things?",
-   "goal": "Ringed planet and sun in space, the rest on Earth.",
-   "proof": [
+  "problems": [
     {
-     "do": "drag",
-     "target": "#mountain",
-     "to": "#earth"
+      "params": {
+        "title": "Space or Earth",
+        "places": [
+          "space",
+          "earth"
+        ],
+        "things": [
+          "moon",
+          "tree",
+          "star",
+          "house"
+        ]
+      },
+      "ask": "Which things are in space, and which are here on Earth?",
+      "goal": "Moon and star in space, tree and house on Earth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#earth"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#tree",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#earth"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
     },
     {
-     "do": "drag",
-     "target": "#saturn",
-     "to": "#space"
+      "params": {
+        "title": "Space or Earth",
+        "places": [
+          "space",
+          "earth"
+        ],
+        "things": [
+          "mountain",
+          "saturn",
+          "sun",
+          "flower",
+          "house"
+        ]
+      },
+      "ask": "Sort these. Which are space things and which are Earth things?",
+      "goal": "Ringed planet and sun in space, the rest on Earth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#mountain",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#saturn",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#flower",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#earth"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#mountain",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#saturn",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#flower",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#house",
+          "to": "#earth"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
     },
     {
-     "do": "drag",
-     "target": "#sun",
-     "to": "#space"
+      "params": {
+        "title": "Space or Earth",
+        "places": [
+          "space",
+          "earth"
+        ],
+        "things": [
+          "cloud",
+          "moon",
+          "kite",
+          "star"
+        ],
+        "say": "cloud",
+        "wrong": [
+          {
+            "says": "space",
+            "because": "thinks anything high in the sky is in space"
+          }
+        ]
+      },
+      "ask": "Is a cloud in space or on Earth? Then sort them all.",
+      "goal": "Cloud and kite with Earth, moon and star in space.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#space"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cloud",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#kite",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#space"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
     },
     {
-     "do": "drag",
-     "target": "#flower",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#rock",
-     "to": "#earth"
-    },
-    {
-     "do": "wait",
-     "ms": 600
+      "params": {
+        "title": "Space or Earth",
+        "places": [
+          "space",
+          "earth"
+        ],
+        "things": [
+          "jet",
+          "sun",
+          "rainbow",
+          "saturn",
+          "mountain",
+          "moon"
+        ]
+      },
+      "ask": "All of these can be up high. Which ones are really in space?",
+      "goal": "Sun, ringed planet and moon in space; airplane, rainbow and mountain on Earth.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#jet",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#rainbow",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#saturn",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#mountain",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#space"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#jet",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#sun",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#rainbow",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#saturn",
+          "to": "#space"
+        },
+        {
+          "do": "drag",
+          "target": "#mountain",
+          "to": "#earth"
+        },
+        {
+          "do": "drag",
+          "target": "#moon",
+          "to": "#space"
+        },
+        {
+          "do": "wait",
+          "ms": 600
+        }
+      ]
     }
-   ],
-   "miss": [
-    {
-     "do": "drag",
-     "target": "#mountain",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#saturn",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#sun",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#flower",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#rock",
-     "to": "#earth"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ]
-  },
-  {
-   "params": {
-    "title": "Space or Earth",
-    "places": [
-     "space",
-     "earth"
-    ],
-    "things": [
-     "cloud",
-     "moon",
-     "kite",
-     "star"
-    ],
-    "say": "cloud",
-    "wrong": [
-     {
-      "says": "space",
-      "because": "thinks anything high in the sky is in space"
-     }
-    ]
-   },
-   "ask": "Is a cloud in space or on Earth? Then sort them all.",
-   "goal": "Cloud and kite with Earth, moon and star in space.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#cloud",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#moon",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#kite",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#star",
-     "to": "#space"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ],
-   "miss": [
-    {
-     "do": "drag",
-     "target": "#cloud",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#moon",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#kite",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#star",
-     "to": "#space"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ]
-  },
-  {
-   "params": {
-    "title": "Space or Earth",
-    "places": [
-     "space",
-     "earth"
-    ],
-    "things": [
-     "jet",
-     "sun",
-     "rainbow",
-     "saturn",
-     "mountain",
-     "moon"
-    ]
-   },
-   "ask": "All of these can be up high. Which ones are really in space?",
-   "goal": "Sun, ringed planet and moon in space; airplane, rainbow and mountain on Earth.",
-   "proof": [
-    {
-     "do": "drag",
-     "target": "#jet",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#sun",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#rainbow",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#saturn",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#mountain",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#moon",
-     "to": "#space"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ],
-   "miss": [
-    {
-     "do": "drag",
-     "target": "#jet",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#sun",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#rainbow",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#saturn",
-     "to": "#space"
-    },
-    {
-     "do": "drag",
-     "target": "#mountain",
-     "to": "#earth"
-    },
-    {
-     "do": "drag",
-     "target": "#moon",
-     "to": "#space"
-    },
-    {
-     "do": "wait",
-     "ms": 600
-    }
-   ]
-  }
- ]
+  ]
 }
