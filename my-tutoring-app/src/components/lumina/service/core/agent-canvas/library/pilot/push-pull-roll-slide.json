@@ -1,0 +1,351 @@
+{
+ "id": "push-pull-roll-slide",
+ "title": "Push, Pull, Roll, Slide",
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "choose",
+   "experiment"
+  ],
+  "mechanism": "push moves it away, pull brings it near",
+  "summary": "Tap push or pull to get a wagon, a box or a ball to its flag, watch it go away from the person or come to them, and mark whether it rolled or slid. Identifying push, pull, roll and slide with everyday objects."
+ },
+ "request": {
+  "topic": "Pushes and pulls, and things that roll or slide",
+  "grade": "kindergarten",
+  "objective": "Choose a push or a pull to move a thing, and tell whether it rolled or slid."
+ },
+ "source": "// Push or pull (K science). One or two lanes. In each, a person stands beside a thing, and a flag stands on one side. A push moves\n// the thing away from the person; a pull brings it toward them. The child chooses push or pull to get each thing to its flag, and may\n// try as often as they like. Then, when marks are on, the child marks how it moved: it rolled, or it slid.\n// params.lanes: 1 or 2 of { thing, person, flag }: thing is a key of THINGS, person and flag are 'left' or 'right'. params.marks: true adds roll or slide.\n// params.title: the Panel's title. params.say: { choices } asks push or pull for the first lane, or rolls or slides; params.wrong: [{ says, because }].\nfunction Display({ params, lumina }) {\n  const THINGS = { wagon: ['wagon', 'wagon', 'rolls', 92], box: ['box', 'box', 'slides', 78], ball: ['soccer-ball', 'big ball', 'rolls', 72], sled: ['sled', 'sled', 'slides', 92], cart: ['cart', 'shopping cart', 'rolls', 88], chair: ['chair', 'chair', 'slides', 86], bike: ['bike', 'bike', 'rolls', 92], crate: ['apple-crate', 'crate of apples', 'slides', 84], pumpkin: ['pumpkin', 'pumpkin', 'rolls', 76], desk: ['couch', 'couch', 'slides', 100] };\n  const given = (Array.isArray(params.lanes) ? params.lanes : []).filter(l => l && THINGS[l.thing]).slice(0, 2), lanes = given.length ? given : [{ thing: 'wagon', person: 'left', flag: 'right' }];\n  const marks = params.marks === true, W = 680, LH = 188, BH = 80, n = lanes.length, H = n * (LH + BH) + 8, MID = 340, STEP = 170;\n  const [at, setAt] = useState(() => lanes.map(() => 0)), [last, setLast] = useState(() => lanes.map(() => null)), [saw, setSaw] = useState(() => lanes.map(() => null));\n  const side = l => (l.person === 'right' ? 1 : -1), goalAt = l => (l.flag === 'right' ? 1 : -1);\n  const go = (i, act) => { const l = lanes[i], d = (act === 'push' ? -1 : 1) * side(l), next = Math.max(-1, Math.min(1, at[i] + d)); setLast(a => a.map((x, k) => (k === i ? act : x))); setAt(a => a.map((x, k) => (k === i ? next : x))); lumina.say(act); playSound('whoosh', { loud: 0.35 }); };\n  const now = [at, last, saw].join('|');\n  useEffect(() => {\n    lumina.goal(lanes.every((l, i) => at[i] === goalAt(l) && (!marks || saw[i] === THINGS[l.thing][2])));\n    lumina.scene({ lanes: lanes.map((l, i) => `the ${THINGS[l.thing][1]}: the person stands on its ${l.person === 'right' ? 'right' : 'left'}, the flag is on the ${l.flag === 'right' ? 'right' : 'left'}, the ${THINGS[l.thing][1]} is ${at[i] === 0 ? 'in the middle' : at[i] > 0 ? 'on the right' : 'on the left'}${last[i] ? `, last move: a ${last[i]}` : ''}${marks ? `, marked: ${saw[i] || 'nothing yet'}` : ''}`) });\n  }, [now]);\n  useEffect(() => { const q = params.say; if (!q || !Array.isArray(q.choices)) return; const l = lanes[0]; lumina.answer(q.choices.includes('push') ? (side(l) === goalAt(l) ? 'pull' : 'push') : THINGS[l.thing][2], Array.isArray(params.wrong) ? params.wrong : [], q.choices); }, []);\n\n  const pic = (name, x, y, s, flip) => <g transform={flip ? `translate(${2 * x} 0) scale(-1 1)` : ''}><Drawn thing={name} x={x} y={y} fontSize={s} textAnchor=\"middle\" dominantBaseline=\"middle\">⬜</Drawn></g>;\n  const lane = (l, i) => {\n    const s = side(l), T = THINGS[l.thing], act = last[i] || 'push', x = MID + at[i] * STEP, px = x + s * 96, fx = MID + goalAt(l) * STEP, spin = l.thing === 'ball' || l.thing === 'pumpkin';\n    return <g><clipPath id={'pp' + i}><rect x=\"8\" y=\"4\" width={W - 16} height={LH - 8} rx=\"16\" /></clipPath><g clipPath={`url(#pp${i})`} style={{ pointerEvents: 'none' }}><rect width={W} height={LH} fill=\"#2578c0\" /><path d={`M 0 92 Q 220 62 420 88 T 680 80 V ${LH} H 0 Z`} fill=\"#256b45\" /><rect y=\"138\" width={W} height={LH - 138} fill=\"#94a3b8\" /><rect y=\"138\" width={W} height={LH - 138} fill={Art.fill.shade} opacity=\"0.5\" /><path d={`M 0 138 H ${W}`} stroke=\"#e2e8f0\" strokeWidth=\"3\" />\n      <g><path d={`M ${fx} 150 V 30`} stroke=\"#fef3c7\" strokeWidth=\"6\" strokeLinecap=\"round\" /><path d={`M ${fx + 3} 30 l 42 15 l -42 16 Z`} fill=\"#fbbf24\" stroke=\"#fef3c7\" strokeWidth=\"2\" /><ellipse cx={fx} cy=\"156\" rx=\"52\" ry=\"9\" fill=\"none\" stroke=\"#fbbf24\" strokeWidth=\"4\" strokeDasharray=\"9 6\" /></g>\n      <g style={{ transform: `translateX(${px}px)`, transition: 'transform .9s ease-in-out' }}>{act === 'pull' ? <g>{pic('worker-pulling', 0, 102, 112, s < 0 ? false : true)}</g> : <g>{pic('child-pushing', 0, 108, 112, s < 0)}</g>}</g>\n      {act === 'pull' && <path d={`M ${s * -46} 112 H ${s * 66}`} stroke=\"#fde68a\" strokeWidth=\"5\" strokeLinecap=\"round\" style={{ transform: `translateX(${x}px)`, transition: 'transform .9s ease-in-out' }} />}\n      <g style={{ transform: `translateX(${x}px)`, transition: 'transform .9s ease-in-out' }}><g style={{ transform: `translateY(118px) rotate(${spin ? at[i] * 360 : 0}deg)`, transition: 'transform .9s ease-in-out' }}>{pic(T[0], 0, 0, T[3])}</g></g></g>\n      <rect id={'thing-' + (i + 1)} x={x - 46} y=\"66\" width=\"92\" height=\"96\" fill=\"transparent\" onClick={() => lumina.say(T[1])} style={{ cursor: 'pointer' }} /></g>;\n  };\n  const btn = (id, x, w, label, art, on, click) => <g id={id} role=\"button\" aria-label={label} onClick={click} style={{ cursor: 'pointer' }}><rect x={x} y=\"6\" width={w} height=\"64\" rx=\"16\" fill={on ? '#e2e8f0' : '#1b2a4c'} stroke={on ? '#fff' : label === 'Push' || label === 'Pull' ? '#fbbf24' : '#8fb4e8'} strokeWidth=\"3\" /><g style={{ pointerEvents: 'none' }} transform={`translate(${x + 40} 38)`}>{art}</g><text x={x + w - 14} y=\"46\" fontSize=\"21\" fontWeight=\"800\" textAnchor=\"end\" fill={on ? '#0f172a' : '#e2e8f0'} style={{ pointerEvents: 'none' }}>{label}</text></g>;\n  const arrow = (away, c) => <g><rect x=\"-6\" y=\"-12\" width=\"24\" height=\"24\" rx=\"3\" fill=\"#94a3b8\" transform={away ? 'translate(-26 0)' : 'translate(10 0)'} /><path d={away ? 'M -4 0 H 24 m -11 -10 l 11 10 l -11 10' : 'M 12 0 H -24 m 11 -10 l -11 10 l 11 10'} stroke={c} strokeWidth=\"6\" fill=\"none\" strokeLinecap=\"round\" strokeLinejoin=\"round\" /></g>;\n  const BWD = marks ? 148 : 190;\n  return (\n    <Panel title={params.title || 'Push or Pull'} caption={marks ? 'Tap Push or Pull to move it. Then tap how it moved.' : 'Tap Push or Pull to move it to the flag.'}>\n      <svg viewBox={`0 0 ${W} ${H}`} style={{ width: '100%', height: 'auto', display: 'block', userSelect: 'none' }}>\n        <Art.Defs /><rect width={W} height={H} fill=\"#0f172a\" />\n        {lanes.map((l, i) => <g key={i} transform={`translate(0 ${i * (LH + BH)})`}>{lane(l, i)}<g transform={`translate(${marks ? 14 : 140} ${LH})`}>\n          {btn('push-' + (i + 1), 0, BWD, 'Push', arrow(true, '#fbbf24'), false, () => go(i, 'push'))}{btn('pull-' + (i + 1), BWD + 14, BWD, 'Pull', arrow(false, '#fbbf24'), false, () => go(i, 'pull'))}\n          {marks && [['rolls', 'Rolls', <g key=\"r\"><circle r=\"15\" fill=\"#38bdf8\" stroke=\"#0f172a\" strokeWidth=\"2\" /><path d=\"M 0 0 L 10 -9\" stroke=\"#0f172a\" strokeWidth=\"3\" /><path d=\"M 22 -6 A 23 23 0 0 0 -4 -23\" stroke=\"#fbbf24\" strokeWidth=\"4\" fill=\"none\" strokeLinecap=\"round\" /></g>], ['slides', 'Slides', <g key=\"s\"><rect x=\"-4\" y=\"-14\" width=\"26\" height=\"25\" fill=\"#d6a463\" stroke=\"#0f172a\" strokeWidth=\"1.5\" /><path d=\"M -28 -6 h 16 M -30 3 h 18 M -28 17 H 28\" stroke=\"#fbbf24\" strokeWidth=\"4\" strokeLinecap=\"round\" /></g>]].map(([k, label, art], j) => <g key={k}>{btn(k + '-' + (i + 1), 2 * BWD + 42 + j * 162, 152, label, art, saw[i] === k, () => { setSaw(a => a.map((x, q) => (q === i ? (x === k ? null : k) : x))); lumina.say('it ' + k); })}</g>)}\n        </g></g>)}\n      </svg>\n    </Panel>\n  );\n}\n",
+ "problems": [
+  {
+   "params": {
+    "title": "Push or Pull",
+    "lanes": [
+     {
+      "thing": "wagon",
+      "person": "left",
+      "flag": "right"
+     },
+     {
+      "thing": "sled",
+      "person": "left",
+      "flag": "left"
+     }
+    ],
+    "say": {
+     "choices": [
+      "push",
+      "pull"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "pull",
+      "because": "mixes up the two words"
+     }
+    ]
+   },
+   "ask": "Get each thing to its flag. The wagon on top: push or pull?",
+   "goal": "Wagon pushed to the right, sled pulled to the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "click",
+     "target": "#pull-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#pull-1"
+    },
+    {
+     "do": "click",
+     "target": "#push-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "scene": {
+    "lanes": [
+     "the wagon: the person stands on its left, the flag is on the right, the wagon is in the middle",
+     "the sled: the person stands on its left, the flag is on the left, the sled is in the middle"
+    ]
+   },
+   "proofScene": {
+    "lanes": [
+     "the wagon: the person stands on its left, the flag is on the right, the wagon is on the right, last move: a push",
+     "the sled: the person stands on its left, the flag is on the left, the sled is on the left, last move: a pull"
+    ]
+   },
+   "missScene": {
+    "lanes": [
+     "the wagon: the person stands on its left, the flag is on the right, the wagon is on the left, last move: a pull",
+     "the sled: the person stands on its left, the flag is on the left, the sled is on the right, last move: a push"
+    ]
+   },
+   "spoken": {
+    "answer": "push",
+    "misrules": [
+     {
+      "says": "pull",
+      "because": "mixes up the two words"
+     }
+    ],
+    "choices": [
+     "push",
+     "pull"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Look Where They Stand",
+    "lanes": [
+     {
+      "thing": "cart",
+      "person": "right",
+      "flag": "right"
+     },
+     {
+      "thing": "crate",
+      "person": "right",
+      "flag": "left"
+     }
+    ]
+   },
+   "ask": "Look where each person stands. Push or pull to reach the flag?",
+   "goal": "Cart pulled to the right, crate pushed to the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#pull-1"
+    },
+    {
+     "do": "click",
+     "target": "#push-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "click",
+     "target": "#pull-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "scene": {
+    "lanes": [
+     "the shopping cart: the person stands on its right, the flag is on the right, the shopping cart is in the middle",
+     "the crate of apples: the person stands on its right, the flag is on the left, the crate of apples is in the middle"
+    ]
+   },
+   "proofScene": {
+    "lanes": [
+     "the shopping cart: the person stands on its right, the flag is on the right, the shopping cart is on the right, last move: a pull",
+     "the crate of apples: the person stands on its right, the flag is on the left, the crate of apples is on the left, last move: a push"
+    ]
+   },
+   "missScene": {
+    "lanes": [
+     "the shopping cart: the person stands on its right, the flag is on the right, the shopping cart is on the left, last move: a push",
+     "the crate of apples: the person stands on its right, the flag is on the left, the crate of apples is on the right, last move: a pull"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Rolls or Slides",
+    "lanes": [
+     {
+      "thing": "box",
+      "person": "left",
+      "flag": "right"
+     }
+    ],
+    "marks": true
+   },
+   "ask": "Move the box to the flag. Does it roll or slide?",
+   "goal": "Box pushed and marked slides.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#slides-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#rolls-1"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "scene": {
+    "lanes": [
+     "the box: the person stands on its left, the flag is on the right, the box is in the middle, marked: nothing yet"
+    ]
+   },
+   "proofScene": {
+    "lanes": [
+     "the box: the person stands on its left, the flag is on the right, the box is on the right, last move: a push, marked: slides"
+    ]
+   },
+   "missScene": {
+    "lanes": [
+     "the box: the person stands on its left, the flag is on the right, the box is on the right, last move: a push, marked: rolls"
+    ]
+   }
+  },
+  {
+   "params": {
+    "title": "Both Together",
+    "lanes": [
+     {
+      "thing": "pumpkin",
+      "person": "right",
+      "flag": "left"
+     },
+     {
+      "thing": "chair",
+      "person": "left",
+      "flag": "left"
+     }
+    ],
+    "marks": true
+   },
+   "ask": "Get both to their flags. Then show how each one moved.",
+   "goal": "Pumpkin pushed and rolls, chair pulled and slides.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "click",
+     "target": "#pull-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#rolls-1"
+    },
+    {
+     "do": "click",
+     "target": "#slides-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#push-1"
+    },
+    {
+     "do": "click",
+     "target": "#pull-2"
+    },
+    {
+     "do": "wait",
+     "ms": 1100
+    },
+    {
+     "do": "click",
+     "target": "#slides-1"
+    },
+    {
+     "do": "click",
+     "target": "#slides-2"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "scene": {
+    "lanes": [
+     "the pumpkin: the person stands on its right, the flag is on the left, the pumpkin is in the middle, marked: nothing yet",
+     "the chair: the person stands on its left, the flag is on the left, the chair is in the middle, marked: nothing yet"
+    ]
+   },
+   "proofScene": {
+    "lanes": [
+     "the pumpkin: the person stands on its right, the flag is on the left, the pumpkin is on the left, last move: a push, marked: rolls",
+     "the chair: the person stands on its left, the flag is on the left, the chair is on the left, last move: a pull, marked: slides"
+    ]
+   },
+   "missScene": {
+    "lanes": [
+     "the pumpkin: the person stands on its right, the flag is on the left, the pumpkin is on the left, last move: a push, marked: slides",
+     "the chair: the person stands on its left, the flag is on the left, the chair is on the left, last move: a pull, marked: slides"
+    ]
+   }
+  }
+ ]
+}

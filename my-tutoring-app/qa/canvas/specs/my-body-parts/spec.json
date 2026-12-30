@@ -1,0 +1,345 @@
+{
+ "id": "my-body-parts",
+ "title": "What My Body Does",
+ "request": {
+  "topic": "Outside body parts and their jobs",
+  "grade": "kindergarten",
+  "objective": "Name the main outside parts of the body and say what each one does."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-03-A); written by Claude Code, no model call",
+ "program": "../../programs/which-part.tsx",
+ "polish": [
+  "One idea: each part of the body has a name and a job. Names first, then the four parts of the face, then arms, hands, legs and feet, then all together.",
+  "A tap says a picture's job or a part's name, so nothing has to be read.",
+  "More than one part may be right: a hug takes arms or hands, a kick takes a foot or a leg."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "each body part has its own job",
+  "summary": "Put a name or a job (hear the bell, kick the ball, hold the cup, smell the flower) on the part of the child's body that does it. Naming major external body parts and their basic functions."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Name the Parts",
+    "figures": [
+     "body"
+    ],
+    "parts": [
+     "body.head",
+     "body.arm",
+     "body.hand",
+     "body.knee"
+    ],
+    "jobs": [
+     "nknee",
+     "nhead",
+     "nhand",
+     "narm"
+    ]
+   },
+   "ask": "Tap a sticker to hear a body part. Put each sticker on that part.",
+   "goal": "Each name sticker is on its part.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#nknee",
+     "to": "#body-knee"
+    },
+    {
+     "do": "drag",
+     "target": "#nhead",
+     "to": "#body-head"
+    },
+    {
+     "do": "drag",
+     "target": "#nhand",
+     "to": "#body-hand"
+    },
+    {
+     "do": "drag",
+     "target": "#narm",
+     "to": "#body-arm"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#nknee",
+     "to": "#body-knee"
+    },
+    {
+     "do": "drag",
+     "target": "#nhead",
+     "to": "#body-head"
+    },
+    {
+     "do": "drag",
+     "target": "#nhand",
+     "to": "#body-arm"
+    },
+    {
+     "do": "drag",
+     "target": "#narm",
+     "to": "#body-hand"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Face Jobs",
+    "figures": [
+     "face"
+    ],
+    "jobs": [
+     "hear",
+     "eat",
+     "smell",
+     "see"
+    ],
+    "say": "smell",
+    "choices": [
+     "mouth",
+     "nose",
+     "ears"
+    ],
+    "wrong": [
+     {
+      "says": "mouth",
+      "because": "goes by what the flower is close to, not by which part smells"
+     }
+    ]
+   },
+   "ask": "What smells the flower: mouth, nose or ears? Give each part its job.",
+   "goal": "Flower on nose, bell on ears, apple on mouth, book on eyes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#hear",
+     "to": "#face-ears"
+    },
+    {
+     "do": "drag",
+     "target": "#eat",
+     "to": "#face-mouth"
+    },
+    {
+     "do": "drag",
+     "target": "#smell",
+     "to": "#face-nose"
+    },
+    {
+     "do": "drag",
+     "target": "#see",
+     "to": "#face-eyes"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#hear",
+     "to": "#face-ears"
+    },
+    {
+     "do": "drag",
+     "target": "#eat",
+     "to": "#face-nose"
+    },
+    {
+     "do": "drag",
+     "target": "#smell",
+     "to": "#face-mouth"
+    },
+    {
+     "do": "drag",
+     "target": "#see",
+     "to": "#face-eyes"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Body Jobs",
+    "figures": [
+     "body"
+    ],
+    "parts": [
+     "body.arm",
+     "body.hand",
+     "body.leg",
+     "body.foot"
+    ],
+    "jobs": [
+     "kick",
+     "hold",
+     "hug",
+     "shoe"
+    ]
+   },
+   "ask": "Which part does each job? Give every picture to a body part.",
+   "goal": "Ball and shoe on a foot or leg, cup on hands, teddy on arms or hands.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#kick",
+     "to": "#body-leg"
+    },
+    {
+     "do": "drag",
+     "target": "#hold",
+     "to": "#body-hand"
+    },
+    {
+     "do": "drag",
+     "target": "#hug",
+     "to": "#body-arm"
+    },
+    {
+     "do": "drag",
+     "target": "#shoe",
+     "to": "#body-foot"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#kick",
+     "to": "#body-hand"
+    },
+    {
+     "do": "drag",
+     "target": "#hold",
+     "to": "#body-arm"
+    },
+    {
+     "do": "drag",
+     "target": "#hug",
+     "to": "#body-leg"
+    },
+    {
+     "do": "drag",
+     "target": "#shoe",
+     "to": "#body-foot"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "All of Me",
+    "figures": [
+     "body",
+     "face"
+    ],
+    "parts": [
+     "body.hand",
+     "body.leg",
+     "body.arm",
+     "face.ears",
+     "face.nose",
+     "face.eyes"
+    ],
+    "jobs": [
+     "draw",
+     "smell",
+     "pedal",
+     "hear",
+     "see"
+    ]
+   },
+   "ask": "All of me now! Which part does each job?",
+   "goal": "Crayon on hand, bike on legs, bell on ears, flower on nose, book on eyes.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#draw",
+     "to": "#body-hand"
+    },
+    {
+     "do": "drag",
+     "target": "#smell",
+     "to": "#face-nose"
+    },
+    {
+     "do": "drag",
+     "target": "#pedal",
+     "to": "#body-leg"
+    },
+    {
+     "do": "drag",
+     "target": "#hear",
+     "to": "#face-ears"
+    },
+    {
+     "do": "drag",
+     "target": "#see",
+     "to": "#face-eyes"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#draw",
+     "to": "#body-arm"
+    },
+    {
+     "do": "drag",
+     "target": "#smell",
+     "to": "#face-nose"
+    },
+    {
+     "do": "drag",
+     "target": "#pedal",
+     "to": "#body-leg"
+    },
+    {
+     "do": "drag",
+     "target": "#hear",
+     "to": "#face-eyes"
+    },
+    {
+     "do": "drag",
+     "target": "#see",
+     "to": "#face-ears"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}

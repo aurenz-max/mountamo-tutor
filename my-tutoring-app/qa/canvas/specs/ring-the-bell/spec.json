@@ -1,0 +1,328 @@
+{
+ "id": "ring-the-bell",
+ "title": "Ring the Bell",
+ "request": {
+  "topic": "Force passed along a chain of dominoes",
+  "grade": "kindergarten",
+  "objective": "Set up dominoes so that one push passes from each to the next and rings the bell."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-01-H); written by Claude Code, no model call",
+ "program": "../../programs/domino-chain.tsx",
+ "polish": [
+  "One idea: a push can be passed on, from one thing to the next, as long as each can reach the next. One gap, two gaps, then too few dominoes to stand close, then a ball that carries the push over a long gap.",
+  "Many spacings are right; the check is whether the push gets there."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "build",
+   "experiment"
+  ],
+  "mechanism": "a push passes along a chain that has no wide gap",
+  "summary": "Stand dominoes in the gaps of a row, give the first one a push and see whether the push travels all the way to ring the bell. Simple force transfer systems and chain reactions."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "One Gap",
+    "length": 8,
+    "start": [
+     0,
+     1,
+     2,
+     3,
+     6,
+     7
+    ],
+    "dominoes": 1
+   },
+   "ask": "One push should ring the bell. Tap the hand. Then fix the row.",
+   "goal": "A domino stands in the gap.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 1800,
+     "shot": "stopped"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-1",
+     "to": "#p4"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 3600
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 1800
+    }
+   ],
+   "also": [
+    [
+     {
+      "do": "drag",
+      "target": "#domino-1",
+      "to": "#p5"
+     },
+     {
+      "do": "click",
+      "target": "#push"
+     },
+     {
+      "do": "wait",
+      "ms": 3600
+     }
+    ]
+   ]
+  },
+  {
+   "params": {
+    "title": "Two Gaps",
+    "length": 12,
+    "start": [
+     0,
+     1,
+     2,
+     5,
+     6,
+     9,
+     10,
+     11
+    ],
+    "dominoes": 3
+   },
+   "ask": "Now the push stops too soon. Where does it need dominoes?",
+   "goal": "A domino stands in each gap.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#domino-1",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-2",
+     "to": "#p8"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 3600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#domino-1",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-2",
+     "to": "#p4"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 3600
+    }
+   ],
+   "also": [
+    [
+     {
+      "do": "drag",
+      "target": "#domino-1",
+      "to": "#p4"
+     },
+     {
+      "do": "drag",
+      "target": "#domino-2",
+      "to": "#p7"
+     },
+     {
+      "do": "drag",
+      "target": "#domino-3",
+      "to": "#p8"
+     },
+     {
+      "do": "click",
+      "target": "#push"
+     },
+     {
+      "do": "wait",
+      "ms": 3600
+     }
+    ]
+   ]
+  },
+  {
+   "params": {
+    "title": "Only Four",
+    "length": 10,
+    "start": [
+     0
+    ],
+    "dominoes": 4
+   },
+   "ask": "You have only four dominoes. Can they reach the bell?",
+   "goal": "Dominoes stand on every second place.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#domino-1",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-2",
+     "to": "#p4"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-3",
+     "to": "#p6"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-4",
+     "to": "#p8"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 3600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#domino-1",
+     "to": "#p1"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-2",
+     "to": "#p2"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-3",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-4",
+     "to": "#p4"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 3600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Roll It Over",
+    "length": 12,
+    "start": [
+     0,
+     1,
+     10,
+     11
+    ],
+    "dominoes": 2,
+    "balls": 1
+   },
+   "ask": "This gap is very wide. A ball can carry the push. Ring the bell!",
+   "goal": "The ball stands where a domino can reach it and rolls to the next domino.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#ball-1",
+     "to": "#p2"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 3600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#domino-1",
+     "to": "#p3"
+    },
+    {
+     "do": "drag",
+     "target": "#domino-2",
+     "to": "#p5"
+    },
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 3600
+    }
+   ],
+   "also": [
+    [
+     {
+      "do": "drag",
+      "target": "#domino-1",
+      "to": "#p3"
+     },
+     {
+      "do": "drag",
+      "target": "#ball-1",
+      "to": "#p4"
+     },
+     {
+      "do": "click",
+      "target": "#push"
+     },
+     {
+      "do": "wait",
+      "ms": 3600
+     }
+    ]
+   ]
+  }
+ ]
+}

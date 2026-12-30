@@ -1,0 +1,220 @@
+{
+ "id": "into-the-hoop",
+ "title": "Into the Hoop",
+ "request": {
+  "topic": "How strong and which way: pushes and pulls",
+  "grade": "kindergarten",
+  "objective": "Choose which way and how hard to push or pull a ball so that it stops in the hoop."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-01-C); written by Claude Code, no model call",
+ "program": "../../programs/push-the-ball.tsx",
+ "polish": [
+  "One idea at a time: which side to push from, then how big a push, then both, then a pull, where the ball comes to the hand.",
+  "Tries are free. The dots are one step apart, so a miss shows how much more or less is needed."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "predict"
+  ],
+  "mechanism": "a push's side sets the direction and its size the distance",
+  "summary": "Put the hand on a side of the ball and pick a small, medium or big push or pull, so the ball goes the right way and far enough to stop in the hoop. How strength and direction of pushes and pulls change motion."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Which Way?",
+    "hoop": {
+     "side": "right",
+     "steps": 2
+    },
+    "force": "push",
+    "size": 2
+   },
+   "ask": "Put the hand on a side of the ball. Push it into the hoop.",
+   "goal": "Hand on the left.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hand-left"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hand-right"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "How Hard?",
+    "hoop": {
+     "side": "up",
+     "steps": 3
+    },
+    "force": "push",
+    "hand": "down",
+    "say": {
+     "choices": [
+      "small",
+      "medium",
+      "big"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "small",
+      "because": "does not link a far hoop to a stronger push"
+     }
+    ]
+   },
+   "ask": "Does it need a small, medium or big push? Get it into the hoop.",
+   "goal": "A big push.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#size-3"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#size-1"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Way and Size",
+    "hoop": {
+     "side": "left",
+     "steps": 1
+    },
+    "force": "push"
+   },
+   "ask": "Now choose both: which side, and how hard?",
+   "goal": "A small push from the right.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hand-right"
+    },
+    {
+     "do": "click",
+     "target": "#size-1"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hand-left"
+    },
+    {
+     "do": "click",
+     "target": "#size-1"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Pull It",
+    "hoop": {
+     "side": "down",
+     "steps": 2
+    },
+    "force": "pull"
+   },
+   "ask": "This time the hand pulls with a rope. Get the ball into the hoop.",
+   "goal": "A medium pull from the bottom.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#hand-down"
+    },
+    {
+     "do": "click",
+     "target": "#size-2"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#hand-up"
+    },
+    {
+     "do": "click",
+     "target": "#size-2"
+    },
+    {
+     "do": "click",
+     "target": "#go"
+    },
+    {
+     "do": "wait",
+     "ms": 1300
+    }
+   ]
+  }
+ ]
+}

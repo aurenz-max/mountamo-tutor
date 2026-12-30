@@ -1,0 +1,218 @@
+{
+ "id": "same-push-four-floors",
+ "title": "Same Push, New Floor",
+ "request": {
+  "topic": "Friction: surfaces change how far a pushed thing slides",
+  "grade": "kindergarten",
+  "objective": "Give the same push on different grounds and find out which ground lets a thing slide far and which stops it soon."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI001-01-D); written by Claude Code, no model call",
+ "program": "../../programs/same-push.tsx",
+ "polish": [
+  "One idea: the push is the same, so the ground makes the difference. Two very different grounds, then three, then the ground that stops the box at the bone, then no push, from what they know.",
+  "A lane's name is heard by a tap. The flag moves as often as the child likes."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "experiment",
+   "choose"
+  ],
+  "mechanism": "rough ground stops a sliding thing sooner than slick ground",
+  "summary": "Give a box the same push on ice, wood, grass and rug, see how far it slides on each, and flag the ground where it goes farthest or stops soonest. How different surfaces affect motion: simple friction experiments."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Ice and Rug",
+    "lanes": [
+     "rug",
+     "ice"
+    ],
+    "find": "farthest",
+    "toy": "box"
+   },
+   "ask": "The same push on both. Where does the box slide farthest? Test it, then put the flag there.",
+   "goal": "The flag is on ice.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    },
+    {
+     "do": "click",
+     "target": "#flag-ice"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#flag-rug"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Three Floors",
+    "lanes": [
+     "wood",
+     "grass",
+     "ice"
+    ],
+    "find": "shortest",
+    "toy": "sled",
+    "say": {
+     "choices": [
+      "wood",
+      "grass",
+      "ice"
+     ]
+    },
+    "wrong": [
+     {
+      "says": "ice",
+      "because": "mixes up slipping far with stopping soon"
+     },
+     {
+      "says": "wood",
+      "because": "goes by how hard the ground is"
+     }
+    ]
+   },
+   "ask": "Where will the sled stop soonest: wood, grass or ice? Test it, then put the flag there.",
+   "goal": "The flag is on grass.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    },
+    {
+     "do": "click",
+     "target": "#flag-grass"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#flag-ice"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Stop at the Bone",
+    "lanes": [
+     "ice",
+     "rug",
+     "tile",
+     "grass"
+    ],
+    "find": "stop",
+    "mark": "tile",
+    "toy": "box",
+    "pushes": 2
+   },
+   "ask": "Which floor makes the box stop right at the bone? You have two pushes.",
+   "goal": "The flag is on tile.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    },
+    {
+     "do": "click",
+     "target": "#flag-tile"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#push"
+    },
+    {
+     "do": "wait",
+     "ms": 1700
+    },
+    {
+     "do": "click",
+     "target": "#flag-ice"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "No Test",
+    "lanes": [
+     "gravel",
+     "wood",
+     "rug",
+     "sand"
+    ],
+    "find": "farthest",
+    "toy": "box",
+    "pushes": 0
+   },
+   "ask": "No test this time. Which ground lets the box slide farthest?",
+   "goal": "The flag is on wood.",
+   "proof": [
+    {
+     "do": "click",
+     "target": "#flag-wood"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ],
+   "miss": [
+    {
+     "do": "click",
+     "target": "#flag-sand"
+    },
+    {
+     "do": "wait",
+     "ms": 200
+    }
+   ]
+  }
+ ]
+}

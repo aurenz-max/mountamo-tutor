@@ -1,0 +1,293 @@
+{
+ "id": "parts-that-help",
+ "title": "Parts That Help",
+ "request": {
+  "topic": "How animals and plants use their parts and senses to live",
+  "grade": "kindergarten",
+  "objective": "Show how an animal or a plant uses a body part or a sense to get food, get water or stay safe."
+ },
+ "from": "k-audit 2026-12-30 batch 3, science (SCI002-02-D); written by Claude Code, no model call",
+ "program": "../../programs/which-part.tsx",
+ "polish": [
+  "One idea: living things use their own parts and senses to get what they need. One animal, then two, then a plant, then two living things that need the same water and get it with different parts.",
+  "A tap says a picture's job or a part's name, so nothing has to be read."
+ ],
+ "serves": {
+  "grades": [
+   "K"
+  ],
+  "subject": "SCIENCE",
+  "action": [
+   "place"
+  ],
+  "mechanism": "living things meet needs with their own parts and senses",
+  "summary": "Give each need (far-off food, water, a fox coming, sunlight) to the animal's or plant's part or sense that takes care of it: eagle eyes, elephant trunk, rabbit ears, sunflower roots. How plants and animals use body parts and senses to meet basic needs."
+ },
+ "problems": [
+  {
+   "params": {
+    "title": "Eagle",
+    "figures": [
+     "eagle"
+    ],
+    "jobs": [
+     "grab",
+     "spotmouse",
+     "fly"
+    ],
+    "say": "spotmouse",
+    "choices": [
+     "wings",
+     "claws",
+     "eyes"
+    ],
+    "wrong": [
+     {
+      "says": "claws",
+      "because": "thinks of catching the mouse, not of finding it first"
+     }
+    ]
+   },
+   "ask": "The mouse is far away. What finds it: wings, claws or eyes? Give every part its job.",
+   "goal": "Mouse on eyes, fish on claws, nest on wings.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#spotmouse",
+     "to": "#eagle-eyes"
+    },
+    {
+     "do": "drag",
+     "target": "#grab",
+     "to": "#eagle-feet"
+    },
+    {
+     "do": "drag",
+     "target": "#fly",
+     "to": "#eagle-wings"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#spotmouse",
+     "to": "#eagle-feet"
+    },
+    {
+     "do": "drag",
+     "target": "#grab",
+     "to": "#eagle-eyes"
+    },
+    {
+     "do": "drag",
+     "target": "#fly",
+     "to": "#eagle-wings"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Rabbit and Giraffe",
+    "figures": [
+     "rabbit",
+     "giraffe"
+    ],
+    "jobs": [
+     "fox",
+     "treetop",
+     "hop",
+     "carrot"
+    ]
+   },
+   "ask": "How do they eat and stay safe? Give each picture to a part.",
+   "goal": "Fox on rabbit's ears, tracks on its legs, carrot on its nose, treetop on giraffe's neck.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#rabbit-ears"
+    },
+    {
+     "do": "drag",
+     "target": "#treetop",
+     "to": "#giraffe-neck"
+    },
+    {
+     "do": "drag",
+     "target": "#hop",
+     "to": "#rabbit-legs"
+    },
+    {
+     "do": "drag",
+     "target": "#carrot",
+     "to": "#rabbit-nose"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#fox",
+     "to": "#rabbit-legs"
+    },
+    {
+     "do": "drag",
+     "target": "#treetop",
+     "to": "#giraffe-legs"
+    },
+    {
+     "do": "drag",
+     "target": "#hop",
+     "to": "#rabbit-ears"
+    },
+    {
+     "do": "drag",
+     "target": "#carrot",
+     "to": "#rabbit-nose"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Sunflower",
+    "figures": [
+     "sunflower"
+    ],
+    "jobs": [
+     "light",
+     "bee",
+     "drink"
+    ],
+    "say": "drink",
+    "choices": [
+     "leaves",
+     "roots",
+     "flower"
+    ],
+    "wrong": [
+     {
+      "says": "leaves",
+      "because": "thinks a plant drinks through its leaves because rain falls on them"
+     }
+    ]
+   },
+   "ask": "What drinks water from the soil: leaves, roots or flower? Give every part its job.",
+   "goal": "Water on roots, sun on leaves, bee on flower.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#sunflower-leaves"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#sunflower-flower"
+    },
+    {
+     "do": "drag",
+     "target": "#drink",
+     "to": "#sunflower-roots"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#light",
+     "to": "#sunflower-flower"
+    },
+    {
+     "do": "drag",
+     "target": "#bee",
+     "to": "#sunflower-roots"
+    },
+    {
+     "do": "drag",
+     "target": "#drink",
+     "to": "#sunflower-leaves"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  },
+  {
+   "params": {
+    "title": "Owl and Elephant",
+    "figures": [
+     "elephant",
+     "owl"
+    ],
+    "jobs": [
+     "dark",
+     "drink",
+     "grab"
+    ]
+   },
+   "ask": "Night is dark, and the pond is low. Which part helps with each thing?",
+   "goal": "Moon on owl's eyes, water on elephant's trunk, fish on owl's claws.",
+   "proof": [
+    {
+     "do": "drag",
+     "target": "#dark",
+     "to": "#owl-eyes"
+    },
+    {
+     "do": "drag",
+     "target": "#drink",
+     "to": "#elephant-trunk"
+    },
+    {
+     "do": "drag",
+     "target": "#grab",
+     "to": "#owl-claws"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ],
+   "miss": [
+    {
+     "do": "drag",
+     "target": "#dark",
+     "to": "#owl-claws"
+    },
+    {
+     "do": "drag",
+     "target": "#drink",
+     "to": "#elephant-ears"
+    },
+    {
+     "do": "drag",
+     "target": "#grab",
+     "to": "#owl-eyes"
+    },
+    {
+     "do": "wait",
+     "ms": 600
+    }
+   ]
+  }
+ ]
+}
