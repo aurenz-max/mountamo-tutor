@@ -1,0 +1,434 @@
+{
+  "id": "things-that-go-together",
+  "title": "Things That Go Together",
+  "request": {
+    "topic": "Pairs that go together",
+    "grade": "kindergarten",
+    "objective": "Match things that are used together."
+  },
+  "from": "k-audit 2026-12-30, night build (LA005-03-A)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: two things go together because we use them together.",
+    "Three pairs, three new pairs, then four with animals.",
+    "Pairs do not look alike, so the child thinks what each one is for."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "things go together because of how we use them",
+    "summary": "The child puts each thing with the one it goes with (a sock with a shoe, a key with a lock, a carrot with a rabbit), which is matching basic pairs of related objects."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Things That Go Together",
+        "places": [
+          {
+            "id": "shoe",
+            "label": "Shoe",
+            "say": "a shoe",
+            "pics": [
+              [
+                "👟",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "spoon",
+            "label": "Spoon",
+            "say": "a spoon",
+            "pics": [
+              [
+                "🥄",
+                0,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "lock",
+            "label": "Lock",
+            "say": "a lock",
+            "pics": [
+              [
+                "🔒",
+                0,
+                46,
+                54
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "key",
+            "say": "a key",
+            "pics": [
+              [
+                "🔑",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "lock"
+          },
+          {
+            "id": "sock",
+            "say": "a pair of socks",
+            "pics": [
+              [
+                "🧦",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "shoe"
+          },
+          {
+            "id": "bowl",
+            "say": "a bowl of cereal",
+            "pics": [
+              [
+                "🥣",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "spoon"
+          }
+        ]
+      },
+      "ask": "A shoe, a spoon and a lock. What goes with each one?",
+      "goal": "Socks and shoe, bowl and spoon, key and lock.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#key",
+          "to": "#in-lock"
+        },
+        {
+          "do": "drag",
+          "target": "#sock",
+          "to": "#in-shoe"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl",
+          "to": "#in-spoon"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#key",
+          "to": "#in-spoon"
+        },
+        {
+          "do": "drag",
+          "target": "#sock",
+          "to": "#in-shoe"
+        },
+        {
+          "do": "drag",
+          "target": "#bowl",
+          "to": "#in-spoon"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Things That Go Together",
+        "places": [
+          {
+            "id": "pencil",
+            "label": "Pencil",
+            "say": "a pencil",
+            "pics": [
+              [
+                "✏️",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "bread",
+            "label": "Bread",
+            "say": "some bread",
+            "pics": [
+              [
+                "🍞",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "rabbit",
+            "label": "Rabbit",
+            "say": "a rabbit",
+            "pics": [
+              [
+                "🐰",
+                0,
+                46,
+                58
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "butter",
+            "say": "butter",
+            "pics": [
+              [
+                "🧈",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "bread"
+          },
+          {
+            "id": "carrot",
+            "say": "a carrot",
+            "pics": [
+              [
+                "🥕",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "rabbit"
+          },
+          {
+            "id": "paper",
+            "say": "paper",
+            "pics": [
+              [
+                "📄",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "pencil"
+          }
+        ]
+      },
+      "ask": "What goes with a pencil, with bread, and with a rabbit?",
+      "goal": "Paper and pencil, butter and bread, carrot and rabbit.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#butter",
+          "to": "#in-bread"
+        },
+        {
+          "do": "drag",
+          "target": "#carrot",
+          "to": "#in-rabbit"
+        },
+        {
+          "do": "drag",
+          "target": "#paper",
+          "to": "#in-pencil"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#butter",
+          "to": "#in-bread"
+        },
+        {
+          "do": "drag",
+          "target": "#carrot",
+          "to": "#in-rabbit"
+        },
+        {
+          "do": "drag",
+          "target": "#paper",
+          "to": "#in-bread"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Things That Go Together",
+        "places": [
+          {
+            "id": "dog",
+            "label": "Dog",
+            "say": "a dog",
+            "pics": [
+              [
+                "🐶",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "bee",
+            "label": "Bee",
+            "say": "a bee",
+            "pics": [
+              [
+                "🐝",
+                0,
+                46,
+                54
+              ]
+            ]
+          },
+          {
+            "id": "hen",
+            "label": "Hen",
+            "say": "a hen",
+            "pics": [
+              [
+                "🐔",
+                0,
+                46,
+                56
+              ]
+            ]
+          },
+          {
+            "id": "rain",
+            "label": "Rain",
+            "say": "rain",
+            "pics": [
+              [
+                "🌧️",
+                0,
+                46,
+                56
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "egg",
+            "say": "eggs",
+            "pics": [
+              [
+                "🥚",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "hen"
+          },
+          {
+            "id": "umb",
+            "say": "an umbrella",
+            "pics": [
+              [
+                "☂️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "rain"
+          },
+          {
+            "id": "honey",
+            "say": "honey",
+            "pics": [
+              [
+                "🍯",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "bee"
+          },
+          {
+            "id": "bone",
+            "say": "a bone",
+            "pics": [
+              [
+                "🦴",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "dog"
+          }
+        ]
+      },
+      "ask": "Four now! Find what goes with the dog, the bee, the hen and the rain.",
+      "goal": "Bone and dog, honey and bee, eggs and hen, umbrella and rain.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#egg",
+          "to": "#in-hen"
+        },
+        {
+          "do": "drag",
+          "target": "#umb",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#honey",
+          "to": "#in-bee"
+        },
+        {
+          "do": "drag",
+          "target": "#bone",
+          "to": "#in-dog"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#egg",
+          "to": "#in-hen"
+        },
+        {
+          "do": "drag",
+          "target": "#umb",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#honey",
+          "to": "#in-dog"
+        },
+        {
+          "do": "drag",
+          "target": "#bone",
+          "to": "#in-dog"
+        }
+      ]
+    }
+  ]
+}

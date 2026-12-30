@@ -128,7 +128,7 @@ function Display({ params, lumina }) {
           {!finished && strokes.slice(0, done).map((st, s) => <path key={s} d={st.d} fill="none" stroke="#22d3ee" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />)}
           {partial && <path d={partial} fill="none" stroke="#22d3ee" strokeWidth="22" strokeLinecap="round" strokeLinejoin="round" />}
           {cur && <circle cx={cur.pts[0][0]} cy={cur.pts[0][1]} r="22" fill="#22c55e" stroke="#14532d" strokeWidth="2.5" />}
-          {NUMS && !finished && strokes.map((st, s) => s >= done && <g key={'n' + s}>
+          {NUMS && !finished && strokes.map((st, s) => s >= done && !strokes.slice(done, s).some(o => Math.hypot(o.pts[0][0] - st.pts[0][0], o.pts[0][1] - st.pts[0][1]) < 30) && <g key={'n' + s}>
             <circle cx={st.pts[0][0] - 30} cy={st.pts[0][1] - 26} r="14" fill="#f8fafc" />
             <text x={st.pts[0][0] - 30} y={st.pts[0][1] - 25} textAnchor="middle" dominantBaseline="central" fontSize="18" fontWeight="700" fill="#0f172a">{s + 1}</text>
           </g>)}

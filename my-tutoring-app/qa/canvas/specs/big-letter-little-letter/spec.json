@@ -1,0 +1,357 @@
+{
+  "id": "big-letter-little-letter",
+  "title": "Big Letter, Little Letter",
+  "request": {
+    "topic": "Matching big and small letters",
+    "grade": "kindergarten",
+    "objective": "Match uppercase and lowercase letters, alone and in words."
+  },
+  "from": "k-audit 2026-12-30, night build (LA001-03-A)",
+  "program": "../../programs/parts-of-the-page.tsx",
+  "polish": [
+    "One new idea: every letter has a big and a small form.",
+    "Big letters alone, then names, then small words.",
+    "The letters are chosen so the two forms look different."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a big and a small letter can have the same name",
+    "summary": "The child puts each small letter on the big letter with the same name, then on the names that start with it, and then big letters on small words, which is matching uppercase and lowercase letters in text."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Same Letter",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "r",
+            "kind": "words",
+            "text": "R",
+            "say": "a big letter",
+            "x": 30,
+            "y": 40,
+            "w": 160,
+            "h": 140,
+            "size": 110
+          },
+          {
+            "id": "g",
+            "kind": "words",
+            "text": "G",
+            "say": "a big letter",
+            "x": 230,
+            "y": 40,
+            "w": 160,
+            "h": 140,
+            "size": 110
+          },
+          {
+            "id": "e",
+            "kind": "words",
+            "text": "E",
+            "say": "a big letter",
+            "x": 130,
+            "y": 196,
+            "w": 160,
+            "h": 140,
+            "size": 110
+          }
+        ],
+        "stickers": [
+          {
+            "id": "small-g",
+            "text": "g",
+            "say": "the letter g",
+            "fits": "g",
+            "size": 40
+          },
+          {
+            "id": "small-e",
+            "text": "e",
+            "say": "the letter e",
+            "fits": "e",
+            "size": 40
+          },
+          {
+            "id": "small-r",
+            "text": "r",
+            "say": "the letter r",
+            "fits": "r",
+            "size": 40
+          }
+        ]
+      },
+      "ask": "Each big letter has a small one with the same name. Put them together.",
+      "goal": "g is on G, e is on E and r is on R.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#small-g",
+          "to": "#on-g"
+        },
+        {
+          "do": "drag",
+          "target": "#small-e",
+          "to": "#on-e"
+        },
+        {
+          "do": "drag",
+          "target": "#small-r",
+          "to": "#on-r"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#small-g",
+          "to": "#on-g"
+        },
+        {
+          "do": "drag",
+          "target": "#small-e",
+          "to": "#on-r"
+        },
+        {
+          "do": "drag",
+          "target": "#small-r",
+          "to": "#on-e"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "In a Name",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "dan",
+            "kind": "words",
+            "text": "Dan",
+            "say": "Dan",
+            "x": 90,
+            "y": 8,
+            "w": 240,
+            "h": 72,
+            "size": 62
+          },
+          {
+            "id": "ben",
+            "kind": "words",
+            "text": "Ben",
+            "say": "Ben",
+            "x": 90,
+            "y": 130,
+            "w": 240,
+            "h": 72,
+            "size": 62
+          },
+          {
+            "id": "ana",
+            "kind": "words",
+            "text": "Ana",
+            "say": "Ana",
+            "x": 90,
+            "y": 252,
+            "w": 240,
+            "h": 72,
+            "size": 62
+          }
+        ],
+        "stickers": [
+          {
+            "id": "small-b",
+            "text": "b",
+            "say": "the letter b",
+            "fits": "ben",
+            "size": 40
+          },
+          {
+            "id": "small-a",
+            "text": "a",
+            "say": "the letter a",
+            "fits": "ana",
+            "size": 40
+          },
+          {
+            "id": "small-d",
+            "text": "d",
+            "say": "the letter d",
+            "fits": "dan",
+            "size": 40
+          }
+        ]
+      },
+      "ask": "Names start with a big letter. Put each small letter on the name that starts with it.",
+      "goal": "d is on Dan, b is on Ben and a is on Ana.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#small-b",
+          "to": "#on-ben"
+        },
+        {
+          "do": "drag",
+          "target": "#small-a",
+          "to": "#on-ana"
+        },
+        {
+          "do": "drag",
+          "target": "#small-d",
+          "to": "#on-dan"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#small-b",
+          "to": "#on-dan"
+        },
+        {
+          "do": "drag",
+          "target": "#small-a",
+          "to": "#on-ana"
+        },
+        {
+          "do": "drag",
+          "target": "#small-d",
+          "to": "#on-ben"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "In a Word",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "hen",
+            "kind": "words",
+            "text": "hen",
+            "say": "hen",
+            "x": 20,
+            "y": 40,
+            "w": 180,
+            "h": 130,
+            "size": 74
+          },
+          {
+            "id": "red",
+            "kind": "words",
+            "text": "red",
+            "say": "red",
+            "x": 220,
+            "y": 40,
+            "w": 180,
+            "h": 130,
+            "size": 74
+          },
+          {
+            "id": "nut",
+            "kind": "words",
+            "text": "nut",
+            "say": "nut",
+            "x": 20,
+            "y": 210,
+            "w": 180,
+            "h": 130,
+            "size": 74
+          },
+          {
+            "id": "gum",
+            "kind": "words",
+            "text": "gum",
+            "say": "gum",
+            "x": 220,
+            "y": 210,
+            "w": 180,
+            "h": 130,
+            "size": 74
+          }
+        ],
+        "stickers": [
+          {
+            "id": "big-N",
+            "text": "N",
+            "say": "the letter N",
+            "fits": "nut",
+            "size": 40
+          },
+          {
+            "id": "big-G",
+            "text": "G",
+            "say": "the letter G",
+            "fits": "gum",
+            "size": 40
+          },
+          {
+            "id": "big-H",
+            "text": "H",
+            "say": "the letter H",
+            "fits": "hen",
+            "size": 40
+          },
+          {
+            "id": "big-R",
+            "text": "R",
+            "say": "the letter R",
+            "fits": "red",
+            "size": 40
+          }
+        ]
+      },
+      "ask": "Now big letters. Put each one on the word that starts with its small letter.",
+      "goal": "H on hen, R on red, N on nut, G on gum.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#big-N",
+          "to": "#on-nut"
+        },
+        {
+          "do": "drag",
+          "target": "#big-G",
+          "to": "#on-gum"
+        },
+        {
+          "do": "drag",
+          "target": "#big-H",
+          "to": "#on-hen"
+        },
+        {
+          "do": "drag",
+          "target": "#big-R",
+          "to": "#on-red"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#big-N",
+          "to": "#on-hen"
+        },
+        {
+          "do": "drag",
+          "target": "#big-G",
+          "to": "#on-gum"
+        },
+        {
+          "do": "drag",
+          "target": "#big-H",
+          "to": "#on-nut"
+        },
+        {
+          "do": "drag",
+          "target": "#big-R",
+          "to": "#on-red"
+        }
+      ]
+    }
+  ]
+}

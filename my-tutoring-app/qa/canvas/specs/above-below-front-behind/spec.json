@@ -1,0 +1,576 @@
+{
+  "id": "above-below-front-behind",
+  "title": "Above, Below, Behind",
+  "request": {
+    "topic": "Position words",
+    "grade": "kindergarten",
+    "objective": "Sort pictures by where one thing is: above, below, in front or behind."
+  },
+  "from": "k-audit 2026-12-30, night build (LA004-05-C)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: the word tells where one thing is, not what it is.",
+    "Above and below, then in front and behind, then all four.",
+    "The same two things come back in another place, so only the position tells."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "a position word tells where one thing is next to another",
+    "summary": "The child looks at a picture of two things and sorts it by where the small one is (above or below, in front or behind), which is sorting pictures by positional relationships."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Above, Below, Behind",
+        "places": [
+          {
+            "id": "above",
+            "label": "Above",
+            "say": "above",
+            "pics": [
+              [
+                "🔴",
+                0,
+                24,
+                30
+              ],
+              [
+                "📦",
+                0,
+                62,
+                44
+              ]
+            ]
+          },
+          {
+            "id": "below",
+            "label": "Below",
+            "say": "below",
+            "pics": [
+              [
+                "🔴",
+                0,
+                72,
+                30
+              ],
+              [
+                "📦",
+                0,
+                32,
+                44
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "bird",
+            "say": "the bird and the house",
+            "pics": [
+              [
+                "🐦",
+                52,
+                18,
+                28
+              ],
+              [
+                "🏠",
+                52,
+                58,
+                46
+              ]
+            ],
+            "fits": "above"
+          },
+          {
+            "id": "fish",
+            "say": "the fish and the boat",
+            "pics": [
+              [
+                "⛵",
+                52,
+                28,
+                46
+              ],
+              [
+                "🐟",
+                52,
+                68,
+                28
+              ]
+            ],
+            "fits": "below"
+          },
+          {
+            "id": "bee",
+            "say": "the bee and the flower",
+            "pics": [
+              [
+                "🐝",
+                52,
+                18,
+                26
+              ],
+              [
+                "🌻",
+                52,
+                58,
+                46
+              ]
+            ],
+            "fits": "above"
+          },
+          {
+            "id": "cat",
+            "say": "the cat and the bed",
+            "pics": [
+              [
+                "🛏️",
+                52,
+                28,
+                48
+              ],
+              [
+                "🐱",
+                52,
+                68,
+                28
+              ]
+            ],
+            "fits": "below"
+          }
+        ]
+      },
+      "ask": "Look at the small animal. Is it above the big thing, or below it?",
+      "goal": "Bird and bee: above; fish and cat: below.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bird",
+          "to": "#in-above"
+        },
+        {
+          "do": "drag",
+          "target": "#fish",
+          "to": "#in-below"
+        },
+        {
+          "do": "drag",
+          "target": "#bee",
+          "to": "#in-above"
+        },
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#in-below"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bird",
+          "to": "#in-above"
+        },
+        {
+          "do": "drag",
+          "target": "#fish",
+          "to": "#in-above"
+        },
+        {
+          "do": "drag",
+          "target": "#bee",
+          "to": "#in-above"
+        },
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#in-below"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Above, Below, Behind",
+        "places": [
+          {
+            "id": "front",
+            "label": "In front",
+            "say": "in front",
+            "pics": [
+              [
+                "🎁",
+                0,
+                42,
+                64
+              ],
+              [
+                "🔴",
+                0,
+                62,
+                34
+              ]
+            ]
+          },
+          {
+            "id": "behind",
+            "label": "Behind",
+            "say": "behind",
+            "pics": [
+              [
+                "🔴",
+                30,
+                46,
+                42
+              ],
+              [
+                "🎁",
+                -8,
+                46,
+                64
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "dogf",
+            "say": "the dog and the tree",
+            "bg": "grass",
+            "pics": [
+              [
+                "🌳",
+                52,
+                38,
+                62
+              ],
+              [
+                "🐶",
+                52,
+                62,
+                34
+              ]
+            ],
+            "fits": "front"
+          },
+          {
+            "id": "dogb",
+            "say": "the dog and the house",
+            "bg": "grass",
+            "pics": [
+              [
+                "🐶",
+                80,
+                52,
+                42
+              ],
+              [
+                "🏠",
+                42,
+                44,
+                64
+              ]
+            ],
+            "fits": "behind"
+          },
+          {
+            "id": "bearf",
+            "say": "the bear and the gift",
+            "pics": [
+              [
+                "🎁",
+                52,
+                38,
+                60
+              ],
+              [
+                "🧸",
+                52,
+                62,
+                36
+              ]
+            ],
+            "fits": "front"
+          },
+          {
+            "id": "bunny",
+            "say": "the rabbit and the pumpkin",
+            "pics": [
+              [
+                "🐰",
+                76,
+                42,
+                48
+              ],
+              [
+                "🎃",
+                42,
+                50,
+                62
+              ]
+            ],
+            "fits": "behind"
+          }
+        ]
+      },
+      "ask": "When something is behind, part of it hides. Is the animal in front or behind?",
+      "goal": "Dog at the tree and bear: in front; dog at the house and rabbit: behind.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#dogf",
+          "to": "#in-front"
+        },
+        {
+          "do": "drag",
+          "target": "#dogb",
+          "to": "#in-behind"
+        },
+        {
+          "do": "drag",
+          "target": "#bearf",
+          "to": "#in-front"
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#in-behind"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#dogf",
+          "to": "#in-front"
+        },
+        {
+          "do": "drag",
+          "target": "#dogb",
+          "to": "#in-behind"
+        },
+        {
+          "do": "drag",
+          "target": "#bearf",
+          "to": "#in-front"
+        },
+        {
+          "do": "drag",
+          "target": "#bunny",
+          "to": "#in-front"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Above, Below, Behind",
+        "places": [
+          {
+            "id": "above",
+            "label": "Above",
+            "say": "above",
+            "pics": [
+              [
+                "🔴",
+                0,
+                24,
+                30
+              ],
+              [
+                "📦",
+                0,
+                62,
+                44
+              ]
+            ]
+          },
+          {
+            "id": "below",
+            "label": "Below",
+            "say": "below",
+            "pics": [
+              [
+                "🔴",
+                0,
+                72,
+                30
+              ],
+              [
+                "📦",
+                0,
+                32,
+                44
+              ]
+            ]
+          },
+          {
+            "id": "front",
+            "label": "In front",
+            "say": "in front",
+            "pics": [
+              [
+                "🎁",
+                0,
+                42,
+                64
+              ],
+              [
+                "🔴",
+                0,
+                62,
+                34
+              ]
+            ]
+          },
+          {
+            "id": "behind",
+            "label": "Behind",
+            "say": "behind",
+            "pics": [
+              [
+                "🔴",
+                30,
+                46,
+                42
+              ],
+              [
+                "🎁",
+                -8,
+                46,
+                64
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "duck1",
+            "say": "the duck and the gift",
+            "pics": [
+              [
+                "🦆",
+                78,
+                44,
+                48
+              ],
+              [
+                "🎁",
+                42,
+                46,
+                62
+              ]
+            ],
+            "fits": "behind"
+          },
+          {
+            "id": "duck2",
+            "say": "the duck and the gift",
+            "pics": [
+              [
+                "🎁",
+                52,
+                26,
+                44
+              ],
+              [
+                "🦆",
+                52,
+                68,
+                30
+              ]
+            ],
+            "fits": "below"
+          },
+          {
+            "id": "duck3",
+            "say": "the duck and the gift",
+            "pics": [
+              [
+                "🎁",
+                52,
+                38,
+                64
+              ],
+              [
+                "🦆",
+                52,
+                62,
+                36
+              ]
+            ],
+            "fits": "front"
+          },
+          {
+            "id": "duck4",
+            "say": "the duck and the gift",
+            "pics": [
+              [
+                "🦆",
+                52,
+                16,
+                28
+              ],
+              [
+                "🎁",
+                52,
+                58,
+                46
+              ]
+            ],
+            "fits": "above"
+          }
+        ]
+      },
+      "ask": "The same duck and the same gift! Where is the duck each time?",
+      "goal": "Each duck is under the word for its place.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#duck1",
+          "to": "#in-behind"
+        },
+        {
+          "do": "drag",
+          "target": "#duck2",
+          "to": "#in-below"
+        },
+        {
+          "do": "drag",
+          "target": "#duck3",
+          "to": "#in-front"
+        },
+        {
+          "do": "drag",
+          "target": "#duck4",
+          "to": "#in-above"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#duck1",
+          "to": "#in-above"
+        },
+        {
+          "do": "drag",
+          "target": "#duck2",
+          "to": "#in-below"
+        },
+        {
+          "do": "drag",
+          "target": "#duck3",
+          "to": "#in-front"
+        },
+        {
+          "do": "drag",
+          "target": "#duck4",
+          "to": "#in-behind"
+        }
+      ]
+    }
+  ]
+}

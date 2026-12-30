@@ -1,0 +1,462 @@
+{
+  "id": "what-made-it-happen",
+  "title": "What Made It Happen?",
+  "request": {
+    "topic": "Cause and effect in stories",
+    "grade": "kindergarten",
+    "objective": "Match what happened in a story with what made it happen."
+  },
+  "from": "k-audit 2026-12-30, night build (LA006-02-F)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: ask why it happened.",
+    "Two causes, then three, then what a character did.",
+    "Each cause makes two things happen at most, and only one cause fits each card."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "one thing makes another thing happen",
+    "summary": "The child hears what happened and puts it with the thing that made it happen (rain made the path muddy, Fox tripped and the eggs broke), which is identifying cause and effect in stories."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "What Made It Happen?",
+        "places": [
+          {
+            "id": "rain",
+            "label": "It rained",
+            "say": "it rained all day",
+            "pics": [
+              [
+                "🌧️",
+                0,
+                46,
+                60
+              ]
+            ]
+          },
+          {
+            "id": "hot",
+            "label": "It got hot",
+            "say": "it got very hot",
+            "pics": [
+              [
+                "☀️",
+                0,
+                46,
+                58
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "melt",
+            "say": "the chocolate got soft and runny",
+            "pics": [
+              [
+                "🍫",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "hot"
+          },
+          {
+            "id": "mud",
+            "say": "the path was full of puddles",
+            "bg": "grass",
+            "pics": [
+              [
+                "👢",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "rain"
+          },
+          {
+            "id": "ice",
+            "say": "the ice cream dripped",
+            "pics": [
+              [
+                "🍦",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "hot"
+          },
+          {
+            "id": "umb",
+            "say": "Frog got wet and took an umbrella",
+            "pics": [
+              [
+                "☂️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "rain"
+          }
+        ]
+      },
+      "ask": "Something made each thing happen. Was it the rain or the hot day?",
+      "goal": "Puddles and umbrella: rain; chocolate and ice cream: hot.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#melt",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#mud",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#umb",
+          "to": "#in-rain"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#melt",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#mud",
+          "to": "#in-rain"
+        },
+        {
+          "do": "drag",
+          "target": "#ice",
+          "to": "#in-hot"
+        },
+        {
+          "do": "drag",
+          "target": "#umb",
+          "to": "#in-hot"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "What Made It Happen?",
+        "places": [
+          {
+            "id": "hungry",
+            "label": "Hungry",
+            "say": "Dog was hungry",
+            "pics": [
+              [
+                "🐶",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "sleepy",
+            "label": "Sleepy",
+            "say": "Cat was sleepy",
+            "pics": [
+              [
+                "🐱",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "cold",
+            "label": "Cold",
+            "say": "Bird was cold",
+            "pics": [
+              [
+                "🐦",
+                0,
+                46,
+                56
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "scarf",
+            "say": "so a friend knitted a scarf",
+            "pics": [
+              [
+                "🧣",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "cold"
+          },
+          {
+            "id": "bone",
+            "say": "so the big bone was all gone",
+            "pics": [
+              [
+                "🦴",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "hungry"
+          },
+          {
+            "id": "bed",
+            "say": "so the lights went out early",
+            "pics": [
+              [
+                "🛏️",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "sleepy"
+          },
+          {
+            "id": "soup",
+            "say": "so there was no dinner left over",
+            "pics": [
+              [
+                "🍲",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "hungry"
+          }
+        ]
+      },
+      "ask": "Dog was hungry, Cat was sleepy, Bird was cold. What happened because of that?",
+      "goal": "Bone and dinner: hungry; lights out: sleepy; scarf: cold.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#scarf",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#bone",
+          "to": "#in-hungry"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#in-sleepy"
+        },
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-hungry"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#scarf",
+          "to": "#in-cold"
+        },
+        {
+          "do": "drag",
+          "target": "#bone",
+          "to": "#in-hungry"
+        },
+        {
+          "do": "drag",
+          "target": "#bed",
+          "to": "#in-hungry"
+        },
+        {
+          "do": "drag",
+          "target": "#soup",
+          "to": "#in-hungry"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "What Made It Happen?",
+        "places": [
+          {
+            "id": "trip",
+            "label": "Fox fell",
+            "say": "Fox tripped and fell",
+            "pics": [
+              [
+                "🦊",
+                0,
+                46,
+                58
+              ]
+            ]
+          },
+          {
+            "id": "late",
+            "label": "Slept late",
+            "say": "Fox slept too long",
+            "pics": [
+              [
+                "🛏️",
+                0,
+                46,
+                62
+              ]
+            ]
+          },
+          {
+            "id": "share",
+            "label": "Fox shared",
+            "say": "Fox shared his apples",
+            "pics": [
+              [
+                "🍎",
+                -24,
+                46,
+                44
+              ],
+              [
+                "🍎",
+                26,
+                46,
+                44
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "bus",
+            "say": "the bus left without him",
+            "bg": "street",
+            "pics": [
+              [
+                "🚌",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "late"
+          },
+          {
+            "id": "knee",
+            "say": "now he has a sore knee",
+            "pics": [
+              [
+                "🩹",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "trip"
+          },
+          {
+            "id": "thanks",
+            "say": "Rabbit said thank you",
+            "pics": [
+              [
+                "🐰",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "share"
+          },
+          {
+            "id": "eggs",
+            "say": "the eggs he carried all broke",
+            "pics": [
+              [
+                "🥚",
+                52,
+                46,
+                56
+              ]
+            ],
+            "fits": "trip"
+          }
+        ]
+      },
+      "ask": "Look at what Fox did. What did each one make happen?",
+      "goal": "Fell: knee and eggs; slept late: bus; shared: thank you.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-late"
+        },
+        {
+          "do": "drag",
+          "target": "#knee",
+          "to": "#in-trip"
+        },
+        {
+          "do": "drag",
+          "target": "#thanks",
+          "to": "#in-share"
+        },
+        {
+          "do": "drag",
+          "target": "#eggs",
+          "to": "#in-trip"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-late"
+        },
+        {
+          "do": "drag",
+          "target": "#knee",
+          "to": "#in-trip"
+        },
+        {
+          "do": "drag",
+          "target": "#thanks",
+          "to": "#in-share"
+        },
+        {
+          "do": "drag",
+          "target": "#eggs",
+          "to": "#in-late"
+        }
+      ]
+    }
+  ]
+}

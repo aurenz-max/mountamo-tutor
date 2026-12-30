@@ -1,0 +1,270 @@
+{
+  "id": "page-numbers",
+  "title": "What Page Is It?",
+  "request": {
+    "topic": "Page numbers",
+    "grade": "kindergarten",
+    "objective": "Identify page numbers and tell what they are for."
+  },
+  "from": "k-audit 2026-12-30, night build (LA006-06-C)",
+  "program": "../../programs/parts-of-the-page.tsx",
+  "polish": [
+    "One new idea: every page has a number, so you can find it again.",
+    "One number, then two numbers on a page, then a list that says where to look.",
+    "A tap reads each part, so the child decides what it is for."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "choose"
+    ],
+    "mechanism": "page numbers help you find your place",
+    "summary": "The child finds the number of a page among the other print on it, even when another number is there, and then uses the numbers of a list to find where to read, which is identifying page numbers and what they are for."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Find the Page Number",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "head",
+            "kind": "words",
+            "text": "My Gray Cat",
+            "say": "My Gray Cat",
+            "x": 30,
+            "y": 20,
+            "w": 280,
+            "h": 50,
+            "size": 32
+          },
+          {
+            "id": "picture",
+            "kind": "picture",
+            "pic": "🐱",
+            "say": "a picture of a cat",
+            "x": 110,
+            "y": 84,
+            "w": 200,
+            "h": 150
+          },
+          {
+            "id": "text",
+            "kind": "lines",
+            "say": "small words to read",
+            "x": 24,
+            "y": 246,
+            "w": 372,
+            "h": 66
+          },
+          {
+            "id": "num",
+            "kind": "small",
+            "text": "6",
+            "say": "six",
+            "x": 296,
+            "y": 328,
+            "w": 104,
+            "h": 44,
+            "size": 26
+          }
+        ],
+        "stickers": [
+          {
+            "id": "star",
+            "pic": "⭐",
+            "say": "the star",
+            "fits": "num"
+          }
+        ]
+      },
+      "ask": "Pages have numbers so you can find them again. Put the star on this page's number.",
+      "goal": "The star is on the 6 in the corner.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-num"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-head"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Find the Page Number",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "head",
+            "kind": "words",
+            "text": "Fox Is 5",
+            "say": "Fox is five",
+            "x": 40,
+            "y": 20,
+            "w": 320,
+            "h": 56,
+            "size": 36
+          },
+          {
+            "id": "picture",
+            "kind": "picture",
+            "pic": "🦊",
+            "say": "a picture of a fox",
+            "x": 110,
+            "y": 88,
+            "w": 200,
+            "h": 140
+          },
+          {
+            "id": "text",
+            "kind": "lines",
+            "say": "small words to read",
+            "x": 24,
+            "y": 240,
+            "w": 372,
+            "h": 74
+          },
+          {
+            "id": "num",
+            "kind": "small",
+            "text": "9",
+            "say": "nine",
+            "x": 10,
+            "y": 328,
+            "w": 104,
+            "h": 44,
+            "size": 26
+          }
+        ],
+        "stickers": [
+          {
+            "id": "star",
+            "pic": "⭐",
+            "say": "the star",
+            "fits": "num"
+          }
+        ]
+      },
+      "ask": "Two numbers here! One tells how old Fox is. Which one is the number of the page?",
+      "goal": "The star is on the 9 in the corner.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-num"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-head"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Where Do I Look?",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "picture",
+            "pic": "🐸",
+            "say": "frogs",
+            "x": 24,
+            "y": 14,
+            "w": 110,
+            "h": 100
+          },
+          {
+            "id": "n1",
+            "kind": "small",
+            "text": "4",
+            "say": "page four",
+            "x": 270,
+            "y": 30,
+            "w": 110,
+            "h": 70,
+            "size": 44
+          },
+          {
+            "id": "p2",
+            "kind": "picture",
+            "pic": "🐻",
+            "say": "bears",
+            "x": 24,
+            "y": 134,
+            "w": 110,
+            "h": 100
+          },
+          {
+            "id": "n2",
+            "kind": "small",
+            "text": "8",
+            "say": "page eight",
+            "x": 270,
+            "y": 150,
+            "w": 110,
+            "h": 70,
+            "size": 44
+          },
+          {
+            "id": "p3",
+            "kind": "picture",
+            "pic": "🦆",
+            "say": "ducks",
+            "x": 24,
+            "y": 254,
+            "w": 110,
+            "h": 100
+          },
+          {
+            "id": "n3",
+            "kind": "small",
+            "text": "12",
+            "say": "page twelve",
+            "x": 270,
+            "y": 270,
+            "w": 110,
+            "h": 70,
+            "size": 44
+          }
+        ],
+        "stickers": [
+          {
+            "id": "star",
+            "pic": "⭐",
+            "say": "the star",
+            "fits": "n2"
+          }
+        ]
+      },
+      "ask": "This list is at the front of a book. Which page will you open to read about bears?",
+      "goal": "The star is on 8, in the row with the bear.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-n2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#star",
+          "to": "#on-n1"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,327 @@
+{
+  "id": "letter-word-space",
+  "title": "Letter, Word, Space",
+  "request": {
+    "topic": "Letters, words and spaces",
+    "grade": "kindergarten",
+    "objective": "Tell a letter, a word and a space apart in print."
+  },
+  "from": "k-audit 2026-12-30, night build (LA001-01-D)",
+  "program": "../../programs/parts-of-the-page.tsx",
+  "polish": [
+    "One new idea: letters go together to make a word, and a space comes between words.",
+    "A letter and a word, then the space in a sentence, then all of them.",
+    "Any right place counts; tapping the print reads it."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "letters make words, and spaces keep words apart",
+    "summary": "The child puts a letter tag on a letter that stands alone, a word tag on a word and a space tag between two words, which is distinguishing between letters, words and spaces in print."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Letter or Word?",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "b",
+            "kind": "words",
+            "text": "b",
+            "say": "b",
+            "x": 150,
+            "y": 40,
+            "w": 120,
+            "h": 100,
+            "size": 84
+          },
+          {
+            "id": "sun",
+            "kind": "words",
+            "text": "sun",
+            "say": "sun",
+            "x": 90,
+            "y": 210,
+            "w": 240,
+            "h": 110,
+            "size": 84
+          }
+        ],
+        "stickers": [
+          {
+            "id": "word",
+            "text": "word",
+            "say": "a word",
+            "fits": "sun"
+          },
+          {
+            "id": "letter",
+            "text": "letter",
+            "say": "a letter",
+            "fits": "b"
+          }
+        ]
+      },
+      "ask": "One of these is a letter. One is a word, made of letters. Put the tags on.",
+      "goal": "Letter is on b and word is on sun.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#word",
+          "to": "#on-sun"
+        },
+        {
+          "do": "drag",
+          "target": "#letter",
+          "to": "#on-b"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#word",
+          "to": "#on-b"
+        },
+        {
+          "do": "drag",
+          "target": "#letter",
+          "to": "#on-sun"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Find a Space",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "the",
+            "kind": "words",
+            "text": "The",
+            "say": "the",
+            "x": 14,
+            "y": 130,
+            "w": 118,
+            "h": 90,
+            "size": 56
+          },
+          {
+            "id": "s1",
+            "kind": "space",
+            "say": "no letters here",
+            "x": 132,
+            "y": 130,
+            "w": 36,
+            "h": 90
+          },
+          {
+            "id": "pig",
+            "kind": "words",
+            "text": "pig",
+            "say": "pig",
+            "x": 168,
+            "y": 130,
+            "w": 90,
+            "h": 90,
+            "size": 56
+          },
+          {
+            "id": "s2",
+            "kind": "space",
+            "say": "no letters here",
+            "x": 258,
+            "y": 130,
+            "w": 36,
+            "h": 90
+          },
+          {
+            "id": "ran",
+            "kind": "words",
+            "text": "ran",
+            "say": "ran",
+            "x": 294,
+            "y": 130,
+            "w": 112,
+            "h": 90,
+            "size": 56
+          }
+        ],
+        "stickers": [
+          {
+            "id": "space",
+            "text": "space",
+            "say": "a space",
+            "fits": "s1 s2"
+          },
+          {
+            "id": "word",
+            "text": "word",
+            "say": "a word",
+            "fits": "the pig ran",
+            "nth": 1
+          }
+        ]
+      },
+      "ask": "The pig ran. Spaces keep the words apart. Put the tags on a space and a word.",
+      "goal": "Space is between two words and word is on a word.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#space",
+          "to": "#on-s1"
+        },
+        {
+          "do": "drag",
+          "target": "#word",
+          "to": "#on-pig"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#space",
+          "to": "#on-the"
+        },
+        {
+          "do": "drag",
+          "target": "#word",
+          "to": "#on-s1"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "All Three",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "m",
+            "kind": "words",
+            "text": "m",
+            "say": "m",
+            "x": 140,
+            "y": 28,
+            "w": 140,
+            "h": 90,
+            "size": 76
+          },
+          {
+            "id": "we",
+            "kind": "words",
+            "text": "We",
+            "say": "we",
+            "x": 14,
+            "y": 190,
+            "w": 104,
+            "h": 90,
+            "size": 56
+          },
+          {
+            "id": "s1",
+            "kind": "space",
+            "say": "no letters here",
+            "x": 118,
+            "y": 190,
+            "w": 38,
+            "h": 90
+          },
+          {
+            "id": "can",
+            "kind": "words",
+            "text": "can",
+            "say": "can",
+            "x": 156,
+            "y": 190,
+            "w": 104,
+            "h": 90,
+            "size": 56
+          },
+          {
+            "id": "s2",
+            "kind": "space",
+            "say": "no letters here",
+            "x": 260,
+            "y": 190,
+            "w": 38,
+            "h": 90
+          },
+          {
+            "id": "hop",
+            "kind": "words",
+            "text": "hop",
+            "say": "hop",
+            "x": 298,
+            "y": 190,
+            "w": 108,
+            "h": 90,
+            "size": 56
+          }
+        ],
+        "stickers": [
+          {
+            "id": "word",
+            "text": "word",
+            "say": "a word",
+            "fits": "we can hop",
+            "nth": 2
+          },
+          {
+            "id": "space",
+            "text": "space",
+            "say": "a space",
+            "fits": "s1 s2",
+            "nth": 1
+          },
+          {
+            "id": "letter",
+            "text": "letter",
+            "say": "a letter",
+            "fits": "m"
+          }
+        ]
+      },
+      "ask": "Now all three tags: a word, a space, and a letter that stands alone.",
+      "goal": "Word is on a word, space is between two words and letter is on m.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#word",
+          "to": "#on-hop"
+        },
+        {
+          "do": "drag",
+          "target": "#space",
+          "to": "#on-s2"
+        },
+        {
+          "do": "drag",
+          "target": "#letter",
+          "to": "#on-m"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#word",
+          "to": "#on-m"
+        },
+        {
+          "do": "drag",
+          "target": "#space",
+          "to": "#on-s1"
+        },
+        {
+          "do": "drag",
+          "target": "#letter",
+          "to": "#on-can"
+        }
+      ]
+    }
+  ]
+}

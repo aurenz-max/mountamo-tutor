@@ -1,0 +1,329 @@
+{
+  "id": "words-under-the-picture",
+  "title": "Words Under the Picture",
+  "request": {
+    "topic": "Picture captions",
+    "grade": "kindergarten",
+    "objective": "Use captions to understand pictures."
+  },
+  "from": "k-audit 2026-12-30, night build (LA006-06-F)",
+  "program": "../../programs/parts-of-the-page.tsx",
+  "polish": [
+    "One new idea: the small words under a picture tell what it shows.",
+    "Two captions, then three, then before and after.",
+    "A caption is read aloud when it is picked up."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "place"
+    ],
+    "mechanism": "a caption tells about its picture",
+    "summary": "The child picks up a line of words to hear it and puts it under the picture it tells about (makes honey, ready to pick, out at last), which is using captions to understand images."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "Words Under the Picture",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "picture",
+            "pic": "🐝",
+            "say": "a bee",
+            "x": 24,
+            "y": 30,
+            "w": 176,
+            "h": 200,
+            "caption": "c1"
+          },
+          {
+            "id": "c1",
+            "kind": "place",
+            "say": "a place for words",
+            "x": 24,
+            "y": 242,
+            "w": 176,
+            "h": 50
+          },
+          {
+            "id": "p2",
+            "kind": "picture",
+            "pic": "🦋",
+            "say": "a butterfly",
+            "x": 220,
+            "y": 30,
+            "w": 176,
+            "h": 200,
+            "caption": "c2"
+          },
+          {
+            "id": "c2",
+            "kind": "place",
+            "say": "a place for words",
+            "x": 220,
+            "y": 242,
+            "w": 176,
+            "h": 50
+          }
+        ],
+        "stickers": [
+          {
+            "id": "wings",
+            "text": "Orange wings",
+            "say": "Orange wings",
+            "fits": "c2"
+          },
+          {
+            "id": "stripes",
+            "text": "Makes honey",
+            "say": "Makes honey",
+            "fits": "c1"
+          }
+        ]
+      },
+      "ask": "Words under a picture tell about it. Hear each one and put it under its picture.",
+      "goal": "Makes honey is under the bee and orange wings under the butterfly.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#wings",
+          "to": "#on-c2"
+        },
+        {
+          "do": "drag",
+          "target": "#stripes",
+          "to": "#on-c1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#wings",
+          "to": "#on-c1"
+        },
+        {
+          "do": "drag",
+          "target": "#stripes",
+          "to": "#on-c2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Words Under the Picture",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "picture",
+            "pic": "🌱",
+            "say": "a sprout",
+            "x": 14,
+            "y": 16,
+            "w": 188,
+            "h": 128,
+            "caption": "c1"
+          },
+          {
+            "id": "c1",
+            "kind": "place",
+            "say": "a place for words",
+            "x": 14,
+            "y": 150,
+            "w": 188,
+            "h": 44
+          },
+          {
+            "id": "p2",
+            "kind": "picture",
+            "pic": "🌳",
+            "say": "a tree",
+            "x": 218,
+            "y": 16,
+            "w": 188,
+            "h": 128,
+            "caption": "c2"
+          },
+          {
+            "id": "c2",
+            "kind": "place",
+            "say": "a place for words",
+            "x": 218,
+            "y": 150,
+            "w": 188,
+            "h": 44
+          },
+          {
+            "id": "p3",
+            "kind": "picture",
+            "pic": "🍎",
+            "say": "an apple",
+            "x": 116,
+            "y": 204,
+            "w": 188,
+            "h": 120,
+            "caption": "c3"
+          },
+          {
+            "id": "c3",
+            "kind": "place",
+            "say": "a place for words",
+            "x": 116,
+            "y": 330,
+            "w": 188,
+            "h": 44
+          }
+        ],
+        "stickers": [
+          {
+            "id": "fruit",
+            "text": "Ready to pick",
+            "say": "Ready to pick",
+            "fits": "c3"
+          },
+          {
+            "id": "new",
+            "text": "Just came up",
+            "say": "Just came up",
+            "fits": "c1"
+          },
+          {
+            "id": "old",
+            "text": "Many years old",
+            "say": "Many years old",
+            "fits": "c2"
+          }
+        ]
+      },
+      "ask": "Three pictures, three lines of words. Where does each line go?",
+      "goal": "Just came up: sprout; many years old: tree; ready to pick: apple.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#fruit",
+          "to": "#on-c3"
+        },
+        {
+          "do": "drag",
+          "target": "#new",
+          "to": "#on-c1"
+        },
+        {
+          "do": "drag",
+          "target": "#old",
+          "to": "#on-c2"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#fruit",
+          "to": "#on-c1"
+        },
+        {
+          "do": "drag",
+          "target": "#new",
+          "to": "#on-c3"
+        },
+        {
+          "do": "drag",
+          "target": "#old",
+          "to": "#on-c2"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "Words Under the Picture",
+        "paper": "page",
+        "parts": [
+          {
+            "id": "p1",
+            "kind": "picture",
+            "pic": "🥚",
+            "say": "an egg",
+            "x": 24,
+            "y": 30,
+            "w": 176,
+            "h": 200,
+            "caption": "c1"
+          },
+          {
+            "id": "c1",
+            "kind": "place",
+            "say": "a place for words",
+            "x": 24,
+            "y": 242,
+            "w": 176,
+            "h": 50
+          },
+          {
+            "id": "p2",
+            "kind": "picture",
+            "pic": "🐣",
+            "say": "a chick",
+            "x": 220,
+            "y": 30,
+            "w": 176,
+            "h": 200,
+            "caption": "c2"
+          },
+          {
+            "id": "c2",
+            "kind": "place",
+            "say": "a place for words",
+            "x": 220,
+            "y": 242,
+            "w": 176,
+            "h": 50
+          }
+        ],
+        "stickers": [
+          {
+            "id": "after",
+            "text": "Out at last",
+            "say": "Out at last",
+            "fits": "c2"
+          },
+          {
+            "id": "cold",
+            "text": "Not open yet",
+            "say": "Not open yet",
+            "fits": "c1"
+          }
+        ]
+      },
+      "ask": "What happened to the egg? The words help you. Put them under the pictures.",
+      "goal": "Not open yet: the egg; out at last: the chick.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#after",
+          "to": "#on-c2"
+        },
+        {
+          "do": "drag",
+          "target": "#cold",
+          "to": "#on-c1"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#after",
+          "to": "#on-c1"
+        },
+        {
+          "do": "drag",
+          "target": "#cold",
+          "to": "#on-c2"
+        }
+      ]
+    }
+  ]
+}

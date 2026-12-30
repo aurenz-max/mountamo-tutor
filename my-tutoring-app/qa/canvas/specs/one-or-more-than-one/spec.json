@@ -1,0 +1,576 @@
+{
+  "id": "one-or-more-than-one",
+  "title": "One or More Than One",
+  "request": {
+    "topic": "Singular and plural",
+    "grade": "kindergarten",
+    "objective": "Sort things and their names into one and more than one."
+  },
+  "from": "k-audit 2026-12-30, night build (LA004-03-B)",
+  "program": "../../programs/scene-sort.tsx",
+  "polish": [
+    "One new idea: a word often gets an s sound at its end when there is more than one.",
+    "Pictures and words, then new things, then a word whose end is iz.",
+    "The spoken words carry no number; the picture and the end of the word agree."
+  ],
+  "serves": {
+    "grades": [
+      "K"
+    ],
+    "subject": "LANGUAGE_ARTS",
+    "action": [
+      "sort"
+    ],
+    "mechanism": "the end of the word tells if there is more than one",
+    "summary": "The child sees and hears a card (a cat, two cats, some boxes) and puts it with one or more than one, which is sorting singular and plural."
+  },
+  "problems": [
+    {
+      "params": {
+        "title": "One or More Than One",
+        "places": [
+          {
+            "id": "one",
+            "label": "One",
+            "say": "just one",
+            "pics": [
+              [
+                "🍎",
+                0,
+                46,
+                44
+              ]
+            ]
+          },
+          {
+            "id": "many",
+            "label": "More than one",
+            "say": "more than one",
+            "pics": [
+              [
+                "🍎",
+                -48,
+                46,
+                40
+              ],
+              [
+                "🍎",
+                0,
+                46,
+                40
+              ],
+              [
+                "🍎",
+                48,
+                46,
+                40
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "cat",
+            "say": "cat",
+            "pics": [
+              [
+                "🐱",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "one"
+          },
+          {
+            "id": "dogs",
+            "say": "dogs",
+            "pics": [
+              [
+                "🐶",
+                28,
+                32,
+                34
+              ],
+              [
+                "🐶",
+                76,
+                32,
+                34
+              ],
+              [
+                "🐶",
+                52,
+                60,
+                34
+              ]
+            ],
+            "fits": "many"
+          },
+          {
+            "id": "ball",
+            "say": "ball",
+            "pics": [
+              [
+                "⚽",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "one"
+          },
+          {
+            "id": "cups",
+            "say": "cups",
+            "pics": [
+              [
+                "🥤",
+                30,
+                46,
+                40
+              ],
+              [
+                "🥤",
+                74,
+                46,
+                40
+              ]
+            ],
+            "fits": "many"
+          }
+        ]
+      },
+      "ask": "Look and listen. Is it one, or more than one?",
+      "goal": "Cat and ball: one; dogs and cups: more than one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#dogs",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#cups",
+          "to": "#in-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#cat",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#dogs",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#ball",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#cups",
+          "to": "#in-one"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "One or More Than One",
+        "places": [
+          {
+            "id": "one",
+            "label": "One",
+            "say": "just one",
+            "pics": [
+              [
+                "🍎",
+                0,
+                46,
+                44
+              ]
+            ]
+          },
+          {
+            "id": "many",
+            "label": "More than one",
+            "say": "more than one",
+            "pics": [
+              [
+                "🍎",
+                -48,
+                46,
+                40
+              ],
+              [
+                "🍎",
+                0,
+                46,
+                40
+              ],
+              [
+                "🍎",
+                48,
+                46,
+                40
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "bee",
+            "say": "bee",
+            "pics": [
+              [
+                "🐝",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "one"
+          },
+          {
+            "id": "eggs",
+            "say": "eggs",
+            "pics": [
+              [
+                "🥚",
+                28,
+                32,
+                34
+              ],
+              [
+                "🥚",
+                76,
+                32,
+                34
+              ],
+              [
+                "🥚",
+                52,
+                60,
+                34
+              ]
+            ],
+            "fits": "many"
+          },
+          {
+            "id": "hat",
+            "say": "hat",
+            "pics": [
+              [
+                "👒",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "one"
+          },
+          {
+            "id": "stars",
+            "say": "stars",
+            "pics": [
+              [
+                "⭐",
+                30,
+                46,
+                40
+              ],
+              [
+                "⭐",
+                74,
+                46,
+                40
+              ]
+            ],
+            "fits": "many"
+          },
+          {
+            "id": "socks",
+            "say": "socks",
+            "pics": [
+              [
+                "🧦",
+                30,
+                46,
+                40
+              ],
+              [
+                "🧦",
+                74,
+                46,
+                40
+              ]
+            ],
+            "fits": "many"
+          }
+        ]
+      },
+      "ask": "Listen to the end of each word. One, or more than one?",
+      "goal": "Bee and hat: one; eggs, stars and socks: more than one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#bee",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#eggs",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#stars",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#socks",
+          "to": "#in-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#bee",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#eggs",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#hat",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#stars",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#socks",
+          "to": "#in-one"
+        }
+      ]
+    },
+    {
+      "params": {
+        "title": "One or More Than One",
+        "places": [
+          {
+            "id": "one",
+            "label": "One",
+            "say": "just one",
+            "pics": [
+              [
+                "🍎",
+                0,
+                46,
+                44
+              ]
+            ]
+          },
+          {
+            "id": "many",
+            "label": "More than one",
+            "say": "more than one",
+            "pics": [
+              [
+                "🍎",
+                -48,
+                46,
+                40
+              ],
+              [
+                "🍎",
+                0,
+                46,
+                40
+              ],
+              [
+                "🍎",
+                48,
+                46,
+                40
+              ]
+            ]
+          }
+        ],
+        "cards": [
+          {
+            "id": "box",
+            "say": "box",
+            "pics": [
+              [
+                "📦",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "one"
+          },
+          {
+            "id": "boxes",
+            "say": "boxes",
+            "pics": [
+              [
+                "📦",
+                30,
+                46,
+                40
+              ],
+              [
+                "📦",
+                74,
+                46,
+                40
+              ]
+            ],
+            "fits": "many"
+          },
+          {
+            "id": "bus",
+            "say": "bus",
+            "pics": [
+              [
+                "🚌",
+                52,
+                46,
+                54
+              ]
+            ],
+            "fits": "one"
+          },
+          {
+            "id": "fishes",
+            "say": "buses",
+            "pics": [
+              [
+                "🚌",
+                30,
+                46,
+                40
+              ],
+              [
+                "🚌",
+                74,
+                46,
+                40
+              ]
+            ],
+            "fits": "many"
+          },
+          {
+            "id": "brushes",
+            "say": "brushes",
+            "pics": [
+              [
+                "🪥",
+                28,
+                32,
+                34
+              ],
+              [
+                "🪥",
+                76,
+                32,
+                34
+              ],
+              [
+                "🪥",
+                52,
+                60,
+                34
+              ]
+            ],
+            "fits": "many"
+          }
+        ]
+      },
+      "ask": "Box and boxes! Hear how the word gets longer. Sort them all.",
+      "goal": "Box and bus: one; boxes, buses and brushes: more than one.",
+      "proof": [
+        {
+          "do": "drag",
+          "target": "#box",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#boxes",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#fishes",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#brushes",
+          "to": "#in-many"
+        }
+      ],
+      "miss": [
+        {
+          "do": "drag",
+          "target": "#box",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#boxes",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#bus",
+          "to": "#in-one"
+        },
+        {
+          "do": "drag",
+          "target": "#fishes",
+          "to": "#in-many"
+        },
+        {
+          "do": "drag",
+          "target": "#brushes",
+          "to": "#in-many"
+        }
+      ]
+    }
+  ]
+}
