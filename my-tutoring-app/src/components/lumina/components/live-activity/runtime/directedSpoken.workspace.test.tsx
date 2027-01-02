@@ -190,3 +190,53 @@ it('with no session to leave it, the question ends and the next one comes', asyn
   await h.pass(9000);
   expect(h.task().itemId).toBe('ants');
 });
+
+// Chris, 2027-01-02: "go back to the boss mode where the tutor responds, decisions API hears her response, then moves forward".
+const pip = (h: ReturnType<typeof mount>, text: string) => act(async () => { seam.conversation = [...seam.conversation, { role: 'assistant', content: text, timestamp: Date.now(), isAudio: true }]; });
+const hearing_ = () => { const told: any[] = []; (seam as any).sendSpokenQuestion = (q: any) => told.push(q); return told; };
+afterEach(() => { delete (seam as any).sendSpokenQuestion; });
+
+it('tells Pip the question with its sound, and leaves the answer to her', async () => {
+  const told = hearing_();
+  const h = mount([{ ...sound, sound: 'sss' }, spoken('bees')]);
+  expect(told).toEqual([{ id: 'b|0:s', task: sound.task, answer: 'sss', sound: 'sss' }]);
+  await h.say('(a sound, no words)');
+  await pip(h, 'Yes, sss!');
+  await h.pass(1000);
+  expect(h.task().workspace!.pendingResponse?.text).toBe('(a sound, no words)');
+  expect(asks).toHaveLength(0);
+  expect(seam.sent).toHaveLength(0);
+});
+it('ends the question on her last reply, and tells her which try is the last', async () => {
+  const told = hearing_();
+  const h = mount([spoken('bees'), spoken('ants')]);
+  for (let n = 1; n <= SPOKEN_TRIES; n++) { expect(h.task().itemId).toBe('bees'); await h.say(`${n + 5}`); await pip(h, 'Hmm, not quite!'); await h.pass(13_000); }
+  expect(told.filter(q => q?.id === 'b|0:bees').map(q => !!q.last)).toEqual([false, true]);
+  expect(told.at(-1)).toMatchObject({ id: 'b|1:ants' });
+  expect(h.task().itemId).toBe('ants');
+  expect(h.task().workspace!.attempts.at(-1)).toMatchObject({ itemId: 'bees', correct: false });
+});
+it('ignores an answer begun before the question on the board', async () => {
+  hearing_();
+  const h = mount([spoken('bees')]);
+  await act(async () => { seam.conversation = [{ role: 'user', content: 'Mm.', timestamp: Date.now(), isAudio: true, streamId: 1, transcriptFinished: true, question: 'a|3:moon' }]; });
+  await h.pass(8000);
+  expect(h.task().workspace!.pendingResponse).toBeUndefined();
+  expect(asks).toHaveLength(0);
+});
+it('falls back to the written line when she does not reply, and lets the child go on', async () => {
+  hearing_();
+  const silent = mount([spoken('bees'), spoken('ants')]);
+  await silent.say('seven');
+  await silent.pass(8000);
+  expect(asks).toHaveLength(1);
+  cleanup(); asks = []; seam.conversation = [];
+  let left = false;
+  const off = speakSessionLines(async () => true, () => { left = true; });
+  const h = mount([spoken('bees'), spoken('ants')]);
+  await h.say('can we skip this');
+  await pip(h, 'Sure, we can do something else.');
+  await h.pass(8000);
+  expect(left).toBe(true);
+  off();
+});

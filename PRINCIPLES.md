@@ -161,6 +161,13 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
   never names the wrong word. The Azure word judge (`useSpokenWordCapture`, `useVoiceAnswer`) is used only by the voice
   benches, by no primitive. Open: nothing known; `principles-scan.mjs --list=6` and the canvas gate catch new cases.
 
+- **The judge of a sound hears the sound** (2027-01-02): "we need to go back to the boss mode where the tutor responds, decisions API hears
+  her response, then moves forward, and we instruct the model to listen for the sound". In the beta a text model judged the transcript:
+  "Mm." for mmm, "Er." for rrr and nothing for fff were all "Not quite", and OpenAI's speech detector skipped most hissed sounds. Applies to
+  every spoken question with a key. `isSpokenSound` (boss.ts) marks the sounds (di-letter-sounds, letter-sound-link, cvc-speller, canvases
+  with a `letterSound`). Enforced by `boss.test.ts` and `backend/tests/test_openai_live.py`. Open: how well Pip's voice model tells sounds
+  apart is known only from a real lesson.
+
 ### 7. One Lumina look, chosen by what is being taught
 
 > "too cartoonish? some of my sons favorite examples are realistic trains and excavators" (12-22); "notice how you have

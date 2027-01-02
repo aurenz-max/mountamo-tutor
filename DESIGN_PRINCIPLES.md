@@ -401,6 +401,10 @@ built.
    normal lesson. "How did you know?" ends after any answer; any other question ends after three tries or silence, with the answer said
    kindly. Only the child's own words are an answer: what the app sends for Pip is marked `host`. Enforced by
    `directedSpoken.workspace.test.tsx` and `LuminaAIContext.runtime.test.tsx`.
+   A question with an answer is answered by Pip from the child's recording, never from its transcript ("go back to the boss mode where
+   the tutor responds, decisions API hears her response, then moves forward", 2027-01-02). She is told the question, its key and, for a
+   speech sound, to listen for the sound (`sendSpokenQuestion`, `for_a_spoken_answer`, `OpenAILiveSession.ask`). The director writes only
+   what needs no ear. Enforced by `directedSpoken.workspace.test.tsx` and `backend/tests/test_openai_live.py`.
    A reply that is too slow is said as "Can you say that one more time?", so the question stays answerable, and only the child's own work
    counts as them being busy, never a judge's note (kindergarten lessons, 12-29). A child who cannot read and has not started hears the
    task again after 10 seconds (`beta/quiet.ts`, `quiet.test.ts`). Pip names the lesson in plain words, never the standard's text

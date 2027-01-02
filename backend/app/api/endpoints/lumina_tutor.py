@@ -17,7 +17,7 @@ from ...services.ai_types import LiveConnectConfig, SpeechConfig, Content
 from ...core.config import settings
 from ...services import openai_live
 from ...services.ai_provider import LIVE_NOT_ALLOWED_CODE, LIVE_SIGN_IN_CODE, LearnerDataNotAllowed, live_allowed
-from ...services.tutor_instructions import OPEN_ACTIVITY, alone as line_rules, director_voice, PRESCHOOL, age_rules, for_a_pause, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
+from ...services.tutor_instructions import OPEN_ACTIVITY, alone as line_rules, director_voice, PRESCHOOL, age_rules, for_a_pause, for_a_spoken_answer, for_your_next_reply, just_the_facts, just_the_line, missed_line, tutor_rules
 from ...services.session_ledger import SessionLedger, classify_cue
 from ...services.live_activity_tools import LiveActivityTools, activity_tool, parse_activity_spec, activity_instruction
 from ...services.live_runtime_tools import LiveRuntimeTools, CombinedLiveTools, runtime_tool, parse_runtime_spec, RUNTIME_INSTRUCTION, MOVE_INSTRUCTION, DEMONSTRATION_INSTRUCTION
@@ -487,7 +487,9 @@ def input_transcription_message(transcription):
     unheard = getattr(transcription, "unheard", None) is True
     late = getattr(transcription, "late", None) is True
     return {"type": "user_transcription", "content": text or "", "finished": finished, **({"unheard": True} if unheard else {}),
-            **({"late": True} if late else {})}
+            **({"late": True} if late else {}),
+            # Which spoken question was open when this turn began; "" when it began before the one on the board.
+            **({"question": transcription.question} if getattr(transcription, "question", None) is not None else {})}
 
 
 class InputTranscriptBoundary:
@@ -1169,6 +1171,8 @@ async def lumina_tutor_session(websocket: WebSocket):
                 response = await tool_response_queue.get()
                 await session.send_tool_response(function_responses=[response])
         voice_turns = {"held": False}
+        # The spoken question on the board: the tutor answers the child's recording herself (`OpenAILiveSession.ask`).
+        spoken_question: Dict[str, Optional[Dict[str, str]]] = {"value": None}
         # Set when the client disconnects or a fatal error makes resuming moot —
         # breaks the reconnection loop below.
         stop_event = asyncio.Event()
@@ -1541,6 +1545,10 @@ async def lumina_tutor_session(websocket: WebSocket):
                             # The mount tool response already gives the tutor its opening.
                             continue
                         say = str(message.get("say") or "")[:1000]
+                        if director and message.get("source") == "dialogue_open_assignment":
+                            # The judge could not tell from her reply whether the answer was right: she hears it again and says so.
+                            await audio_queue.put({"say_plainly": True})
+                            continue
                         if director and not say:
                             # Under the lesson director only an exact line is spoken; Pip needs no notes to say it.
                             ledger.write("director-dropped-note", text=str(message.get("content", ""))[:200])
@@ -1572,6 +1580,10 @@ async def lumina_tutor_session(websocket: WebSocket):
                         # A gesture item is on screen (held), so the learner's voice opens no turn. Under manual brackets the
                         # client simply sends none; OpenAI's detector has to be told.
                         await audio_queue.put({"held": message.get("held") is True})
+
+                    elif message_type == "spoken_question":
+                        q = message.get("question")
+                        await audio_queue.put({"question": q if isinstance(q, dict) and q.get("id") and q.get("task") and q.get("answer") else None})
 
             except WebSocketDisconnect as disconnect:
                 # The close code and reason say who hung up and why (the live harness sends its failure as the reason).
@@ -1868,6 +1880,17 @@ async def lumina_tutor_session(websocket: WebSocket):
                         voice_turns["held"] = item["held"]
                         await session.hold_turns(item["held"])
                         ledger.write("voice-turns", held=item["held"])
+                        continue
+                    if isinstance(item, dict) and "question" in item:
+                        q = item["question"]
+                        spoken_question["value"] = q and {"id": str(q["id"])[:200], **for_a_spoken_answer(
+                            str(q["task"])[:1500], str(q["answer"])[:2000],
+                            str((lesson_context or {}).get("grade_level") or ""), str(q.get("sound") or "")[:40], q.get("last") is True)}
+                        await session.ask(spoken_question["value"])
+                        ledger.write("spoken-question", question=q)
+                        continue
+                    if isinstance(item, dict) and "say_plainly" in item:
+                        ledger.write("tutor-says-plainly", asked=await session.say_plainly())
                         continue
                     if isinstance(item, dict) and "activity" in item:
                         if item["activity"] == "activity_start":
@@ -2238,6 +2261,9 @@ async def lumina_tutor_session(websocket: WebSocket):
                                 ))
 
                         session.note = ledger.write
+                        session.on_answer = lambda: floor.expect_reply(FLOOR_REPLY_EXPECT_S)
+                        if spoken_question["value"]:
+                            await session.ask(spoken_question["value"])
                         if voice_turns["held"]:
                             await session.hold_turns(True)
 

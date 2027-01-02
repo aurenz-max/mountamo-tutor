@@ -13,7 +13,7 @@ import { classificationSorterBoss } from '../../primitives/visual-primitives/bio
 import { LIVE_ADAPTERS, type LivePrimitiveId } from './activityContract';
 import { LIVE_JOURNEYS } from './liveJourneySpec';
 import { ROTATION_DOCTRINE, TEACHING_ROTATION } from './adapters/adapterContract';
-import { bossEntry, renderBoss, SAY_OR_SHOW, SPOKEN, spokenBoss, spokenLeaksOf, TAP_ONE, tapBoss, wiringsOf, type Boss, type Card } from './boss';
+import { bossEntry, renderBoss, SAY_OR_SHOW, SPOKEN, spokenAssignment, spokenBoss, spokenLeaksOf, TAP_ONE, tapBoss, wiringsOf, type Boss, type Card } from './boss';
 import { askLeaks, type SpokenKey } from './spokenKey';
 import { leverScene, leverSet, type SceneOf } from './bossLevers';
 import { supportFact } from './supportFact';
@@ -194,6 +194,13 @@ describe('every boss on disk', () => {
       }
       expect(spokenItems, `${id}: its payloads have no spoken item to check`).toBeGreaterThan(0);
     }
+  });
+
+  it('marks an answer that is a speech sound, so the tutor listens for the sound (Chris, 2027-01-02)', () => {
+    const key = (answer: string, more = {}) => ({ answer, alsoAccept: [], ...more });
+    expect(['fff', 'mmm', 'rrr', 'shhh', '/t/', '/k/ /a/ /t/'].map(a => spokenAssignment('a', 'Say it', key(a)).sound)).toEqual(['fff', 'mmm', 'rrr', 'shhh', '/t/', '/k/ /a/ /t/']);
+    expect(spokenAssignment('a', 'Say it', key('kuh', { letterSound: 'c' })).sound).toBe('kuh');
+    for (const a of [key('fish'), key('three'), key('see'), key('S', { letterName: 's' }), key('1111')]) expect(spokenAssignment('a', 'Say it', a).sound).toBeUndefined();
   });
 
   it('a boss family builds a spoken assignment only through spokenAssignment', async () => {
