@@ -30,6 +30,8 @@ import {
   resolveLessonVoiceTurnConfig,
 } from '@/components/lumina/hooks/lessonVoiceTurnPolicy';
 
+import type { SpokenQuestion } from '@/components/lumina/components/live-activity/runtime/directedSpokenAnswer';
+
 // Message type from AI
 interface Message {
   role: 'user' | 'assistant';
@@ -40,6 +42,8 @@ interface Message {
   streamId?: number;
   /** Provider completion, distinct from microphone VAD silence. */
   transcriptFinished?: boolean;
+  /** The spoken question that was open when the child began (`sendSpokenQuestion`); '' when the turn began before the one on the board. */
+  question?: string;
   /** Tutor speech answering a scripted cue (the backend tags that turn). Kept
    *  for consumers that judge speech; transcript surfaces hide it. */
   cue?: boolean;
@@ -249,6 +253,9 @@ interface LuminaAIContextType {
   sendActivityEnd: (blip?: boolean) => void;
   /** Whether the learner's voice may open a turn. Needed when OpenAI finds the turns: it hears the mic, not our brackets. */
   sendVoiceTurnsHeld: (held: boolean) => void;
+  /** The spoken question on the board, or null: Pip hears the child's recording and answers it herself (backend `OpenAILiveSession.ask`).
+   *  Absent where no voice model listens (the lab's stand-in voice). */
+  sendSpokenQuestion?: (question: SpokenQuestion | null) => void;
   sharedVoiceTurns: LiveVoiceTurns & {
     subscribe: (listener: VoiceTurnListener) => () => void;
   };
@@ -445,6 +452,11 @@ export const LuminaAIProvider: React.FC<{
   const sendVoiceTurnsHeld = useCallback((held: boolean) => {
     const socket = socketRef.current;
     if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'voice_turns', held }));
+  }, []);
+
+  const sendSpokenQuestion = useCallback((question: SpokenQuestion | null) => {
+    const socket = socketRef.current;
+    if (socket?.readyState === WebSocket.OPEN) socket.send(JSON.stringify({ type: 'spoken_question', question }));
   }, []);
 
   /**
@@ -649,6 +661,7 @@ export const LuminaAIProvider: React.FC<{
               isAudio: true,
               streamId,
               transcriptFinished: message.finished === true,
+              ...(typeof message.question === 'string' ? { question: message.question } : {}),
             },
           ]);
         } else if (messageType === 'ai_turn_end') {
@@ -1444,6 +1457,7 @@ export const LuminaAIProvider: React.FC<{
     isListening,
     holdVoiceTurns,
     sendVoiceTurnsHeld,
+    sendSpokenQuestion,
     subscribeMicLevel,
     subscribeLearnerWords,
     directed,

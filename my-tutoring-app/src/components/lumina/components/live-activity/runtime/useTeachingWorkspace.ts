@@ -10,7 +10,7 @@ import { OBSERVATION_TIMEOUT_MS, postObservation } from './observationContract';
 import { abstainSpokenMiss, type KnownMiss, type SpokenMissDecision, type SpokenMissRequest } from './spokenMissContract';
 import { abstainSpokenWay, type KnownWay, type SpokenWayDecision, type SpokenWayRequest } from './spokenWayContract';
 import { SoundManager } from '../../../utils/SoundManager';
-import { isFillerUtterance, latestLearnerUtterance, WORDLESS_SOUND } from './learnerUtterance';
+import { isFillerUtterance, latestLearnerUtterance, tutorReplyTo, WORDLESS_SOUND } from './learnerUtterance';
 import { lastMiss, nextLever } from './observerLever';
 import { useWorkspacePin } from './workspacePin';
 import { useReportPracticeCredit } from './practiceCredit';
@@ -25,7 +25,7 @@ const QUIET_BEFORE_LINE_MS = 700;
 const AFTER_TEACHING_LINE_MS = 1500;
 /** A child who has just spoken is given this long for Pip's reply to begin before a teaching line goes ahead. */
 const REPLY_GRACE_MS = 6000;
-import { DIRECTED_LAST_FALLBACK, directedSpokenReply, HEARD_WAIT_MS, withHearing, DIRECTED_REPLY_TIMEOUT_MS, JUDGE_WAIT_MS, LINE_MOST_MS, NO_VOICE_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
+import { DIRECTED_LAST_FALLBACK, directedSpokenReply, HEARD_WAIT_MS, withHearing, DIRECTED_REPLY_TIMEOUT_MS, JUDGE_WAIT_MS, LINE_MOST_MS, NO_VOICE_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES, type SpokenQuestion } from './directedSpokenAnswer';
 import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
 
 export interface TeachingItem {
@@ -64,6 +64,8 @@ export interface TeachingItem {
    * transcript reading stands when there is no clip or no pick. Set by the spoken preset (`hearKeyOf`), not a primitive.
    */
   hear?: HearKey;
+  /** The answer is this speech sound ("fff"), no word. Set by the spoken preset (`isSpokenSound`), not a primitive. */
+  sound?: string;
 }
 /**
  * What a primitive sets on `workspace.current` in a layout effect; the hook publishes it after every
@@ -306,7 +308,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
           workspace: { progression: 'observer', ...(w?.teaching ? { teaching: true } : {}), objects: w?.objects ?? [], demonstration: w?.demonstration ?? [],
             ...(w?.levers?.length ? { levers: w.levers } : {}),
             ...(s.practice ? { practice: { returnsTo: latest.current.items[s.index].id } } : {}),
-            ...(i.expectedAnswer !== undefined ? { expectedAnswer: i.expectedAnswer } : {}),
+            ...(i.expectedAnswer !== undefined ? { expectedAnswer: i.expectedAnswer } : {}), ...(i.sound ? { answerSound: i.sound } : {}),
             ...(aiRef.current.directed && w?.whenRight && !w.teaching ? { whenRight: w.whenRight } : {}),
             ...(s.phase === 'checked' && s.lastResponse?.correct && !s.practice && s.index === latest.current.items.length - 1 ? { finishing: true } : {}),
             ...(pendingSpeech.current ? { pendingResponse: pendingSpeech.current } : {}),
@@ -491,7 +493,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   // The primitive's layout effects set `workspace.current`; this passive effect runs after all of them, in
   // this component and its children, so every render's scene reaches the tutor without a publish call of its own.
   // Unchanged scenes publish nothing (`changed` compares).
-  useEffect(() => { if (mounted.current) { publishWorkspace(); teachUnderDirector(); } });
+  useEffect(() => { if (mounted.current) { tellQuestion(); publishWorkspace(); teachUnderDirector(); } });
   useEffect(() => ai.sharedVoiceTurns?.subscribe({
     onTurnClose: () => { void Promise.resolve().then(() => { if (mounted.current) publishWorkspace(); }); },
   }), [ai.sharedVoiceTurns, changed]);
@@ -507,6 +509,12 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
         && (session.getSnapshot().phase === 'working' || session.getSnapshot().phase === 'checked' && session.getSnapshot().lastResponse?.correct === false) && speech
         && !examinedSpeech.current.has(speech.id)) {
       examinedSpeech.current.add(speech.id);
+      // Begun before this question was on the board: "Mm." for moon came a moment after sun opened, and was judged as sun (2027-01-02).
+      if (aiRef.current.directed && speech.question !== undefined && speech.question !== questionId()) {
+        runtime?.trace.record({ stage: 'learner_response', status: 'ignored', reason: 'The child began this before the question on the board.', input: { utterance: speech.text, question: speech.question } });
+        trackWork(); changed();
+        return;
+      }
       // Every finished turn opens the answer the tutor's verdict lands on, whatever the transcript reads: she heard the
       // audio (USER RULING 2026-11-13: if the tutor says right, it is right; wrong, it is wrong).
       pendingSpeech.current = { id: speech.id, text: speech.text };
@@ -514,7 +522,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
         input: { task: currentItem().task, utterance: speech.text,
           scope: { instanceId: latest.current.instanceId, itemId: currentItem().id } } });
       observeSpokenMiss(speech);
-      if (aiRef.current.directed) answerUnderDirector(speech);
+      if (aiRef.current.directed) { if (told.current.question?.id === questionId()) pipAnswered(speech); else answerUnderDirector(speech); }
     }
     trackWork();
     changed();
@@ -573,6 +581,24 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     if (asked.current.key !== key) asked.current = { key, tries: 0, quiet: 0, replied: true, closing: false };
     return asked.current;
   };
+  const questionId = () => `${latest.current.instanceId}|${session.getSnapshot().index}:${currentItem().id}`;
+  /** The spoken question Pip has been told, so she can answer the child's recording herself. Under the director, every question with a key;
+   *  in an ordinary lesson she hears the child anyway, and needs it only for a sound OpenAI's detector takes for no speech. */
+  const told = useRef<{ question: SpokenQuestion | null; sent: string }>({ question: null, sent: '' });
+  const tellQuestion = (open = true) => {
+    const ai = aiRef.current, s = session.getSnapshot(), i = currentItem(), w = latest.current.workspace.current;
+    if (!ai.sendSpokenQuestion) return;
+    const asks = open && activeRef.current && !suspended.current && s.phase !== 'completed' && !s.explain && i.response === 'speech' && i.expectedAnswer !== undefined
+      && isReady(w) && !w?.teaching && (ai.directed || !!i.sound);
+    const question: SpokenQuestion | null = asks ? { id: questionId(), task: i.task, answer: String(i.expectedAnswer), ...(i.sound ? { sound: i.sound } : {}),
+      ...(ai.directed && askedNow().tries >= SPOKEN_TRIES - 1 ? { last: true } : {}) } : null;
+    // A new connection has been told nothing.
+    const sent = question ? `${ai.isConnected}|${ai.sessionResumeCount}|${JSON.stringify(question)}` : '';
+    if (sent === told.current.sent) return;
+    told.current = { question, sent };
+    ai.sendSpokenQuestion(question);
+  };
+  useEffect(() => () => tellQuestion(false), []);
   /** Resolves once Pip has said the line just sent: her voice has come and gone. */
   const saidLine = async () => {
     const pause = () => new Promise(r => setTimeout(r, 100)), t0 = Date.now();
@@ -645,8 +671,68 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
       if (mounted.current && activeRef.current && task?.phase === 'working') aiRef.current.sendText('(the next task)', { ...taskLine(task, before), author: 'host' });
     }, 0);
   };
+  /** Pip has replied to this answer: the judge gets its time with the reply, and a question that is over moves on. `said` is her reply. */
+  const afterReply = async (on: typeof asked.current, i: TeachingItem, speech: { id: string; text: string } | null, said: string, last: boolean, how: boolean, mine: () => boolean) => {
+    const here = () => mounted.current && activeRef.current && asked.current === on && askedNow() === on;
+    on.replied = true;
+    // A child still talking, or Pip answering them, is not cut off by the next task.
+    for (let until = Date.now() + JUDGE_WAIT_MS; here() && mine() && Date.now() < until;) {
+      await new Promise(r => setTimeout(r, 100));
+      if (aiRef.current.sharedVoiceTurns?.isVoiceActive()) until = Math.max(until, Date.now() + 1500);
+    }
+    if (!here() || !mine()) return;
+    const s = session.getSnapshot(), credited = s.phase === 'checked' && !!s.lastResponse?.correct && !s.practice;
+    if (!credited && !last) return;
+    runtime?.trace.record({ stage: 'learner_response', status: 'moved_on', reason: credited ? 'The answer was credited and nothing had moved on.'
+      : how ? 'Any answer ends "how did you know?".' : speech ? 'The last try on this question.' : 'The child stayed silent.', input: { itemId: i.id, tries: on.tries } });
+    // The answer that ended it stays on the record as one that was not credited.
+    // With no reply from the director nobody judged it, so nothing is recorded as wrong.
+    if (!credited && !how && said !== DIRECTED_LAST_FALLBACK && speech && pendingSpeech.current?.id === speech.id) session.submit(speech.id, speech.text, 'speech', false, true, said);
+    stepOn(credited);
+  };
+  const leaveAsked = (i: TeachingItem) => {
+    runtime?.trace.record({ stage: 'learner_response', status: 'moved_on', reason: 'The child asked to go on.', input: { itemId: i.id } });
+    const leave = sessionMoveOn();
+    if (leave) leave(latest.current.instanceId); else stepOn(false);
+  };
   /**
-   * Under the lesson director Pip says only written lines: the director writes her reply to this answer, and the dialogue
+   * The child answered a question Pip was told: she has heard the recording and is answering it herself, and the dialogue observer reads that
+   * reply. Here only the question's end is kept. A recording she did not answer goes to the director's written line.
+   */
+  const pipAnswered = (speech: { id: string; text: string }) => {
+    const on = askedNow(), i = currentItem();
+    if (on.closing && on.tries >= SPOKEN_TRIES) return;
+    // An answer while she closes a silent question is heard after all.
+    on.replied = false; on.tries++; on.quiet = 0;
+    const last = on.tries >= SPOKEN_TRIES;
+    on.closing = last;
+    directedReply.current?.abort();
+    const abort = new AbortController();
+    directedReply.current = abort;
+    const mine = () => directedReply.current === abort;
+    const here = () => mounted.current && activeRef.current && asked.current === on && askedNow() === on;
+    tellQuestion();
+    void (async () => {
+      const reply = () => tutorReplyTo(aiRef.current.conversation, speech.id);
+      const t0 = Date.now();
+      // Her voice can be over before the child's words are written down, so her words say that she replied.
+      for (let quiet = 0; here() && mine() && quiet < 4 && Date.now() - t0 < (reply() ? LINE_MOST_MS : NO_VOICE_MS);) {
+        await new Promise(r => setTimeout(r, 100));
+        quiet = reply() && !aiRef.current.isAudioPlaying ? quiet + 1 : 0;
+      }
+      if (!here() || !mine()) return;
+      if (!reply()) { on.tries--; on.closing = false; answerUnderDirector(speech); return; }
+      runtime?.trace.record({ stage: 'learner_response', status: 'context', reason: 'Pip heard the recording and replied; the dialogue observer judges it.',
+        input: { utterance: speech.text, reply: reply(), tries: on.tries, last } });
+      await afterReply(on, i, speech, reply(), last, false, mine);
+      // Nobody could judge her reply: the child may have asked to go on, which the director reads from the words.
+      if (!here() || !mine() || last || pendingSpeech.current?.id !== speech.id || speech.text === WORDLESS_SOUND) return;
+      const { moveOn } = await directedSpokenReply({ task: i.task, heard: speech.text }, AbortSignal.any([abort.signal, AbortSignal.timeout(DIRECTED_REPLY_TIMEOUT_MS)]));
+      if (moveOn && here() && mine()) { pendingSpeech.current = null; on.closing = true; leaveAsked(i); }
+    })().finally(() => { if (mine()) on.replied = true; });
+  };
+  /**
+   * What needs no ear is a written line (`directedSpokenAnswer.ts`): the director writes her reply to this answer, and the dialogue
    * observer reads it for the verdict as it reads any tutor reply. A newer answer replaces the request. The question ends
    * by itself (`directedSpokenAnswer.ts`): `null` is a child who has said nothing.
    */
@@ -678,24 +764,10 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
         aiRef.current.sendText("(Pip's reply to the child's answer)", { say: line, interrupt: true, author: 'host' });
         await saidLine();
         if (moveOn) {
-          if (!here()) return;
-          runtime?.trace.record({ stage: 'learner_response', status: 'moved_on', reason: 'The child asked to go on.', input: { itemId: i.id } });
-          const leave = sessionMoveOn();
-          if (leave) leave(latest.current.instanceId); else stepOn(false);
+          if (here()) leaveAsked(i);
           return;
         }
-        on.replied = true;
-        const until = Date.now() + JUDGE_WAIT_MS;
-        while (here() && Date.now() < until) await new Promise(r => setTimeout(r, 100));
-        if (!here() || directedReply.current !== abort) return;
-        const s = session.getSnapshot(), credited = s.phase === 'checked' && !!s.lastResponse?.correct && !s.practice;
-        if (!credited && !last) return;
-        runtime?.trace.record({ stage: 'learner_response', status: 'moved_on', reason: credited ? 'The answer was credited and nothing had moved on.'
-          : how ? 'Any answer ends "how did you know?".' : speech ? 'The last try on this question.' : 'The child stayed silent.', input: { itemId: i.id, tries: on.tries } });
-        // The answer that ended it stays on the record as one that was not credited.
-        // With no reply from the director nobody judged it, so nothing is recorded as wrong.
-        if (!credited && !how && line !== DIRECTED_LAST_FALLBACK && speech && pendingSpeech.current?.id === speech.id) session.submit(speech.id, speech.text, 'speech', false, true, line);
-        stepOn(credited);
+        await afterReply(on, i, speech, line, last, how, () => directedReply.current === abort);
       })
       // However this request ended, the question listens for silence again unless a newer answer has taken over.
       .finally(() => { clearTimeout(timer); if (directedReply.current === abort) on.replied = true; });

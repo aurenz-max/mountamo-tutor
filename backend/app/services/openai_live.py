@@ -27,6 +27,8 @@ What differs, and where it is handled:
   * A child who talks just before one of the app's own lines (`alone`) starts stops it, and OpenAI then answers the talk instead: a right
     answer never got its praise (hide-by-color, 2026-12-24). Such a line is `owed`: it is said when the child stops, in place of that answer.
     A praise cut off near its start is owed once more.
+  * With a spoken question on the board (`ask`) the tutor hears the child's recording itself and answers it, as the session before OpenAI's
+    did: the recording is taken from the microphone here, whichever detector found the turn. OpenAI's own misses a hissed "fff".
   * No resumption handles and a 60 minute limit: the conversation is kept here as text and replayed into a new connection.
 Docs: https://developers.openai.com/api/docs/guides/realtime-conversations
 """
@@ -65,6 +67,13 @@ LEAD_MS = 300
 TALK_OVER_MS = 300
 # A frame this much of the turn's loudest one counts as loud: the voice, not the room behind it.
 LOUD_SHARE = 1 / 3
+# A child's answer that OpenAI's detector took for no speech (a hissed "fff", a hummed "mmm"), found by the client's detector: this loud, with
+# this much loud sound in it. In Chris's lesson of 2027-01-02 the room stayed under 0.068 and his sounds were 0.08 to 0.33.
+ANSWER_LEVEL = 0.07
+ANSWER_MS = 80
+# The same when it began while she was still talking: her own voice from the speakers must not answer her.
+ANSWER_OVER_MS = 250
+ANSWER_MOST_S = 12.0
 TOOL_WAIT_S = 5.0
 # Reconnect between turns before the 60 minute limit cuts a sentence.
 RECONNECT_AFTER_S = 55 * 60
@@ -343,8 +352,20 @@ class OpenAILiveSession:
         self.levels: List[float] = []          # loudness of each frame, 0 to 1
         # With OpenAI finding the turns: (arrived at, ms, loudness) of the last minute or so of frames, and when each detector's turn opened.
         self.frames: Deque[Tuple[float, float, float]] = deque(maxlen=800)
+        self.sound: Deque[Tuple[float, bytes]] = deque()  # the last ANSWER_MOST_S of the microphone: the answer is heard from it
+        # The spoken question on the board, written by the app: {id, text, instructions, ...}. The tutor answers the child's recording herself.
+        self.question: Optional[Dict[str, str]] = None
+        self.asked_at = 0.0
+        self.heard_from = 0.0                  # where the recording answered last began
+        self.heard_to = 0.0                    # the sound up to here has had its reply
+        self.answered_clip = ""                # the recording she answered last, to be asked about it once more
+        self.turn_question: Optional[str] = None  # the question that was open when the running turn began
+        self.turn_questions: Dict[str, Optional[str]] = {}
+        self.on_answer: Callable[[], None] = lambda: None  # a reply to the child is on its way; the endpoint holds the floor for it
         self.opened: Optional[float] = None
         self.client_opened: Optional[float] = None
+        self.turn_began = 0.0
+        self.opened_by_client = 0.0            # manual turns: when the running one began
         self.note: Callable[..., None] = lambda event, **fields: None  # the lesson log; the endpoint sets it
         # The model's response.
         self.active: Optional[str] = None      # id of the running response, or "asked" between the request and its start
@@ -443,7 +464,7 @@ class OpenAILiveSession:
 
     async def _respond(self) -> None:
         if not self.manual:
-            self.owed = self.alone
+            self.owed = None if self.alone and "audio" in self.alone else self.alone
         if self.speaking and not self.manual and not self.listen_only:
             self.wanted = False
             return  # OpenAI replies when the child stops, with this message already in the conversation
@@ -456,9 +477,61 @@ class OpenAILiveSession:
         self.active, self.wanted, self.voiced, self.mine, self.line = "asked", False, False, True, self.alone
         await self._trim(CONTEXT_MAX, CONTEXT_KEEP)
         # `input` here stands in for the conversation, for this reply only; the reply still joins the conversation.
+        sound = [{"type": "input_audio", "audio": self.alone["audio"]}] if self.alone and "audio" in self.alone else []
         only = {"response": {"metadata": {"asked_by": "app"}, "instructions": self.alone["instructions"], "tools": [], "tool_choice": "none", "input": [
-            {"type": "message", "role": "user", "content": [{"type": "input_text", "text": self.declined and self.alone.get("again") or self.alone["text"]}]}]}} if self.alone else {}
+            {"type": "message", "role": "user", "content": [{"type": "input_text", "text": self.declined and self.alone.get("again") or self.alone["text"]}, *sound]}]}} if self.alone else {}
         await self._send("response.create", event_id="ask", **only)
+
+    async def ask(self, question: Optional[Dict[str, str]]) -> None:
+        """The spoken question now on the board (`for_a_spoken_answer`), or None. The same `id` again is the same question, worded for the next try."""
+        async with self.lock:
+            if (question or {}).get("id") != (self.question or {}).get("id"):
+                self.asked_at, self.answered_clip = time.monotonic(), ""
+            self.question = question
+
+    async def say_plainly(self) -> bool:
+        """Her last answer was not clear to the judge: she hears the same recording again and says whether it is right."""
+        async with self.lock:
+            if not self.question or not self.answered_clip or self.speaking or self.active:
+                return False
+            await self._answer(self.answered_clip, self.question["again"])
+            return True
+
+    async def _answer(self, clip: str, text: str = "") -> None:
+        if self.active:
+            await self._stop_speaking()
+        elif time.monotonic() < self.plays_until:
+            await self._stop_playing()
+        self.cut_off, self.answered_clip = None, clip
+        # `text` stands in front of the recording, which is the whole conversation this reply gets.
+        self.alone = {"instructions": self.question["instructions"], "text": text or self.question["text"], "audio": clip}
+        self.on_answer()
+        await self._respond()
+
+    async def _child_spoke(self, since: float, found: bool) -> bool:
+        """The child finished a sound while a spoken question is open: the tutor hears the recording and answers it (Chris, 2027-01-02). Judged from
+        its transcript, every sound was wrong: "Mm." for mmm, "Er." for rrr, nothing at all for sss and fff. `found`: OpenAI's detector took the
+        turn. Otherwise it is the client's, and has to be loud enough to be the child."""
+        if not self.question or self.deaf or since < self.asked_at:
+            return False  # a sound begun before this question answers the one before it
+        start, now = max(since - 0.5, self.heard_to, self.asked_at), time.monotonic()
+        self.heard_from = start
+        over = start < self.plays_until
+        most, loud_ms, last = self._loud(start, max(start, min(now, self.plays_until)) if over else start)
+        if over and loud_ms < ANSWER_OVER_MS or not found and (most < ANSWER_LEVEL or loud_ms < ANSWER_MS):
+            return False
+        loud = [at for at, _, level in self.frames if at >= start and level > 0 and level >= most * LOUD_SHARE]
+        first, end = (loud[0], loud[-1]) if loud else (start, now)
+        clip = b"".join(pcm for at, pcm in self.sound if max(start, first - 0.4) <= at <= end + 0.4)
+        if len(clip) < MIN_TURN_MS * 32:
+            return False
+        self.heard_to = now
+        self.note("tutor-hears", question=self.question["id"], ms=round(len(clip) / 32), loudest=round(most, 4), found_by="openai" if found else "client")
+        if not found:
+            # Nothing will be written down for it. The app learns that the child answered, and the reply pairs with that.
+            self._deliver(_server(input_transcription=N(text="", finished=True, unheard=True, question=self.question["id"])))
+        await self._answer(base64.b64encode(Upsampler()(clip)).decode())
+        return True
 
     def _watch_owed(self) -> None:
         if self.owed_timer:
@@ -476,7 +549,7 @@ class OpenAILiveSession:
     def _line_cut(self) -> None:
         """Under the director every line is the lesson: one cut off by a noise is said again (`_words_in`). One nearly over is not."""
         heard = (time.monotonic() - self.item_started) * 1000 if self.item else 0.0
-        if self.listen_only and self.line and (self.active or heard < self.item_ms * CUT_LINE_HEARD):
+        if self.listen_only and self.line and "audio" not in self.line and (self.active or heard < self.item_ms * CUT_LINE_HEARD):
             self.cut_off = self.line
 
     async def _words_in(self, text: str) -> None:
@@ -590,9 +663,13 @@ class OpenAILiveSession:
                     most, loud_ms, _ = self._loud(self.client_opened - 0.5, self.client_opened - 0.5)
                     self.note("client-mic", ms=round((time.monotonic() - self.client_opened) * 1000), loudest=round(most, 4),
                               loud_ms=round(loud_ms), openai_open=self.opened is not None)
+                    # With a turn of OpenAI's open, its end is the end of the answer.
+                    if self.opened is None and not blip:
+                        await self._child_spoke(self.client_opened, found=False)
                 self.client_opened = time.monotonic() if activity_start is not None else None
             elif activity_start is not None:
                 self.speaking, self.turn_ms, self.up, self.levels = True, 0.0, Upsampler(), []
+                self.opened_by_client = time.monotonic()
                 self.wanted = False
                 self.cut = self._stop_retry()
                 if self.cut:
@@ -618,25 +695,36 @@ class OpenAILiveSession:
                 self.alone = None
                 await self._update_notes()
                 await self._send("input_audio_buffer.commit")
+                if self.listen_only and await self._child_spoke(self.opened_by_client, found=True):
+                    return
                 if self.listen_only:
                     self._deliver(_server(turn_complete=True))
                 else:
                     await self._respond()
             elif audio is not None and self.manual and not self.speaking:
+                self._keep(audio.data)
                 self.lead.append(audio.data)
                 while sum(map(len, self.lead)) - len(self.lead[0]) >= LEAD_MS * 32:
                     self.lead.pop(0)
             elif audio is not None and not self.deaf:
                 pcm = audio.data
-                level = float(np.sqrt(np.mean((np.frombuffer(pcm[:len(pcm) // 2 * 2], "<i2") / 32768.0) ** 2))) if len(pcm) > 1 else 0.0
+                level = self._keep(pcm)
                 if self.manual:
                     self.turn_ms += len(pcm) / 32
                     self.levels.append(level)
-                else:
-                    self.frames.append((time.monotonic(), len(pcm) / 32, level))
                 await self._send("input_audio_buffer.append", audio=base64.b64encode(self.up(pcm)).decode())
                 if self._talked_over():
                     await self._stop_playing()
+
+    def _keep(self, pcm: bytes) -> float:
+        """The newest frame of the microphone, and how loud it is."""
+        now = time.monotonic()
+        level = float(np.sqrt(np.mean((np.frombuffer(pcm[:len(pcm) // 2 * 2], "<i2") / 32768.0) ** 2))) if len(pcm) > 1 else 0.0
+        self.frames.append((now, len(pcm) / 32, level))
+        self.sound.append((now, pcm))
+        while now - self.sound[0][0] > ANSWER_MOST_S:
+            self.sound.popleft()
+        return level
 
     def _loud(self, since: float, counted_from: float) -> Tuple[float, float, float]:
         """The loudest frame since `since`, the ms of loud frames after `counted_from`, and when the last of them arrived."""
@@ -868,6 +956,12 @@ class OpenAILiveSession:
             # Automatic turns: the server has already cancelled the response.
             async with self.lock:
                 self.speaking, self.turn_ms, self.opened = True, -float(e.get("audio_start_ms") or 0), time.monotonic()
+                self.turn_began = min(self.opened, self.client_opened or self.opened)
+                if self.active and self.line and "audio" in self.line and not self.voiced:
+                    # The child had not finished: the reply she had not begun is asked for again, about all of it.
+                    self.heard_to = self.turn_began = self.heard_from
+                # "" is a turn begun before the question on the board: it answers the one before it.
+                self.turn_question = None if not self.question else self.question["id"] if self.turn_began >= self.asked_at else ""
                 playing = max(0.0, self.plays_until - self.opened)
                 self.note("openai-turn-start", audio_start_ms=e.get("audio_start_ms"), tutor_playing_ms=round(playing * 1000),
                           client_open=self.client_opened is not None)
@@ -898,6 +992,7 @@ class OpenAILiveSession:
         elif kind == "input_audio_buffer.committed":
             self.transcribing[e["item_id"]] = "voice" if self.voice else "quiet"
             self.voice = False
+            self.turn_questions[e["item_id"]] = self.turn_question
             self._holds(e["item_id"], self.turn_ms / 100)
             if self.wait_timer:
                 self.wait_timer.cancel()
@@ -908,10 +1003,16 @@ class OpenAILiveSession:
                     self.active, self.mine = "asked", False  # the server starts this one itself
                 if self.owed:
                     self._watch_owed()
+                self.heard_to = time.monotonic()  # OpenAI answers this one itself
+            elif not self.manual:
+                async with self.lock:
+                    if await self._child_spoke(self.turn_began, found=True):
+                        self.transcribing[e["item_id"]] = "voice"  # answered, so it is the child's turn whatever is written down
         elif kind in ("conversation.item.input_audio_transcription.completed", "conversation.item.input_audio_transcription.failed"):
             if kind.endswith("failed"):
                 logger.warning("OpenAI could not write down the child's words: %s", e.get("error"))
             turn = self.transcribing.pop(e["item_id"], None)
+            question = self.turn_questions.pop(e["item_id"], None)
             late = self.late.pop(e["item_id"], None) if not turn else None
             if late:
                 # The tutor already answered the audio (12-30: "frog do a handstand" came back after 4 s and was thrown away, so
@@ -920,14 +1021,14 @@ class OpenAILiveSession:
                 self.note("openai-turn-words", words=len(text.split()), late=True)
                 self._remember("user", text)
                 if text:
-                    self._deliver(_server(input_transcription=N(text=text, finished=True, late=True)))
+                    self._deliver(_server(input_transcription=N(text=text, finished=True, late=True, question=question)))
             elif turn:
                 text = (e.get("transcript") or "").strip()
                 # A held "mmmm" has no words to write down. Under the director it is still the child's turn: the app has the clip heard.
                 unheard = self.listen_only and not text and turn == "voice"
                 self.note("openai-turn-words", words=len(text.split()), **({"unheard": True} if unheard else {}))
                 self._remember("user", text)
-                self._deliver(_server(input_transcription=N(text=text, finished=True, unheard=unheard)))
+                self._deliver(_server(input_transcription=N(text=text, finished=True, unheard=unheard, question=question)))
                 self._release()
                 # A hum over her line is the child's turn too: the line is not said again over the answer to it.
                 await self._words_in(text or ("(a sound)" if unheard else ""))

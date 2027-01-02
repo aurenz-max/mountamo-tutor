@@ -220,12 +220,16 @@ export function hearKeyOf(key: SpokenKey, misses: readonly KnownMiss[]): HearKey
   return hear.answers.length && hearCandidates(hear, misses) ? hear : undefined;
 }
 
+/** Whether the answer is a speech sound ("fff", "/t/", "/k/ /a/ /t/") and no word, so the tutor listens for the sound itself. */
+export const isSpokenSound = (key: Pick<SpokenKey, 'answer' | 'meaning' | 'letterName' | 'letterSound'>) =>
+  !key.meaning && !key.letterName && (!!key.letterSound || /^\s*\/.+\/\s*$/.test(key.answer) || /^(?=(.)\1\1|.(.)\2\2)[a-z]{3,6}$/i.test(key.answer.trim()));
+
 /** The one spoken assignment: the ask, the key as the judge reads it (`spokenKeyText`), the known misses, and what
  *  the clip is heard against (`hearKeyOf`). */
 export function spokenAssignment(id: string, task: string, key: SpokenKey, misses: readonly KnownMiss[] = []): TeachingAssignment {
   const hear = hearKeyOf(key, misses);
   return { id, task, response: 'speech', expectedAnswer: spokenKeyText(key), ...(misses.length ? { misses: [...misses] } : {}),
-    ...(hear ? { hear } : {}) };
+    ...(hear ? { hear } : {}), ...(isSpokenSound(key) ? { sound: key.answer } : {}) };
 }
 
 /**

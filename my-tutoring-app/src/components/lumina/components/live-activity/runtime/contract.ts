@@ -82,6 +82,8 @@ export interface TutorPrimitiveState {
     progression?: 'observer' | 'learner';
     pendingResponse?: { id: string; text: string };
     expectedAnswer?: string;
+    /** The spoken answer is this speech sound ("fff"), no word: the tutor is told to listen for the sound. */
+    answerSound?: string;
     /** Under the lesson director only: what is so on the board once this task is right, for the lines written ahead. Pip never sees it. */
     whenRight?: string;
     /** A teaching stretch: Pip teaches, and nothing is asked of the child yet. */
