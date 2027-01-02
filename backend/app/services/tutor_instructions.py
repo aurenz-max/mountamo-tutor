@@ -210,20 +210,24 @@ def listen_for_a_sound(sound: str) -> str:
             "for a word it happens to resemble. ")
 
 
-def for_a_spoken_answer(task: str, answer: str, grade_level: str, sound: str = "", last: bool = False) -> Dict[str, str]:
+def for_a_spoken_answer(task: str, answer: str, grade_level: str, sound: str = "", last: bool = False, wrong: str = "",
+                        unheard: str = "Ooh, say that one more time!") -> Dict[str, str]:
     """The reply to a child who has just answered a spoken question, made from the recording alone: she hears it, says whether it is right, and the
-    decisions model reads what she said (DialogueObserver). `last`: this try ends the question, so the answer is told."""
+    decisions model reads what she said (DialogueObserver). `last`: this try ends the question, so the answer is told. `wrong` and `unheard` are the
+    app's own lines for a try that is not right and one she could not make out. Left to word them, she gave the answer away ("Say it nice and loud,
+    fff!") and read the judging note aloud ("A short fff counts, too!", kindergarten sounds 2027-01-02)."""
     key = answer.strip().rstrip(".")
-    wrong = ("say kindly that it is not that, then tell them the answer in one short sentence. Ask nothing and invite no other try: the app moves on."
+    wrong = (f"your whole reply is exactly: \"{wrong}\"" if wrong and not last else "say kindly that it is not that, then tell them the answer in one short sentence. Ask nothing and invite no other try: the app moves on."
              if last else "open with \"Hmm, not quite!\", then give ONE small thing to listen for or look at and let them try again. Never say the right answer, "
              "not even to rule it out, and never make its sound for them.")
     rules = f"""# THE CHILD IS ANSWERING YOU OUT LOUD
 You asked: "{task}"
 The right answer is: {key}.
+What stands above is for you alone: never say that anything counts, and never explain how you judge.
 You hear a recording of the child's answer. {listen_for_a_sound(sound) if sound else ''}Compare what you HEAR with the right answer before you speak.
 - RIGHT: your first word is "Yes", then say the answer itself, happily, in ten words at most. Then stop; the app moves on.
 - NOT RIGHT: {wrong} Two short sentences at most.
-- You cannot hear a child in it at all: say only "I didn't hear you yet. Say it nice and loud!"
+- You cannot tell what they said: do not guess and do not say the answer. Your whole reply is exactly: "{unheard}"
 - They ask you something or ask for help: answer that in one short sentence, and do not say how they did."""
     text = "This is the child's answer. Listen to it, then say your line to the child."
     return {"instructions": alone(grade_level) + "\n\n" + rules, "text": text,

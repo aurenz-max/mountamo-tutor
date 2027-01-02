@@ -1416,3 +1416,10 @@ def test_a_hissed_sound_reaches_pip_and_her_words_come_back_through_the_endpoint
         until("ai_turn_end")
     assert len(got) == 2 and all(r["input"][0]["content"][1]["type"] == "input_audio" for r in got)
     assert "is a SOUND" in got[0]["instructions"] and "fish" in got[0]["instructions"]
+
+
+def test_a_wrong_try_and_an_unclear_one_get_the_apps_own_lines():
+    """ "Say it nice and loud, fff!" gave the answer away, and "A short fff counts, too!" was the judging note read aloud (2027-01-02)."""
+    told = for_a_spoken_answer("What sound?", '"fff". A short sound counts.', "K", "fff", wrong="Hmm, not quite! What sound?", unheard="Once more!")["instructions"]
+    assert 'exactly: "Hmm, not quite! What sound?"' in told and 'exactly: "Once more!"' in told and "never say that anything counts" in told
+    assert "tell them the answer" in for_a_spoken_answer("What sound?", "fff", "K", last=True, wrong="Hmm!")["instructions"]
