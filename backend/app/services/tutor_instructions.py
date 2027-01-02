@@ -202,6 +202,34 @@ _HOW_MANY = re.compile(r"\bhow many\b|\bcount\b", re.I)
 # The note beside every turn on a screen that teaches (principle 11): one step of the teach, check, apply cycle, short, and never dead
 # air. The trash truck lesson (2026-12-27): a turn of only the section title then 32 s of silence, 51-word turns, and "The wheels help
 # it move. What do the wheels do?"
+def listen_for_a_sound(sound: str) -> str:
+    """How to judge an answer that is a speech sound and no word. Written down, "fff" is nothing, "rrr" is "Er." and "mmm" is "Mm.", and all of them
+    were called wrong (Chris, 2027-01-02: "we instruct the model to listen for the sound")."""
+    return (f"The answer is a SOUND made with the mouth, \"{sound}\", not a word and not a letter's name. Listen to the sound itself: a hiss, a hum, a buzz, a growl or a "
+            "little puff of air IS an answer, short or long, soft or noisy, and with a small \"uh\" after it. Never take it for noise, for a yes or "
+            "for a word it happens to resemble. ")
+
+
+def for_a_spoken_answer(task: str, answer: str, grade_level: str, sound: str = "", last: bool = False) -> Dict[str, str]:
+    """The reply to a child who has just answered a spoken question, made from the recording alone: she hears it, says whether it is right, and the
+    decisions model reads what she said (DialogueObserver). `last`: this try ends the question, so the answer is told."""
+    key = answer.strip().rstrip(".")
+    wrong = ("say kindly that it is not that, then tell them the answer in one short sentence. Ask nothing and invite no other try: the app moves on."
+             if last else "open with \"Hmm, not quite!\", then give ONE small thing to listen for or look at and let them try again. Never say the right answer, "
+             "not even to rule it out, and never make its sound for them.")
+    rules = f"""# THE CHILD IS ANSWERING YOU OUT LOUD
+You asked: "{task}"
+The right answer is: {key}.
+You hear a recording of the child's answer. {listen_for_a_sound(sound) if sound else ''}Compare what you HEAR with the right answer before you speak.
+- RIGHT: your first word is "Yes", then say the answer itself, happily, in ten words at most. Then stop; the app moves on.
+- NOT RIGHT: {wrong} Two short sentences at most.
+- You cannot hear a child in it at all: say only "I didn't hear you yet. Say it nice and loud!"
+- They ask you something or ask for help: answer that in one short sentence, and do not say how they did."""
+    text = "This is the child's answer. Listen to it, then say your line to the child."
+    return {"instructions": alone(grade_level) + "\n\n" + rules, "text": text,
+            "again": "This is the child's answer once more. Say plainly whether it is right, and if it is, say the answer itself."}
+
+
 TEACH_TURN = ("This screen teaches; nothing on it is graded. Take ONE step of TEACHING 3, in at most three short sentences: if the child "
               "just answered your question, say yes or gently set it right, with one line of why. Then teach the next key idea with a real "
               "detail, naming the part of the picture (show_view turns the picture when it is offered), and end with one question that "
@@ -226,6 +254,7 @@ def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) ->
     task = state.get("task") or {}
     workspace = task.get("workspace") or {}
     owner, key = workspace.get("progression"), workspace.get("expectedAnswer")
+    sound = listen_for_a_sound(workspace["answerSound"]) if workspace.get("answerSound") else ""
     short = " One or two short sentences in all."
     # A screen to learn from, not a task: a deep dive section, a how-it-works reading, an ungraded teaching surface. The by-hand note
     # below told her the child's words were no answer, so "It carries the trash." got "point to them" and then silence (2026-12-27).
@@ -252,10 +281,10 @@ def for_your_next_reply(state: Optional[Dict[str, Any]], alone: bool = False) ->
     if alone:
         stuck = ""
     if key and line:
-        return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. If their words match it: {credit} If not, never say yes and "
+        return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. {sound}If their {'sound' if sound else 'words'} match{'es' if sound else ''} it: {credit} If not, never say yes and "
                 f"never say the right answer. Say only: \"Hmm, not quite! {line}\"" + stuck)
     if key:
-        return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. If their words match it: {credit} If not, open with \"Hmm, not quite!\", never say yes, "
+        return (f"The child answers this out loud. The right answer is: {str(key).rstrip('. ')}. {sound}If their {'sound' if sound else 'words'} match{'es' if sound else ''} it: {credit} If not, open with \"Hmm, not quite!\", never say yes, "
                 "give one small thing to try, and never say the right answer, not even to rule it out." + stuck)
     by_hand = ("Their last try is not right yet. You may say so once, cheerfully. " if checked is False else "") + (
         "The child answers this with their hands, so their words are not an answer. Do not judge their words: no "

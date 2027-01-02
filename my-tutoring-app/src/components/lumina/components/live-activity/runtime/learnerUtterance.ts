@@ -12,10 +12,15 @@ export function isFillerUtterance(text: string) {
   return words.every(w => FILLER.has(w));
 }
 
+/** What the tutor has said since the utterance `speechId` began. */
+export function tutorReplyTo(messages: readonly { role: 'user' | 'assistant'; content: string }[], speechId: string) {
+  return messages.slice(Number(speechId.split(':')[1]) + 1).filter(m => m.role === 'assistant').map(m => m.content).join('').trim();
+}
+
 /** Reassemble source speech, preserving provider spaces and split words. Never grade a trailing chunk. */
 export function latestLearnerUtterance(messages: readonly {
   role: 'user' | 'assistant'; content: string; timestamp: number; streamId?: number;
-  isAudio?: boolean; transcriptFinished?: boolean; host?: boolean;
+  isAudio?: boolean; transcriptFinished?: boolean; host?: boolean; question?: string;
 }[], floor: number) {
   let end = messages.length - 1;
   // What the app wrote (`host`) is no answer, Pip's own lines above all.
@@ -35,5 +40,5 @@ export function latestLearnerUtterance(messages: readonly {
   while (before > 0 && (messages[before - 1].role === 'assistant' || messages[before - 1].host)) before--;
   const priorTutor = messages.slice(before, start).filter(m => !m.host).map(m => m.content).join('').trim();
   return { text: messages.slice(start, end + 1).filter(m => m.role === 'user' && !m.host && m.streamId === last.streamId).map(m => m.content).join('').trim(),
-    id: `speech:${start}:${messages[start].timestamp}`, ...(priorTutor ? { priorTutor } : {}) };
+    id: `speech:${start}:${messages[start].timestamp}`, ...(priorTutor ? { priorTutor } : {}), ...(messages[start].question !== undefined ? { question: messages[start].question } : {}) };
 }

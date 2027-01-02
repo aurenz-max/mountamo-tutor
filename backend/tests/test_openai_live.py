@@ -13,7 +13,7 @@ from app.services import ai_types as types
 
 from app.services import ai_provider, openai_live
 from app.services.live_runtime_tools import runtime_tool
-from app.services.tutor_instructions import just_the_line
+from app.services.tutor_instructions import for_a_spoken_answer, just_the_line
 
 
 class Socket:
@@ -328,7 +328,7 @@ def test_session_config(monkeypatch):
 
 
 @contextmanager
-def tutor_endpoint(monkeypatch, openai_side, turns):
+def tutor_endpoint(monkeypatch, openai_side, turns, **session):
     """The real endpoint, client messages and all, against a local socket that speaks OpenAI's events. Yields the client, in a lesson."""
     import threading
     import websockets
@@ -359,7 +359,7 @@ def tutor_endpoint(monkeypatch, openai_side, turns):
     with TestClient(app).websocket_connect("/lumina-tutor") as c:
         c.send_json({"type": "authenticate", "token": "t", "session_mode": "standalone", "lesson_context": {"topic": "Counting"},
                      "primitive_context": {"primitive_type": "agent-canvas", "instance_id": "i", "primitive_data": {}, "owns_opening": True,
-                                           "audio_input": {"manual_activity": True}}})
+                                           "audio_input": {"manual_activity": True}}, **session})
         yield c
     box["loop"].call_soon_threadsafe(stop.set)
     thread.join(5)
@@ -1247,3 +1247,172 @@ def test_a_hum_with_no_words_in_it_is_still_the_childs_turn(level, unheard):
                      {"type": "conversation.item.input_audio_transcription.completed", "item_id": "u1", "transcript": ""})
         assert next(f for e, f in notes if e == "openai-turn-words").get("unheard", False) is unheard
     run(scenario, manual=False, listen_only=True)
+
+
+# ── A spoken question: the tutor hears the recording and answers it (Chris, 2027-01-02) ──────────────────────────────
+
+def mic(level, ms=100):
+    return types.Blob(data=(np.ones(16 * ms) * level).astype("<i2").tobytes(), mime_type="audio/pcm;rate=16000")
+
+
+def question(i="moon", last=False):
+    return {"id": i, **for_a_spoken_answer(f'What is the first sound in "{i}"?', '"fff".', "K", "fff", last)}
+
+
+def asked_for(ws):
+    return [e["response"] for e in ws.sent if e["type"] == "response.create"]
+
+
+async def press(s, level=6000, frames=6):
+    """A sound only the client's detector found."""
+    await s.send_realtime_input(activity_start=types.ActivityStart())
+    for _ in range(frames):
+        await s.send_realtime_input(audio=mic(level))
+    await s.send_realtime_input(activity_end=types.ActivityEnd())
+
+
+@pytest.mark.parametrize("level, answers", [(6000, 1), (1200, 0)])
+def test_a_sound_openai_takes_for_no_speech_is_heard_and_answered(level, answers):
+    """Five loud "fff"s opened no turn and got silence. The room (under 0.07) gets no reply."""
+    async def scenario(s, ws, server):
+        await s.ask(question())
+        await press(s, level)
+        assert len(asked_for(ws)) == answers
+        if answers:
+            [text, sound] = asked_for(ws)[0]["input"][0]["content"]
+            assert sound["type"] == "input_audio" and len(base64.b64decode(sound["audio"])) > 20000
+            assert "SOUND" in asked_for(ws)[0]["instructions"] and "fff" in asked_for(ws)[0]["instructions"]
+            told = s.out.get_nowait().server_content.input_transcription
+            assert told.unheard and told.question == "moon"  # the app learns that the child answered, before her words
+    run(scenario, manual=False, listen_only=True)
+
+
+def test_without_a_spoken_question_the_directed_tutor_answers_nobody():
+    async def scenario(s, ws, server):
+        await press(s)
+        await s.ask(question())
+        await s.ask(None)
+        await press(s)
+        assert not asked_for(ws)
+    run(scenario, manual=False, listen_only=True)
+
+
+def test_a_turn_openai_finds_gets_one_reply_and_her_words_follow_the_childs():
+    async def scenario(s, ws, server):
+        await s.ask(question())
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        await server({"type": "input_audio_buffer.speech_started", "audio_start_ms": 0})
+        for _ in range(6):
+            await s.send_realtime_input(audio=mic(6000))
+        await s.send_realtime_input(activity_end=types.ActivityEnd())
+        assert not asked_for(ws)  # OpenAI's turn is open: its end is the end of the answer
+        await server({"type": "input_audio_buffer.speech_stopped", "audio_end_ms": 600}, {"type": "input_audio_buffer.committed", "item_id": "u1"})
+        assert len(asked_for(ws)) == 1
+        await server(created(app=True), words("Yes, fff!"), audio(), done(), heard("Er."))
+        assert [x for x in seen(s) if x != "audio"][:2] == ["child:Er.", "tutor:Yes, fff!"]
+        assert len(asked_for(ws)) == 1
+    run(scenario, manual=False, listen_only=True)
+
+
+def test_a_sound_begun_before_the_question_answers_the_one_before_it():
+    """ "Mm." for moon ended a moment after sun opened, and was judged as sun."""
+    async def scenario(s, ws, server):
+        await s.ask(question("moon"))
+        await server({"type": "input_audio_buffer.speech_started", "audio_start_ms": 0})
+        await s.send_realtime_input(audio=mic(6000))
+        await asyncio.sleep(0.01)
+        await s.ask(question("sun"))
+        await server({"type": "input_audio_buffer.speech_stopped", "audio_end_ms": 600}, {"type": "input_audio_buffer.committed", "item_id": "u1"}, heard("Mm."))
+        assert not asked_for(ws)
+        assert s.out.get_nowait().server_content.input_transcription.question == "moon"
+    run(scenario, manual=False, listen_only=True)
+
+
+def test_a_child_who_goes_on_talking_is_answered_about_all_of_it():
+    async def scenario(s, ws, server):
+        await s.ask(question())
+        await press(s)
+        await s.send_realtime_input(activity_start=types.ActivityStart())
+        await server(created(app=True), {"type": "input_audio_buffer.speech_started", "audio_start_ms": 0}, done(status="cancelled"))
+        for _ in range(6):
+            await s.send_realtime_input(audio=mic(6000))
+        await server({"type": "input_audio_buffer.speech_stopped", "audio_end_ms": 600}, {"type": "input_audio_buffer.committed", "item_id": "u1"})
+        first, second = [len(r["input"][0]["content"][1]["audio"]) for r in asked_for(ws)]
+        assert second > 1.8 * first
+    run(scenario, manual=False, listen_only=True)
+
+
+def test_an_unclear_verdict_has_her_hear_the_same_recording_again():
+    async def scenario(s, ws, server):
+        await s.ask(question())
+        assert not await s.say_plainly()
+        await press(s)
+        await server(created(app=True), words("Oh, nice and long!"), audio(), done())
+        assert await s.say_plainly()
+        one, two = [r["input"][0]["content"] for r in asked_for(ws)]
+        assert one[1] == two[1] and "plainly" in two[0]["text"]
+    run(scenario, manual=False, listen_only=True)
+
+
+def test_her_own_voice_from_the_speakers_does_not_answer_her():
+    async def scenario(s, ws, server):
+        await s.ask(question())
+        s.plays_until = time.monotonic() + 5
+        await press(s)
+        assert not asked_for(ws)
+    run(scenario, manual=False, listen_only=True)
+
+
+def test_an_ordinary_lesson_keeps_openais_own_reply():
+    async def scenario(s, ws, server):
+        await s.ask(question())
+        await server({"type": "input_audio_buffer.speech_started", "audio_start_ms": 0})
+        await s.send_realtime_input(audio=mic(6000))
+        await server({"type": "input_audio_buffer.speech_stopped", "audio_end_ms": 600}, {"type": "input_audio_buffer.committed", "item_id": "u1"})
+        assert not asked_for(ws)
+    run(scenario, manual=False)
+
+
+def test_the_last_try_is_told_the_answer_and_the_others_never():
+    assert "tell them the answer" in question(last=True)["instructions"] and "Never say the right answer" in question()["instructions"]
+    assert "is a SOUND" not in for_a_spoken_answer("How many?", "4", "K")["instructions"]
+
+
+def test_a_hissed_sound_reaches_pip_and_her_words_come_back_through_the_endpoint(monkeypatch):
+    """The whole relay as the beta runs it: the app's question, a "fff" OpenAI's detector never reports, her reply, and a second look."""
+    got = []
+
+    async def openai_side(ws):
+        async def say(*events):
+            for e in events:
+                await ws.send(json.dumps(e))
+        n = 0
+        async for raw in ws:
+            e = json.loads(raw)
+            if e["type"] == "session.update":
+                await say({"type": "session.created"}, {"type": "session.updated"})
+            elif e["type"] == "response.create":
+                n += 1
+                got.append(e["response"])
+                await say(created(f"r{n}", app=True), words("Yes, fff!", f"r{n}"), audio(f"r{n}", item=f"a{n}"), done(f"r{n}"))
+
+    with tutor_endpoint(monkeypatch, openai_side, "semantic_vad", session_mode="lesson", director=True) as c:
+        def until(kind):
+            while True:
+                m = c.receive_json()
+                if m["type"] == kind:
+                    return m
+        c.send_json({"type": "spoken_question", "question": {"id": "b|0:s", "task": "What is the first sound in fish?", "answer": '"fff".', "sound": "fff"}})
+        time.sleep(0.3)
+        c.send_json({"type": "activity_start"})
+        for _ in range(6):
+            c.send_json({"type": "audio", "data": base64.b64encode(mic(6000).data).decode()})
+        c.send_json({"type": "activity_end"})
+        child = until("user_transcription")
+        assert child["unheard"] is True and child["question"] == "b|0:s"
+        assert until("ai_transcription")["content"] == "Yes, fff!"
+        until("ai_turn_end")
+        c.send_json({"type": "text", "content": "not recorded", "source": "dialogue_open_assignment"})
+        until("ai_turn_end")
+    assert len(got) == 2 and all(r["input"][0]["content"][1]["type"] == "input_audio" for r in got)
+    assert "is a SOUND" in got[0]["instructions"] and "fish" in got[0]["instructions"]

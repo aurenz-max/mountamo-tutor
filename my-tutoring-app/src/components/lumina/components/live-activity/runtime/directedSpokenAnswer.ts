@@ -1,7 +1,11 @@
 /**
- * A spoken answer under the lesson director. Pip answers nothing on her own there, so the director writes her reply
- * (`/api/lumina/director` kind `spoken`) and she says it word for word. The item's own judge then reads that reply as it
- * reads the free tutor's (DialogueObserver → apply_tutor_verdict, USER RULING 2026-11-13): the boss path is unchanged.
+ * A spoken answer under the lesson director. A question with an answer key is the boss mode's as in every lesson: Pip hears the child's
+ * recording, says whether it is right, and the decisions model reads her reply and moves the item (DialogueObserver →
+ * apply_tutor_verdict). Chris, 2027-01-02: "we need to go back to the boss mode where the tutor responds, decisions API hears her
+ * response, then moves forward". Judged from the transcript, no sound could be right: "Mm." for mmm, "Er." for rrr, nothing for fff.
+ *
+ * The director (`/api/lumina/director` kind `spoken`) writes her line for what needs no ear: "how did you know?", a silence to close,
+ * a child who asks to go on, and a recording Pip did not answer.
  *
  * No spoken question holds a child (Chris, 2026-12-29: "no matter what i say, it wont continue forward"). "How did you know?"
  * is over after any answer. Any other question is over after `SPOKEN_TRIES` answers. Either is over after silence. Pip's last
@@ -9,6 +13,15 @@
  */
 import type { SpokenHearDecision } from './spokenHearContract';
 import { askDirector } from '../../director/askDirector';
+
+/** The spoken question on the board, as Pip is told it before the child answers (backend `for_a_spoken_answer`). */
+export interface SpokenQuestion {
+  id: string; task: string; answer: string;
+  /** The answer is this speech sound ("fff"): she listens for the sound, not a word or a letter's name. */
+  sound?: string;
+  /** The next answer ends the question, so a wrong one is told the answer. */
+  last?: boolean;
+}
 
 export interface DirectedSpokenAnswer {
   task: string; expectedAnswer?: string;
