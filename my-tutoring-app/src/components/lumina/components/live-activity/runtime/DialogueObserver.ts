@@ -1,5 +1,6 @@
 import { poseTask, taskLine, type RuntimeSnapshot, type TutorCommand } from './contract';
 import { abstain, type DialogueDecision, type DialogueRequest } from './dialogueContract';
+import { isNotSure } from './directedSpokenAnswer';
 import { OBSERVATION_RETRY_TIMEOUT_MS, OBSERVATION_TIMEOUT_MS, postObservation, sameItemScope, snapshotScopeKey } from './observationContract';
 
 export type DialogueClassifier = (request: DialogueRequest, signal: AbortSignal) => Promise<DialogueDecision>;
@@ -105,6 +106,8 @@ export class DialogueObserver {
       return;
     }
     this.consumed = true;
+    // The app's own line for a recording she could not make out: it says nothing about the answer.
+    if (w.pendingResponse && isNotSure(this.text)) { this.status('skipped', 'not_sure'); return; }
     const request: DialogueRequest = { scope: { sessionEpoch: s.sessionEpoch, instanceId: s.instanceId!,
       itemId: s.task.itemId, revision: s.revision }, task: s.task.task, phase: s.task.phase,
       learner: (w.pendingResponse?.text ?? this.learner).slice(-2000),

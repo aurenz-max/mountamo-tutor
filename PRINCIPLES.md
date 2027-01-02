@@ -165,8 +165,9 @@ by piece) and how to design a change are in `DESIGN_PRINCIPLES.md`.
   her response, then moves forward, and we instruct the model to listen for the sound". In the beta a text model judged the transcript:
   "Mm." for mmm, "Er." for rrr and nothing for fff were all "Not quite", and OpenAI's speech detector skipped most hissed sounds. Applies to
   every spoken question with a key. `isSpokenSound` (boss.ts) marks the sounds (di-letter-sounds, letter-sound-link, cvc-speller, canvases
-  with a `letterSound`). Enforced by `boss.test.ts` and `backend/tests/test_openai_live.py`. Open: how well Pip's voice model tells sounds
-  apart is known only from a real lesson.
+  with a `letterSound`). Enforced by `boss.test.ts` and `backend/tests/test_openai_live.py`. Open: Pip's voice model does not
+  reliably tell lone sounds apart (real-voice test, 2027-01-02: "fff" credited for sun, a right "fff" not made out three times). What she cannot
+  make out is never a miss (`PIP_NOT_SURE`), and her lines for a wrong try are the app's own, so they never hold the answer.
 
 ### 7. One Lumina look, chosen by what is being taught
 

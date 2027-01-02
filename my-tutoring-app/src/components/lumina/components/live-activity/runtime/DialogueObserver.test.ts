@@ -337,3 +337,10 @@ it('words that are not late open a new exchange, as before', async () => {
   s.replace(withPending); s.observer.stateChanged(); await settle();
   expect(s.classify).not.toHaveBeenCalled();
 });
+
+it('judges nothing from the line Pip says when she could not make the answer out', async () => {
+  const s = setup(true);
+  s.observer.learnerText('', true); s.observer.output('Ooh, say that one more time!'); s.observer.end(false); await settle();
+  expect(s.classify).not.toHaveBeenCalled();
+  expect(s.execute).not.toHaveBeenCalled();
+});

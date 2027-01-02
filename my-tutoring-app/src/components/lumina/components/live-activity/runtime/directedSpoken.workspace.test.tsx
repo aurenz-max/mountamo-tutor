@@ -12,7 +12,7 @@ import { LiveRuntimeContext } from './LiveRuntimeContext';
 import { LiveLessonRuntime } from './LiveLessonRuntime';
 import { speakSessionLines } from './sessionLines';
 import { WorkspacePin } from './workspacePin';
-import { DIRECTED_REPLY_FALLBACK, DIRECTED_REPLY_TIMEOUT_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
+import { PIP_NOT_SURE, DIRECTED_LAST_FALLBACK, DIRECTED_REPLY_FALLBACK, DIRECTED_REPLY_TIMEOUT_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES } from './directedSpokenAnswer';
 
 const seam = vi.hoisted(() => ({ conversation: [] as any[], isAudioPlaying: false, directed: true, sent: [] as any[], sendText: (_t: string, _o?: any) => {} }));
 vi.mock('../../../utils/learnerClip', () => ({ latestLearnerClip: () => ({ base64: 'A'.repeat(80), ms: 900 }) }));
@@ -199,7 +199,7 @@ afterEach(() => { delete (seam as any).sendSpokenQuestion; });
 it('tells Pip the question with its sound, and leaves the answer to her', async () => {
   const told = hearing_();
   const h = mount([{ ...sound, sound: 'sss' }, spoken('bees')]);
-  expect(told).toEqual([{ id: 'b|0:s', task: sound.task, answer: 'sss', sound: 'sss' }]);
+  expect(told).toEqual([{ id: 'b|0:s', task: sound.task, answer: 'sss', sound: 'sss', wrong: `Hmm, not quite! ${sound.task}`, unheard: PIP_NOT_SURE }]);
   await h.say('(a sound, no words)');
   await pip(h, 'Yes, sss!');
   await h.pass(1000);
@@ -239,4 +239,23 @@ it('falls back to the written line when she does not reply, and lets the child g
   await h.pass(8000);
   expect(left).toBe(true);
   off();
+});
+
+// Kindergarten sounds, 2027-01-02: three right "fff"s were "I didn't hear you yet", counted as misses, and the item was made easier.
+it('never counts a sound Pip could not make out as wrong, and goes on after two', async () => {
+  hearing_();
+  const h = mount([{ ...sound, sound: 'sss' }, spoken('bees')]);
+  await h.say('(a sound, no words)'); await pip(h, 'Ooh, say that one more time!'); await h.pass(3000);
+  expect(h.task().itemId).toBe('s');
+  expect(h.task().workspace!.pendingResponse).toBeUndefined();
+  await h.say('(a sound, no words)'); await pip(h, '"Ooh, say that one more time!"'); await h.pass(12_000);
+  expect(seam.sent.some(x => x.say === DIRECTED_LAST_FALLBACK)).toBe(true);
+  expect(h.task().itemId).toBe('bees');
+  expect(h.task().workspace!.attempts).toEqual([]);
+});
+it('gives Pip the child agent\'s hint for a wrong try', () => {
+  const told = hearing_();
+  board = { facts: { afterAMiss: 'Listen to the very start of the word.' } };
+  mount([spoken('bees')]);
+  expect(told[0].wrong).toBe('Hmm, not quite! Listen to the very start of the word.');
 });

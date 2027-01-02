@@ -21,7 +21,21 @@ export interface SpokenQuestion {
   sound?: string;
   /** The next answer ends the question, so a wrong one is told the answer. */
   last?: boolean;
+  /** Her whole line for an answer that is not right: it never holds the answer, because the app wrote it. */
+  wrong?: string;
+  /** Her whole line when she cannot tell what was said (`PIP_NOT_SURE`). */
+  unheard?: string;
 }
+
+/** Said when Pip cannot tell what the child said. Exactly this line judges nothing: no miss is recorded and no help is pulled. */
+export const PIP_NOT_SURE = 'Ooh, say that one more time!';
+const plain = (s: string) => s.toLowerCase().replace(/[^a-z]+/g, ' ').trim();
+export const isNotSure = (reply: string) => plain(reply) === plain(PIP_NOT_SURE);
+/** So many unsure replies to one question and the lesson goes on, with nothing recorded as wrong. */
+export const NOT_SURE_TRIES = 2;
+/** Her line for a wrong try: the child agent's hint when there is one (checked to give nothing away), or the task again. */
+export const notRightLine = (task: string, hint?: unknown) =>
+  `Hmm, not quite! ${typeof hint === 'string' && hint.trim() ? hint.trim() : task.trim().split(/\s+/).length <= 25 ? task.trim() : 'Have another try!'}`;
 
 export interface DirectedSpokenAnswer {
   task: string; expectedAnswer?: string;

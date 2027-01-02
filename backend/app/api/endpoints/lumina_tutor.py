@@ -1885,7 +1885,8 @@ async def lumina_tutor_session(websocket: WebSocket):
                         q = item["question"]
                         spoken_question["value"] = q and {"id": str(q["id"])[:200], **for_a_spoken_answer(
                             str(q["task"])[:1500], str(q["answer"])[:2000],
-                            str((lesson_context or {}).get("grade_level") or ""), str(q.get("sound") or "")[:40], q.get("last") is True)}
+                            str((lesson_context or {}).get("grade_level") or ""), str(q.get("sound") or "")[:40], q.get("last") is True,
+                            str(q.get("wrong") or "")[:600], str(q.get("unheard") or "Ooh, say that one more time!")[:100])}
                         await session.ask(spoken_question["value"])
                         ledger.write("spoken-question", question=q)
                         continue

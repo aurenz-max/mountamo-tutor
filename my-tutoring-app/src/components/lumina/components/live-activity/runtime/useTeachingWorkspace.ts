@@ -25,7 +25,7 @@ const QUIET_BEFORE_LINE_MS = 700;
 const AFTER_TEACHING_LINE_MS = 1500;
 /** A child who has just spoken is given this long for Pip's reply to begin before a teaching line goes ahead. */
 const REPLY_GRACE_MS = 6000;
-import { DIRECTED_LAST_FALLBACK, directedSpokenReply, HEARD_WAIT_MS, withHearing, DIRECTED_REPLY_TIMEOUT_MS, JUDGE_WAIT_MS, LINE_MOST_MS, NO_VOICE_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES, type SpokenQuestion } from './directedSpokenAnswer';
+import { isNotSure, NOT_SURE_TRIES, notRightLine, PIP_NOT_SURE, DIRECTED_LAST_FALLBACK, directedSpokenReply, HEARD_WAIT_MS, withHearing, DIRECTED_REPLY_TIMEOUT_MS, JUDGE_WAIT_MS, LINE_MOST_MS, NO_VOICE_MS, SPOKEN_ASK_AGAIN_MS, SPOKEN_SILENCE_MS, SPOKEN_TRIES, type SpokenQuestion } from './directedSpokenAnswer';
 import { abstainSpokenHear, DECISIONS_HEAR_MODEL, HEAR_FLAG, type HearKey, type SpokenHearDecision, type SpokenHearRequest } from './spokenHearContract';
 
 export interface TeachingItem {
@@ -575,10 +575,10 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
   }, [workTick, state.phase, ai.isAudioPlaying, item.id, item.response, item.acceptsGesture]);
 
   /** The spoken question on screen under the director: the answers it has had, and whether Pip is closing it. */
-  const asked = useRef({ key: '', tries: 0, quiet: 0, replied: true, closing: false });
+  const asked = useRef({ key: '', tries: 0, quiet: 0, unsure: 0, replied: true, closing: false });
   const askedNow = () => {
     const s = session.getSnapshot(), key = `${s.index}:${currentItem().id}`;
-    if (asked.current.key !== key) asked.current = { key, tries: 0, quiet: 0, replied: true, closing: false };
+    if (asked.current.key !== key) asked.current = { key, tries: 0, quiet: 0, unsure: 0, replied: true, closing: false };
     return asked.current;
   };
   const questionId = () => `${latest.current.instanceId}|${session.getSnapshot().index}:${currentItem().id}`;
@@ -591,6 +591,7 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
     const asks = open && activeRef.current && !suspended.current && s.phase !== 'completed' && !s.explain && i.response === 'speech' && i.expectedAnswer !== undefined
       && isReady(w) && !w?.teaching && (ai.directed || !!i.sound);
     const question: SpokenQuestion | null = asks ? { id: questionId(), task: i.task, answer: String(i.expectedAnswer), ...(i.sound ? { sound: i.sound } : {}),
+      ...(ai.directed ? { wrong: notRightLine(i.task, w?.facts.afterAMiss), unheard: PIP_NOT_SURE } : {}),
       ...(ai.directed && askedNow().tries >= SPOKEN_TRIES - 1 ? { last: true } : {}) } : null;
     // A new connection has been told nothing.
     const sent = question ? `${ai.isConnected}|${ai.sessionResumeCount}|${JSON.stringify(question)}` : '';
@@ -724,6 +725,17 @@ export function useTeachingWorkspace(options: TeachingWorkspaceOptions) {
       if (!reply()) { on.tries--; on.closing = false; answerUnderDirector(speech); return; }
       runtime?.trace.record({ stage: 'learner_response', status: 'context', reason: 'Pip heard the recording and replied; the dialogue observer judges it.',
         input: { utterance: speech.text, reply: reply(), tries: on.tries, last } });
+      if (isNotSure(reply())) {
+        // She could not tell. That is no wrong answer, and no child says one sound again and again for her.
+        on.tries--; on.closing = false; on.replied = true;
+        if (pendingSpeech.current?.id === speech.id) { pendingSpeech.current = null; dropSpokenMiss(); changed(); }
+        if (++on.unsure < NOT_SURE_TRIES) { tellQuestion(); return; }
+        on.closing = true;
+        aiRef.current.sendText("(Pip's reply to the child's answer)", { say: DIRECTED_LAST_FALLBACK, author: 'host' });
+        await saidLine();
+        if (here() && mine()) stepOn(false);
+        return;
+      }
       await afterReply(on, i, speech, reply(), last, false, mine);
       // Nobody could judge her reply: the child may have asked to go on, which the director reads from the words.
       if (!here() || !mine() || last || pendingSpeech.current?.id !== speech.id || speech.text === WORDLESS_SOUND) return;
